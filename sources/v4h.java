@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class v4h {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final lth e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class v4h implements f68 {
+    public static final v4h a = new v4h();
 
-    public /* synthetic */ v4h(j4h j4hVar) {
-        this.a = j4hVar.a;
-        this.b = j4hVar.b;
-        this.c = j4hVar.c;
-        this.d = j4hVar.d;
-        this.e = (lth) j4hVar.k;
-        this.f = j4hVar.e;
-        this.g = j4hVar.f;
-        this.h = j4hVar.g;
-        this.i = j4hVar.h;
-        this.j = j4hVar.i;
-        this.k = j4hVar.j;
+    static {
+        uwb.w(vsf.h(psf.class, new kqf(1)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

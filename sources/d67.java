@@ -1,71 +1,66 @@
 // default package
 
 import android.net.Uri;
+import android.os.Bundle;
 import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class d67 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final UUID a;
-    public final Uri b;
-    public final x06 c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final t06 g;
-    public final byte[] h;
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public r06 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public ij9 i;
+    public ij9 j;
+    public byte[] k;
+    public e61 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    static {
-        String str = ghe.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+    public d67() {
+        uv4 uv4Var = r06.b;
+        this.K = up9.e;
     }
 
-    public d67(c67 c67Var) {
-        i4h.q((c67Var.f && c67Var.b == null) ? false : true);
-        UUID uuid = c67Var.a;
-        uuid.getClass();
-        this.a = uuid;
-        this.b = c67Var.b;
-        this.c = c67Var.c;
-        this.d = c67Var.d;
-        this.f = c67Var.f;
-        this.e = c67Var.e;
-        this.g = c67Var.g;
-        byte[] bArr = c67Var.h;
-        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(int i, byte[] bArr) {
+        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
+            this.k = (byte[]) bArr.clone();
+            this.l = null;
+            this.m = Integer.valueOf(i);
         }
-        if (!(obj instanceof d67)) {
-            return false;
-        }
-        d67 d67Var = (d67) obj;
-        return this.a.equals(d67Var.a) && Objects.equals(this.b, d67Var.b) && Objects.equals(this.c, d67Var.c) && this.d == d67Var.d && this.f == d67Var.f && this.e == d67Var.e && this.g.equals(d67Var.g) && Arrays.equals(this.h, d67Var.h);
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        Uri uri = this.b;
-        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
+    public final void b(byte[] bArr, Integer num) {
+        this.k = bArr == null ? null : (byte[]) bArr.clone();
+        this.l = null;
+        this.m = num;
     }
 }

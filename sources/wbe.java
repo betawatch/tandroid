@@ -1,54 +1,62 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class wbe extends gba {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class wbe extends d6 {
-    public final /* synthetic */ ybe a;
-
-    public wbe(ybe ybeVar) {
-        this.a = ybeVar;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wbe(o13 o13Var, b23 b23Var) {
+        super(o13Var, b23Var.get(r0) == null ? b23Var.plus(r0) : b23Var);
+        xbe xbeVar = xbe.a;
+        this.f = new ThreadLocal();
+        if (o13Var.getContext().get(qr5.a) instanceof e23) {
+            return;
+        }
+        Object c = bof.c(b23Var, null);
+        bof.a(b23Var, c);
+        T(b23Var, c);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        yw5 yw5Var;
-        ybe ybeVar = this.a;
-        if (i == -1) {
-            if (ybeVar.M >= 0) {
-                yw5Var = ((e) ybeVar).parentLayout;
-                if (yw5Var.getFragmentStack().size() == 1) {
-                    ybeVar.P0();
-                    return;
-                }
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(b23 b23Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new gd8(b23Var, obj));
+    }
+
+    @Override // gba, l86
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            gd8 gd8Var = (gd8) this.f.get();
+            if (gd8Var != null) {
+                bof.a((b23) gd8Var.a, gd8Var.b);
             }
-            ybeVar.finishFragment();
-            return;
+            this.f.remove();
         }
-        if (i == 2) {
-            ybeVar.K0();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ybeVar.getParentActivity());
-            TL_account.Password password = ybeVar.X;
-            String M0 = (password == null || !password.has_password) ? qo6.M0(2131752521, null) : qo6.M0(2131752529, null);
-            String M02 = qo6.M0(2131752528, null);
-            String M03 = qo6.M0(2131754946, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.X = M0;
-            dfVar.V = M02;
-            alertDialog$Builder.j(M03, new ryb(this, (byte) 15));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            ybeVar.showDialog(dfVar);
-            TextView textView = (TextView) dfVar.d(-1);
-            if (textView != null) {
-                qsd.X(textView, ord.k7, null);
+        Object a = xjg.a(obj);
+        o13 o13Var = this.e;
+        b23 context = o13Var.getContext();
+        Object c = bof.c(context, null);
+        wbe c2 = c != bof.a ? hlg.c(o13Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                bof.a(context, c);
             }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                bof.a(context, c);
+            }
+            throw th;
         }
     }
 }

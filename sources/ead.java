@@ -6,51 +6,26 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class ead extends TLMethod {
-    public s3c app;
-    public boolean compact;
-    private int flags;
-    public boolean fullscreen;
     public TLRPC.InputPeer peer;
-    public String platform;
-    public String start_param;
-    public l2c theme_params;
-    public boolean write_allowed;
+    public TLRPC.ShareTheme theme;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.requestAppWebView";
+        return "messages.setShareTheme";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1398901710);
-        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 128, this.compact);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 256, this.fullscreen);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.start_param != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 4, this.theme_params != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(1770691354);
         this.peer.serializeToStream(outputSerializedData);
-        this.app.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.start_param);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.theme_params.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.platform);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

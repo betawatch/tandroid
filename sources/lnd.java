@@ -1,31 +1,24 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.regex.Pattern;
+import org.telegram.messenger.voip.CallAudioDevice;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class lnd {
-    public final ig4[] a;
-    public final boolean b;
-    public final char c;
+public final class lnd {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final d16 e = d16.p(2, CallAudioDevice.NAME_AUTO, "none");
+    public static final d16 f = d16.p(3, "dot", "sesame", "circle");
+    public static final d16 g = d16.p(2, "filled", "open");
+    public static final d16 h = d16.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public lnd(ig4[] ig4VarArr, boolean z, int i) {
-        this.a = ig4VarArr;
-        boolean z2 = false;
-        if (ig4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    public lnd(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
-
-    public static knd b() {
-        knd kndVar = new knd();
-        kndVar.b = true;
-        kndVar.d = (char) 0;
-        return kndVar;
-    }
-
-    public abstract void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource);
 }

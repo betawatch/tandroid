@@ -1,82 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class a65 extends LinearLayout {
-    public final v55 a;
-    public final vg0 b;
-    public final c65 c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final /* synthetic */ d65 h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class a65 extends FrameLayout {
+    public final u55 a;
+    public final w55 b;
+    public final /* synthetic */ c65 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a65(d65 d65Var, Context context) {
+    public a65(c65 c65Var, Context context) {
         super(context);
-        this.h = d65Var;
-        setOrientation(0);
-        setGravity(16);
-        setOutlineProvider(null);
-        int i = d65.U1;
-        krd krdVar = d65Var.K0;
-        int i2 = d65Var.x1;
-        v55 v55Var = new v55(context, krdVar);
-        this.a = v55Var;
-        addView(v55Var, tzg.t(18, 18, 16, 20, 0, 0, 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        byte b = d65Var.k1;
-        int i3 = b == 3 ? 24 : 28;
-        frameLayout.addView(vg0Var, tzg.e(i3, i3, 17));
-        c65 c65Var = new c65(context);
+        int i = c65Var.y1;
         this.c = c65Var;
-        frameLayout.addView(c65Var, tzg.e(24, 24, 17));
-        if (b == 3) {
-            vg0Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        }
-        addView(frameLayout, tzg.t(28, 28, 16, 14, 0, 0, 0));
+        int i2 = c65.U1;
+        u55 u55Var = new u55(context, c65Var.K0);
+        this.a = u55Var;
+        addView(u55Var, hyg.d(18, 18.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTextColor(i2);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (b == 0) {
-            textView.setTypeface(an.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(c65Var.x1);
+        textView.setText(oo6.M0(2131745226, null));
+        addView(textView, hyg.d(-2, -2.0f, 19, 54.0f, 0.0f, 0.0f, 0.0f));
+        byte b = c65Var.k1;
+        if (b != 0 && c65Var.o1 != Integer.MAX_VALUE) {
+            u55Var.setVisibility(8);
+            textView.setVisibility(8);
         }
-        addView(textView, tzg.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
         TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(-14509328);
-        textView2.setGravity(17);
-        textView2.setPadding(an.M(5.0f), 0, an.M(5.0f), 0);
-        textView2.setBackground(ord.Z(an.M(7.0f), ord.q1(0.1f, -14509328)));
-        addView(textView2, tzg.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
-        addView(new View(context), tzg.l(1.0f, 0, 1));
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 15.0f);
-        textView3.setTypeface(an.o());
-        textView3.setTextColor(i2);
-        textView3.setSingleLine();
-        Drawable mutate = context.getResources().getDrawable(R.drawable.mini_gram_14_color).mutate();
-        mutate.setBounds(0, 0, an.M(13.0f), an.M(13.0f));
-        textView3.setCompoundDrawables(mutate, null, null, null);
-        textView3.setCompoundDrawablePadding(an.M(3.0f));
-        addView(textView3, tzg.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTextColor(i);
+        textView2.setGravity(16);
+        textView2.setPadding(an.M(8.0f), 0, an.M(14.0f), 0);
+        textView2.setText(oo6.M0(2131745699, null));
+        textView2.setOnClickListener(new ok3(this, (byte) 28));
+        addView(textView2, hyg.d(-2, -1.0f, 5, 0.0f, 0.0f, 6.0f, 0.0f));
+        textView2.setVisibility(b == 0 ? 0 : 8);
+        w55 w55Var = this.b;
+        if (w55Var != null) {
+            w55Var.b(c65Var.w1, false);
+            return;
+        }
+        w55 w55Var2 = new w55(i);
+        this.b = w55Var2;
+        w55Var2.b(c65Var.w1, false);
+        this.b.setBounds(0, 0, an.M(18.0f), an.M(18.0f));
+        textView2.setCompoundDrawables(null, null, this.b, null);
+        textView2.setCompoundDrawablePadding(an.M(2.0f));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

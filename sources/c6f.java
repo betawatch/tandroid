@@ -1,112 +1,116 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class c6f {
-    public final ju7 a;
-    public short b;
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public ju0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public m6f v;
+    public t2a w;
+    public final ArrayList x;
+    public t2a y;
+    public int z;
 
-    public c6f() {
-        ju7 ju7Var = new ju7();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = ju7Var;
-    }
-
-    public final z5f a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            po6.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            po6.j("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            po6.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            po6.j("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = zt7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        po6.j("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            po6.j("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        po6.j("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    b7b b7bVar = new b7b(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ua(str2, i), s, null, null);
-                    b7bVar.d = 1;
-                    b7bVar.e = (short) 250;
-                    b7bVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = qz6.n(str3, "?", rawQuery);
-                    }
-                    return new z5f(z, userInfo, str2, str3, b7bVar);
+    public c6f(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        this.x = new ArrayList();
+        this.O = new xpe(this, (byte) 29);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z2 = !z && tL_messageMediaWidget.is_copy;
+        this.h = z2;
+        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
+        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (cm3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat O0 = wp7.w1(i).O0(Long.valueOf(-j));
+                if (O0 != null) {
+                    str2 = !xg2.T(O0) ? "group" : O0.megagroup ? "supergroup" : "channel";
                 }
-                host = matcher.group(2);
             }
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
-        }
-        po6.j("The scheme part is empty.");
-        return null;
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = g6f.C(tL_messageMediaWidget.chat_data);
+        this.r = g6f.C(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
+    }
+
+    public final String a() {
+        long j = this.c;
+        return g6f.B(this.b, this.d, j);
+    }
+
+    public c6f(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new xpe(this, (byte) 29);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = g6f.C(tL_botProfileWidget.chat_data);
+        this.r = g6f.C(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

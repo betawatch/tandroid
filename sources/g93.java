@@ -1,27 +1,17 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class g93 {
-    public static final a81 c = new a81(new j61(2), ry7.b);
-    public static final g93 d;
-    public static final String e;
-    public static final String f;
-    public final tq9 a;
-    public final long b;
+public interface g93 {
+    long a(long j);
 
-    static {
-        vv4 vv4Var = t06.b;
-        d = new g93(0L, tq9.e);
-        String str = ghe.a;
-        e = "0";
-        f = "1";
-    }
+    boolean b(h93 h93Var, long j);
 
-    public g93(long j, List list) {
-        this.a = t06.x(c, list);
-        this.b = j;
-    }
+    r06 c(long j);
+
+    void clear();
+
+    long d(long j);
+
+    void e(long j);
 }

@@ -1,122 +1,70 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class oee extends qee {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oee implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uee b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oee(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public /* synthetic */ oee(uee ueeVar, byte b) {
+        this.a = b;
+        this.b = ueeVar;
     }
 
-    @Override // qee
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uee ueeVar = this.b;
+        switch (b) {
             case 0:
-                if (ree.g) {
+                ueeVar.Y0(true);
+                break;
+            case 1:
+                ueeVar.X1.setVisibility(8);
+                break;
+            case 2:
+                ueeVar.U0();
+                ueeVar.c1(true, false);
+                break;
+            case 3:
+                pv7 pv7Var = ueeVar.T1;
+                pv7Var.b.s(oo6.M0(2131745398, null), true);
+                break;
+            case 4:
+                pv7 pv7Var2 = ueeVar.T1;
+                pv7Var2.b.s(oo6.M0(2131749339, null), true);
+                break;
+            case 5:
+                ueeVar.U0();
+                ueeVar.c1(true, false);
+                break;
+            case 6:
+                ueeVar.X1.setVisibility(8);
+                break;
+            case 7:
+                ArrayList arrayList = ueeVar.c2;
+                if (arrayList.isEmpty()) {
+                    arrayList.addAll(c57.e0(ueeVar.a).m1);
+                    ueeVar.b1(true, true);
                     break;
-                } else if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & e38.d4)) != 0) {
                 }
+                break;
+            case 8:
+                ueeVar.U0();
+                ueeVar.c1(true, false);
+                break;
+            case 9:
+                ueeVar.b1(true, true);
+                break;
+            case 10:
+                ueeVar.dismiss();
                 break;
             default:
-                if (ree.g) {
-                    break;
-                } else if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & e38.d4)) != 0) {
-                }
+                ueeVar.U0();
+                ueeVar.c1(true, false);
                 break;
         }
-        return ree.e(j, obj);
-    }
-
-    @Override // qee
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // qee
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // qee
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ree.g) {
-                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!ree.g) {
-                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // qee
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ree.g) {
-                    ree.l(j, obj, b);
-                    break;
-                } else {
-                    ree.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!ree.g) {
-                    ree.l(j, obj, b);
-                    break;
-                } else {
-                    ree.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // qee
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // qee
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // qee
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

@@ -1,42 +1,31 @@
 // default package
 
 import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gw2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
 
-    public /* synthetic */ gw2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ gw2(ConferenceCall conferenceCall, byte b) {
         this.a = b;
         this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
         ConferenceCall conferenceCall = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                conferenceCall.lambda$checkParticipants$1();
                 break;
             case 1:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                conferenceCall.lambda$checkEmojiHash$0();
                 break;
             default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                conferenceCall.poll();
                 break;
         }
     }

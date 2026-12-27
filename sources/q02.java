@@ -1,82 +1,57 @@
 // default package
 
-import android.text.TextUtils;
 import android.view.KeyEvent;
-import android.view.View;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class q02 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class q02 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public q02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ q02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.R2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.K1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.H0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.G0 = keyEvent.isCtrlPressed();
-        }
-        if (i == 4 && !chatActivityEnterView.r3 && chatActivityEnterView.Z0() && keyEvent.getAction() == 1) {
-            if (h13.g0 != null && h13.e().E) {
-                h13.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.X2 != 1 || chatActivityEnterView.e3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.X2 == 1 && chatActivityEnterView.e3 != null) {
-                        kq7.w1(chatActivityEnterView.U).d4.edit().putInt("hidekeyboard_" + chatActivityEnterView.I3, chatActivityEnterView.e3.i1()).commit();
-                    }
-                    if (chatActivityEnterView.J2 != 0) {
-                        chatActivityEnterView.f2(0, true);
-                        j12 j12Var = chatActivityEnterView.Y0;
-                        if (j12Var != null) {
-                            j12Var.r(true);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
                         }
-                        chatActivityEnterView.I0.requestFocus();
-                        return true;
+                    } else if (!keyEvent.isCtrlPressed()) {
                     }
-                    if (chatActivityEnterView.r4) {
-                        chatActivityEnterView.g2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.t4 == null) {
-                        if (chatActivityEnterView.e3 != null && chatActivityEnterView.X2 != 1 && TextUtils.isEmpty(chatActivityEnterView.I0.getTextToUse())) {
-                            chatActivityEnterView.o2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.o2(0, 0, true, false);
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
+                        chatActivityEnterView.K1();
                     }
                 }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.t3) {
-            }
+                break;
+            case 1:
+                if (i == 6) {
+                    ((ag3) obj).run();
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).p();
+                break;
         }
-        return false;
+        return true;
     }
 }

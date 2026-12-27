@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface z5e {
-    void a(long j, int i, int i2, int i3, y5e y5eVar);
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-    void b(te8 te8Var, int i, int i2);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class z5e extends pn9 {
+    public final /* synthetic */ o6e i3;
 
-    int c(wb3 wb3Var, int i, boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z5e(o6e o6eVar, Context context) {
+        super(context, null);
+        this.i3 = o6eVar;
+    }
 
-    void d(long j);
+    @Override // pn9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            o6e o6eVar = this.i3;
+            if (y < o6eVar.C0(true) - getTop()) {
+                o6eVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
 
-    void e(int i, te8 te8Var);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
 
-    int f(wb3 wb3Var, int i, boolean z);
-
-    void g(cx4 cx4Var);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+    }
 }

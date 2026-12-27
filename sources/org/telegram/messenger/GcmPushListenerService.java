@@ -5,17 +5,17 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(gr9 gr9Var) {
+    public final void c(hq9 hq9Var) {
         long parseLong;
-        Bundle bundle = gr9Var.a;
+        Bundle bundle = hq9Var.a;
         String string = bundle.getString("from");
-        if (gr9Var.b == null) {
+        if (hq9Var.b == null) {
             pu puVar = new pu(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
@@ -26,9 +26,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
                     }
                 }
             }
-            gr9Var.b = puVar;
+            hq9Var.b = puVar;
         }
-        HashMap hashMap = new HashMap(gr9Var.b);
+        HashMap hashMap = new HashMap(hq9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -42,14 +42,14 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             }
             parseLong = 0;
         }
-        if (a41.a) {
-            mk4.b("FCM received data: " + hashMap + " from: " + string);
+        if (z31.a) {
+            lk4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public final void d(String str) {
-        an.h3(new hz2(str, (byte) 5));
+        an.h3(new gz2(str, (byte) 5));
     }
 }

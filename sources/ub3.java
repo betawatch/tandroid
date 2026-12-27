@@ -1,115 +1,114 @@
 // default package
 
-import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.Build;
-import java.io.File;
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ub3 extends b0c implements w05 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class ub3 extends uyb implements j15 {
+    public Iterator a;
+    public b1b b;
+    public Object c;
+    public byte d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ List f;
+    public final /* synthetic */ ArrayList h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ub3(Object obj, p13 p13Var, byte b) {
-        super(1, p13Var);
-        this.a = b;
-        this.c = obj;
+    public ub3(List list, ArrayList arrayList, o13 o13Var) {
+        super(2, o13Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
     @Override // hi0
-    public final p13 create(p13 p13Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return new ub3((a2b) obj, p13Var, (byte) 0);
-            default:
-                return new ub3((hd3) obj, p13Var, (byte) 1);
-        }
+    public final o13 create(Object obj, o13 o13Var) {
+        ub3 ub3Var = new ub3(this.f, this.h, o13Var);
+        ub3Var.e = obj;
+        return ub3Var;
     }
 
-    @Override // w05
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        p13 p13Var = (p13) obj;
-        switch (b) {
-        }
-        return ((ub3) create(p13Var)).invokeSuspend(rdeVar);
+    @Override // j15
+    public final Object invoke(Object obj, Object obj2) {
+        return ((ub3) create(obj, (o13) obj2)).invokeSuspend(fce.a);
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0095 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0043  */
     @Override // hi0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        l23 l23Var = l23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                rde rdeVar = rde.a;
-                if (z) {
-                    if (z) {
-                        q5h.b(obj);
-                        return rdeVar;
-                    }
-                    dld.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+        Iterator it;
+        List list;
+        b1b b1bVar;
+        Iterator it2;
+        Object obj2;
+        byte b = this.d;
+        k23 k23Var = k23.a;
+        if (b == 0) {
+            c4h.b(obj);
+            obj = this.e;
+            it = this.f.iterator();
+            list = this.h;
+        } else if (b == 1) {
+            obj2 = this.c;
+            b1b b1bVar2 = this.b;
+            it2 = this.a;
+            List list2 = (List) this.e;
+            c4h.b(obj);
+            b1bVar = b1bVar2;
+            list = list2;
+            if (!((Boolean) obj).booleanValue()) {
+                list.add(new tb3(b1bVar, null, (byte) 0));
+                this.e = list;
+                this.a = it2;
+                this.b = null;
+                this.c = null;
+                this.d = (byte) 2;
+                obj = b1bVar.b.a(new f1b((SharedPreferences) b1bVar.e.getValue(), b1bVar.f), obj2, this);
+                if (obj != k23Var) {
+                    it = it2;
                 }
-                q5h.b(obj);
-                a2b a2bVar = (a2b) obj2;
-                this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) a2bVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = a2bVar.f;
-                if (linkedHashSet == null) {
-                    edit.clear();
-                } else {
-                    Iterator it = linkedHashSet.iterator();
-                    while (it.hasNext()) {
-                        edit.remove((String) it.next());
-                    }
+                return k23Var;
+            }
+            obj = obj2;
+            it = it2;
+        } else {
+            if (b != 2) {
+                ujd.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            it = this.a;
+            list = (List) this.e;
+            c4h.b(obj);
+        }
+        if (!it.hasNext()) {
+            b1b b1bVar3 = (b1b) it.next();
+            this.e = list;
+            this.a = it;
+            this.b = b1bVar3;
+            this.c = obj;
+            this.d = (byte) 1;
+            Object a = b1bVar3.a(obj, this);
+            if (a != k23Var) {
+                Iterator it3 = it;
+                obj2 = obj;
+                obj = a;
+                b1bVar = b1bVar3;
+                it2 = it3;
+                if (!((Boolean) obj).booleanValue()) {
                 }
-                if (!edit.commit()) {
-                    po6.o("Unable to delete migrated keys from SharedPreferences.");
-                    return null;
-                }
-                if (((SharedPreferences) a2bVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = a2bVar.c;
-                    String str = a2bVar.d;
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        y1b.a(context, str);
-                    } else {
-                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
-                        File file2 = new File(file.getPath() + ".bak");
-                        file.delete();
-                        file2.delete();
-                    }
-                }
-                if (linkedHashSet != null) {
-                    linkedHashSet.clear();
-                }
-                if (rdeVar == l23Var) {
-                    return l23Var;
-                }
-                return rdeVar;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    q5h.b(obj);
-                    this.b = true;
-                    Object invoke = ((hd3) obj2).invoke(this);
-                    return invoke == l23Var ? l23Var : invoke;
-                }
-                if (z2) {
-                    q5h.b(obj);
+                if (!it.hasNext()) {
                     return obj;
                 }
-                dld.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
+            }
+            return k23Var;
         }
     }
 }

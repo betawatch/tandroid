@@ -1,44 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class wq9 extends f16 {
-    public final transient x06 d;
-    public final transient xq9 e;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-    public wq9(x06 x06Var, xq9 xq9Var) {
-        this.d = x06Var;
-        this.e = xq9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class wq9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ po0 a;
+    public final /* synthetic */ ar9 b;
+
+    public wq9(ar9 ar9Var, po0 po0Var) {
+        this.b = ar9Var;
+        this.a = po0Var;
     }
 
-    @Override // f16, o06
-    public final t06 c() {
-        return this.e;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            ar9 ar9Var = this.b;
+            if (ar9Var.d == null) {
+                yq9 yq9Var = new yq9(ar9Var, surfaceTexture, this.a);
+                ar9Var.d = yq9Var;
+                yq9Var.n = i;
+                yq9Var.r = i2;
+                ar9Var.i();
+                ar9Var.post(new vq9(this, (byte) 1));
+                cd8 cd8Var = ar9Var.c;
+                if (cd8Var.v) {
+                    cd8Var.f.f(new ad8(cd8Var, cd8Var.w, (byte) 0));
+                    cd8Var.w = null;
+                    cd8Var.v = false;
+                }
+            }
+        }
     }
 
-    @Override // o06, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
-    }
-
-    @Override // o06
-    public final int g(int i, Object[] objArr) {
-        return this.e.g(i, objArr);
-    }
-
-    @Override // o06
-    public final boolean m() {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ar9 ar9Var = this.b;
+        if (ar9Var.d != null && !ar9Var.H) {
+            cd8 cd8Var = ar9Var.c;
+            cd8Var.f.f(new n18(cd8Var, new vq9(this, (byte) 2), (byte) 15));
+        }
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final jee iterator() {
-        return this.e.listIterator(0);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ar9 ar9Var = this.b;
+        yq9 yq9Var = ar9Var.d;
+        if (yq9Var == null) {
+            return;
+        }
+        yq9Var.n = i;
+        yq9Var.r = i2;
+        ar9Var.i();
+        yq9 yq9Var2 = ar9Var.d;
+        yq9Var2.postRunnable(yq9Var2.x);
+        ar9Var.d.postRunnable(new vq9(this, (byte) 0));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.d.size();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

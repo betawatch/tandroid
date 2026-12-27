@@ -14,7 +14,7 @@ import j$.util.Objects;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class vz0 extends TextView {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class vz0 extends TextView {
         switch (b) {
             case 5:
                 super(context);
-                this.b = new d03(this, (byte) 3);
+                this.b = new c03(this, (byte) 3);
                 break;
             default:
                 break;
@@ -41,8 +41,8 @@ public final class vz0 extends TextView {
     public final void b(int i) {
         FragmentContextView fragmentContextView = (FragmentContextView) this.b;
         if (fragmentContextView.Q != i) {
-            ky4 ky4Var = fragmentContextView.d;
-            ky4Var.setPadding(ky4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.Q) + i, fragmentContextView.d.getPaddingBottom());
+            jy4 jy4Var = fragmentContextView.d;
+            jy4Var.setPadding(jy4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.Q) + i, fragmentContextView.d.getPaddingBottom());
             fragmentContextView.Q = i;
         }
     }
@@ -60,15 +60,15 @@ public final class vz0 extends TextView {
                 break;
             case 6:
                 super.draw(canvas);
-                ota otaVar = (ota) this.b;
-                dh1 dh1Var = otaVar.c;
-                if (dh1Var.g <= 1.0f) {
-                    SessionsActivity sessionsActivity = otaVar.f;
+                osa osaVar = (osa) this.b;
+                ch1 ch1Var = osaVar.c;
+                if (ch1Var.g <= 1.0f) {
+                    SessionsActivity sessionsActivity = osaVar.f;
                     if (sessionsActivity.Z && sessionsActivity.a0) {
                         RectF rectF2 = an.P;
                         rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                        dh1Var.f = getMeasuredWidth();
-                        dh1Var.a(an.M(8.0f), canvas, rectF2, null);
+                        ch1Var.f = getMeasuredWidth();
+                        ch1Var.a(an.M(8.0f), canvas, rectF2, null);
                         invalidate();
                         break;
                     }
@@ -85,7 +85,7 @@ public final class vz0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onAttachedToWindow();
-                e38.e().b((d03) this.b, e38.r4);
+                q28.e().b((c03) this.b, q28.r4);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -98,7 +98,7 @@ public final class vz0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onDetachedFromWindow();
-                e38.e().n((d03) this.b, e38.r4);
+                q28.e().n((c03) this.b, q28.r4);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -111,17 +111,17 @@ public final class vz0 extends TextView {
         switch (this.a) {
             case 1:
                 super.onDraw(canvas);
-                dh1 dh1Var = (dh1) this.b;
-                if (dh1Var == null) {
-                    dh1Var = new dh1();
-                    this.b = dh1Var;
-                    dh1Var.k = false;
-                    dh1Var.m = 2.0f;
+                ch1 ch1Var = (ch1) this.b;
+                if (ch1Var == null) {
+                    ch1Var = new ch1();
+                    this.b = ch1Var;
+                    ch1Var.k = false;
+                    ch1Var.m = 2.0f;
                 }
-                dh1Var.f = getMeasuredWidth();
+                ch1Var.f = getMeasuredWidth();
                 RectF rectF = an.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((dh1) this.b).a(an.M(22.0f), canvas, rectF, null);
+                ((ch1) this.b).a(an.M(22.0f), canvas, rectF, null);
                 invalidate();
                 break;
             case 7:
@@ -133,11 +133,11 @@ public final class vz0 extends TextView {
                 canvas.drawRoundRect(rectF2, an.M(4.0f), an.M(4.0f), paint);
                 break;
             case 10:
-                cye cyeVar = (cye) this.b;
-                float f = cyeVar.l0.f(false, cyeVar.j0);
+                nwe nweVar = (nwe) this.b;
+                float f = nweVar.l0.f(false, nweVar.j0);
                 TextPaint paint2 = getPaint();
                 Objects.requireNonNull(paint2);
-                cyeVar.c(f, new cf1(paint2, (byte) 3), new lse(this, canvas, (byte) 14));
+                nweVar.c(f, new bf1(paint2, (byte) 3), new pse(this, canvas, (byte) 11));
                 break;
             default:
                 super.onDraw(canvas);
@@ -151,7 +151,7 @@ public final class vz0 extends TextView {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
                 if (z) {
-                    ((yqe) this.b).y();
+                    ((jpe) this.b).y();
                     break;
                 }
                 break;
@@ -191,18 +191,18 @@ public final class vz0 extends TextView {
                 break;
             case 8:
                 super.onMeasure(i, i2);
-                if (qo6.a0) {
-                    ((x7e) this.b).b.setPivotX(getMeasuredWidth());
+                if (oo6.a0) {
+                    ((l6e) this.b).b.setPivotX(getMeasuredWidth());
                     break;
                 }
                 break;
             case 11:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((c1f) this.b).b0));
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((nze) this.b).b0));
                 break;
             case 12:
                 super.onMeasure(i, i2);
-                ((p4f) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                ((z2f) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -227,7 +227,7 @@ public final class vz0 extends TextView {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 4:
-                if (Math.abs(((pm5) this.b).R.getAlpha() - 1.0f) <= 0.001f) {
+                if (Math.abs(((nm5) this.b).R.getAlpha() - 1.0f) <= 0.001f) {
                     break;
                 }
                 break;
@@ -240,7 +240,7 @@ public final class vz0 extends TextView {
         switch (this.a) {
             case 2:
                 super.setText(charSequence, bufferType);
-                ((t42) this.b).D(true);
+                ((s42) this.b).D(true);
                 break;
             default:
                 super.setText(charSequence, bufferType);

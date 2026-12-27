@@ -1,16 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class fyf {
-    public boolean a() {
-        return false;
+public final class fyf extends cxf {
+    @Override // cxf
+    public final void a(long j, Object obj) {
+        ((pkf) ((wuf) bag.l(j, obj))).a = false;
     }
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    @Override // cxf
+    public final void b(ftf ftfVar, ftf ftfVar2, long j) {
+        wuf wufVar = (wuf) bag.l(j, ftfVar);
+        wuf wufVar2 = (wuf) bag.l(j, ftfVar2);
+        int size = wufVar.size();
+        int size2 = wufVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((pkf) wufVar).a) {
+                wufVar = wufVar.i(size2 + size);
+            }
+            wufVar.addAll(wufVar2);
+        }
+        if (size > 0) {
+            wufVar2 = wufVar;
+        }
+        bag.d(j, ftfVar, wufVar2);
     }
 }

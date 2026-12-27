@@ -1,37 +1,36 @@
 // default package
 
-import android.os.Handler;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class q59 implements fg6 {
-    public static final q59 r = new q59();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final hg6 f = new hg6(this);
-    public final vp8 h = new vp8(this, 24);
-    public final qs8 n = new qs8((Object) this, (byte) 2);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q59 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ String c;
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(vf6.ON_RESUME);
-                this.c = false;
-            } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
-            }
-        }
+    public /* synthetic */ q59(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
     }
 
-    @Override // fg6
-    public final hg6 m() {
-        return this.f;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                f31.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
+                break;
+            default:
+                RectF rectF2 = ProfileActivity.o7;
+                f31.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
+                break;
+        }
     }
 }

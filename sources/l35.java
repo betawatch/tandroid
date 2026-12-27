@@ -1,84 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class l35 extends d01 {
-    public final k35 k1;
-    public ValueAnimator l1;
-    public z8b m1;
-    public Boolean n1;
-    public qhe o1;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class l35 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final n25 d;
+    public n25[] e;
+    public int f;
+    public int g = -1;
 
-    public l35(Context context, krd krdVar, String str, float f) {
-        super(1, krdVar, context, false);
-        E(-14737633);
-        k35 k35Var = new k35(mfe.w0, context, new ua3(), f, str);
-        this.k1 = k35Var;
-        k35Var.K.setVisibility(8);
-        k35Var.setMultipleOnClick(false);
-        k35Var.setOnBackClickListener(new i35(this, (byte) 0));
-        k35Var.setOnSelectListener(new j35((Object) this, (byte) 0));
-        b6b b6bVar = new b6b(context, null);
-        this.b = b6bVar;
-        int i = this.v0;
-        b6bVar.setPadding(i, 0, i, 0);
-        this.b.addView(k35Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public l35(int i, int i2, String str, n25 n25Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = n25Var;
+        this.e = new n25[Math.max(1, i3)];
     }
 
-    public final /* synthetic */ void A0() {
-        super.dismiss();
-    }
-
-    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        z0(false, new i35(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override // d01, android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.k1.h()) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void a(n25 n25Var) {
+        if (n25Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        dismiss();
-        return true;
-    }
-
-    @Override // d01, android.app.Dialog
-    public final void show() {
-        super.show();
-        z0(true, null);
-    }
-
-    @Override // d01
-    public final boolean z() {
-        return !this.k1.x;
-    }
-
-    public final void z0(boolean z, i35 i35Var) {
-        k35 k35Var = this.k1;
-        float translationY = k35Var.getTranslationY();
-        float height = z ? 0.0f : (this.b.getHeight() - k35Var.h()) + (an.n * 2.5f);
-        this.n1 = Boolean.valueOf(z);
-        if (z) {
-            z8b z8bVar = new z8b(k35Var, z8b.p, height);
-            this.m1 = z8bVar;
-            z8bVar.m.a(0.75f);
-            this.m1.m.b(350.0f);
-            this.m1.a(new dm(this, height, i35Var));
-            this.m1.h();
-            return;
+        int i = this.f;
+        n25[] n25VarArr = this.e;
+        if (i == n25VarArr.length) {
+            n25VarArr = (n25[]) Arrays.copyOf(n25VarArr, i << 1);
+            this.e = n25VarArr;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.l1 = ofFloat;
-        ofFloat.addUpdateListener(new gh4((Object) this, (byte) 12));
-        this.l1.addListener(new v5((Object) this, (Object) i35Var, (byte) 27));
-        this.l1.setDuration(450L);
-        this.l1.setInterpolator(d93.h);
-        this.l1.start();
+        int i2 = this.f;
+        this.f = i2 + 1;
+        n25VarArr[i2] = n25Var;
+    }
+
+    public final k25 b(boolean z) {
+        n25[] n25VarArr;
+        int i;
+        int i2;
+        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
+            int i3 = this.f;
+            n25[] n25VarArr2 = this.e;
+            n25VarArr = i3 == n25VarArr2.length ? n25VarArr2 : (n25[]) Arrays.copyOf(n25VarArr2, i3);
+        } else {
+            n25[] n25VarArr3 = this.e;
+            n25VarArr = n35.e(n25VarArr3, i, n25VarArr3, i, i2);
+        }
+        return new k25(this.a, this.b, this.c, this.d, n25VarArr);
     }
 }

@@ -4,25 +4,25 @@ import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fx0 implements a38, b38 {
+public final class fx0 implements m28, n28 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
 
-    public fx0(e38 e38Var, a38 a38Var) {
+    public fx0(q28 q28Var, m28 m28Var) {
         this.a = (byte) 2;
-        this.b = new t5f(e38Var, this);
-        this.c = new WeakReference(a38Var);
+        this.b = new e4f(q28Var, this);
+        this.c = new WeakReference(m28Var);
     }
 
-    @Override // b38
+    @Override // n28
     public final void a() {
-        ((t5f) this.b).a();
+        ((e4f) this.b).a();
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
         Object obj = this.b;
@@ -33,7 +33,7 @@ public final class fx0 implements a38, b38 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        e38.e().n(this, e38.m5);
+                        q28.e().n(this, q28.m5);
                         hy0 hy0Var = (hy0) obj2;
                         if (iArr[0] != 0) {
                             hy0Var.u((ey0) obj, "scan_qr_popup_closed", new JSONObject());
@@ -41,7 +41,7 @@ public final class fx0 implements a38, b38 {
                         } else {
                             Activity activity = hy0Var.d0;
                             if (activity != null) {
-                                hy0Var.k0 = jd1.r0(activity, 3, new xv6(hy0Var));
+                                hy0Var.k0 = id1.r0(activity, 3, new vv6(hy0Var));
                                 break;
                             }
                         }
@@ -51,27 +51,27 @@ public final class fx0 implements a38, b38 {
             case 1:
                 if (i == 284) {
                     ((df) obj).dismiss();
-                    e38.e().n(this, i);
-                    an.i3(new lb5(this, (byte) 29), 100L);
+                    q28.e().n(this, i);
+                    an.i3(new kb5(this, (byte) 29), 100L);
                     break;
                 }
                 break;
             default:
-                a38 a38Var = (a38) ((WeakReference) obj2).get();
-                if (a38Var == null) {
-                    mk4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                m28 m28Var = (m28) ((WeakReference) obj2).get();
+                if (m28Var == null) {
+                    lk4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                     a();
                     break;
                 } else {
-                    a38Var.didReceivedNotification(i, i2, objArr);
+                    m28Var.didReceivedNotification(i, i2, objArr);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ fx0(a38 a38Var, Object obj, byte b) {
+    public /* synthetic */ fx0(m28 m28Var, Object obj, byte b) {
         this.a = b;
-        this.c = a38Var;
+        this.c = m28Var;
         this.b = obj;
     }
 }

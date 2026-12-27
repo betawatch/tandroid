@@ -1,467 +1,1475 @@
 // default package
 
+import android.app.UiModeManager;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.hardware.display.DisplayManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
+import android.util.SparseArray;
+import android.view.Display;
+import android.view.WindowManager;
+import j$.util.DesugarTimeZone;
+import j$.util.Objects;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.GregorianCalendar;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.MissingResourceException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ufe extends View implements a38 {
-    public static final /* synthetic */ int U = 0;
-    public final p71 H;
-    public final RectF I;
-    public final e4a J;
-    public final p71 K;
-    public final af0 L;
-    public final Drawable M;
-    public int N;
-    public op7 O;
-    public float P;
-    public float Q;
-    public float R;
-    public int S;
-    public boolean T;
-    public final int a;
-    public final krd b;
-    public final gra c;
-    public long d;
-    public eod e;
-    public eod f;
-    public eod h;
-    public final ArrayList n;
-    public tfe r;
-    public float s;
-    public float w;
-    public float x;
-    public final RectF y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class ufe {
+    public static final String a;
+    public static final byte[] b;
+    public static final long[] c;
+    public static final Pattern d;
+    public static final Pattern e;
+    public static final Pattern f;
+    public static HashMap g;
+    public static final String[] h;
+    public static final String[] i;
+    public static final int[] j;
+    public static final int[] k;
+    public static final int[] l;
 
-    public ufe(int i, krd krdVar, Context context) {
-        super(context);
-        this.n = new ArrayList();
-        this.y = new RectF();
-        this.H = new p71(this);
-        this.I = new RectF();
-        this.K = new p71(this);
-        af0 af0Var = new af0(this, false);
-        this.L = af0Var;
-        this.N = -1;
-        this.a = i;
-        this.b = krdVar;
-        this.c = new gra(krdVar);
-        e4a W = ord.W(822083583, 8, 8);
-        this.J = W;
-        W.setCallback(this);
-        af0Var.p = an.M(50.0f);
-        af0Var.o = an.M(13.0f);
-        af0Var.x = false;
-        af0Var.s = an.M(13.0f);
-        af0Var.h(an.M(18.0f));
-        Drawable mutate = context.getResources().getDrawable(R.drawable.msg_mini_forumarrow).mutate();
-        this.M = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    static {
+        String str = Build.DEVICE;
+        String str2 = Build.MANUFACTURER;
+        a = str + ", " + Build.MODEL + ", " + str2 + ", " + Build.VERSION.SDK_INT;
+        b = new byte[0];
+        c = new long[0];
+        d = Pattern.compile("(\\d\\d\\d\\d)\\-(\\d\\d)\\-(\\d\\d)[Tt ](\\d\\d):(\\d\\d):(\\d\\d)([\\.,](\\d+))?([Zz]|((\\+|\\-)(\\d?\\d):?(\\d\\d)?))?");
+        e = Pattern.compile("^(-)?P(([0-9]*)Y)?(([0-9]*)M)?(([0-9]*)D)?(T(([0-9]*)H)?(([0-9]*)M)?(([0-9.]*)S)?)?$");
+        Pattern.compile("%([A-Fa-f0-9]{2})");
+        f = Pattern.compile("(?:.*\\.)?isml?(?:/(manifest(.*))?)?", 2);
+        h = new String[]{"alb", "sq", "arm", "hy", "baq", "eu", "bur", "my", "tib", "bo", "chi", "zh", "cze", "cs", "dut", "nl", "ger", "de", "gre", "el", "fre", "fr", "geo", "ka", "ice", "is", "mac", "mk", "mao", "mi", "may", "ms", "per", "fa", "rum", "ro", "scc", "hbs-srp", "slo", "sk", "wel", "cy", "id", "ms-ind", "iw", "he", "heb", "he", "ji", "yi", "arb", "ar-arb", "in", "ms-ind", "ind", "ms-ind", "nb", "no-nob", "nob", "no-nob", "nn", "no-nno", "nno", "no-nno", "tw", "ak-twi", "twi", "ak-twi", "bs", "hbs-bos", "bos", "hbs-bos", "hr", "hbs-hrv", "hrv", "hbs-hrv", "sr", "hbs-srp", "srp", "hbs-srp", "cmn", "zh-cmn", "hak", "zh-hak", "nan", "zh-nan", "hsn", "zh-hsn"};
+        i = new String[]{"i-lux", "lb", "i-hak", "zh-hak", "i-navajo", "nv", "no-bok", "no-nob", "no-nyn", "no-nno", "zh-guoyu", "zh-cmn", "zh-hakka", "zh-hak", "zh-min-nan", "zh-nan", "zh-xiang", "zh-hsn"};
+        j = new int[]{0, 79764919, 159529838, 222504665, 319059676, 398814059, 445009330, 507990021, 638119352, 583659535, 797628118, 726387553, 890018660, 835552979, 1015980042, 944750013, 1276238704, 1221641927, 1167319070, 1095957929, 1595256236, 1540665371, 1452775106, 1381403509, 1780037320, 1859660671, 1671105958, 1733955601, 2031960084, 2111593891, 1889500026, 1952343757, -1742489888, -1662866601, -1851683442, -1788833735, -1960329156, -1880695413, -2103051438, -2040207643, -1104454824, -1159051537, -1213636554, -1284997759, -1389417084, -1444007885, -1532160278, -1603531939, -734892656, -789352409, -575645954, -646886583, -952755380, -1007220997, -827056094, -898286187, -231047128, -151282273, -71779514, -8804623, -515967244, -436212925, -390279782, -327299027, 881225847, 809987520, 1023691545, 969234094, 662832811, 591600412, 771767749, 717299826, 311336399, 374308984, 453813921, 533576470, 25881363, 88864420, 134795389, 214552010, 2023205639, 2086057648, 1897238633, 1976864222, 1804852699, 1867694188, 1645340341, 1724971778, 1587496639, 1516133128, 1461550545, 1406951526, 1302016099, 1230646740, 1142491917, 1087903418, -1398421865, -1469785312, -1524105735, -1578704818, -1079922613, -1151291908, -1239184603, -1293773166, -1968362705, -1905510760, -2094067647, -2014441994, -1716953613, -1654112188, -1876203875, -1796572374, -525066777, -462094256, -382327159, -302564546, -206542021, -143559028, -97365931, -17609246, -960696225, -1031934488, -817968335, -872425850, -709327229, -780559564, -600130067, -654598054, 1762451694, 1842216281, 1619975040, 1682949687, 2047383090, 2127137669, 1938468188, 2001449195, 1325665622, 1271206113, 1183200824, 1111960463, 1543535498, 1489069629, 1434599652, 1363369299, 622672798, 568075817, 748617968, 677256519, 907627842, 853037301, 1067152940, 995781531, 51762726, 131386257, 177728840, 240578815, 269590778, 349224269, 429104020, 491947555, -248556018, -168932423, -122852000, -60002089, -500490030, -420856475, -341238852, -278395381, -685261898, -739858943, -559578920, -630940305, -1004286614, -1058877219, -845023740, -916395085, -1119974018, -1174433591, -1262701040, -1333941337, -1371866206, -1426332139, -1481064244, -1552294533, -1690935098, -1611170447, -1833673816, -1770699233, -2009983462, -1930228819, -2119160460, -2056179517, 1569362073, 1498123566, 1409854455, 1355396672, 1317987909, 1246755826, 1192025387, 1137557660, 2072149281, 2135122070, 1912620623, 1992383480, 1753615357, 1816598090, 1627664531, 1707420964, 295390185, 358241886, 404320391, 483945776, 43990325, 106832002, 186451547, 266083308, 932423249, 861060070, 1041341759, 986742920, 613929101, 542559546, 756411363, 701822548, -978770311, -1050133554, -869589737, -924188512, -693284699, -764654318, -550540341, -605129092, -475935807, -413084042, -366743377, -287118056, -257573603, -194731862, -114850189, -35218492, -1984365303, -1921392450, -2143631769, -2063868976, -1698919467, -1635936670, -1824608069, -1744851700, -1347415887, -1418654458, -1506661409, -1561119128, -1129027987, -1200260134, -1254728445, -1309196108};
+        k = new int[]{0, 4129, 8258, 12387, 16516, 20645, 24774, 28903, 33032, 37161, 41290, 45419, 49548, 53677, 57806, 61935};
+        l = new int[]{0, 7, 14, 9, 28, 27, 18, 21, 56, 63, 54, 49, 36, 35, 42, 45, q28.w1, q28.D1, q28.J1, q28.F1, q28.s1, q28.r1, 98, 101, 72, 79, 70, 65, 84, 83, 90, 93, q28.A3, q28.H3, q28.N3, q28.J3, q28.a4, q28.Z3, q28.Q3, q28.T3, q28.s3, q28.z3, q28.r3, q28.m3, q28.Z2, q28.Y2, q28.f3, q28.i3, q28.Z1, q28.g2, q28.n2, q28.i2, q28.V1, q28.U1, q28.N1, q28.Q1, q28.x2, q28.E2, q28.v2, q28.q2, q28.J2, q28.I2, q28.P2, q28.S2, q28.c3, q28.V2, q28.e3, q28.j3, q28.v3, q28.w3, q28.q3, q28.n3, q28.d4, q28.W3, 241, q28.U3, q28.D3, q28.E3, q28.M3, 234, q28.M2, q28.F2, q28.O2, q28.T2, q28.A2, q28.B2, q28.u2, q28.r2, q28.Y1, 136, q28.M1, q28.R1, q28.c2, q28.d2, q28.m2, q28.j2, 39, 32, 41, 46, 59, 60, 53, 50, 31, 24, 17, 22, 3, 4, 13, 10, 87, 80, 89, 94, 75, 76, 69, 66, q28.v1, q28.o1, 97, q28.m1, q28.z1, q28.A1, q28.I1, q28.G1, 137, q28.X1, q28.S1, 128, q28.e2, q28.b2, q28.k2, q28.l2, q28.G2, q28.L2, q28.U2, q28.N2, q28.C2, q28.z2, q28.s2, q28.t2, q28.X3, q28.c4, q28.V3, q28.P3, q28.F3, q28.C3, q28.K3, q28.L3, q28.W2, q28.b3, q28.k3, q28.d3, q28.x3, q28.u3, q28.o3, q28.p3, q28.p1, q28.u1, q28.n1, 96, q28.B1, q28.y1, 123, q28.H1, 81, 86, 95, 88, 77, 74, 67, 68, 25, 30, 23, 16, 5, 2, 11, 12, 33, 38, 47, 40, 61, 58, 51, 52, 78, 73, 64, 71, 82, 85, 92, 91, q28.C1, q28.x1, q28.E1, q28.K1, q28.q1, q28.t1, 100, 99, 62, 57, 48, 55, 34, 37, 44, 43, 6, 1, 8, 15, 26, 29, 20, 19, q28.D2, q28.y2, q28.p2, q28.w2, q28.H2, q28.K2, q28.R2, q28.Q2, q28.f2, q28.a2, q28.h2, q28.o2, q28.T1, q28.W1, q28.P1, q28.O1, q28.y3, q28.t3, q28.l3, 215, q28.X2, q28.a3, q28.h3, 203, q28.G3, q28.B3, q28.I3, 239, q28.Y3, q28.b4, q28.S3, q28.R3};
     }
 
-    public final tfe a(CharSequence charSequence, String str, boolean z) {
-        ArrayList arrayList = this.n;
-        if (!arrayList.isEmpty()) {
-            this.P += an.M(7.0f);
+    public static Point A(Context context) {
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
+        if (display == null) {
+            WindowManager windowManager = (WindowManager) context.getSystemService("window");
+            windowManager.getClass();
+            display = windowManager.getDefaultDisplay();
         }
-        tfe tfeVar = new tfe(charSequence, str, z);
-        arrayList.add(tfeVar);
-        this.P += an.M(14.0f);
-        this.w = Math.max(this.w, tfeVar.a.c);
-        this.x = Math.max(this.x, tfeVar.b.c + (z ? an.M(38.0f) : 0));
-        return tfeVar;
-    }
-
-    public final void b(long j, TLRPC.PeerSettings peerSettings) {
-        TLRPC.User b2;
-        TLRPC.UserFull c2;
-        float f;
-        TL_bots.BotVerification botVerification;
-        this.d = j;
-        this.Q = 0.0f;
-        this.P = 0.0f;
-        this.w = 0.0f;
-        this.x = 0.0f;
-        this.n.clear();
-        int i = (int) (an.q.x * 0.95f);
-        this.P += an.M(14.0f);
-        eod eodVar = new eod(dm3.k(mfe.w0, j), 14.0f, an.o());
-        this.e = eodVar;
-        this.P = eodVar.h() + an.M(3.0f) + this.P;
-        int i2 = this.a;
-        eod eodVar2 = new eod(qo6.M0(b03.r(i2).x(j) ? 2131751724 : 2131751723, null), 14.0f, null);
-        this.f = eodVar2;
-        this.P = eodVar2.h() + an.M(11.0f) + this.P;
-        if (peerSettings != null && peerSettings.phone_country != null) {
-            String M0 = qo6.M0(2131751720, null);
-            String str = peerSettings.phone_country;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            String E0 = qo6.E0(str);
-            if (!TextUtils.isEmpty(E0)) {
-                spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
-            }
-            String i0 = qo6.i0(2131751719, str);
-            if (TextUtils.isEmpty(i0)) {
-                spannableStringBuilder.append((CharSequence) str);
-            } else {
-                spannableStringBuilder.append((CharSequence) i0);
-            }
-            TextPaint textPaint = new TextPaint();
-            textPaint.setTextSize(an.M(12.0f));
-            a(p24.m(spannableStringBuilder, textPaint.getFontMetricsInt(), true, null, 0), M0, false);
-        }
-        if (peerSettings != null && peerSettings.registration_month != null) {
-            String M02 = qo6.M0(2131751718, null);
-            String str2 = peerSettings.registration_month;
-            String[] split = str2.split("\\.");
-            if (split.length == 2) {
-                int parseInt = Integer.parseInt(split[0]);
-                int parseInt2 = Integer.parseInt(split[1]);
-                Calendar calendar = Calendar.getInstance();
-                calendar.set(parseInt2, parseInt - 1, 1, 0, 0, 0);
-                calendar.set(14, 0);
-                str2 = qo6.e0(calendar.getTimeInMillis() / 1000, true);
-            }
-            a(str2, M02, false);
-        }
-        if (j < 0) {
-            b2 = null;
-            c2 = null;
-        } else {
-            b2 = kq7.w1(i2).b2(Long.valueOf(j));
-            c2 = kq7.w1(i2).c2(j);
-        }
-        if (c2 != null || j <= 0) {
-            f = 14.0f;
-        } else {
-            f = 14.0f;
-            kq7.w1(i2).t3(0, kq7.w1(i2).b2(Long.valueOf(j)), true);
-        }
-        if (c2 != null) {
-            op7 R0 = kq7.w1(i2).R0(j);
-            this.O = R0;
-            int max = Math.max(c2.common_chats_count, R0.g);
-            if (max > 0) {
-                this.r = a(qo6.G(max, "Groups", new Object[0]), qo6.M0(2131751725, null), true);
-                int min = Math.min(3, this.O.e.size());
-                af0 af0Var = this.L;
-                af0Var.i(min);
-                for (int i3 = 0; i3 < Math.min(3, this.O.e.size()); i3++) {
-                    af0Var.j(i3, i2, (TLObject) this.O.e.get(i3));
+        if (display.getDisplayId() == 0 && T(context)) {
+            String L = Build.VERSION.SDK_INT < 28 ? L("sys.display-size") : L("vendor.display-size");
+            if (!TextUtils.isEmpty(L)) {
+                try {
+                    String[] split = L.trim().split("x", -1);
+                    if (split.length == 2) {
+                        int parseInt = Integer.parseInt(split[0]);
+                        int parseInt2 = Integer.parseInt(split[1]);
+                        if (parseInt > 0 && parseInt2 > 0) {
+                            return new Point(parseInt, parseInt2);
+                        }
+                    }
+                } catch (NumberFormatException unused) {
                 }
-                af0Var.a(true, true);
-            } else {
-                this.O = null;
-                this.r = null;
+                flf.d("Util", "Invalid display size: " + L);
             }
-        } else {
-            this.O = null;
-            this.r = null;
+            if ("Sony".equals(Build.MANUFACTURER) && Build.MODEL.startsWith("BRAVIA") && context.getPackageManager().hasSystemFeature("com.sony.dtv.hardware.panel.qfhd")) {
+                return new Point(3840, 2160);
+            }
         }
-        this.s = this.w + an.M(7.66f) + this.x;
-        if (b2 == null || b2.verified || zfe.C(b2.id)) {
-            this.h = null;
-            this.P += an.M(f);
-        } else if (b2.bot_verification_icon == 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("i  ");
-            hr2 hr2Var = new hr2(R.drawable.filled_info, 0);
-            hr2Var.L = 0.55f;
-            hr2Var.M = -0.55f;
-            float M = an.M(1.0f);
-            float M2 = an.M(-1.0f);
-            hr2Var.r = M;
-            hr2Var.s = M2;
-            spannableStringBuilder2.setSpan(hr2Var, 0, 1, 33);
-            spannableStringBuilder2.append((CharSequence) qo6.M0(2131751721, null));
-            this.h = new eod(spannableStringBuilder2, 12.0f, null);
-            this.P = this.h.h() + an.M(12.0f) + an.M(15.33f) + this.P;
-        } else if (c2 == null || (botVerification = c2.bot_verification) == null) {
-            this.h = null;
-            this.P += an.M(f);
-        } else {
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("i  ");
-            this.h = new eod(spannableStringBuilder3, 12.0f, null);
-            spannableStringBuilder3.setSpan(new ao(botVerification.icon, this.h.a.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder3.append(vh7.i0(botVerification.description, false));
-            eod eodVar3 = new eod(spannableStringBuilder3, 12.0f, null);
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-            eodVar3.a();
-            eodVar3.l(5);
-            Point point = an.q;
-            eodVar3.o(Math.min(point.x, point.y) * 0.5f);
-            eodVar3.q(this);
-            this.h = eodVar3;
-            this.P = this.h.h() + an.M(12.0f) + an.M(15.33f) + this.P;
-        }
-        float max2 = Math.max(this.Q, this.e.j());
-        this.Q = max2;
-        float max3 = Math.max(max2, this.f.j());
-        this.Q = max3;
-        float max4 = Math.max(max3, this.s);
-        this.Q = max4;
-        this.Q = Math.min(max4 + an.M(32.0f), i);
+        Point point = new Point();
+        Display.Mode mode = display.getMode();
+        point.x = mode.getPhysicalWidth();
+        point.y = mode.getPhysicalHeight();
+        return point;
     }
 
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = e38.G0;
-        int i4 = this.a;
-        if (i == i3) {
-            long longValue = ((Long) objArr[0]).longValue();
-            long j = this.d;
-            if (longValue == j) {
-                b(j, kq7.w1(i4).F1(this.d));
+    public static Looper B() {
+        Looper myLooper = Looper.myLooper();
+        return myLooper != null ? myLooper : Looper.getMainLooper();
+    }
+
+    public static int C(int i2) {
+        if (i2 == 2 || i2 == 4) {
+            return 6005;
+        }
+        if (i2 == 10) {
+            return 6004;
+        }
+        if (i2 == 7) {
+            return 6005;
+        }
+        if (i2 == 8) {
+            return 6003;
+        }
+        switch (i2) {
+            case 15:
+                return 6003;
+            case 16:
+            case 18:
+                return 6005;
+            case 17:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+                return 6004;
+            default:
+                switch (i2) {
+                    case 24:
+                    case 25:
+                    case 26:
+                    case 27:
+                    case 28:
+                        return 6002;
+                    default:
+                        return 6006;
+                }
+        }
+    }
+
+    public static int D(String str) {
+        String[] split;
+        int length;
+        int i2 = 0;
+        if (str == null || (length = (split = str.split("_", -1)).length) < 2) {
+            return 0;
+        }
+        String str2 = split[length - 1];
+        boolean z = length >= 3 && "neg".equals(split[length - 2]);
+        try {
+            str2.getClass();
+            i2 = Integer.parseInt(str2);
+            if (z) {
+                return -i2;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        return i2;
+    }
+
+    public static int E(int i2, ByteOrder byteOrder) {
+        if (i2 == 32) {
+            return byteOrder.equals(ByteOrder.LITTLE_ENDIAN) ? 4 : 1895825408;
+        }
+        if (i2 != 64) {
+            return 0;
+        }
+        return byteOrder.equals(ByteOrder.LITTLE_ENDIAN) ? 1879048192 : 1912602624;
+    }
+
+    public static long F(long j2, float f2) {
+        return f2 == 1.0f ? j2 : Math.round(j2 * f2);
+    }
+
+    public static long G(long j2) {
+        return j2 == -9223372036854775807L ? System.currentTimeMillis() : SystemClock.elapsedRealtime() + j2;
+    }
+
+    public static int H(int i2, ByteOrder byteOrder) {
+        if (i2 == 8) {
+            return 3;
+        }
+        if (i2 == 16) {
+            if (byteOrder.equals(ByteOrder.LITTLE_ENDIAN)) {
+                return 2;
+            }
+            return TLObject.FLAG_28;
+        }
+        if (i2 == 24) {
+            return byteOrder.equals(ByteOrder.LITTLE_ENDIAN) ? 21 : 1342177280;
+        }
+        if (i2 != 32) {
+            return 0;
+        }
+        return byteOrder.equals(ByteOrder.LITTLE_ENDIAN) ? 22 : 1610612736;
+    }
+
+    public static bx4 I(int i2, int i3, int i4) {
+        ax4 ax4Var = new ax4();
+        ax4Var.s = ht7.n("audio/raw");
+        ax4Var.M = i3;
+        ax4Var.O = i4;
+        ax4Var.P = i2;
+        return new bx4(ax4Var);
+    }
+
+    public static long J(long j2, float f2) {
+        return f2 == 1.0f ? j2 : Math.round(j2 / f2);
+    }
+
+    public static String[] K() {
+        Configuration configuration = Resources.getSystem().getConfiguration();
+        String[] split = Build.VERSION.SDK_INT >= 24 ? configuration.getLocales().toLanguageTags().split(",", -1) : new String[]{configuration.locale.toLanguageTag()};
+        for (int i2 = 0; i2 < split.length; i2++) {
+            split[i2] = Y(split[i2]);
+        }
+        return split;
+    }
+
+    public static String L(String str) {
+        try {
+            Class<?> cls = Class.forName("android.os.SystemProperties");
+            return (String) cls.getMethod("get", String.class).invoke(cls, str);
+        } catch (Exception e2) {
+            flf.e("Util", "Failed to read system property ".concat(str), e2);
+            return null;
+        }
+    }
+
+    public static String M(int i2) {
+        switch (i2) {
+            case -2:
+                return "none";
+            case -1:
+                return "unknown";
+            case 0:
+                return "default";
+            case 1:
+                return MediaStreamTrack.AUDIO_TRACK_KIND;
+            case 2:
+                return MediaStreamTrack.VIDEO_TRACK_KIND;
+            case 3:
+                return "text";
+            case 4:
+                return "image";
+            case 5:
+                return "metadata";
+            case 6:
+                return "camera motion";
+            default:
+                return i2 >= 10000 ? jl4.p(i2, "custom (", ")") : "?";
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002e A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean N(zv8 zv8Var) {
+        boolean z = false;
+        if (zv8Var == null) {
+            return false;
+        }
+        int h2 = zv8Var.h();
+        if (h2 != 1 || !zv8Var.m0(2)) {
+            if (h2 == 4 && zv8Var.m0(4)) {
+                zv8Var.E();
+            }
+            if (zv8Var.m0(1)) {
+                return z;
+            }
+            zv8Var.i();
+            return true;
+        }
+        zv8Var.d();
+        z = true;
+        if (zv8Var.m0(1)) {
+        }
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00d4 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int O(Uri uri, String str) {
+        int i2;
+        if (str == null) {
+            String scheme = uri.getScheme();
+            if (scheme == null || (!jyf.a("rtsp", scheme) && !jyf.a("rtspt", scheme))) {
+                String lastPathSegment = uri.getLastPathSegment();
+                if (lastPathSegment != null) {
+                    int lastIndexOf = lastPathSegment.lastIndexOf(46);
+                    if (lastIndexOf >= 0) {
+                        String c2 = jyf.c(lastPathSegment.substring(lastIndexOf + 1));
+                        c2.getClass();
+                        switch (c2) {
+                            case "ism":
+                            case "isml":
+                                i2 = 1;
+                                break;
+                            case "mpd":
+                                i2 = 0;
+                                break;
+                            case "m3u8":
+                                i2 = 2;
+                                break;
+                            default:
+                                i2 = 4;
+                                break;
+                        }
+                        if (i2 != 4) {
+                            return i2;
+                        }
+                    }
+                    String path = uri.getPath();
+                    path.getClass();
+                    Matcher matcher = f.matcher(path);
+                    if (matcher.matches()) {
+                        String group = matcher.group(2);
+                        if (group != null) {
+                            if (!group.contains("format=mpd-time-csf")) {
+                                if (group.contains("format=m3u8-aapl")) {
+                                    return 2;
+                                }
+                            }
+                            return 0;
+                        }
+                        return 1;
+                    }
+                }
+                return 4;
+            }
+            return 3;
+        }
+        switch (str.hashCode()) {
+            case -979127466:
+                if (str.equals("application/x-mpegURL")) {
+                    break;
+                }
+                break;
+            case -156749520:
+                if (str.equals("application/vnd.ms-sstr+xml")) {
+                    break;
+                }
+                break;
+            case 64194685:
+                if (str.equals("application/dash+xml")) {
+                    break;
+                }
+                break;
+            case 1154777587:
+                if (str.equals("application/x-rtsp")) {
+                    break;
+                }
+                break;
+        }
+        /*  JADX ERROR: Method code generation error
+            java.lang.NullPointerException: Switch insn not found in header
+            	at java.base/java.util.Objects.requireNonNull(Objects.java:246)
+            	at jadx.core.codegen.RegionGen.makeSwitch(RegionGen.java:246)
+            	at jadx.core.dex.regions.SwitchRegion.generate(SwitchRegion.java:84)
+            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
+            	at jadx.core.dex.regions.Region.generate(Region.java:35)
+            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
+            	at jadx.core.dex.regions.Region.generate(Region.java:35)
+            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
+            	at jadx.core.dex.regions.Region.generate(Region.java:35)
+            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
+            	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:297)
+            	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:276)
+            	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:406)
+            	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:335)
+            	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$3(ClassGen.java:301)
+            	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+            	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+            	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+            	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+            	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(ReferencePipeline.java:284)
+            	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:571)
+            	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+            	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+            	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+            	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+            	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+            	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:297)
+            	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:286)
+            	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:270)
+            	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:161)
+            	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:103)
+            	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
+            	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
+            	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
+            	at jadx.core.ProcessClass.process(ProcessClass.java:79)
+            	at jadx.core.ProcessClass.generateCode(ProcessClass.java:117)
+            	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:402)
+            	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:390)
+            	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:340)
+            */
+        /*
+            r0 = -1
+            r1 = 3
+            r2 = 4
+            r3 = 1
+            r4 = 2
+            r5 = 0
+            if (r8 != 0) goto L9e
+            java.lang.String r8 = r7.getScheme()
+            if (r8 == 0) goto L1e
+            java.lang.String r6 = "rtsp"
+            boolean r6 = jyf.a(r6, r8)
+            if (r6 != 0) goto Ld1
+            java.lang.String r6 = "rtspt"
+            boolean r8 = jyf.a(r6, r8)
+            if (r8 != 0) goto Ld1
+        L1e:
+            java.lang.String r8 = r7.getLastPathSegment()
+            if (r8 == 0) goto Ld0
+            r6 = 46
+            int r6 = r8.lastIndexOf(r6)
+            if (r6 < 0) goto L74
+            int r6 = r6 + r3
+            java.lang.String r8 = r8.substring(r6)
+            java.lang.String r8 = jyf.c(r8)
+            r8.getClass()
+            int r6 = r8.hashCode()
+            switch(r6) {
+                case 104579: goto L5e;
+                case 108321: goto L54;
+                case 3242057: goto L4a;
+                case 3299913: goto L40;
+                default: goto L3f;
+            }
+        L3f:
+            goto L67
+        L40:
+            java.lang.String r6 = "m3u8"
+            boolean r8 = r8.equals(r6)
+            if (r8 == 0) goto L67
+            r0 = r1
+            goto L67
+        L4a:
+            java.lang.String r1 = "isml"
+            boolean r8 = r8.equals(r1)
+            if (r8 == 0) goto L67
+            r0 = r4
+            goto L67
+        L54:
+            java.lang.String r1 = "mpd"
+            boolean r8 = r8.equals(r1)
+            if (r8 == 0) goto L67
+            r0 = r3
+            goto L67
+        L5e:
+            java.lang.String r1 = "ism"
+            boolean r8 = r8.equals(r1)
+            if (r8 == 0) goto L67
+            r0 = r5
+        L67:
+            switch(r0) {
+                case 0: goto L70;
+                case 1: goto L6e;
+                case 2: goto L70;
+                case 3: goto L6c;
+                default: goto L6a;
+            }
+        L6a:
+            r8 = r2
+            goto L71
+        L6c:
+            r8 = r4
+            goto L71
+        L6e:
+            r8 = r5
+            goto L71
+        L70:
+            r8 = r3
+        L71:
+            if (r8 == r2) goto L74
+            return r8
+        L74:
+            java.lang.String r7 = r7.getPath()
+            r7.getClass()
+            java.util.regex.Pattern r8 = ufe.f
+            java.util.regex.Matcher r7 = r8.matcher(r7)
+            boolean r8 = r7.matches()
+            if (r8 == 0) goto Ld0
+            java.lang.String r7 = r7.group(r4)
+            if (r7 == 0) goto Ld3
+            java.lang.String r8 = "format=mpd-time-csf"
+            boolean r8 = r7.contains(r8)
+            if (r8 != 0) goto Ld2
+            java.lang.String r8 = "format=m3u8-aapl"
+            boolean r7 = r7.contains(r8)
+            if (r7 == 0) goto Ld3
+            goto Ld4
+        L9e:
+            int r7 = r8.hashCode()
+            switch(r7) {
+                case -979127466: goto Lc4;
+                case -156749520: goto Lba;
+                case 64194685: goto Lb0;
+                case 1154777587: goto La6;
+                default: goto La5;
+            }
+        La5:
+            goto Lcd
+        La6:
+            java.lang.String r7 = "application/x-rtsp"
+            boolean r7 = r8.equals(r7)
+            if (r7 == 0) goto Lcd
+            r0 = r1
+            goto Lcd
+        Lb0:
+            java.lang.String r7 = "application/dash+xml"
+            boolean r7 = r8.equals(r7)
+            if (r7 == 0) goto Lcd
+            r0 = r4
+            goto Lcd
+        Lba:
+            java.lang.String r7 = "application/vnd.ms-sstr+xml"
+            boolean r7 = r8.equals(r7)
+            if (r7 == 0) goto Lcd
+            r0 = r3
+            goto Lcd
+        Lc4:
+            java.lang.String r7 = "application/x-mpegURL"
+            boolean r7 = r8.equals(r7)
+            if (r7 == 0) goto Lcd
+            r0 = r5
+        Lcd:
+            switch(r0) {
+                case 0: goto Ld4;
+                case 1: goto Ld3;
+                case 2: goto Ld2;
+                case 3: goto Ld1;
+                default: goto Ld0;
+            }
+        Ld0:
+            return r2
+        Ld1:
+            return r1
+        Ld2:
+            return r5
+        Ld3:
+            return r3
+        Ld4:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ufe.O(android.net.Uri, java.lang.String):int");
+    }
+
+    public static boolean P(int i2) {
+        return i2 == 3 || i2 == 2 || i2 == 268435456 || i2 == 21 || i2 == 1342177280 || i2 == 22 || i2 == 1610612736 || i2 == 4 || i2 == 1895825408 || i2 == 1879048192 || i2 == 1912602624;
+    }
+
+    public static boolean Q(Context context) {
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 29 || context.getApplicationInfo().targetSdkVersion < 29) {
+            return true;
+        }
+        if (i2 == 30) {
+            String str = Build.MODEL;
+            if (jyf.a(str, "moto g(20)") || jyf.a(str, "rmx3231")) {
+                return true;
+            }
+        }
+        return i2 == 34 && jyf.a(Build.MODEL, "sm-x200");
+    }
+
+    public static boolean R(int i2) {
+        return i2 == 10 || i2 == 13;
+    }
+
+    public static boolean S() {
+        String c2 = jyf.c(Build.DEVICE);
+        return c2.contains("emulator") || c2.contains("emu64a") || c2.contains("emu64x") || c2.contains("generic") || c2.contains("vsoc");
+    }
+
+    public static boolean T(Context context) {
+        UiModeManager uiModeManager = (UiModeManager) context.getApplicationContext().getSystemService("uimode");
+        return uiModeManager != null && uiModeManager.getCurrentModeType() == 4;
+    }
+
+    public static String U(Context context, int i2) {
+        InputStream inputStream = null;
+        try {
+            inputStream = context.getResources().openRawResource(i2);
+            return t(f81.b(inputStream));
+        } finally {
+            h(inputStream);
+        }
+    }
+
+    public static boolean V(td8 td8Var, td8 td8Var2, Inflater inflater) {
+        if (td8Var.a() > 0 && td8Var.j() == 120 && td8Var.a() != 0) {
+            if (td8Var2.a.length < td8Var.a()) {
+                td8Var2.c(td8Var.a() << 1);
+            }
+            if (inflater == null) {
+                inflater = new Inflater();
+            }
+            inflater.setInput(td8Var.a, td8Var.b, td8Var.a());
+            int i2 = 0;
+            while (true) {
+                try {
+                    byte[] bArr = td8Var2.a;
+                    i2 += inflater.inflate(bArr, i2, bArr.length - i2);
+                    if (!inflater.finished()) {
+                        if (inflater.needsDictionary() || inflater.needsInput()) {
+                            break;
+                        }
+                        byte[] bArr2 = td8Var2.a;
+                        if (i2 == bArr2.length) {
+                            td8Var2.c(bArr2.length << 1);
+                        }
+                    } else {
+                        td8Var2.M(i2);
+                        inflater.reset();
+                        return true;
+                    }
+                } catch (DataFormatException unused) {
+                } catch (Throwable th) {
+                    inflater.reset();
+                    throw th;
+                }
+            }
+            inflater.reset();
+        }
+        return false;
+    }
+
+    public static void W(int i2, int i3, int i4, ArrayList arrayList) {
+        ArrayDeque arrayDeque = new ArrayDeque();
+        for (int i5 = (i3 - i2) - 1; i5 >= 0; i5--) {
+            arrayDeque.addFirst(arrayList.remove(i2 + i5));
+        }
+        arrayList.addAll(Math.min(i4, arrayList.size()), arrayDeque);
+    }
+
+    public static long X(long j2) {
+        return (j2 == -9223372036854775807L || j2 == Long.MIN_VALUE) ? j2 : j2 * 1000;
+    }
+
+    public static String Y(String str) {
+        if (str == null) {
+            return null;
+        }
+        String replace = str.replace('_', '-');
+        if (!replace.isEmpty() && !replace.equals("und")) {
+            str = replace;
+        }
+        String c2 = jyf.c(str);
+        int i2 = 0;
+        String str2 = c2.split("-", 2)[0];
+        HashMap hashMap = g;
+        if (hashMap == null) {
+            String[] iSOLanguages = Locale.getISOLanguages();
+            int length = iSOLanguages.length;
+            String[] strArr = h;
+            HashMap hashMap2 = new HashMap(length + strArr.length);
+            for (String str3 : iSOLanguages) {
+                try {
+                    String iSO3Language = new Locale(str3).getISO3Language();
+                    if (!TextUtils.isEmpty(iSO3Language)) {
+                        hashMap2.put(iSO3Language, str3);
+                    }
+                } catch (MissingResourceException unused) {
+                }
+            }
+            for (int i3 = 0; i3 < strArr.length; i3 += 2) {
+                hashMap2.put(strArr[i3], strArr[i3 + 1]);
+            }
+            g = hashMap2;
+            hashMap = hashMap2;
+        }
+        String str4 = (String) hashMap.get(str2);
+        if (str4 != null) {
+            c2 = str4.concat(c2.substring(str2.length()));
+            str2 = str4;
+        }
+        if (!"no".equals(str2) && !"i".equals(str2) && !"zh".equals(str2)) {
+            return c2;
+        }
+        while (true) {
+            String[] strArr2 = i;
+            if (i2 >= strArr2.length) {
+                return c2;
+            }
+            if (c2.startsWith(strArr2[i2])) {
+                return strArr2[i2 + 1] + c2.substring(strArr2[i2].length());
+            }
+            i2 += 2;
+        }
+    }
+
+    public static Object[] Z(int i2, Object[] objArr) {
+        v2h.f(i2 <= objArr.length);
+        return Arrays.copyOf(objArr, i2);
+    }
+
+    public static long a(long j2, long j3) {
+        long j4 = j2 + j3;
+        long j5 = (((j3 ^ j2) > 0L ? 1 : ((j3 ^ j2) == 0L ? 0 : -1)) < 0) | ((j2 ^ j4) >= 0) ? j4 : ((j4 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j5 != Long.MIN_VALUE || j4 == Long.MIN_VALUE) && (j5 != Long.MAX_VALUE || j4 == Long.MAX_VALUE)) {
+            return j5;
+        }
+        return Long.MAX_VALUE;
+    }
+
+    public static long a0(String str) {
+        Matcher matcher = d.matcher(str);
+        if (!matcher.matches()) {
+            throw wd8.a("Invalid date/time format: " + str, null);
+        }
+        int i2 = 0;
+        if (matcher.group(9) != null && !matcher.group(9).equalsIgnoreCase("Z")) {
+            int parseInt = Integer.parseInt(matcher.group(12)) * 60;
+            String group = matcher.group(13);
+            i2 = group != null ? Integer.parseInt(group) + parseInt : parseInt;
+            if ("-".equals(matcher.group(11))) {
+                i2 *= -1;
+            }
+        }
+        GregorianCalendar gregorianCalendar = new GregorianCalendar(DesugarTimeZone.getTimeZone("GMT"));
+        gregorianCalendar.clear();
+        gregorianCalendar.set(Integer.parseInt(matcher.group(1)), Integer.parseInt(matcher.group(2)) - 1, Integer.parseInt(matcher.group(3)), Integer.parseInt(matcher.group(4)), Integer.parseInt(matcher.group(5)), Integer.parseInt(matcher.group(6)));
+        if (!TextUtils.isEmpty(matcher.group(8))) {
+            gregorianCalendar.set(14, new BigDecimal("0." + matcher.group(8)).movePointRight(3).intValue());
+        }
+        long timeInMillis = gregorianCalendar.getTimeInMillis();
+        return i2 != 0 ? timeInMillis - (i2 * 60000) : timeInMillis;
+    }
+
+    public static int b(long[] jArr, long j2, boolean z) {
+        int i2;
+        int binarySearch = Arrays.binarySearch(jArr, j2);
+        if (binarySearch < 0) {
+            return ~binarySearch;
+        }
+        while (true) {
+            i2 = binarySearch + 1;
+            if (i2 >= jArr.length || jArr[i2] != j2) {
+                break;
+            }
+            binarySearch = i2;
+        }
+        return z ? binarySearch : i2;
+    }
+
+    public static int b0(long j2, long j3) {
+        long d2 = bzg.d(j2, 100L);
+        return lwg.e((d2 == Long.MAX_VALUE || d2 == Long.MIN_VALUE) ? j2 / (j3 / 100) : d2 / j3);
+    }
+
+    public static int c(re reVar, long j2) {
+        int i2 = reVar.b - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            if (reVar.n0(i4) < j2) {
+                i3 = i4 + 1;
+            } else {
+                i2 = i4 - 1;
+            }
+        }
+        int i5 = i2 + 1;
+        if (i5 < reVar.b && reVar.n0(i5) == j2) {
+            return i5;
+        }
+        if (i2 == -1) {
+            return 0;
+        }
+        return i2;
+    }
+
+    public static void c0(Handler handler, Runnable runnable) {
+        Looper looper = handler.getLooper();
+        if (looper.getThread().isAlive()) {
+            if (looper == Looper.myLooper()) {
+                runnable.run();
+            } else {
+                handler.post(runnable);
+            }
+        }
+    }
+
+    public static int d(List list, Comparable comparable, boolean z) {
+        int i2;
+        int binarySearch = Collections.binarySearch(list, comparable);
+        if (binarySearch < 0) {
+            i2 = -(binarySearch + 2);
+        } else {
+            while (true) {
+                int i3 = binarySearch - 1;
+                if (i3 < 0 || ((Comparable) list.get(i3)).compareTo(comparable) != 0) {
+                    break;
+                }
+                binarySearch = i3;
+            }
+            i2 = binarySearch;
+        }
+        return z ? Math.max(0, i2) : i2;
+    }
+
+    public static void d0(int i2, int i3, ArrayList arrayList) {
+        if (i2 < 0 || i3 > arrayList.size() || i2 > i3) {
+            le8.d();
+        } else if (i2 != i3) {
+            arrayList.subList(i2, i3).clear();
+        }
+    }
+
+    public static int e(int[] iArr, int i2, boolean z, boolean z2) {
+        int i3;
+        int i4;
+        int binarySearch = Arrays.binarySearch(iArr, i2);
+        if (binarySearch < 0) {
+            i4 = -(binarySearch + 2);
+        } else {
+            while (true) {
+                i3 = binarySearch - 1;
+                if (i3 < 0 || iArr[i3] != i2) {
+                    break;
+                }
+                binarySearch = i3;
+            }
+            i4 = z ? binarySearch : i3;
+        }
+        return z2 ? Math.max(0, i4) : i4;
+    }
+
+    public static long e0(int i2, long j2) {
+        return g0(j2, 1000000L, i2, RoundingMode.DOWN);
+    }
+
+    public static int f(long[] jArr, long j2, boolean z) {
+        int i2;
+        int binarySearch = Arrays.binarySearch(jArr, j2);
+        if (binarySearch < 0) {
+            i2 = -(binarySearch + 2);
+        } else {
+            while (true) {
+                int i3 = binarySearch - 1;
+                if (i3 < 0 || jArr[i3] != j2) {
+                    break;
+                }
+                binarySearch = i3;
+            }
+            i2 = binarySearch;
+        }
+        return z ? Math.max(0, i2) : i2;
+    }
+
+    public static void f0(long j2, long[] jArr) {
+        long j3;
+        RoundingMode roundingMode = RoundingMode.DOWN;
+        int i2 = 0;
+        if (j2 >= 1000000) {
+            if (j2 % 1000000 == 0) {
+                long b2 = bzg.b(j2, 1000000L, RoundingMode.UNNECESSARY);
+                while (i2 < jArr.length) {
+                    jArr[i2] = bzg.b(jArr[i2], b2, roundingMode);
+                    i2++;
+                }
                 return;
+            }
+        } else if (1000000 % j2 == 0) {
+            long b3 = bzg.b(1000000L, j2, RoundingMode.UNNECESSARY);
+            while (i2 < jArr.length) {
+                jArr[i2] = bzg.d(jArr[i2], b3);
+                i2++;
             }
             return;
         }
-        if (i == e38.V3 && ((Long) objArr[0]).longValue() == this.d) {
-            op7 R0 = kq7.w1(i4).R0(this.d);
-            this.O = R0;
-            int i5 = R0.g;
-            tfe tfeVar = this.r;
-            if (tfeVar == null || i5 <= 0) {
-                b(this.d, kq7.w1(i4).F1(this.d));
-                requestLayout();
-            } else {
-                tfeVar.b = new eod(qo6.G(i5, "Groups", new Object[0]), 12.0f, an.o());
-                int min = Math.min(3, this.O.e.size());
-                af0 af0Var = this.L;
-                af0Var.i(min);
-                for (int i6 = 0; i6 < Math.min(3, this.O.e.size()); i6++) {
-                    af0Var.j(i6, i4, (TLObject) this.O.e.get(i6));
-                }
-                af0Var.a(true, true);
-            }
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.a;
-        e38.f(i).b(this, e38.G0);
-        e38.f(i).b(this, e38.V3);
-        this.L.e();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        e38.f(i).n(this, e38.G0);
-        e38.f(i).n(this, e38.V3);
-        this.L.f();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        krd krdVar = this.b;
-        int u0 = ord.h1(krdVar) ? ord.u0(ord.za, krdVar) : -1;
-        int i = this.N;
-        Drawable drawable = this.M;
-        if (i != u0) {
-            this.N = u0;
-            drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        }
-        canvas.save();
-        float f2 = 2.0f;
-        float width = getWidth() / 2.0f;
-        float width2 = (getWidth() - this.Q) / 2.0f;
-        float height = (getHeight() - this.P) / 2.0f;
-        float width3 = (getWidth() + this.Q) / 2.0f;
-        float height2 = (getHeight() + this.P) / 2.0f;
-        RectF rectF = this.y;
-        rectF.set(width2, height, width3, height2);
-        float a = this.H.a(0.025f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        int measuredWidth = getMeasuredWidth();
-        int i2 = this.S;
-        float x = getX();
-        float f3 = this.R;
-        gra graVar = this.c;
-        graVar.c(measuredWidth, i2, x, f3);
-        float f4 = 16.0f;
-        float f5 = 1.0f;
-        canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), graVar.b(1.0f, 1));
-        float f6 = 0.0f;
-        canvas.translate(0.0f, (getHeight() - this.P) / 2.0f);
-        float x2 = xr1.x(getHeight(), this.P, 2.0f, 0.0f);
-        float f7 = 14.0f;
-        canvas.translate(0.0f, an.M(14.0f));
-        float M = x2 + an.M(14.0f);
-        eod eodVar = this.e;
-        eodVar.p = this.Q - an.M(32.0f);
-        eodVar.c(width - (this.e.j() / 2.0f), this.e.h() / 2.0f, 1.0f, u0, canvas);
-        canvas.translate(0.0f, this.e.h() + an.M(3.0f));
-        float h = this.e.h() + an.M(3.0f) + M;
-        eod eodVar2 = this.f;
-        eodVar2.p = this.Q - an.M(32.0f);
-        eodVar2.c(width - (this.f.j() / 2.0f), this.f.h() / 2.0f, 0.7f, u0, canvas);
-        canvas.translate(0.0f, this.f.h() + an.M(11.0f));
-        float h2 = this.f.h() + an.M(11.0f) + h;
         int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            if (i3 > 0) {
-                canvas.translate(f6, an.M(7.0f));
-                h2 += an.M(7.0f);
-            }
-            canvas.save();
-            tfe tfeVar = (tfe) arrayList.get(i3);
-            float f8 = f2;
-            float M2 = (width - (this.Q / f2)) + an.M(f4) + this.w;
-            float f9 = h2;
-            eod eodVar3 = tfeVar.a;
-            float f10 = f7;
-            boolean z = tfeVar.c;
-            float f11 = f4;
-            RectF rectF2 = tfeVar.d;
-            float f12 = f5;
-            float f13 = M2 - eodVar3.c;
-            float M3 = (width - (this.Q / f8)) + an.M(f11) + this.w + an.M(7.66f);
-            eodVar3.p = (M3 - f13) - an.M(7.66f);
-            int i4 = i3;
-            eodVar3.c(f13, eodVar3.h() / f8, 0.7f, u0, canvas);
-            float M4 = (width - (this.Q / f8)) + an.M(f11) + this.w + an.M(7.66f);
-            float M5 = (width - (this.Q / f8)) + an.M(f11) + this.w + an.M(7.66f) + tfeVar.b.c;
-            af0 af0Var = this.L;
-            rectF2.set(M4, f9, M5 + (z ? af0Var.A + (drawable.getIntrinsicWidth() * 0.8f) + an.M(5.0f) : 0.0f), tfeVar.b.h() + f9);
-            if (this.r == tfeVar) {
-                RectF rectF3 = this.I;
-                rectF3.set(rectF2);
-                rectF3.inset(-an.M(4.0f), -an.M(f8));
-                float a2 = this.K.a(0.025f);
-                f = 4.0f;
-                canvas.scale(a2, a2, rectF3.centerX(), tfeVar.b.h() / f8);
-                e4a e4aVar = this.J;
-                if (e4aVar != null) {
-                    e4aVar.setBounds((int) rectF3.left, (int) (rectF3.top - f9), (int) rectF3.right, (int) (rectF3.bottom - f9));
-                    e4aVar.draw(canvas);
-                }
-            } else {
-                f = 4.0f;
-            }
-            eod eodVar4 = tfeVar.b;
-            eodVar4.p = (((this.Q / f8) + width) - an.M(8.0f)) - M3;
-            eodVar4.c(M3, tfeVar.b.h() / f8, 1.0f, u0, canvas);
-            if (z) {
-                canvas.save();
-                canvas.translate((width - (this.Q / f8)) + an.M(f11) + this.w + an.M(7.66f) + tfeVar.b.c + an.M(f), an.M(f12));
-                af0Var.g(canvas);
-                canvas.translate(af0Var.A + an.M(f12), an.M(13.0f) / f8);
-                drawable.setBounds(0, (int) (((-drawable.getIntrinsicHeight()) * 0.8f) / f8), (int) (drawable.getIntrinsicWidth() * 0.8f), (int) ((drawable.getIntrinsicHeight() * 0.8f) / f8));
-                drawable.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
-            canvas.translate(0.0f, an.M(f10));
-            h2 = an.M(f10) + f9;
-            i3 = i4 + 1;
-            f2 = f8;
-            f7 = f10;
-            f4 = f11;
-            f5 = f12;
-            f6 = 0.0f;
-        }
-        float f14 = f2;
-        if (this.h != null) {
-            canvas.translate(0.0f, an.M(12.0f));
-            eod eodVar5 = this.h;
-            if (eodVar5.f > 1) {
-                eodVar5.c(width - (eodVar5.j() / f14), 0.0f, 0.7f, u0, canvas);
-            } else {
-                eodVar5.p = this.Q - an.M(32.0f);
-                eodVar5.c(width - (this.h.j() / f14), this.h.h() / f14, 0.7f, u0, canvas);
-            }
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), qz6.d(16.0f, (int) this.P, 0));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        kt1 kt1Var;
-        boolean z = this.r != null && this.I.contains(motionEvent.getX(), motionEvent.getY());
-        boolean z2 = !z && this.y.contains(motionEvent.getX(), motionEvent.getY());
-        int action = motionEvent.getAction();
-        e4a e4aVar = this.J;
-        p71 p71Var = this.K;
-        p71 p71Var2 = this.H;
-        if (action == 0) {
-            p71Var2.c(z2);
-            p71Var.c(z);
-            e4aVar.setState(z ? new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled} : new int[0]);
-        } else if (motionEvent.getAction() == 1) {
-            if (p71Var2.i) {
-                e T = LaunchActivity.T();
-                if ((T instanceof rx1) && (kt1Var = ((rx1) T).t1) != null) {
-                    kt1Var.e(true, false);
-                }
-            } else if (p71Var.i) {
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    Bundle bundle = new Bundle();
-                    long j = this.d;
-                    if (j >= 0) {
-                        bundle.putLong("user_id", j);
-                    } else {
-                        bundle.putLong("chat_id", -j);
+        while (i3 < jArr.length) {
+            long j4 = jArr[i3];
+            if (j4 != 0) {
+                if (j2 >= j4) {
+                    if (j2 % j4 == 0) {
+                        jArr[i3] = bzg.b(1000000L, bzg.b(j2, j4, RoundingMode.UNNECESSARY), roundingMode);
                     }
-                    bundle.putBoolean("open_common", true);
-                    T2.presentFragment(new ProfileActivity(bundle, null));
+                    j3 = j2;
+                    jArr[i3] = h0(j4, 1000000L, j3, roundingMode);
+                } else {
+                    if (j4 % j2 == 0) {
+                        jArr[i3] = bzg.d(1000000L, bzg.b(j4, j2, RoundingMode.UNNECESSARY));
+                    }
+                    j3 = j2;
+                    jArr[i3] = h0(j4, 1000000L, j3, roundingMode);
                 }
-                invalidate();
+                i3++;
+                j2 = j3;
             }
-            p71Var.c(false);
-            p71Var2.c(false);
-            e4aVar.setState(new int[0]);
-        } else if (motionEvent.getAction() == 3) {
-            p71Var.c(false);
-            p71Var2.c(false);
-            e4aVar.setState(new int[0]);
+            j3 = j2;
+            i3++;
+            j2 = j3;
         }
-        return p71Var.i || p71Var2.i;
     }
 
-    public void setAnimating(boolean z) {
-        this.T = z;
+    public static int g(int i2, int i3) {
+        return ((i2 + i3) - 1) / i3;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.J || super.verifyDrawable(drawable);
+    public static long g0(long j2, long j3, long j4, RoundingMode roundingMode) {
+        if (j2 == 0 || j3 == 0) {
+            return 0L;
+        }
+        if (j4 >= j3) {
+            if (j4 % j3 == 0) {
+                return bzg.b(j2, bzg.b(j4, j3, RoundingMode.UNNECESSARY), roundingMode);
+            }
+        } else if (j3 % j4 == 0) {
+            return bzg.d(j2, bzg.b(j3, j4, RoundingMode.UNNECESSARY));
+        }
+        if (j4 >= j2) {
+            if (j4 % j2 == 0) {
+                return bzg.b(j3, bzg.b(j4, j2, RoundingMode.UNNECESSARY), roundingMode);
+            }
+        } else if (j2 % j4 == 0) {
+            return bzg.d(j3, bzg.b(j2, j4, RoundingMode.UNNECESSARY));
+        }
+        return h0(j2, j3, j4, roundingMode);
+    }
+
+    public static void h(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
+        }
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0090, code lost:
+    
+        if (java.lang.Math.abs(r9 - r2) == 0.5d) goto L51;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00eb  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00f6  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00ed  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static long h0(long j2, long j3, long j4, RoundingMode roundingMode) {
+        double d2;
+        long j5;
+        long d3 = bzg.d(j2, j3);
+        if (d3 != Long.MAX_VALUE && d3 != Long.MIN_VALUE) {
+            return bzg.b(d3, j4, roundingMode);
+        }
+        long c2 = bzg.c(Math.abs(j3), Math.abs(j4));
+        RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+        long b2 = bzg.b(j3, c2, roundingMode2);
+        long b3 = bzg.b(j4, c2, roundingMode2);
+        long c3 = bzg.c(Math.abs(j2), Math.abs(b3));
+        long b4 = bzg.b(j2, c3, roundingMode2);
+        long b5 = bzg.b(b3, c3, roundingMode2);
+        long d4 = bzg.d(b4, b2);
+        if (d4 != Long.MAX_VALUE && d4 != Long.MIN_VALUE) {
+            return bzg.b(d4, b5, roundingMode);
+        }
+        double d5 = b4 * (b2 / b5);
+        if (d5 > 9.223372036854776E18d) {
+            return Long.MAX_VALUE;
+        }
+        if (d5 < -9.223372036854776E18d) {
+            return Long.MIN_VALUE;
+        }
+        if (!zpg.b(d5)) {
+            throw new ArithmeticException("input is infinite or NaN");
+        }
+        switch (kw3.a[roundingMode.ordinal()]) {
+            case 1:
+                hzg.b(ypg.a(d5));
+                d2 = d5;
+                if (!((-9.223372036854776E18d) - d2 >= 1.0d) || !(d2 < 9.223372036854776E18d)) {
+                    return (long) d2;
+                }
+                throw new ArithmeticException("rounded value is out of range for input " + d5 + " and rounding mode " + roundingMode);
+            case 2:
+                if (d5 < 0.0d && !ypg.a(d5)) {
+                    j5 = ((long) d5) - 1;
+                    d2 = j5;
+                    if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                    }
+                }
+                d2 = d5;
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 3:
+                if (d5 > 0.0d && !ypg.a(d5)) {
+                    j5 = ((long) d5) + 1;
+                    d2 = j5;
+                    if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                    }
+                }
+                d2 = d5;
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 4:
+                d2 = d5;
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 5:
+                if (!ypg.a(d5)) {
+                    d2 = ((long) d5) + (d5 > 0.0d ? 1 : -1);
+                    if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                    }
+                }
+                d2 = d5;
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 6:
+                d2 = Math.rint(d5);
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 7:
+                d2 = Math.rint(d5);
+                if (Math.abs(d5 - d2) == 0.5d) {
+                    d2 = Math.copySign(0.5d, d5) + d5;
+                }
+                if (!(((-9.223372036854776E18d) - d2 >= 1.0d) & (d2 < 9.223372036854776E18d))) {
+                }
+                break;
+            case 8:
+                d2 = Math.rint(d5);
+                break;
+            default:
+                we5.i();
+                return 0L;
+        }
+    }
+
+    public static float i(float f2, float f3, float f4) {
+        return Math.max(f3, Math.min(f2, f4));
+    }
+
+    public static boolean i0(zv8 zv8Var, boolean z) {
+        return zv8Var == null || !zv8Var.s() || zv8Var.h() == 1 || zv8Var.h() == 4 || !(!z || zv8Var.v0() == 0 || zv8Var.v0() == 4);
+    }
+
+    public static int j(int i2, int i3, int i4) {
+        return Math.max(i3, Math.min(i2, i4));
+    }
+
+    public static String[] j0(String str) {
+        return TextUtils.isEmpty(str) ? new String[0] : str.trim().split("(\\s*,\\s*)", -1);
+    }
+
+    public static long k(long j2, long j3, long j4) {
+        return Math.max(j3, Math.min(j2, j4));
+    }
+
+    public static byte[] k0(int... iArr) {
+        byte[] bArr = new byte[iArr.length << 2];
+        int i2 = 0;
+        for (int i3 : iArr) {
+            bArr[i2] = (byte) (i3 >> 24);
+            bArr[i2 + 1] = (byte) (i3 >> 16);
+            int i4 = i2 + 3;
+            bArr[i2 + 2] = (byte) (i3 >> 8);
+            i2 += 4;
+            bArr[i4] = (byte) i3;
+        }
+        return bArr;
+    }
+
+    public static boolean l(SparseArray sparseArray, int i2) {
+        return sparseArray.indexOfKey(i2) >= 0;
+    }
+
+    public static String l0(byte[] bArr) {
+        boolean z;
+        int length = bArr.length;
+        mi0 mi0Var = oi0.d;
+        oi0 oi0Var = mi0Var.c;
+        if (oi0Var == null) {
+            li0 li0Var = mi0Var.a;
+            char[] cArr = li0Var.b;
+            int length2 = cArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length2) {
+                    break;
+                }
+                if (jyf.b(cArr[i2])) {
+                    int length3 = cArr.length;
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= length3) {
+                            z = false;
+                            break;
+                        }
+                        char c2 = cArr[i3];
+                        if (c2 >= 'a' && c2 <= 'z') {
+                            z = true;
+                            break;
+                        }
+                        i3++;
+                    }
+                    v2h.p("Cannot call lowerCase() on a mixed-case alphabet", !z);
+                    char[] cArr2 = new char[cArr.length];
+                    for (int i4 = 0; i4 < cArr.length; i4++) {
+                        char c3 = cArr[i4];
+                        if (jyf.b(c3)) {
+                            c3 = (char) (c3 ^ ' ');
+                        }
+                        cArr2[i4] = c3;
+                    }
+                    li0 li0Var2 = new li0(w50.k(new StringBuilder(), li0Var.a, ".lowerCase()"), cArr2);
+                    if (li0Var.h) {
+                        byte[] bArr2 = li0Var2.g;
+                        if (!li0Var2.h) {
+                            byte[] copyOf = Arrays.copyOf(bArr2, bArr2.length);
+                            for (int i5 = 65; i5 <= 90; i5++) {
+                                int i6 = i5 | 32;
+                                byte b2 = bArr2[i5];
+                                byte b3 = bArr2[i6];
+                                if (b2 == -1) {
+                                    copyOf[i5] = b3;
+                                } else {
+                                    char c4 = (char) i5;
+                                    char c5 = (char) i6;
+                                    if (!(b3 == -1)) {
+                                        ujd.b(t5h.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                        return null;
+                                    }
+                                    copyOf[i6] = b2;
+                                }
+                            }
+                            li0Var = new li0(w50.k(new StringBuilder(), li0Var2.a, ".ignoreCase()"), li0Var2.b, copyOf, true);
+                        }
+                    }
+                    li0Var = li0Var2;
+                } else {
+                    i2++;
+                }
+            }
+            oi0Var = li0Var == mi0Var.a ? mi0Var : new mi0(li0Var);
+            mi0Var.c = oi0Var;
+        }
+        v2h.n(0, length, bArr.length);
+        li0 li0Var3 = oi0Var.a;
+        int i7 = li0Var3.e;
+        int i8 = li0Var3.f;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        StringBuilder sb = new StringBuilder(fwg.b(length, i8) * i7);
+        try {
+            oi0Var.b(sb, bArr, length);
+            return sb.toString();
+        } catch (IOException e2) {
+            ns7.j(e2);
+            return null;
+        }
+    }
+
+    public static boolean m(Object[] objArr, Object obj) {
+        for (Object obj2 : objArr) {
+            if (Objects.equals(obj2, obj)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static wsa m0(vk6 vk6Var, nz nzVar) {
+        wsa wsaVar = new wsa();
+        hfe hfeVar = new hfe((Object) wsaVar, (Object) vk6Var, (byte) 1);
+        bv3 bv3Var = bv3.a;
+        wsaVar.b(hfeVar, bv3Var);
+        vk6Var.b(new znb(vk6Var, wsaVar, nzVar, (byte) 23), bv3Var);
+        return wsaVar;
+    }
+
+    public static boolean n(SparseArray sparseArray, SparseArray sparseArray2) {
+        if (sparseArray == null) {
+            return sparseArray2 == null;
+        }
+        if (sparseArray2 == null) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            return sparseArray.contentEquals(sparseArray2);
+        }
+        int size = sparseArray.size();
+        if (size != sparseArray2.size()) {
+            return false;
+        }
+        for (int i2 = 0; i2 < size; i2++) {
+            if (!Objects.equals(sparseArray.valueAt(i2), sparseArray2.get(sparseArray.keyAt(i2)))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static long n0(long j2) {
+        return (j2 == -9223372036854775807L || j2 == Long.MIN_VALUE) ? j2 : j2 / 1000;
+    }
+
+    public static int o(SparseArray sparseArray) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return sparseArray.contentHashCode();
+        }
+        int i2 = 17;
+        for (int i3 = 0; i3 < sparseArray.size(); i3++) {
+            i2 = Objects.hashCode(sparseArray.valueAt(i3)) + ((sparseArray.keyAt(i3) + (i2 * 31)) * 31);
+        }
+        return i2;
+    }
+
+    public static Bundle p(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        ClassLoader classLoader = ufe.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        try {
+            bundle.isEmpty();
+            return bundle;
+        } catch (RuntimeException e2) {
+            flf.e("Util", "Ignoring invalid bundle", e2);
+            return null;
+        }
+    }
+
+    public static int q(int i2, int i3, int i4, byte[] bArr) {
+        while (i2 < i3) {
+            i4 = j[((i4 >>> 24) ^ (bArr[i2] & 255)) & q28.d4] ^ (i4 << 8);
+            i2++;
+        }
+        return i4;
+    }
+
+    public static Handler r(Handler.Callback callback) {
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        return new Handler(myLooper, callback);
+    }
+
+    public static long s(int i2, long j2) {
+        return g0(j2, i2, 1000000L, RoundingMode.UP);
+    }
+
+    public static String t(byte[] bArr) {
+        return new String(bArr, StandardCharsets.UTF_8);
+    }
+
+    public static int u(int i2) {
+        switch (i2) {
+            case 2:
+            case 3:
+                return 3;
+            case 4:
+            case 5:
+            case 6:
+                return 21;
+            case 7:
+            case 8:
+                return 23;
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+                return 28;
+            case 13:
+            case 19:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            default:
+                return ConnectionsManager.DEFAULT_DATACENTER_ID;
+            case 14:
+                return 25;
+            case 20:
+                return 30;
+            case 21:
+            case 22:
+                return 31;
+            case q28.S /* 30 */:
+            case 31:
+                return 34;
+        }
+    }
+
+    public static int v(int i2) {
+        if (i2 == 10) {
+            return Build.VERSION.SDK_INT >= 32 ? 737532 : 6396;
+        }
+        if (i2 == 16) {
+            return Build.VERSION.SDK_INT >= 32 ? 205215996 : 0;
+        }
+        if (i2 == 24) {
+            return Build.VERSION.SDK_INT >= 32 ? 67108860 : 0;
+        }
+        switch (i2) {
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+            case 7:
+                break;
+            case 8:
+                break;
+            default:
+                switch (i2) {
+                    case 13:
+                        if (Build.VERSION.SDK_INT >= 32) {
+                        }
+                        break;
+                    case 14:
+                        if (Build.VERSION.SDK_INT >= 32) {
+                        }
+                        break;
+                }
+        }
+        return 0;
+    }
+
+    public static int w(int i2) {
+        if (i2 != 2) {
+            if (i2 == 3) {
+                return 1;
+            }
+            if (i2 != 4) {
+                if (i2 != 21) {
+                    if (i2 != 22) {
+                        if (i2 != 268435456) {
+                            if (i2 != 1342177280) {
+                                if (i2 != 1610612736) {
+                                    if (i2 == 1879048192) {
+                                        return 8;
+                                    }
+                                    if (i2 != 1895825408) {
+                                        if (i2 == 1912602624) {
+                                            return 8;
+                                        }
+                                        le8.d();
+                                        return 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                return 3;
+            }
+            return 4;
+        }
+        return 2;
+    }
+
+    public static int x(int i2, String str) {
+        int i3 = 0;
+        for (String str2 : j0(str)) {
+            if (i2 == ht7.h(ht7.d(str2))) {
+                i3++;
+            }
+        }
+        return i3;
+    }
+
+    public static String y(int i2, String str) {
+        String[] j0 = j0(str);
+        if (j0.length == 0) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : j0) {
+            if (i2 == ht7.h(ht7.d(str2))) {
+                if (sb.length() > 0) {
+                    sb.append(",");
+                }
+                sb.append(str2);
+            }
+        }
+        if (sb.length() > 0) {
+            return sb.toString();
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x004a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static kq2 z(String str, String str2, String str3) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if (str == null || !ht7.j(str, str2)) {
+            return null;
+        }
+        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
+            i2 = 1;
+        } else {
+            if (str3 != null) {
+                i2 = 2;
+                if (!str3.equals("db1p")) {
+                    if (str3.startsWith("db4")) {
+                        i3 = 7;
+                        i4 = 2;
+                        i5 = 6;
+                        if (i5 == -1) {
+                            return null;
+                        }
+                        return new kq2(i5, i4, i3, null, -1, -1);
+                    }
+                }
+            }
+            i5 = -1;
+            i4 = -1;
+            i3 = -1;
+            if (i5 == -1) {
+            }
+        }
+        i4 = i2;
+        i5 = 6;
+        i3 = 6;
+        if (i5 == -1) {
+        }
     }
 }

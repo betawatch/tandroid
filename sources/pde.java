@@ -1,51 +1,49 @@
 // default package
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pde {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+public final class pde implements z13 {
+    public final pde a;
+    public final kd3 b;
 
-    public pde(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.c = optString;
-        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
-        if (TextUtils.isEmpty(optString)) {
-            po6.j("Product type cannot be empty.");
-            throw null;
-        }
-        jSONObject.optString("serializedDocid");
+    public pde(pde pdeVar, kd3 kd3Var) {
+        this.a = pdeVar;
+        this.b = kd3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(kd3 kd3Var) {
+        if (this.b == kd3Var) {
+            ujd.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+            return;
         }
-        if (obj instanceof pde) {
-            return TextUtils.equals(this.a, ((pde) obj).a);
+        pde pdeVar = this.a;
+        if (pdeVar != null) {
+            pdeVar.a(kd3Var);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // b23
+    public final Object fold(Object obj, j15 j15Var) {
+        return j15Var.invoke(obj, this);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return ayb.j(sb, this.d, "}");
+    @Override // b23
+    public final z13 get(a23 a23Var) {
+        return wkg.a(this, a23Var);
+    }
+
+    @Override // z13
+    public final a23 getKey() {
+        return m9h.e;
+    }
+
+    @Override // b23
+    public final b23 minusKey(a23 a23Var) {
+        return wkg.b(this, a23Var);
+    }
+
+    @Override // b23
+    public final b23 plus(b23 b23Var) {
+        return wkg.c(this, b23Var);
     }
 }

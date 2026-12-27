@@ -1,41 +1,41 @@
 // default package
 
+import android.graphics.SurfaceTexture;
 import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class md1 implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class md1 implements SurfaceTexture.OnFrameAvailableListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView.CameraGLThread b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ md1(CameraView.CameraGLThread cameraGLThread, byte b) {
+    public /* synthetic */ md1(Object obj, byte b) {
         this.a = b;
-        this.b = cameraGLThread;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
         byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                cameraGLThread.lambda$onDraw$4();
-                break;
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
+                return;
             case 1:
-                cameraGLThread.lambda$onDraw$5();
-                break;
+                ((co4) obj).b(false, true, true);
+                return;
             case 2:
-                cameraGLThread.lambda$new$0();
-                break;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                break;
-            case 4:
-                cameraGLThread.lambda$new$2();
-                break;
+                i6a i6aVar = (i6a) obj;
+                synchronized (i6aVar.c) {
+                    i6aVar.n = true;
+                    i6aVar.c.notifyAll();
+                }
+                return;
             default:
-                cameraGLThread.lambda$new$3();
-                break;
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                return;
         }
     }
 }

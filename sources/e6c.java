@@ -1,29 +1,33 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class e6c extends c6c {
-    public String data;
-    public String title;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public enum e6c implements TLEnum {
+    a(-1376497949),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(-1685456582),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(-170010905),
+    b(-606798099),
+    c(177124030),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(-1041980751),
+    d(-1631091139),
+    e(777640226),
+    f(1490799288),
+    h(505595789);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "notificationSoundLocal";
+    private final int constructor;
+
+    e6c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2096391452);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.data);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

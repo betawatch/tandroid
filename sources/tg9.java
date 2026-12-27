@@ -1,50 +1,46 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class tg9 implements a38 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final ee5 d;
-    public boolean e;
-    public boolean f;
+public final class tg9 {
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public tf9 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public pn c;
+    public pn d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
     public boolean h;
-
-    public tg9(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, ee5 ee5Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = ee5Var;
-        e38.f(i).a(this, e38.a2);
-        hk4.I(i);
-        if (!hk4.M(document, null, true, true).exists()) {
-            hk4.I(i).a0(document, tL_starGiftUnique, 3, 1);
-        }
-        a();
-    }
-
-    public final void a() {
-        if (this.e || this.f) {
-            return;
-        }
-        hk4.I(this.a);
-        if (hk4.M(this.b, null, true, true).exists()) {
-            this.f = true;
-            e38.f(this.a).n(this, e38.a2);
-            hk4.I(this.a);
-            Utilities.e.b(new g49(this, hk4.M(this.b, null, true, true), (byte) 28));
-        }
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.a2) {
-            a();
-        }
-    }
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

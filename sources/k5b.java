@@ -1,167 +1,317 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.SparseArray;
-import android.view.Surface;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class k5b implements tke {
-    public final Context a;
-    public final hke b;
-    public final lq2 c;
-    public final ske d;
-    public final Executor e;
-    public final boolean f;
-    public jke g;
-    public yzb h;
-    public t06 i;
-    public boolean j;
-    public volatile boolean k;
-    public int l;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public class k5b extends View {
+    public final hp H;
+    private final Path I;
+    private final Path J;
+    private final Path K;
+    private final Path L;
+    private final Path M;
+    public final go N;
+    public final go O;
+    public float P;
+    public long Q;
+    public float R;
+    public int S;
+    public int T;
+    public final TextPaint U;
+    public int V;
+    public final byte a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final go f;
+    public ege h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final hp y;
 
-    public k5b(Context context, hke hkeVar, lq2 lq2Var, ske skeVar, Executor executor, boolean z) {
-        this.a = context;
-        this.b = hkeVar;
-        this.c = lq2Var;
-        this.d = skeVar;
-        this.e = executor;
-        vv4 vv4Var = t06.b;
-        this.i = tq9.e;
-        this.f = z;
-        this.l = -1;
-    }
-
-    @Override // tke
-    public final void d() {
-        jke jkeVar = this.g;
-        jkeVar.getClass();
-        rj3 rj3Var = (rj3) jkeVar;
-        ks9 ks9Var = rj3Var.v;
-        if (ks9Var == null) {
-            y5f.c("Replaying when enableReplayableCache is set to false");
+    /* JADX WARN: Multi-variable type inference failed */
+    public k5b(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        c93 c93Var = c93.h;
+        this.f = new go(this, 0L, 320L, c93Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        hp hpVar = new hp(false, true, true);
+        this.y = hpVar;
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new Path();
+        this.L = new Path();
+        this.M = new Path();
+        this.N = new go(this, 0L, 350L, c93Var);
+        this.O = new go(this, 0L, 350L, c93Var);
+        this.U = new TextPaint(1);
+        this.a = i;
+        hpVar.x(an.o());
+        hpVar.n(0.3f, 40L, c93Var);
+        hpVar.setCallback(this);
+        hpVar.u(-1);
+        Point point = an.q;
+        hpVar.N = point.x;
+        if (i == 0) {
+            hpVar.w(an.M(15.0f));
+            this.H = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
         } else {
-            if (ks9Var.j == 0) {
-                return;
+            hpVar.w(an.M(14.0f));
+            hpVar.b = 5;
+            hp hpVar2 = new hp(false, true, true);
+            this.H = hpVar2;
+            hpVar2.N = point.x;
+            hpVar2.w(an.M(14.0f));
+            hpVar2.x(an.o());
+            hpVar2.n(0.3f, 40L, c93Var);
+            hpVar2.setCallback(this);
+            hpVar2.u(-1);
+            if (i == 1) {
+                hpVar2.t(oo6.M0(2131750609, null), true, true);
+            } else if (i == 2) {
+                hpVar2.t(oo6.M0(2131750610, null), true, true);
+            } else if (i == 3) {
+                hpVar2.t(oo6.M0(2131742300, null), true, true);
             }
-            rj3Var.g.f(new kj3(rj3Var, (byte) 0), true);
+        }
+        hpVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
+    }
+
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
+    }
+
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
+    }
+
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.f(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        String str = Math.round(100.0f * f) + "%";
+        hp hpVar = this.y;
+        if (!TextUtils.equals(hpVar.i, str)) {
+            hpVar.a();
+            hpVar.n(0.3f, this.e ? 320L : 40L, c93.h);
+            hpVar.t(str, true, true);
+        }
+        if (this.a == 1) {
+            this.n.setColor(ft4.f(f));
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, this.S, this.T);
+        this.I.rewind();
+        Path path = this.I;
+        float f = this.R;
+        path.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.I);
+        float f2 = this.e ? this.f.f(false, this.d) : this.d;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.S, this.T, q28.d4, 31);
+        byte b = this.a;
+        hp hpVar = this.y;
+        if (b == 0) {
+            hpVar.setBounds(an.M(42.0f), -an.M(1.0f), this.S, this.T - an.M(1.0f));
+            hpVar.draw(canvas);
+            canvas.drawPath(this.J, this.r);
+            canvas.drawPath(this.K, this.s);
+            float f3 = this.c;
+            float f4 = this.b;
+            float f5 = f3 - f4;
+            double d = f5 != 0.0f ? (f5 * this.d) + f4 : 0.0f;
+            float e = this.N.e(d > 0.25d);
+            canvas.save();
+            canvas.translate((1.0f - e) * (-an.O(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawPath(this.L, paint);
+            canvas.restore();
+            float e2 = this.O.e(d > 0.5d);
+            canvas.save();
+            canvas.translate((1.0f - e2) * (-an.O(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawPath(this.M, paint2);
+            canvas.restore();
+        } else {
+            int M = an.M(12.33f);
+            int i = -an.M(1.0f);
+            int c = (this.S - ((int) hpVar.c())) - an.M(6.0f);
+            int M2 = this.T - an.M(1.0f);
+            hp hpVar2 = this.H;
+            hpVar2.setBounds(M, i, c, M2);
+            hpVar2.draw(canvas);
+            hpVar.setBounds(this.S - an.M(111.0f), -an.M(1.0f), this.S - an.M(11.0f), this.T - an.M(1.0f));
+            hpVar.draw(canvas);
+        }
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.S * f2, this.T, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float i;
+        boolean z = false;
+        if (this.S <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.Q = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f = this.c;
+            float f2 = this.b;
+            float z2 = f - f2 != 0.0f ? jl4.z(f, f2, this.d, f2) : 0.0f;
+            if (motionEvent.getAction() != 1 || System.currentTimeMillis() - this.Q >= ViewConfiguration.getTapTimeout()) {
+                i = Utilities.i(((x - this.P) / this.S) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            } else {
+                this.f.f(true, this.d);
+                i = x / this.S;
+                this.d = i;
+                this.e = true;
+            }
+            float f3 = this.c;
+            float f4 = this.b;
+            float z3 = f3 - f4 != 0.0f ? jl4.z(f3, f4, i, f4) : 0.0f;
+            if (z) {
+                if ((z3 <= f4 && z2 > z3) || (z3 >= f3 && z2 < z3)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
+                    }
+                } else if (Math.floor(z2 * 5.0f) != Math.floor(5.0f * z3)) {
+                    an.c4(this);
+                }
+            }
+            d(z3);
+            ege egeVar = this.h;
+            if (egeVar != null) {
+                egeVar.a(Float.valueOf(z3));
+            }
+        }
+        this.P = x;
+        return true;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        this.R = an.M(12.0f);
+        float M2 = an.M(16.0f);
+        TextPaint textPaint = this.U;
+        textPaint.setTextSize(M2);
+        this.y.w(an.M(15.0f));
+        int i3 = this.V;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.S = i3;
+            M = an.M(48.0f);
+            this.T = M;
+        } else if (b == 0) {
+            this.S = (int) Math.min(textPaint.measureText(oo6.M0(2131744173, null)) + an.M(88.0f), View.MeasureSpec.getSize(i));
+            M = an.M(48.0f);
+            this.T = M;
+        } else {
+            this.S = an.M(190.0f);
+            M = an.M(44.0f);
+            this.T = M;
+        }
+        setMeasuredDimension(this.S, M);
+        if (b == 0) {
+            float M3 = an.M(25.0f);
+            float f = this.T / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(an.O(1.33f)));
+            this.J.rewind();
+            this.J.moveTo(M3 - an.O(8.66f), f - an.O(2.9f));
+            this.J.lineTo(M3 - an.O(3.0f), f - an.O(2.9f));
+            this.J.lineTo(M3 - an.O(3.0f), an.O(2.9f) + f);
+            this.J.lineTo(M3 - an.O(8.66f), an.O(2.9f) + f);
+            this.J.close();
+            this.s.setPathEffect(new CornerPathEffect(an.O(2.66f)));
+            this.K.rewind();
+            this.K.moveTo(M3 - an.O(7.5f), f);
+            this.K.lineTo(M3, f - an.O(7.33f));
+            this.K.lineTo(M3, an.O(7.33f) + f);
+            this.K.close();
+            this.L.rewind();
+            RectF rectF = an.P;
+            rectF.set((M3 - an.O(0.33f)) - an.M(4.33f), f - an.M(4.33f), (M3 - an.O(0.33f)) + an.M(4.33f), an.M(4.33f) + f);
+            this.L.arcTo(rectF, -60.0f, 120.0f);
+            this.L.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(an.M(2.0f));
+            this.M.rewind();
+            rectF.set((M3 - an.O(0.33f)) - an.M(8.0f), f - an.M(8.0f), (M3 - an.O(0.33f)) + an.M(8.0f), f + an.M(8.0f));
+            this.M.arcTo(rectF, -70.0f, 140.0f);
         }
     }
 
-    @Override // tke
-    public final boolean f(int i) {
-        this.g.getClass();
-        return ((rj3) this.g).g();
-    }
-
-    @Override // tke
-    public final void flush() {
-        this.g.getClass();
-        ((rj3) this.g).e();
-    }
-
-    @Override // tke
-    public final int g(int i) {
-        this.g.getClass();
-        kv2 kv2Var = (kv2) ((rj3) this.g).f.j;
-        if (kv2Var != null) {
-            return kv2Var.g();
-        }
-        return 0;
-    }
-
-    @Override // tke
-    public final void h(List list) {
-        this.i = t06.q(list);
-    }
-
-    @Override // tke
-    public final void i(int i) {
-        i4h.q(this.g == null && !this.j);
-        i4h.p("This VideoGraph supports only one input.", this.l == -1);
-        this.l = i;
-        jke a = this.b.a(this.a, this.c, this.f, new gl2(this));
-        this.g = a;
-        yzb yzbVar = this.h;
-        if (yzbVar != null) {
-            ((rj3) a).j(yzbVar);
-        }
-    }
-
-    @Override // tke
-    public final Surface j(int i) {
-        this.g.getClass();
-        SparseArray sparseArray = (SparseArray) ((rj3) this.g).f.h;
-        String str = ghe.a;
-        i4h.q(sparseArray.indexOfKey(1) >= 0);
-        return ((r26) sparseArray.get(1)).a.f();
-    }
-
-    @Override // tke
-    public final void k(long j) {
-        this.g.getClass();
-        rj3 rj3Var = (rj3) this.g;
-        i4h.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !rj3Var.j);
-        rj3Var.g.g(new dj3(rj3Var, j, (byte) 1));
-    }
-
-    @Override // tke
-    public final void l(int i, int i2, cx4 cx4Var, List list, long j) {
-        this.g.getClass();
-        jke jkeVar = this.g;
-        r06 r06Var = new r06(4);
-        r06Var.d(list);
-        r06Var.d(this.i);
-        ((rj3) jkeVar).h(i2, j, cx4Var, r06Var.g());
-    }
-
-    @Override // tke
-    public final void m(ceh cehVar) {
-        i4h.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", cehVar.equals(ceh.e));
-    }
-
-    @Override // tke
-    public final boolean n(int i, Bitmap bitmap, by2 by2Var) {
-        this.g.getClass();
-        return ((rj3) this.g).f(bitmap, by2Var);
-    }
-
-    @Override // tke
-    public final boolean o() {
-        return this.k;
-    }
-
-    @Override // tke
-    public final void p(yzb yzbVar) {
-        this.h = yzbVar;
-        jke jkeVar = this.g;
-        if (jkeVar != null) {
-            ((rj3) jkeVar).j(yzbVar);
-        }
-    }
-
-    @Override // tke
-    public final void q(int i) {
-        this.g.getClass();
-        ((rj3) this.g).k();
-    }
-
-    @Override // tke
-    public final void release() {
-        if (this.j) {
-            return;
-        }
-        jke jkeVar = this.g;
-        if (jkeVar != null) {
-            ((rj3) jkeVar).i();
-        }
-        this.j = true;
-    }
-
-    @Override // tke
-    public final void e() {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.y || drawable == this.H || super.verifyDrawable(drawable);
     }
 }

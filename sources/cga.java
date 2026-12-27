@@ -1,66 +1,70 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class cga {
+    public static final cga c;
+    public static final cga d;
+    public static final cga e;
+    public static final cga f;
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cga implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iga b;
-
-    public /* synthetic */ cga(iga igaVar, byte b) {
-        this.a = b;
-        this.b = igaVar;
+    static {
+        cga cgaVar = new cga(0L, 0L);
+        c = cgaVar;
+        d = new cga(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new cga(Long.MAX_VALUE, 0L);
+        new cga(0L, Long.MAX_VALUE);
+        f = cgaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iga igaVar = this.b;
-        switch (b) {
-            case 0:
-                cga cgaVar = igaVar.e0;
-                if (igaVar.x != null) {
-                    igaVar.f0 = r1.S() / igaVar.x.U();
-                    hga hgaVar = igaVar.R;
-                    if (hgaVar != null) {
-                        hgaVar.Zc = (igaVar.x.U() - igaVar.x.S()) / 1000;
-                        igaVar.R.o4();
-                        yga seekBarWaveform = igaVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = igaVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            wf2 wf2Var = seekBarWaveform.n;
-                            if (wf2Var != null) {
-                                wf2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (igaVar.x.c0()) {
-                        an.r(cgaVar);
-                        an.i3(cgaVar, 16L);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                igaVar.c();
-                break;
-            case 2:
-                igaVar.b();
-                break;
-            default:
-                if (igaVar.d == null) {
-                    an.h3(new cga(igaVar, (byte) 2));
-                    wf2 wf2Var2 = igaVar.S;
-                    if (wf2Var2 != null) {
-                        wf2Var2.setVisibility(0);
-                        igaVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
-                break;
+    public cga(long j, long j2) {
+        v2h.f(j >= 0);
+        v2h.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
         }
+        String str = ufe.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
+        }
+        long a = ufe.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
+        if (z) {
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && cga.class == obj.getClass()) {
+            cga cgaVar = (cga) obj;
+            if (this.a == cgaVar.a && this.b == cgaVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u0 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -46,99 +46,99 @@ public final /* synthetic */ class u0 implements View.OnLongClickListener {
                 float f = MediaController.x().u0;
                 x7 x7Var = y40Var.P1;
                 x7Var.e(false, f);
-                qsd.h(ord.A8, (krd) obj, x7Var);
+                hrd.h(fqd.A8, (bqd) obj, x7Var);
                 y40Var.R0(false);
                 t7 t7Var = y40Var.N1;
                 t7Var.setDimMenu(0.15f);
                 t7Var.U(x7Var, null);
-                kq7.h1().edit().putInt("speedhint", -15).apply();
+                wp7.h1().edit().putInt("speedhint", -15).apply();
                 break;
             case 2:
-                x65 x65Var = (x65) obj2;
+                w65 w65Var = (w65) obj2;
                 String str = (String) obj;
-                x65Var.getClass();
+                w65Var.getClass();
                 try {
                     view.performHapticFeedback(0);
                 } catch (Throwable unused) {
                 }
-                n65 n65Var = (n65) x65Var.a.b;
-                n65Var.x.e(str);
-                if (str.equalsIgnoreCase(n65Var.z)) {
-                    n65Var.z = null;
+                m65 m65Var = (m65) w65Var.a.b;
+                m65Var.x.e(str);
+                if (str.equalsIgnoreCase(m65Var.z)) {
+                    m65Var.z = null;
                 }
-                n65Var.m();
+                m65Var.m();
                 break;
             case 3:
-                x65 x65Var2 = (x65) obj2;
-                u65 u65Var = (u65) obj;
-                x65Var2.getClass();
+                w65 w65Var2 = (w65) obj2;
+                t65 t65Var = (t65) obj;
+                w65Var2.getClass();
                 try {
                     view.performHapticFeedback(0);
                 } catch (Throwable unused2) {
                 }
-                zo4 zo4Var = x65Var2.a;
-                long j = u65Var.a;
-                n65 n65Var2 = (n65) zo4Var.b;
-                ju4 ju4Var = n65Var2.x;
-                HashMap b4 = ju4Var.b();
+                yo4 yo4Var = w65Var2.a;
+                long j = t65Var.a;
+                m65 m65Var2 = (m65) yo4Var.b;
+                iu4 iu4Var = m65Var2.x;
+                HashMap b4 = iu4Var.b();
                 if (b4.remove(Long.valueOf(j)) != null) {
-                    ju4Var.f(b4);
+                    iu4Var.f(b4);
                 }
-                n65Var2.m();
+                m65Var2.m();
                 break;
             case 4:
-                y66 y66Var = (y66) obj2;
-                ((uj3) obj).run();
-                if (y66Var.Q) {
-                    y66Var.v();
+                w66 w66Var = (w66) obj2;
+                ((tj3) obj).run();
+                if (w66Var.Q) {
+                    w66Var.v();
                     break;
                 }
                 break;
             case 5:
-                y08 y08Var = (y08) obj2;
-                if (an.g(((z08) obj).f)) {
-                    x51.b0(y08Var).k(false).j();
+                k08 k08Var = (k08) obj2;
+                if (an.g(((l08) obj).f)) {
+                    w51.b0(k08Var).k(false).j();
                     break;
                 }
                 break;
             case 6:
-                fn8 fn8Var = (fn8) obj2;
-                ewb ewbVar = (ewb) obj;
-                ml8 ml8Var = fn8Var.d3;
-                if (ml8Var != null) {
-                    an.r(ml8Var);
-                    fn8Var.d3 = null;
+                fm8 fm8Var = (fm8) obj2;
+                gvb gvbVar = (gvb) obj;
+                lk8 lk8Var = fm8Var.d3;
+                if (lk8Var != null) {
+                    an.r(lk8Var);
+                    fm8Var.d3 = null;
                 }
-                pxa.I(true);
-                ns5 ns5Var = fn8Var.l0;
-                if (ns5Var != null) {
-                    ns5Var.f(true);
+                pwa.I(true);
+                ls5 ls5Var = fm8Var.l0;
+                if (ls5Var != null) {
+                    ls5Var.f(true);
                 }
-                vl9 vl9Var = fn8Var.V2;
-                if (vl9Var == null) {
-                    vl9 vl9Var2 = new vl9(2, fn8Var.g2, new gx0(fn8Var.f0, (byte) 7), fn8Var.getContext(), LaunchActivity.R());
-                    fn8Var.V2 = vl9Var2;
-                    vl9Var2.setPadding(0, 0, 0, an.M(22.0f));
-                    fn8Var.addView(fn8Var.V2, fn8Var.getChildCount() - 1, tzg.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
-                    fn8Var.V2.setVisibility(8);
-                    fn8Var.V2.setDelegate(new lm8(fn8Var));
-                    fn8Var.V2.m(null, null, true);
+                wk9 wk9Var = fm8Var.V2;
+                if (wk9Var == null) {
+                    wk9 wk9Var2 = new wk9(2, fm8Var.g2, new gx0(fm8Var.f0, (byte) 7), fm8Var.getContext(), LaunchActivity.R());
+                    fm8Var.V2 = wk9Var2;
+                    wk9Var2.setPadding(0, 0, 0, an.M(22.0f));
+                    fm8Var.addView(fm8Var.V2, fm8Var.getChildCount() - 1, hyg.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
+                    fm8Var.V2.setVisibility(8);
+                    fm8Var.V2.setDelegate(new ll8(fm8Var));
+                    fm8Var.V2.m(null, null, true);
                 } else {
-                    fn8Var.bringChildToFront(vl9Var);
-                    fn8Var.V2.k();
+                    fm8Var.bringChildToFront(wk9Var);
+                    fm8Var.V2.k();
                 }
-                fn8Var.V2.setFragment(LaunchActivity.R());
-                ewbVar.s.dispatchTouchEvent(an.S());
-                fn8Var.Q0(true);
+                fm8Var.V2.setFragment(LaunchActivity.R());
+                gvbVar.s.dispatchTouchEvent(an.S());
+                fm8Var.Q0(true);
                 break;
             case 7:
                 PhotoViewer photoViewer = (PhotoViewer) obj2;
-                ua3 ua3Var = (ua3) obj;
+                ta3 ta3Var = (ta3) obj;
                 Drawable[] drawableArr = PhotoViewer.i9;
-                vh7 vh7Var = photoViewer.V4;
-                if (vh7Var != null) {
-                    if (an.g(vh7Var.T0)) {
-                        new x51(j41.a(photoViewer.I), ua3Var).k(false).j();
+                hh7 hh7Var = photoViewer.V4;
+                if (hh7Var != null) {
+                    if (an.g(hh7Var.T0)) {
+                        new w51(i41.a(photoViewer.I), ta3Var).k(false).j();
                     }
                     break;
                 }
@@ -149,7 +149,7 @@ public final /* synthetic */ class u0 implements View.OnLongClickListener {
                 RectF rectF = ProfileActivity.o7;
                 o8 b5 = xf0.b(profileActivity, imageView, profileActivity.a(), profileActivity.j1, profileActivity.D0);
                 if (b5 != null) {
-                    b5.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: q69
+                    b5.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: r59
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
                             byte b6 = b2;
@@ -181,7 +181,7 @@ public final /* synthetic */ class u0 implements View.OnLongClickListener {
                 RectF rectF2 = ProfileActivity.o7;
                 o8 b6 = xf0.b(profileActivity2, view2, profileActivity2.a(), profileActivity2.j1, profileActivity2.D0);
                 if (b6 != null) {
-                    b6.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: q69
+                    b6.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: r59
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
                             byte b62 = b3;
@@ -208,27 +208,27 @@ public final /* synthetic */ class u0 implements View.OnLongClickListener {
                 }
                 break;
             default:
-                okb okbVar = (okb) obj2;
-                nh6 nh6Var = (nh6) obj;
-                pkb pkbVar = okbVar.d;
-                ht4 ht4Var = okbVar.a;
-                if (ht4Var.c) {
-                    pkbVar.f();
-                    ArrayList arrayList = pkbVar.n;
-                    gi0 gi0Var = pkbVar.c;
+                pjb pjbVar = (pjb) obj2;
+                lh6 lh6Var = (lh6) obj;
+                qjb qjbVar = pjbVar.d;
+                gt4 gt4Var = pjbVar.a;
+                if (gt4Var.c) {
+                    qjbVar.f();
+                    ArrayList arrayList = qjbVar.n;
+                    gi0 gi0Var = qjbVar.c;
                     int size = arrayList.size();
                     for (int i = 0; i < size; i++) {
-                        ((okb) arrayList.get(i)).a.setChecked(false);
-                        ((okb) arrayList.get(i)).b.n = false;
-                        if (pkbVar.r.c > 0 && i < gi0Var.d.size()) {
-                            ((nh6) gi0Var.d.get(i)).n = false;
+                        ((pjb) arrayList.get(i)).a.setChecked(false);
+                        ((pjb) arrayList.get(i)).b.n = false;
+                        if (qjbVar.r.c > 0 && i < gi0Var.d.size()) {
+                            ((lh6) gi0Var.d.get(i)).n = false;
                         }
                     }
-                    ht4Var.setChecked(true);
-                    nh6Var.n = true;
-                    pkbVar.b.z();
-                    if (pkbVar.r.c > 0) {
-                        ((nh6) gi0Var.d.get(okbVar.c)).n = true;
+                    gt4Var.setChecked(true);
+                    lh6Var.n = true;
+                    qjbVar.b.z();
+                    if (qjbVar.r.c > 0) {
+                        ((lh6) gi0Var.d.get(pjbVar.c)).n = true;
                         gi0Var.z();
                     }
                     break;

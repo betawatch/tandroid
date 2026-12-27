@@ -1,83 +1,67 @@
 // default package
 
-import java.util.Map;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class asa implements d45 {
-    public static final asa a;
-    private static final xqa descriptor;
+public final class asa {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final gc7 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
     static {
-        asa asaVar = new asa();
-        a = asaVar;
-        qx8 qx8Var = new qx8("com.google.firebase.sessions.SessionData", asaVar, 3);
-        qx8Var.j("sessionDetails", false);
-        qx8Var.j("backgroundTime", true);
-        qx8Var.j("processDataMap", true);
-        descriptor = qx8Var;
+        String str = ufe.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    @Override // d45
-    public final aa6[] a() {
-        return new aa6[]{esa.a, o2g.a(lvd.a), o2g.a((aa6) csa.d[2].getValue())};
+    public asa(int i2, String str, gc7 gc7Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = gc7Var;
+        this.d = bundle;
+        this.e = token;
     }
 
-    @Override // aa6
-    public final void b(s50 s50Var, Object obj) {
-        csa csaVar = (csa) obj;
-        csaVar.getClass();
-        xqa xqaVar = descriptor;
-        s50 a2 = s50Var.a(xqaVar);
-        ef6[] ef6VarArr = csa.d;
-        esa esaVar = esa.a;
-        gsa gsaVar = csaVar.a;
-        Map map = csaVar.c;
-        nvd nvdVar = csaVar.b;
-        a2.i(xqaVar, 0, esaVar, gsaVar);
-        if (a2.p(xqaVar) || nvdVar != null) {
-            a2.h(xqaVar, 1, lvd.a, nvdVar);
-        }
-        if (a2.p(xqaVar) || map != null) {
-            a2.h(xqaVar, 2, (aa6) ef6VarArr[2].getValue(), map);
-        }
-        a2.l(xqaVar);
-    }
-
-    @Override // aa6
-    public final Object c(bsh bshVar) {
-        xqa xqaVar = descriptor;
-        bsh b = bshVar.b(xqaVar);
-        ef6[] ef6VarArr = csa.d;
-        gsa gsaVar = null;
-        boolean z = true;
-        int i = 0;
-        nvd nvdVar = null;
-        Map map = null;
-        while (z) {
-            int c = b.c(xqaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                gsaVar = (gsa) b.k(xqaVar, 0, esa.a, gsaVar);
-                i |= 1;
-            } else if (c == 1) {
-                nvdVar = (nvd) b.j(xqaVar, 1, lvd.a, nvdVar);
-                i |= 2;
-            } else {
-                if (c != 2) {
-                    throw new r96(c);
-                }
-                map = (Map) b.j(xqaVar, 2, (aa6) ef6VarArr[2].getValue(), map);
-                i |= 4;
+    public final boolean equals(Object obj) {
+        if (obj instanceof asa) {
+            asa asaVar = (asa) obj;
+            if (this.a == asaVar.a && TextUtils.equals(this.b, asaVar.b) && this.c == asaVar.c && Objects.equals(this.e, asaVar.e)) {
+                return true;
             }
         }
-        b.o(xqaVar);
-        return new csa(i, gsaVar, nvdVar, map);
+        return false;
     }
 
-    @Override // aa6
-    public final xqa d() {
-        return descriptor;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    }
+
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

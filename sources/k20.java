@@ -14,7 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.ConferenceCall;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class k20 implements Function {
     public final /* synthetic */ byte a;
@@ -37,9 +37,9 @@ public final /* synthetic */ class k20 implements Function {
             case 0:
                 return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                return Long.valueOf(dm3.n((TLRPC.Peer) obj));
+                return Long.valueOf(cm3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((vh7) obj).d1());
+                return Long.valueOf(((hh7) obj).d1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -53,13 +53,13 @@ public final /* synthetic */ class k20 implements Function {
             case 5:
                 File file = (File) obj;
                 try {
-                    u43 u43Var = w43.g;
-                    String f = w43.f(file);
-                    u43Var.getClass();
+                    t43 t43Var = v43.g;
+                    String f = v43.f(file);
+                    t43Var.getClass();
                     try {
                         JsonReader jsonReader = new JsonReader(new StringReader(f));
                         try {
-                            cb0 h = u43.h(jsonReader);
+                            cb0 h = t43.h(jsonReader);
                             jsonReader.close();
                             return Optional.of(h);
                         } catch (Throwable th) {
@@ -78,7 +78,7 @@ public final /* synthetic */ class k20 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((vh7) obj).i1());
+                return Integer.valueOf(((hh7) obj).i1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -86,11 +86,11 @@ public final /* synthetic */ class k20 implements Function {
                 }
                 return channelParticipant.banned_rights;
             case 8:
-                return Long.valueOf(dm3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(cm3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 9:
-                return Long.valueOf(dm3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(cm3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 10:
-                return ((w23) obj).a;
+                return ((v23) obj).a;
             case 11:
                 String str = (String) obj;
                 Pattern pattern = Utilities.a;
@@ -106,11 +106,11 @@ public final /* synthetic */ class k20 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return kq7.Z2((int[]) obj);
+                return wp7.Z2((int[]) obj);
             case 15:
-                return ((w23) obj).a;
+                return ((v23) obj).a;
             default:
-                return ((d9e) obj).b;
+                return ((r7e) obj).b;
         }
     }
 

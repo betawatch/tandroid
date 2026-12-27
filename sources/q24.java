@@ -1,58 +1,43 @@
 // default package
 
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class q24 implements Runnable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ t24 c;
+public final class q24 implements rz5 {
+    public final /* synthetic */ r24 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ hh7 c;
+    public final /* synthetic */ s24 d;
 
-    public q24(t24 t24Var, int i, int i2) {
-        this.c = t24Var;
-        this.a = i;
-        this.b = i2;
+    public q24(s24 s24Var, r24 r24Var, boolean z, hh7 hh7Var) {
+        this.d = s24Var;
+        this.a = r24Var;
+        this.b = z;
+        this.c = hh7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        wf2 wf2Var;
-        rx1 rx1Var;
-        t24 t24Var = this.c;
-        pt1 pt1Var = t24Var.L;
-        if (t24Var.n) {
-            int i = 0;
-            while (true) {
-                if (i >= pt1Var.getChildCount()) {
-                    wf2Var = null;
-                    break;
-                }
-                View childAt = pt1Var.getChildAt(i);
-                if (childAt instanceof wf2) {
-                    wf2Var = (wf2) childAt;
-                    String c2 = wf2Var.getMessageObject().c2();
-                    if (c2 == null) {
-                        c2 = wf2Var.getMessageObject().k.message;
-                    }
-                    if (wf2Var.getPhotoImage().D() && c2 != null && wf2Var.getMessageObject().i1() == this.a) {
-                        break;
-                    }
-                }
-                i++;
+    @Override // rz5
+    public final void v(ImageReceiver imageReceiver) {
+        hh7 hh7Var;
+        if (this.b && (hh7Var = this.c) != null && hh7Var.P2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
+            try {
+                this.d.K.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
             }
-            if (wf2Var == null || (rx1Var = t24Var.a) == null) {
-                return;
-            }
-            rx1Var.tb(wf2Var);
-            String c22 = wf2Var.getMessageObject().c2();
-            if (!i44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !wf2Var.getMessageObject().h4() && !wf2Var.getMessageObject().P2()) {
-                try {
-                    wf2Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            t24Var.n(wf2Var, this.b, false, true);
         }
+    }
+
+    @Override // rz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.x() != null) {
+            imageReceiver2.x().J(0, false, true);
+        }
+    }
+
+    @Override // rz5
+    public final void N(int i, Drawable drawable) {
     }
 }

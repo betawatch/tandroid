@@ -1,337 +1,252 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.Locale;
+import java.util.StringTokenizer;
+import java.util.logging.Level;
+import javax.net.ssl.SSLException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class xx7 {
-    public static final long t = ghe.X(500);
-    public final String a;
-    public final kb5 b;
-    public final kb5 c;
-    public final SparseArray d;
-    public final cx4 e;
-    public boolean f;
-    public boolean g;
-    public int h;
-    public long i;
-    public long j;
-    public long k;
-    public tx7 l;
-    public final byte m;
-    public boolean n;
-    public boolean o;
-    public long p;
-    public long q;
-    public volatile int r;
-    public volatile int s;
+    public final wx7 a;
+    public final OutputStream b;
+    public final BufferedInputStream c;
+    public int d;
+    public int e;
+    public String f;
+    public int g;
+    public HashMap h;
+    public final HashMap i;
+    public vx7 j;
+    public final String k;
+    public String l;
+    public final /* synthetic */ by7 m;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xx7(String str, kb5 kb5Var, kb5 kb5Var2, int i, cx4 cx4Var) {
-        this.a = str;
-        this.b = kb5Var;
-        this.c = kb5Var2;
-        boolean z = false;
-        i4h.f(i == 0 || i == 1);
-        this.m = i;
-        if ((i == 0 && cx4Var == null) || (i == 1 && cx4Var != null)) {
-            z = true;
+    public xx7(by7 by7Var, wx7 wx7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
+        this.m = by7Var;
+        this.a = wx7Var;
+        this.c = new BufferedInputStream(inputStream, TLObject.FLAG_13);
+        this.b = outputStream;
+        this.k = (inetAddress.isLoopbackAddress() || inetAddress.isAnyLocalAddress()) ? "127.0.0.1" : inetAddress.getHostAddress().toString();
+        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
+            inetAddress.getHostName().getClass();
         }
-        i4h.e("appendVideoFormat must be present if and only if muxerMode is MUXER_MODE_MUX_PARTIAL.", z);
-        this.e = cx4Var;
-        this.d = new SparseArray();
-        this.h = -2;
-        this.p = -9223372036854775807L;
-        this.j = Long.MAX_VALUE;
+        this.i = new HashMap();
     }
 
-    public static wx7 c(SparseArray sparseArray) {
-        if (sparseArray.size() == 0) {
-            return null;
-        }
-        wx7 wx7Var = (wx7) sparseArray.valueAt(0);
-        for (int i = 1; i < sparseArray.size(); i++) {
-            wx7 wx7Var2 = (wx7) sparseArray.valueAt(i);
-            if (wx7Var2.f < wx7Var.f) {
-                wx7Var = wx7Var2;
+    public static void b(String str, HashMap hashMap) {
+        String trim;
+        String str2;
+        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
+        while (stringTokenizer.hasMoreTokens()) {
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(61);
+            if (indexOf >= 0) {
+                trim = by7.a(nextToken.substring(0, indexOf)).trim();
+                str2 = by7.a(nextToken.substring(indexOf + 1));
+            } else {
+                trim = by7.a(nextToken).trim();
+                str2 = "";
             }
+            List list = (List) hashMap.get(trim);
+            if (list == null) {
+                list = new ArrayList();
+                hashMap.put(trim, list);
+            }
+            list.add(str2);
         }
-        return wx7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(cx4 cx4Var) {
-        int i;
-        String str = cx4Var.t;
-        int h = vt7.h(str);
-        int i2 = 0;
-        i4h.h(h == 1 || h == 2, "Unsupported track format: %s", str);
-        if (h == 2) {
-            bx4 a = cx4Var.a();
-            a.F = (cx4Var.G + this.r) % 360;
-            cx4Var = new cx4(a);
-            if (this.m == 1) {
-                cx4 cx4Var2 = this.e;
-                cx4Var2.getClass();
-                boolean c = cx4Var.c(cx4Var2);
-                List list = cx4Var.w;
-                List list2 = cx4Var2.w;
-                if (!c) {
-                    if (Objects.equals(cx4Var2.t, "video/avc") && Objects.equals(cx4Var.t, "video/avc") && list2.size() == 2 && list.size() == 2 && Arrays.equals((byte[]) list2.get(1), (byte[]) list.get(1))) {
-                        byte[] bArr = (byte[]) list2.get(0);
-                        byte[] bArr2 = (byte[]) list.get(0);
-                        if (7 < bArr.length && bArr.length == bArr2.length) {
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= bArr.length) {
-                                    int i4 = 0;
-                                    while (true) {
-                                        byte[] bArr3 = rnf.a;
-                                        if (i4 < 4) {
-                                            if (bArr[i4] != bArr3[i4]) {
-                                                break;
-                                            } else {
-                                                i4++;
-                                            }
-                                        } else if ((bArr[4] & 31) == 7 && bArr[5] != 0) {
-                                            if (bArr2[7] < bArr[7]) {
-                                                list = list2;
-                                            }
-                                        }
-                                    }
-                                } else if (i3 != 7 && bArr[i3] != bArr2[i3]) {
-                                    break;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                    list = null;
-                }
-                if (list == null) {
-                    throw new vx7("Switching to MUXER_MODE_APPEND will fail.");
-                }
-                bx4 a2 = cx4Var.a();
-                a2.v = list;
-                cx4Var = new cx4(a2);
+    public static int d(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3 + 1;
+            if (i4 >= i) {
+                return 0;
             }
+            byte b = bArr[i3];
+            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
+                return i3 + 4;
+            }
+            if (b == 10 && bArr[i4] == 10) {
+                return i3 + 2;
+            }
+            i3 = i4;
         }
-        if (this.m != 2) {
-            int i5 = this.s;
-            i4h.p("The track count should be set before the formats are added.", i5 > 0);
-            i4h.p("All track formats have already been added.", this.d.size() < i5);
-            i4h.o(h, "There is already a track of type %s", !(this.d.indexOfKey(h) >= 0));
-            tx7 tx7Var = this.l;
-            if (tx7Var == null) {
-                kb5 kb5Var = this.b;
-                String str2 = this.a;
-                Object obj = kb5Var.a;
-                try {
-                    wh3 wh3Var = new wh3(new l16(new pv7(new ok4(new FileOutputStream(str2)))));
-                    this.l = wh3Var;
-                    tx7Var = wh3Var;
-                } catch (FileNotFoundException e) {
-                    throw new ux7("Error creating file output stream", e);
-                }
-            }
-            wx7 wx7Var = new wx7(tx7Var.k(cx4Var), cx4Var);
-            if (h == 1 && (i = cx4Var.R) > 0) {
-                this.q = ghe.g0(i, 1000000L, cx4Var.P, RoundingMode.FLOOR);
-            }
-            this.d.put(h, wx7Var);
-            ghe.M(h);
-            LinkedHashMap linkedHashMap = je3.a;
-            synchronized (je3.class) {
-            }
-            if (cx4Var.m != null) {
-                while (true) {
-                    kt7[] kt7VarArr = cx4Var.m.a;
-                    if (i2 >= kt7VarArr.length) {
-                        break;
-                    }
-                    this.l.g(kt7VarArr[i2]);
-                    i2++;
-                }
-            }
-            if (this.d.size() == i5) {
-                this.f = true;
+    }
+
+    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        String a;
+        try {
+            String readLine = bufferedReader.readLine();
+            if (readLine == null) {
                 return;
             }
-            return;
-        }
-        if (h != 2) {
-            if (h == 1) {
-                i4h.q(this.d.indexOfKey(1) >= 0);
-                cx4 cx4Var3 = ((wx7) this.d.get(1)).a;
-                if (!Objects.equals(cx4Var3.t, cx4Var.t)) {
-                    throw new vx7("Audio format mismatch - sampleMimeType: " + cx4Var3.t + " != " + cx4Var.t);
+            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new ay7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
+            }
+            hashMap.put("method", stringTokenizer.nextToken());
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new ay7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
+            }
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(63);
+            if (indexOf >= 0) {
+                b(nextToken.substring(indexOf + 1), hashMap2);
+                a = by7.a(nextToken.substring(0, indexOf));
+            } else {
+                a = by7.a(nextToken);
+            }
+            if (stringTokenizer.hasMoreTokens()) {
+                this.l = stringTokenizer.nextToken();
+            } else {
+                this.l = "HTTP/1.1";
+                by7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
+            }
+            String readLine2 = bufferedReader.readLine();
+            while (readLine2 != null && !readLine2.trim().isEmpty()) {
+                int indexOf2 = readLine2.indexOf(58);
+                if (indexOf2 >= 0) {
+                    hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
                 }
-                if (cx4Var3.N != cx4Var.N) {
-                    throw new vx7("Audio format mismatch - channelCount: " + cx4Var3.N + " != " + cx4Var.N);
-                }
-                if (cx4Var3.P == cx4Var.P) {
-                    if (!cx4Var3.c(cx4Var)) {
-                        throw new vx7("Audio format mismatch - initializationData.");
-                    }
-                    return;
-                }
-                throw new vx7("Audio format mismatch - sampleRate: " + cx4Var3.P + " != " + cx4Var.P);
+                readLine2 = bufferedReader.readLine();
             }
-            return;
-        }
-        i4h.q(this.d.indexOfKey(2) >= 0);
-        cx4 cx4Var4 = ((wx7) this.d.get(2)).a;
-        if (!Objects.equals(cx4Var4.t, cx4Var.t)) {
-            throw new vx7("Video format mismatch - sampleMimeType: " + cx4Var4.t + " != " + cx4Var.t);
-        }
-        if (cx4Var4.A != cx4Var.A) {
-            throw new vx7("Video format mismatch - width: " + cx4Var4.A + " != " + cx4Var.A);
-        }
-        if (cx4Var4.B != cx4Var.B) {
-            throw new vx7("Video format mismatch - height: " + cx4Var4.B + " != " + cx4Var.B);
-        }
-        if (cx4Var4.G == cx4Var.G) {
-            cx4 cx4Var5 = this.e;
-            cx4Var5.getClass();
-            if (!cx4Var.c(cx4Var5)) {
-                throw new vx7("The initialization data of the newly added track format doesn't match appendVideoFormat.");
-            }
-            return;
-        }
-        throw new vx7("Video format mismatch - rotationDegrees: " + cx4Var4.G + " != " + cx4Var.G);
-    }
-
-    public final void b(int i) {
-        boolean z = true;
-        if (i == 0 && this.m == 1) {
-            return;
-        }
-        this.f = false;
-        tx7 tx7Var = this.l;
-        if (tx7Var != null) {
-            try {
-                tx7Var.close();
-            } catch (ux7 e) {
-                if (i == 1) {
-                    String message = e.getMessage();
-                    message.getClass();
-                    if (message.equals("Failed to stop the MediaMuxer")) {
-                        return;
-                    }
-                }
-                throw e;
-            }
-        }
-        if (i == 0) {
-            long length = new File(this.a).length();
-            if (length <= 0) {
-                length = -1;
-            }
-            re4 re4Var = ((og3) this.c.a).o;
-            if (length <= 0 && length != -1) {
-                z = false;
-            }
-            i4h.d(length, "Invalid file size = %s", z);
-            re4Var.c = length;
+            hashMap.put("uri", a);
+        } catch (IOException e) {
+            throw new ay7("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
         }
     }
 
-    public final boolean d(String str) {
-        return ((k16) this.b.a).a(vt7.h(str)).contains(str);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0043, code lost:
-    
-        if (vt7.h(r4.a.t) != r11) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x005a, code lost:
-    
-        if ((r14 - r10.i) <= r6) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0067 A[DONT_GENERATE] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0092 A[Catch: ay7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #4 {ay7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0105 A[Catch: ay7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #4 {ay7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean e(int i, ByteBuffer byteBuffer, boolean z, long j) {
-        Object[] objArr;
-        i4h.f(this.d.indexOfKey(i) >= 0);
-        wx7 wx7Var = (wx7) this.d.get(i);
-        SparseArray sparseArray = this.d;
-        if (this.f) {
-            if (sparseArray.size() != 1) {
-                long j2 = j - ((wx7) sparseArray.get(i)).f;
-                long j3 = t;
-                if (j2 > j3) {
-                    wx7 c = c(sparseArray);
-                    c.getClass();
+    public final void c() {
+        int C;
+        HashMap hashMap = this.i;
+        by7 by7Var = this.m;
+        wx7 wx7Var = this.a;
+        BufferedInputStream bufferedInputStream = this.c;
+        OutputStream outputStream = this.b;
+        try {
+            try {
+                try {
+                    try {
+                        byte[] bArr = new byte[TLObject.FLAG_13];
+                        boolean z = false;
+                        this.d = 0;
+                        this.e = 0;
+                        bufferedInputStream.mark(TLObject.FLAG_13);
+                        try {
+                            int read = bufferedInputStream.read(bArr, 0, TLObject.FLAG_13);
+                            if (read == -1) {
+                                by7.c(bufferedInputStream);
+                                by7.c(outputStream);
+                                throw new SocketException("NanoHttpd Shutdown");
+                            }
+                            while (read > 0) {
+                                int i = this.e + read;
+                                this.e = i;
+                                int d = d(i, bArr);
+                                this.d = d;
+                                if (d > 0) {
+                                    break;
+                                }
+                                int i2 = this.e;
+                                read = bufferedInputStream.read(bArr, i2, 8192 - i2);
+                            }
+                            if (this.d < this.e) {
+                                bufferedInputStream.reset();
+                                bufferedInputStream.skip(this.d);
+                            }
+                            this.h = new HashMap();
+                            hashMap.clear();
+                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(bArr, 0, this.e)));
+                            HashMap hashMap2 = new HashMap();
+                            a(bufferedReader, hashMap2, this.h, hashMap);
+                            String str = this.k;
+                            if (str != null) {
+                                hashMap.put("remote-addr", str);
+                                hashMap.put("http-client-ip", str);
+                            }
+                            String str2 = (String) hashMap2.get("method");
+                            if (str2 != null) {
+                                try {
+                                    C = cz6.C(str2);
+                                } catch (IllegalArgumentException unused) {
+                                }
+                                this.g = C;
+                                if (C != 0) {
+                                    throw new ay7("BAD REQUEST: Syntax error. HTTP verb " + ((String) hashMap2.get("method")) + " unhandled.");
+                                }
+                                this.f = (String) hashMap2.get("uri");
+                                this.j = new vx7(hashMap);
+                                String str3 = (String) hashMap.get("connection");
+                                boolean z2 = "HTTP/1.1".equals(this.l) && (str3 == null || !str3.matches("(?i).*close.*"));
+                                zx7 d2 = by7Var.d(this);
+                                String str4 = (String) hashMap.get("accept-encoding");
+                                this.j.c();
+                                d2.h = this.g;
+                                if (by7.f(d2) && str4 != null && str4.contains("gzip")) {
+                                    z = true;
+                                }
+                                d2.r = z;
+                                d2.s = z2;
+                                d2.e(outputStream);
+                                if (!z2 || d2.b()) {
+                                    throw new SocketException("NanoHttpd Shutdown");
+                                }
+                                by7.c(d2);
+                                wx7Var.a();
+                                return;
+                            }
+                            C = 0;
+                            this.g = C;
+                            if (C != 0) {
+                            }
+                        } catch (SSLException e) {
+                            throw e;
+                        } catch (IOException unused2) {
+                            by7.c(bufferedInputStream);
+                            by7.c(outputStream);
+                            throw new SocketException("NanoHttpd Shutdown");
+                        }
+                    } catch (ay7 e2) {
+                        by7.b(e2.a, "text/plain", e2.getMessage()).e(outputStream);
+                        by7.c(outputStream);
+                    }
+                } catch (SSLException e3) {
+                    by7.b(29, "text/plain", "SSL PROTOCOL FAILURE: " + e3.getMessage()).e(outputStream);
+                    by7.c(outputStream);
+                } catch (IOException e4) {
+                    by7.b(29, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e4.getMessage()).e(outputStream);
+                    by7.c(outputStream);
                 }
-                if (i != this.h) {
-                    wx7 c2 = c(sparseArray);
-                    c2.getClass();
-                    this.i = c2.f;
-                }
+            } catch (SocketException e5) {
+                throw e5;
+            } catch (SocketTimeoutException e6) {
+                throw e6;
             }
-            objArr = true;
-            ghe.M(i);
-            LinkedHashMap linkedHashMap = je3.a;
-            synchronized (je3.class) {
-            }
-            if (i == 2) {
-                if (this.p == -9223372036854775807L) {
-                    this.p = j;
-                }
-            } else if (i == 1) {
-                j -= this.q;
-            }
-            if (objArr != true) {
-                return false;
-            }
-            if (wx7Var.e == 0) {
-                if (i == 2 && this.d.indexOfKey(1) >= 0 && j > 0) {
-                    i4h.q(this.p != -9223372036854775807L);
-                    rmf.g("MuxerWrapper", "Shifting first video timestamp from " + j + " to zero.");
-                    j = 0L;
-                }
-                wx7Var.c = j;
-            }
-            wx7Var.e++;
-            wx7Var.d += byteBuffer.remaining();
-            wx7Var.f = Math.max(wx7Var.f, j);
-            c7e c7eVar = (c7e) ((og3) this.c.a).h.b;
-            hf9 hf9Var = c7eVar.t;
-            if (hf9Var != null) {
-                ScheduledFuture scheduledFuture = (ScheduledFuture) hf9Var.d;
-                scheduledFuture.getClass();
-                scheduledFuture.cancel(false);
-                hf9Var.d = ((ScheduledExecutorService) hf9Var.b).schedule(new mre((ryb) hf9Var.c, (byte) 23), hf9Var.a, TimeUnit.MILLISECONDS);
-            } else {
-                i4h.q(((long) c7eVar.e) == -9223372036854775807L);
-            }
-            this.l.getClass();
-            this.l.h(wx7Var.b, byteBuffer, new r31(j, byteBuffer.remaining(), z ? 1 : 0));
-            ghe.M(i);
-            je3.b();
-            this.h = i;
-            return true;
-        }
-        objArr = false;
-        ghe.M(i);
-        LinkedHashMap linkedHashMap2 = je3.a;
-        synchronized (je3.class) {
+        } finally {
+            by7.c(null);
+            wx7Var.a();
         }
     }
 }

@@ -1,27 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w3e implements mc9 {
-    public final /* synthetic */ TLRPC.TL_forumTopic a;
-    public final /* synthetic */ x3e b;
+public final /* synthetic */ class w3e implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y3e b;
 
-    public w3e(x3e x3eVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = x3eVar;
-        this.a = tL_forumTopic;
+    public /* synthetic */ w3e(y3e y3eVar, byte b) {
+        this.a = b;
+        this.b = y3eVar;
     }
 
-    @Override // mc9
-    public final void m() {
-        a4e a4eVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        a4eVar.h0(tL_forumTopic.id);
-        an.i3(new rud(this, tL_forumTopic, (byte) 8), 300L);
-    }
-
-    @Override // mc9
-    public final void i(q58 q58Var) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        y3e y3eVar = this.b;
+        switch (b) {
+            case 0:
+                y3eVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y3eVar.h();
+                y3eVar.g();
+                break;
+            default:
+                y3eVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                y3eVar.h.invalidate();
+                break;
+        }
     }
 }

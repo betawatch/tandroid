@@ -1,16 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class qxf {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            po6.h(i3, sw2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            po6.j(w50.h(i, i2, "fromIndex: ", " > toIndex: "));
+public final class qxf implements Parcelable {
+    public static final Parcelable.Creator<qxf> CREATOR = new vjf(17);
+    public final Messenger a;
+
+    public qxf(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        try {
+            return this.a.getBinder().equals(((qxf) obj).a.getBinder());
+        } catch (ClassCastException unused) {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

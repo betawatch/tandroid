@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class vt0 extends LinearLayout {
     public final /* synthetic */ byte a = 3;
@@ -17,42 +17,42 @@ public final class vt0 extends LinearLayout {
     public final Object d;
     public final Object e;
 
-    public vt0(int i, krd krdVar, Context context) {
+    public vt0(int i, bqd bqdVar, Context context) {
         super(context);
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        cib cibVar = new cib(context, 70, 0);
-        frameLayout.addView(cibVar, tzg.c(-1.0f, -1));
-        k25 k25Var = new k25(context, 1, 2);
-        this.c = k25Var;
-        a25 a25Var = k25Var.b;
-        a25Var.z = ord.Ok;
-        a25Var.A = ord.Pk;
-        a25Var.b();
-        k25Var.setStarParticlesView(cibVar);
-        frameLayout.addView(k25Var, tzg.d(e38.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        k25Var.setPaused(false);
-        kib kibVar = new kib(i, krdVar, context);
-        this.d = kibVar;
-        m6h.a(kibVar);
-        kibVar.setOnClickListener(new nta(this, (byte) 14));
-        frameLayout.addView(kibVar, tzg.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, tzg.c(150.0f, -1));
+        dhb dhbVar = new dhb(context, 70, 0);
+        frameLayout.addView(dhbVar, hyg.c(-1.0f, -1));
+        j25 j25Var = new j25(context, 1, 2);
+        this.c = j25Var;
+        z15 z15Var = j25Var.b;
+        z15Var.z = fqd.Ok;
+        z15Var.A = fqd.Pk;
+        z15Var.b();
+        j25Var.setStarParticlesView(dhbVar);
+        frameLayout.addView(j25Var, hyg.d(q28.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        j25Var.setPaused(false);
+        lhb lhbVar = new lhb(i, bqdVar, context);
+        this.d = lhbVar;
+        y4h.a(lhbVar);
+        lhbVar.setOnClickListener(new nsa(this, (byte) 14));
+        frameLayout.addView(lhbVar, hyg.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, hyg.c(150.0f, -1));
         TextView textView = new TextView(context);
         this.b = textView;
-        sw2.t(textView, 1, 20.0f);
-        int i2 = ord.d5;
-        qsd.X(textView, i2, krdVar);
+        rw2.t(textView, 1, 20.0f);
+        int i2 = fqd.d5;
+        hrd.X(textView, i2, bqdVar);
         textView.setGravity(17);
-        addView(textView, tzg.t(-2, -2, 1, 0, 2, 0, 0));
+        addView(textView, hyg.t(-2, -2, 1, 0, 2, 0, 0));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 14.0f);
-        qsd.X(textView2, i2, krdVar);
+        hrd.X(textView2, i2, bqdVar);
         textView2.setGravity(17);
-        addView(textView2, tzg.t(-2, -2, 1, 0, 9, 0, 18));
+        addView(textView2, hyg.t(-2, -2, 1, 0, 9, 0, 18));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -62,10 +62,10 @@ public final class vt0 extends LinearLayout {
                 go goVar = (go) this.e;
                 super.dispatchDraw(canvas);
                 Paint paint = (Paint) this.d;
-                paint.setColor(ord.u0(ord.U6, (krd) this.b));
-                oo9 oo9Var = (oo9) this.c;
-                if (oo9Var != null) {
-                    paint.setAlpha((int) (goVar.f(false, oo9Var.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+                paint.setColor(fqd.u0(fqd.U6, (bqd) this.b));
+                pn9 pn9Var = (pn9) this.c;
+                if (pn9Var != null) {
+                    paint.setAlpha((int) (goVar.f(false, pn9Var.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
                 } else {
                     paint.setAlpha((int) (goVar.f(false, 1.0f) * 255.0f));
                 }
@@ -82,7 +82,7 @@ public final class vt0 extends LinearLayout {
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
-        addView(frameLayout, tzg.r(-1, -2, 1));
+        addView(frameLayout, hyg.r(-1, -2, 1));
         frameLayout.setClipChildren(false);
         setClipChildren(false);
         TextView textView = new TextView(context);
@@ -90,56 +90,56 @@ public final class vt0 extends LinearLayout {
         textView.setTextSize(1, 22.0f);
         textView.setTypeface(an.o());
         textView.setGravity(1);
-        addView(textView, tzg.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
-        pj6 pj6Var = new pj6(context, null);
-        this.c = pj6Var;
-        pj6Var.setTextSize(1, 14.0f);
-        pj6Var.setLineSpacing(an.M(2.0f), 1.0f);
-        pj6Var.setGravity(1);
-        addView(pj6Var, tzg.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
+        addView(textView, hyg.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
+        nj6 nj6Var = new nj6(context, null);
+        this.c = nj6Var;
+        nj6Var.setTextSize(1, 14.0f);
+        nj6Var.setLineSpacing(an.M(2.0f), 1.0f);
+        nj6Var.setGravity(1);
+        addView(nj6Var, hyg.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e = frameLayout2;
-        addView(frameLayout2, tzg.r(-1, -2, 1));
+        addView(frameLayout2, hyg.r(-1, -2, 1));
         frameLayout2.setClipChildren(false);
     }
 
-    public vt0(Context context, krd krdVar) {
+    public vt0(Context context, bqd bqdVar) {
         super(context);
         setPadding(an.M(24.0f), an.M(21.0f), an.M(24.0f), an.M(21.0f));
         setOrientation(1);
         TextView textView = new TextView(context);
         this.b = textView;
-        int i = ord.s6;
-        qsd.X(textView, i, krdVar);
+        int i = fqd.s6;
+        hrd.X(textView, i, bqdVar);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
         textView.setTextAlignment(4);
-        addView(textView, tzg.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
-        xb xbVar = new xb(context, true, krdVar, (byte) 2);
+        addView(textView, hyg.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
+        xb xbVar = new xb(context, true, bqdVar, (byte) 2);
         this.c = xbVar;
         xbVar.setMinWidth(an.M(200.0f));
-        xbVar.i(qo6.M0(2131746281, null), false, true);
-        addView(xbVar, tzg.r(-2, 44, 17));
-        w8 w8Var = new w8(context, krdVar);
+        xbVar.i(oo6.M0(2131746281, null), false, true);
+        addView(xbVar, hyg.r(-2, 44, 17));
+        w8 w8Var = new w8(context, bqdVar);
         this.d = w8Var;
-        qsd.X(w8Var, i, krdVar);
-        w8Var.setText(qo6.M0(2131746267, null));
+        hrd.X(w8Var, i, bqdVar);
+        w8Var.setText(oo6.M0(2131746267, null));
         w8Var.setTextSize(1, 14.0f);
         w8Var.setTextAlignment(4);
         w8Var.setGravity(17);
         w8Var.setTypeface(an.o());
-        addView(w8Var, tzg.t(e38.u2, -2, 17, 0, 17, 0, 12));
-        z71 z71Var = new z71(krdVar, context, false);
-        this.e = z71Var;
-        z71Var.setMinWidth(an.M(200.0f));
-        addView(z71Var, tzg.r(-2, 44, 17));
+        addView(w8Var, hyg.t(q28.u2, -2, 17, 0, 17, 0, 12));
+        y71 y71Var = new y71(bqdVar, context, false);
+        this.e = y71Var;
+        y71Var.setMinWidth(an.M(200.0f));
+        addView(y71Var, hyg.r(-2, 44, 17));
     }
 
-    public vt0(Context context, krd krdVar, oo9 oo9Var) {
+    public vt0(Context context, bqd bqdVar, pn9 pn9Var) {
         super(context);
         this.d = new Paint(1);
         this.e = new go(this);
-        this.b = krdVar;
-        this.c = oo9Var;
+        this.b = bqdVar;
+        this.c = pn9Var;
     }
 }

@@ -1,42 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class anh extends oqh {
-    private static final sqh zzb = new zqe();
-    private static final anh zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private rqh zzh = pqh.d;
-    private wqh zzj = ksh.d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    static {
-        anh anhVar = new anh();
-        zzd = anhVar;
-        oqh.e(anh.class, anhVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class anh extends c4 {
+    public static final Parcelable.Creator<anh> CREATOR = new gah((byte) 24);
+    public final boolean a;
+    public final ArrayList b;
+
+    public anh(ArrayList arrayList, boolean z) {
+        this.a = z;
+        this.b = arrayList;
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 2) {
-            return new lsh(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", ceh.H, "zzg", ju7.n, "zzh", bbh.H, "zzi", bbh.r, "zzj", pmh.class, "zzk"});
+        if (obj == null || anh.class != obj.getClass()) {
+            return false;
         }
-        if (i2 == 3) {
-            return new anh();
+        anh anhVar = (anh) obj;
+        if (this.a != anhVar.a) {
+            return false;
         }
-        if (i2 == 4) {
-            return new okh(zzd);
+        Object obj2 = anhVar.b;
+        ArrayList arrayList = this.b;
+        if (arrayList != obj2) {
+            return arrayList != null && arrayList.equals(obj2);
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        s4h.n(parcel, 2, this.b);
+        s4h.s(parcel, r);
     }
 }

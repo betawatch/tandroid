@@ -1,37 +1,40 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ko5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vo5 b;
+public final class ko5 extends lz4 {
+    public final /* synthetic */ to5 r;
 
-    public /* synthetic */ ko5(vo5 vo5Var, byte b) {
-        this.a = b;
-        this.b = vo5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ko5(to5 to5Var, Context context, int i) {
+        super(context, i);
+        this.r = to5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vo5 vo5Var = this.b;
-        switch (b) {
-            case 0:
-                vo5Var.finishFragment();
-                break;
-            case 1:
-                vo5Var.s0();
-                vo5Var.o0();
-                break;
-            case 2:
-                vo5Var.getClass();
-                vo5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                vo5Var.n.postOnAnimation(new ko5(vo5Var, (byte) 1));
-                break;
+    @Override // lz4
+    public final void a(ap5 ap5Var) {
+        super.a(ap5Var);
+        this.r.D0();
+    }
+
+    @Override // lz4
+    public final void b() {
+        super.b();
+        this.r.D0();
+    }
+
+    @Override // lz4
+    public final void c(ap5 ap5Var) {
+        to5 to5Var = this.r;
+        if (ap5Var == to5Var.b0) {
+            to5Var.b0 = null;
         }
+        if (ap5Var == to5Var.c0) {
+            to5Var.c0 = null;
+        }
+        super.c(ap5Var);
+        to5Var.D0();
     }
 }

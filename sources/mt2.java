@@ -1,86 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class mt2 extends kce {
-    static {
-        kce.h(new mt2());
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mt2 implements xfe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pt2 b;
+
+    public /* synthetic */ mt2(pt2 pt2Var, byte b) {
+        this.a = b;
+        this.b = pt2Var;
     }
 
-    public static lce i(pp7 pp7Var, rl3 rl3Var) {
-        TLRPC.User user = pp7Var.c;
-        if (user != null) {
-            lce M = lce.M(mt2.class);
-            long j = user.id;
-            M.C = j;
-            M.d = (int) (j ^ (j >>> 32));
-            M.H = user;
-            M.I = rl3Var;
-            return M;
+    @Override // xfe
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        pt2 pt2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                pt2Var.q.dismiss();
+                pt2Var.q = null;
+                pt2Var.r = 0;
+                if (tL_error == null) {
+                    ot2 ot2Var = pt2Var.h;
+                    if (ot2Var != null) {
+                        ot2Var.close();
+                        break;
+                    }
+                } else {
+                    pt2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                rhc rhcVar = (rhc) obj;
+                pt2Var.m = false;
+                if (rhcVar != null) {
+                    pt2Var.j.addAll(rhcVar.requests);
+                    String str = rhcVar.next_offset;
+                    pt2Var.k = str;
+                    pt2Var.l = rhcVar.total_count;
+                    pt2Var.n = str == null;
+                    pt2Var.a();
+                    ot2 ot2Var2 = pt2Var.h;
+                    if (ot2Var2 != null) {
+                        ot2Var2.T();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    pt2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
         }
-        TLRPC.Chat chat = pp7Var.b;
-        lce M2 = lce.M(mt2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        M2.C = j2;
-        M2.d = (int) (j2 ^ (j2 >>> 32));
-        M2.H = chat;
-        M2.I = rl3Var;
-        return M2;
-    }
-
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        vl3 vl3Var = (vl3) view;
-        vl3Var.setDialogCellDelegate((rl3) lceVar.I);
-        Object obj = lceVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            vl3Var.T0 = yg2.e0(mfe.w0, chat);
-            TLRPC.Dialog U0 = kq7.w1(mfe.w0).U0(-chat.id);
-            vl3Var.S0 = U0 == null;
-            if (U0 != null) {
-                vl3Var.setCustomMessageWithoutRebuild(null);
-                vl3Var.c0(U0, 0, 0);
-                return;
-            } else {
-                vl3Var.setCustomMessageWithoutRebuild(qo6.G(chat.participants_count, "Members", new Object[0]));
-                vl3Var.b0(-chat.id, null, 0, false, false);
-                return;
-            }
-        }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            vl3Var.T0 = yg2.f0(mfe.w0, user);
-            TLRPC.Dialog U02 = kq7.w1(mfe.w0).U0(user.id);
-            vl3Var.S0 = U02 == null;
-            if (U02 != null) {
-                vl3Var.setCustomMessageWithoutRebuild(null);
-                vl3Var.c0(U02, 0, 0);
-            } else {
-                vl3Var.setCustomMessageWithoutRebuild(qo6.M0(2131753111, null));
-                vl3Var.b0(user.id, null, 0, false, false);
-            }
-        }
-    }
-
-    @Override // kce
-    public final boolean c(lce lceVar, lce lceVar2) {
-        return lceVar.d == lceVar2.d;
-    }
-
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        vl3 vl3Var = new vl3(null, context, false, i, krdVar);
-        vl3Var.R0 = true;
-        return vl3Var;
-    }
-
-    @Override // kce
-    public final boolean e(lce lceVar, lce lceVar2) {
-        return lceVar.d == lceVar2.d;
     }
 }

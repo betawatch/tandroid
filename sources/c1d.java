@@ -5,31 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class c1d extends TLMethod {
-    private int flags;
-    public int limit;
-    public boolean my_stories_from;
-    public int offset;
+    public boolean open_added;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ajc) TLObject.TLdeserialize("contacts.Blocked", i != -513392236 ? i != 182326673 ? null : new bjc() : new cjc(), inputSerializedData, i, z);
+        return b2c.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.getBlocked";
+        return "feed.setSelectedTab";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1702457472);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-64824360);
+        outputSerializedData.writeBool(this.open_added);
     }
 }

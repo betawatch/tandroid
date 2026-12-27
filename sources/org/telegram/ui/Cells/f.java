@@ -11,15 +11,15 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class f extends oo9 implements a38 {
+public abstract class f extends pn9 implements m28 {
     public static final byte[] t3 = new byte[1024];
     public boolean i3;
     public final yt j3;
     public final HashMap k3;
     public final HashMap l3;
-    public nrd m3;
+    public eqd m3;
     public final e n3;
     public final ArrayList o3;
     public final ArrayList p3;
@@ -37,9 +37,9 @@ public abstract class f extends oo9 implements a38 {
         this.q3 = i;
         this.s3 = eVar;
         if (i == 2) {
-            qsd.h(ord.b5, null, this);
+            hrd.h(fqd.b5, null, this);
         } else {
-            qsd.h(ord.X5, null, this);
+            hrd.h(fqd.X5, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
@@ -52,12 +52,12 @@ public abstract class f extends oo9 implements a38 {
         e eVar2 = new e(this, context);
         this.n3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new co9() { // from class: org.telegram.ui.Cells.a
-            @Override // co9
+        setOnItemClickListener(new dn9() { // from class: org.telegram.ui.Cells.a
+            @Override // dn9
             public final void e(int i2, View view) {
-                nrd nrdVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+                eqd eqdVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.K1(nrdVar, view);
+                fVar.K1(eqdVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
@@ -67,8 +67,8 @@ public abstract class f extends oo9 implements a38 {
                 }
             }
         });
-        setOnItemLongClickListener(new eo9() { // from class: org.telegram.ui.Cells.b
-            @Override // eo9
+        setOnItemLongClickListener(new fn9() { // from class: org.telegram.ui.Cells.b
+            @Override // fn9
             public final boolean e(int i2, View view) {
                 f.this.L1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
@@ -76,13 +76,13 @@ public abstract class f extends oo9 implements a38 {
         });
     }
 
-    public final void I1(nrd nrdVar) {
+    public final void I1(eqd eqdVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == nrdVar && themesHorizontalListCell$InnerThemeView.c()) {
+                if (themesHorizontalListCell$InnerThemeView.b == eqdVar && themesHorizontalListCell$InnerThemeView.c()) {
                     themesHorizontalListCell$InnerThemeView.b.Y = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
@@ -96,7 +96,7 @@ public abstract class f extends oo9 implements a38 {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
-            nrd B0 = this.q3 == 1 ? ord.J : ord.B0();
+            eqd B0 = this.q3 == 1 ? fqd.J : fqd.B0();
             this.m3 = B0;
             ArrayList arrayList = this.p3;
             int indexOf = arrayList.indexOf(B0);
@@ -106,37 +106,37 @@ public abstract class f extends oo9 implements a38 {
         }
     }
 
-    public final void K1(nrd nrdVar, View view) {
-        TLRPC.TL_theme tL_theme = nrdVar.J;
+    public final void K1(eqd eqdVar, View view) {
+        TLRPC.TL_theme tL_theme = eqdVar.J;
         if (tL_theme != null) {
-            if (!nrdVar.Y) {
+            if (!eqdVar.Y) {
                 return;
             }
             if (tL_theme.document == null) {
                 org.telegram.ui.ActionBar.e eVar = this.s3;
                 if (eVar != null) {
-                    eVar.presentFragment(new tud(nrdVar, null, true));
+                    eVar.presentFragment(new jtd(eqdVar, null, true));
                     return;
                 }
                 return;
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        edit.putString((this.q3 == 1 || nrdVar.o()) ? "lastDarkTheme" : "lastDayTheme", nrdVar.k());
+        edit.putString((this.q3 == 1 || eqdVar.o()) ? "lastDarkTheme" : "lastDayTheme", eqdVar.k());
         edit.commit();
         if (this.q3 == 1) {
-            if (nrdVar == ord.J) {
+            if (eqdVar == fqd.J) {
                 return;
             }
-            boolean z = ord.I == ord.J;
-            ord.J = nrdVar;
+            boolean z = fqd.I == fqd.J;
+            fqd.J = eqdVar;
             if (z) {
-                ord.l(true);
+                fqd.l(true);
             }
-        } else if (nrdVar == ord.B0()) {
+        } else if (eqdVar == fqd.B0()) {
             return;
         } else {
-            ord.K1(nrdVar, false, -1, view);
+            fqd.K1(eqdVar, false, -1, view);
         }
         M1();
         int childCount = getChildCount();
@@ -144,21 +144,21 @@ public abstract class f extends oo9 implements a38 {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                themesHorizontalListCell$InnerThemeView.a.a(themesHorizontalListCell$InnerThemeView.b == (themesHorizontalListCell$InnerThemeView.e0.q3 == 1 ? ord.J : ord.B0()), true);
+                themesHorizontalListCell$InnerThemeView.a.a(themesHorizontalListCell$InnerThemeView.b == (themesHorizontalListCell$InnerThemeView.e0.q3 == 1 ? fqd.J : fqd.B0()), true);
             }
         }
-        b64.r(nrdVar, nrdVar.c0);
+        a64.r(eqdVar, eqdVar.c0);
         if (this.q3 != 1) {
-            ord.M1(this.s3);
+            fqd.M1(this.s3);
         }
     }
 
     public abstract void M1();
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != e38.a2) {
-            if (i == e38.b2) {
+        if (i != q28.a2) {
+            if (i == q28.b2) {
                 this.k3.remove((String) objArr[0]);
                 return;
             }
@@ -166,32 +166,32 @@ public abstract class f extends oo9 implements a38 {
         }
         String str = (String) objArr[0];
         File file = (File) objArr[1];
-        nrd nrdVar = (nrd) this.k3.get(str);
-        if (nrdVar != null) {
+        eqd eqdVar = (eqd) this.k3.get(str);
+        if (eqdVar != null) {
             this.k3.remove(str);
-            if (this.l3.remove(nrdVar) != null) {
-                Utilities.e.b(new yob((Object) this, (Object) nrdVar, (Object) file, (byte) 14));
+            if (this.l3.remove(eqdVar) != null) {
+                Utilities.e.b(new znb(this, eqdVar, file, (byte) 13));
             } else {
-                I1(nrdVar);
+                I1(eqdVar);
             }
         }
     }
 
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            e38.f(i).b(this, e38.a2);
-            e38.f(i).b(this, e38.b2);
+            q28.f(i).b(this, q28.a2);
+            q28.f(i).b(this, q28.b2);
         }
     }
 
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            e38.f(i).n(this, e38.a2);
-            e38.f(i).n(this, e38.b2);
+            q28.f(i).n(this, q28.a2);
+            q28.f(i).n(this, q28.b2);
         }
     }
 
@@ -199,11 +199,11 @@ public abstract class f extends oo9 implements a38 {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.i3) {
-            canvas.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
+            canvas.drawLine(oo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
         }
     }
 
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (getParent() != null && getParent().getParent() != null) {
             getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
@@ -221,6 +221,6 @@ public abstract class f extends oo9 implements a38 {
         this.i3 = z;
     }
 
-    public void L1(nrd nrdVar) {
+    public void L1(eqd eqdVar) {
     }
 }

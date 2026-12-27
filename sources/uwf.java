@@ -1,14 +1,19 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uwf extends IOException {
-    public static uwf a() {
-        return new uwf("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+public final class uwf implements f68 {
+    public static final uwf a = new uwf();
+
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)));
     }
 
-    public static uwf b() {
-        return new uwf("Failed to parse the message.");
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

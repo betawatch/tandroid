@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class f5h implements t68 {
-    public static final f5h a = new f5h();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class f5h {
+    public static void a(gw5 gw5Var) {
+        if (gw5Var != null) {
+            try {
+                fw5 fw5Var = (fw5) gw5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    fw5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
         }
-        throw null;
     }
 }

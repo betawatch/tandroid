@@ -1,166 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sk1 extends FrameLayout implements hrd {
-    public final int a;
-    public final krd b;
-    public final ArrayList c;
-    public final esd d;
-    public final it4 e;
-    public boolean f;
-    public final qk1 h;
-    public boolean n;
-    public qhe r;
-    public String s;
-    public TLRPC.WallPaper w;
-    public final HashMap x;
-    public final HashMap y;
+public final class sk1 implements bqd {
+    public final /* synthetic */ tk1 a;
 
-    public sk1(int i, krd krdVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = krdVar;
-        it4 it4Var = new it4(getContext(), krdVar);
-        this.e = it4Var;
-        it4Var.setViewType(14);
-        it4Var.setVisibility(0);
-        addView(it4Var, tzg.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        esd esdVar = new esd(activity, krdVar, (byte) 2);
-        this.d = esdVar;
-        esdVar.setClipToPadding(false);
-        esdVar.setPadding(an.M(16.0f), an.M(13.0f), an.M(16.0f), an.M(6.0f));
-        getContext();
-        xh6 xh6Var = new xh6();
-        xh6Var.i1(0);
-        esdVar.setLayoutManager(xh6Var);
-        esdVar.setAlpha(0.0f);
-        qk1 qk1Var = new qk1(this, i, krdVar);
-        this.h = qk1Var;
-        esdVar.setAdapter(qk1Var);
-        addView(esdVar, tzg.c(130.0f, -1));
-        esdVar.setOnItemClickListener(new t(this, (byte) 9));
-        fj2 e = fj2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new rk1(this, i), true);
-        if (this.n) {
-            an.Y3(it4Var, false, 1.0f, true, false);
-        } else {
-            an.Y3(it4Var, true, 1.0f, true, false);
-        }
+    public sk1(tk1 tk1Var) {
+        this.a = tk1Var;
     }
 
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int U;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            si2 si2Var = (si2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, si2Var.a()) && (!TextUtils.isEmpty(str) || !si2Var.a.a)) {
-                z2 = false;
-            }
-            si2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        esd esdVar = this.d;
-        if (i >= 0 && !z && (esdVar.getLayoutManager() instanceof xh6)) {
-            ((xh6) esdVar.getLayoutManager()).g1(i, (an.q.x - an.M(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < esdVar.getChildCount(); i3++) {
-            View childAt = esdVar.getChildAt(i3);
-            if ((childAt instanceof wud) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
-                ((wud) childAt).h(((si2) arrayList.get(U)).d, true);
-            }
-        }
+    @Override // bqd
+    public final boolean a() {
+        return this.a.N;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // bqd
+    public final ColorFilter b() {
+        return fqd.p3;
     }
 
-    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
-        this.w = wallPaper;
-        an.e0(this.d, new ok1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((si2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new si2(b64.a(this.a)));
-                this.h.f();
-            }
+    @Override // bqd
+    public final Paint c(String str) {
+        return str.equals("paintDivider") ? this.a.C0 : fqd.W0(str);
+    }
+
+    @Override // bqd
+    public final fqa d() {
+        return fqd.X;
+    }
+
+    @Override // bqd
+    public final boolean e() {
+        return pwa.B0;
+    }
+
+    @Override // bqd
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // bqd
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // bqd
+    public final Drawable getDrawable(String str) {
+        tk1 tk1Var = this.a;
+        Drawable drawable = tk1Var.B0;
+        Drawable drawable2 = tk1Var.A0;
+        if (str.equals("drawableMsgIn")) {
+            return tk1Var.w0;
         }
-    }
-
-    public void setOnEmoticonSelected(qhe qheVar) {
-        this.r = qheVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // hrd
-    public final void updateColors() {
-        qk1 qk1Var;
-        krd krdVar = this.b;
-        ?? a = krdVar != null ? krdVar.a() : ord.I.o();
-        byte b = 0;
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            si2 si2Var = (si2) arrayList.get(i);
-            if (si2Var.c != a) {
-                si2Var.c = a;
-                z = true;
-            }
-            i++;
+        if (str.equals("drawableMsgInSelected")) {
+            return tk1Var.x0;
         }
-        esd esdVar = this.d;
-        if (esdVar != null) {
-            an.e0(esdVar, new ok1(this, b));
-            if (!z || (qk1Var = this.h) == null) {
-                return;
-            }
-            qk1Var.f();
+        if (str.equals("drawableMsgOut")) {
+            return tk1Var.y0;
         }
+        if (str.equals("drawableMsgOutSelected")) {
+            return tk1Var.z0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(h(fqd.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        }
+        if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(h(fqd.wb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        }
+        bqd bqdVar = tk1Var.u0;
+        return bqdVar != null ? bqdVar.getDrawable(str) : fqd.R0(str);
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // bqd
+    public final int h(int i) {
+        tk1 tk1Var = this.a;
+        SparseIntArray sparseIntArray = tk1Var.v0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        bqd bqdVar = tk1Var.u0;
+        return bqdVar != null ? bqdVar.h(i) : fqd.v0(null, i, false);
+    }
+
+    @Override // bqd
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // bqd
+    public final void i(int i, int i2) {
     }
 }

@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tr8 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yr8 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ tr8(yr8 yr8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = yr8Var;
-        this.c = z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class tr8 extends xke {
+    public final /* synthetic */ PhotoViewer l0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tr8(PhotoViewer photoViewer, Context context, xp8 xp8Var) {
+        super(context, xp8Var);
+        this.l0 = photoViewer;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        yr8 yr8Var = this.b;
-        switch (b) {
-            case 0:
-                x51.F(yr8Var.b.i0, z).j();
-                break;
-            default:
-                x51.F(yr8Var.b.i0, z).j();
-                break;
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.l0.S2();
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.i9;
+            this.l0.S2();
         }
     }
 }

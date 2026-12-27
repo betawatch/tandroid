@@ -1,41 +1,45 @@
 // default package
 
 import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class yl3 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class yl3 extends vtg {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ xx4 b;
 
-    public /* synthetic */ yl3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yl3(zl3 zl3Var, yl3 yl3Var) {
+        this.b = zl3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // vtg
+    public final View b(int i) {
         byte b = this.a;
-        Object obj = this.b;
+        xx4 xx4Var = this.b;
         switch (b) {
             case 0:
-                am3 am3Var = (am3) obj;
-                Dialog dialog = am3Var.z0;
+                Dialog dialog = ((zl3) xx4Var).z0;
                 if (dialog != null) {
-                    am3Var.onDismiss(dialog);
-                    break;
+                    return dialog.findViewById(i);
                 }
-                break;
+                return null;
             default:
-                ImageView imageView = ((PhotoViewer) obj).H3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new vp8(this, (byte) 3)).setDuration(150L).start();
-                    break;
-                }
-                break;
+                throw new IllegalStateException("Fragment " + xx4Var + " does not have a view");
         }
+    }
+
+    @Override // vtg
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((zl3) this.b).D0;
+            default:
+                return false;
+        }
+    }
+
+    public yl3(xx4 xx4Var) {
+        this.b = xx4Var;
     }
 }

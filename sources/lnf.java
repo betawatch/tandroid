@@ -1,80 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lnf extends c4 {
-    public static final Parcelable.Creator<lnf> CREATOR = new qrh(13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+public abstract class lnf extends jjf implements Set {
+    public transient wmf f;
 
-    public lnf() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            g19.A("{ completionToken: '", str, "' } ", sb);
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        String str2 = this.d;
-        if (str2 != null) {
-            g19.A("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
-            sb.append("] } ");
         }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        int i2 = this.a;
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        g6h.l(parcel, 3, this.c);
-        g6h.l(parcel, 4, this.d);
-        g6h.c(parcel, 5, this.e);
-        g6h.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        g6h.s(parcel, r);
-    }
-
-    public lnf(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

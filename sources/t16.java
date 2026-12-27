@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class t16 extends t06 {
-    public final /* synthetic */ c16 c;
+public final class t16 extends c4 {
+    public static final Parcelable.Creator<t16> CREATOR = new y8g((byte) 0);
 
-    public t16(c16 c16Var) {
-        this.c = c16Var;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof t16);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        c16 c16Var = this.c;
-        switch (c16Var.d) {
-            case 0:
-                q68 q68Var = ((zq9) c16Var.e).e;
-                i4h.j(i, q68Var.c);
-                return new p68(q68Var, i);
-            default:
-                q68 q68Var2 = ((zq9) c16Var.e).e;
-                i4h.j(i, q68Var2.c);
-                return q68Var2.a[i];
-        }
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // o06
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        s4h.s(parcel, s4h.r(parcel, 20293));
     }
 }

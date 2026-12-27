@@ -6,10 +6,12 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class guc extends TLMethod {
-    public int authorization_ttl_days;
+    public String phone_code;
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -18,12 +20,14 @@ public final class guc extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.setAuthorizationTTL";
+        return "account.verifyPhone";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1081501024);
-        outputSerializedData.writeInt32(this.authorization_ttl_days);
+        outputSerializedData.writeInt32(1305716726);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.phone_code);
     }
 }

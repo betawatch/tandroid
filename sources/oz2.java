@@ -1,65 +1,98 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oz2 implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oz2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b03 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ oz2(b03 b03Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = b03Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    public /* synthetic */ oz2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        b03 b03Var = this.b;
+        long j = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                b03Var.E(hashMap2, arrayList, hashMap, true);
-                b03Var.N();
-                b03Var.getNotificationCenter().k(25, new Object[0]);
-                b03Var.getNotificationCenter().k(26, new Object[0]);
+                a03 a03Var = (a03) obj;
+                ArrayList arrayList = a03Var.x;
+                if (tL_error == null) {
+                    whc whcVar = (whc) tLObject;
+                    int i = 0;
+                    if (j != 0 && (whcVar instanceof zhc)) {
+                        a03Var.h = true;
+                        if (!arrayList.isEmpty() && a03Var.r) {
+                            a03Var.c(arrayList, null, null, null);
+                            arrayList.clear();
+                        }
+                        a03Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        a03Var.getUserConfig().u(false);
+                        an.h3(new fz2(a03Var, (byte) 7));
+                        if (z31.a) {
+                            lk4.b("load contacts don't change");
+                            break;
+                        }
+                    } else {
+                        a03Var.getUserConfig().h = whcVar.saved_count;
+                        a03Var.getUserConfig().u(false);
+                        an.h3(new qz2(a03Var, whcVar.users, i, whcVar.contacts, (byte) 0));
+                        break;
+                    }
+                }
                 break;
             case 1:
-                b03Var.E(hashMap2, arrayList, hashMap, true);
-                b03Var.N();
-                b03Var.getNotificationCenter().k(25, new Object[0]);
-                b03Var.getNotificationCenter().k(26, new Object[0]);
+                vp6 vp6Var = (vp6) obj;
+                if (tLObject != null) {
+                    an.h3(new xo6((Object) vp6Var, (Object) tLObject, this.b, (byte) 0));
+                    break;
+                }
                 break;
             case 2:
-                b03Var.E(hashMap2, arrayList, hashMap, true);
+                jq6 jq6Var = (jq6) obj;
+                if (tL_error == null) {
+                    an.h3(new yi2(jq6Var, this.b, tLObject, (byte) 1));
+                    break;
+                }
                 break;
             case 3:
-                b03Var.E(hashMap2, arrayList, hashMap, true);
-                b03Var.getNotificationCenter().k(26, new Object[0]);
+                an.h3(new xo6(obj, (Object) tLObject, this.b, (byte) 29));
+                break;
+            case 4:
+                uea ueaVar = (uea) obj;
+                if (j != 0) {
+                    ueaVar.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 5:
+                xoa xoaVar = (xoa) obj;
+                if (tL_error == null) {
+                    xoaVar.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    xoaVar.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 6:
+                an.h3(new oxa((nob) obj, this.b, tLObject, (byte) 5));
                 break;
             default:
-                b03Var.g0 = arrayList;
-                b03Var.h0 = hashMap2;
-                b03Var.f0 = hashMap;
+                h1e h1eVar = (h1e) obj;
+                h1eVar.getClass();
+                an.h3(new oxa(h1eVar, this.b, tLObject, (byte) 12));
                 break;
         }
-    }
-
-    public /* synthetic */ oz2(b03 b03Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = b03Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
     }
 }

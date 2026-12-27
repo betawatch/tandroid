@@ -1,14 +1,27 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fe2 extends FrameLayout {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+public final /* synthetic */ class fe2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ge2 b;
+
+    public /* synthetic */ fe2(ge2 ge2Var, byte b) {
+        this.a = b;
+        this.b = ge2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ge2 ge2Var = this.b;
+        switch (b) {
+            case 0:
+                ge2Var.y.d.T = false;
+                break;
+            default:
+                ge2Var.y.d.T = false;
+                break;
+        }
     }
 }

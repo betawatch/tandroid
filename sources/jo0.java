@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class jo0 implements wn0 {
-    public final krd a;
+    public final bqd a;
     public io0 b;
     public io0 c;
     public io0 d;
@@ -13,8 +13,8 @@ public class jo0 implements wn0 {
     public float n;
     public float r;
 
-    public jo0(krd krdVar) {
-        this.a = krdVar;
+    public jo0(bqd bqdVar) {
+        this.a = bqdVar;
         float O = an.O(1.0f);
         float O2 = an.O(0.33333334f);
         this.n = O;
@@ -26,22 +26,22 @@ public class jo0 implements wn0 {
     }
 
     @Override // wn0
-    public int E1() {
+    public int D1() {
         return a(this.b);
     }
 
     @Override // wn0
-    public int G0() {
+    public int F0() {
         return a(this.d);
     }
 
     @Override // wn0
-    public final float J0() {
+    public final float I0() {
         return -1.0f;
     }
 
     @Override // wn0
-    public final float K0() {
+    public final float J0() {
         return -1.0f;
     }
 
@@ -50,11 +50,11 @@ public class jo0 implements wn0 {
         if (io0Var == null) {
             return 0;
         }
-        krd krdVar = this.a;
-        if ((krdVar instanceof ua3) || (krdVar == null ? ord.I.o() : krdVar.a())) {
+        bqd bqdVar = this.a;
+        if ((bqdVar instanceof ta3) || (bqdVar == null ? fqd.I.o() : bqdVar.a())) {
             z = true;
         }
-        return io0Var.f(krdVar, z);
+        return io0Var.f(bqdVar, z);
     }
 
     public float b() {
@@ -83,22 +83,22 @@ public class jo0 implements wn0 {
     }
 
     @Override // wn0
-    public int m0() {
+    public int l0() {
         return a(this.c);
     }
 
     @Override // wn0
-    public float o1() {
+    public float n1() {
         return 0.0f;
     }
 
     @Override // wn0
-    public int p1() {
+    public int o1() {
         return 0;
     }
 
     @Override // wn0
-    public int z0() {
+    public int y0() {
         return 0;
     }
 }

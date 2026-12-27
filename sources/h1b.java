@@ -1,121 +1,98 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class h1b {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public boolean s;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final hp9 t = new hp9();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class h1b extends uyb implements j15 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ l1b c;
 
-    public final boolean a(vh7 vh7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int i1 = vh7Var.i1();
-        String str = vh7Var.Y;
-        if (sparseArray.indexOfKey(i1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
-            }
-        }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, vh7Var);
-            arrayList3.add(0, vh7Var);
-        } else {
-            arrayList.add(vh7Var);
-            arrayList3.add(vh7Var);
-        }
-        sparseArrayArr[i].put(vh7Var.i1(), vh7Var);
-        int[] iArr = this.j;
-        if (z2) {
-            iArr[i] = Math.max(vh7Var.i1(), iArr[i]);
-            this.k = Math.min(vh7Var.i1(), this.k);
-        } else if (vh7Var.i1() > 0) {
-            iArr[i] = Math.min(vh7Var.i1(), iArr[i]);
-            this.k = Math.max(vh7Var.i1(), this.k);
-        }
-        if (!this.r && vh7.X4(vh7Var.k)) {
-            this.r = true;
-        }
-        if (!this.s && vh7.d4(vh7Var.k)) {
-            this.s = true;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h1b(l1b l1bVar, o13 o13Var, byte b) {
+        super(2, o13Var);
+        this.a = b;
+        this.c = l1bVar;
     }
 
-    public final vh7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        vh7 vh7Var = (vh7) sparseArrayArr[i2].get(i);
-        if (vh7Var == null) {
-            return null;
+    @Override // hi0
+    public final o13 create(Object obj, o13 o13Var) {
+        byte b = this.a;
+        l1b l1bVar = this.c;
+        switch (b) {
+            case 0:
+                return new h1b(l1bVar, o13Var, (byte) 0);
+            default:
+                return new h1b(l1bVar, o13Var, (byte) 1);
         }
-        String str = vh7Var.Y;
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            return null;
-        }
-        arrayList.remove(vh7Var);
-        this.a.remove(vh7Var);
-        sparseArrayArr[i2].remove(vh7Var.i1());
-        if (arrayList.isEmpty()) {
-            hashMap.remove(str);
-            this.c.remove(str);
-        }
-        int[] iArr = this.f;
-        int i3 = iArr[i2] - 1;
-        iArr[i2] = i3;
-        if (i3 < 0) {
-            iArr[i2] = 0;
-        }
-        return vh7Var;
     }
 
-    public final int c() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
+    @Override // j15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fce fceVar = fce.a;
+        j23 j23Var = (j23) obj;
+        o13 o13Var = (o13) obj2;
+        switch (b) {
+        }
+        return ((h1b) create(j23Var, o13Var)).invokeSuspend(fceVar);
     }
 
-    public final void d(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        vh7 vh7Var = (vh7) sparseArrayArr[i].get(i2);
-        if (vh7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, vh7Var);
-            vh7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = fce.a;
+        Object obj3 = k23.a;
+        l1b l1bVar = this.c;
+        byte b2 = 1;
+        o13 o13Var = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        c4h.b(obj);
+                        return obj2;
+                    }
+                    ujd.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                c4h.b(obj);
+                ts4 ts4Var = new ts4(l1bVar.e.getData(), new g1b(l1bVar, null), b2);
+                vc3 vc3Var = new vc3(l1bVar, (byte) 2);
+                this.b = true;
+                return ts4Var.f(vc3Var, this) == obj3 ? obj3 : obj2;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (!z2) {
+                        c4h.b(obj);
+                        kc3 kc3Var = l1bVar.e;
+                        j1b j1bVar = new j1b(l1bVar, o13Var, (byte) 0);
+                        this.b = true;
+                        if (kc3Var.a(j1bVar, this) == obj3) {
+                            obj2 = obj3;
+                        }
+                    } else {
+                        if (!z2) {
+                            ujd.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        c4h.b(obj);
+                    }
+                    return obj2;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    dra draVar = l1bVar.h;
+                    if (draVar == null) {
+                        g46.f("localSessionData");
+                        throw null;
+                    }
+                    l1bVar.d.getClass();
+                    l1bVar.h = dra.a(draVar, null, eud.a(), null, 5);
+                    return obj2;
+                }
         }
     }
 }

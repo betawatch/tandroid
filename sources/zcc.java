@@ -1,46 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zcc extends x9c {
-    public int date;
-    public String device;
-    private int flags;
-    public long hash;
-    public String location;
-    public boolean unconfirmed;
-
+public final class zcc extends p8c {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateNewAuthorization";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.unconfirmed = TLObject.hasFlag(readInt32, 1);
-        this.hash = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.date = inputSerializedData.readInt32(z);
-            this.device = inputSerializedData.readString(z);
-            this.location = inputSerializedData.readString(z);
-        }
+        return "updateReadFeaturedStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1991136273);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.device);
-            outputSerializedData.writeString(this.location);
-        }
+        outputSerializedData.writeInt32(1461528386);
     }
 }

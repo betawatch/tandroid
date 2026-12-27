@@ -1,37 +1,72 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class eu7 extends zx5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+public final class eu7 extends ptg implements ScheduledFuture, vk6, Future {
+    public final t2 b;
+    public final ScheduledFuture c;
 
-    public eu7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public eu7(t2 t2Var, ScheduledFuture scheduledFuture) {
+        this.b = t2Var;
+        this.c = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || eu7.class != obj.getClass()) {
-            return false;
-        }
-        eu7 eu7Var = (eu7) obj;
-        return this.b == eu7Var.b && this.c == eu7Var.c && this.d == eu7Var.d && Arrays.equals(this.e, eu7Var.e) && Arrays.equals(this.f, eu7Var.f);
+    @Override // vk6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
+        }
+        return e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override // ptg
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

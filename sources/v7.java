@@ -7,7 +7,7 @@ import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class v7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -49,83 +49,83 @@ public final class v7 extends AnimatorListenerAdapter {
                 chatActivityEnterView.b7 = null;
                 chatActivityEnterView.c7 = false;
                 if (!chatActivityEnterView.Q2) {
-                    p02 p02Var = chatActivityEnterView.I0;
-                    if (p02Var != null) {
-                        p02Var.setText("");
+                    o02 o02Var = chatActivityEnterView.I0;
+                    if (o02Var != null) {
+                        o02Var.setText("");
                         chatActivityEnterView.I0.setAlpha(1.0f);
                     }
-                    nt3 nt3Var = chatActivityEnterView.m1;
-                    if (nt3Var != null) {
-                        nt3Var.o();
+                    mt3 mt3Var = chatActivityEnterView.m1;
+                    if (mt3Var != null) {
+                        mt3Var.o();
                     }
                     chatActivityEnterView.U0.invalidate();
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new lp1(this, f, b2));
+                    ofFloat.addUpdateListener(new kp1(this, f, b2));
                     ofFloat.setDuration(200L);
-                    ofFloat.setInterpolator(d93.g);
+                    ofFloat.setInterpolator(c93.g);
                     ofFloat.start();
                     break;
                 }
                 break;
             case 4:
-                d09 d09Var = (d09) obj;
-                d09Var.L.e();
-                d09Var.b = f;
+                dz8 dz8Var = (dz8) obj;
+                dz8Var.L.e();
+                dz8Var.b = f;
                 if (f <= 0.0f) {
-                    d09Var.K = -1;
+                    dz8Var.K = -1;
                 }
-                d09Var.c(true);
-                d09Var.f = false;
-                if (d09Var.T != null && Math.abs(f - 1.0f) < 0.01f) {
-                    d09Var.T.run();
+                dz8Var.c(true);
+                dz8Var.f = false;
+                if (dz8Var.T != null && Math.abs(f - 1.0f) < 0.01f) {
+                    dz8Var.T.run();
                     break;
                 }
                 break;
             case 5:
-                gd9 gd9Var = (gd9) obj;
-                cye cyeVar = gd9Var.r;
-                cyeVar.getClass();
-                cyeVar.setLayerType(0, null);
+                gc9 gc9Var = (gc9) obj;
+                nwe nweVar = gc9Var.r;
+                nweVar.getClass();
+                nweVar.setLayerType(0, null);
                 if (f != 0.0f) {
-                    if (!gd9Var.V) {
-                        ValueAnimator valueAnimator = gd9Var.T;
+                    if (!gc9Var.V) {
+                        ValueAnimator valueAnimator = gc9Var.T;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                         }
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(gd9Var.U, 1.0f);
-                        gd9Var.T = ofFloat2;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(gc9Var.U, 1.0f);
+                        gc9Var.T = ofFloat2;
                         ofFloat2.setDuration(320L);
-                        gd9Var.T.setInterpolator(d93.g);
-                        gd9Var.T.addUpdateListener(new bd9(gd9Var, b3));
-                        gd9Var.T.start();
+                        gc9Var.T.setInterpolator(c93.g);
+                        gc9Var.T.addUpdateListener(new bc9(gc9Var, b3));
+                        gc9Var.T.start();
                         break;
                     }
                 } else {
-                    gd9Var.b();
+                    gc9Var.b();
                     break;
                 }
                 break;
             case 6:
-                tk9 tk9Var = (tk9) obj;
-                tk9Var.J = f;
-                tk9Var.invalidate();
+                tj9 tj9Var = (tj9) obj;
+                tj9Var.J = f;
+                tj9Var.invalidate();
                 break;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                g6b g6bVar = (g6b) obj;
-                g6bVar.w = f;
+                h5b h5bVar = (h5b) obj;
+                h5bVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (ord.I.o()) {
-                    an.h(colorMatrix, (1.0f - g6bVar.w) * (-0.3f));
+                if (fqd.I.o()) {
+                    an.h(colorMatrix, (1.0f - h5bVar.w) * (-0.3f));
                 }
-                g6bVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                h5bVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             default:
-                pxe pxeVar = (pxe) obj;
-                if (pxeVar.v0 == animator) {
-                    pxeVar.v0 = null;
-                    pxeVar.c1(f);
-                    pxeVar.A0.m(false);
+                bwe bweVar = (bwe) obj;
+                if (bweVar.v0 == animator) {
+                    bweVar.v0 = null;
+                    bweVar.c1(f);
+                    bweVar.A0.m(false);
                     break;
                 }
                 break;
@@ -136,9 +136,9 @@ public final class v7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                d09 d09Var = (d09) this.c;
-                d09Var.f = true;
-                d09Var.c = this.b;
+                dz8 dz8Var = (dz8) this.c;
+                dz8Var.f = true;
+                dz8Var.c = this.b;
                 break;
             default:
                 super.onAnimationStart(animator);

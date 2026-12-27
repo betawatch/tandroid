@@ -1,56 +1,44 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface qme {
-    Surface a();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class qme implements View.OnAttachStateChangeListener {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        pme a;
+        rme rmeVar = (rme) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (rmeVar == null || (a = j9h.a(view, rmeVar)) == null) {
+            return;
+        }
+        ArrayList arrayList = rmeVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cp9) a.a.c).add((v95) obj);
+        }
+    }
 
-    void b();
-
-    boolean c();
-
-    void d();
-
-    void e(float f);
-
-    void f(Surface surface, w5b w5bVar);
-
-    boolean g(long j, ome omeVar);
-
-    void h();
-
-    void i();
-
-    void j(bl3 bl3Var);
-
-    void k(long j);
-
-    void l(int i);
-
-    void m();
-
-    boolean n(cx4 cx4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(zje zjeVar);
-
-    boolean u();
-
-    void v(int i, long j, cx4 cx4Var, List list);
-
-    void w();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        pme pmeVar;
+        rme rmeVar = (rme) view.getTag(R.id.tag_view_on_post_draw_state);
+        if (rmeVar == null || (pmeVar = rmeVar.b) == null) {
+            return;
+        }
+        ArrayList arrayList = rmeVar.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cp9) pmeVar.a.c).remove((v95) obj);
+        }
+        rmeVar.b = null;
+    }
 }

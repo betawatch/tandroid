@@ -1,35 +1,20 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hf6 implements ke9 {
-    public volatile Set a;
-    public volatile Set b;
+public final class hf6 {
+    public static final /* synthetic */ hf6[] a = {new hf6("SYNCHRONIZED", 0), new hf6("PUBLICATION", 1), new hf6("NONE", 2)};
 
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((ke9) it.next()).get());
-        }
-        this.a = null;
+    /* JADX INFO: Fake field, exist only in values array */
+    hf6 EF5;
+
+    public static hf6 valueOf(String str) {
+        return (hf6) Enum.valueOf(hf6.class, str);
     }
 
-    @Override // ke9
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
-        }
-        return DesugarCollections.unmodifiableSet(this.b);
+    public static hf6[] values() {
+        return (hf6[]) a.clone();
     }
 }

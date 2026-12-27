@@ -1,197 +1,94 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public class tta extends AbstractCollection implements Set {
-    public final Set a;
-    public final n09 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class tta extends ImageSpan {
+    public static i5e b;
+    public final /* synthetic */ byte a = 1;
 
-    public tta(Set set, n09 n09Var) {
-        this.a = set;
-        this.b = n09Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        i4h.f(this.b.apply(obj));
-        return this.a.add(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            i4h.f(this.b.apply(it.next()));
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tta() {
+        super(r0, 0);
+        i5e i5eVar = b;
+        if (i5eVar == null) {
+            i5eVar = new i5e(fqd.i2);
+            b = i5eVar;
         }
-        return this.a.addAll(collection);
+        float textSize = fqd.i2.getTextSize() * 0.89f;
+        int i = (int) (0.02f * textSize);
+        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        n09 n09Var = this.b;
-        if (!z || !(set instanceof List)) {
-            Iterator it = set.iterator();
-            n09Var.getClass();
-            while (it.hasNext()) {
-                if (n09Var.apply(it.next())) {
-                    it.remove();
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = getDrawable();
+                canvas.save();
+                int i6 = paint.getFontMetricsInt().descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (oo6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
                 }
-            }
-            return;
+                drawable.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                break;
         }
-        List list = (List) set;
-        n09Var.getClass();
-        int i = 0;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            if (!n09Var.apply(obj)) {
-                if (i2 > i) {
-                    try {
-                        list.set(i, obj);
-                    } catch (IllegalArgumentException unused) {
-                        hyg.d(list, n09Var, i, i2);
-                        return;
-                    } catch (UnsupportedOperationException unused2) {
-                        hyg.d(list, n09Var, i, i2);
-                        return;
-                    }
+    }
+
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
                 }
-                i++;
-            }
-        }
-        list.subList(i, list.size()).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
-        }
-        if (z) {
-            return this.b.apply(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!contains(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return u6h.a(this, obj);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return u6h.c(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return !hyg.a(this.a, this.b);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        n09 n09Var = this.b;
-        n09Var.getClass();
-        return new g76(it, n09Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        return contains(obj) && this.a.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        Iterator it = this.a.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (this.b.apply(it.next())) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            g76 g76Var = (g76) it;
-            if (!g76Var.hasNext()) {
-                return arrayList.toArray();
-            }
-            arrayList.add(g76Var.next());
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            g76 g76Var = (g76) it;
-            if (g76Var.hasNext()) {
-                arrayList.add(g76Var.next());
-            } else {
-                return arrayList.toArray(objArr);
-            }
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
+                break;
+            default:
+                super.updateDrawState(textPaint);
+                break;
         }
+    }
+
+    public /* synthetic */ tta(Drawable drawable) {
+        super(drawable);
     }
 }

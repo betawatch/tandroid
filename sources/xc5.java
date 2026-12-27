@@ -1,55 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xc5 extends z71 {
-    public final RectF p0;
-    public boolean q0;
-    public float r0;
-    public final dh1 s0;
+public final class xc5 extends z09 {
+    public final /* synthetic */ byte r;
 
-    public xc5(Context context, krd krdVar) {
-        super(krdVar, context, true);
-        this.p0 = new RectF();
-        dh1 dh1Var = new dh1();
-        this.s0 = dh1Var;
-        dh1Var.n = 1.2f;
-        dh1Var.k = false;
-        dh1Var.m = 4.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xc5(int i, int i2, int i3, int i4, bqd bqdVar, byte b) {
+        super(i, i2, i3, i4, bqdVar);
+        this.r = b;
     }
 
-    @Override // z71, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.q0;
-        float f = this.r0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.r0 = f2;
-            if (f2 > 3.0f) {
-                this.q0 = false;
-            }
-        } else {
-            float f3 = f - 0.016f;
-            this.r0 = f3;
-            if (f3 < 1.0f) {
-                this.q0 = true;
-            }
+    @Override // z09
+    public final int c(int i) {
+        switch (this.r) {
         }
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.p0;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        a29.d().f((-getMeasuredWidth()) * 0.1f * this.r0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), a29.d().e());
-        int measuredWidth2 = getMeasuredWidth();
-        dh1 dh1Var = this.s0;
-        dh1Var.f = measuredWidth2;
-        dh1Var.a(an.M(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        return fqd.D0(i);
     }
 }

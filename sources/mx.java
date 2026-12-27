@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mx extends FrameLayout implements ppd, hrd {
+public final class mx extends FrameLayout implements god, ypd {
     public final /* synthetic */ o H;
     public int a;
     public final k b;
@@ -50,7 +50,7 @@ public final class mx extends FrameLayout implements ppd, hrd {
         kx kxVar = new kx(this);
         this.c = kxVar;
         kVar.setAdapter(kxVar);
-        int v0 = ord.v0(null, ord.X5, false);
+        int v0 = fqd.v0(null, fqd.X5, false);
         this.a = v0;
         an.B3(kVar, v0);
         addView(kVar);
@@ -60,12 +60,12 @@ public final class mx extends FrameLayout implements ppd, hrd {
         setWillNotDraw(false);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.X5));
+        hashSet.add(Integer.valueOf(fqd.X5));
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.f;
         if (yxVar != null) {
@@ -132,7 +132,7 @@ public final class mx extends FrameLayout implements ppd, hrd {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -179,7 +179,7 @@ public final class mx extends FrameLayout implements ppd, hrd {
             if (n != null) {
                 int height = mxVar.f.d.getHeight() + an.M(4.0f);
                 mxVar.s = height;
-                M = de9.v(4.0f, height, M);
+                M = dd9.v(4.0f, height, M);
                 yx yxVar = mxVar.f;
                 yxVar.s = i4;
                 yxVar.w = mxVar.r;
@@ -189,7 +189,7 @@ public final class mx extends FrameLayout implements ppd, hrd {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = mxVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (mxVar.y.K) {
-                alignment = xjb.a();
+                alignment = yib.a();
             }
             yx n2 = o.n(oVar, mxVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, mxVar.y);
             mxVar.h = n2;
@@ -219,18 +219,18 @@ public final class mx extends FrameLayout implements ppd, hrd {
         return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         k kVar = this.b;
         if (kVar != null) {
             try {
-                int v0 = ord.v0(null, ord.X5, false);
+                int v0 = fqd.v0(null, fqd.X5, false);
                 if (v0 != this.a) {
                     this.a = v0;
                     an.B3(kVar, v0);
                 }
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
     }

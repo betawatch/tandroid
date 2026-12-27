@@ -1,80 +1,38 @@
 // default package
 
-import android.net.Uri;
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class c81 extends ji0 {
-    public final b81 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
+public final class c81 implements ByteChannel {
+    public ByteBuffer a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c81(byte[] bArr) {
-        super(false);
-        b81 b81Var = new b81(bArr);
-        this.a = b81Var;
-        i4h.f(bArr.length > 0);
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    @Override // ec3
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
-        }
-        this.b = null;
-        this.c = null;
-    }
-
-    @Override // ec3
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // ec3
-    public final long open(kc3 kc3Var) {
-        transferInitializing(kc3Var);
-        Uri uri = kc3Var.a;
-        long j = kc3Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = kc3Var.e;
-        if (j2 > bArr.length) {
-            throw new hc3(2008);
-        }
-        int i = (int) j2;
-        this.d = i;
-        int length = bArr.length - i;
-        this.e = length;
-        if (j != -1) {
-            this.e = (int) Math.min(length, j);
-        }
-        this.f = true;
-        transferStarted(kc3Var);
-        return j != -1 ? j : this.e;
-    }
-
-    @Override // wb3
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.e;
-        if (i3 == 0) {
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
             return -1;
         }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

@@ -1,62 +1,62 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class c04 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ o04 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ e04 d;
+public final class c04 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    public c04(e04 e04Var, int i, o04 o04Var, boolean z) {
-        this.d = e04Var;
-        this.a = i;
-        this.b = o04Var;
-        this.c = z;
+    public /* synthetic */ c04(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        e04 e04Var = this.d;
-        boolean z = e04Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                e04Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                o04 o04Var = this.b;
-                o04Var.setText(subSequence);
-                o04Var.setSelection(o04Var.length());
-                e04Var.a = false;
-            }
-            e04Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                d04 d04Var = (d04) callback;
+                d04Var.n = z;
+                if (d04Var.h) {
+                    d04Var.c();
                     break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
                 }
-            }
+                break;
+            case 1:
+                p04 p04Var = (p04) callback;
+                p04Var.s = z;
+                if (p04Var.n) {
+                    p04Var.c();
+                }
+                p04Var.a(z);
+                break;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    uia uiaVar = (uia) callback;
+                    uiaVar.c2 = true;
+                    vh6 vh6Var = (vh6) uiaVar.m1.getLayoutManager();
+                    xh6 xh6Var = new xh6(uiaVar.getContext(), 2);
+                    xh6Var.a = 1;
+                    xh6Var.p = (a.getCurrentActionBarHeight() + an.m) - an.M(1.0f);
+                    vh6Var.v0(xh6Var);
+                    break;
+                }
+                break;
         }
-        hp hpVar = e04Var.y;
-        if (hpVar == null || i <= 0) {
-            return;
-        }
-        hpVar.a();
-        e04Var.c();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

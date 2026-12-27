@@ -1,60 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gb7 implements rb7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sb7 b;
-    public final /* synthetic */ int c;
+import android.os.Build;
+import android.text.TextUtils;
 
-    public /* synthetic */ gb7(sb7 sb7Var, int i, byte b) {
-        this.a = b;
-        this.b = sb7Var;
-        this.c = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class gb7 {
+    public kb7 a;
+
+    public gb7(String str, int i, int i2) {
+        if (str == null) {
+            j9f.i("package shouldn't be null");
+            throw null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            no6.j("packageName should be nonempty");
+            throw null;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new kb7(str, i, i2);
+            return;
+        }
+        jb7 jb7Var = new jb7(str, i, i2);
+        gf5.b(i, i2, str);
+        this.a = jb7Var;
     }
 
-    @Override // rb7
-    public final void a(z97 z97Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        sb7 sb7Var = this.b;
-        switch (b) {
-            case 0:
-                ab7 ab7Var = sb7Var.j;
-                ab7Var.t();
-                kx8 kx8Var = ab7Var.t;
-                int i3 = kf6.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        rmf.g("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                kx8Var.n0(i);
-                break;
-            default:
-                ab7 ab7Var2 = sb7Var.j;
-                ab7Var2.t();
-                kx8 kx8Var2 = ab7Var2.t;
-                int i4 = kf6.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        po6.j(ayb.i(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
-                }
-                kx8Var2.v(z);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof gb7) {
+            return this.a.equals(((gb7) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

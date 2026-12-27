@@ -1,35 +1,16 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g79 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i79 b;
-
-    public /* synthetic */ g79(i79 i79Var, byte b) {
-        this.a = b;
-        this.b = i79Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        i79 i79Var = this.b;
-        switch (b) {
-            case 0:
-                q2d q2dVar = new q2d();
-                q2dVar.suggestion = "VALIDATE_PASSWORD";
-                q2dVar.peer = new TLRPC.TL_inputPeerEmpty();
-                i79Var.c.getConnectionsManager().sendRequest(q2dVar, new g79(i79Var, b2));
-                break;
-            default:
-                i79Var.c.getMessagesController().e3(true);
-                break;
-        }
+public final class g79 extends wn4 {
+    @Override // wn4, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(an.M(2.0f), 0.0f);
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
     }
 }

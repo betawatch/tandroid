@@ -1,72 +1,42 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
+import android.content.Context;
 import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class kne {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class kne extends wh6 {
+    public final /* synthetic */ tj2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kne(tj2 tj2Var, Context context) {
+        super(context);
+        this.r = tj2Var;
     }
 
-    public static w9f b(View view, w9f w9fVar, Rect rect) {
-        WindowInsets g = w9fVar.g();
-        if (g != null) {
-            return w9f.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return w9fVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, s78 s78Var) {
-        jne jneVar = s78Var != null ? new jne(view, s78Var) : null;
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(R.id.tag_on_apply_window_listener, jneVar);
-        }
-        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
-            return;
-        }
-        if (jneVar != null) {
-            view.setOnApplyWindowInsetsListener(jneVar);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((an.M(21.0f) + r6.getRight()) > ((pne) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // wh6, mo9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, lo9 lo9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - an.M(21.0f) < 0)) {
+            j += an.M(60.0f);
         } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= an.M(60.0f);
         }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
+        int k = k(p(), view);
+        int max = Math.max(q28.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            lo9Var.b(-j, -k, max, this.j);
+        }
     }
 }

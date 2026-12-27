@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class z78 implements qd1 {
-    public final ty4 a;
-    public final /* synthetic */ a88 b;
+import org.telegram.messenger.PushListenerController;
 
-    public z78(a88 a88Var, ty4 ty4Var) {
-        this.b = a88Var;
-        this.a = ty4Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z78 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ z78(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
-    @Override // qd1
-    public final void cancel() {
-        a88 a88Var = this.b;
-        ju juVar = a88Var.b;
-        ty4 ty4Var = this.a;
-        juVar.remove(ty4Var);
-        if (i46.a(a88Var.c, ty4Var)) {
-            ty4Var.a();
-            a88Var.c = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                p51 t = e88.h().t(oo6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
+                break;
+            default:
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                break;
         }
-        ty4Var.b.remove(this);
-        u05 u05Var = ty4Var.c;
-        if (u05Var != null) {
-            u05Var.invoke();
-        }
-        ty4Var.c = null;
+    }
+
+    public /* synthetic */ z78(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

@@ -1,68 +1,48 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class rr9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public double g;
-    public int h;
-    public int i;
-    public ByteBuffer j;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qx1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ bqd d;
+    public final /* synthetic */ hh7 e;
 
-    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
-        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
-            d();
-            return false;
-        }
-        if (i != -1) {
-            this.j.position(i * 20);
-        }
-        this.j.putFloat(pointF.x);
-        this.j.putFloat(pointF.y);
-        this.j.putFloat(f);
-        this.j.putFloat(f2);
-        this.j.putFloat(f3);
-        return true;
+    public /* synthetic */ rr9(qx1 qx1Var, Activity activity, bqd bqdVar, hh7 hh7Var, byte b) {
+        this.a = b;
+        this.b = qx1Var;
+        this.c = activity;
+        this.d = bqdVar;
+        this.e = hh7Var;
     }
 
-    public final void b(int i) {
-        int i2 = this.h + i;
-        if (i2 > this.i || this.j == null) {
-            d();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hh7 hh7Var = this.e;
+        bqd bqdVar = this.d;
+        Activity activity = this.c;
+        qx1 qx1Var = this.b;
+        byte b2 = 2;
+        switch (b) {
+            case 0:
+                w51.b0(qx1Var).c(an.S2(oo6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), bqdVar)).j();
+                qx1Var.lb(hh7Var);
+                qx1Var.nb(hh7Var);
+                break;
+            case 1:
+                w51.b0(qx1Var).c(an.S2(oo6.M0(2131754480, null), -1, 2, new p9(activity, b2), bqdVar)).j();
+                qx1Var.lb(hh7Var);
+                qx1Var.nb(hh7Var);
+                break;
+            default:
+                w51.b0(qx1Var).c(an.S2(oo6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), bqdVar)).j();
+                qx1Var.lb(hh7Var);
+                qx1Var.nb(hh7Var);
+                break;
         }
-        this.h = i2;
-    }
-
-    public final void c() {
-        this.h = 0;
-        if (this.j != null) {
-            return;
-        }
-        this.i = 256;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
-    }
-
-    public final void d() {
-        if (this.j != null) {
-            this.j = null;
-        }
-        int max = Math.max(this.i << 1, 256);
-        this.i = max;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
     }
 }

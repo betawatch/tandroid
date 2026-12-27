@@ -1,284 +1,257 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class xge extends d01 {
-    public boolean A1;
-    public int B1;
-    public int C1;
-    public int D1;
-    public int E1;
-    public int F1;
-    public int G1;
-    public int H1;
-    public int I1;
-    public int J1;
-    public final fm4 K1;
-    public final boolean L1;
-    public TextView k1;
-    public final FrameLayout l1;
-    public final tda m1;
-    public no9 n1;
-    public no9 o1;
-    public final Drawable p1;
-    public final View q1;
-    public AnimatorSet r1;
-    public final hmb s1;
-    public final it4 t1;
-    public final wge u1;
-    public final RectF v1;
-    public int w1;
-    public float x1;
-    public int y1;
-    public boolean z1;
+public final class xge extends Drawable implements xn, o00, m28 {
+    public final cd5 a;
+    public final byte b;
+    public float c;
+    public final boolean d;
+    public ImageReceiver e;
+    public final HashSet f;
+    public final pn h;
+    public final wge n;
+    public final ImageReceiver r;
+    public final int s;
+    public boolean w;
+    public final TLRPC.TL_videoSizeStickerMarkup x;
 
-    static {
-        new po("colorProgress", (byte) 20);
-    }
-
-    public xge(int i, krd krdVar, Context context) {
-        super(1, krdVar, context, false);
-        this.v1 = new RectF();
-        this.z1 = true;
-        this.A1 = true;
-        this.B1 = ord.rj;
-        this.C1 = ord.c6;
-        int i2 = ord.X5;
-        this.D1 = i2;
-        this.E1 = i2;
-        this.F1 = ord.A6;
-        int i3 = ord.s6;
-        this.G1 = i3;
-        this.H1 = i3;
-        int i4 = ord.K5;
-        this.I1 = i4;
-        this.J1 = i4;
-        this.L1 = true;
-        this.K0 = krdVar;
-        G0();
-        this.r0 = (byte) 75;
-        this.a = i;
-        this.p1 = w50.e(context, R.drawable.sheet_shadow_round);
-        vge z0 = z0(context);
-        this.b = z0;
-        z0.setWillNotDraw(false);
-        this.b.setClipChildren(false);
-        ViewGroup viewGroup = this.b;
-        int i5 = this.v0;
-        viewGroup.setPadding(i5, 0, i5, 0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.l1 = frameLayout;
-        wge wgeVar = new wge(this, context, krdVar);
-        this.u1 = wgeVar;
-        wgeVar.y = true;
-        wgeVar.updateColors();
-        wgeVar.setPadding(an.M(4.0f), an.M(4.0f), an.M(4.0f), an.M(4.0f));
-        frameLayout.addView(wgeVar, tzg.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
-        it4 it4Var = new it4(context, null);
-        this.t1 = it4Var;
-        it4Var.setViewType(6);
-        it4Var.x = false;
-        it4Var.setUseHeaderOffset(true);
-        hmb hmbVar = new hmb(context, it4Var, 1, null);
-        this.s1 = hmbVar;
-        hmbVar.addView(it4Var, 0, tzg.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
-        String M0 = qo6.M0(2131747736, null);
-        x8b x8bVar = hmbVar.d;
-        x8bVar.setText(M0);
-        String M02 = qo6.M0(2131745369, null);
-        pj6 pj6Var = hmbVar.e;
-        pj6Var.setText(M02);
-        hmbVar.setVisibility(8);
-        hmbVar.setAnimateLayoutChange(true);
-        hmbVar.e(true, false);
-        int i6 = this.F1;
-        int i7 = this.G1;
-        int i8 = this.D1;
-        x8bVar.setTag(Integer.valueOf(i6));
-        krd krdVar2 = hmbVar.n;
-        qsd.X(x8bVar, i6, krdVar2);
-        pj6Var.setTag(Integer.valueOf(i7));
-        qsd.X(pj6Var, i7, krdVar2);
-        hmbVar.K = i8;
-        this.b.addView(hmbVar, tzg.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
-        tda tdaVar = new tda(this, context, krdVar, (byte) 7);
-        this.m1 = tdaVar;
-        tdaVar.setOverScrollMode(2);
-        tdaVar.setTag(13);
-        tdaVar.setPadding(0, 0, 0, an.M(48.0f));
-        tdaVar.setClipToPadding(false);
-        tdaVar.setHideIfEmpty(false);
-        qsd.l(tdaVar, 20, this.C1, krdVar);
-        getContext();
-        fm4 fm4Var = new fm4(an.M(8.0f), 0, tdaVar);
-        this.K1 = fm4Var;
-        fm4Var.P = false;
-        tdaVar.setLayoutManager(fm4Var);
-        tdaVar.setHorizontalScrollBarEnabled(false);
-        tdaVar.setVerticalScrollBarEnabled(false);
-        this.b.addView(tdaVar, tzg.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        tdaVar.setOnScrollListener(new ncb(this, (byte) 13));
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, an.i1(), 51);
-        layoutParams.topMargin = an.M(58.0f);
-        View view = new View(context);
-        this.q1 = view;
-        view.setAlpha(0.0f);
-        view.setTag(1);
-        this.b.addView(view, layoutParams);
-        this.b.addView(frameLayout, tzg.e(-1, 58, 51));
-        D0(0.0f);
-        tdaVar.setEmptyView(hmbVar);
-        tdaVar.a2 = true;
-        tdaVar.b2 = false;
-    }
-
-    public abstract void A0(MotionEvent motionEvent, n7 n7Var);
-
-    public final void B0(boolean z) {
-        Integer num;
-        View view = this.q1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag == null) {
-                return;
-            } else {
-                num = null;
-            }
-        } else if (tag != null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public xge(TLRPC.VideoSize videoSize, boolean z, int i) {
+        cd5 cd5Var = new cd5();
+        this.a = cd5Var;
+        this.f = new HashSet();
+        this.r = new ImageReceiver(null);
+        this.s = aee.w0;
+        this.b = i;
+        this.d = z;
+        cd5Var.d(fr2.p(videoSize.background_colors.get(0).intValue(), q28.d4), videoSize.background_colors.size() > 1 ? fr2.p(videoSize.background_colors.get(1).intValue(), q28.d4) : 0, videoSize.background_colors.size() > 2 ? fr2.p(videoSize.background_colors.get(2).intValue(), q28.d4) : 0, videoSize.background_colors.size() > 3 ? fr2.p(videoSize.background_colors.get(3).intValue(), q28.d4) : 0);
+        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
+            pn pnVar = new pn((i == 1 && z) ? 7 : i == 2 ? 15 : 8, aee.w0, ((TLRPC.TL_videoSizeEmojiMarkup) videoSize).emoji_id);
+            this.h = pnVar;
+            pnVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             return;
+        }
+        if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
+            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
+            wge wgeVar = new wge(this);
+            this.n = wgeVar;
+            wgeVar.N0 = true;
+            if (i == 1) {
+                wgeVar.M(2);
+            }
+            d();
+        }
+    }
+
+    @Override // o00
+    public final void b(ImageReceiver imageReceiver) {
+        HashSet hashSet = this.f;
+        hashSet.remove(imageReceiver);
+        if (hashSet.isEmpty()) {
+            pn pnVar = this.h;
+            if (pnVar != null) {
+                pnVar.n(this);
+            }
+            wge wgeVar = this.n;
+            if (wgeVar != null) {
+                wgeVar.J();
+            }
+            ImageReceiver imageReceiver2 = this.r;
+            if (imageReceiver2 != null) {
+                imageReceiver2.J();
+            }
+        }
+        if (this.x != null) {
+            q28.f(this.s).n(this, q28.D0);
+        }
+    }
+
+    @Override // o00
+    public final void c(ImageReceiver imageReceiver) {
+        if (imageReceiver != null) {
+            this.c = imageReceiver.a1[0];
+            HashSet hashSet = this.f;
+            if (hashSet.isEmpty()) {
+                pn pnVar = this.h;
+                if (pnVar != null) {
+                    pnVar.a(this);
+                }
+                wge wgeVar = this.n;
+                if (wgeVar != null) {
+                    wgeVar.H();
+                }
+                ImageReceiver imageReceiver2 = this.r;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.H();
+                }
+            }
+            hashSet.add(imageReceiver);
+            if (this.x != null) {
+                q28.f(this.s).b(this, q28.D0);
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        TLRPC.Document document;
+        String str;
+        String str2;
+        String str3;
+        c57 e0 = c57.e0(this.s);
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = this.x;
+        TLRPC.TL_messages_stickerSet o0 = e0.o0(tL_videoSizeStickerMarkup.stickerset, false);
+        if (o0 != null) {
+            this.w = true;
+            for (int i = 0; i < o0.documents.size(); i++) {
+                if (o0.documents.get(i).id == tL_videoSizeStickerMarkup.sticker_id) {
+                    TLRPC.Document document2 = o0.documents.get(i);
+                    boolean z = this.d;
+                    byte b = this.b;
+                    if (z && b == 1) {
+                        str3 = "50_50";
+                    } else {
+                        if (b != 2) {
+                            document = null;
+                            str = null;
+                            str2 = "50_50_firstframe";
+                            this.n.X(mz5.b(document2), str2, mz5.b(document), str, null, null, aw3.f(document2, fqd.g6, 0.2f, null), 0L, "tgs", document2, 0);
+                            if (b != 3) {
+                                this.r.Y(mz5.b(document2), "100_100", null, null, null, 0L, "tgs", document2, 0);
+                                return;
+                            }
+                            return;
+                        }
+                        str3 = "100_100";
+                    }
+                    str2 = str3;
+                    str = "50_50_firstframe";
+                    document = document2;
+                    this.n.X(mz5.b(document2), str2, mz5.b(document), str, null, null, aw3.f(document2, fqd.g6, 0.2f, null), 0L, "tgs", document2, 0);
+                    if (b != 3) {
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != q28.D0 || this.w) {
+            return;
+        }
+        d();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = getBounds().left;
+        float f2 = getBounds().top;
+        float f3 = getBounds().right;
+        float f4 = getBounds().bottom;
+        cd5 cd5Var = this.a;
+        cd5Var.b(f, f2, f3, f4);
+        Paint paint = cd5Var.c;
+        if (this.e != null) {
+            this.c = r1.a1[0];
+        }
+        float f5 = this.c;
+        if (f5 == 0.0f) {
+            canvas.drawRect(getBounds(), paint);
         } else {
-            num = 1;
+            canvas.drawRoundRect(cd5Var.h, f5, f5, paint);
         }
-        view.setTag(num);
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.r1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.r1 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
-        this.r1.setDuration(150L);
-        this.r1.addListener(new sza((byte) 11, this, z));
-        this.r1.start();
-    }
-
-    public abstract void C0(String str);
-
-    public final void D0(float f) {
-        this.x1 = f;
-        this.y1 = an.U0(f, 1.0f, ord.u0(this.D1, this.K0), ord.u0(this.E1, this.K0));
-        this.p1.setColorFilter(new PorterDuffColorFilter(this.y1, PorterDuff.Mode.MULTIPLY));
-        E(this.y1);
-        int i = this.y1;
-        this.I0 = i;
-        tda tdaVar = this.m1;
-        tdaVar.setGlowColor(i);
-        int U0 = an.U0(f, 1.0f, ord.v0(null, this.H1, false), ord.v0(null, this.G1, false));
-        int U02 = an.U0(f, 1.0f, ord.v0(null, this.J1, false), ord.v0(null, this.I1, false));
-        int childCount = tdaVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = tdaVar.getChildAt(i2);
-            if (childAt instanceof xn5) {
-                ((xn5) childAt).a(U0, U0);
-            } else if (childAt instanceof do5) {
-                ((do5) childAt).f(this.q1.getTag() != null ? this.I1 : this.J1, U02);
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
+        pn pnVar = this.h;
+        if (pnVar != null) {
+            gn gnVar = pnVar.k;
+            if (gnVar != null) {
+                gnVar.p0((int) ((width << 1) * 0.13f));
             }
+            pnVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
+            pnVar.draw(canvas);
         }
-        this.b.invalidate();
-        tdaVar.invalidate();
-        this.c.invalidate();
-    }
-
-    public void E0(int i) {
-        this.m1.setTopGlowOffset(i);
-        float f = i;
-        this.l1.setTranslationY(f);
-        this.s1.setTranslationY(f);
-        this.b.invalidate();
-    }
-
-    public final void F0(int i) {
-        if (isShowing()) {
-            this.m1.getViewTreeObserver().addOnPreDrawListener(new vza(this, i, (byte) 1));
+        wge wgeVar = this.n;
+        if (wgeVar != null) {
+            float f6 = width << 1;
+            wgeVar.p0((int) (0.13f * f6));
+            wgeVar.h0(centerX - width, centerY - width, f6, f6);
+            wgeVar.g(canvas);
         }
     }
 
-    public void H0() {
-        tda tdaVar = this.m1;
-        if (tdaVar.getChildCount() > 0) {
-            pp9 N = tdaVar.N(0);
-            int top = N != null ? N.a.getTop() - an.M(8.0f) : 0;
-            int i = (top <= 0 || N == null || N.b() != 0) ? 0 : top;
-            if (top < 0 || N == null || N.b() != 0) {
-                B0(true);
-                top = i;
-            } else {
-                B0(false);
-            }
-            if (this.w1 != top) {
-                this.w1 = top;
-                E0(top);
-            }
+    public final boolean equals(Object obj) {
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || xge.class != obj.getClass()) {
+            return false;
+        }
+        xge xgeVar = (xge) obj;
+        pn pnVar = xgeVar.h;
+        if (this.b != xgeVar.b) {
+            return false;
+        }
+        cd5 cd5Var = this.a;
+        int i = cd5Var.d;
+        cd5 cd5Var2 = xgeVar.a;
+        if (i != cd5Var2.d || cd5Var.e != cd5Var2.e || cd5Var.f != cd5Var2.f || cd5Var.g != cd5Var2.g) {
+            return false;
+        }
+        pn pnVar2 = this.h;
+        if (pnVar2 != null && pnVar != null) {
+            return pnVar2.h() == pnVar.h();
+        }
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
+        return tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = xgeVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // xn
+    public final void invalidate() {
+        Iterator it = this.f.iterator();
+        while (it.hasNext()) {
+            ((ImageReceiver) it.next()).invalidate();
         }
     }
 
-    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
-    public void dismiss() {
-        an.x1(this.u1.O);
-        super.dismiss();
-    }
-
-    @Override // d01, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        if (this.k1 == null) {
-            TextView textView = new TextView(getContext());
-            this.k1 = textView;
-            qsd.X(textView, ord.d5, this.K0);
-            this.k1.setTextSize(1, 20.0f);
-            this.k1.setTypeface(an.o());
-            this.k1.setLines(1);
-            this.k1.setMaxLines(1);
-            this.k1.setSingleLine(true);
-            this.k1.setGravity((qo6.a0 ? 5 : 3) | 16);
-            this.k1.setEllipsize(TextUtils.TruncateAt.END);
-            TextView textView2 = this.k1;
-            FrameLayout.LayoutParams d = tzg.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
-            FrameLayout frameLayout = this.l1;
-            frameLayout.addView(textView2, d);
-            ((FrameLayout.LayoutParams) this.u1.getLayoutParams()).topMargin = an.M(30.0f);
-            frameLayout.getLayoutParams().height = an.M(94.0f);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.c.setAlpha(i);
+        pn pnVar = this.h;
+        if (pnVar != null) {
+            pnVar.setAlpha(i);
         }
-        this.k1.setText(charSequence);
     }
 
-    @Override // d01
-    public final boolean z() {
-        return false;
+    @Override // o00
+    public final void a(ti9 ti9Var) {
     }
 
-    public vge z0(Context context) {
-        return new vge(this, context);
-    }
-
-    public void G0() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

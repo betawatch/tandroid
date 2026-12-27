@@ -3,7 +3,7 @@ package org.jni_zero;
 import java.util.Collections;
 import org.jni_zero.JniPtrImplBase;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 @JNINamespace("jni_zero")
 /* loaded from: classes.dex */
 public class JniZero {
@@ -11,17 +11,17 @@ public class JniZero {
     private static boolean sInitialized;
     private static ClassLoader sPendingJniClassLoader;
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     interface Natives {
         void setJniClassLoader(ClassLoader classLoader);
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public interface SafePointersTracker {
         void destroy();
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public interface SafePointersTrackerFactory {
         SafePointersTracker create(Object obj, String str);
     }

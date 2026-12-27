@@ -1,249 +1,143 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ncb extends fp9 {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ncb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ tcb b;
 
-    public /* synthetic */ ncb(Object obj, byte b) {
+    public /* synthetic */ ncb(tcb tcbVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = tcbVar;
     }
 
-    @Override // fp9
-    public final void a(RecyclerView recyclerView, int i) {
-        yn9 yn9Var;
-        k0f k0fVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                if (i == 0) {
-                    ((jud) obj).w0 = false;
-                    break;
-                }
-                break;
-            case 7:
-                if (i == 1) {
-                    an.x1(((axd) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 8:
-                if (i == 1) {
-                    an.x1(((d1e) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 11:
-                if (i == 1) {
-                    an.x1(((gge) obj).T1.getEditText());
-                    break;
-                }
-                break;
-            case 12:
-                sge sgeVar = (sge) obj;
-                if (i != 1) {
-                    if (i == 0) {
-                        if (!sgeVar.V1) {
-                            oo9 oo9Var = sgeVar.m1;
-                            pp9 N = oo9Var.N(0);
-                            pp9 N2 = oo9Var.N(1);
-                            if (N != null && N2 != null && !sgeVar.L) {
-                                int top = N.a.getTop() - oo9Var.getPaddingTop();
-                                int top2 = (N2.a.getTop() + ((int) oo9Var.getY())) - an.m;
-                                if (top < 0 && top2 > 0) {
-                                    if (top2 <= (-top)) {
-                                        top = top2;
-                                    }
-                                    if (oo9Var.canScrollVertically(top)) {
-                                        sgeVar.V1 = true;
-                                        oo9Var.C0(0, top, d93.h);
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
-                            sgeVar.V1 = false;
-                            break;
-                        }
-                    }
-                } else {
-                    sgeVar.V1 = false;
-                    break;
-                }
-                break;
-            case 13:
-                xge xgeVar = (xge) obj;
-                tda tdaVar = xgeVar.m1;
-                if (i == 0 && xgeVar.z1) {
-                    if (an.M(13.0f) + xgeVar.w1 + xgeVar.u0 < (an.m << 1) && tdaVar.canScrollVertically(1) && (yn9Var = (yn9) tdaVar.N(0)) != null) {
-                        View view = yn9Var.a;
-                        if (view.getTop() > 0) {
-                            tdaVar.C0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 14:
-                if (i == 1) {
-                    an.x1(((UsersSelectActivity) obj).c);
-                    break;
-                }
-                break;
-            case 16:
-                if (i == 1 && (k0fVar = ((pxe) obj).r0) != null) {
-                    k0fVar.a();
-                    break;
-                }
-                break;
-            case 19:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    an.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                wallpapersListActivity.j0 = i != 0;
-                break;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x0144, code lost:
-    
-        if (r4.M() != false) goto L89;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x00dc, code lost:
-    
-        if (r4.M() != false) goto L63;
-     */
-    @Override // fp9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        n4b n4bVar;
-        n4b n4bVar2;
-        kxe kxeVar;
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = false;
-        Object obj = this.b;
+        tcb tcbVar = this.b;
         switch (b) {
             case 0:
-                ((geb) obj).S1.c();
+                tcbVar.b();
                 break;
             case 1:
-                wib wibVar = (wib) obj;
-                bp0 bp0Var = wibVar.b0;
-                if (!wibVar.c.canScrollVertically(-1)) {
-                    n4bVar = ((e) wibVar).simpleActionBar;
-                    break;
-                }
-                z = true;
-                bp0Var.a(z, true);
-                break;
-            case 2:
-                tib tibVar = (tib) obj;
-                cee ceeVar = tibVar.a;
-                if (ceeVar.canScrollVertically(1)) {
-                    for (int i3 = 0; i3 < ceeVar.getChildCount(); i3++) {
-                        if (!(ceeVar.getChildAt(i3) instanceof it4)) {
+                ddb ddbVar = tcbVar.a;
+                if (!tcbVar.u) {
+                    tcbVar.v = false;
+                    if (tcbVar.o) {
+                        tcbVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - tcbVar.m) / 1000.0f, 0.25f);
+                        float f = tcbVar.n + min;
+                        tcbVar.n = f;
+                        float f2 = tcbVar.j.f(f > an.V1(0.1f, 1.0f, tcbVar.t), min);
+                        float f3 = tcbVar.k.f(tcbVar.n > an.V1(0.1f, 1.0f, tcbVar.t), min);
+                        float f4 = tcbVar.i.f(tcbVar.j.b(0.5f), min);
+                        float f5 = tcbVar.h.f(tcbVar.j.b(0.5f) && tcbVar.i.b(0.5f), min);
+                        tcbVar.m = currentTimeMillis;
+                        if (tcbVar.j.c() && tcbVar.i.c() && tcbVar.h.c() && !tcbVar.p) {
+                            tcbVar.p = true;
+                            an.h3(new ncb(tcbVar, (byte) 2));
                         }
-                    }
-                    break;
-                }
-                tibVar.h.run();
-                break;
-            case 3:
-                elb elbVar = (elb) obj;
-                if (elbVar.y0.size() != elbVar.z0.size() && !elbVar.D0 && elbVar.X.M0() > elbVar.a0.g0 - 20) {
-                    elbVar.s0();
-                    break;
-                }
-                break;
-            case 4:
-                ((bob) obj).Q0();
-                break;
-            case 5:
-                ild ildVar = (ild) obj;
-                bp0 bp0Var2 = ildVar.b0;
-                if (!ildVar.c.canScrollVertically(-1)) {
-                    n4bVar2 = ((e) ildVar).simpleActionBar;
-                    break;
-                }
-                z2 = true;
-                bp0Var2.a(z2, true);
-                break;
-            case 6:
-                jud judVar = (jud) obj;
-                judVar.z0.n1();
-                judVar.w0 = true;
-                break;
-            case 9:
-                q3e q3eVar = (q3e) obj;
-                if (q3eVar.s0 && q3eVar.e0.M0() + 5 >= q3eVar.q0) {
-                    q3eVar.L(q3eVar.h0);
-                }
-                u3e u3eVar = q3eVar.z0;
-                if (u3eVar.w0) {
-                    if (i != 0 || i2 != 0) {
-                        an.x1(u3eVar.t0.getSearchField());
+                        if (tcbVar.j.c() && tcbVar.i.c() && tcbVar.h.b(0.25f) && !tcbVar.q) {
+                            tcbVar.q = true;
+                            an.h3(new ncb(tcbVar, (byte) 3));
+                        }
+                        ycb ycbVar = tcbVar.b;
+                        if (ycbVar != null) {
+                            pcb pcbVar = tcbVar.h;
+                            ocb ocbVar = pcbVar.b;
+                            float f6 = pcbVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            ocb ocbVar2 = pcbVar.i;
+                            boolean z = ocbVar == ocbVar2;
+                            ocb ocbVar3 = pcbVar.c;
+                            boolean z2 = ocbVar3 == ocbVar2;
+                            ocb ocbVar4 = pcbVar.d;
+                            ycbVar.a(ocbVar, f7, z, ocbVar3, f6, z2, ocbVar4, f6 + 1.0f, ocbVar4 == ocbVar2);
+                        }
+                        ycb ycbVar2 = tcbVar.c;
+                        if (ycbVar2 != null) {
+                            pcb pcbVar2 = tcbVar.i;
+                            ocb ocbVar5 = pcbVar2.b;
+                            float f8 = pcbVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            ocb ocbVar6 = pcbVar2.i;
+                            boolean z3 = ocbVar5 == ocbVar6;
+                            ocb ocbVar7 = pcbVar2.c;
+                            boolean z4 = ocbVar7 == ocbVar6;
+                            ocb ocbVar8 = pcbVar2.d;
+                            ycbVar2.a(ocbVar5, f9, z3, ocbVar7, f8, z4, ocbVar8, f8 + 1.0f, ocbVar8 == ocbVar6);
+                        }
+                        ycb ycbVar3 = tcbVar.d;
+                        if (ycbVar3 != null) {
+                            pcb pcbVar3 = tcbVar.k;
+                            ocb ocbVar9 = pcbVar3.b;
+                            float f10 = pcbVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            ocb ocbVar10 = pcbVar3.i;
+                            boolean z5 = ocbVar9 == ocbVar10;
+                            ocb ocbVar11 = pcbVar3.c;
+                            boolean z6 = ocbVar11 == ocbVar10;
+                            ocb ocbVar12 = pcbVar3.d;
+                            ycbVar3.a(ocbVar9, f11, z5, ocbVar11, f10, z6, ocbVar12, f10 + 1.0f, ocbVar12 == ocbVar10);
+                        }
+                        ddbVar.g(0, ((scb) tcbVar.i.c).c, true);
+                        wcb wcbVar = ddbVar.c;
+                        pcb pcbVar4 = tcbVar.h;
+                        ocb ocbVar13 = pcbVar4.b;
+                        rcb rcbVar = (rcb) ocbVar13;
+                        float f12 = pcbVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        ocb ocbVar14 = pcbVar4.i;
+                        boolean z7 = ocbVar13 == ocbVar14;
+                        ocb ocbVar15 = pcbVar4.c;
+                        rcb rcbVar2 = (rcb) ocbVar15;
+                        boolean z8 = ocbVar15 == ocbVar14;
+                        ocb ocbVar16 = pcbVar4.d;
+                        rcb rcbVar3 = (rcb) ocbVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = ocbVar16 == ocbVar14;
+                        pcb pcbVar5 = tcbVar.j;
+                        qcb qcbVar = (qcb) pcbVar5.b;
+                        float f15 = pcbVar5.e - f2;
+                        qcb qcbVar2 = (qcb) pcbVar5.c;
+                        qcb qcbVar3 = (qcb) pcbVar5.d;
+                        wcbVar.a = rcbVar;
+                        wcbVar.b = rcbVar2;
+                        wcbVar.c = rcbVar3;
+                        wcbVar.d = f13;
+                        wcbVar.e = f12;
+                        wcbVar.f = f14;
+                        wcbVar.h = z7;
+                        wcbVar.n = z8;
+                        wcbVar.r = z9;
+                        wcbVar.s = qcbVar;
+                        wcbVar.w = qcbVar2;
+                        wcbVar.x = qcbVar3;
+                        wcbVar.y = f15 - 1.0f;
+                        wcbVar.H = f15;
+                        wcbVar.I = f15 + 1.0f;
+                        wcbVar.invalidate();
+                        tcbVar.u = false;
+                        tcbVar.b();
                         break;
                     }
                 }
                 break;
-            case 10:
-                ((iee) obj).U0();
-                break;
-            case 12:
-                ((sge) obj).U0();
-                break;
-            case 13:
-                ((xge) obj).H0();
-                break;
-            case 15:
-                ((epe) obj).invalidate();
-                break;
-            case 16:
-                pxe pxeVar = (pxe) obj;
-                if (i2 != 0 && recyclerView.getScrollState() == 1 && (kxeVar = pxeVar.B0) != null && kxeVar.f) {
-                    kxeVar.d = true;
-                }
-                pxeVar.m1();
-                break;
-            case 17:
-                int[] iArr = (int[]) obj;
-                iArr[0] = iArr[0] + i2;
-                break;
-            case 18:
-                k1f k1fVar = (k1f) obj;
-                if (k1fVar.a.M1) {
-                    an.x1(k1fVar.R);
+            case 2:
+                tcbVar.o = false;
+                tcbVar.a.c.c();
+                n9b n9bVar = tcbVar.r;
+                if (n9bVar != null) {
+                    n9bVar.run();
                     break;
                 }
                 break;
-            case 19:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (wallpapersListActivity.J.getAdapter() == wallpapersListActivity.L) {
-                    int K0 = wallpapersListActivity.M.K0();
-                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.M.M0() - K0) + 1 : 0;
-                    if (abs > 0) {
-                        int A = wallpapersListActivity.M.A();
-                        if (abs != 0 && K0 + abs > A - 2) {
-                            j3f j3fVar = wallpapersListActivity.L;
-                            if (!j3fVar.f && j3fVar.s == 0) {
-                                j3fVar.F(j3fVar.h, j3fVar.r, true);
-                                break;
-                            }
-                        }
-                    }
+            default:
+                n9b n9bVar2 = tcbVar.s;
+                if (n9bVar2 != null) {
+                    n9bVar2.run();
+                    break;
                 }
                 break;
         }

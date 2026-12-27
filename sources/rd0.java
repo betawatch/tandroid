@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rd0 implements ve, sq2 {
+public final /* synthetic */ class rd0 implements ve, rq2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ge0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class rd0 implements ve, sq2 {
         this.b = ge0Var;
     }
 
-    @Override // sq2
+    @Override // rq2
     public final void c(int i, int i2, boolean z) {
         ge0 ge0Var = this.b;
         if (i2 == 0) {
@@ -55,11 +55,11 @@ public final /* synthetic */ class rd0 implements ve, sq2 {
             }
             ge0Var.h0.f = i;
         }
-        e38.e().k(e38.A4, new Object[0]);
+        q28.e().k(q28.A4, new Object[0]);
         ge0Var.a.invalidate();
     }
 
-    @Override // sq2
+    @Override // rq2
     public final int d(int i) {
         return 0;
     }
@@ -78,11 +78,11 @@ public final /* synthetic */ class rd0 implements ve, sq2 {
         }
     }
 
-    @Override // sq2
+    @Override // rq2
     public final void b() {
     }
 
-    @Override // sq2
+    @Override // rq2
     public final void a(boolean z) {
     }
 }

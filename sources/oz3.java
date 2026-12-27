@@ -1,15 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface oz3 {
-    int a(int i);
+public final class oz3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    boolean b(int i);
+    public oz3(Handler handler) {
+        this.a = handler;
+    }
 
-    char charAt(int i);
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
 
-    int length();
-
-    CharSequence subSequence(int i, int i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
+        }
+    }
 }

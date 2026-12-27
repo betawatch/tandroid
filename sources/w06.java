@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class w06 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import j$.util.Objects;
+import java.util.Map;
 
-    public w06(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class w06 extends xce {
+    public final xce b;
+    public Object c;
+    public xce d;
+
+    public w06(s06 s06Var) {
+        super((byte) 0);
+        this.b = s06Var.e.entrySet().iterator();
+        this.c = null;
+        this.d = g76.e;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((m06) entry.getValue()).iterator();
+        }
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new n06(obj, this.d.next());
     }
 }

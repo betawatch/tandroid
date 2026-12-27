@@ -1,22 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w86 extends FrameLayout {
-    public View a;
-    public TextView b;
+public final /* synthetic */ class w86 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b96 b;
+    public final /* synthetic */ xjc c;
+    public final /* synthetic */ long d;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(80.0f), TLObject.FLAG_30));
+    public /* synthetic */ w86(b96 b96Var, xjc xjcVar, long j, byte b) {
+        this.a = b;
+        this.b = b96Var;
+        this.c = xjcVar;
+        this.d = j;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xjc xjcVar = this.c;
+        b96 b96Var = this.b;
+        switch (b) {
+            case 0:
+                wp7.w1(b96Var.a).q4(xjcVar.users, false);
+                vs0.b(b96Var.a).c(this.d, xjcVar.bot_id, xjcVar.query_id, false);
+                break;
+            default:
+                wp7.w1(b96Var.a).q4(xjcVar.users, false);
+                vs0.b(b96Var.a).c(this.d, xjcVar.bot_id, xjcVar.query_id, false);
+                break;
+        }
     }
 }

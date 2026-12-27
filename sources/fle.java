@@ -1,107 +1,77 @@
 // default package
 
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.util.Arrays;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fle {
-    public int b;
-    public int c;
-    public int[] d;
-    public float[] e;
-    public float[] f;
-    public float[] h;
-    public int[] i;
-    public final RectF a = new RectF();
-    public final long g = SystemClock.uptimeMillis();
-    public final Paint j = new Paint();
-    public float k = -1.0f;
+public final class fle extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final /* synthetic */ ile c;
 
-    public static float b(int i, int i2) {
-        int i3 = (i * (-1640531527)) + i2;
-        int i4 = (i3 ^ (i3 >>> 16)) * 2146121005;
-        int i5 = (i4 ^ (i4 >>> 15)) * (-2073254261);
-        return ((i5 ^ (i5 >>> 16)) >>> 8) * 5.9604645E-8f;
+    public fle(ile ileVar) {
+        this.c = ileVar;
     }
 
-    public final boolean a() {
-        if (this.e != null) {
-            float uptimeMillis = (SystemClock.uptimeMillis() - this.g) / 1000.0f;
-            for (float f : this.e) {
-                if (f > -1.0E7f && uptimeMillis - f < 1.205f) {
-                    return true;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        ile ileVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = ileVar.T.getFrameAtTime(ileVar.a0 * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(ileVar.b0, ileVar.c0, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(ileVar.b0 / frameAtTime.getWidth(), ileVar.c0 / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                    int i = ileVar.b0;
+                    int i2 = ileVar.c0;
+                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                    frameAtTime.recycle();
+                    return createBitmap;
                 }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                lk4.g(e, true);
+                return bitmap;
             }
         }
-        return false;
+        return null;
     }
 
-    public final void c(Bitmap bitmap, RectF rectF, float f, float f2) {
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        RectF rectF2 = this.a;
-        boolean z = rectF2.equals(rectF) && width == this.b && height == this.c && this.e != null;
-        int[] iArr = new int[width * height];
-        this.d = iArr;
-        bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        if (z) {
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
             return;
         }
-        rectF2.set(rectF);
-        this.b = width;
-        this.c = height;
-        int i = (width << 1) * 3;
-        float[] fArr = new float[i];
-        this.e = fArr;
-        this.f = new float[i];
-        Arrays.fill(fArr, -1.0E7f);
-        Arrays.fill(this.f, -1.0f);
-        d(f, f2, -1000.0f);
-    }
-
-    public final boolean d(float f, float f2, float f3) {
-        float[] fArr;
-        int i = 0;
-        boolean z = false;
-        while (i < 2) {
-            for (int i2 = 0; i2 < this.b; i2++) {
-                RectF rectF = this.a;
-                float f4 = rectF.left;
-                float width = rectF.width() * (i2 + 0.5f);
-                int i3 = this.b;
-                float f5 = (width / i3) + f4;
-                boolean z2 = i != 0 ? f5 > f2 : f5 < f;
-                int i4 = ((i3 * i) + i2) * 3;
-                boolean z3 = this.e[i4] > -1.0E7f && this.f[i4] < 0.0f;
-                if (z2) {
-                    if (!z3) {
-                        int i5 = 2;
-                        while (true) {
-                            fArr = this.e;
-                            if (i5 <= 0) {
-                                break;
-                            }
-                            int i6 = i4 + i5;
-                            int i7 = i6 - 1;
-                            fArr[i6] = fArr[i7];
-                            float[] fArr2 = this.f;
-                            fArr2[i6] = fArr2[i7];
-                            i5--;
-                        }
-                        fArr[i4] = f3;
-                        this.f[i4] = -1.0f;
-                        z = true;
-                    }
-                } else if (z3) {
-                    this.f[i4] = f3;
-                }
-            }
-            i++;
+        ile ileVar = this.c;
+        ArrayList arrayList = ileVar.V;
+        gle gleVar = new gle();
+        gleVar.a = bitmap;
+        arrayList.add(gleVar);
+        ileVar.invalidate();
+        int i = this.a;
+        if (i < ileVar.d0) {
+            ileVar.i(i + 1);
         }
-        return z;
     }
 }

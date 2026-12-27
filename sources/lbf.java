@@ -1,80 +1,37 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lbf extends jee implements ListIterator {
+public final class lbf extends c4 implements ru9 {
+    public static final Parcelable.Creator<lbf> CREATOR = new mbf((byte) 2);
+    public final int a;
     public final int b;
-    public int c;
-    public final nbf d;
+    public final Intent c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lbf(nbf nbfVar, int i) {
-        super((byte) 1);
-        int size = nbfVar.size();
-        if (i < 0 || i > size) {
-            bv3.d(ech.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = nbfVar;
+    public lbf(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // ru9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ye5.p();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ye5.p();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        s4h.k(parcel, 3, this.c, i);
+        s4h.s(parcel, r);
     }
 }

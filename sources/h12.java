@@ -1,69 +1,32 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class h12 implements Runnable {
-    public final /* synthetic */ vh7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ vh7 d;
-    public final /* synthetic */ TLRPC.User e;
-    public final /* synthetic */ ChatActivityEnterView f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class h12 extends qx1 {
+    public boolean je;
+    public final /* synthetic */ TLRPC.User ke;
+    public final /* synthetic */ TLRPC.User le;
+    public final /* synthetic */ long me;
 
-    public h12(ChatActivityEnterView chatActivityEnterView, vh7 vh7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, vh7 vh7Var2, TLRPC.User user) {
-        this.f = chatActivityEnterView;
-        this.a = vh7Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = vh7Var2;
-        this.e = user;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h12(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.ke = user;
+        this.le = user2;
+        this.me = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        rx1 rx1Var = chatActivityEnterView.H3;
-        if (chatActivityEnterView.e2.J() > an.M(20.0f) || chatActivityEnterView.Z0()) {
-            chatActivityEnterView.Q0(false);
-            an.x1(chatActivityEnterView);
-            an.i3(this, 150L);
+    @Override // qx1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.je) {
             return;
         }
-        if (rx1Var != null) {
-            int i = chatActivityEnterView.U;
-            long j = this.a.k.dialog_id;
-            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-            String text = keyboardButtonProto.getText();
-            String url = keyboardButtonProto.getUrl();
-            boolean c = erc.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            vh7 vh7Var = this.d;
-            o6f b = o6f.b(i, j, this.b, text, url, c ? 1 : 0, vh7Var != null ? vh7Var.k.id : 0, rx1Var == null ? 0L : rx1Var.t7(), null, false, null, null, 0, false, false);
-            LaunchActivity launchActivity = LaunchActivity.N1;
-            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().l(b) != null) {
-                yr0 yr0Var = chatActivityEnterView.p0;
-                if (yr0Var != null) {
-                    yr0Var.setOpened(false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.User user = this.e;
-            String I1 = user == null ? null : kq7.w1(chatActivityEnterView.U).I1(user.restriction_reason);
-            if (!TextUtils.isEmpty(I1)) {
-                kq7.w1(chatActivityEnterView.U);
-                kq7.m5(I1, rx1Var);
-            } else {
-                nz0 nz0Var = new nz0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
-                nz0Var.p0 = chatActivityEnterView.G3;
-                nz0Var.x(rx1Var, b);
-                nz0Var.show();
-            }
-        }
+        this.je = true;
+        w51.b0(this).I(R.raw.contact_check, oo6.a0(null, null, 2131751662, nee.r(this.ke)), an.S2(oo6.a0(null, null, 2131751663, nee.r(this.le)), -1, 0, new hv(this, this.me, (byte) 6), null)).j();
     }
 }

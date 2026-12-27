@@ -1,11 +1,15 @@
 // default package
 
-import android.view.Window;
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class x8f {
-    public static void a(Window.Callback callback, boolean z) {
-        callback.onPointerCaptureChanged(z);
+public final class x8f {
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+
+    public x8f(Intent intent) {
+        this.a = intent;
     }
 }

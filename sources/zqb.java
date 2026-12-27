@@ -1,304 +1,268 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import android.view.Surface;
-import java.io.Closeable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.ShortBuffer;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class zqb implements vs3 {
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public float[] K;
-    public int L;
-    public int M;
-    public final MediaExtractor a;
-    public final MediaCodec b;
-    public final Closeable c;
-    public final jrb d;
-    public final AtomicBoolean e;
-    public final long f;
-    public final long h;
-    public final MediaCodec.BufferInfo n;
-    public int r;
-    public int s;
-    public long w;
-    public final long x;
-    public double y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zqb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00d1 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zqb(hrb hrbVar, long j, long j2, jrb jrbVar, AtomicBoolean atomicBoolean) {
-        Closeable closeable;
-        MediaFormat mediaFormat;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.a = mediaExtractor;
-        this.n = new MediaCodec.BufferInfo();
-        this.w = -1L;
-        this.K = new float[0];
-        this.d = jrbVar;
-        this.e = atomicBoolean;
-        long max = Math.max(0L, j);
-        this.x = max;
-        this.f = max * 1000;
-        this.h = j2 > j ? j2 * 1000 : Long.MAX_VALUE;
-        MediaCodec mediaCodec = null;
-        try {
-            closeable = hrbVar.o(mediaExtractor);
-            if (jrbVar != null && closeable != null) {
-                try {
-                    jrbVar.a.add(closeable);
-                    if (jrbVar.i) {
-                        ((irb) closeable).close();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (mediaCodec != null) {
-                        try {
-                            mediaCodec.stop();
-                            mediaCodec.release();
-                        } catch (Throwable unused) {
-                        }
-                    }
-                    this.a.release();
-                    if (closeable != null) {
-                        throw th;
-                    }
-                    if (jrbVar != null) {
-                        jrbVar.a.remove(closeable);
-                    }
-                    try {
-                        ((irb) closeable).close();
-                        throw th;
-                    } catch (Throwable unused2) {
-                        throw th;
-                    }
-                }
-            }
-            int i = 0;
-            while (true) {
-                if (i >= this.a.getTrackCount()) {
-                    mediaFormat = null;
-                    break;
-                }
-                mediaFormat = this.a.getTrackFormat(i);
-                String string = mediaFormat.getString("mime");
-                if (string != null && string.startsWith("audio/")) {
-                    this.a.selectTrack(i);
-                    break;
-                }
-                i++;
-            }
-            if (mediaFormat != null) {
-                long j3 = this.f;
-                if (j3 > 0) {
-                    this.a.seekTo(j3, 0);
-                }
-                MediaCodec createDecoderByType = MediaCodec.createDecoderByType(mediaFormat.getString("mime"));
-                try {
-                    createDecoderByType.configure(mediaFormat, (Surface) null, (MediaCrypto) null, 0);
-                    createDecoderByType.start();
-                    this.r = mediaFormat.containsKey("sample-rate") ? mediaFormat.getInteger("sample-rate") : 48000;
-                    this.s = mediaFormat.containsKey("channel-count") ? mediaFormat.getInteger("channel-count") : 1;
-                    mediaCodec = createDecoderByType;
-                } catch (Throwable th2) {
-                    th = th2;
-                    mediaCodec = createDecoderByType;
-                    if (mediaCodec != null) {
-                    }
-                    this.a.release();
-                    if (closeable != null) {
-                    }
-                }
-            }
-            this.c = closeable;
-            this.b = mediaCodec;
-            if (mediaCodec == null) {
-                this.I = true;
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            closeable = null;
-        }
+    public /* synthetic */ zqb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // vs3
-    public final int c(int i, int i2, float[] fArr) {
-        MediaCodec mediaCodec;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        double d;
-        double d2;
-        int dequeueInputBuffer;
-        int i7 = 0;
-        if (this.J || (mediaCodec = this.b) == null || i2 <= 0) {
-            return 0;
-        }
-        int i8 = this.L;
-        int i9 = this.M;
-        if (i8 < i9) {
-            i3 = Math.min(i2, i9 - i8);
-            System.arraycopy(this.K, this.L, fArr, i, i3);
-            int i10 = this.L + i3;
-            this.L = i10;
-            if (i10 >= this.M) {
-                this.M = 0;
-                this.L = 0;
-            }
-        } else {
-            i3 = 0;
-        }
-        while (i3 < i2 && !this.I) {
-            AtomicBoolean atomicBoolean = this.e;
-            if (atomicBoolean != null && atomicBoolean.get()) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                frb frbVar = (frb) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                frbVar.H = floatValue;
+                t1 t1Var = frbVar.c;
+                t1Var.setAlpha(floatValue);
+                t1Var.setScaleX(an.V1(0.9f, 1.0f, frbVar.H));
+                t1Var.setScaleY(an.V1(0.9f, 1.0f, frbVar.H));
+                frbVar.b.invalidate();
                 break;
-            }
-            boolean z = true;
-            if (this.H || (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) < 0) {
-                i4 = i3;
-            } else {
-                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                MediaExtractor mediaExtractor = this.a;
-                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
-                if (readSampleData >= 0) {
-                    i4 = i3;
-                    long j = this.h;
-                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
-                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
-                        mediaExtractor.advance();
+            case 1:
+                rrb rrbVar = (rrb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rrbVar.r = floatValue2;
+                ege egeVar = rrbVar.y;
+                if (egeVar != null) {
+                    egeVar.a(Float.valueOf(Utilities.i(floatValue2, 1.0f, -1.0f)));
+                }
+                rrbVar.a.invalidate();
+                break;
+            case 2:
+                ((lsb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                ((nsb) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                cxb cxbVar = (cxb) obj;
+                cxbVar.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cxbVar.a.invalidate();
+                break;
+            case 5:
+                tod todVar = (tod) obj;
+                todVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                todVar.C.invalidate();
+                break;
+            case 6:
+                wqd wqdVar = (wqd) obj;
+                wqdVar.getClass();
+                wqdVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wqdVar.getTextView().setAlpha(wqdVar.I);
+                wqdVar.requestLayout();
+                wqdVar.invalidate();
+                break;
+            case 7:
+                atd atdVar = (atd) obj;
+                atdVar.getClass();
+                atdVar.t1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                atdVar.C0.invalidate();
+                atdVar.H0.invalidate();
+                atdVar.W1.setAlpha(atdVar.t1);
+                atdVar.V1.invalidate();
+                atdVar.f1();
+                break;
+            case 8:
+                atd atdVar2 = ((psd) obj).a;
+                atdVar2.t1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                atdVar2.C0.invalidate();
+                atdVar2.H0.invalidate();
+                atdVar2.W1.setAlpha(atdVar2.t1);
+                atdVar2.V1.invalidate();
+                atdVar2.f1();
+                break;
+            case 9:
+                ctd ctdVar = (ctd) ((cs3) ((jb) obj).b).b;
+                ctdVar.getTransitionParams().N1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ctdVar.invalidate();
+                break;
+            case 10:
+                mtd mtdVar = (mtd) obj;
+                mtdVar.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mtdVar.invalidate();
+                break;
+            case 11:
+                rzd rzdVar = (rzd) obj;
+                rzdVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int childCount = rzdVar.a.getChildCount();
+                while (r2 < childCount) {
+                    int U = RecyclerView.U(rzdVar.a.getChildAt(r2));
+                    int i = rzdVar.d.e;
+                    if (U < i || i <= 0) {
+                        rzdVar.a.getChildAt(r2).setAlpha(1.0f);
+                    } else {
+                        rzdVar.a.getChildAt(r2).setAlpha(rzdVar.I);
                     }
-                } else {
-                    i4 = i3;
+                    r2++;
                 }
-                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                this.H = true;
-            }
-            MediaCodec.BufferInfo bufferInfo = this.n;
-            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
-            if (dequeueOutputBuffer == -2) {
-                MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                if (outputFormat.containsKey("sample-rate")) {
-                    this.r = outputFormat.getInteger("sample-rate");
+                break;
+            case 12:
+                l0e l0eVar = (l0e) obj;
+                l0eVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l0eVar.invalidate();
+                break;
+            case 13:
+                h2e h2eVar = (h2e) obj;
+                h2eVar.getClass();
+                h2eVar.e1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 14:
+                e2e e2eVar = (e2e) obj;
+                e2eVar.n5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e2eVar.n0();
+                break;
+            case 15:
+                ((f2e) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 16:
+                z3e z3eVar = (z3e) obj;
+                z3eVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z3eVar.m();
+                break;
+            case 17:
+                ((a5e) obj).g(valueAnimator);
+                break;
+            case 18:
+                m8e m8eVar = (m8e) obj;
+                m8eVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m8eVar.invalidate();
+                break;
+            case 19:
+                ((mae) obj).D0(valueAnimator);
+                break;
+            case 20:
+                ade adeVar = (ade) obj;
+                adeVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                adeVar.f0 = valueAnimator.getAnimatedFraction();
+                adeVar.invalidate();
+                break;
+            case 21:
+                jfe jfeVar = (jfe) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jfeVar.b = floatValue3;
+                jfeVar.setTranslationY(floatValue3);
+                break;
+            case 22:
+                pne pneVar = (pne) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pneVar.setAnimationIdicatorProgress(floatValue4);
+                one oneVar = pneVar.H;
+                if (oneVar != null) {
+                    oneVar.a(floatValue4);
+                    break;
                 }
-                if (outputFormat.containsKey("channel-count")) {
-                    this.s = outputFormat.getInteger("channel-count");
-                }
-            } else if (dequeueOutputBuffer >= 0) {
-                if ((bufferInfo.flags & 4) != 0) {
-                    this.I = true;
-                }
-                if (bufferInfo.size > 0) {
-                    long j2 = bufferInfo.presentationTimeUs;
-                    if (100000 + j2 >= this.f) {
-                        if (this.w < 0) {
-                            this.w = j2;
+                break;
+            case 23:
+                roe roeVar = (roe) obj;
+                roeVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                roeVar.invalidate();
+                break;
+            case 24:
+                jpe jpeVar = (jpe) obj;
+                jpeVar.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jpeVar.x();
+                break;
+            case 25:
+                dqe dqeVar = (dqe) obj;
+                dqeVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dqeVar.b.invalidate();
+                break;
+            case 26:
+                qve qveVar = (qve) obj;
+                qveVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qveVar.invalidate();
+                break;
+            case 27:
+                zve zveVar = (zve) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zveVar.c.setRotationY(floatValue5);
+                boolean z = floatValue5 > 90.0f;
+                zveVar.d.setVisibility(z ? 4 : 0);
+                zveVar.e.setVisibility(z ? 0 : 4);
+                break;
+            case 28:
+                vwe vweVar = (vwe) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twe tweVar = vweVar.q;
+                gxe gxeVar = vweVar.i;
+                RectF rectF = vweVar.n;
+                RectF rectF2 = vweVar.o;
+                if (!vweVar.v) {
+                    vweVar.e();
+                    float interpolation = vweVar.k.getInterpolation(Math.min(1.0f, floatValue6 * 2.0f));
+                    s42 s42Var = vweVar.c;
+                    if (s42Var != null) {
+                        s42Var.V0(interpolation);
+                    } else {
+                        vweVar.b.setTranslationY(r9.getHeight() * interpolation);
+                    }
+                    if (vweVar.p != null && !rectF2.isEmpty()) {
+                        ik2 W6 = vweVar.e.W6(vweVar.f);
+                        ik2 ik2Var = vweVar.p;
+                        if (W6 != ik2Var) {
+                            ik2Var.H0.q(false);
+                            vweVar.p = W6;
+                        } else {
+                            W6 = ik2Var;
                         }
-                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
-                        outputBuffer.position(bufferInfo.offset);
-                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
-                        int max = Math.max(1, this.s);
-                        int remaining = asShortBuffer.remaining() / max;
-                        double d3 = this.r / 16000.0d;
-                        i5 = i4;
-                        while (true) {
-                            d = this.y;
-                            boolean z2 = z;
-                            double d4 = d3;
-                            d2 = remaining;
-                            if (d >= d2) {
+                        if (W6 != null && !vweVar.s) {
+                            W6.H0.q(true);
+                            eue eueVar = vweVar.p.H0.m;
+                            if (eueVar != null && eueVar.isAttachedToWindow()) {
+                                rectF2.set(vweVar.c(eueVar));
+                                vweVar.r = floatValue6;
+                                float j = rw2.j(floatValue6, 0.25f, 0.5f, 1.0f, 0.0f);
+                                float B = uwb.B(j, 2.0f, 3.0f, j * j);
+                                gxeVar.setAlpha((1.0f - B) * vweVar.l);
+                                tweVar.setAlpha(B);
+                                vweVar.d();
+                                float f = 1.0f - floatValue6;
+                                float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
+                                float min = Math.min(rectF.centerY(), rectF2.centerY()) - an.M(150.0f);
+                                float f2 = f * f;
+                                float f3 = f * 2.0f * floatValue6;
+                                float f4 = floatValue6 * floatValue6;
+                                float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
+                                float centerY = (rectF2.centerY() * f4) + (f3 * min) + (rectF.centerY() * f2);
+                                vweVar.b(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue6) + rectF.width());
+                                if (floatValue6 < 0.92f) {
+                                    vweVar.j.g(centerX2, centerY);
+                                }
+                                vweVar.h.invalidate();
+                                break;
+                            } else {
+                                rectF2.setEmpty();
+                                gxeVar.setAlpha(0.0f);
+                                tweVar.setAlpha(0.0f);
                                 break;
                             }
-                            int i11 = (int) d;
-                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
-                            int i12 = 0;
-                            for (int i13 = i11; i13 < max2; i13++) {
-                                for (int i14 = 0; i14 < max; i14++) {
-                                    i12 += asShortBuffer.get((i13 * max) + i14);
-                                }
-                            }
-                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
-                            if (i5 < i2) {
-                                fArr[i + i5] = f;
-                                i5++;
-                            } else {
-                                int i15 = this.M;
-                                float[] fArr2 = this.K;
-                                if (i15 == fArr2.length) {
-                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
-                                    this.K = fArr2;
-                                }
-                                int i16 = this.M;
-                                this.M = i16 + 1;
-                                fArr2[i16] = f;
-                            }
-                            this.y += d4;
-                            z = z2;
-                            d3 = d4;
+                        } else {
+                            rectF2.setEmpty();
+                            gxeVar.setAlpha(0.0f);
+                            tweVar.setAlpha(0.0f);
+                            break;
                         }
-                        this.y = d - d2;
-                        i6 = 0;
-                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                        i3 = i5;
-                        i7 = i6;
                     }
                 }
-                i5 = i4;
-                i6 = 0;
-                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
-                i3 = i5;
-                i7 = i6;
-            }
-            i6 = 0;
-            i3 = i4;
-            i7 = i6;
-        }
-        return i3;
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        if (this.J) {
-            return;
-        }
-        this.J = true;
-        try {
-            MediaCodec mediaCodec = this.b;
-            if (mediaCodec != null) {
-                mediaCodec.stop();
-                this.b.release();
-            }
-        } catch (Throwable unused) {
-        }
-        try {
-            this.a.release();
-        } catch (Throwable unused2) {
-        }
-        Closeable closeable = this.c;
-        if (closeable != null) {
-            jrb jrbVar = this.d;
-            if (jrbVar != null) {
-                jrbVar.a.remove(closeable);
-            }
-            try {
-                this.c.close();
-            } catch (Throwable unused3) {
-            }
+                break;
+            default:
+                gxe gxeVar2 = (gxe) obj;
+                gxeVar2.m0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gxeVar2.b();
+                break;
         }
     }
 }

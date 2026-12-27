@@ -2,20 +2,17 @@
 
 import java.util.AbstractList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class d35 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final o25[] b;
-    public final h35 c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class d35 extends AbstractList implements RandomAccess {
+    public final n25[] a;
+    public final g35 b;
 
-    public d35(List list, o25[] o25VarArr, h35 h35Var) {
-        this.a = list.toArray();
-        this.b = o25VarArr;
-        this.c = h35Var;
+    public d35(n25[] n25VarArr, g35 g35Var) {
+        this.a = n25VarArr;
+        this.b = g35Var;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -25,43 +22,27 @@ public final class d35 extends AbstractList implements List, RandomAccess {
 
     @Override // java.util.AbstractList, java.util.List
     public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
-        }
-        return this.c.a(this.b[i - objArr.length]);
+        return this.b.a(this.a[i]);
     }
 
     @Override // java.util.AbstractList, java.util.List
     public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i >= objArr.length) {
-                if (!(obj instanceof t17)) {
-                    return -1;
-                }
-                o25 b = this.c.b((t17) obj);
-                o25[] o25VarArr = this.b;
-                if (b != null && (binarySearch = Arrays.binarySearch(o25VarArr, b, o25.k)) >= 0 && o25VarArr[binarySearch] == b) {
-                    return objArr.length + binarySearch;
-                }
-                if (b == null) {
-                    return -1;
-                }
-                for (int i2 = 0; i2 < o25VarArr.length; i2++) {
-                    if (o25VarArr[i2].a == b.a) {
-                        return objArr.length + i2;
-                    }
-                }
-                return -1;
-            }
-            if (objArr[i] == obj) {
+        n25 b = obj instanceof f17 ? this.b.b((f17) obj) : null;
+        if (b == null) {
+            return -1;
+        }
+        u43 u43Var = n25.k;
+        n25[] n25VarArr = this.a;
+        int binarySearch = Arrays.binarySearch(n25VarArr, b, u43Var);
+        if (binarySearch >= 0 && n25VarArr[binarySearch] == b) {
+            return binarySearch;
+        }
+        for (int i = 0; i < n25VarArr.length; i++) {
+            if (n25VarArr[i].a == b.a) {
                 return i;
             }
-            i++;
         }
+        return -1;
     }
 
     @Override // java.util.AbstractList, java.util.List
@@ -71,14 +52,6 @@ public final class d35 extends AbstractList implements List, RandomAccess {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return ayb.j(sb, this.b.length, "]");
+        return this.a.length;
     }
 }

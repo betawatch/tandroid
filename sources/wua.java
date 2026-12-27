@@ -1,68 +1,71 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.os.Build;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class wua extends LinearLayout {
-    public TextView a;
-    public pj6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+public final /* synthetic */ class wua implements z95, v68, m8, aa5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bwa b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ wua(bwa bwaVar, byte b) {
+        this.a = b;
+        this.b = bwaVar;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        pj6 pj6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(qo6.M0(2131742149, null));
-                pj6Var.setText(qo6.M0(2131742148, null));
-                textView.setText(qo6.M0(2131742146, null));
-                textView3.setVisibility(0);
-                textView3.setText(qo6.M0(2131742147, null));
-                return;
-            }
-            if (i == 2) {
-                textView2.setText(qo6.M0(2131749185, null));
-                pj6Var.setText(qo6.M0(2131749186, null));
-                textView.setText(qo6.M0(2131749187, null));
-                textView3.setVisibility(8);
-                return;
-            }
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        WindowInsets g = h8fVar.g();
+        bwa bwaVar = this.b;
+        bwaVar.n0(g);
+        r26 f = h8fVar.a.f(519);
+        if (!bwaVar.A2.equals(f)) {
+            bwaVar.A2 = f;
+            bwaVar.c.requestLayout();
+        }
+        return h8f.b;
+    }
+
+    @Override // aa5
+    public final int h() {
+        return fqd.u0(fqd.X5, this.b.K0);
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        bwa bwaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = bwaVar.D2) != null && o8Var.isShowing()) {
+                    bwaVar.D2.d(true);
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = bwaVar.D2) != null && o8Var2.isShowing()) {
+                    bwaVar.D2.d(true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // z95
+    public final void r(int i) {
+        bwa bwaVar = this.b;
+        jx3 jx3Var = bwaVar.I2;
+        if (Build.VERSION.SDK_INT < 31 || jx3Var == null) {
             return;
         }
-        textView2.setText(qo6.a0(null, null, 2131752079, ayb.k(new StringBuilder("+"), kq7.w1(i2).b2(Long.valueOf(mfe.h(i2).n)).phone, wn8.g())));
-        String M0 = qo6.M0(2131752078, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new pce(qo6.M0(2131752077, null), (gqd) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
+        if (wzf.a(i, 4)) {
+            jx3Var.h(bwaVar.Y0.e());
         }
-        pj6Var.setText(spannableStringBuilder);
-        textView.setText(qo6.M0(2131752075, null));
-        textView3.setVisibility(0);
-        textView3.setText(qo6.M0(2131752076, null));
+        jx3Var.e(bwaVar.N2, bwaVar.b.getWidth(), bwaVar.b.getHeight());
     }
 }

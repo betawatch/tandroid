@@ -10,7 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class ds0 extends Drawable {
     public final ImageView a;
@@ -24,7 +24,7 @@ public final class ds0 extends Drawable {
     public final go i;
     public final go j;
     public final go k;
-    public qj9 l;
+    public qi9 l;
 
     public ds0(Context context, ImageView imageView) {
         Paint paint = new Paint(1);
@@ -32,10 +32,10 @@ public final class ds0 extends Drawable {
         this.c = new RectF();
         this.h = false;
         f00 f00Var = new f00(this, (byte) 23);
-        d93 d93Var = d93.h;
-        this.i = new go(f00Var, 320L, d93Var, 0);
-        this.j = new go(new f00(this, (byte) 23), 320L, d93Var, 0);
-        this.k = new go(new f00(this, (byte) 23), 320L, d93Var, 0);
+        c93 c93Var = c93.h;
+        this.i = new go(f00Var, 320L, c93Var, 0);
+        this.j = new go(new f00(this, (byte) 23), 320L, c93Var, 0);
+        this.k = new go(new f00(this, (byte) 23), 320L, c93Var, 0);
         this.a = imageView;
         this.d = System.currentTimeMillis();
         this.e = w50.e(context, R.drawable.search_files_filled);
@@ -49,7 +49,7 @@ public final class ds0 extends Drawable {
     public final void draw(Canvas canvas) {
         float f;
         float f2;
-        qj9 qj9Var;
+        qi9 qi9Var;
         Canvas canvas2 = canvas;
         Rect bounds = getBounds();
         int centerX = bounds.centerX();
@@ -65,16 +65,16 @@ public final class ds0 extends Drawable {
             float f7 = centerY;
             canvas2.scale(f5, f5, f6, f7);
             Drawable drawable = this.e;
-            drawable.setBounds(xr1.z(2, centerX, drawable), xr1.y(2, centerY, drawable), xr1.w(2, centerX, drawable), xr1.j(2, centerY, drawable));
+            drawable.setBounds(wr1.z(2, centerX, drawable), wr1.y(2, centerY, drawable), wr1.w(2, centerX, drawable), wr1.j(2, centerY, drawable));
             drawable.setAlpha((int) (f4 * 255.0f));
             drawable.draw(canvas2);
             float M = an.M(14.0f);
-            int q1 = ord.q1(0.2f * f4, -1);
+            int q1 = fqd.q1(0.2f * f4, -1);
             Paint paint = this.b;
             paint.setColor(q1);
             canvas2.drawCircle(f6, f7, M, paint);
             float f8 = f4 * 1.0f;
-            paint.setColor(ord.q1(f8, -1));
+            paint.setColor(fqd.q1(f8, -1));
             float f9 = f6 - M;
             f2 = 255.0f;
             float f10 = f7 - M;
@@ -83,7 +83,7 @@ public final class ds0 extends Drawable {
             RectF rectF = this.c;
             rectF.set(f9, f10, f11, f12);
             float e2 = this.i.e(this.f);
-            paint.setColor(ord.q1((1.0f - e2) * f4 * 0.15f, -1));
+            paint.setColor(fqd.q1((1.0f - e2) * f4 * 0.15f, -1));
             long currentTimeMillis = System.currentTimeMillis();
             long j = this.d;
             canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
@@ -91,16 +91,16 @@ public final class ds0 extends Drawable {
             float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
             int i = 0;
             while (i < 4) {
-                fg4 fg4Var = lm2.h;
+                eg4 eg4Var = km2.h;
                 float f13 = f3;
-                fg4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
-                max += fg4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
+                eg4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
+                max += eg4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
                 i++;
                 f3 = f13;
                 c = c;
             }
             f = f3;
-            paint.setColor(ord.q1(f8, -1));
+            paint.setColor(fqd.q1(f8, -1));
             canvas2 = canvas;
             canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.f(false, this.g)) * (-360.0f) * e2, false, paint);
             invalidateSelf();
@@ -109,12 +109,12 @@ public final class ds0 extends Drawable {
             f = 0.0f;
             f2 = 255.0f;
         }
-        if (e <= f || (qj9Var = this.l) == null) {
+        if (e <= f || (qi9Var = this.l) == null) {
             return;
         }
-        int i2 = qj9Var.b / 2;
-        int i3 = qj9Var.c / 2;
-        qj9Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
+        int i2 = qi9Var.b / 2;
+        int i3 = qi9Var.c / 2;
+        qi9Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
         this.l.setAlpha((int) (e * f2));
         this.l.draw(canvas2);
     }

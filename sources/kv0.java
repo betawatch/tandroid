@@ -9,10 +9,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kv0 implements Runnable {
-    public final /* synthetic */ byte a = 4;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
@@ -45,36 +45,36 @@ public final /* synthetic */ class kv0 implements Runnable {
                 return;
             case 1:
                 boolean z = true;
-                q57 q57Var = (q57) this.d;
+                c57 c57Var = (c57) this.d;
                 ArrayList arrayList6 = (ArrayList) this.e;
                 boolean z2 = this.b;
                 ArrayList arrayList7 = (ArrayList) this.f;
                 ArrayList arrayList8 = (ArrayList) this.h;
-                fv6 fv6Var = (fv6) this.n;
+                dv6 dv6Var = (dv6) this.n;
                 long j = this.c;
-                q57Var.getMessagesController().q4(arrayList6, z2);
-                q57Var.getMessagesController().j4(arrayList7, z2);
+                c57Var.getMessagesController().q4(arrayList6, z2);
+                c57Var.getMessagesController().j4(arrayList7, z2);
                 int size = arrayList8.size();
                 int i = 0;
                 boolean z3 = false;
                 while (i < size) {
-                    vh7 vh7Var = (vh7) arrayList8.get(i);
-                    SparseArray sparseArray = (SparseArray) fv6Var.f(vh7.E0(vh7Var.k));
-                    if (sparseArray != null && (arrayList = (ArrayList) sparseArray.get(vh7Var.i1())) != null) {
+                    hh7 hh7Var = (hh7) arrayList8.get(i);
+                    SparseArray sparseArray = (SparseArray) dv6Var.f(hh7.E0(hh7Var.k));
+                    if (sparseArray != null && (arrayList = (ArrayList) sparseArray.get(hh7Var.i1())) != null) {
                         int i2 = 0;
                         while (i2 < arrayList.size()) {
-                            vh7 vh7Var2 = (vh7) arrayList.get(i2);
-                            vh7Var2.C = vh7Var;
-                            vh7Var2.m();
-                            TLRPC.MessageAction messageAction = vh7Var2.k.action;
+                            hh7 hh7Var2 = (hh7) arrayList.get(i2);
+                            hh7Var2.C = hh7Var;
+                            hh7Var2.m();
+                            TLRPC.MessageAction messageAction = hh7Var2.k.action;
                             if (messageAction instanceof TLRPC.TL_messageActionPinMessage) {
-                                vh7Var2.r0(null, null);
+                                hh7Var2.r0(null, null);
                             } else if (messageAction instanceof TLRPC.TL_messageActionGameScore) {
-                                vh7Var2.n0(null);
+                                hh7Var2.n0(null);
                             } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSent) {
-                                vh7Var2.q0(null, false);
+                                hh7Var2.q0(null, false);
                             } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSentMe) {
-                                vh7Var2.q0(null, z);
+                                hh7Var2.q0(null, z);
                             }
                             i2++;
                             z = true;
@@ -85,62 +85,62 @@ public final /* synthetic */ class kv0 implements Runnable {
                     z = true;
                 }
                 if (z3) {
-                    q57Var.getNotificationCenter().k(58, Long.valueOf(j), arrayList8, fv6Var);
+                    c57Var.getNotificationCenter().k(58, Long.valueOf(j), arrayList8, dv6Var);
                     return;
                 }
                 return;
             case 2:
-                yd7 yd7Var = (yd7) this.d;
+                jd7 jd7Var = (jd7) this.d;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
                 TLObject tLObject = (TLObject) this.n;
                 TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.f;
                 boolean z4 = this.b;
                 long j2 = this.c;
-                ae7 ae7Var = (ae7) this.h;
-                yd7Var.getClass();
+                ld7 ld7Var = (ld7) this.h;
+                jd7Var.getClass();
                 if (tL_error == null) {
-                    clc clcVar = (clc) tLObject;
+                    ujc ujcVar = (ujc) tLObject;
                     if (tL_chatInviteImporter == null && z4) {
-                        yd7Var.a.put(j2, clcVar);
+                        jd7Var.a.put(j2, ujcVar);
                     }
                 }
-                ae7Var.run(tLObject, tL_error);
+                ld7Var.run(tLObject, tL_error);
                 return;
             case 3:
-                sgb sgbVar = (sgb) this.d;
-                jhe jheVar = (jhe) this.e;
+                tfb tfbVar = (tfb) this.d;
+                xfe xfeVar = (xfe) this.e;
                 TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) this.f;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) this.h;
                 long j3 = this.c;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.n;
                 boolean z5 = this.b;
-                if (sgbVar.e) {
-                    sgbVar.f(tL_payments_paymentFormStarGift, starGift, j3, tL_textWithEntities, z5, jheVar);
+                if (tfbVar.e) {
+                    tfbVar.f(tL_payments_paymentFormStarGift, starGift, j3, tL_textWithEntities, z5, xfeVar);
                     return;
                 } else {
-                    sgb.c("NO_BALANCE");
-                    jheVar.a(Boolean.FALSE, null);
+                    tfb.c("NO_BALANCE");
+                    xfeVar.a(Boolean.FALSE, null);
                     return;
                 }
             default:
-                l9e l9eVar = (l9e) this.d;
-                h9e h9eVar = (h9e) this.f;
+                z7e z7eVar = (z7e) this.d;
+                v7e v7eVar = (v7e) this.f;
                 TLObject tLObject2 = (TLObject) this.n;
                 boolean z6 = this.b;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
                 long j4 = this.c;
                 HashSet hashSet = (HashSet) this.h;
-                synchronized (l9eVar) {
-                    arrayList2 = h9eVar.b;
-                    arrayList3 = h9eVar.d;
-                    arrayList4 = h9eVar.c;
-                    str = h9eVar.e;
+                synchronized (z7eVar) {
+                    arrayList2 = v7eVar.b;
+                    arrayList3 = v7eVar.d;
+                    arrayList4 = v7eVar.c;
+                    str = v7eVar.e;
                 }
                 if (tLObject2 instanceof TLRPC.TL_messages_translateResult) {
                     ArrayList<TLRPC.TL_textWithEntities> arrayList9 = ((TLRPC.TL_messages_translateResult) tLObject2).result;
                     int min = Math.min(arrayList3.size(), arrayList9.size());
                     for (int i3 = 0; i3 < min; i3++) {
-                        ((nhe) arrayList3.get(i3)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i3), a8e.I0((TLRPC.TL_textWithEntities) arrayList4.get(i3), arrayList9.get(i3)), str);
+                        ((bge) arrayList3.get(i3)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i3), o6e.I0((TLRPC.TL_textWithEntities) arrayList4.get(i3), arrayList9.get(i3)), str);
                     }
                 } else {
                     if (tL_error2 == null) {
@@ -149,10 +149,10 @@ public final /* synthetic */ class kv0 implements Runnable {
                         int i4 = 0;
                         while (i4 < arrayList2.size()) {
                             int intValue = ((Integer) arrayList2.get(i4)).intValue();
-                            nhe nheVar = (nhe) arrayList3.get(i4);
+                            bge bgeVar = (bge) arrayList3.get(i4);
                             ArrayList arrayList10 = arrayList3;
                             String str2 = str;
-                            a8e.z0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new x8e(l9eVar, nheVar, z6, intValue, str2, j4, (byte) 1));
+                            o6e.z0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new l7e(z7eVar, bgeVar, z6, intValue, str2, j4, (byte) 1));
                             i4++;
                             arrayList3 = arrayList10;
                             str = str2;
@@ -161,17 +161,17 @@ public final /* synthetic */ class kv0 implements Runnable {
                     } else {
                         arrayList5 = arrayList3;
                         if ("TO_LANG_INVALID".equals(tL_error2.text)) {
-                            l9eVar.M(j4, false);
-                            e38.e().k(e38.Y4, 1, qo6.M0(2131743395, null));
+                            z7eVar.M(j4, false);
+                            q28.e().k(q28.Y4, 1, oo6.M0(2131743395, null));
                         } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
-                            e38.e().k(e38.Y4, 1, qo6.M0(2131743396, null));
+                            q28.e().k(q28.Y4, 1, oo6.M0(2131743396, null));
                         }
                     }
                     for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                        ((nhe) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, h9eVar.e);
+                        ((bge) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, v7eVar.e);
                     }
                 }
-                synchronized (l9eVar) {
+                synchronized (z7eVar) {
                     for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                         hashSet.remove(arrayList2.get(i6));
                     }
@@ -180,29 +180,29 @@ public final /* synthetic */ class kv0 implements Runnable {
         }
     }
 
-    public /* synthetic */ kv0(q57 q57Var, ArrayList arrayList, boolean z, ArrayList arrayList2, ArrayList arrayList3, fv6 fv6Var, long j) {
-        this.d = q57Var;
+    public /* synthetic */ kv0(c57 c57Var, ArrayList arrayList, boolean z, ArrayList arrayList2, ArrayList arrayList3, dv6 dv6Var, long j) {
+        this.d = c57Var;
         this.e = arrayList;
         this.b = z;
         this.f = arrayList2;
         this.h = arrayList3;
-        this.n = fv6Var;
+        this.n = dv6Var;
         this.c = j;
     }
 
-    public /* synthetic */ kv0(yd7 yd7Var, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, long j, ae7 ae7Var) {
-        this.d = yd7Var;
+    public /* synthetic */ kv0(jd7 jd7Var, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, long j, ld7 ld7Var) {
+        this.d = jd7Var;
         this.e = tL_error;
         this.n = tLObject;
         this.f = tL_chatInviteImporter;
         this.b = z;
         this.c = j;
-        this.h = ae7Var;
+        this.h = ld7Var;
     }
 
-    public /* synthetic */ kv0(sgb sgbVar, jhe jheVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift, TL_stars.StarGift starGift, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.d = sgbVar;
-        this.e = jheVar;
+    public /* synthetic */ kv0(tfb tfbVar, xfe xfeVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift, TL_stars.StarGift starGift, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.d = tfbVar;
+        this.e = xfeVar;
         this.f = tL_payments_paymentFormStarGift;
         this.h = starGift;
         this.c = j;
@@ -210,9 +210,9 @@ public final /* synthetic */ class kv0 implements Runnable {
         this.b = z;
     }
 
-    public /* synthetic */ kv0(l9e l9eVar, h9e h9eVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
-        this.d = l9eVar;
-        this.f = h9eVar;
+    public /* synthetic */ kv0(z7e z7eVar, v7e v7eVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
+        this.d = z7eVar;
+        this.f = v7eVar;
         this.n = tLObject;
         this.b = z;
         this.e = tL_error;

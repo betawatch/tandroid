@@ -1,123 +1,147 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.URLSpan;
-import android.util.SparseIntArray;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v42 implements rhe {
+public final /* synthetic */ class v42 implements xfe {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ c52 b;
+    public final /* synthetic */ wp7 c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ v42(Object obj, byte b) {
+    public /* synthetic */ v42(c52 c52Var, wp7 wp7Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = c52Var;
+        this.c = wp7Var;
+        this.d = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // rhe
-    public final Object a(Object obj) {
-        ef1 ef1Var;
+    @Override // xfe
+    public final void a(Object obj, Object obj2) {
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
         byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        Object[] objArr3 = 0;
-        Object obj2 = this.b;
+        boolean z = false;
+        int i = this.d;
+        wp7 wp7Var = this.c;
+        c52 c52Var = this.b;
         switch (b) {
             case 0:
-                vh7 vh7Var = (vh7) obj;
-                ((d52) obj2).g0 = vh7Var;
-                return Boolean.valueOf(MediaController.x().m0(qz6.s(vh7Var), vh7Var, 0L, true, null, 0L));
-            case 1:
-                cy8 cy8Var = (cy8) obj2;
-                View view = (View) obj;
-                ImageReceiver imageReceiver = new ImageReceiver(view);
-                j0c c = bw3.c((ord.I.o() ? 3 : 6) * 0.12f, ord.Ac);
-                c.s = true;
-                c.l = ord.bf;
-                imageReceiver.Z(oz5.p(r4f.b(cy8Var.b.geo, e38.W4, e38.x2, 15, Math.min(2, (int) Math.ceil(an.p)))), null, null, null, new rn2(c), null, 0);
-                view.addOnAttachStateChangeListener(new by8(imageReceiver, objArr2 == true ? 1 : 0));
-                imageReceiver.p0(an.M(14.0f));
-                return new wd1(imageReceiver, view.getContext().getResources().getDrawable(R.drawable.map_pin).mutate(), objArr == true ? 1 : 0, (byte) 4);
-            case 2:
-                return ((View) obj).getParent() != ((bd5) obj2).c ? Boolean.FALSE : Boolean.valueOf(!wde.K(r0.W(r1).f));
-            case 3:
-                Paint[] paintArr = ((nr5) obj2).h;
-                return paintArr[((Integer) obj).intValue() % paintArr.length];
-            case 4:
-                rb6 rb6Var = (rb6) obj2;
-                Integer num = (Integer) obj;
-                if (num.intValue() == 2) {
-                    t42 t42Var = new t42(rb6Var.getContext(), new gb6(rb6Var), false, false, false, rb6Var.v1);
-                    t42Var.Y0(qo6.M0(2131754421, null));
-                    t42Var.g3 = new us4(rb6Var, t42Var, objArr3 == true ? 1 : 0, (byte) 7);
-                    t42Var.setOnDismissListener(new h5((byte) 5));
-                    t42Var.X0(1, false);
-                    t42Var.v0();
-                    MediaController.Q1 = true;
-                    t42Var.s1.getClass();
-                    ChatAttachAlertPhotoLayout.D0();
-                    t42Var.show();
-                } else if (num.intValue() == 6 && (ef1Var = rb6Var.E1) != null) {
-                    ef1Var.a();
+                TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) obj;
+                c52Var.s0 = -1;
+                c52Var.B0 = false;
+                if (messages_botresults != null) {
+                    wp7Var.q4(messages_botresults.users, false);
+                    ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.BotInlineResult botInlineResult = arrayList.get(i2);
+                        i2++;
+                        TLRPC.BotInlineResult botInlineResult2 = botInlineResult;
+                        if (botInlineResult2 instanceof TLRPC.TL_botInlineMediaResult) {
+                            TLRPC.TL_botInlineMediaResult tL_botInlineMediaResult = (TLRPC.TL_botInlineMediaResult) botInlineResult2;
+                            if (tL_botInlineMediaResult.document != null) {
+                                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                                tL_message.out = true;
+                                int i3 = c52Var.A0;
+                                c52Var.A0 = i3 - 1;
+                                tL_message.id = i3;
+                                tL_message.peer_id = new TLRPC.TL_peerUser();
+                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                tL_message.from_id = tL_peerUser;
+                                TLRPC.Peer peer = tL_message.peer_id;
+                                long e = aee.h(i).e();
+                                tL_peerUser.user_id = e;
+                                peer.user_id = e;
+                                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                                tL_message.message = "";
+                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                                tL_message.media = tL_messageMediaDocument;
+                                tL_messageMediaDocument.flags |= 3;
+                                tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
+                                tL_message.flags |= 768;
+                                w07 w07Var = new w07();
+                                hh7 hh7Var = new hh7(i, tL_message, false, true);
+                                w07Var.e = hh7Var;
+                                TLRPC.Document I0 = hh7Var.I0();
+                                if (I0 != null) {
+                                    int i4 = 0;
+                                    while (true) {
+                                        if (i4 >= I0.attributes.size()) {
+                                            tL_documentAttributeAudio = null;
+                                        } else if (I0.attributes.get(i4) instanceof TLRPC.TL_documentAttributeAudio) {
+                                            tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) I0.attributes.get(i4);
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                    if (tL_documentAttributeAudio != null) {
+                                        w07Var.a = tL_documentAttributeAudio.performer;
+                                        w07Var.b = tL_documentAttributeAudio.title;
+                                        w07Var.c = (int) tL_documentAttributeAudio.duration;
+                                        c52Var.e0.add(w07Var);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    c52Var.z0 = messages_botresults.next_offset;
+                    c52Var.v0 = !TextUtils.isEmpty(r13);
+                    c52Var.h0();
+                    break;
                 }
-                return Boolean.TRUE;
-            case 5:
-                hu6 hu6Var = (hu6) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error == null || !"PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    return Boolean.FALSE;
-                }
-                an.h3(new du6(hu6Var, b2));
-                return Boolean.TRUE;
-            case 6:
-                d98 d98Var = (d98) obj2;
-                if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
-                    return Boolean.FALSE;
-                }
-                d98Var.run();
-                return Boolean.TRUE;
-            case 7:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.getClass();
-                if (uRLSpan == null) {
-                    return Boolean.FALSE;
-                }
-                profileActivity.C3(uRLSpan.getURL(), null);
-                return Boolean.TRUE;
-            case 8:
-                int i = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
-                if (i == -1) {
-                    return Boolean.TRUE;
-                }
-                return Boolean.valueOf(i == 1);
-            case 9:
-                vh7 vh7Var2 = (vh7) obj;
-                ((vja) obj2).j2 = vh7Var2;
-                return Boolean.valueOf(MediaController.x().m0(qz6.s(vh7Var2), vh7Var2, 0L, true, null, 0L));
-            case 10:
-                cib cibVar = (cib) obj2;
-                return cibVar.r[((Integer) obj).intValue() % cibVar.r.length];
-            case 11:
-                gld gldVar = (gld) obj2;
-                return gldVar.r[((Integer) obj).intValue() % gldVar.r.length];
-            case 12:
-                return ((View) obj).getParent() != ((cee) obj2) ? Boolean.FALSE : Boolean.valueOf(!wde.K(r0.W(r1).f));
+                break;
             default:
-                return new f4f((tv) obj2, (Integer) obj, b3);
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
+                ArrayList arrayList2 = c52Var.d0;
+                c52Var.m0 = -1;
+                c52Var.o0 = false;
+                if (messages_messages != null) {
+                    wp7Var.q4(messages_messages.users, false);
+                    wp7Var.j4(messages_messages.chats, false);
+                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+                    int size2 = arrayList3.size();
+                    int i5 = 0;
+                    while (i5 < size2) {
+                        TLRPC.Message message = arrayList3.get(i5);
+                        i5++;
+                        w07 w07Var2 = new w07();
+                        hh7 hh7Var2 = new hh7(i, message, false, true);
+                        w07Var2.e = hh7Var2;
+                        TLRPC.Document I02 = hh7Var2.I0();
+                        if (I02 != null) {
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 >= I02.attributes.size()) {
+                                    tL_documentAttributeAudio2 = null;
+                                } else if (I02.attributes.get(i6) instanceof TLRPC.TL_documentAttributeAudio) {
+                                    tL_documentAttributeAudio2 = (TLRPC.TL_documentAttributeAudio) I02.attributes.get(i6);
+                                } else {
+                                    i6++;
+                                }
+                            }
+                            if (tL_documentAttributeAudio2 != null) {
+                                w07Var2.a = tL_documentAttributeAudio2.performer;
+                                w07Var2.b = tL_documentAttributeAudio2.title;
+                                w07Var2.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(w07Var2);
+                            }
+                        }
+                    }
+                    int i7 = messages_messages.next_rate;
+                    c52Var.q0 = i7;
+                    if (i7 != 0 || (messages_messages.count > 0 && arrayList2.size() < messages_messages.count)) {
+                        z = true;
+                    }
+                    c52Var.r0 = z;
+                    c52Var.h0();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xv0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -27,40 +27,40 @@ public final /* synthetic */ class xv0 implements DialogInterface.OnCancelListen
                 ConnectionsManager.getInstance(((bw0) obj).a).cancelRequest(i, true);
                 break;
             case 1:
-                ((uh1) obj).p0(i);
+                ((th1) obj).p0(i);
                 break;
             case 2:
-                ((bx1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                ((ax1) obj).a.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 3:
                 float f = ChatActivityEnterView.s9;
                 ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 4:
-                cd2 cd2Var = (cd2) obj;
-                cd2Var.S0 = false;
-                cd2Var.b = null;
-                cd2Var.getConnectionsManager().cancelRequest(i, true);
+                bd2 bd2Var = (bd2) obj;
+                bd2Var.S0 = false;
+                bd2Var.b = null;
+                bd2Var.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 5:
-                ConnectionsManager.getInstance(((j84) ((g84) obj).c.b).J.g1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((i84) ((f84) obj).c.b).J.g1).cancelRequest(i, true);
                 break;
             case 6:
-                ConnectionsManager.getInstance(((pl5) obj).m1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((nl5) obj).m1.a).cancelRequest(i, true);
                 break;
             case 7:
-                ((xp6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((vp6) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 8:
-                ((tfa) obj).getConnectionsManager().cancelRequest(i, true);
+                ((uea) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 9:
-                ((tud) obj).l0(i);
+                ((jtd) obj).l0(i);
                 break;
             default:
-                rge rgeVar = (rge) obj;
-                rgeVar.p = false;
-                ConnectionsManager.getInstance(rgeVar.b).cancelRequest(i, true);
+                efe efeVar = (efe) obj;
+                efeVar.p = false;
+                ConnectionsManager.getInstance(efeVar.b).cancelRequest(i, true);
                 break;
         }
     }

@@ -1,18 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class one {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public interface one {
+    boolean S(int i);
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
-    }
+    void T1();
+
+    void W0(ArrayList arrayList);
+
+    void a(float f);
+
+    boolean b();
+
+    void d(int i, boolean z);
+
+    void k();
 }

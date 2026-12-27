@@ -1,25 +1,23 @@
 // default package
 
-import java.util.Map;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l96 implements t68 {
-    public final /* synthetic */ byte a;
+public final class l96 implements nge {
+    public static final SimpleDateFormat a;
 
-    @Override // ha4
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    }
+
+    @Override // ga4
     public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                throw new ma4("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                u68 u68Var = (u68) obj2;
-                u68Var.a(fe9.f, entry.getKey());
-                u68Var.a(fe9.g, entry.getValue());
-                return;
-            default:
-                throw new ma4("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
-        }
+        ((oge) obj2).b(a.format((Date) obj));
     }
 }

@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zd8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ce8 b;
+public final class zd8 extends zh0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public /* synthetic */ zd8(ce8 ce8Var, byte b) {
-        this.a = b;
-        this.b = ce8Var;
+    @Override // zh0
+    public final boolean b() {
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ce8 ce8Var = this.b;
-        switch (b) {
-            case 0:
-                ce8Var.c = null;
-                c89 c89Var = ce8Var.a;
-                if (c89Var != null) {
-                    c89Var.n2();
-                    break;
-                }
-                break;
-            default:
-                ce8Var.b();
-                break;
-        }
+    public int getSelectedType() {
+        return this.s;
     }
 }

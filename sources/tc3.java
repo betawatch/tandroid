@@ -1,138 +1,75 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tc3 extends b0c implements k15 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class tc3 extends uyb implements l15 {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tc3(Object obj, p13 p13Var, byte b) {
-        super(2, p13Var);
-        this.a = b;
-        this.c = obj;
+    public tc3(kd3 kd3Var, o13 o13Var) {
+        super(3, o13Var);
+        this.c = kd3Var;
     }
 
-    @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
+    @Override // l15
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        Object obj2 = this.c;
+        fce fceVar = fce.a;
         switch (b) {
             case 0:
-                tc3 tc3Var = new tc3((rjb) obj2, p13Var, (byte) 0);
-                tc3Var.b = obj;
-                return tc3Var;
-            case 1:
-                tc3 tc3Var2 = new tc3((ru2) obj2, p13Var, (byte) 1);
-                tc3Var2.b = obj;
-                return tc3Var2;
-            case 2:
-                tc3 tc3Var3 = new tc3((w05) obj2, p13Var, (byte) 2);
-                tc3Var3.b = obj;
-                return tc3Var3;
+                return new tc3((kd3) this.c, (o13) obj3).invokeSuspend(fceVar);
             default:
-                tc3 tc3Var4 = new tc3((Set) obj2, p13Var, (byte) 3);
-                tc3Var4.b = obj;
-                return tc3Var4;
-        }
-    }
-
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        switch (b) {
-            case 0:
-                return ((tc3) create((rjb) obj, (p13) obj2)).invokeSuspend(rdeVar);
-            case 1:
-                ((tc3) create((k23) obj, (p13) obj2)).invokeSuspend(rdeVar);
-                return rdeVar;
-            case 2:
-                ((tc3) create((mx7) obj, (p13) obj2)).invokeSuspend(rdeVar);
-                return rdeVar;
-            default:
-                return ((tc3) create((mx7) obj, (p13) obj2)).invokeSuspend(rdeVar);
+                ((Boolean) obj2).getClass();
+                tc3 tc3Var = new tc3(3, (o13) obj3);
+                tc3Var.c = (wk4) obj;
+                return tc3Var.invokeSuspend(fceVar);
         }
     }
 
     @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        Unsafe unsafe;
-        long j;
-        int intVolatile;
         byte b = this.a;
-        rde rdeVar = rde.a;
-        boolean z = false;
-        Object obj2 = this.c;
+        k23 k23Var = k23.a;
         switch (b) {
             case 0:
-                q5h.b(obj);
-                rjb rjbVar = (rjb) this.b;
-                if ((rjbVar instanceof hb3) && rjbVar.a <= ((rjb) obj2).a) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                q5h.b(obj);
-                c23 c = ((k23) this.b).c();
-                ru2 ru2Var = (ru2) obj2;
-                try {
-                    cvd cvdVar = new cvd();
-                    cvdVar.f = xyg.c(xyg.b(c), true, cvdVar);
-                    try {
-                        do {
-                            unsafe = cz.a;
-                            j = cvd.h;
-                            intVolatile = unsafe.getIntVolatile(cvdVar, j);
-                            if (intVolatile != 0) {
-                                if (intVolatile != 2 && intVolatile != 3) {
-                                    cvd.n(intVolatile);
-                                    throw null;
-                                }
-                            }
-                            ru2Var.invoke();
-                            return rdeVar;
-                        } while (!unsafe.compareAndSwapInt(cvdVar, j, intVolatile, 0));
-                        ru2Var.invoke();
-                        return rdeVar;
-                    } finally {
-                        cvdVar.m();
+                boolean z = this.b;
+                if (!z) {
+                    c4h.b(obj);
+                    kd3 kd3Var = (kd3) this.c;
+                    this.b = true;
+                    if (kd3Var.b(this) == k23Var) {
+                        return k23Var;
                     }
-                } catch (InterruptedException e) {
-                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                } else {
+                    if (!z) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    c4h.b(obj);
                 }
-            case 2:
-                q5h.b(obj);
-                ((w05) obj2).invoke((mx7) this.b);
-                return rdeVar;
+                return fce.a;
             default:
-                q5h.b(obj);
-                Set keySet = ((mx7) this.b).a().keySet();
-                ArrayList arrayList = new ArrayList(dq2.c(keySet, 10));
-                Iterator it = keySet.iterator();
-                while (it.hasNext()) {
-                    arrayList.add(((x09) it.next()).a);
-                }
-                Set set = (Set) obj2;
-                if (set != c2b.a) {
-                    if (!set.isEmpty()) {
-                        Iterator it2 = set.iterator();
-                        while (it2.hasNext()) {
-                            if (!arrayList.contains((String) it2.next())) {
-                            }
-                        }
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        c4h.b(obj);
+                        return obj;
                     }
-                    return Boolean.valueOf(z);
+                    ujd.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-                z = true;
-                return Boolean.valueOf(z);
+                c4h.b(obj);
+                wk4 wk4Var = (wk4) this.c;
+                this.b = true;
+                wk4Var.getClass();
+                Object a = wk4.a(wk4Var, this);
+                return a == k23Var ? k23Var : a;
         }
+    }
+
+    public /* synthetic */ tc3(int i, o13 o13Var) {
+        super(i, o13Var);
     }
 }

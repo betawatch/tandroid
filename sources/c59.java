@@ -1,132 +1,161 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class c59 extends TextView {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final /* synthetic */ FrameLayout d;
+public final /* synthetic */ class c59 implements ys4, ve, v68, a59, fn9, zf4, sdb, no5, ds7, ra9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c59(sqe sqeVar, Context context) {
-        super(context);
-        this.d = sqeVar;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new Paint[sqeVar.e.length];
-        zu7 zu7Var = sqeVar.V;
-        zu7Var.setBounds(0, 0, 80, 80);
-        zu7 zu7Var2 = sqeVar.W;
-        zu7Var2.setBounds(0, 0, 80, 80);
-        dr drVar = sqeVar.T;
-        drVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        dr drVar2 = sqeVar.U;
-        drVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        zu7Var.x = e38.d4;
-        zu7Var2.x = e38.d4;
-        Canvas canvas = (Canvas) drVar.b;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        canvas.drawColor(0, mode);
-        ((Canvas) drVar2.b).drawColor(0, mode);
-        zu7Var.draw((Canvas) drVar.b);
-        zu7Var2.draw((Canvas) drVar2.b);
-        paint.setColor(-1);
+    public /* synthetic */ c59(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        RectF rectF = ProfileActivity.o7;
+        int i = h8fVar.a.f(519).d;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.e7 = i;
+        FrameLayout frameLayout = profileActivity.H5;
+        if (frameLayout != null) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
+            int i2 = profileActivity.e7 + profileActivity.d7;
+            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                marginLayoutParams.bottomMargin = i2;
+                profileActivity.H5.setLayoutParams(marginLayoutParams);
+            }
+        }
+        if (profileActivity.R != null) {
+            profileActivity.M1();
+            vxa vxaVar = profileActivity.R.O;
+            if (vxaVar != null) {
+                vxaVar.setButtonOffset(profileActivity.e7 + profileActivity.d7);
+            }
+        }
+        return h8f.b;
+    }
+
+    @Override // zf4
+    public final void P(int i, float f, float f2, ag4 ag4Var) {
+        RectF rectF = ProfileActivity.o7;
+        this.b.g4();
+    }
+
+    @Override // fn9
+    public final boolean e(int i, View view) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        n89 n89Var = profileActivity.e;
+        if (n89Var.x || n89Var.w.isEmpty()) {
+            return false;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.D0, profileActivity.getParentActivity());
+        String M0 = oo6.M0(2131751979, null);
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        dfVar.X = oo6.M0(2131751984, null);
+        alertDialog$Builder.j(oo6.M0(2131752022, null), new c59(profileActivity, (byte) 1));
+        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
+        profileActivity.showDialog(dfVar);
+        TextView textView = (TextView) dfVar.d(-1);
+        if (textView != null) {
+            hrd.X(textView, fqd.k7, null);
+        }
+        return true;
+    }
+
+    @Override // no5
+    public final void h(int i, ArrayList arrayList) {
+        TLRPC.ChatParticipants chatParticipants;
+        RectF rectF = ProfileActivity.o7;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        ProfileActivity profileActivity = this.b;
+        TLRPC.ChatFull chatFull = profileActivity.y2;
+        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
+            for (int i2 = 0; i2 < profileActivity.y2.participants.participants.size(); i2++) {
+                hashSet.add(Long.valueOf(profileActivity.y2.participants.participants.get(i2).user_id));
+            }
+        }
+        profileActivity.getMessagesController().l(profileActivity.I2, profileActivity, arrayList, i, new ey(arrayList2, (byte) 13), new ey(profileActivity, (byte) 14), new h98((Object) profileActivity, (Object) arrayList2, (Object) hashSet, (byte) 22));
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        Object obj = this.c;
-        FrameLayout frameLayout = this.d;
-        Object obj2 = this.b;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
-            case 0:
-                Paint paint = (Paint) obj2;
-                sqe sqeVar = (sqe) frameLayout;
-                c59 c59Var = sqeVar.c;
-                sqeVar.T.j(-getX(), -getY(), sqeVar.getWidth() - getX(), sqeVar.getHeight() - getY());
-                sqeVar.U.j(-getX(), -getY(), sqeVar.getWidth() - getX(), sqeVar.getHeight() - getY());
-                RectF rectF = an.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                Paint[] paintArr = (Paint[]) obj;
-                paintArr[sqeVar.w].setAlpha(e38.d4);
-                float M = an.M(8.0f) + ((int) ((1.0f - sqeVar.H) * (an.M(26.0f) - an.M(8.0f))));
-                canvas.drawRoundRect(rectF, M, M, paintArr[sqeVar.w]);
-                float f = sqeVar.s;
-                if (f > 0.0f && (i = sqeVar.w + 1) < paintArr.length) {
-                    paintArr[i].setAlpha((int) (f * 255.0f));
-                    canvas.drawRoundRect(rectF, M, M, paintArr[sqeVar.w + 1]);
-                }
-                float f2 = sqeVar.H;
-                if (f2 < 1.0f) {
-                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
-                    canvas.drawRoundRect(rectF, M, M, paint);
-                }
-                super.onDraw(canvas);
-                if (sqeVar.S) {
-                    canvas.drawText(qo6.M0(2131742685, null), getWidth() / 2, (int) ((getHeight() / 2) - ((c59Var.getPaint().ascent() + c59Var.getPaint().descent()) / 2.0f)), c59Var.getPaint());
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                n89 n89Var = profileActivity.e;
+                n89Var.w.clear();
+                wp7.g1().edit().remove("settingsSearchRecent2").commit();
+                n89Var.f();
+                break;
+            case 2:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.getClass();
+                pwa.k = null;
+                pwa.l = null;
+                pwa.z();
+                profileActivity.getConnectionsManager().switchBackend(true);
+                break;
+            case 6:
+                RectF rectF3 = ProfileActivity.o7;
+                b69 b69Var = profileActivity.R;
+                if (b69Var != null) {
+                    b69Var.J();
                     break;
                 }
                 break;
             default:
-                RectF rectF2 = (RectF) obj2;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                use useVar = (use) frameLayout;
-                upe upeVar = (upe) obj;
-                upeVar.d(((View) useVar.getParent()).getX() + useVar.getX() + ((View) getParent()).getX() + getX(), ((View) useVar.getParent()).getY() + useVar.getY() + ((View) getParent()).getY() + getY());
-                canvas.drawRoundRect(rectF2, an.M(16.0f), an.M(16.0f), upeVar.b());
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                sqe sqeVar = (sqe) this.d;
-                dr drVar = sqeVar.T;
-                super.onSizeChanged(i, i2, i3, i4);
-                int i5 = 0;
-                while (true) {
-                    Paint[] paintArr = (Paint[]) this.c;
-                    if (i5 >= paintArr.length) {
-                        break;
-                    } else {
-                        if (i5 == 0) {
-                            paintArr[i5] = (Paint) drVar.a;
-                        } else if (i5 == 1) {
-                            paintArr[i5] = (Paint) sqeVar.U.a;
-                        } else {
-                            paintArr[i5] = (Paint) drVar.a;
-                        }
-                        i5++;
-                    }
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.getMessagesController().u(profileActivity.h1);
+                if (w51.a(profileActivity)) {
+                    w51.d(profileActivity, true).j();
+                    break;
                 }
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c59(use useVar, Activity activity, upe upeVar) {
-        super(activity);
-        this.d = useVar;
-        this.c = upeVar;
-        this.b = new RectF();
-        upeVar.a(this);
+    @Override // ds7
+    public final void p(boolean z) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.M1 = (byte) 0;
+        q28 notificationCenter = profileActivity.getNotificationCenter();
+        int i = q28.s;
+        notificationCenter.n(profileActivity, i);
+        profileActivity.getNotificationCenter().k(i, new Object[0]);
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(q28.L2, Long.valueOf(-profileActivity.I2.id), null, profileActivity.I2, Boolean.valueOf(z));
+    }
+
+    @Override // ys4
+    public final boolean run() {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        return profileActivity.H2 != null || profileActivity.K2();
+    }
+
+    @Override // no5
+    public final void g(TLRPC.User user) {
+    }
+
+    @Override // zf4
+    public final void e0(float f, int i) {
     }
 }

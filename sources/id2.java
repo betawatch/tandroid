@@ -1,44 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class id2 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ qd2 b;
+public final class id2 extends mfa {
+    public final /* synthetic */ pd2 R;
 
-    public id2(qd2 qd2Var, Context context) {
-        this.b = qd2Var;
-        this.a = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public id2(pd2 pd2Var, Context context, t1 t1Var, bqd bqdVar) {
+        super(context, t1Var, bqdVar, false);
+        this.R = pd2Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        qd2 qd2Var = this.b;
-        if (i == -1) {
-            qd2Var.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            q4b q4bVar = qd2Var.r;
-            if (q4bVar == null || !q4bVar.y.f) {
-                String K = yg2.K(qd2Var.b0, false);
-                if (!qd2Var.Z || TextUtils.isEmpty(K)) {
-                    qd2Var.n0();
-                    return;
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, qd2Var.getResourceProvider(), this.a);
-                String M0 = qo6.M0(qd2Var.e0 ? 2131748341 : 2131748339, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = an.X2(qo6.a0(null, null, qd2Var.e0 ? 2131748342 : 2131748340, qz6.p(qd2Var.getMessagesController().S2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(qo6.M0(2131751694, null), new ue1(this, (byte) 24));
-                alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                qd2Var.showDialog(dfVar);
-            }
-        }
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.R.P && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.R.P && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = an.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class fpa implements o41 {
+    public final /* synthetic */ p51 a;
+    public final /* synthetic */ hpa b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wpa b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
-
-    public /* synthetic */ fpa(wpa wpaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = wpaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public fpa(hpa hpaVar, p51 p51Var) {
+        this.b = hpaVar;
+        this.a = p51Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        wpa wpaVar = this.b;
-        switch (b) {
-            case 0:
-                wpaVar.getMessagesController().f4(updates, false);
-                an.h3(new aoa(wpaVar, message, z, (byte) 1));
-                break;
-            default:
-                wpaVar.getMessagesController().f4(updates, false);
-                an.h3(new aoa(wpaVar, message, z, (byte) 0));
-                break;
-        }
+    @Override // o41
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override // o41
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // o41
+    public final void c() {
+    }
+
+    @Override // o41
+    public final void d(p51 p51Var) {
     }
 }

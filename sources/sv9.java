@@ -1,35 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class sv9 {
-    public final float a;
-    public final float b;
-
-    public sv9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
-    }
-
-    public static float a(sv9 sv9Var, sv9 sv9Var2) {
-        return w0h.a(sv9Var.a, sv9Var.b, sv9Var2.a, sv9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof sv9) {
-            sv9 sv9Var = (sv9) obj;
-            if (this.a == sv9Var.a && this.b == sv9Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public interface sv9 {
+    w66 c(jw9 jw9Var);
 }

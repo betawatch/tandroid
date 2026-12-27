@@ -1,77 +1,72 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class x63 {
-    public Object a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class x63 extends FrameLayout {
+    public final j4b a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public x63(byte b) {
-        switch (b) {
-            case 2:
-                this.a = new Object();
-                break;
-            case 3:
-            default:
-                this.a = new LinkedHashMap();
-                break;
-            case 4:
-                this.a = new HashMap();
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public x63(int i, bqd bqdVar, Context context) {
+        super(context);
+        this.d = i;
+        j4b j4bVar = new j4b(context);
+        this.a = j4bVar;
+        j4bVar.setTextSize(16);
+        j4bVar.setGravity(oo6.a0 ? 5 : 3);
+        int i2 = fqd.i6;
+        hrd.W(j4bVar, i2, bqdVar);
+        j4bVar.setTag(Integer.valueOf(i2));
+        addView(j4bVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(an.M(this.d), getMeasuredHeight() - 1, an.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), fqd.h0);
         }
     }
 
-    public abstract Object a(Object obj);
-
-    public Object b(w63 w63Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        j4b j4bVar = this.a;
+        int textHeight = ((i4 - i2) - j4bVar.getTextHeight()) / 2;
+        boolean z2 = oo6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - j4bVar.getMeasuredWidth()) - an.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = an.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
         }
+        j4bVar.layout(M, textHeight, j4bVar.getMeasuredWidth() + M, j4bVar.getMeasuredHeight() + textHeight);
+        int M2 = !oo6.a0 ? (an.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - an.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
     }
 
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public /* synthetic */ x63(Object obj) {
-        this.a = obj;
-    }
-
-    public x63(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public x63(z5f z5fVar, String str, ceh cehVar) {
-        this.a = z5fVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = an.a;
+        this.a.measure(g09.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, an.M(50.0f));
     }
 }

@@ -1,98 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class zv7 extends Drawable {
-    public yv7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class zv7 extends uyb implements j15 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dw7 b;
 
-    public zv7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = e38.d4;
-        this.d = e38.d4;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(1.0f));
-        this.e = System.currentTimeMillis();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zv7(dw7 dw7Var, o13 o13Var, byte b) {
+        super(2, o13Var);
+        this.a = b;
+        this.b = dw7Var;
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(gr2.p(i, (int) ((alpha / 255.0f) * this.c)));
-        }
-        this.f = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float M = (min >> 1) - an.M(0.5f);
-        Paint paint = this.b;
-        canvas.drawCircle(centerX, centerY, M, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - an.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), an.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        yv7 yv7Var = this.a;
-        if (yv7Var != null) {
-            return yv7Var;
-        }
-        yv7 yv7Var2 = new yv7();
-        this.a = yv7Var2;
-        return yv7Var2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            this.b.setAlpha((int) ((this.d / 255.0f) * i));
+    @Override // hi0
+    public final o13 create(Object obj, o13 o13Var) {
+        byte b = this.a;
+        dw7 dw7Var = this.b;
+        switch (b) {
+            case 0:
+                return new zv7(dw7Var, o13Var, (byte) 0);
+            default:
+                return new zv7(dw7Var, o13Var, (byte) 1);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // j15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fce fceVar = fce.a;
+        j23 j23Var = (j23) obj;
+        o13 o13Var = (o13) obj2;
+        switch (b) {
+        }
+        return ((zv7) create(j23Var, o13Var)).invokeSuspend(fceVar);
+    }
+
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = qwa.b;
+        dw7 dw7Var = this.b;
+        c4h.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((qwa) dw7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((qwa) dw7Var.i.getValue()).a));
+        }
     }
 }

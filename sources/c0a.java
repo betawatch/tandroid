@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c0a implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rz9 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ c0a(rz9 rz9Var, byte b) {
-        this.a = b;
-        this.b = rz9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class c0a implements rz5 {
+    public final /* synthetic */ d0a a;
+
+    public c0a(d0a d0aVar) {
+        this.a = d0aVar;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        rz9 rz9Var = this.b;
-        switch (b) {
-            case 1:
-                rz9Var.b();
-                break;
-            default:
-                rz9Var.b();
-                break;
-        }
+    @Override // rz5
+    public final void v(ImageReceiver imageReceiver) {
+        d0a d0aVar = this.a;
+        d0aVar.m(d0aVar.W, true);
+    }
+
+    @Override // rz5
+    public final void N(int i, Drawable drawable) {
+    }
+
+    @Override // rz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

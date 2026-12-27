@@ -1,47 +1,57 @@
 // default package
 
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kva {
-    public final o31 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+public final class kva implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final Rect b;
+    public final /* synthetic */ bwa c;
 
-    public kva(o31 o31Var) {
-        this.a = o31Var;
+    public kva(bwa bwaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = bwaVar;
+                this.b = new Rect();
+                break;
+            default:
+                this.c = bwaVar;
+                this.b = new Rect();
+                break;
+        }
     }
 
-    public final void a(RectF rectF) {
-        o31 o31Var = this.a;
-        if (o31Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (o31Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        bwa bwaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (o8Var = bwaVar.D2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        bwaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = bwaVar.D2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        bwaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+        return false;
     }
 }

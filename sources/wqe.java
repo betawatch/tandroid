@@ -1,53 +1,41 @@
 // default package
 
-import android.content.Intent;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class wqe implements n4 {
-    public final /* synthetic */ yqe a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wqe implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public wqe(yqe yqeVar) {
-        this.a = yqeVar;
+    public /* synthetic */ wqe(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a() {
-        yqe yqeVar = this.a;
-        if (yqeVar.s0 != 17) {
-            if (yqeVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                yqeVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    yqeVar.i(new g8e(this, (byte) 29));
-                    return;
-                }
-                return;
-            }
-        }
-        Intent intent = new Intent(yqeVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", yqeVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", yqeVar.X0);
-        intent.putExtra("can_video_call", yqeVar.X0);
-        intent.putExtra("account", yqeVar.a);
-        try {
-            yqeVar.b.startService(intent);
-        } catch (Throwable th) {
-            mk4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        yqe yqeVar = this.a;
-        if (yqeVar.s0 == 17) {
-            yqeVar.x0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            yqeVar.x0.b();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 2:
+                an.h3(new zqe((c1f) obj2, tLObject, (b1f) obj, tL_error, (byte) 9));
+                break;
+            default:
+                an.h3(new pse((p1f) obj2, (int[]) obj, (byte) 23));
+                break;
         }
     }
 }

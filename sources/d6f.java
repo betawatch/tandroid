@@ -1,155 +1,33 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class d6f {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public byte[] g;
+    public final ArrayList a = new ArrayList();
 
-    public static d6f a(int i, String str) {
-        d6f d6fVar = new d6f();
-        d6fVar.a = true;
-        d6fVar.e = 8;
-        byte[] bArr = {3, (byte) (i & e38.d4)};
-        if (str == null || str.length() == 0) {
-            d6fVar.c(bArr);
-            return d6fVar;
-        }
-        byte[] a = zt7.a(str);
-        byte[] bArr2 = new byte[a.length + 2];
-        System.arraycopy(bArr, 0, bArr2, 0, 2);
-        System.arraycopy(a, 0, bArr2, 2, a.length);
-        d6fVar.c(bArr2);
-        return d6fVar;
-    }
-
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr == null || bArr.length < 2) {
-            return 1005;
-        }
-        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
-    }
-
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
-        }
-        this.g = bArr;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder s = kl4.s("WebSocketFrame(FIN=");
-        s.append(this.a ? "1" : "0");
-        s.append(",RSV1=");
-        s.append(this.b ? "1" : "0");
-        s.append(",RSV2=");
-        s.append(this.c ? "1" : "0");
-        s.append(",RSV3=");
-        s.append(this.d ? "1" : "0");
-        s.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = zt7.a;
-        if (i == 0) {
-            str = "CONTINUATION";
-        } else if (i == 1) {
-            str = "TEXT";
-        } else if (i != 2) {
-            switch (i) {
-                case 8:
-                    str = "CLOSE";
-                    break;
-                case 9:
-                    str = "PING";
-                    break;
-                case 10:
-                    str = "PONG";
-                    break;
-                default:
-                    if (1 <= i && i <= 7) {
-                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else if (8 <= i && i <= 15) {
-                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else {
-                        str = String.format("0x%X", Integer.valueOf(i));
-                        break;
-                    }
-                    break;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
             }
-        } else {
-            str = "BINARY";
-        }
-        s.append(str);
-        s.append(",Length=");
-        byte[] bArr = this.g;
-        s.append(bArr == null ? 0 : bArr.length);
-        int i2 = this.e;
-        String str2 = null;
-        if (i2 == 1) {
-            s.append(",Payload=");
-            if (this.g == null) {
-                s.append("null");
-            } else if (this.b) {
-                s.append("compressed");
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
             } else {
-                s.append("\"");
-                byte[] bArr2 = this.g;
-                if (bArr2 != null) {
-                    try {
-                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
-                    }
+                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                    return false;
                 }
-                s.append(str2);
-                s.append("\"");
-            }
-        } else if (i2 == 2) {
-            s.append(",Payload=");
-            if (this.g == null) {
-                s.append("null");
-            } else if (this.b) {
-                s.append("compressed");
-            } else {
-                int i3 = 0;
-                while (true) {
-                    byte[] bArr3 = this.g;
-                    if (i3 < bArr3.length) {
-                        s.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                        i3++;
-                    } else if (bArr3.length != 0) {
-                        s.setLength(s.length() - 1);
-                    }
-                }
-            }
-        } else if (i2 == 8) {
-            s.append(",CloseCode=");
-            s.append(b());
-            s.append(",Reason=");
-            byte[] bArr4 = this.g;
-            if (bArr4 != null && bArr4.length >= 3) {
-                try {
-                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
-                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
-                }
-            }
-            if (str2 == null) {
-                s.append("null");
-            } else {
-                g19.A("\"", str2, "\"", s);
+                this.a.remove(i3);
             }
         }
-        s.append(")");
-        return s.toString();
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

@@ -1,20 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hj5 extends lh3 {
-    public final /* synthetic */ pl5 F;
-
-    public hj5(pl5 pl5Var) {
-        this.F = pl5Var;
-    }
-
-    @Override // lh3
-    public final void P(pp9 pp9Var) {
-        pl5 pl5Var = this.F;
-        pl5Var.I1.invalidate();
-        pl5Var.S3.invalidate();
-        pl5Var.b.invalidate();
-        pl5Var.B1();
+public final class hj5 extends ao9 {
+    @Override // ao9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
+        RecyclerView.U(view);
+        if (nl5.t5) {
+            rect.set(0, an.M(4.0f), 0, an.M(4.0f));
+        } else {
+            rect.set(an.M(4.0f), 0, an.M(4.0f), 0);
+        }
     }
 }

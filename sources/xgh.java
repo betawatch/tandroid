@@ -1,28 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xgh implements ka8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ig4[] b;
-
-    public /* synthetic */ xgh(ig4[] ig4VarArr, byte b) {
-        this.a = b;
-        this.b = ig4VarArr;
-    }
-
-    @Override // ka8
-    public final ig4[] a() {
-        byte b = this.a;
-        ig4[] ig4VarArr = this.b;
-        switch (b) {
-            case 0:
-                ig4[] ig4VarArr2 = la8.a;
-                break;
-            default:
-                ig4[] ig4VarArr3 = la8.a;
-                break;
+public abstract class xgh {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, ylh ylhVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(ylhVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(ylhVar) != obj && atomicReferenceFieldUpdater.get(ylhVar) != obj) {
+                return false;
+            }
         }
-        return ig4VarArr;
+        return true;
     }
 }

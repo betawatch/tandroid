@@ -1,119 +1,103 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class b1b extends no9 {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class b1b {
+    public final sc3 a;
+    public final c1b b;
     public final Context c;
-    public final int d;
-    public final krd e;
-    public final z0b f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public bza r;
-    public final /* synthetic */ s1b s;
+    public final String d;
+    public final pzb e;
+    public final LinkedHashSet f;
 
-    public b1b(s1b s1bVar, Context context, int i, krd krdVar) {
-        this.s = s1bVar;
+    public b1b(Context context, String str, Set set, sc3 sc3Var, c1b c1bVar) {
+        set.getClass();
+        wz8 wz8Var = new wz8((byte) 1, context, str);
+        this.a = sc3Var;
+        this.b = c1bVar;
         this.c = context;
-        this.d = i;
-        this.e = krdVar;
-        this.f = new z0b(this, i, krdVar);
-        E();
+        this.d = str;
+        this.e = new pzb(wz8Var);
+        this.f = set == e1b.a ? null : new LinkedHashSet(set);
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s.i1[8].a;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            vh7 vh7Var = (vh7) arrayList2.get(i2);
-            if (vh7Var.X != i) {
-                int i3 = vh7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = qo6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                vh7 vh7Var2 = new vh7(this.d, tL_message, false, false);
-                vh7Var2.D = 10;
-                vh7Var2.U = xd2.b;
-                vh7Var2.l0 = true;
-                arrayList.add(vh7Var2);
-                i = vh7Var.X;
-            }
-            arrayList.add(vh7Var);
-        }
-    }
-
-    @Override // to9
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override // to9
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return xd2.c((vh7) arrayList.get(i)).ordinal();
-            }
-        }
-        xd2 xd2Var = xd2.a;
-        return 0;
-    }
-
-    @Override // to9
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                vh7 vh7Var = (vh7) arrayList.get(i);
-                xd2 xd2Var = xd2.P[pp9Var.f];
-                xd2 xd2Var2 = xd2.a;
-                View view = pp9Var.a;
-                if (xd2Var == xd2Var2) {
-                    ((wf2) view).M3(vh7Var, null, false, false, false);
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
+    
+        if (r4.isEmpty() == false) goto L35;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(Object obj, p13 p13Var) {
+        a1b a1bVar;
+        Object obj2;
+        int i;
+        if (p13Var instanceof a1b) {
+            a1bVar = (a1b) p13Var;
+            int i2 = a1bVar.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                a1bVar.d = i2 - TLObject.FLAG_31;
+                obj2 = a1bVar.b;
+                i = a1bVar.d;
+                boolean z = true;
+                if (i != 0) {
+                    c4h.b(obj2);
+                    a1bVar.a = this;
+                    a1bVar.d = 1;
+                    obj2 = this.a.invoke(obj, a1bVar);
+                    k23 k23Var = k23.a;
+                    if (obj2 == k23Var) {
+                        return k23Var;
+                    }
                 } else {
-                    ((zn1) view).setMessageObject(vh7Var);
+                    if (i != 1) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    this = a1bVar.a;
+                    c4h.b(obj2);
                 }
+                if (((Boolean) obj2).booleanValue()) {
+                    return Boolean.FALSE;
+                }
+                LinkedHashSet linkedHashSet = this.f;
+                pzb pzbVar = this.e;
+                if (linkedHashSet != null) {
+                    SharedPreferences sharedPreferences = (SharedPreferences) pzbVar.getValue();
+                    if (!linkedHashSet.isEmpty()) {
+                        Iterator it = linkedHashSet.iterator();
+                        while (it.hasNext()) {
+                            if (sharedPreferences.contains((String) it.next())) {
+                                break;
+                            }
+                        }
+                    }
+                    z = false;
+                    return Boolean.valueOf(z);
+                }
+                Map<String, ?> all = ((SharedPreferences) pzbVar.getValue()).getAll();
+                all.getClass();
             }
         }
-    }
-
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        xd2 xd2Var = xd2.P[i];
-        if (xd2Var != xd2.a) {
-            return new yn9(zn1.x(this.c, xd2Var, false, this.e));
+        a1bVar = new a1b(this, p13Var);
+        obj2 = a1bVar.b;
+        i = a1bVar.d;
+        boolean z2 = true;
+        if (i != 0) {
         }
-        krd krdVar = this.e;
-        a1b a1bVar = new a1b(this.c, this.d, false, null, krdVar);
-        a1bVar.setDelegate(this.f);
-        return new yn9(a1bVar);
+        if (((Boolean) obj2).booleanValue()) {
+        }
     }
 }

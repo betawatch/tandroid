@@ -1,87 +1,84 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kka implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ c8 b;
-    public final /* synthetic */ c8 c;
-    public final /* synthetic */ c8 d;
-    public final /* synthetic */ c8 e;
-    public final /* synthetic */ c8 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ c8 n;
-    public final /* synthetic */ c8 r;
-    public final /* synthetic */ Object s;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class kka implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ fla a;
 
-    public /* synthetic */ kka(c8 c8Var, jgb jgbVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
-        this.b = c8Var;
-        this.s = jgbVar;
-        this.c = c8Var2;
-        this.d = c8Var3;
-        this.e = c8Var4;
-        this.f = c8Var5;
-        this.h = z;
-        this.n = c8Var6;
-        this.r = c8Var7;
+    public kka(fla flaVar) {
+        this.a = flaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c8 c8Var = this.r;
-        c8 c8Var2 = this.n;
-        boolean z = this.h;
-        c8 c8Var3 = this.f;
-        c8 c8Var4 = this.e;
-        c8 c8Var5 = this.d;
-        c8 c8Var6 = this.c;
-        Object obj = this.s;
-        c8 c8Var7 = this.b;
-        switch (b) {
-            case 0:
-                jgb jgbVar = ((lka) obj).c.S1;
-                c8Var7.k(qo6.M0(jgbVar.e ? 2131750075 : 2131750076, null), jgbVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                c8Var6.setChecked(TLObject.hasFlag(jgbVar.g, 1));
-                c8Var5.setChecked(TLObject.hasFlag(jgbVar.g, 2));
-                c8Var4.setChecked(TLObject.hasFlag(jgbVar.g, 4));
-                c8Var3.setChecked(TLObject.hasFlag(jgbVar.g, 8));
-                if (z) {
-                    c8Var2.setChecked(TLObject.hasFlag(jgbVar.g, 256));
-                    c8Var.setChecked(TLObject.hasFlag(jgbVar.g, 512));
-                    break;
-                }
-                break;
-            default:
-                jgb jgbVar2 = (jgb) obj;
-                if (c8Var7 != null) {
-                    c8Var7.k(qo6.M0(jgbVar2.e ? 2131750075 : 2131750076, null), jgbVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                }
-                c8Var6.setChecked(TLObject.hasFlag(jgbVar2.g, 1));
-                c8Var5.setChecked(TLObject.hasFlag(jgbVar2.g, 2));
-                c8Var4.setChecked(TLObject.hasFlag(jgbVar2.g, 4));
-                c8Var3.setChecked(TLObject.hasFlag(jgbVar2.g, 8));
-                if (z) {
-                    c8Var2.setChecked(TLObject.hasFlag(jgbVar2.g, 256));
-                    c8Var.setChecked(TLObject.hasFlag(jgbVar2.g, 512));
-                    break;
-                }
-                break;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        fla flaVar = this.a;
+        flaVar.d.abortAnimation();
+        ValueAnimator valueAnimator = flaVar.Q;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            flaVar.Q.cancel();
+            flaVar.Q = null;
         }
+        flaVar.P = false;
+        flaVar.S.x = false;
+        return true;
     }
 
-    public /* synthetic */ kka(lka lkaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
-        this.s = lkaVar;
-        this.b = c8Var;
-        this.c = c8Var2;
-        this.d = c8Var3;
-        this.e = c8Var4;
-        this.f = c8Var5;
-        this.h = z;
-        this.n = c8Var6;
-        this.r = c8Var7;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        fla flaVar = this.a;
+        flaVar.d.fling((int) flaVar.e, 0, (int) (-f), 0, (int) flaVar.f, (int) flaVar.h, 0, 0);
+        flaVar.invalidate();
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        fla flaVar = this.a;
+        float f3 = flaVar.e + f;
+        flaVar.e = f3;
+        float f4 = flaVar.f;
+        if (f3 < f4) {
+            flaVar.e = f4;
+            f3 = f4;
+        }
+        float f5 = flaVar.h;
+        if (f3 > f5) {
+            flaVar.e = f5;
+        }
+        flaVar.invalidate();
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        fla flaVar = this.a;
+        ArrayList arrayList = flaVar.K;
+        for (int i = 0; i < arrayList.size(); i++) {
+            lka lkaVar = (lka) arrayList.get(i);
+            if (((lka) arrayList.get(i)).a.T0.contains(motionEvent.getX(), motionEvent.getY())) {
+                int i2 = flaVar.O;
+                int i3 = lkaVar.b;
+                if (i2 != i3) {
+                    flaVar.c(i3, true, false);
+                } else {
+                    flaVar.R.k(false);
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

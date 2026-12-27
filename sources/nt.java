@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class nt extends LinearLayout implements hrd {
+public final class nt extends LinearLayout implements ypd {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class nt extends LinearLayout implements hrd {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = ord.v0(null, ord.A6, false);
-        int i = ord.C6;
-        textView.setTextColor(gr2.f(f, v0, ord.v0(null, i, false)));
+        int v0 = fqd.v0(null, fqd.A6, false);
+        int i = fqd.C6;
+        textView.setTextColor(fr2.f(f, v0, fqd.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(gr2.f(f, gr2.p(ord.v0(null, ord.G6, false), 63), ord.v0(null, i, false)));
+        paint.setColor(fr2.f(f, fr2.p(fqd.v0(null, fqd.G6, false), 63), fqd.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, an.M(an.V1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class nt extends LinearLayout implements hrd {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(tz3.e);
+        duration.setInterpolator(sz3.e);
         duration.addUpdateListener(new f0(this, (byte) 8));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class nt extends LinearLayout implements hrd {
         canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), paint);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class nt extends LinearLayout implements hrd {
             }
             a(this.e);
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

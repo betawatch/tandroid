@@ -32,7 +32,7 @@ import org.telegram.ui.f0;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ij implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -55,31 +55,31 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
     */
     public final void onClick(DialogInterface dialogInterface, int i) {
         String str;
-        e8c e8cVar;
-        e8c e8cVar2;
+        w6c w6cVar;
+        w6c w6cVar2;
         String sb;
-        yw5 yw5Var;
-        yw5 yw5Var2;
+        ww5 ww5Var;
+        ww5 ww5Var2;
         File o0;
         String str2;
         File file;
         Throwable th;
         FileOutputStream fileOutputStream;
         int i2 = 0;
-        e8c e8cVar3 = null;
+        w6c w6cVar3 = null;
         r10 = null;
         FileOutputStream fileOutputStream2 = null;
         int i3 = 1;
         switch (this.a) {
             case 0:
                 ArrayList arrayList = (ArrayList) this.b;
-                zp3 zp3Var = (zp3) this.c;
+                yp3 yp3Var = (yp3) this.c;
                 int i4 = i == 0 ? 0 : i == 1 ? 1 : i == 2 ? 2 : 3;
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    c58.n(mfe.w0).T(((Long) arrayList.get(i5)).longValue(), i4, 0L);
+                    o48.n(aee.w0).T(((Long) arrayList.get(i5)).longValue(), i4, 0L);
                 }
-                if (x51.a(zp3Var)) {
-                    x51.z(zp3Var, i4, 0, null).j();
+                if (w51.a(yp3Var)) {
+                    w51.z(yp3Var, i4, 0, null).j();
                     return;
                 }
                 return;
@@ -117,24 +117,24 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                             oVar.T(str, true);
                             return;
                         }
-                        xh6 xh6Var = oVar.y0[0].d;
+                        vh6 vh6Var = oVar.y0[0].d;
                         if (qyVar != null) {
                             i2 = an.M(32.0f);
                         } else {
                             i3 = 0;
                         }
-                        xh6Var.g1(i3, i2);
+                        vh6Var.g1(i3, i2);
                         oVar.j(null);
                         return;
                     }
                 }
-                g31.u(oVar.P, str3);
+                f31.u(oVar.P, str3);
                 return;
             case 2:
-                ni1 ni1Var = (ni1) this.b;
+                mi1 mi1Var = (mi1) this.b;
                 String str4 = (String) this.c;
                 if (i == 0) {
-                    g31.q(ni1Var.a.n.getParentActivity(), str4, true);
+                    f31.q(mi1Var.a.n.getParentActivity(), str4, true);
                     return;
                 }
                 if (i == 1) {
@@ -148,21 +148,21 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                 }
                 return;
             case 3:
-                rx1 rx1Var = (rx1) this.b;
+                qx1 qx1Var = (qx1) this.b;
                 String str5 = (String) this.c;
                 an.g(str5);
-                x51.b0(rx1Var).i(qo6.a0(null, null, 2131750807, str5)).j();
+                w51.b0(qx1Var).i(oo6.a0(null, null, 2131750807, str5)).j();
                 return;
             case 4:
-                ((u83) this.b).h((Integer[][]) this.c, i);
+                ((t83) this.b).h((Integer[][]) this.c, i);
                 return;
             case 5:
-                kp4 kp4Var = (kp4) this.b;
+                jp4 jp4Var = (jp4) this.b;
                 String str6 = (String) this.c;
                 if (i == 0) {
-                    op4 op4Var = kp4Var.a.w;
-                    SpannableStringBuilder[] spannableStringBuilderArr = op4.w0;
-                    op4Var.g(str6);
+                    np4 np4Var = jp4Var.a.w;
+                    SpannableStringBuilder[] spannableStringBuilderArr = np4.w0;
+                    np4Var.g(str6);
                     return;
                 } else {
                     if (i == 1) {
@@ -177,120 +177,120 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                     return;
                 }
             case 6:
-                rk5 rk5Var = (rk5) this.c;
+                pk5 pk5Var = (pk5) this.c;
                 ArrayList arrayList2 = (ArrayList) this.b;
-                pl5 pl5Var = rk5Var.b;
+                nl5 nl5Var = pk5Var.b;
                 if (VoIPService.getSharedInstance() != null) {
                     Integer num = (Integer) arrayList2.get(i);
                     int intValue = num.intValue();
-                    pl5Var.m5 = num;
-                    pl5Var.H1(true, true);
-                    pl5Var.m5 = null;
-                    an.h3(new f53((Object) rk5Var, intValue, (byte) 15));
+                    nl5Var.m5 = num;
+                    nl5Var.H1(true, true);
+                    nl5Var.m5 = null;
+                    an.h3(new e53((Object) pk5Var, intValue, (byte) 15));
                     return;
                 }
                 return;
             case 7:
-                rh8 rh8Var = (rh8) this.c;
+                rg8 rg8Var = (rg8) this.c;
                 ArrayList arrayList3 = (ArrayList) this.b;
-                rh8Var.getClass();
+                rg8Var.getClass();
                 try {
-                    e8cVar = new e8c();
+                    w6cVar = new w6c();
                     try {
-                        e8cVar.type = (TLRPC.SecureValueType) ((Class) arrayList3.get(i)).newInstance();
+                        w6cVar.type = (TLRPC.SecureValueType) ((Class) arrayList3.get(i)).newInstance();
                     } catch (Exception unused2) {
                     }
                 } catch (Exception unused3) {
-                    e8cVar = null;
+                    w6cVar = null;
                 }
-                if (!rh8.w1(e8cVar.type)) {
-                    if (rh8.v1(e8cVar.type)) {
-                        e8cVar2 = new e8c();
-                        e8cVar2.type = new TLRPC.TL_secureValueTypeAddress();
+                if (!rg8.w1(w6cVar.type)) {
+                    if (rg8.v1(w6cVar.type)) {
+                        w6cVar2 = new w6c();
+                        w6cVar2.type = new TLRPC.TL_secureValueTypeAddress();
                     }
-                    rh8Var.P1(e8cVar, e8cVar3, new ArrayList(), e8cVar3 != null);
+                    rg8Var.P1(w6cVar, w6cVar3, new ArrayList(), w6cVar3 != null);
                     return;
                 }
-                e8cVar.selfie_required = true;
-                e8cVar.translation_required = true;
-                e8cVar2 = new e8c();
-                e8cVar2.type = new TLRPC.TL_secureValueTypePersonalDetails();
-                e8cVar3 = e8cVar;
-                e8cVar = e8cVar2;
-                rh8Var.P1(e8cVar, e8cVar3, new ArrayList(), e8cVar3 != null);
+                w6cVar.selfie_required = true;
+                w6cVar.translation_required = true;
+                w6cVar2 = new w6c();
+                w6cVar2.type = new TLRPC.TL_secureValueTypePersonalDetails();
+                w6cVar3 = w6cVar;
+                w6cVar = w6cVar2;
+                rg8Var.P1(w6cVar, w6cVar3, new ArrayList(), w6cVar3 != null);
                 return;
             case 8:
-                io8 io8Var = (io8) this.b;
+                in8 in8Var = (in8) this.b;
                 zm zmVar = (zm) this.c;
                 if (i == 0) {
                     try {
                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", zmVar.c(false)));
                         if (an.H3()) {
-                            Toast.makeText(io8Var.r1.getParentActivity(), qo6.M0(2131743643, null), 0).show();
+                            Toast.makeText(in8Var.r1.getParentActivity(), oo6.M0(2131743643, null), 0).show();
                             return;
                         }
                         return;
                     } catch (Exception e) {
-                        mk4.g(e, true);
+                        lk4.g(e, true);
                         return;
                     }
                 }
                 return;
             case 9:
-                ((i79) this.b).a((Context) this.c, i);
+                ((j69) this.b).a((Context) this.c, i);
                 return;
             case 10:
-                z6a z6aVar = (z6a) this.b;
-                switch (((jv9) this.c).a) {
+                z5a z5aVar = (z5a) this.b;
+                switch (((ku9) this.c).a) {
                     case 4:
-                        dpf.b.b(i == 0 ? w6a.b : w6a.c);
+                        pnf.b.b(i == 0 ? w5a.b : w5a.c);
                         break;
                     case 5:
-                        dpf.c.b(s6a.values()[i]);
+                        pnf.c.b(s5a.values()[i]);
                         break;
                     case 6:
-                        dpf.d.b(i == 0 ? t6a.b : t6a.c);
+                        pnf.d.b(i == 0 ? t5a.b : t5a.c);
                         break;
                     default:
-                        y36 y36Var = dpf.e;
-                        int i6 = z6a.d[i];
-                        synchronized (y36Var) {
-                            y36Var.b = i6;
-                            y36Var.a = true;
-                            pua.a.edit().putInt("round_video_video_bitrate", i6).apply();
+                        w36 w36Var = pnf.e;
+                        int i6 = z5a.d[i];
+                        synchronized (w36Var) {
+                            w36Var.b = i6;
+                            w36Var.a = true;
+                            pta.a.edit().putInt("round_video_video_bitrate", i6).apply();
                             break;
                         }
                 }
-                ((i50) z6aVar.c).f();
+                ((i50) z5aVar.c).f();
                 return;
             case 11:
-                tra traVar = (tra) this.b;
+                uqa uqaVar = (uqa) this.b;
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.c));
-                new x51(traVar.c, null).i(qo6.M0(2131743643, null)).j();
+                new w51(uqaVar.c, null).i(oo6.M0(2131743643, null)).j();
                 return;
             case 12:
-                ova ovaVar = (ova) this.c;
+                oua ouaVar = (oua) this.c;
                 ArrayList arrayList4 = (ArrayList) this.b;
-                SharedPreferences sharedPreferences = ovaVar.g;
-                ArrayList arrayList5 = ovaVar.c;
+                SharedPreferences sharedPreferences = ouaVar.g;
+                ArrayList arrayList5 = ouaVar.c;
                 if (i != 0) {
-                    nva nvaVar = new nva();
-                    nvaVar.a = i - 1;
-                    nvaVar.b = arrayList4;
-                    arrayList5.add(nvaVar);
+                    nua nuaVar = new nua();
+                    nuaVar.a = i - 1;
+                    nuaVar.b = arrayList4;
+                    arrayList5.add(nuaVar);
                     String string = sharedPreferences.getString("moretemplates", null);
                     if (string == null) {
-                        sb = String.valueOf(nvaVar.a);
+                        sb = String.valueOf(nuaVar.a);
                     } else {
                         StringBuilder l = w50.l(string, "|");
-                        l.append(nvaVar.a);
+                        l.append(nuaVar.a);
                         sb = l.toString();
                     }
                     for (int i7 = 0; i7 < arrayList4.size(); i7++) {
                         StringBuilder l2 = w50.l(sb, ",");
-                        l2.append(Math.round(((mva) arrayList4.get(i7)).a));
+                        l2.append(Math.round(((mua) arrayList4.get(i7)).a));
                         l2.append(",");
-                        l2.append(Math.round(((mva) arrayList4.get(i7)).b));
+                        l2.append(Math.round(((mua) arrayList4.get(i7)).b));
                         sb = l2.toString();
                     }
                     sharedPreferences.edit().putString("moretemplates", sb).apply();
@@ -298,36 +298,36 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                 }
                 StringBuilder sb2 = new StringBuilder("[");
                 for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                    nva nvaVar2 = (nva) arrayList5.get(i8);
+                    nua nuaVar2 = (nua) arrayList5.get(i8);
                     if (i8 > 0) {
                         sb2.append(",\n");
                     }
                     sb2.append("\t{\n\t\t\"shape\": ");
-                    sb2.append(nvaVar2.a);
+                    sb2.append(nuaVar2.a);
                     sb2.append(",\n\t\t\"points\": [");
-                    for (int i9 = 0; i9 < nvaVar2.b.size(); i9++) {
+                    for (int i9 = 0; i9 < nuaVar2.b.size(); i9++) {
                         if (i9 > 0) {
                             sb2.append(",");
                         }
-                        mva mvaVar = (mva) nvaVar2.b.get(i9);
+                        mua muaVar = (mua) nuaVar2.b.get(i9);
                         sb2.append("[");
-                        sb2.append(Math.round(mvaVar.a));
+                        sb2.append(Math.round(muaVar.a));
                         sb2.append(",");
-                        sb2.append(Math.round(mvaVar.b));
+                        sb2.append(Math.round(muaVar.b));
                         sb2.append("]");
                     }
                     sb2.append("],\n\t\t\"freq\": ");
-                    sb2.append(Math.round(((nvaVar2.c / ovaVar.a) * 100.0f) * 100.0f) / 100.0f);
+                    sb2.append(Math.round(((nuaVar2.c / ouaVar.a) * 100.0f) * 100.0f) / 100.0f);
                     sb2.append("\n\t}");
                 }
                 sb2.append("\n]");
                 Log.i("shapedetector", sb2.toString());
                 return;
             case 13:
-                xza xzaVar = (xza) this.b;
+                yya yyaVar = (yya) this.b;
                 String str7 = (String) this.c;
                 if (i == 0) {
-                    xzaVar.a.e1(str7);
+                    yyaVar.a.e1(str7);
                     return;
                 }
                 if (i == 1) {
@@ -341,9 +341,9 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                 }
                 return;
             case 14:
-                w3b w3bVar = (w3b) this.c;
+                x2b x2bVar = (x2b) this.c;
                 ArrayList arrayList6 = (ArrayList) this.b;
-                Activity parentActivity = w3bVar.getParentActivity();
+                Activity parentActivity = x2bVar.getParentActivity();
                 if (parentActivity instanceof LaunchActivity) {
                     ((LaunchActivity) parentActivity).P0(((Integer) arrayList6.get(i)).intValue());
                     return;
@@ -351,57 +351,57 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                 return;
             default:
                 f0 f0Var = (f0) this.b;
-                nrd nrdVar = (nrd) this.c;
+                eqd eqdVar = (eqd) this.c;
                 ThemeActivity themeActivity = f0Var.e;
                 if (themeActivity.getParentActivity() != null) {
                     if (i == 0) {
-                        if (nrdVar.J == null) {
-                            themeActivity.getMessagesController().Q4(nrdVar, null);
-                            e38.e().k(e38.B4, nrdVar, null);
+                        if (eqdVar.J == null) {
+                            themeActivity.getMessagesController().Q4(eqdVar, null);
+                            q28.e().k(q28.B4, eqdVar, null);
                             return;
                         }
-                        String str8 = "https://" + themeActivity.getMessagesController().S2 + "/addtheme/" + nrdVar.J.slug;
-                        themeActivity.showDialog(new bxa(themeActivity.getParentActivity(), null, str8, false, str8, false, null));
+                        String str8 = "https://" + themeActivity.getMessagesController().S2 + "/addtheme/" + eqdVar.J.slug;
+                        themeActivity.showDialog(new bwa(themeActivity.getParentActivity(), null, str8, false, str8, false, null));
                         return;
                     }
                     if (i != 1) {
                         if (i == 2) {
-                            yw5Var = ((e) themeActivity).parentLayout;
-                            if (yw5Var != null) {
-                                ord.q(nrdVar, true, false);
-                                yw5Var2 = ((e) themeActivity).parentLayout;
-                                ((ActionBarLayout) yw5Var2).W(true, true);
-                                new ThemeEditorView().d(themeActivity.getParentActivity(), nrdVar);
+                            ww5Var = ((e) themeActivity).parentLayout;
+                            if (ww5Var != null) {
+                                fqd.q(eqdVar, true, false);
+                                ww5Var2 = ((e) themeActivity).parentLayout;
+                                ((ActionBarLayout) ww5Var2).W(true, true);
+                                new ThemeEditorView().d(themeActivity.getParentActivity(), eqdVar);
                                 return;
                             }
                             return;
                         }
                         if (i == 3) {
-                            themeActivity.presentFragment(new tud(nrdVar, null, false));
+                            themeActivity.presentFragment(new jtd(eqdVar, null, false));
                             return;
                         }
                         if (themeActivity.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                            alertDialog$Builder.a.V = qo6.M0(2131751407, "DeleteThemeTitle");
-                            alertDialog$Builder.a.X = qo6.M0(2131751408, "DeleteThemeAlert");
-                            alertDialog$Builder.j(qo6.M0(2131751521, "Delete"), new m6a((Object) f0Var, (Object) nrdVar, (byte) 17));
-                            alertDialog$Builder.g(qo6.M0(2131752532, "Cancel"), null);
+                            alertDialog$Builder.a.V = oo6.M0(2131751407, "DeleteThemeTitle");
+                            alertDialog$Builder.a.X = oo6.M0(2131751408, "DeleteThemeAlert");
+                            alertDialog$Builder.j(oo6.M0(2131751521, "Delete"), new m5a((Object) f0Var, (Object) eqdVar, (byte) 17));
+                            alertDialog$Builder.g(oo6.M0(2131752532, "Cancel"), null);
                             df dfVar = alertDialog$Builder.a;
                             themeActivity.showDialog(dfVar);
                             TextView textView = (TextView) dfVar.d(-1);
                             if (textView != null) {
-                                qsd.X(textView, ord.k7, null);
+                                hrd.X(textView, fqd.k7, null);
                                 return;
                             }
                             return;
                         }
                         return;
                     }
-                    if (nrdVar.b == null && nrdVar.d == null) {
+                    if (eqdVar.b == null && eqdVar.d == null) {
                         StringBuilder sb3 = new StringBuilder();
-                        int[] iArr = ord.Zl;
+                        int[] iArr = fqd.Zl;
                         for (int i10 = 0; i10 < iArr.length; i10++) {
-                            sb3.append(j9h.c(i10));
+                            sb3.append(v7h.c(i10));
                             sb3.append("=");
                             sb3.append(iArr[i10]);
                             sb3.append("\n");
@@ -418,7 +418,7 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                                 th = th2;
                             }
                         } catch (Exception e3) {
-                            mk4.g(e3, true);
+                            lk4.g(e3, true);
                         }
                         try {
                             fileOutputStream.write(an.k1(sb3.toString()));
@@ -426,14 +426,14 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                         } catch (Exception e4) {
                             e = e4;
                             fileOutputStream2 = fileOutputStream;
-                            mk4.g(e, true);
+                            lk4.g(e, true);
                             if (fileOutputStream2 != null) {
                                 fileOutputStream2.close();
                             }
-                            str2 = nrdVar.a;
+                            str2 = eqdVar.a;
                             if (!str2.endsWith(".attheme")) {
                             }
-                            file = new File(hk4.B(4), hk4.s(str2));
+                            file = new File(gk4.B(4), gk4.s(str2));
                             if (an.E(o0, file)) {
                             }
                         } catch (Throwable th3) {
@@ -446,19 +446,19 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                                 fileOutputStream2.close();
                                 throw th;
                             } catch (Exception e5) {
-                                mk4.g(e5, true);
+                                lk4.g(e5, true);
                                 throw th;
                             }
                         }
                     } else {
-                        String str9 = nrdVar.d;
-                        o0 = str9 != null ? ord.o0(str9) : new File(nrdVar.b);
+                        String str9 = eqdVar.d;
+                        o0 = str9 != null ? fqd.o0(str9) : new File(eqdVar.b);
                     }
-                    str2 = nrdVar.a;
+                    str2 = eqdVar.a;
                     if (!str2.endsWith(".attheme")) {
                         str2 = str2.concat(".attheme");
                     }
-                    file = new File(hk4.B(4), hk4.s(str2));
+                    file = new File(gk4.B(4), gk4.s(str2));
                     try {
                         if (an.E(o0, file)) {
                             return;
@@ -480,10 +480,10 @@ public final /* synthetic */ class ij implements DialogInterface.OnClickListener
                         } else {
                             intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
                         }
-                        themeActivity.startActivityForResult(Intent.createChooser(intent, qo6.M0(2131745015, "ShareFile")), 500);
+                        themeActivity.startActivityForResult(Intent.createChooser(intent, oo6.M0(2131745015, "ShareFile")), 500);
                         return;
                     } catch (Exception e6) {
-                        mk4.g(e6, true);
+                        lk4.g(e6, true);
                         return;
                     }
                 }

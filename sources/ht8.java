@@ -1,86 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.webkit.CookieManager;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ht8 extends ku8 {
-    public final Rect Q;
-    public final /* synthetic */ PhotoViewer R;
+public final /* synthetic */ class ht8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jt8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
-        super(context);
-        this.R = photoViewer;
-        this.a = mfe.w0;
-        this.w = new ArrayList();
-        this.P = new vp8(this, (byte) 14);
-        this.b = photoViewer2;
-        this.r = c8Var;
-        d24 d24Var = new d24(this, context, context, (byte) 1);
-        this.f = d24Var;
-        d24Var.getSettings().setJavaScriptEnabled(true);
-        d24Var.getSettings().setDomStorageEnabled(true);
-        d24Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        d24Var.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(d24Var, true);
-        d24Var.setWebViewClient(new pw(this, (byte) 2));
-        addView(d24Var, tzg.e(-1, -1, 51));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(17);
-        linearLayout.setVisibility(8);
-        addView(linearLayout, tzg.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        qsd.X(textView, ord.s6, null);
-        textView.setGravity(17);
-        linearLayout.addView(textView, tzg.r(-2, -2, 1));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        int i = ord.h6;
-        qsd.X(textView2, i, null);
-        textView2.setPadding(an.M(12.0f), an.M(8.0f), an.M(12.0f), an.M(8.0f));
-        int i2 = grd.a;
-        textView2.setBackground(grd.d(0, grd.b(ord.v0(null, i, false)), 12.0f));
-        textView2.setVisibility(8);
-        linearLayout.addView(textView2, tzg.t(-2, -2, 1, 0, 8, 0, 0));
-        wb wbVar = new wb((byte) 28, context, this);
-        this.h = wbVar;
-        wbVar.setBackgroundColor(-16777216);
-        wbVar.setVisibility(4);
-        addView(wbVar, tzg.c(-1.0f, -1));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.n = radialProgressView;
-        radialProgressView.setVisibility(4);
-        addView(radialProgressView, tzg.e(-2, -2, 17));
-        this.Q = new Rect();
+    public /* synthetic */ ht8(jt8 jt8Var, byte b) {
+        this.a = b;
+        this.b = jt8Var;
     }
 
-    public final void j(Canvas canvas, int i, int i2) {
-        Bitmap m = this.R.E4.m();
-        if (m != null) {
-            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
-            int width = (int) (m.getWidth() * min);
-            int height = (int) (m.getHeight() * min);
-            int i3 = (i2 - height) / 2;
-            int i4 = (i - width) / 2;
-            Rect rect = this.Q;
-            rect.set(i4, i3, width + i4, height + i3);
-            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jt8 jt8Var = this.b;
+        switch (b) {
+            case 0:
+                hs8 hs8Var = jt8Var.a;
+                RadialProgressView radialProgressView = hs8Var.n;
+                c8 c8Var = hs8Var.r;
+                radialProgressView.setVisibility(4);
+                if (hs8Var.J) {
+                    hs8Var.J = false;
+                    hs8Var.setPlaybackSpeed(hs8Var.I);
+                }
+                c8Var.setEnabled(true);
+                c8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = hs8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.t();
+                    break;
+                }
+                break;
+            default:
+                jt8Var.a.h.setVisibility(4);
+                break;
         }
     }
 }

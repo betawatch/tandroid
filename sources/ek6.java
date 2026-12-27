@@ -1,45 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ek6 extends x1 {
-    public final ck6 a;
-    public boolean b;
-    public int c;
+public final class ek6 extends wq6 {
+    public final byte d;
 
-    public ek6(ck6 ck6Var) {
-        this.a = ck6Var;
-    }
-
-    @Override // x1
-    public final boolean b(en0 en0Var) {
-        if (!(en0Var instanceof jk6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // x1
-    public final en0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // x1
-    public final zo2 h(cw3 cw3Var) {
-        if (cw3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return zo2.a(cw3Var.b);
+    /* JADX WARN: Multi-variable type inference failed */
+    public ek6(int i) {
+        this.d = i;
     }
 }

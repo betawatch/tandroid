@@ -1,51 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yo8 extends rp {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ bp8 c;
+public final class yo8 implements tn8 {
+    public final /* synthetic */ la2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yo8(bp8 bp8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = bp8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                break;
-            default:
-                this.c = bp8Var;
-                break;
+    public yo8(la2 la2Var) {
+        this.a = la2Var;
+    }
+
+    public final void a() {
+        qx1 qx1Var;
+        TLRPC.Chat chat;
+        bp8 bp8Var = (bp8) this.a.e;
+        if (!bp8Var.M || (qx1Var = bp8Var.Y) == null || (chat = qx1Var.e) == null || xg2.N(chat) || !chat.slowmode_enabled || bp8Var.a0 == 2) {
+            return;
+        }
+        dl.r0(bp8Var, oo6.M0(2131744837, null), oo6.M0(2131744830, null), null);
+        if (bp8Var.a0 == 1) {
+            bp8Var.a0 = (byte) 2;
         }
     }
 
-    @Override // rp
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        bp8 bp8Var = this.c;
-        switch (b) {
-            case 0:
-                bp8Var.r = f;
-                ((bp8) obj).invalidate();
-                break;
-            default:
-                bp8Var.n = f;
-                ((bp8) obj).invalidate();
-                break;
+    @Override // tn8
+    public final void c(un8 un8Var) {
+        boolean z;
+        int intValue = ((Integer) un8Var.getTag()).intValue();
+        bp8 bp8Var = (bp8) this.a.e;
+        v07 v07Var = bp8Var.N;
+        int i = -1;
+        if (v07Var != null) {
+            f17 f17Var = (f17) v07Var.e.get(intValue);
+            boolean containsKey = bp8Var.b.containsKey(Integer.valueOf(f17Var.C));
+            z = !containsKey;
+            if (!containsKey && bp8Var.L > 0 && bp8Var.b.size() >= bp8Var.L) {
+                a();
+                return;
+            }
+            if (bp8Var.e && !containsKey) {
+                i = bp8Var.c.size();
+            }
+            un8Var.e(i, z, true);
+            bp8Var.j0(intValue, f17Var);
+        } else {
+            an.x1(bp8Var.getParentActivity().getCurrentFocus());
+            j17 j17Var = (j17) bp8Var.f.get(intValue);
+            boolean containsKey2 = bp8Var.b.containsKey(j17Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && bp8Var.L > 0 && bp8Var.b.size() >= bp8Var.L) {
+                a();
+                return;
+            }
+            if (bp8Var.e && !containsKey2) {
+                i = bp8Var.c.size();
+            }
+            un8Var.e(i, z, true);
+            bp8Var.j0(intValue, j17Var);
         }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        bp8 bp8Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(bp8Var.r);
-            default:
-                return Float.valueOf(bp8Var.n);
-        }
+        bp8Var.v0(z ? 1 : 2);
+        bp8Var.w0.u();
     }
 }

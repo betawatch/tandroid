@@ -3,9 +3,9 @@
 import java.nio.charset.StandardCharsets;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xz implements y6b {
+public final class xz implements z5b {
     public final /* synthetic */ byte a = 2;
     public final long b;
     public final int c;
@@ -42,13 +42,13 @@ public final class xz implements y6b {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                String str = ghe.a;
+                String str = ufe.a;
                 int i = this.c;
                 sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ayb.j(sb, this.d, "}");
+                return uwb.j(sb, this.d, "}");
             default:
                 return super.toString();
         }

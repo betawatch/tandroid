@@ -1,33 +1,29 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class a5f extends d6 {
+    public final /* synthetic */ c5f a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class a5f implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
-
-    public a5f(byte[] bArr) {
-        this.a = bArr;
+    public a5f(c5f c5fVar) {
+        this.a = c5fVar;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final int getType() {
-        return 1;
+    @Override // d6
+    public final void b(int i) {
+        c5f c5fVar = this.a;
+        hh7 hh7Var = c5fVar.n;
+        if (i == -1) {
+            c5fVar.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 2) {
+                c5f.i0(c5fVar.d, hh7Var, c5fVar.getParentActivity(), c5fVar.r, c5fVar.e);
+            }
+        } else if (hh7Var != null) {
+            hh7Var.k.with_my_score = false;
+            c5fVar.showDialog(bwa.C0(c5fVar.getParentActivity(), hh7Var, null, false, c5fVar.h));
+        }
     }
 }

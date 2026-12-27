@@ -1,120 +1,40 @@
 // default package
 
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sf6 {
-    public static final j5 b = new j5("LibraryVersion", "");
-    public static final sf6 c = new sf6();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+public abstract /* synthetic */ class sf6 {
+    public static final /* synthetic */ int[] a;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(String str) {
-        IOException e;
-        String str2;
-        InputStream inputStream;
-        j5 j5Var = b;
-        g4h.g(str, "Please provide a valid libraryName");
-        ConcurrentHashMap concurrentHashMap = this.a;
-        if (concurrentHashMap.containsKey(str)) {
-            return (String) concurrentHashMap.get(str);
-        }
-        Properties properties = new Properties();
-        InputStream inputStream2 = null;
-        r6 = null;
-        String str3 = null;
-        inputStream2 = null;
+    static {
+        int[] iArr = new int[tf6.values().length];
         try {
-            try {
-                inputStream = sf6.class.getResourceAsStream("/" + str + ".properties");
-            } catch (IOException e2) {
-                e = e2;
-                str2 = null;
-            }
-        } catch (Throwable th) {
-            th = th;
+            iArr[tf6.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
         try {
-            if (inputStream != null) {
-                properties.load(inputStream);
-                str3 = properties.getProperty("version", null);
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
-                sb.append(str);
-                sb.append(" version is ");
-                sb.append(str3);
-                String sb2 = sb.toString();
-                if (Log.isLoggable(j5Var.a, 2)) {
-                    String str4 = j5Var.b;
-                    if (str4 != null) {
-                        sb2 = str4.concat(sb2);
-                    }
-                    Log.v("LibraryVersion", sb2);
-                }
-            } else {
-                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
-                sb3.append("Failed to get app version for libraryName: ");
-                sb3.append(str);
-                String sb4 = sb3.toString();
-                if (Log.isLoggable(j5Var.a, 5)) {
-                    String str5 = j5Var.b;
-                    if (str5 != null) {
-                        sb4 = str5.concat(sb4);
-                    }
-                    Log.w("LibraryVersion", sb4);
-                }
-            }
-        } catch (IOException e3) {
-            e = e3;
-            inputStream2 = inputStream;
-            str2 = null;
-            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
-            sb5.append("Failed to get app version for libraryName: ");
-            sb5.append(str);
-            String sb6 = sb5.toString();
-            if (Log.isLoggable(j5Var.a, 6)) {
-                String str6 = j5Var.b;
-                if (str6 != null) {
-                    sb6 = str6.concat(sb6);
-                }
-                Log.e("LibraryVersion", sb6, e);
-            }
-            InputStream inputStream3 = inputStream2;
-            str3 = str2;
-            inputStream = inputStream3;
-            if (inputStream != null) {
-            }
-            if (str3 == null) {
-            }
-            concurrentHashMap.put(str, str3);
-            return str3;
-        } catch (Throwable th2) {
-            th = th2;
-            inputStream2 = inputStream;
-            if (inputStream2 != null) {
-                cxg.a(inputStream2);
-            }
-            throw th;
+            iArr[tf6.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        if (inputStream != null) {
-            cxg.a(inputStream);
+        try {
+            iArr[tf6.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        if (str3 == null) {
-            if (Log.isLoggable(j5Var.a, 3)) {
-                String str7 = j5Var.b;
-                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
-            }
-            str3 = "UNKNOWN";
+        try {
+            iArr[tf6.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-        concurrentHashMap.put(str, str3);
-        return str3;
+        try {
+            iArr[tf6.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[tf6.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[tf6.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

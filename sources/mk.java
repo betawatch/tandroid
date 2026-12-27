@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class mk extends ip {
     public final /* synthetic */ byte s;
@@ -44,7 +44,7 @@ public final class mk extends ip {
     public final void invalidate() {
         switch (this.s) {
             case 3:
-                if (!tu5.b(this)) {
+                if (!ru5.b(this)) {
                     super.invalidate();
                     break;
                 }
@@ -97,7 +97,7 @@ public final class mk extends ip {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.s) {
             case 3:
-                if (!tu5.b(this)) {
+                if (!ru5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }

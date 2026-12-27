@@ -1,87 +1,51 @@
 // default package
 
-import android.opengl.GLES30;
-import java.util.ArrayDeque;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import android.opengl.EGLDisplay;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dj3 implements eke {
+public final /* synthetic */ class dj3 implements pie {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ hj3 b;
 
-    public /* synthetic */ dj3(Object obj, long j, byte b) {
+    public /* synthetic */ dj3(hj3 hj3Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = hj3Var;
     }
 
-    @Override // eke
+    @Override // pie
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        hj3 hj3Var = this.b;
+        switch (b) {
             case 0:
-                ij3 ij3Var = (ij3) this.c;
-                long j = this.b;
-                synchronized (ij3Var) {
-                    while (ij3Var.h.d() < ij3Var.h.c && ij3Var.i.f() <= j) {
-                        oqd oqdVar = ij3Var.h;
-                        ArrayDeque arrayDeque = oqdVar.b;
-                        i4h.q(!arrayDeque.isEmpty());
-                        oqdVar.a.add((o95) arrayDeque.remove());
-                        ij3Var.i.k();
-                        long k = ij3Var.j.k();
-                        if (k != -1) {
-                            GLES30.glDeleteSync(k);
+                hj3Var.getClass();
+                try {
+                    s63 s63Var = hj3Var.d;
+                    s63Var.getClass();
+                    try {
+                        yg0 yg0Var = (yg0) s63Var.d;
+                        if (yg0Var != null) {
+                            yg0Var.c();
                         }
-                        ylf.d();
+                    } catch (p95 e) {
+                        flf.e("CompositorGlProgram", "Error releasing GL Program", e);
                     }
-                    ij3Var.c();
-                }
-                return;
-            case 1:
-                rj3 rj3Var = (rj3) this.c;
-                long j2 = this.b;
-                jq4 jq4Var = rj3Var.k;
-                h95 h95Var = rj3Var.c;
-                ConcurrentLinkedQueue concurrentLinkedQueue = jq4Var.k;
-                jq4Var.h.h();
-                if (jq4Var.o == null) {
-                    i4h.q(!jq4Var.p);
-                    if (concurrentLinkedQueue.isEmpty()) {
-                        return;
-                    }
-                    vvd vvdVar = (vvd) concurrentLinkedQueue.remove();
-                    jq4Var.i(h95Var, vvdVar.a, vvdVar.b, j2);
-                    if (concurrentLinkedQueue.isEmpty() && jq4Var.t) {
-                        jq2 jq2Var = jq4Var.w;
-                        jq2Var.getClass();
-                        jq2Var.w();
-                        jq4Var.t = false;
-                        return;
-                    }
+                    hj3Var.h.b();
+                    qkf.l(hj3Var.m, hj3Var.n);
+                    break;
+                } catch (p95 e2) {
+                    flf.e("DefaultVideoCompositor", "Error releasing GL resources", e2);
                     return;
                 }
-                return;
+            case 1:
+                hj3Var.c();
+                break;
             default:
-                jq4 jq4Var2 = (jq4) this.c;
-                long j3 = this.b;
-                m25 m25Var = jq4Var2.m;
-                oqd oqdVar2 = jq4Var2.l;
-                i4h.q(jq4Var2.o != null);
-                while (oqdVar2.d() < oqdVar2.c && m25Var.f() <= j3) {
-                    ArrayDeque arrayDeque2 = oqdVar2.b;
-                    i4h.q(!arrayDeque2.isEmpty());
-                    oqdVar2.a.add((o95) arrayDeque2.remove());
-                    m25Var.k();
-                    long k2 = jq4Var2.n.k();
-                    if (k2 != -1) {
-                        GLES30.glDeleteSync(k2);
-                    }
-                    ylf.d();
-                    jq4Var2.u.C();
-                }
-                return;
+                EGLDisplay p = qkf.p();
+                hj3Var.m = p;
+                hj3Var.n = qkf.i(hj3Var.c.b(p, 2, qkf.a), hj3Var.m);
+                break;
         }
     }
 }

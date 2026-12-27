@@ -1,14 +1,28 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class ajc extends TLObject {
-    public int count;
-    public ArrayList<t6c> blocked = new ArrayList<>();
-    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-    public ArrayList<TLRPC.User> users = new ArrayList<>();
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ajc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        cjc cjcVar;
+        if (i == 639736408) {
+            cjc cjcVar2 = new cjc();
+            cjcVar2.colors = new ArrayList<>();
+            cjcVar = cjcVar2;
+        } else if (i != 1987928555) {
+            cjcVar = null;
+        } else {
+            bjc bjcVar = new bjc();
+            bjcVar.palette_colors = new ArrayList<>();
+            bjcVar.bg_colors = new ArrayList<>();
+            bjcVar.story_colors = new ArrayList<>();
+            cjcVar = bjcVar;
+        }
+        return (ajc) TLObject.TLdeserialize("help.PeerColorSet", cjcVar, inputSerializedData, i, z);
+    }
 }

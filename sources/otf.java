@@ -1,51 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class otf extends vtf {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ vtf w;
+public abstract class otf {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public otf(vtf vtfVar, int i, int i2) {
-        super((byte) 4);
-        this.w = vtfVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new fvf("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw fvf.a();
+            }
+        } catch (fvf e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        gdh.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static ftf a(Object obj, Object obj2) {
+        ftf ftfVar = (ftf) ((sjf) obj);
+        dtf dtfVar = (dtf) ftfVar.a(5);
+        dtfVar.a(ftfVar);
+        sjf sjfVar = (sjf) obj2;
+        if (dtfVar.a.getClass().isInstance(sjfVar)) {
+            dtfVar.a((ftf) sjfVar);
+            return dtfVar.c();
+        }
+        no6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override // kbf
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // kbf
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // kbf
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // vtf, java.util.List
-    /* renamed from: z */
-    public final vtf subList(int i, int i2) {
-        gdh.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,78 +1,75 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ap3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ zp3 c;
+public final class ap3 extends UndoView {
+    public final /* synthetic */ yp3 n0;
 
-    public /* synthetic */ ap3(zp3 zp3Var, float f, byte b) {
-        this.a = b;
-        this.c = zp3Var;
-        this.b = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ap3(yp3 yp3Var, Activity activity) {
+        super(activity);
+        this.n0 = yp3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
+    @Override // org.telegram.ui.Components.UndoView
+    public final boolean a() {
         int i = 0;
-        zp3 zp3Var = this.c;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                zp3Var.A3 = null;
-                zp3Var.S = false;
-                zp3Var.U = true;
-                zp3Var.V = true;
-                zp3Var.fragmentView.invalidate();
-                zp3Var.D3 = -(an.M((zp3Var.O ? 81 : 0) + 48) - f);
-                zp3Var.i0[0].setTranslationY(0.0f);
-                while (true) {
-                    yp3[] yp3VarArr = zp3Var.i0;
-                    if (i >= yp3VarArr.length) {
-                        zp3Var.fragmentView.requestLayout();
-                        mp3 mp3Var = zp3Var.b0;
-                        if (mp3Var != null && zp3Var.b.f) {
-                            mp3Var.r.requestFocus();
-                            an.J3(zp3Var.b0.r);
-                            break;
-                        }
-                    } else {
-                        yp3 yp3Var = yp3VarArr[i];
-                        if (yp3Var != null) {
-                            yp3Var.a.requestLayout();
-                        }
-                        i++;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                zp3Var.A3 = null;
-                zp3Var.T = 0;
-                zp3Var.S = true;
-                zp3Var.D3 = an.M((zp3Var.O ? 81 : 0) + 48) - f;
-                zp3Var.i0[0].setTranslationY(0.0f);
+        while (true) {
+            xp3[] xp3VarArr = this.n0.i0;
+            if (i >= xp3VarArr.length) {
+                return true;
+            }
+            if (xp3VarArr[i].y.k()) {
+                return false;
+            }
+            i++;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.UndoView
+    public final void g(int i, long j) {
+        if (i == 1 || i == 27) {
+            yp3 yp3Var = this.n0;
+            yp3Var.c5(true, true);
+            if (yp3Var.W1 != null) {
                 int i2 = 0;
                 while (true) {
-                    yp3[] yp3VarArr2 = zp3Var.i0;
-                    if (i2 >= yp3VarArr2.length) {
-                        zp3Var.I0.l(false, 1.0f);
-                        zp3Var.fragmentView.requestLayout();
+                    if (i2 >= yp3Var.W1.size()) {
+                        i2 = -1;
+                        break;
+                    } else if (((TLRPC.Dialog) yp3Var.W1.get(i2)).id == j) {
                         break;
                     } else {
-                        yp3 yp3Var2 = yp3VarArr2[i2];
-                        if (yp3Var2 != null) {
-                            yp3Var2.a.requestLayout();
-                        }
                         i2++;
                     }
                 }
+                if (i2 >= 0) {
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) yp3Var.W1.remove(i2);
+                    yp3Var.i0[0].d.f();
+                    an.h3(new bs7(this, i2, dialog, (byte) 18));
+                } else {
+                    yp3Var.c5(false, true);
+                }
+            }
+            yp3Var.P2();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        yp3 yp3Var = this.n0;
+        UndoView[] undoViewArr = yp3Var.C0;
+        if (this == undoViewArr[0]) {
+            UndoView undoView = undoViewArr[1];
+            if (undoView == null || undoView.getVisibility() != 0) {
+                yp3Var.z1 = Math.max(0.0f, (an.M(8.0f) + getMeasuredHeight()) - f);
+                yp3Var.C5();
+            }
         }
     }
 }

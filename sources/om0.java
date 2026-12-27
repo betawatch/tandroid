@@ -13,9 +13,9 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class om0 implements e44 {
+public final class om0 implements d44 {
     public final Context a;
 
     public om0(Context context, byte b) {
@@ -35,12 +35,12 @@ public final class om0 implements e44 {
         }
     }
 
-    public static qe4 d(cx4 cx4Var, String str) {
+    public static pe4 d(bx4 bx4Var, String str) {
         IllegalArgumentException illegalArgumentException = new IllegalArgumentException(str);
-        String cx4Var2 = cx4Var.toString();
-        String str2 = cx4Var.t;
+        String bx4Var2 = bx4Var.toString();
+        String str2 = bx4Var.t;
         str2.getClass();
-        return qe4.c(illegalArgumentException, 3003, new x94(cx4Var2, (String) null, vt7.m(str2), true));
+        return pe4.c(illegalArgumentException, 3003, new w94(bx4Var2, (String) null, ht7.m(str2), true));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -55,48 +55,48 @@ public final class om0 implements e44 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int f(cx4 cx4Var) {
-        String str = cx4Var.t;
-        if (str == null || !vt7.k(str)) {
-            return de9.b(0, 0, 0, 0);
+    public static int f(bx4 bx4Var) {
+        String str = bx4Var.t;
+        if (str == null || !ht7.k(str)) {
+            return dd9.b(0, 0, 0, 0);
         }
-        String str2 = cx4Var.t;
+        String str2 = bx4Var.t;
         str2.getClass();
         switch (str2) {
             case "image/jpeg":
             case "image/webp":
             case "image/bmp":
             case "image/png":
-                return de9.b(4, 0, 0, 0);
+                return dd9.b(4, 0, 0, 0);
         }
-        return de9.b(1, 0, 0, 0);
+        return dd9.b(1, 0, 0, 0);
     }
 
-    @Override // e44
-    public final void a(yrg yrgVar) {
-        cw2 cw2Var = new cw2("EmojiCompatInitializer", (byte) 0);
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), cw2Var);
+    @Override // d44
+    public final void a(nqg nqgVar) {
+        bw2 bw2Var = new bw2("EmojiCompatInitializer", (byte) 0);
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), bw2Var);
         threadPoolExecutor.allowCoreThreadTimeOut(true);
-        threadPoolExecutor.execute(new p33(this, yrgVar, threadPoolExecutor, (byte) 19));
+        threadPoolExecutor.execute(new o33(this, nqgVar, threadPoolExecutor, (byte) 19));
     }
 
-    public final rf3 b(MediaFormat mediaFormat, cx4 cx4Var, Surface surface, boolean z, LogSessionId logSessionId) {
-        vv4 vv4Var = t06.b;
-        tq9 tq9Var = tq9.e;
-        cx4Var.t.getClass();
+    public final qf3 b(MediaFormat mediaFormat, bx4 bx4Var, Surface surface, boolean z, LogSessionId logSessionId) {
+        uv4 uv4Var = r06.b;
+        up9 up9Var = up9.e;
+        bx4Var.t.getClass();
         try {
             Context context = this.a;
-            ArrayList arrayList = new ArrayList(p07.g(cx4Var, false, false));
-            Collections.sort(arrayList, new c21(new k07(context, cx4Var, (byte) 1), (byte) 7));
+            ArrayList arrayList = new ArrayList(b07.g(bx4Var, false, false));
+            Collections.sort(arrayList, new b21(new wz6(context, bx4Var, (byte) 1), (byte) 7));
             if (arrayList.isEmpty()) {
-                throw d(cx4Var, "No decoders for format");
+                throw d(bx4Var, "No decoders for format");
             }
             if (z) {
                 ArrayList arrayList2 = new ArrayList();
                 for (int i = 0; i < arrayList.size(); i++) {
-                    g07 g07Var = (g07) arrayList.get(i);
-                    if (!g07Var.g) {
-                        arrayList2.add(g07Var);
+                    sz6 sz6Var = (sz6) arrayList.get(i);
+                    if (!sz6Var.g) {
+                        arrayList2.add(sz6Var);
                     }
                 }
                 if (!arrayList2.isEmpty()) {
@@ -104,7 +104,7 @@ public final class om0 implements e44 {
                 }
             }
             int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 31 && ((g07) arrayList.get(0)).c.equals("video/dolby-vision")) {
+            if (i2 >= 31 && ((sz6) arrayList.get(0)).c.equals("video/dolby-vision")) {
                 mediaFormat.setInteger("color-transfer-request", 7);
             }
             if (i2 >= 35 && logSessionId != null) {
@@ -112,53 +112,53 @@ public final class om0 implements e44 {
             }
             ArrayList arrayList3 = new ArrayList();
             Context context2 = this.a;
-            for (g07 g07Var2 : arrayList.subList(0, 1)) {
-                mediaFormat.setString("mime", g07Var2.c);
+            for (sz6 sz6Var2 : arrayList.subList(0, 1)) {
+                mediaFormat.setString("mime", sz6Var2.c);
                 try {
-                    rf3 rf3Var = new rf3(context2, cx4Var, mediaFormat, g07Var2.a, true, surface);
-                    rf3Var.c();
-                    return rf3Var;
-                } catch (qe4 e) {
+                    qf3 qf3Var = new qf3(context2, bx4Var, mediaFormat, sz6Var2.a, true, surface);
+                    qf3Var.c();
+                    return qf3Var;
+                } catch (pe4 e) {
                     arrayList3.add(e);
                 }
             }
-            throw ((qe4) arrayList3.get(0));
-        } catch (m07 e2) {
-            rmf.e("DefaultDecoderFactory", "Error querying decoders", e2);
-            throw d(cx4Var, "Querying codecs failed");
+            throw ((pe4) arrayList3.get(0));
+        } catch (yz6 e2) {
+            flf.e("DefaultDecoderFactory", "Error querying decoders", e2);
+            throw d(bx4Var, "Querying codecs failed");
         }
     }
 
-    public final Object c(Context context, l63 l63Var, eg8 eg8Var) {
-        td1 td1Var = new td1(1, uxg.a(eg8Var));
-        td1Var.s();
+    public final Object c(Context context, k63 k63Var, ef8 ef8Var) {
+        sd1 sd1Var = new sd1(1, hwg.a(ef8Var));
+        sd1Var.s();
         CancellationSignal cancellationSignal = new CancellationSignal();
-        td1Var.u(new z63(cancellationSignal, (byte) 0));
-        kb5 kb5Var = new kb5(td1Var);
+        sd1Var.u(new y63(cancellationSignal, (byte) 0));
+        jb5 jb5Var = new jb5(sd1Var);
         oc ocVar = new oc((byte) 1);
         context.getClass();
-        d73 a = wl0.a(new wl0(this.a, (byte) 1), l63Var);
+        c73 a = wl0.a(new wl0(this.a, (byte) 1), k63Var);
         if (a == null) {
-            kb5Var.v(new m53("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+            jb5Var.v(new l53("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
         } else if (context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
-            kb5Var.v(new m53("createCredential is not supported on this device", (byte) 3));
+            jb5Var.v(new l53("createCredential is not supported on this device", (byte) 3));
         } else {
-            a.onCreateCredential(context, l63Var, cancellationSignal, ocVar, kb5Var);
+            a.onCreateCredential(context, k63Var, cancellationSignal, ocVar, jb5Var);
         }
-        return td1Var.q();
+        return sd1Var.q();
     }
 
-    public final void e(Context context, t45 t45Var, CancellationSignal cancellationSignal, Executor executor, a73 a73Var) {
+    public final void e(Context context, s45 s45Var, CancellationSignal cancellationSignal, Executor executor, z63 z63Var) {
         executor.getClass();
-        d73 a = wl0.a(new wl0(context, (byte) 1), t45Var);
+        c73 a = wl0.a(new wl0(context, (byte) 1), s45Var);
         if (a == null) {
-            a73Var.v(new q45("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+            z63Var.v(new p45("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
         } else {
-            a.onGetCredential(context, t45Var, cancellationSignal, executor, a73Var);
+            a.onGetCredential(context, s45Var, cancellationSignal, executor, z63Var);
         }
     }
 
-    public om0(sl2 sl2Var) {
-        this.a = (Context) sl2Var.b;
+    public om0(rl2 rl2Var) {
+        this.a = (Context) rl2Var.b;
     }
 }

@@ -1,37 +1,13 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lz6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+public interface lz6 {
+    public static final m9h z = new m9h(22);
 
-    public lz6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
+    long i0();
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((lz6) obj).a);
-    }
+    boolean next();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lz6)) {
-            return false;
-        }
-        lz6 lz6Var = (lz6) obj;
-        return this.a == lz6Var.a && this.b == lz6Var.b && this.c == lz6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
-    }
+    long y();
 }

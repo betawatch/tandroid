@@ -1,72 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class zx2 implements aha {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+public final class zx2 extends yx2 implements gga {
+    public final long i;
+    public final long j;
 
-    public zx2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-        } else {
-            long j3 = j - j2;
-            this.d = j3;
-            this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
-        }
+    public zx2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    @Override // aha
-    public final boolean c() {
-        return this.d != -1 || this.g;
+    @Override // gga
+    public final long a() {
+        return this.j;
     }
 
-    @Override // aha
-    public final boolean d() {
-        return this.h;
+    @Override // gga
+    public final long b() {
+        return this.b;
     }
 
-    @Override // aha
-    public zga e(long j) {
-        long j2 = this.d;
-        long j3 = this.b;
-        if (j2 == -1 && !this.g) {
-            cha chaVar = new cha(0L, j3);
-            return new zga(chaVar, chaVar);
-        }
-        int i = this.e;
-        long j4 = this.c;
-        long j5 = (((i * j) / 8000000) / j4) * j4;
-        if (j2 != -1) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        cha chaVar2 = new cha(max2, max);
-        if (j2 != -1 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new zga(chaVar2, new cha(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+    @Override // yx2, bga
+    public final aga e(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                dga dgaVar = new dga(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new aga(dgaVar, dgaVar);
             }
         }
-        return new zga(chaVar2, chaVar2);
+        return super.e(j);
     }
 
-    @Override // aha
-    public long h() {
-        return this.f;
+    @Override // gga
+    public final long f(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // gga
+    public final int g() {
+        return this.e;
+    }
+
+    @Override // yx2, bga
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

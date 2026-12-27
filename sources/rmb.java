@@ -1,254 +1,241 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rmb {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final /* synthetic */ umb t;
-    public final go a = new go(0.0f, (View) null, 0, 320, d93.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path l = new Path();
-    private final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
+public final class rmb implements e13 {
+    public final /* synthetic */ cnb a;
 
-    public rmb(umb umbVar) {
-        this.t = umbVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
+    public rmb(cnb cnbVar) {
+        this.a = cnbVar;
     }
 
-    public final void b(Canvas canvas, float f, float f2, View view) {
-        int width;
-        int height;
-        float f3;
-        this.a.a = view;
-        if (this.t.M == null || f2 <= 0.0f) {
+    @Override // e13
+    public final hh7 D() {
+        return null;
+    }
+
+    @Override // e13
+    public final boolean E() {
+        return false;
+    }
+
+    @Override // e13
+    public final boolean G() {
+        return true;
+    }
+
+    @Override // e13
+    public final boolean H(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // e13
+    public final void I(TLRPC.Document document) {
+        cnb cnbVar = this.a;
+        cnbVar.L1.documents.remove(document);
+        boolean isEmpty = cnbVar.L1.documents.isEmpty();
+        if (isEmpty) {
+            cnbVar.dismiss();
+        }
+        cnbVar.m1.f();
+        df dfVar = new df(3, cnbVar.K0, cnbVar.getContext());
+        dfVar.r(350L);
+        ngd ngdVar = new ngd();
+        ngdVar.sticker = c57.d0(document, "").document;
+        ConnectionsManager.getInstance(cnbVar.a).sendRequest(ngdVar, new vl1((Object) this, isEmpty, (Object) dfVar, (byte) 16));
+    }
+
+    @Override // e13
+    public final String J(boolean z) {
+        return null;
+    }
+
+    @Override // e13
+    public final boolean L() {
+        return true;
+    }
+
+    @Override // e13
+    public final w66 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // e13
+    public final void O(qoa qoaVar) {
+        this.a.I0(qoaVar);
+    }
+
+    @Override // e13
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // e13
+    public final boolean V(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // e13
+    public final Boolean Y(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // e13
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // e13
+    public final long a() {
+        e eVar = this.a.E1;
+        if (eVar instanceof qx1) {
+            return ((qx1) eVar).a();
+        }
+        return 0L;
+    }
+
+    @Override // e13
+    public final boolean b() {
+        zmb zmbVar = this.a.U1;
+        return zmbVar != null && zmbVar.b();
+    }
+
+    @Override // e13
+    public final boolean d() {
+        zmb zmbVar = this.a.U1;
+        return zmbVar != null && zmbVar.d();
+    }
+
+    @Override // e13
+    public final TLRPC.TL_messageMediaPoll e() {
+        return null;
+    }
+
+    @Override // e13
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // e13
+    public final boolean g() {
+        return this.a.Q1 != null;
+    }
+
+    @Override // e13
+    public final TLRPC.PollAnswer h() {
+        return null;
+    }
+
+    @Override // e13
+    public final boolean k() {
+        TLRPC.StickerSet stickerSet;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.L1;
+        return tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || !stickerSet.emojis;
+    }
+
+    @Override // e13
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // e13
+    public final boolean n(int i) {
+        return this.a.U1 != null;
+    }
+
+    @Override // e13
+    public final void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        cnb cnbVar = this.a;
+        zmb zmbVar = cnbVar.U1;
+        if (zmbVar == null) {
             return;
         }
-        float V1 = an.V1(1.0f, 1.05f, this.a.e(this.b)) * an.V1(1.0f, 1.065f, f2);
-        int i = (this.c / 90) % 2;
-        Bitmap bitmap = this.t.M;
-        if (i != 0) {
-            width = bitmap.getHeight();
-            height = this.t.M.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = this.t.M.getHeight();
-        }
-        canvas.save();
-        float f4 = width;
-        float centerX = this.i.centerX() / f4;
-        float f5 = this.j;
-        float f6 = (centerX * f5) - (f5 / 2.0f);
-        float f7 = height;
-        float centerY = this.i.centerY() / f7;
-        float f8 = this.k;
-        canvas.scale(V1, V1, f6, (centerY * f8) - (f8 / 2.0f));
-        float f9 = 0.6f;
-        if (this.o != null) {
-            float f10 = this.n;
-            int i2 = (int) (f * f10);
-            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
-            if (this.n > 0) {
-                while (i2 <= min) {
-                    float f11 = 1.0f - ((min - i2) / this.n);
-                    if (f11 > 0.0f) {
-                        this.s.setAlpha((int) (f11 * 10.2f * f2));
-                        f3 = f9;
-                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
-                    } else {
-                        f3 = f9;
-                    }
-                    i2++;
-                    f9 = f3;
-                }
-            }
-        }
-        float f12 = f9;
-        if (e() != null) {
-            canvas.save();
-            canvas.rotate(this.c);
-            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
-            canvas.drawBitmap(e(), (-this.t.M.getWidth()) / 2.0f, (-this.t.M.getHeight()) / 2.0f, (Paint) null);
-            canvas.restore();
-        }
-        if (this.o != null) {
-            float f13 = this.n;
-            int i3 = (int) (f * f13);
-            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
-            if (this.n > 0) {
-                for (int i4 = i3; i4 <= min2; i4++) {
-                    float f14 = (i4 - i3) / (min2 - i3);
-                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
-                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
-                }
-            }
-        } else {
-            this.t.n.setPath(this.l, false);
-            this.m.reset();
-            float length = this.t.n.getLength();
-            if (length == 0.0f) {
-                return;
-            }
-            this.t.h.setAlpha((int) (255.0f * f2));
-            this.t.f.setAlpha((int) (f2 * 64.0f));
-            canvas.drawPath(this.m, this.t.f);
-            float f15 = f + 0.2f;
-            this.t.n.getSegment(length * f, length * f15, this.m, true);
-            canvas.drawPath(this.m, this.t.h);
-            canvas.drawPath(this.m, this.t.h);
-            if (f15 > 1.0f) {
-                this.m.reset();
-                this.t.n.setPath(this.l, false);
-                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
-                canvas.drawPath(this.m, this.t.h);
-                canvas.drawPath(this.m, this.t.h);
-            }
-        }
-        canvas.restore();
+        zmbVar.e(document, str, obj, null, cnbVar.b2, z, i, 0);
+        cnbVar.dismiss();
     }
 
-    public final void c(float f, float f2, Canvas canvas, boolean z) {
-        if (this.t.o0 == null) {
-            return;
-        }
-        canvas.save();
-        canvas.clipPath(this.t.o0);
-        if (this.t.M != null) {
-            Paint paint = z ? this.q : this.p;
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(an.M(f));
-            canvas.drawPath(this.l, paint);
-            if (this.t.o0 != null && z) {
-                canvas.clipPath(this.l);
-                paint.setStrokeWidth(an.M(f * 2.0f));
-                canvas.drawPath(this.t.o0, paint);
-            }
-        }
-        canvas.restore();
+    @Override // e13
+    public final void r(TLRPC.Document document) {
+        cnb cnbVar = this.a;
+        cnb.C0(cnbVar.E1, cnbVar.L1, document);
     }
 
-    public final Bitmap d() {
-        Bitmap bitmap = this.g;
-        return bitmap != null ? bitmap : this.f;
+    @Override // e13
+    public final boolean s() {
+        return false;
     }
 
-    public final Bitmap e() {
-        Bitmap bitmap = this.e;
-        return bitmap != null ? bitmap : this.d;
+    @Override // e13
+    public final boolean z() {
+        return true;
     }
 
-    public final void f() {
-        PathMeasure pathMeasure = new PathMeasure();
-        pathMeasure.setPath(this.l, true);
-        float length = pathMeasure.getLength();
-        int ceil = (int) Math.ceil(length / an.M(2.0f));
-        this.n = ceil;
-        this.o = new float[ceil << 1];
-        float[] fArr = new float[2];
-        int i = 0;
-        while (true) {
-            int i2 = this.n;
-            if (i >= i2) {
-                Paint.Style style = Paint.Style.FILL;
-                Paint paint = this.p;
-                paint.setStyle(style);
-                paint.setColor(-1);
-                Paint.Join join = Paint.Join.ROUND;
-                paint.setStrokeJoin(join);
-                Paint.Cap cap = Paint.Cap.ROUND;
-                paint.setStrokeCap(cap);
-                paint.setPathEffect(new CornerPathEffect(an.M(10.0f)));
-                Paint.Style style2 = Paint.Style.STROKE;
-                Paint paint2 = this.q;
-                paint2.setStyle(style2);
-                paint2.setColor(-1);
-                paint2.setStrokeJoin(join);
-                paint2.setStrokeCap(cap);
-                paint2.setPathEffect(new CornerPathEffect(an.M(10.0f)));
-                Paint paint3 = this.r;
-                paint3.setStyle(style2);
-                paint3.setStrokeWidth(an.M(4.0f));
-                paint3.setColor(-1);
-                paint3.setStrokeCap(cap);
-                float M = an.M(0.33f);
-                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-                paint3.setMaskFilter(new BlurMaskFilter(M, blur));
-                Paint paint4 = this.s;
-                paint4.setStyle(style2);
-                paint4.setColor(ord.q1(0.04f, -1));
-                paint4.setStrokeCap(cap);
-                paint4.setStrokeWidth(an.M(20.0f));
-                paint4.setColor(ord.q1(0.04f, -1));
-                paint4.setMaskFilter(new BlurMaskFilter(an.M(60.0f), blur));
-                return;
-            }
-            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
-            float[] fArr2 = this.o;
-            int i3 = i << 1;
-            fArr2[i3] = fArr[0];
-            fArr2[i3 + 1] = fArr[1];
-            i++;
-        }
+    @Override // e13
+    public final void R() {
     }
 
-    public final Bitmap g() {
-        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
-        return createBitmap;
+    @Override // e13
+    public final void T() {
     }
 
-    public final void h() {
-        this.l.reset();
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.e = null;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 != null) {
-            bitmap2.recycle();
-            this.d = null;
-        }
-        Bitmap bitmap3 = this.g;
-        if (bitmap3 != null) {
-            bitmap3.recycle();
-            this.g = null;
-        }
-        Bitmap bitmap4 = this.f;
-        if (bitmap4 != null) {
-            bitmap4.recycle();
-            this.f = null;
-        }
+    @Override // e13
+    public final void v() {
+    }
+
+    @Override // e13
+    public final void w() {
+    }
+
+    @Override // e13
+    public final void B(String str) {
+    }
+
+    @Override // e13
+    public final void F(TLRPC.Document document) {
+    }
+
+    @Override // e13
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override // e13
+    public final void W(String str) {
+    }
+
+    @Override // e13
+    public final void p(String str) {
+    }
+
+    @Override // e13
+    public final void u(TLRPC.Document document) {
+    }
+
+    @Override // e13
+    public final void x(TLRPC.Document document) {
+    }
+
+    @Override // e13
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override // e13
+    public final void U(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // e13
+    public final void y(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // e13
+    public final void q(CharSequence charSequence, String str, ow1 ow1Var) {
+    }
+
+    @Override // e13
+    public final void A(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

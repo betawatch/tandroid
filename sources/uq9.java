@@ -1,38 +1,38 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ar9 b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class uq9 extends t06 {
-    public final /* synthetic */ vq9 c;
-
-    public uq9(vq9 vq9Var) {
-        this.c = vq9Var;
+    public /* synthetic */ uq9(ar9 ar9Var, byte b) {
+        this.a = b;
+        this.b = ar9Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vq9 vq9Var = this.c;
-        i4h.j(i, vq9Var.h);
-        Object[] objArr = vq9Var.e;
-        int i2 = i << 1;
-        boolean z = vq9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // o06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ar9 ar9Var = this.b;
+        switch (b) {
+            case 0:
+                zq9 zq9Var = ar9Var.a;
+                if (zq9Var != null) {
+                    zq9Var.H();
+                    break;
+                }
+                break;
+            case 1:
+                ar9Var.c.a(ar9Var.r);
+                yq9 yq9Var = ar9Var.d;
+                yq9Var.getClass();
+                yq9Var.postRunnable(new xq9(yq9Var, (byte) 1));
+                ar9Var.d = null;
+                break;
+            default:
+                ar9Var.c.q(ar9Var.y);
+                break;
+        }
     }
 }

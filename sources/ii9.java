@@ -1,66 +1,12 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ii9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ k72 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ oi9 c;
-    public final /* synthetic */ TextView d;
-    public final /* synthetic */ bx0 e;
-    public final /* synthetic */ qhe f;
-    public final /* synthetic */ df[] g;
-    public final /* synthetic */ View h;
-
-    public ii9(k72 k72Var, int i, oi9 oi9Var, TextView textView, bx0 bx0Var, qhe qheVar, df[] dfVarArr, View view) {
-        this.a = k72Var;
-        this.b = i;
-        this.c = oi9Var;
-        this.d = textView;
-        this.e = bx0Var;
-        this.f = qheVar;
-        this.g = dfVarArr;
-        this.h = view;
-    }
-
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
-        }
-        k72 k72Var = this.a;
-        String obj = k72Var.getText().toString();
-        if (obj.length() <= 0 || obj.length() > 32) {
-            an.E3(k72Var);
-            return true;
-        }
-        pi9 f = pi9.f(this.b);
-        oi9 oi9Var = this.c;
-        int i2 = oi9Var == null ? -1 : oi9Var.a;
-        oi9 d = f.d(obj);
-        if (d != null && d.a != i2) {
-            an.E3(k72Var);
-            this.d.setText(qo6.M0(2131752605, null));
-            this.e.a(Boolean.TRUE);
-            return true;
-        }
-        this.f.a(obj);
-        df[] dfVarArr = this.g;
-        df dfVar = dfVarArr[0];
-        if (dfVar != null) {
-            dfVar.dismiss();
-        }
-        if (dfVarArr[0] == li9.f) {
-            li9.f = null;
-        }
-        View view = this.h;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
-    }
+/* loaded from: classes.dex */
+public abstract class ii9 {
+    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
+    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
+    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
+    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
+    public static final int[] e = {R.attr.color, R.attr.offset};
 }

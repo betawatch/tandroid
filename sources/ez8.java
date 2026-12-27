@@ -1,59 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ez8 extends wf2 {
-    public final /* synthetic */ byte Ke;
-    public final /* synthetic */ int Le;
-    public final /* synthetic */ int Me;
+public final class ez8 {
+    public final HashMap a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ez8(Context context, int i, krd krdVar, int i2, int i3, byte b) {
-        super(context, i, false, null, krdVar);
-        this.Ke = b;
-        this.Le = i2;
-        this.Me = i3;
-    }
-
-    @Override // wf2
-    public final void l1(Canvas canvas) {
-        switch (this.Ke) {
-            case 0:
-                this.Y4 = 0;
-                this.Z4 = this.W4.size() - 1;
-                super.l1(canvas);
+    public ez8(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new HashMap();
                 break;
             default:
-                this.Y4 = 0;
-                this.Z4 = this.W4.size() - 1;
-                super.l1(canvas);
+                this.a = new HashMap();
                 break;
         }
     }
 
-    @Override // wf2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Ke) {
-            case 0:
-                setMeasuredDimension(this.Le, this.Me);
-                break;
-            default:
-                setMeasuredDimension(this.Le, this.Me);
-                break;
+    public final void a(Runnable runnable) {
+        Runnable runnable2 = (Runnable) this.a.remove(runnable);
+        if (runnable2 != null) {
+            an.r(runnable2);
         }
     }
 
-    @Override // wf2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.Ke;
+    public final void b() {
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            an.r((Runnable) ((Map.Entry) it.next()).getValue());
+        }
+        hashMap.clear();
     }
 
-    private final void A4(boolean z) {
-    }
-
-    private final void B4(boolean z) {
+    public final void c(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new lsg();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
+                }
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
     }
 }

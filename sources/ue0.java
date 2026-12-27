@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ue0 implements gy2 {
+public final /* synthetic */ class ue0 implements fy2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class ue0 implements gy2 {
         this.c = obj2;
     }
 
-    @Override // gy2
+    @Override // fy2
     public final void accept(Object obj) {
         boolean z;
         byte b = this.a;
@@ -41,9 +41,9 @@ public final /* synthetic */ class ue0 implements gy2 {
                 }
                 break;
             case 1:
-                qhe qheVar = (qhe) obj2;
+                ege egeVar = (ege) obj2;
                 if (((yk0) obj3).a == 0) {
-                    an.h3(new eq0(qheVar, b2));
+                    an.h3(new eq0(egeVar, b2));
                     break;
                 }
                 break;
@@ -55,19 +55,19 @@ public final /* synthetic */ class ue0 implements gy2 {
                 }
                 break;
             case 3:
-                ((qub) obj3).p0((rn8) obj2, (Integer) obj);
+                ((rtb) obj3).p0((rm8) obj2, (Integer) obj);
                 break;
             case 4:
-                b55 b55Var = (b55) obj2;
+                a55 a55Var = (a55) obj2;
                 int i = ((yk0) obj3).a;
                 z = i == 0;
-                an.h3(new y47((Object) b55Var, z, (Object) (z ? null : vk0.i(i)), (byte) 28));
+                an.h3(new k47((Object) a55Var, z, (Object) (z ? null : vk0.i(i)), (byte) 28));
                 break;
             default:
-                vi2 vi2Var = (vi2) obj2;
+                ui2 ui2Var = (ui2) obj2;
                 int i2 = ((yk0) obj3).a;
                 z = i2 == 0;
-                an.h3(new y47((Object) vi2Var, z, (Object) (z ? null : vk0.i(i2)), (byte) 29));
+                an.h3(new k47((Object) ui2Var, z, (Object) (z ? null : vk0.i(i2)), (byte) 29));
                 break;
         }
     }

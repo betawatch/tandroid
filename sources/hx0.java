@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class hx0 extends e {
     public final /* synthetic */ byte a;
@@ -28,19 +28,19 @@ public final class hx0 extends e {
     public hx0(long j) {
         super(null);
         this.a = (byte) 6;
-        this.b = new wd7(this, this, getLayoutContainer(), j);
+        this.b = new id7(this, this, getLayoutContainer(), j);
     }
 
     public static void i0(LinearLayout linearLayout, TextView textView, TextView textView2, float f) {
         int i = textView != null ? textView.getPaint().getFontMetricsInt().descent : 0;
         int i2 = -textView2.getPaint().getFontMetricsInt().ascent;
-        LinearLayout.LayoutParams r = tzg.r(-2, -2, 1);
+        LinearLayout.LayoutParams r = hyg.r(-2, -2, 1);
         r.topMargin = (Math.round(an.O(f)) - i) - i2;
         linearLayout.addView(textView2, r);
     }
 
     public static e k0(e eVar) {
-        if (!(eVar instanceof rx1)) {
+        if (!(eVar instanceof qx1)) {
             return eVar;
         }
         Bundle arguments = eVar.getArguments();
@@ -60,54 +60,54 @@ public final class hx0 extends e {
         switch (this.a) {
             case 6:
                 this.actionBar.setAllowOverlayTitle(true);
-                this.actionBar.setActionBarMenuOnItemClick(new t46(this, (byte) 9));
+                this.actionBar.setActionBarMenuOnItemClick(new r46(this, (byte) 9));
                 this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
                 a aVar = this.actionBar;
-                wd7 wd7Var = (wd7) this.b;
-                aVar.setTitle(qo6.M0(wd7Var.a ? 2131743885 : 2131748274, null));
+                id7 id7Var = (id7) this.b;
+                aVar.setTitle(oo6.M0(id7Var.a ? 2131743885 : 2131748274, null));
                 t7 a = this.actionBar.y().a(0, R.drawable.outline_header_search);
                 a.N();
                 a.L = new h40(this, (byte) 16);
-                a.setSearchFieldHint(qo6.M0(2131745398, null));
+                a.setSearchFieldHint(oo6.M0(2131745398, null));
                 a.setVisibility(8);
-                e eVar = wd7Var.g;
-                if (wd7Var.m == null) {
+                e eVar = id7Var.g;
+                if (id7Var.m == null) {
                     FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
-                    wd7Var.m = frameLayout;
-                    qsd.h(ord.U6, eVar.getResourceProvider(), frameLayout);
-                    it4 b = wd7Var.b();
-                    wd7Var.q = b;
-                    wd7Var.m.addView(b, -1, -1);
-                    hmb c = wd7Var.c();
-                    wd7Var.o = c;
-                    wd7Var.m.addView(c, -1, -1);
-                    hmb a2 = wd7Var.a();
-                    wd7Var.n = a2;
-                    wd7Var.m.addView(a2, tzg.c(-1.0f, -1));
+                    id7Var.m = frameLayout;
+                    hrd.h(fqd.U6, eVar.getResourceProvider(), frameLayout);
+                    ht4 b = id7Var.b();
+                    id7Var.q = b;
+                    id7Var.m.addView(b, -1, -1);
+                    ilb c = id7Var.c();
+                    id7Var.o = c;
+                    id7Var.m.addView(c, -1, -1);
+                    ilb a2 = id7Var.a();
+                    id7Var.n = a2;
+                    id7Var.m.addView(a2, hyg.c(-1.0f, -1));
                     eVar.getParentActivity();
-                    xh6 xh6Var = new xh6();
-                    oo9 oo9Var = new oo9(eVar.getParentActivity(), null);
-                    wd7Var.p = oo9Var;
-                    oo9Var.setAdapter(wd7Var.f);
-                    wd7Var.p.z1();
-                    wd7Var.p.setLayoutManager(xh6Var);
-                    wd7Var.p.setOnItemClickListener(new uo4(wd7Var, (byte) 13));
-                    wd7Var.p.setOnScrollListener(wd7Var.D);
-                    qsd.J(wd7Var.p, ord.c6, eVar.getResourceProvider());
-                    wd7Var.m.addView(wd7Var.p, -1, -1);
-                    lh3 lh3Var = new lh3();
-                    lh3Var.n(350L);
-                    lh3Var.o(d93.h);
-                    lh3Var.C = false;
-                    lh3Var.m = false;
-                    wd7Var.p.setItemAnimator(lh3Var);
+                    vh6 vh6Var = new vh6();
+                    pn9 pn9Var = new pn9(eVar.getParentActivity(), null);
+                    id7Var.p = pn9Var;
+                    pn9Var.setAdapter(id7Var.f);
+                    id7Var.p.z1();
+                    id7Var.p.setLayoutManager(vh6Var);
+                    id7Var.p.setOnItemClickListener(new to4(id7Var, (byte) 13));
+                    id7Var.p.setOnScrollListener(id7Var.D);
+                    hrd.J(id7Var.p, fqd.c6, eVar.getResourceProvider());
+                    id7Var.m.addView(id7Var.p, -1, -1);
+                    kh3 kh3Var = new kh3();
+                    kh3Var.n(350L);
+                    kh3Var.o(c93.h);
+                    kh3Var.C = false;
+                    kh3Var.m = false;
+                    id7Var.p.setItemAnimator(kh3Var);
                 }
-                FrameLayout frameLayout2 = wd7Var.m;
+                FrameLayout frameLayout2 = id7Var.m;
                 a aVar2 = this.actionBar;
-                oo9 oo9Var2 = wd7Var.p;
+                pn9 pn9Var2 = id7Var.p;
                 aVar2.getClass();
-                aVar2.J(oo9Var2, ord.U6, ord.m8);
-                wd7Var.e();
+                aVar2.J(pn9Var2, fqd.U6, fqd.m8);
+                id7Var.e();
                 this.fragmentView = frameLayout2;
                 return frameLayout2;
             case 7:
@@ -117,42 +117,42 @@ public final class hx0 extends e {
                 view.setBackgroundColor(0);
                 return view;
             case 11:
-                this.b = new x94(getParentActivity().getWindow(), new oga((byte) 0));
+                this.b = new w94(getParentActivity().getWindow(), new pfa((byte) 0));
                 this.actionBar.setAddToContainer(false);
                 this.hasOwnBackground = true;
-                pga pgaVar = new pga(context);
+                qfa qfaVar = new qfa(context);
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 linearLayout.setGravity(1);
-                linearLayout.addView(new qga(context), tzg.r(72, 80, 1));
+                linearLayout.addView(new rfa(context), hyg.r(72, 80, 1));
                 TextView j0 = j0(20, context, true);
-                j0.setText(qo6.M0(2131745240, null));
+                j0.setText(oo6.M0(2131745240, null));
                 i0(linearLayout, null, j0, 41.8f);
                 TextView j02 = j0(14, context, false);
-                j02.setText(qo6.M0(2131745241, null));
+                j02.setText(oo6.M0(2131745241, null));
                 i0(linearLayout, j0, j02, 36.0f);
                 TextView j03 = j0(14, context, false);
-                j03.setText(qo6.M0(2131745243, null));
+                j03.setText(oo6.M0(2131745243, null));
                 i0(linearLayout, j02, j03, 35.0f);
                 TextView j04 = j0(14, context, false);
-                j04.setText(qo6.M0(2131745239, null));
+                j04.setText(oo6.M0(2131745239, null));
                 i0(linearLayout, j03, j04, 35.0f);
                 TextView j05 = j0(14, context, true);
-                j05.setText(qo6.M0(2131745242, null));
+                j05.setText(oo6.M0(2131745242, null));
                 i0(linearLayout, j04, j05, 35.0f);
                 FrameLayout frameLayout3 = new FrameLayout(context);
-                frameLayout3.addView(linearLayout, tzg.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
-                pgaVar.addView(frameLayout3, tzg.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 64.0f));
-                z71 z71Var = new z71(getResourceProvider(), context, true);
-                z71Var.f();
-                z71Var.i(qo6.M0(2131745244, null), false, true);
-                z71Var.setOnClickListener(new pz8(this, (byte) 26));
-                pgaVar.addView(z71Var, tzg.d(-1, 48.0f, 80, 22.0f, 0.0f, 22.0f, 16.0f));
-                ui9 ui9Var = new ui9((Object) pgaVar, (byte) 29);
-                WeakHashMap weakHashMap = sne.a;
-                kne.i(pgaVar, ui9Var);
-                this.fragmentView = pgaVar;
-                return pgaVar;
+                frameLayout3.addView(linearLayout, hyg.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+                qfaVar.addView(frameLayout3, hyg.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 64.0f));
+                y71 y71Var = new y71(getResourceProvider(), context, true);
+                y71Var.f();
+                y71Var.i(oo6.M0(2131745244, null), false, true);
+                y71Var.setOnClickListener(new py8(this, (byte) 26));
+                qfaVar.addView(y71Var, hyg.d(-1, 48.0f, 80, 22.0f, 0.0f, 22.0f, 16.0f));
+                uj9 uj9Var = new uj9((Object) qfaVar, (byte) 27);
+                WeakHashMap weakHashMap = dme.a;
+                vle.i(qfaVar, uj9Var);
+                this.fragmentView = qfaVar;
+                return qfaVar;
             default:
                 return super.createView(context);
         }
@@ -172,13 +172,13 @@ public final class hx0 extends e {
     public final Context getContext() {
         switch (this.a) {
             case 2:
-                return ((y04) this.b).a.getContext();
+                return ((x04) this.b).a.getContext();
             case 8:
-                return ((sd8) this.b).getContext();
+                return ((sc8) this.b).getContext();
             case 12:
-                return ((qla) this.b).b.getContext();
+                return ((qka) this.b).b.getContext();
             case 14:
-                return ((geb) this.b).getContext();
+                return ((hdb) this.b).getContext();
             default:
                 return super.getContext();
         }
@@ -200,7 +200,7 @@ public final class hx0 extends e {
             case 4:
                 return this.currentAccount;
             case 5:
-                return ((b84) this.b).K.g1;
+                return ((a84) this.b).K.g1;
             case 8:
                 return this.currentAccount;
             case 10:
@@ -213,10 +213,10 @@ public final class hx0 extends e {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final zz3 getEdgeToEdgeSupportMode() {
+    public final yz3 getEdgeToEdgeSupportMode() {
         switch (this.a) {
             case 11:
-                return zz3.c;
+                return yz3.c;
             default:
                 return super.getEdgeToEdgeSupportMode();
         }
@@ -226,13 +226,13 @@ public final class hx0 extends e {
     public final View getFragmentView() {
         switch (this.a) {
             case 4:
-                i54 i54Var = ((e54) this.b).y;
-                Pattern pattern = i54.O1;
-                return i54Var.b;
+                h54 h54Var = ((d54) this.b).y;
+                Pattern pattern = h54.O1;
+                return h54Var.b;
             case 5:
-                return ((b84) this.b).K.r;
+                return ((a84) this.b).K.r;
             case 10:
-                return ((j29) this.b).b;
+                return ((j19) this.b).b;
             default:
                 return super.getFragmentView();
         }
@@ -242,13 +242,13 @@ public final class hx0 extends e {
     public final FrameLayout getLayoutContainer() {
         switch (this.a) {
             case 4:
-                i54 i54Var = ((e54) this.b).y;
-                Pattern pattern = i54.O1;
-                return (FrameLayout) i54Var.b;
+                h54 h54Var = ((d54) this.b).y;
+                Pattern pattern = h54.O1;
+                return (FrameLayout) h54Var.b;
             case 5:
-                return ((b84) this.b).K.r;
+                return ((a84) this.b).K.r;
             case 10:
-                return ((j29) this.b).G2;
+                return ((j19) this.b).G2;
             default:
                 return super.getLayoutContainer();
         }
@@ -279,25 +279,25 @@ public final class hx0 extends e {
             default:
                 return super.getParentActivity();
             case 8:
-                return an.X(((sd8) this.b).getContext());
+                return an.X(((sc8) this.b).getContext());
             case 9:
-                Activity X = an.X(((fn8) this.b).getContext());
+                Activity X = an.X(((fm8) this.b).getContext());
                 return X == null ? LaunchActivity.N1 : X;
             case 10:
-                e eVar = ((j29) this.b).n2;
+                e eVar = ((j19) this.b).n2;
                 if (eVar != null) {
                     return eVar.getParentActivity();
                 }
                 return null;
             case 13:
-                fna fnaVar = (fna) this.b;
-                Activity ownerActivity = fnaVar.getOwnerActivity();
+                fma fmaVar = (fma) this.b;
+                Activity ownerActivity = fmaVar.getOwnerActivity();
                 if (ownerActivity == null) {
                     ownerActivity = LaunchActivity.N1;
                 }
-                return ownerActivity == null ? an.X(fnaVar.getContext()) : ownerActivity;
+                return ownerActivity == null ? an.X(fmaVar.getContext()) : ownerActivity;
             case 14:
-                for (Context context2 = ((geb) this.b).getContext(); context2 instanceof ContextWrapper; context2 = ((ContextWrapper) context2).getBaseContext()) {
+                for (Context context2 = ((hdb) this.b).getContext(); context2 instanceof ContextWrapper; context2 = ((ContextWrapper) context2).getBaseContext()) {
                     if (context2 instanceof Activity) {
                         return (Activity) context2;
                     }
@@ -307,12 +307,12 @@ public final class hx0 extends e {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final krd getResourceProvider() {
+    public final bqd getResourceProvider() {
         switch (this.a) {
             case 0:
                 return new gx0(((hy0) this.b).e, (byte) 0);
             case 1:
-                return new ww5((krd) new ua3());
+                return new uw5((bqd) new ta3());
             case 2:
             case 6:
             case 7:
@@ -321,21 +321,21 @@ public final class hx0 extends e {
             default:
                 return super.getResourceProvider();
             case 3:
-                return new gx0(((id8) this.b).K0, (byte) 1);
+                return new gx0(((ic8) this.b).K0, (byte) 1);
             case 4:
-                i54 i54Var = ((e54) this.b).y;
-                Pattern pattern = i54.O1;
-                return i54Var.K0;
+                h54 h54Var = ((d54) this.b).y;
+                Pattern pattern = h54.O1;
+                return h54Var.K0;
             case 5:
-                return ((b84) this.b).K.d2;
+                return ((a84) this.b).K.d2;
             case 8:
-                return ((sd8) this.b).m1;
+                return ((sc8) this.b).m1;
             case 9:
-                return new gx0(((fn8) this.b).f0, (byte) 3);
+                return new gx0(((fm8) this.b).f0, (byte) 3);
             case 12:
-                return ((qla) this.b).b.s;
+                return ((qka) this.b).b.s;
             case 13:
-                return ((fna) this.b).K0;
+                return ((fma) this.b).K0;
         }
     }
 
@@ -343,7 +343,7 @@ public final class hx0 extends e {
     public final Dialog getVisibleDialog() {
         switch (this.a) {
             case 2:
-                return new x04(this, ((y04) this.b).a.getContext());
+                return new w04(this, ((x04) this.b).a.getContext());
             default:
                 return super.getVisibleDialog();
         }
@@ -358,7 +358,7 @@ public final class hx0 extends e {
             case 9:
                 return false;
             case 11:
-                return !ord.I.o();
+                return !fqd.I.o();
             default:
                 return super.isLightStatusBar();
         }
@@ -377,7 +377,7 @@ public final class hx0 extends e {
     public final TextView j0(int i, Context context, boolean z) {
         TextView textView = new TextView(context);
         textView.setTextSize(1, i);
-        textView.setTextColor(getThemedColor(ord.A6));
+        textView.setTextColor(getThemedColor(fqd.A6));
         if (z) {
             textView.setTypeface(an.o());
         }
@@ -392,14 +392,14 @@ public final class hx0 extends e {
     public final boolean onBackPressed(boolean z) {
         switch (this.a) {
             case 6:
-                he7 he7Var = ((wd7) this.b).s;
-                if (he7Var == null) {
+                td7 td7Var = ((id7) this.b).s;
+                if (td7Var == null) {
                     return true;
                 }
                 if (!z) {
                     return false;
                 }
-                he7Var.e(false);
+                td7Var.e(false);
                 return false;
             default:
                 return super.onBackPressed(z);
@@ -411,9 +411,9 @@ public final class hx0 extends e {
         switch (this.a) {
             case 11:
                 super.onFragmentDestroy();
-                x94 x94Var = (x94) this.b;
-                if (x94Var != null) {
-                    x94Var.h();
+                w94 w94Var = (w94) this.b;
+                if (w94Var != null) {
+                    w94Var.h();
                     break;
                 }
                 break;
@@ -428,9 +428,9 @@ public final class hx0 extends e {
         switch (this.a) {
             case 11:
                 super.onPause();
-                x94 x94Var = (x94) this.b;
-                if (x94Var != null) {
-                    x94Var.h();
+                w94 w94Var = (w94) this.b;
+                if (w94Var != null) {
+                    w94Var.h();
                     break;
                 }
                 break;
@@ -445,9 +445,9 @@ public final class hx0 extends e {
         switch (this.a) {
             case 11:
                 super.onResume();
-                x94 x94Var = (x94) this.b;
-                if (x94Var != null) {
-                    x94Var.a();
+                w94 w94Var = (w94) this.b;
+                if (w94Var != null) {
+                    w94Var.a();
                     break;
                 }
                 break;
@@ -462,7 +462,7 @@ public final class hx0 extends e {
         switch (this.a) {
             case 7:
                 if (z && z2) {
-                    ((xa8) this.b).dismiss();
+                    ((z98) this.b).dismiss();
                     break;
                 }
                 break;
@@ -487,9 +487,9 @@ public final class hx0 extends e {
                 R.showAsSheet(eVar, ti0Var);
                 return true;
             case 9:
-                ewb ewbVar = ((fn8) this.b).n0;
-                if (ewbVar != null) {
-                    ewbVar.L(eVar);
+                gvb gvbVar = ((fm8) this.b).n0;
+                if (gvbVar != null) {
+                    gvbVar.L(eVar);
                 }
                 return true;
             default:
@@ -507,9 +507,9 @@ public final class hx0 extends e {
                 dialog.show();
                 return dialog;
             case 9:
-                ewb ewbVar = ((fn8) this.b).n0;
-                if (ewbVar != null) {
-                    ewbVar.t(dialog);
+                gvb gvbVar = ((fm8) this.b).n0;
+                if (gvbVar != null) {
+                    gvbVar.t(dialog);
                 } else if (dialog != null) {
                     dialog.show();
                 }
@@ -546,11 +546,11 @@ public final class hx0 extends e {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hx0(id8 id8Var) {
+    public hx0(ic8 ic8Var) {
         super(null);
         this.a = (byte) 3;
-        this.b = id8Var;
-        this.currentAccount = id8Var.a;
+        this.b = ic8Var;
+        this.currentAccount = ic8Var.a;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

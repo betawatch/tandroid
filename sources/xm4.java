@@ -1,58 +1,60 @@
 // default package
 
-import android.view.View;
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xm4 implements ve, eo9 {
+public final /* synthetic */ class xm4 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zn4 b;
+    public final /* synthetic */ LongSparseIntArray b;
 
-    public /* synthetic */ xm4(zn4 zn4Var, byte b) {
+    public /* synthetic */ xm4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = zn4Var;
+        this.b = longSparseIntArray;
     }
 
-    @Override // eo9
-    public final boolean e(int i, View view) {
-        zn4 zn4Var = this.b;
-        rn4 rn4Var = (rn4) zn4Var.T.get(i);
-        if (rn4Var == null || !(view instanceof jfe)) {
-            return false;
-        }
-        jfe jfeVar = (jfe) view;
-        zn4Var.J0(rn4Var, jfeVar.getName(), jfeVar.getCurrentObject(), rn4Var.g);
-        return true;
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        zn4 zn4Var = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                zn4Var.E0();
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i <= i2) {
+                    if (i < i2) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
             case 1:
-            default:
-                zn4Var.finishFragment();
-                break;
-            case 2:
-                byte b2 = 3;
-                df dfVar2 = null;
-                if (zn4Var.getParentActivity() != null) {
-                    df dfVar3 = new df(3, null, zn4Var.getParentActivity());
-                    dfVar3.m0 = false;
-                    dfVar3.show();
-                    dfVar2 = dfVar3;
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 <= i4) {
+                    if (i3 < i4) {
+                        break;
+                    }
+                } else {
+                    break;
                 }
-                hcd hcdVar = new hcd();
-                hcdVar.id = zn4Var.r.a;
-                zn4Var.getConnectionsManager().sendRequest(hcdVar, new l34(zn4Var, dfVar2, b2));
                 break;
-            case 3:
-                zn4Var.E0();
+            default:
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 >= i6) {
+                    if (i5 > i6) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
         }
+        return -1;
     }
 }

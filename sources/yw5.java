@@ -1,65 +1,9 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.os.Binder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public interface yw5 {
-    e getBackgroundFragment();
-
-    d01 getBottomSheet();
-
-    List getFragmentStack();
-
-    e getLastFragment();
-
-    vg7 getMessageDrawableOutMediaStart();
-
-    vg7 getMessageDrawableOutStart();
-
-    FrameLayout getOverlayContainerView();
-
-    Activity getParentActivity();
-
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(uw5 uw5Var);
-
-    void setDrawerLayoutContainer(vx3 vx3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class yw5 extends Binder implements zw5 {
+    public static final /* synthetic */ int a = 0;
 }

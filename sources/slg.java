@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class slg {
-    public static bjg a(int i) {
-        if (i == 0) {
-            return bjg.b;
+public final class slg implements f68 {
+    public static final slg a = new slg();
+
+    static {
+        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return bjg.c;
-        }
-        if (i == 2) {
-            return bjg.d;
-        }
-        if (i == 3) {
-            return bjg.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return bjg.f;
+        throw null;
     }
 }

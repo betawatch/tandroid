@@ -14,9 +14,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jw extends FrameLayout implements ppd {
+public final class jw extends FrameLayout implements god {
     public final cw a;
     public final gw b;
     public yx c;
@@ -46,11 +46,11 @@ public final class jw extends FrameLayout implements ppd {
         gw gwVar = new gw(this);
         this.b = gwVar;
         cwVar.setAdapter(gwVar);
-        addView(cwVar, tzg.c(-2.0f, -1));
+        addView(cwVar, hyg.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -116,7 +116,7 @@ public final class jw extends FrameLayout implements ppd {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -151,7 +151,7 @@ public final class jw extends FrameLayout implements ppd {
                 int M2 = an.M(18.0f) + an.M(r15 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = g19.C(18.0f, M2, size);
+                i3 = g09.C(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -176,7 +176,7 @@ public final class jw extends FrameLayout implements ppd {
             if (n != null) {
                 int height = jwVar.c.d.getHeight() + an.M(4.0f);
                 jwVar.n = height;
-                measuredHeight = de9.v(4.0f, height, measuredHeight);
+                measuredHeight = dd9.v(4.0f, height, measuredHeight);
                 yx yxVar = jwVar.c;
                 yxVar.s = jwVar.f;
                 yxVar.w = jwVar.h;
@@ -186,7 +186,7 @@ public final class jw extends FrameLayout implements ppd {
             TL_iv.pageBlockCollage pageblockcollage3 = jwVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (jwVar.x.K) {
-                alignment = xjb.a();
+                alignment = yib.a();
             }
             yx n2 = o.n(oVar, jwVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, jwVar.x);
             jwVar.d = n2;

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zzmg {
     public static String zza(String str, Object... objArr) {
@@ -25,7 +25,7 @@ public final class zzmg {
                 try {
                     j = obj.toString();
                 } catch (Exception e) {
-                    String n = qz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    String n = cz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
                     Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
                     j = w50.j("<", n, " threw ", e.getClass().getName(), ">");
                 }

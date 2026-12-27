@@ -1,148 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gx4 extends Drawable {
-    public static j0c j;
-    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
-    public static final SparseArray l;
-    public final j0c a;
-    public LinearGradient b;
-    public int e;
-    public final Paint f;
-    public final Paint g;
-    public int[] h;
-    public final Matrix c = new Matrix();
-    public final ArrayList d = new ArrayList();
-    public int i = -1;
+public final /* synthetic */ class gx4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h2e b;
 
-    static {
-        SparseArray sparseArray = new SparseArray();
-        l = sparseArray;
-        sparseArray.put(7322096, new int[]{-16687423, -11814913});
-        sparseArray.put(16766590, new int[]{-1419264, -9380});
-        sparseArray.put(13338331, new int[]{-6014789, -1737985});
-        sparseArray.put(9367192, new int[]{-15617007, -6823116});
-        sparseArray.put(16749490, new int[]{-1826470, -34407});
-        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    public /* synthetic */ gx4(h2e h2eVar, byte b) {
+        this.a = b;
+        this.b = h2eVar;
     }
 
-    public gx4(int i) {
-        j0c j0cVar = j;
-        if (j0cVar == null) {
-            j0cVar = k0c.g(R.raw.topic_bubble, -1);
-            j = j0cVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h2e h2eVar = this.b;
+        switch (b) {
+            case 0:
+                if (h2eVar.getParentLayout() != null) {
+                    h2eVar.L = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", h2eVar.a);
+                    qx1 qx1Var = new qx1(bundle);
+                    qx1Var.Sa = true;
+                    h2eVar.presentFragment(qx1Var);
+                    break;
+                }
+                break;
+            case 1:
+                h2eVar.G0();
+                h2eVar.K0();
+                break;
+            case 2:
+                h2eVar.G0();
+                break;
+            case 3:
+                h2eVar.a1(true);
+                break;
+            case 4:
+                h2eVar.E0 = null;
+                h2eVar.h1(true, false);
+                break;
+            case 5:
+                h2eVar.finishPreviewFragment();
+                break;
+            default:
+                h2eVar.R.postOnAnimation(new gx4(h2eVar, (byte) 2));
+                break;
         }
-        j0c clone = j0cVar.clone();
-        SparseArray sparseArray = clone.q;
-        this.a = clone;
-        ArrayList arrayList = clone.a;
-        arrayList.add(arrayList.get(0));
-        Paint paint = new Paint(1);
-        this.g = paint;
-        Paint paint2 = new Paint(1);
-        this.f = paint2;
-        paint2.setStrokeWidth(an.M(1.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        sparseArray.put(1, paint);
-        sparseArray.put(2, paint2);
-        b(i);
-    }
-
-    public static int a(int i, int i2) {
-        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
-    }
-
-    public final void b(int i) {
-        int i2 = this.i;
-        if (i2 == i && i2 == -1) {
-            return;
-        }
-        this.i = i;
-        int[] iArr = k;
-        int a = a(iArr[0], i);
-        this.e = 0;
-        for (int i3 = 0; i3 < 6; i3++) {
-            int a2 = a(iArr[i3], i);
-            if (a2 < a) {
-                this.e = i3;
-                a = a2;
-            }
-        }
-        int[] iArr2 = (int[]) l.get(iArr[this.e]);
-        int[] iArr3 = ord.I.o() ? new int[]{gr2.f(0.2f, iArr2[0], -1), gr2.f(0.2f, iArr2[1], -1)} : iArr2;
-        this.h = iArr3;
-        Paint paint = new Paint(1);
-        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
-        this.b = linearGradient;
-        linearGradient.setLocalMatrix(this.c);
-        paint.setShader(this.b);
-        this.a.q.put(0, paint);
-        this.g.setColor(gr2.f(0.1f, iArr3[1], -1));
-        this.f.setColor(gr2.f(0.1f, iArr3[0], -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.setScale(1.0f, getBounds().height() / 100.0f);
-        this.b.setLocalMatrix(matrix);
-        Rect bounds = getBounds();
-        j0c j0cVar = this.a;
-        j0cVar.setBounds(bounds);
-        j0cVar.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((View) arrayList.get(i)).invalidate();
-            i++;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

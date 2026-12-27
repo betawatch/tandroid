@@ -1,190 +1,212 @@
 // default package
 
 import android.content.SharedPreferences;
+import android.os.SystemClock;
+import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.Set;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dl7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kq7 b;
-    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ wp7 b;
 
-    public /* synthetic */ dl7(kq7 kq7Var, TLObject tLObject, byte b) {
+    public /* synthetic */ dl7(wp7 wp7Var, byte b) {
         this.a = b;
-        this.b = kq7Var;
-        this.c = tLObject;
+        this.b = wp7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        Set set;
         byte b = this.a;
-        j7c j7cVar = j7c.b;
-        kq7 kq7Var = this.b;
-        TLObject tLObject = this.c;
+        wp7 wp7Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit = kq7Var.c4.edit();
-                    edit.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
-                    j7c j7cVar2 = tL_reactionsNotifySettings.messages_notify_from;
-                    if (j7cVar2 != null) {
-                        edit.putBoolean("EnableReactionsMessagesContacts", j7cVar2 == j7cVar);
-                    }
-                    edit.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
-                    j7c j7cVar3 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (j7cVar3 != null) {
-                        edit.putBoolean("EnableReactionsStoriesContacts", j7cVar3 == j7cVar);
-                    }
-                    edit.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    kq7Var.getNotificationsController().k0.a(tL_reactionsNotifySettings.sound, edit, 0L, 0L, 4);
-                    edit.apply();
-                    kq7Var.getNotificationCenter().k(45, new Object[0]);
+                q28.f(wp7Var.currentAccount).k(q28.b3, new Object[0]);
+                break;
+            case 1:
+                oo6.D0().j(wp7Var.currentAccount);
+                break;
+            case 2:
+                wp7Var.h2 = false;
+                break;
+            case 3:
+                e91 e91Var = wp7Var.C4;
+                if (e91Var != null) {
+                    e91Var.a(Boolean.TRUE);
+                    wp7Var.C4 = null;
                     break;
                 }
                 break;
-            case 1:
-                if (tLObject instanceof ahc) {
-                    kq7Var.k5 = (ahc) tLObject;
-                    kq7Var.j5 = System.currentTimeMillis();
-                }
-                kq7Var.h5 = false;
-                ahc ahcVar = kq7Var.k5;
-                if (ahcVar != null && (set = kq7Var.Q3) != null) {
-                    if (ahcVar.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = kq7Var.d4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", kq7Var.Q3).apply();
-                    }
-                }
-                ArrayList arrayList = kq7Var.i5;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((qhe) obj).a(kq7Var.k5);
-                    }
-                    kq7Var.i5.clear();
-                    kq7Var.i5 = null;
-                }
-                kq7Var.getNotificationCenter().k(e38.Z3, new Object[0]);
+            case 4:
+                wp7Var.getNotificationCenter().k(q28.P2, new Object[0]);
                 break;
-            case 2:
-                ft ftVar = kq7Var.r4;
-                if (!kq7Var.getUserConfig().o() && (tLObject instanceof TLRPC.TL_help_appConfig)) {
-                    TLRPC.JSONValue jSONValue = ((TLRPC.TL_help_appConfig) tLObject).config;
-                    if (jSONValue instanceof TLRPC.TL_jsonObject) {
-                        SharedPreferences.Editor edit2 = kq7Var.d4.edit();
-                        ftVar.a(edit2, (TLRPC.TL_jsonObject) jSONValue);
-                        edit2.apply();
-                        ftVar.b();
+            case 5:
+                e91 e91Var2 = wp7Var.C4;
+                if (e91Var2 != null) {
+                    e91Var2.a(Boolean.TRUE);
+                    wp7Var.C4 = null;
+                    break;
+                }
+                break;
+            case 6:
+                e91 e91Var3 = wp7Var.C4;
+                if (e91Var3 != null) {
+                    e91Var3.a(Boolean.FALSE);
+                    wp7Var.C4 = null;
+                    break;
+                }
+                break;
+            case 7:
+                wp7Var.u3();
+                break;
+            case 8:
+                wp7 messagesController = wp7Var.getMessagesController();
+                wp7Var.getNotificationCenter().a(messagesController, q28.W1);
+                wp7Var.getNotificationCenter().a(messagesController, q28.X1);
+                wp7Var.getNotificationCenter().a(messagesController, q28.Y1);
+                wp7Var.getNotificationCenter().a(messagesController, q28.a2);
+                wp7Var.getNotificationCenter().a(messagesController, q28.b2);
+                wp7Var.getNotificationCenter().a(messagesController, 21);
+                wp7Var.getNotificationCenter().a(messagesController, 51);
+                break;
+            case 9:
+                dl7 dl7Var = wp7Var.G4;
+                an.r(dl7Var);
+                long currentTime = wp7Var.N3 - wp7Var.getConnectionsManager().getCurrentTime();
+                if (currentTime > 0) {
+                    an.i3(dl7Var, currentTime);
+                    break;
+                }
+                break;
+            case 10:
+                wp7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_19));
+                wp7Var.D5();
+                break;
+            case 11:
+                a.w();
+                ConnectionsManager connectionsManager = wp7Var.getConnectionsManager();
+                connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
+                break;
+            case 12:
+                aee userConfig = wp7Var.getUserConfig();
+                if ((userConfig.o0 != null || userConfig.n0 != null) && Math.abs(SystemClock.elapsedRealtime() - userConfig.p0) >= 1800000) {
+                    userConfig.t();
+                    break;
+                }
+                break;
+            case 13:
+                if (wp7Var.r4.I0.f) {
+                    ConcurrentHashMap concurrentHashMap = g6f.a;
+                    an.h3(new xab((byte) 24));
+                    break;
+                }
+                break;
+            case 14:
+                wp7Var.q(null, null, null);
+                break;
+            case 15:
+                wp7Var.e3(true);
+                break;
+            case 16:
+                wp7Var.K(false);
+                break;
+            case 17:
+                SharedPreferences sharedPreferences = wp7Var.c4;
+                sharedPreferences.getBoolean("EnableContactJoined", true);
+                wp7Var.D2 = sharedPreferences.getInt("nextTosCheckTime", 0);
+                break;
+            case 18:
+                wp7Var.getNotificationsController().g(0);
+                break;
+            case 19:
+                wp7Var.getNotificationsController().g(1);
+                break;
+            case 20:
+                wp7Var.getNotificationsController().g(2);
+                break;
+            case 21:
+                wp7Var.getNotificationCenter().k(49, new Object[0]);
+                wp7Var.getNotificationCenter().k(2, 2);
+                wp7Var.getUserConfig().u(true);
+                break;
+            case 22:
+                wp7Var.getNotificationCenter().k(q28.G1, new Object[0]);
+                break;
+            case 23:
+                wp7Var.getNotificationCenter().k(q28.W3, new Object[0]);
+                break;
+            case 24:
+                wp7Var.getNotificationCenter().k(q28.c3, new Object[0]);
+                break;
+            case 25:
+                HashSet hashSet = wp7Var.c5;
+                if (!hashSet.isEmpty()) {
+                    iid iidVar = new iid();
+                    ArrayList arrayList = new ArrayList();
+                    Iterator it = hashSet.iterator();
+                    while (it.hasNext()) {
+                        Long l = (Long) it.next();
+                        l.getClass();
+                        iidVar.id.add(wp7Var.u1(wp7Var.b2(l)));
+                        arrayList.add(l);
+                    }
+                    hashSet.clear();
+                    if (!iidVar.id.isEmpty()) {
+                        wp7Var.getConnectionsManager().sendRequest(iidVar, new k34(wp7Var, arrayList, (byte) 29));
                         break;
                     }
                 }
                 break;
-            case 3:
-                okc okcVar = (okc) tLObject;
-                kq7Var.q4(okcVar.users, false);
-                kq7Var.j4(okcVar.chats, false);
-                ArrayList arrayList2 = kq7Var.s;
-                arrayList2.clear();
-                arrayList2.addAll(okcVar.urls);
-                kq7Var.getNotificationCenter().k(3, new Object[0]);
+            case 26:
+                wp7Var.S = true;
                 break;
-            case 4:
-                kq7Var.p2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = kq7Var.c4.edit();
-                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
-                    j7c j7cVar4 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (j7cVar4 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", j7cVar4 == j7cVar);
+            case 27:
+                dv6 dv6Var = new dv6();
+                HashSet hashSet2 = wp7Var.n5;
+                Iterator it2 = hashSet2.iterator();
+                while (it2.hasNext()) {
+                    Pair pair = (Pair) it2.next();
+                    Pair pair2 = (Pair) dv6Var.f(((mfb) pair.first).a);
+                    if (pair2 == null) {
+                        long j = ((mfb) pair.first).a;
+                        pair2 = new Pair(new HashSet(), (AtomicBoolean) pair.second);
+                        dv6Var.k(j, pair2);
                     }
-                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
-                    j7c j7cVar5 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (j7cVar5 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", j7cVar5 == j7cVar);
+                    if (!((AtomicBoolean) pair.second).get()) {
+                        ((AtomicBoolean) pair2.second).set(false);
                     }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    kq7Var.getNotificationsController().k0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
+                    ((HashSet) pair2.first).add(Integer.valueOf(((mfb) pair.first).b));
                 }
-                if (kq7Var.p2 == 0) {
-                    kq7Var.getUserConfig().W = true;
-                    kq7Var.getUserConfig().u(false);
-                    break;
-                }
-                break;
-            case 5:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        kq7 kq7Var2 = this.b;
-                        if (i2 >= size2) {
-                            kq7Var2.getUserConfig().x = true;
-                            kq7Var2.getUserConfig().u(false);
-                            kq7Var2.getNotificationCenter().k(2, 256);
-                            kq7Var2.b2 = false;
-                            break;
-                        } else {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    j = j2 != 0 ? -j2 : -peer.channel_id;
-                                }
-                                long j3 = j;
-                                kq7Var2.getMessagesStorage().L1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) kq7Var2.W.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        kq7Var2.t2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        }
-                    }
+                hashSet2.clear();
+                for (int i = 0; i < dv6Var.m(); i++) {
+                    Pair pair3 = (Pair) dv6Var.n(i);
+                    long j2 = dv6Var.j(i);
+                    HashSet hashSet3 = (HashSet) pair3.first;
+                    boolean z = ((AtomicBoolean) pair3.second).get();
+                    n8d n8dVar = new n8d();
+                    n8dVar.id = new ArrayList<>();
+                    n8dVar.peer = wp7Var.n1(j2);
+                    n8dVar.id.addAll(hashSet3);
+                    n8dVar.push = z;
+                    wp7Var.getConnectionsManager().sendRequest(n8dVar, null);
                 }
                 break;
-            case 6:
-                kq7Var.q2 = false;
-                SharedPreferences.Editor edit4 = kq7Var.c4.edit();
-                edit4.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit4.commit();
-                kq7Var.getUserConfig().X = true;
-                kq7Var.getUserConfig().u(false);
-                break;
-            case 7:
-                kq7Var.P0 = false;
-                ArrayList arrayList3 = kq7Var.R0;
-                arrayList3.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList3.addAll(((Vector) tLObject).objects);
-                }
-                kq7Var.getNotificationCenter().k(e38.T2, new Object[0]);
+            case 28:
+                wp7Var.getNotificationCenter().k(2, 4);
                 break;
             default:
-                kq7Var.f4((TLRPC.Updates) tLObject, false);
+                wp7Var.x2 = 0L;
+                wp7Var.B2 = null;
+                wp7Var.r2 = wp7Var.getConnectionsManager().getCurrentTime() + 3600;
+                wp7.g1().edit().putLong("proxy_dialog", wp7Var.x2).remove("proxyDialogAddress").putInt("nextPromoInfoCheckTime", wp7Var.r2).commit();
                 break;
         }
     }

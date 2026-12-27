@@ -2,10 +2,10 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cv0 extends vh7 {
-    public r7c C3;
+public final class cv0 extends hh7 {
+    public j6c C3;
     public final /* synthetic */ boolean D3;
     public final /* synthetic */ TLRPC.BotInlineResult E3;
 
@@ -16,26 +16,26 @@ public final class cv0 extends vh7 {
         this.E3 = botInlineResult;
     }
 
-    @Override // vh7
-    public final r7c H0() {
+    @Override // hh7
+    public final j6c H0() {
         if (!this.D3) {
             return super.H0();
         }
-        r7c r7cVar = this.C3;
-        if (r7cVar != null) {
-            return r7cVar;
+        j6c j6cVar = this.C3;
+        if (j6cVar != null) {
+            return j6cVar;
         }
-        r7c n = v7f.n(v7f.w(this.K1, this.E3));
+        j6c n = g6f.n(g6f.w(this.K1, this.E3));
         this.C3 = n;
         return n;
     }
 
-    @Override // vh7
+    @Override // hh7
     public final boolean Z3() {
         return false;
     }
 
-    @Override // vh7
+    @Override // hh7
     public final boolean a4() {
         return false;
     }

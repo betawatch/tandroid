@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lj3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rj3 b;
-    public final /* synthetic */ InterruptedException c;
+import java.util.concurrent.CountDownLatch;
 
-    public /* synthetic */ lj3(rj3 rj3Var, InterruptedException interruptedException, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lj3 implements pie {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ lj3(Object obj, byte b) {
         this.a = b;
-        this.b = rj3Var;
-        this.c = interruptedException;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
+    @Override // pie
     public final void run() {
         byte b = this.a;
-        InterruptedException interruptedException = this.c;
-        rj3 rj3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                rj3Var.h.c(ake.a(interruptedException, -9223372036854775807L));
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                s4e s4eVar = ((umd) obj).d;
+                s4eVar.getClass();
+                s4eVar.u();
+                ie3.c();
+                break;
+            case 2:
+                ((s4e) obj).C();
                 break;
             default:
-                rj3Var.h.c(new ake(interruptedException));
+                ((jv2) obj).e();
                 break;
         }
     }

@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ghg implements t68 {
-    public static final ghg a = new ghg();
-
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+public final class ghg extends rhg {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ghg(String str, String str2) {
+        super(new ugg(str, r3), (Character) '=');
+        char[] charArray = str2.toCharArray();
+        if (charArray.length == 64) {
+            return;
+        }
+        le8.d();
+        throw null;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // rhg
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        sbh.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            ugg uggVar = this.a;
+            char[] cArr = uggVar.b;
+            char[] cArr2 = uggVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
         }
-        throw null;
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

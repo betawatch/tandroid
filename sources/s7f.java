@@ -1,33 +1,18 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Build;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class s7f {
-    public final ArrayList a = new ArrayList();
+    public r7f a;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
-                }
-                this.a.remove(i3);
-            }
+    public s7f(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new q7f(ii3.b(i, interpolator, j));
+        } else {
+            this.a = new o7f(i, interpolator, j);
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
     }
 }

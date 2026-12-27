@@ -1,107 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class jxe extends FrameLayout implements hrd {
-    public final krd a;
-    public final w0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final go f;
-    public final Paint h;
+public final /* synthetic */ class jxe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ tg5 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ xfe f;
 
-    public jxe(Context context, CharSequence[] charSequenceArr, gue gueVar, krd krdVar) {
-        super(context);
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = krdVar;
-        w0 w0Var = new w0(this, context, krdVar);
-        this.b = w0Var;
-        this.f = new go(new ixe(this, (byte) 0), 420L, d93.h);
-        w0Var.setOrientation(0);
-        w0Var.setPadding(an.M(3.0f), an.M(3.0f), an.M(3.0f), an.M(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        int i = 0;
-        while (i < charSequenceArr.length) {
-            TextView textView = new TextView(context);
-            textView.setPadding(an.M(12.0f), an.M(6.0f), an.M(12.0f), an.M(6.0f));
-            textView.setTypeface(an.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i]);
-            textView.setOnClickListener(new vf((Object) this, (Object) gueVar, i, (byte) 21));
-            m6h.a(textView);
-            this.b.addView(textView, tzg.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
-            this.c[i] = textView;
-            i++;
+    public /* synthetic */ jxe(WalletEngine2 walletEngine2, byte[] bArr, tg5 tg5Var, String str, xfe xfeVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = tg5Var;
+        this.e = str;
+        this.f = xfeVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xfe xfeVar = this.f;
+        String str = this.e;
+        tg5 tg5Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$signMessage$14(bArr, tg5Var, str, xfeVar);
+                break;
+            default:
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, tg5Var, str, xfeVar);
+                break;
         }
-        addView(this.b, tzg.e(-2, -2, 17));
-        updateColors();
-    }
-
-    public final void a() {
-        int i = 0;
-        float f = this.f.f(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i >= textViewArr.length) {
-                this.b.invalidate();
-                return;
-            }
-            float l = Utilities.l(1.0f - Math.abs(f - i));
-            TextView textView = textViewArr[i];
-            int i2 = ord.t6;
-            krd krdVar = this.a;
-            textView.setTextColor(gr2.f(l, ord.u0(i2, krdVar), ord.u0(ord.xi, krdVar)));
-            i++;
-        }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.t6));
-        hashSet.add(Integer.valueOf(ord.xi));
-        hashSet.add(Integer.valueOf(ord.X5));
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        w0 w0Var;
-        if (this.e && view == (w0Var = this.b)) {
-            float O = an.O(1.67f);
-            float O2 = an.O(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(O, 0.0f, O2, 520093696);
-            paint.setColor(ord.u0(ord.X5, this.a));
-            RectF rectF = an.P;
-            rectF.set(w0Var.getX(), w0Var.getY(), w0Var.getX() + w0Var.getWidth(), w0Var.getY() + w0Var.getHeight());
-            canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), paint);
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
-            return;
-        }
-        this.d = i;
-        a();
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        a();
-        this.b.setBackground(this.e ? null : ord.Z(an.M(18.0f), ord.u0(ord.X5, this.a)));
     }
 }

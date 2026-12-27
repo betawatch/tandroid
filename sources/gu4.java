@@ -1,30 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class gu4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mu4 b;
+public final class gu4 implements ez3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ e83 b;
 
-    public /* synthetic */ gu4(mu4 mu4Var, byte b) {
-        this.a = b;
-        this.b = mu4Var;
+    public gu4(e83 e83Var, ArrayList arrayList) {
+        this.b = e83Var;
+        this.a = arrayList;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mu4 mu4Var = this.b;
-        switch (b) {
-            case 0:
-                mu4Var.a.c(false, true);
-                break;
-            default:
-                mu4Var.z = null;
-                break;
+    @Override // ez3
+    public final void a(a8b a8bVar, boolean z, float f, float f2) {
+        ArrayList arrayList = a8bVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(a8bVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

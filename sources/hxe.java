@@ -1,60 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class hxe extends FrameLayout implements hrd {
-    public final krd a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hxe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ xfe c;
+    public final /* synthetic */ bjd d;
+    public final /* synthetic */ String e;
 
-    public hxe(Context context, krd krdVar) {
-        super(context);
-        this.a = krdVar;
-        setPadding(an.M(36.0f), an.M(8.0f), an.M(36.0f), an.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, tzg.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        sw2.t(textView, 1, 14.0f);
-        TextView l = de9.l(linearLayout, textView, tzg.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, tzg.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    public /* synthetic */ hxe(WalletEngine2 walletEngine2, xfe xfeVar, bjd bjdVar, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = xfeVar;
+        this.d = bjdVar;
+        this.e = str;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.t6));
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        int i = ord.A6;
-        krd krdVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(ord.u0(i, krdVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(ord.u0(i, krdVar));
-        this.d.setTextColor(ord.u0(ord.t6, krdVar));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        bjd bjdVar = this.d;
+        xfe xfeVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$prepareTonConnectTransfer$4(xfeVar, bjdVar, str);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(xfeVar, bjdVar, str);
+                break;
+            default:
+                walletEngine2.lambda$prepareSendNFT$28(xfeVar, bjdVar, str);
+                break;
+        }
     }
 }

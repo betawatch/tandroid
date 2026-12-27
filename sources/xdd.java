@@ -1,31 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class xdd extends TLMethod {
-    public ArrayList<t4c> stargift = new ArrayList<>();
+    public TL_stars.StarsAmount resell_amount;
+    public m3c stargift;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stars.TL_payments_savedStarGifts.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getSavedStarGift";
+        return "payments.updateStarGiftPrice";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1269456634);
-        Vector.serialize(outputSerializedData, this.stargift);
+        outputSerializedData.writeInt32(-306287413);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.resell_amount.serializeToStream(outputSerializedData);
     }
 }

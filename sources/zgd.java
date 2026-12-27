@@ -1,45 +1,40 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class zgd extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    public int flags;
-    public boolean start;
-    public String title;
-    public boolean video;
-    public boolean video_portrait;
+    public long hash;
+    public TLRPC.InputPeer peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        noc nocVar;
+        if (i != -1013417414) {
+            nocVar = i != 1448008427 ? null : new poc();
+        } else {
+            ooc oocVar = new ooc();
+            oocVar.albums = new ArrayList<>();
+            nocVar = oocVar;
+        }
+        return (noc) TLObject.TLdeserialize("stories.Albums", nocVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.toggleGroupCallRecord";
+        return "stories.getAlbums";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-248985848);
-        int flag = TLObject.setFlag(this.flags, 1, this.start);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.title != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.call.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.video_portrait);
-        }
+        outputSerializedData.writeInt32(632548039);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

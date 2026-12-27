@@ -6,12 +6,12 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class cxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String file_name;
-    public String url;
+    public String address;
+    public TLRPC.InputChannel channel;
+    public TLRPC.InputGeoPoint geo_point;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -20,14 +20,14 @@ public final class cxc extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "bots.checkDownloadFileParams";
+        return "channels.editLocation";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1342666121);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(1491484525);
+        this.channel.serializeToStream(outputSerializedData);
+        this.geo_point.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.address);
     }
 }

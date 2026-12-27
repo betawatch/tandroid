@@ -1,40 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class heg {
-    public static final /* synthetic */ int[] a;
+public final class heg {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+    public heg(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

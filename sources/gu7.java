@@ -1,47 +1,47 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class gu7 implements Closeable, eg6 {
-    public static final j5 e = new j5("MobileVisionBase", "");
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final wv6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class gu7 extends du7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public gu7(wv6 wv6Var, Executor executor) {
-        this.b = wv6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) wv6Var.b).incrementAndGet();
-        wv6Var.a(executor, mnf.a, cancellationTokenSource.getToken()).addOnFailureListener(wph.f);
+    public gu7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @j88(vf6.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.t(this.d);
-        }
+    @Override // du7, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.g(this);
     }
 
-    public final synchronized Task d(p26 p26Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new cu7("This detector is already closed!", 14));
-        }
-        if (p26Var.b < 32 || p26Var.c < 32) {
-            return Tasks.forException(new cu7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new x2b(this, p26Var), this.c.getToken());
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        g9e g9eVar = new g9e(Executors.callable(runnable, null));
+        return new eu7(g9eVar, this.b.schedule(g9eVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        fu7 fu7Var = new fu7(runnable);
+        return new eu7(fu7Var, this.b.scheduleAtFixedRate(fu7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        fu7 fu7Var = new fu7(runnable);
+        return new eu7(fu7Var, this.b.scheduleWithFixedDelay(fu7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        g9e g9eVar = new g9e(callable);
+        return new eu7(g9eVar, this.b.schedule(g9eVar, j, timeUnit));
     }
 }

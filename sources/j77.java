@@ -1,18 +1,42 @@
 // default package
 
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$ControllerCallback;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class j77 extends MediaRouter2$ControllerCallback {
-    public final /* synthetic */ o77 a;
+public final class j77 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public j77(o77 o77Var) {
-        this.a = o77Var;
+    public /* synthetic */ j77(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
-        this.a.r(routingController);
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                q77.o(i2 - ((int) ((i2 - i) * f)), view);
+                break;
+            default:
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = l87.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                break;
+        }
     }
 }

@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements xnd {
+public final class SignInTemplate implements omd {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final p3b mSignInMethod;
+    private final q2b mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements xnd {
         return this.mInstructions;
     }
 
-    public p3b getSignInMethod() {
-        p3b p3bVar = this.mSignInMethod;
-        Objects.requireNonNull(p3bVar);
-        return p3bVar;
+    public q2b getSignInMethod() {
+        q2b q2bVar = this.mSignInMethod;
+        Objects.requireNonNull(q2bVar);
+        return q2bVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements xnd {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(o3b o3bVar) {
+    public SignInTemplate(p2b p2bVar) {
         throw null;
     }
 }

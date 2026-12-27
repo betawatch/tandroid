@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class oy3 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+public final /* synthetic */ class oy3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py3 b;
 
-    public oy3(String str, int i, int i2, int i3, long j) {
-        this.a = str;
-        this.c = i;
-        this.b = i2;
-        this.d = i3;
-        this.e = j;
+    public /* synthetic */ oy3(py3 py3Var, byte b) {
+        this.a = b;
+        this.b = py3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        py3 py3Var = this.b;
+        switch (b) {
+            case 0:
+                if (py3Var.O > 0) {
+                    py3Var.dualToggleShape();
+                    try {
+                        py3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                py3Var.focusToPoint((int) py3Var.M, (int) py3Var.N);
+                break;
+        }
     }
 }

@@ -1,33 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class o94 extends FrameLayout {
-    public int a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class o94 implements b23, Serializable {
+    public static final o94 a = new o94();
 
-    public o94(Context context) {
-        this(context, 8);
+    @Override // b23
+    public final z13 get(a23 a23Var) {
+        a23Var.getClass();
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public final int hashCode() {
+        return 0;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
+    @Override // b23
+    public final b23 minusKey(a23 a23Var) {
+        a23Var.getClass();
+        return this;
     }
 
-    public o94(Context context, int i) {
-        super(context);
-        this.a = i;
+    @Override // b23
+    public final b23 plus(b23 b23Var) {
+        b23Var.getClass();
+        return b23Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // b23
+    public final Object fold(Object obj, j15 j15Var) {
+        return obj;
     }
 }

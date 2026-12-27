@@ -1,31 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tc5 extends c4 {
-    public static final Parcelable.Creator<tc5> CREATOR = new oa7((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+public final class tc5 implements ru9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
 
-    public tc5(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    public tc5(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.b(parcel, 3, this.c);
-        g6h.s(parcel, r);
+    @Override // ru9
+    public final Status a() {
+        return this.a;
     }
 }

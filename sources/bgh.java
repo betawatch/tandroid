@@ -1,63 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bgh extends oqh {
-    private static final bgh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        bgh bghVar = new bgh();
-        zzb = bghVar;
-        oqh.e(bgh.class, bghVar);
-    }
-
-    public static zfh l() {
-        return (zfh) zzb.j();
-    }
-
-    public static /* synthetic */ void m(bgh bghVar, int i) {
-        bghVar.zzd |= 2;
-        bghVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(bgh bghVar, int i) {
-        bghVar.zzd |= 4;
-        bghVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(bgh bghVar, boolean z) {
-        bghVar.zzd |= 8;
-        bghVar.zzh = z;
-    }
-
-    public static /* synthetic */ void p(bgh bghVar, int i) {
-        bghVar.zze = i - 1;
-        bghVar.zzd |= 1;
-    }
-
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class bgh {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String n = cz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
+                    j = w50.j("<", n, " threw ", e.getClass().getName(), ">");
+                }
+            }
+            objArr[i2] = j;
+            i2++;
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", ju7.w, "zzf", "zzg", "zzh"});
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        if (i2 == 3) {
-            return new bgh();
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
         }
-        if (i2 == 4) {
-            return new zfh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

@@ -1,9 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class u5h {
-    public static boolean a(char c) {
-        return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f';
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class u5h implements f68 {
+    public static final u5h a = new u5h();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(3)), 4)), 5)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

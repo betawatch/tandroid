@@ -4,22 +4,22 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gd extends kce {
+public final class gd extends yae {
     public static final /* synthetic */ int b = 0;
 
     static {
-        kce.h(new gd());
+        yae.h(new gd());
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        ((hd) view).a((TL_agent.agentProvider) lceVar.H, null, false, lceVar.e, lceVar.A == 1, z);
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ((hd) view).a((TL_agent.agentProvider) zaeVar.H, null, false, zaeVar.e, zaeVar.A == 1, z);
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new hd(i, krdVar, context);
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new hd(i, bqdVar, context);
     }
 }

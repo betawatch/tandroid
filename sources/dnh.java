@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dnh extends oqh {
-    private static final dnh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    static {
-        dnh dnhVar = new dnh();
-        zzb = dnhVar;
-        oqh.e(dnh.class, dnhVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class dnh extends qmh implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public dnh(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", vqh.H, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new dnh();
-        }
-        if (i2 == 4) {
-            return new okh(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // qmh, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        hnh hnhVar = new hnh(Executors.callable(runnable, null));
+        return new smh(hnhVar, this.b.schedule(hnhVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        cnh cnhVar = new cnh(runnable);
+        return new smh(cnhVar, this.b.scheduleAtFixedRate(cnhVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        cnh cnhVar = new cnh(runnable);
+        return new smh(cnhVar, this.b.scheduleWithFixedDelay(cnhVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        hnh hnhVar = new hnh(callable);
+        return new smh(hnhVar, this.b.schedule(hnhVar, j, timeUnit));
     }
 }

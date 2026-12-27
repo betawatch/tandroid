@@ -6,20 +6,20 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class af extends Drawable implements hrd {
-    public final tj9 a;
+public final class af extends Drawable implements ypd {
+    public final ti9 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final krd e;
+    public final bqd e;
 
-    public af(tj9 tj9Var, int i, int i2, int i3, krd krdVar) {
-        this.a = tj9Var;
+    public af(ti9 ti9Var, int i, int i2, int i3, bqd bqdVar) {
+        this.a = ti9Var;
         this.c = i2;
         this.d = i3;
-        this.e = krdVar;
+        this.e = bqdVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -50,16 +50,16 @@ public final class af extends Drawable implements hrd {
         this.b.setColorFilter(colorFilter);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(ord.u0(i, this.e));
+            this.b.setColor(fqd.u0(i, this.e));
             invalidateSelf();
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

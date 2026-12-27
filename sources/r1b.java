@@ -1,21 +1,19 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class r1b {
-    public final int a;
-    public final int b;
-    public final q1b c;
-    public final /* synthetic */ s1b d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class r1b extends c4 {
+    public static final Parcelable.Creator<r1b> CREATOR = new kff((byte) 22);
+    public ArrayList a;
 
-    public r1b(s1b s1bVar, Context context, int i) {
-        this.d = s1bVar;
-        this.b = i;
-        int i2 = s1bVar.d2;
-        s1bVar.d2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new q1b(this, context, i);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.n(parcel, 1, this.a);
+        s4h.s(parcel, r);
     }
 }

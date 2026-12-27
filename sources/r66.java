@@ -1,31 +1,36 @@
 // default package
 
+import android.graphics.Path;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class r66 extends o8 {
-    public final /* synthetic */ ViewGroup p;
-    public final /* synthetic */ y66 q;
+public final /* synthetic */ class r66 implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r66(y66 y66Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.q = y66Var;
-        this.p = viewGroup;
+    public /* synthetic */ r66(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.p;
-        y66 y66Var = this.q;
-        y66Var.w(viewGroup);
-        Runnable runnable = y66Var.p;
-        if (runnable != null) {
-            runnable.run();
-            y66Var.p = null;
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((s66) view).b(f2, f, (Path) obj);
+                break;
+            default:
+                ((w0b) view).n(f2, f);
+                break;
         }
     }
 }

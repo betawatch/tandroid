@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class c0c {
-    public final float a;
-    public final float b;
-    public final float c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public c0c(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class c0c extends TLObject {
+    public TLRPC.TL_textWithEntities from;
+    public TLRPC.TL_textWithEntities to;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aiComposeToneExample";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.from = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.to = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-237623060);
+        this.from.serializeToStream(outputSerializedData);
+        this.to.serializeToStream(outputSerializedData);
     }
 }

@@ -1,62 +1,84 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bv1 extends UndoView {
-    public final /* synthetic */ byte n0 = 1;
-    public final /* synthetic */ Object o0;
+public final class bv1 extends FrameLayout {
+    public float a;
+    public float b;
+    public final /* synthetic */ qx1 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bv1(rx1 rx1Var, Activity activity, rx1 rx1Var2, krd krdVar) {
-        super(activity, rx1Var2, true, krdVar);
-        this.o0 = rx1Var;
+    public bv1(qx1 qx1Var, Activity activity) {
+        super(activity);
+        this.c = qx1Var;
+        setOnLongClickListener(new yu(this, (byte) 2));
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.n0) {
-            case 0:
-                ((rx1) this.o0).t6(characterStyle, false, null, null);
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        qx1 qx1Var = this.c;
+        if (view == qx1Var.S2) {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), an.M(48.0f));
+        }
+        j4b[] j4bVarArr = qx1Var.W2;
+        if (view != j4bVarArr[0] && view != j4bVarArr[1]) {
+            boolean drawChild = super.drawChild(canvas, view, j);
+            if (view == qx1Var.S2) {
+                canvas.restore();
+            }
+            return drawChild;
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth() - an.M(38.0f), getMeasuredHeight());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        qx1 qx1Var = this.c;
+        if (!qx1Var.T2) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            AnimatorSet[] animatorSetArr = qx1Var.a3;
+            if (i3 >= animatorSetArr.length) {
+                qx1Var.T2 = false;
+                return;
+            }
+            AnimatorSet animatorSet = animatorSetArr[i3];
+            if (animatorSet != null) {
+                animatorSet.start();
+            }
+            i3++;
         }
     }
 
-    @Override // org.telegram.ui.Components.UndoView, android.view.View
-    public final void invalidate() {
-        switch (this.n0) {
-            case 1:
-                super.invalidate();
-                ((kj5) this.o0).invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.a = motionEvent.getY();
+        int action = motionEvent.getAction();
+        qx1 qx1Var = this.c;
+        if (action == 1) {
+            qx1Var.finishPreviewFragment();
+        } else if (motionEvent.getAction() == 2) {
+            float f = this.b - this.a;
+            qx1Var.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.b = this.a;
+            }
         }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        int i2;
-        switch (this.n0) {
-            case 0:
-                yt1 yt1Var = ((rx1) this.o0).q2;
-                setAdditionalTranslationY((yt1Var == null || !(((i2 = yt1Var.a0) == 1 || i2 == 3) && yt1Var.W)) ? 0.0f : an.M(yt1Var.getStyleHeight()));
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bv1(kj5 kj5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.o0 = kj5Var;
+        return super.onTouchEvent(motionEvent);
     }
 }

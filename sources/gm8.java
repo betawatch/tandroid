@@ -1,13 +1,25 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class gm8 implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class gm8 extends c4 {
+    public static final Parcelable.Creator<gm8> CREATOR = new aa7((byte) 7);
+    public final PendingIntent a;
+
+    public gm8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 1, this.a, i);
+        s4h.s(parcel, r);
     }
 }

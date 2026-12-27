@@ -1,57 +1,41 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nkf extends tjf {
-    public final transient hjf r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class nkf extends c4 {
+    public static final Parcelable.Creator<nkf> CREATOR = new vjf(6);
+    public final yjf a;
+    public final yjf b;
 
-    public nkf(hjf hjfVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = hjfVar;
-        this.s = objArr;
-        this.w = i;
+    public nkf(yjf yjfVar, yjf yjfVar2) {
+        this.a = yjfVar;
+        this.b = yjfVar2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        tif tifVar = this.n;
-        if (tifVar == null) {
-            tifVar = new jkf(this);
-            this.n = tifVar;
+        if (!(obj instanceof nkf)) {
+            return false;
         }
-        return tifVar.listIterator(0);
+        nkf nkfVar = (nkf) obj;
+        return og1.d(this.a, nkfVar.a) && og1.d(this.b, nkfVar.b);
     }
 
-    @Override // kbf
-    public final int p(Object[] objArr) {
-        tif tifVar = this.n;
-        if (tifVar == null) {
-            tifVar = new jkf(this);
-            this.n = tifVar;
-        }
-        return tifVar.p(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 2, this.a, i);
+        s4h.k(parcel, 3, this.b, i);
+        s4h.s(parcel, r);
     }
 }

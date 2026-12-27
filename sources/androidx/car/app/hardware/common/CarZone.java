@@ -2,7 +2,7 @@ package androidx.car.app.hardware.common;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class CarZone {
     public static final int CAR_ZONE_COLUMN_ALL = 16;
@@ -11,7 +11,7 @@ public final class CarZone {
     public static final int CAR_ZONE_COLUMN_LEFT = 32;
     public static final int CAR_ZONE_COLUMN_PASSENGER = 96;
     public static final int CAR_ZONE_COLUMN_RIGHT = 64;
-    public static final CarZone CAR_ZONE_GLOBAL = new CarZone(new xf1());
+    public static final CarZone CAR_ZONE_GLOBAL = new CarZone(new wf1());
     public static final int CAR_ZONE_ROW_ALL = 0;
     public static final int CAR_ZONE_ROW_EXCLUDE_FIRST = 4;
     public static final int CAR_ZONE_ROW_FIRST = 1;
@@ -20,8 +20,8 @@ public final class CarZone {
     private final int mColumn;
     private final int mRow;
 
-    public CarZone(xf1 xf1Var) {
-        xf1Var.getClass();
+    public CarZone(wf1 wf1Var) {
+        wf1Var.getClass();
         this.mRow = 0;
         this.mColumn = 16;
     }

@@ -4,9 +4,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi0 implements ihe {
+public final /* synthetic */ class pi0 implements wfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class pi0 implements ihe {
         this.b = obj;
     }
 
-    @Override // ihe
+    @Override // wfe
     public final Object run() {
         byte b = this.a;
         Object obj = this.b;
@@ -23,19 +23,19 @@ public final /* synthetic */ class pi0 implements ihe {
             case 0:
                 return ((e) obj).getSimpleMenuOverlay();
             case 1:
-                return ((t42) obj).n0();
+                return ((s42) obj).n0();
             case 2:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).x());
             case 3:
-                return ((d06) obj).getCloseIntoObject();
+                return ((b06) obj).getCloseIntoObject();
             case 4:
-                return Boolean.valueOf(((o04) obj).x());
+                return Boolean.valueOf(((n04) obj).x());
             case 5:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             case 6:
-                return ((y8a) obj).N;
+                return ((z7a) obj).N;
             default:
-                return ((pxe) obj).Q0();
+                return ((bwe) obj).Q0();
         }
     }
 }

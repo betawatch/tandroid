@@ -1,49 +1,30 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class e9b {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class e9b extends kce {
+    public final /* synthetic */ j9b T;
 
-    static {
-        String str = ghe.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e9b(j9b j9bVar, pn9 pn9Var, Context context, int i, hy8 hy8Var, bqd bqdVar) {
+        super(pn9Var, context, i, 0, true, hy8Var, bqdVar);
+        this.T = j9bVar;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                rmf.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    @Override // kce, un9
+    public final void t(qo9 qo9Var, int i) {
+        super.t(qo9Var, i);
+        View view = qo9Var.a;
+        if (view instanceof h9b) {
+            h9b h9bVar = (h9b) view;
+            f9b f9bVar = h9bVar.w;
+            boolean W0 = this.T.W0(f9bVar);
+            h9bVar.c.f(W0, false);
+            h9bVar.r.a(W0, false);
+            h9bVar.setOnClickListener(new o59(this, f9bVar, (byte) 19));
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

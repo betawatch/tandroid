@@ -6,9 +6,9 @@ import android.graphics.Point;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ie implements qhe {
+public final /* synthetic */ class ie implements ege {
     public final /* synthetic */ byte a;
     public final /* synthetic */ df b;
 
@@ -17,7 +17,7 @@ public final /* synthetic */ class ie implements qhe {
         this.b = dfVar;
     }
 
-    @Override // qhe
+    @Override // ege
     public final void a(Object obj) {
         byte b = this.a;
         df dfVar = this.b;
@@ -25,16 +25,16 @@ public final /* synthetic */ class ie implements qhe {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
                 if (bitmap != null) {
-                    ab5 ab5Var = new ab5();
-                    dfVar.F0 = ab5Var;
-                    ab5Var.b(bitmap);
+                    za5 za5Var = new za5();
+                    dfVar.F0 = za5Var;
+                    za5Var.b(bitmap);
                     Matrix matrix = new Matrix();
                     Point point = an.q;
                     matrix.setScale(point.x / bitmap.getWidth(), ((point.y + an.m) + an.n) / bitmap.getHeight());
                     dfVar.F0.c(matrix);
                     dfVar.G0.set(matrix);
-                    ab5 ab5Var2 = dfVar.F0;
-                    go0 go0Var = new go0(ab5Var2, ab5Var2, ab5Var2);
+                    za5 za5Var2 = dfVar.F0;
+                    go0 go0Var = new go0(za5Var2, za5Var2, za5Var2);
                     qe qeVar = dfVar.b1;
                     jo0 jo0Var = new jo0(dfVar.S0);
                     jo0Var.e = new je(dfVar);
@@ -48,7 +48,7 @@ public final /* synthetic */ class ie implements qhe {
                 break;
             case 1:
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                an.h3(new dt6((Object) dfVar, obj, (byte) 16));
+                an.h3(new bt6((Object) dfVar, obj, (byte) 15));
                 break;
             default:
                 String str = (String) obj;
@@ -56,7 +56,7 @@ public final /* synthetic */ class ie implements qhe {
                     dfVar.r(300L);
                     break;
                 } else {
-                    tge.j(tge.k(), str);
+                    gfe.j(gfe.k(), str);
                     break;
                 }
         }

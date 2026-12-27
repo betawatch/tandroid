@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface ske {
-    void a(long j);
+public final class ske extends jr2 {
+    public final /* synthetic */ tke H;
 
-    void c(ake akeVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ske(tke tkeVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = tkeVar;
+    }
 
-    void i(int i, int i2);
-
-    void j(long j, boolean z);
-
-    void l(float f);
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        tke tkeVar = this.H;
+        boolean z = tkeVar.n;
+        float f = tkeVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
+        }
+    }
 }

@@ -1,44 +1,27 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class m7e extends fp9 {
-    public final /* synthetic */ a8e a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class m7e implements xb6, wb6 {
+    public final /* synthetic */ z7e a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ x7e c;
 
-    public m7e(a8e a8eVar) {
-        this.a = a8eVar;
+    public /* synthetic */ m7e(z7e z7eVar, TL_stories.StoryItem storyItem, x7e x7eVar) {
+        this.a = z7eVar;
+        this.b = storyItem;
+        this.c = x7eVar;
     }
 
-    @Override // fp9
-    public final void a(RecyclerView recyclerView, int i) {
-        a8e a8eVar = this.a;
-        l7e l7eVar = a8eVar.F1;
-        if (i == 0) {
-            a8eVar.E1 = false;
-        } else if (i != 2) {
-            return;
-        }
-        if (a8eVar.C0(false) <= 0.0f || a8eVar.C0(false) >= an.M(96.0f) || !l7eVar.canScrollVertically(1) || !a8eVar.F0()) {
-            return;
-        }
-        a8eVar.E1 = true;
-        l7eVar.C0(0, (int) a8eVar.C0(false), null);
+    @Override // xb6
+    public final void a(String str) {
+        an.h3(new nab((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 19));
     }
 
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a8e a8eVar = this.a;
-        a8eVar.b.invalidate();
-        boolean canScrollVertically = a8eVar.F1.canScrollVertically(1);
-        View view = a8eVar.J1;
-        Boolean bool = a8eVar.P1;
-        if (bool == null || bool.booleanValue() != canScrollVertically) {
-            a8eVar.P1 = Boolean.valueOf(canScrollVertically);
-            view.animate().cancel();
-            g19.u(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), d93.h, 320L);
-        }
+    @Override // wb6
+    public final void n(Exception exc) {
+        an.h3(new znb(this.a, this.b, this.c, (byte) 20));
     }
 }

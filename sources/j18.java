@@ -1,48 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j18 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m18 b;
-    public final /* synthetic */ ica c;
-    public final /* synthetic */ String d;
+public final /* synthetic */ class j18 implements xb6, wb6 {
+    public final /* synthetic */ bx0 a;
 
-    public /* synthetic */ j18(m18 m18Var, ica icaVar, String str, byte b) {
-        this.a = b;
-        this.b = m18Var;
-        this.c = icaVar;
-        this.d = str;
+    public /* synthetic */ j18(bx0 bx0Var) {
+        this.a = bx0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ica icaVar = this.c;
-        m18 m18Var = this.b;
-        switch (b) {
-            case 0:
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(m18Var.a).i(qo6.M0(2131742645, null)).j();
-                break;
-            case 1:
-                m18Var.getClass();
-                icaVar.dismiss();
-                an.g("@".concat(str));
-                x51.b0(m18Var.a).i(qo6.M0(2131743114, null)).j();
-                break;
-            case 2:
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(m18Var.a).i(qo6.M0(2131752496, null)).j();
-                break;
-            default:
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(m18Var.a).i(qo6.M0(2131745899, null)).j();
-                break;
-        }
+    @Override // xb6
+    public final void a(String str) {
+        an.h3(new qq7(this.a, str, (byte) 29));
+    }
+
+    @Override // wb6
+    public final void n(Exception exc) {
+        an.h3(new o47(this.a, (byte) 29));
     }
 }

@@ -1,66 +1,53 @@
 // default package
 
-import android.view.ViewConfiguration;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class b68 implements Runnable {
-    public byte a;
-    public byte b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class b68 {
+    public final Object a;
+    public int b;
     public final /* synthetic */ c68 c;
 
-    public b68(c68 c68Var) {
+    public b68(c68 c68Var, int i) {
         this.c = c68Var;
+        this.a = c68Var.a[i];
+        this.b = i;
     }
 
-    public final void a() {
-        this.b = (byte) 0;
-        this.a = (byte) 0;
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
         c68 c68Var = this.c;
-        c68Var.removeCallbacks(this);
-        if (c68Var.s0) {
-            c68Var.s0 = false;
-            c68Var.invalidate(0, c68Var.r0, c68Var.getRight(), c68Var.getBottom());
+        if (i == -1 || i >= c68Var.c || !l1h.a(obj, c68Var.a[i])) {
+            this.b = c68Var.c(obj);
         }
-        c68Var.t0 = false;
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return c68Var.b[i2];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.b;
-        c68 c68Var = this.c;
-        if (b == 1) {
-            byte b2 = this.a;
-            if (b2 == 1) {
-                c68Var.s0 = true;
-                c68Var.invalidate(0, c68Var.r0, c68Var.getRight(), c68Var.getBottom());
-                return;
-            } else {
-                if (b2 != 2) {
-                    return;
-                }
-                c68Var.t0 = true;
-                c68Var.invalidate(0, 0, c68Var.getRight(), c68Var.q0);
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof b68) {
+            b68 b68Var = (b68) obj;
+            if (a() == b68Var.a() && l1h.a(this.a, b68Var.a)) {
+                return true;
             }
         }
-        if (b == 2) {
-            byte b3 = this.a;
-            if (b3 == 1) {
-                if (!c68Var.s0) {
-                    c68Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                c68Var.s0 = !c68Var.s0;
-                c68Var.invalidate(0, c68Var.r0, c68Var.getRight(), c68Var.getBottom());
-                return;
-            }
-            if (b3 == 2) {
-                if (!c68Var.t0) {
-                    c68Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                c68Var.t0 = !c68Var.t0;
-                c68Var.invalidate(0, 0, c68Var.getRight(), c68Var.q0);
-            }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        return (obj == null ? 0 : obj.hashCode()) ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
         }
+        return valueOf + " x " + a;
     }
 }

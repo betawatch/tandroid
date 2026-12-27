@@ -1,82 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class nqa implements maa {
-    public final maa a;
-    public final int b;
-    public long c;
-    public final /* synthetic */ oqa d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class nqa implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ uqa b;
 
-    public nqa(oqa oqaVar, maa maaVar, int i) {
-        this.d = oqaVar;
-        this.a = maaVar;
-        this.b = i;
+    public nqa(uqa uqaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = uqaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // maa
-    public final Surface a() {
-        return this.a.a();
-    }
-
-    @Override // maa
-    public final te3 b() {
-        return this.a.b();
-    }
-
-    @Override // maa
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // maa
-    public final int e(Bitmap bitmap, by2 by2Var) {
-        return this.a.e(bitmap, by2Var.a());
-    }
-
-    @Override // maa
-    public final void f() {
-        oqa oqaVar = this.d;
-        AtomicInteger atomicInteger = oqaVar.k;
-        atomicInteger.decrementAndGet();
-        if (oqaVar.j()) {
-            this.a.f();
-        } else if (atomicInteger.get() == 0) {
-            oqaVar.f.f(new yja(this, (byte) 11));
-        }
-    }
-
-    @Override // maa
-    public final boolean g() {
-        maa maaVar = this.a;
-        te3 b = maaVar.b();
-        b.getClass();
-        if (b.isEndOfStream()) {
-            oqa oqaVar = this.d;
-            oqaVar.k.decrementAndGet();
-            if (!oqaVar.j()) {
-                if (this.b == 1 && oqaVar.p) {
-                    i4h.q(maaVar.g());
-                } else {
-                    b.clear();
-                    b.e = 0L;
-                }
-                if (oqaVar.k.get() == 0) {
-                    oqaVar.f.f(new yja(this, (byte) 11));
-                }
-                return true;
-            }
-        }
-        i4h.q(maaVar.g());
-        return true;
-    }
-
-    @Override // maa
-    public final boolean h(long j) {
-        return this.a.h(j);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.z0(this.a.country);
     }
 }

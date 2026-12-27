@@ -1,50 +1,57 @@
 // default package
 
-import android.animation.Animator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jm2 implements Animator.AnimatorListener {
-    public final /* synthetic */ km2 a;
-    public final /* synthetic */ mm2 b;
+public final class jm2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
 
-    public jm2(mm2 mm2Var, km2 km2Var) {
-        this.b = mm2Var;
-        this.a = km2Var;
+    public jm2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = q28.d4;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-        mm2 mm2Var = this.b;
-        km2 km2Var = this.a;
-        mm2Var.a(1.0f, km2Var, true);
-        km2Var.k = km2Var.e;
-        km2Var.l = km2Var.f;
-        km2Var.m = km2Var.g;
-        km2Var.a((km2Var.j + 1) % km2Var.i.length);
-        if (!mm2Var.f) {
-            mm2Var.e += 1.0f;
-            return;
-        }
-        mm2Var.f = false;
-        animator.cancel();
-        animator.setDuration(1332L);
-        animator.start();
-        if (km2Var.n) {
-            km2Var.n = false;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
     }
 }

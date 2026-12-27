@@ -5,15 +5,15 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class az {
-    public static TLRPC.Document a(r7c r7cVar, long j) {
-        if (r7cVar == null) {
+    public static TLRPC.Document a(j6c j6cVar, long j) {
+        if (j6cVar == null) {
             return null;
         }
-        for (int i = 0; i < r7cVar.documents.size(); i++) {
-            TLRPC.Document document = r7cVar.documents.get(i);
+        for (int i = 0; i < j6cVar.documents.size(); i++) {
+            TLRPC.Document document = j6cVar.documents.get(i);
             if (document.id == j) {
                 return document;
             }
@@ -38,18 +38,18 @@ public abstract class az {
     }
 
     public static File c(TLObject tLObject) {
-        hk4.I(mfe.w0);
-        File M = hk4.M(tLObject, null, false, true);
+        gk4.I(aee.w0);
+        File M = gk4.M(tLObject, null, false, true);
         if (M != null && M.exists()) {
             return M;
         }
-        File M2 = hk4.M(tLObject, null, true, true);
+        File M2 = gk4.M(tLObject, null, true, true);
         return (M2 == null || !M2.exists()) ? M != null ? M : M2 : M2;
     }
 
     public static TLRPC.Photo d(long j, TLObject tLObject) {
-        if (tLObject instanceof r7c) {
-            return e((r7c) tLObject, j);
+        if (tLObject instanceof j6c) {
+            return e((j6c) tLObject, j);
         }
         if (!(tLObject instanceof TL_iv.Page)) {
             if (tLObject instanceof TLRPC.WebPage) {
@@ -67,12 +67,12 @@ public abstract class az {
         return null;
     }
 
-    public static TLRPC.Photo e(r7c r7cVar, long j) {
-        if (r7cVar == null) {
+    public static TLRPC.Photo e(j6c j6cVar, long j) {
+        if (j6cVar == null) {
             return null;
         }
-        for (int i = 0; i < r7cVar.photos.size(); i++) {
-            TLRPC.Photo photo = r7cVar.photos.get(i);
+        for (int i = 0; i < j6cVar.photos.size(); i++) {
+            TLRPC.Photo photo = j6cVar.photos.get(i);
             if (photo.id == j) {
                 return photo;
             }
@@ -101,6 +101,6 @@ public abstract class az {
         if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (b = b(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
             return false;
         }
-        return vh7.W4(b);
+        return hh7.W4(b);
     }
 }

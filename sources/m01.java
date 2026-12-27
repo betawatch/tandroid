@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class m01 {
     private final Path A;
@@ -33,7 +33,7 @@ public final class m01 {
     public final Paint i;
     public final Paint j;
     public int k;
-    public final e4a l;
+    public final f3a l;
     public int m;
     public final int n;
     public boolean o;
@@ -42,8 +42,8 @@ public final class m01 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final eod u;
-    public eod v;
+    public final vmd u;
+    public vmd v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class m01 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        e4a d0 = ord.d0(822083583, 1, -1);
+        f3a d0 = fqd.d0(822083583, 1, -1);
         this.l = d0;
         this.t = -1;
         this.x = new float[8];
@@ -70,13 +70,13 @@ public final class m01 {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        d93 d93Var = d93.h;
-        this.e = new go(320L, view, d93Var);
-        this.f = new go(320L, view, d93Var);
+        c93 c93Var = c93.h;
+        this.e = new go(320L, view, c93Var);
+        this.f = new go(320L, view, c93Var);
         this.r = o01Var.F;
         String b = o01Var.b();
         textPaint = p01.getTextPaint();
-        this.u = new eod(p24.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, an.o());
+        this.u = new vmd(o24.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, an.o());
         int i = o01Var.q;
         this.n = i;
         this.p = an.B(i) < 0.721f;
@@ -105,12 +105,12 @@ public final class m01 {
     public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
         int i;
         float f4;
-        int f5 = gr2.f(this.w, this.m, this.n);
+        int f5 = fr2.f(this.w, this.m, this.n);
         Paint paint = this.g;
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(an.M(2.33f), 0.0f, an.M(1.0f), ord.q1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(an.M(2.33f), 0.0f, an.M(1.0f), fqd.q1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -131,7 +131,7 @@ public final class m01 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int q1 = ord.q1(0.07f * f2 * this.w, an.B(f5) > 0.721f ? -16777216 : -1);
+            int q1 = fqd.q1(0.07f * f2 * this.w, an.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(q1);
             float f8 = rectF.left;
@@ -142,24 +142,24 @@ public final class m01 {
             canvas.restore();
         }
         float V12 = an.V1(this.o ? 1.0f : 0.0f, this.p ? 1.0f : 0.0f, this.w);
-        int f10 = gr2.f(V12, i, -1);
+        int f10 = fr2.f(V12, i, -1);
         Paint paint3 = this.i;
         paint3.setColor(f10);
         paint3.setStrokeWidth(an.M(2.0f));
         canvas.save();
         canvas.translate(rectF.left, rectF.centerY());
-        int f11 = gr2.f(V12, 553648127, 553648127);
+        int f11 = fr2.f(V12, 553648127, 553648127);
         int M = an.M(25.0f) + (-an.M(25.0f));
         int i3 = -an.M(25.0f);
         int M2 = an.M(25.0f) + an.M(25.0f);
         int M3 = an.M(25.0f);
-        e4a e4aVar = this.l;
-        e4aVar.setBounds(M, i3, M2, M3);
+        f3a f3aVar = this.l;
+        f3aVar.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            ord.G1(e4aVar, f11, false);
+            fqd.G1(f3aVar, f11, false);
         }
-        e4aVar.draw(canvas);
+        f3aVar.draw(canvas);
         canvas.restore();
         canvas.save();
         canvas.translate(rectF.left + an.M(18.0f), rectF.centerY() - an.M(6.0f));
@@ -204,23 +204,23 @@ public final class m01 {
                 i2 = intrinsicHeight - an.M(2.0f);
             }
         }
-        eod eodVar = this.v;
-        if (eodVar != null) {
-            eodVar.p = (int) ((rectF.width() - an.M(100.0f)) - r6);
+        vmd vmdVar = this.v;
+        if (vmdVar != null) {
+            vmdVar.p = (int) ((rectF.width() - an.M(100.0f)) - r6);
             f4 = 1.0f;
-            eodVar.c(rectF.left + an.M(60.0f) + i2, rectF.centerY(), kl4.h(1.0f, this.w, f2, f3), f10, canvas);
+            vmdVar.c(rectF.left + an.M(60.0f) + i2, rectF.centerY(), jl4.h(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - an.M(100.0f);
-        eod eodVar2 = this.u;
-        eodVar2.p = (int) (width2 - r6);
+        vmd vmdVar2 = this.u;
+        vmdVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + an.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        eodVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        vmdVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

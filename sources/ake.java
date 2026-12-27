@@ -1,21 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.SurfaceTexture;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ake extends Exception {
-    public ake(Throwable th, long j) {
-        super(j == -9223372036854775807L ? " @UNSET" : qz6.m(j, " @"), th);
-    }
+public interface ake {
+    void onError(cke ckeVar, Exception exc);
 
-    public static ake a(Exception exc, long j) {
-        return exc instanceof ake ? (ake) exc : new ake(exc, j);
-    }
+    void onRenderedFirstFrame();
 
-    public ake(String str) {
-        super(str.concat(" @UNSET"));
-    }
+    void onRenderedFirstFrame(nl nlVar);
 
-    public ake(Throwable th) {
-        this(th, -9223372036854775807L);
-    }
+    void onSeekFinished(nl nlVar);
+
+    void onSeekStarted(nl nlVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

@@ -1,207 +1,111 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s1a extends i1a {
-    public static Paint j0;
-    public final TL_iv.pageBlockMap c0;
-    public final ImageReceiver d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public boolean h0;
-    public Drawable i0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class s1a implements rod {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public s1a(m2a m2aVar, Rect rect, int i, TL_iv.pageBlockMap pageblockmap) {
-        super(m2aVar, rect, i);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d0 = imageReceiver;
-        this.c0 = pageblockmap;
-        imageReceiver.C1 = true;
-        int i2 = pageblockmap.w;
-        i2 = i2 <= 0 ? 100 : i2;
-        int i3 = pageblockmap.h;
-        int i4 = i3 > 0 ? i3 : 100;
-        int i5 = this.c;
-        int max = (int) ((i5 / Math.max(1, i2)) * i4);
-        Point point = an.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i5 = (int) ((max2 / Math.max(1, i4)) * i2);
-            max = max2;
-        }
-        this.e0 = i5;
-        this.f0 = max;
-        float f = i5;
-        float f2 = max;
-        imageReceiver.h0(0.0f, 0.0f, f, f2);
-        m2a m2aVar2 = this.a;
-        if (pageblockmap.geo == null) {
-            return;
-        }
-        int i6 = m2aVar2.a;
-        int i7 = kq7.w1(i6).k3;
-        this.g0 = i7;
-        float f3 = an.p;
-        int i8 = (int) (f / f3);
-        int i9 = (int) (f2 / f3);
-        int i10 = pageblockmap.zoom;
-        int i11 = i10 <= 0 ? 15 : i10;
-        TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-        if (i7 == 2) {
-            imageReceiver.c0(oz5.p(r4f.b(geoPoint, i8, i9, i11, Math.min(2, (int) Math.ceil(f3)))), null, null, null, m2aVar2.b, 0);
-        } else {
-            imageReceiver.d0(an.f0(i6, geoPoint.lat, geoPoint._long, i8, i9, true, i11, -1), null, null, null, 0L);
+    public /* synthetic */ s1a(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // rod
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((rod) obj).a();
         }
     }
 
-    @Override // i1a
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.f0 + rect.bottom;
+    @Override // rod
+    public final Rect c() {
+        byte b = this.a;
+        return null;
     }
 
-    @Override // i1a
-    public final int K() {
-        return L();
-    }
-
-    @Override // i1a
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.e0 + rect.right;
-    }
-
-    @Override // i1a
-    public final void U() {
-        View view = this.b0;
-        ImageReceiver imageReceiver = this.d0;
-        imageReceiver.o0(view);
-        imageReceiver.H();
-    }
-
-    @Override // i1a
-    public final void W() {
-        this.d0.J();
-    }
-
-    @Override // i1a
-    public final void X(Canvas canvas) {
-        Canvas canvas2;
-        View view;
-        Paint paint = j0;
-        if (paint == null) {
-            paint = new Paint(1);
-            j0 = paint;
-        }
-        int i = ord.af;
-        m2a m2aVar = this.a;
-        paint.setColor(ord.u0(i, m2aVar.D));
-        boolean R = R();
-        boolean C = m2aVar.C();
-        int i2 = 0;
-        int i3 = (R || C) ? 0 : m2aVar.S;
-        if (!R && !C) {
-            i2 = m2aVar.T;
-        }
-        ImageReceiver imageReceiver = this.d0;
-        int i4 = this.f0;
-        int i5 = this.e0;
-        if (C) {
-            RectF rectF = an.P;
-            rectF.set(0.0f, 0.0f, i5, i4);
-            canvas.drawRoundRect(rectF, an.M(12.0f), an.M(12.0f), j0);
-            imageReceiver.p0(an.M(12.0f));
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(-i3, 0.0f, i5 + i2, i4, j0);
-        }
-        Drawable drawable = ord.M4[m2aVar.D() ? 1 : 0];
-        if (drawable != null) {
-            int intrinsicWidth = drawable.getIntrinsicWidth();
-            int intrinsicHeight = drawable.getIntrinsicHeight();
-            int i6 = (i5 - intrinsicWidth) / 2;
-            int i7 = (i4 - intrinsicHeight) / 2;
-            drawable.setBounds(i6, i7, intrinsicWidth + i6, intrinsicHeight + i7);
-            drawable.draw(canvas2);
-        }
-        imageReceiver.h0(-i3, 0.0f, i3 + i5 + i2, i4);
-        imageReceiver.g(canvas2);
-        if (this.g0 == 2 && imageReceiver.D()) {
-            Drawable drawable2 = this.i0;
-            if (drawable2 == null && (view = this.b0) != null) {
-                drawable2 = view.getContext().getDrawable(R.drawable.map_pin).mutate();
-                this.i0 = drawable2;
-            }
-            if (drawable2 != null) {
-                int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight2 = (int) (this.i0.getIntrinsicHeight() * 0.8f);
-                int i8 = (i5 - intrinsicWidth2) / 2;
-                int i9 = (i4 / 2) - intrinsicHeight2;
-                this.i0.setAlpha((int) (imageReceiver.l1 * 255.0f));
-                this.i0.setBounds(i8, i9, intrinsicWidth2 + i8, intrinsicHeight2 + i9);
-                this.i0.draw(canvas2);
-            }
+    @Override // rod
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((rod) this.b).getPrefix();
         }
     }
 
-    @Override // i1a
-    public final boolean Z(MotionEvent motionEvent) {
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        Rect rect = this.b;
-        float f = x - rect.left;
-        float y = motionEvent.getY() - rect.top;
-        boolean z = f >= 0.0f && f <= ((float) this.e0) && y >= 0.0f && y <= ((float) this.f0);
-        if (actionMasked == 0) {
-            if (z) {
-                this.h0 = true;
-                return true;
-            }
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked == 3) {
-                    this.h0 = false;
-                }
-                return this.h0;
-            }
-            if (this.h0) {
-                this.h0 = false;
-                if (z) {
-                    TL_iv.pageBlockMap pageblockmap = this.c0;
-                    if (pageblockmap.geo != null && (view = this.b0) != null) {
-                        view.playSoundEffect(0);
-                        try {
-                            TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-                            double d = geoPoint.lat;
-                            double d2 = geoPoint._long;
-                            this.b0.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-                            return true;
-                        } catch (Exception e) {
-                            mk4.g(e, true);
-                            return true;
-                        }
-                    }
-                }
-            }
+    @Override // rod
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((rod) this.b).getRow();
         }
-        return false;
+    }
+
+    @Override // rod
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((rod) obj).getText();
+        }
+    }
+
+    @Override // rod
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((rod) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // rod
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((rod) this.b).getY() + this.d;
+        }
     }
 }

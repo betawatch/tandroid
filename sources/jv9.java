@@ -1,162 +1,174 @@
 // default package
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
-import android.util.Base64;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.Vector;
+import android.view.ViewConfiguration;
 import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jv9 implements Vector.TLDeserializer, NativeInstance.AudioLevelsCallback, pf4, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, u9a, fy2, ve, nsd, osd {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class jv9 extends View {
+    public final k0a a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final jr7 e;
+    public final /* synthetic */ mv9 f;
 
-    public /* synthetic */ jv9(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jv9(mv9 mv9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+        super(context);
+        this.f = mv9Var;
+        this.b = i;
+        int i2 = mv9Var.n;
+        int d = w50.d(32.0f, an.q.x, an.M(240.0f));
+        bqd bqdVar = mv9Var.r;
+        e89 e89Var = new e89(this, (byte) 28);
+        n1a n1aVar = new n1a(i2, d, bqdVar);
+        SpannableStringBuilder l = n1aVar.l(pageButton.text, n1a.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
+        k0a k0aVar = new k0a(n1aVar, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, e89Var);
+        this.a = k0aVar;
+        this.e = new jr7(this, i, (byte) 18);
+        k0aVar.e = k0aVar.h();
+        setContentDescription(s2a.l(pageButton.text));
+        setClickable(true);
+        setLongClickable(true);
     }
 
-    public static /* synthetic */ void b(Object obj, Object obj2, String str) {
-        throw new ku2(str + obj + obj2);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a.k(this);
     }
 
-    public static /* synthetic */ void c(String str, Object obj, Throwable th) {
-        throw new RuntimeException(str + obj, th);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        an.r(this.e);
+        this.a.a.h(this);
+        super.onDetachedFromWindow();
     }
 
-    @Override // fy2
-    public final void accept(Object obj) {
-        ((qaa) obj).b.release();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        int height = getHeight();
+        k0a k0aVar = this.a;
+        canvas.translate(0.0f, (height - k0aVar.c()) / 2.0f);
+        k0aVar.a(canvas);
+        canvas.restore();
     }
 
-    @Override // u9a
-    public final Object apply(Object obj) {
-        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
-        try {
-            ArrayList arrayList = new ArrayList();
-            while (rawQuery.moveToNext()) {
-                ta7 a = ld0.a();
-                a.p0(rawQuery.getString(1));
-                a.d = r39.b(rawQuery.getInt(2));
-                String string = rawQuery.getString(3);
-                a.c = string == null ? null : Base64.decode(string, 0);
-                arrayList.add(a.q());
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        k0a k0aVar = this.a;
+        setMeasuredDimension(k0aVar.e, an.M(8.0f) + k0aVar.c());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        mv9 mv9Var;
+        kv9 kv9Var;
+        jn0 jn0Var;
+        char c;
+        int actionMasked = motionEvent.getActionMasked();
+        jr7 jr7Var = this.e;
+        k0a k0aVar = this.a;
+        if (actionMasked == 0) {
+            this.c = true;
+            this.d = false;
+            k0aVar.m(true);
+            an.i3(jr7Var, ViewConfiguration.getLongPressTimeout());
+            return true;
+        }
+        if (actionMasked == 1) {
+            boolean z = this.c && !this.d;
+            this.c = false;
+            k0aVar.m(false);
+            an.r(jr7Var);
+            if (z && (kv9Var = (mv9Var = this.f).I) != null && (jn0Var = mv9Var.a) != null) {
+                uy9 uy9Var = ((my9) kv9Var).a;
+                TL_iv.PageBlock pageBlock = jn0Var.b;
+                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
+                    int i = this.b;
+                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
+                        jx9 jx9Var = uy9Var.U3;
+                        if (jx9Var != null) {
+                            jx9Var.d();
+                        }
+                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
+                        if (pageButton != null) {
+                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
+                            if (richButtonStyle != null) {
+                                if (richButtonStyle.bg_primary) {
+                                    c = 2;
+                                } else if (richButtonStyle.bg_danger) {
+                                    c = 3;
+                                } else if (richButtonStyle.bg_success) {
+                                    c = 0;
+                                }
+                                if (richButtonStyle == null) {
+                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
+                                }
+                                richButtonStyle.flags = 0;
+                                richButtonStyle.bg_primary = c != 1;
+                                richButtonStyle.bg_danger = c != 2;
+                                richButtonStyle.bg_success = c != 3;
+                                richButtonStyle.link = false;
+                                pageButton.style = richButtonStyle;
+                            }
+                            c = 1;
+                            if (richButtonStyle == null) {
+                            }
+                            richButtonStyle.flags = 0;
+                            richButtonStyle.bg_primary = c != 1;
+                            richButtonStyle.bg_danger = c != 2;
+                            richButtonStyle.bg_success = c != 3;
+                            richButtonStyle.link = false;
+                            pageButton.style = richButtonStyle;
+                        }
+                        uy9Var.j3.O(false);
+                        jx9 jx9Var2 = uy9Var.U3;
+                        if (jx9Var2 != null) {
+                            jx9Var2.h();
+                        }
+                        uy9Var.s3.onContentChanged();
+                    }
+                }
             }
-            return arrayList;
-        } finally {
-            rawQuery.close();
+        } else {
+            if (actionMasked != 2) {
+                if (actionMasked != 3) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                this.c = false;
+                k0aVar.m(false);
+                an.r(jr7Var);
+                return true;
+            }
+            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
+                this.c = false;
+                k0aVar.m(false);
+                an.r(jr7Var);
+                return true;
+            }
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
-        switch (this.a) {
-            case 10:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
-            case 11:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
-            case 12:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
-            case 13:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
-                return lambda$getParameters$5;
-            case 14:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
-                return lambda$getStreams$3;
-            case 15:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
-                return lambda$getCurrentDirection$4;
-            case 16:
-            case 19:
-            default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
-                return lambda$getMediaType$0;
-            case 17:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
-                return lambda$getMid$1;
-            case 18:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
-                return lambda$isStopped$2;
-            case 20:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
-                return lambda$getDirection$3;
-        }
-    }
-
-    @Override // osd
-    public final void d(int i, View view) {
-        int i2 = hfa.x;
-        ((hfa) view).setTextColor(i);
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // nsd
-    public final int e(View view) {
-        return ((hfa) view).w;
-    }
-
-    @Override // pf4
-    public final mf4[] h(Uri uri, Map map) {
-        return new mf4[]{new uh3()};
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        switch (this.a) {
-            case 26:
-                dfVar.dismiss();
-                break;
-            default:
-                dfVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        switch (this.a) {
-            case 16:
-                RtpTransceiver.lambda$stop$6(j);
-                break;
-            case 19:
-                RtpTransceiver.lambda$stopInternal$8(j);
-                break;
-            default:
-                RtpTransceiver.lambda$stopStandard$9(j);
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        return true;
     }
 }

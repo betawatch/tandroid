@@ -1,56 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class agh {
-    public static String a(kmg kmgVar) {
-        StringBuilder sb = new StringBuilder(kmgVar.k());
-        for (int i = 0; i < kmgVar.k(); i++) {
-            byte c = kmgVar.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class agh extends p9f implements fgh {
+    public final yfh Z(h68 h68Var, ngh nghVar) {
+        yfh yfhVar;
+        Parcel R = R();
+        int i = erf.a;
+        R.writeStrongBinder(h68Var);
+        R.writeInt(1);
+        nghVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            yfhVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
+            yfhVar = queryLocalInterface instanceof yfh ? (yfh) queryLocalInterface : new yfh(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
         }
-        return sb.toString();
+        T.recycle();
+        return yfhVar;
     }
 }

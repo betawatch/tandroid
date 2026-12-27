@@ -1,23 +1,45 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class rw8 {
+    public final double a;
+    public final double b;
+    public final double c;
+    public boolean d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class rw8 implements hke {
-    public static final ozb a = q7h.a(new d70((byte) 6));
+    public rw8(double d, double d2, double d3, int i) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = true;
+    }
 
-    @Override // hke
-    public final jke a(Context context, lq2 lq2Var, boolean z, gl2 gl2Var) {
-        try {
-            Class cls = (Class) a.get();
-            Object newInstance = cls.getConstructor(null).newInstance(null);
-            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
-            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
-            invoke.getClass();
-            return ((hke) invoke).a(context, lq2Var, z, gl2Var);
-        } catch (Exception e) {
-            throw new ake(e);
+    public final float a(rw8 rw8Var) {
+        return (float) Math.sqrt(Math.pow(this.c - rw8Var.c, 2.0d) + Math.pow(this.b - rw8Var.b, 2.0d) + Math.pow(this.a - rw8Var.a, 2.0d));
+    }
+
+    public final rw8 b(rw8 rw8Var) {
+        return new rw8((this.a + rw8Var.a) * 0.5d, (this.b + rw8Var.b) * 0.5d, (this.c + rw8Var.c) * 0.5d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof rw8)) {
+            return false;
+        }
+        rw8 rw8Var = (rw8) obj;
+        return this.a == rw8Var.a && this.b == rw8Var.b && this.c == rw8Var.c;
+    }
+
+    public rw8(double d, double d2, double d3) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
     }
 }

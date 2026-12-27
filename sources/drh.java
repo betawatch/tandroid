@@ -1,51 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class drh extends yih {
-    public static final drh r = new drh(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class drh {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public drh(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public drh(Context context) {
+        this.a = context;
     }
 
-    @Override // yih, ykf
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
+    
+        if (r0.isEmpty() == false) goto L23;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized int a() {
+        byte b = this.c;
+        if (b != 0) {
+            return b;
+        }
+        Context context = this.a;
+        PackageManager packageManager = context.getPackageManager();
+        if (b9f.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+            Log.e("Metadata", "Google Play services missing or without correct permission.");
+            return 0;
+        }
+        if (!p2h.a()) {
+            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+            intent.setPackage("com.google.android.gms");
+            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+            if (queryIntentServices != null) {
+            }
+        }
+        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent2.setPackage("com.google.android.gms");
+        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
+            r2 = 2;
+            this.c = r2;
+            return r2;
+        }
+        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
+        r2 = true == p2h.a() ? (byte) 2 : (byte) 1;
+        this.c = r2;
+        return r2;
     }
 
-    @Override // ykf
-    public final int g() {
-        return this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        jeh.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // ykf
-    public final int h() {
-        return 0;
-    }
-
-    @Override // ykf
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = b9f.a(this.a).b(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
+        }
+        return this.b;
     }
 }

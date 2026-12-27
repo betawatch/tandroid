@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class s29 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x29 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public s29(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+    public /* synthetic */ s29(x29 x29Var, byte b) {
+        this.a = b;
+        this.b = x29Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x29 x29Var = this.b;
+        switch (b) {
+            case 0:
+                ko2 ko2Var = x29Var.h;
+                if (ko2Var != null) {
+                    ko2Var.close();
+                    break;
+                }
+                break;
+            default:
+                x29Var.a();
+                break;
+        }
     }
 }

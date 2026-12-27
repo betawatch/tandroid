@@ -2,37 +2,37 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements ve, ohe {
+public final /* synthetic */ class xa implements ve, cge {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // ohe
+    @Override // cge
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         uu uuVar;
-        lce lceVar = (lce) obj;
-        boolean J = lceVar.J(ab.class);
+        zae zaeVar = (zae) obj;
+        boolean J = zaeVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = lceVar.m.toString();
-            vo7 vo7Var = ibVar.P;
-            if (vo7Var != null) {
-                vo7Var.a(charSequence);
+            String charSequence = zaeVar.m.toString();
+            ho7 ho7Var = ibVar.P;
+            if (ho7Var != null) {
+                ho7Var.a(charSequence);
                 return;
             }
             return;
         }
-        if (!lceVar.J(eb.class) || (uuVar = ibVar.R) == null) {
+        if (!zaeVar.J(eb.class) || (uuVar = ibVar.R) == null) {
             return;
         }
         try {
-            uuVar.a(ib.a((vh7) lceVar.I));
+            uuVar.a(ib.a((hh7) zaeVar.I));
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 

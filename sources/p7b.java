@@ -1,22 +1,47 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class p7b implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p7b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r7b b;
 
-    public p7b(Runnable runnable) {
-        this.a = runnable;
+    public /* synthetic */ p7b(r7b r7bVar, byte b) {
+        this.a = b;
+        this.b = r7bVar;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
-
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r7b r7bVar = this.b;
+        switch (b) {
+            case 0:
+                if (r7bVar.j.isEmpty()) {
+                    r7bVar.i = true;
+                    r7b.n = null;
+                    q7b q7bVar = r7bVar.f;
+                    if (q7bVar != null) {
+                        q7bVar.a = false;
+                        r7bVar.f = null;
+                    }
+                    r7bVar.d.removeView(r7bVar.e);
+                    if (r7bVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) r7bVar.d.getParent()).removeView(r7bVar.d);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ArrayList arrayList = r7bVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
+                }
+                break;
+        }
     }
 }

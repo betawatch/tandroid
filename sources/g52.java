@@ -1,107 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g52 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public class g52 extends View implements ypd {
+    public final g4b a;
+    public final Paint b;
+    public float c;
+    public a8b d;
+    public final bqd e;
 
-    public /* synthetic */ g52(int i, kt2 kt2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = kt2Var;
+    public g52(Context context, bqd bqdVar) {
+        super(context);
+        g4b g4bVar = new g4b(new tz1((byte) 3), new tz1((byte) 4));
+        g4bVar.c = 100.0f;
+        this.a = g4bVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = bqdVar;
+        paint.setColor(fqd.u0(fqd.xi, bqdVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00b3  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        vh7 vh7Var;
-        byte b = this.a;
-        byte b2 = 15;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                an.h3(new ps7(obj, (Object) tLObject, i, (byte) 14));
-                break;
-            case 1:
-                an.h3(new n27(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
-                break;
-            case 2:
-                an.h3(new n27(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
-                break;
-            case 3:
-                an.h3(new pf5(obj, (Object) tLObject, i, (byte) 11));
-                break;
-            case 4:
-                an.h3(new p89((e1b) obj, tLObject, i, b2));
-                break;
-            case 5:
-                geb gebVar = (geb) obj;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
-                        TLRPC.Message message = messages_messages.messages.get(i2);
-                        if (message != null && message.id == i) {
-                            TLRPC.MessageAction messageAction = message.action;
-                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-                                vh7Var = new vh7(gebVar.a, message, false, false);
-                                vh7Var.Z5();
-                                if (vh7Var == null) {
-                                    an.h3(new kta(gebVar, tLObject, vh7Var, b2));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                vh7Var = null;
-                if (vh7Var == null) {
-                }
-                break;
-            case 6:
-                an.h3(new p89(obj, i, (Object) tLObject, (byte) 19));
-                break;
-            case 7:
-                an.h3(new p89((Object) tLObject, i, obj, (byte) 24));
-                break;
-            case 8:
-                fpb fpbVar = (fpb) obj;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    ArrayList arrayList = new ArrayList();
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
-                        arrayList.add(fpbVar.y(tL_stories_stories.stories.get(i3)));
-                    }
-                    an.h3(new ixa((Object) fpbVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 8));
-                    break;
-                } else {
-                    an.h3(new cpb(fpbVar, (byte) 0));
-                    break;
-                }
-            case 9:
-                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
-                break;
-            default:
-                an.h3(new uud(obj, i, (Object) tLObject, (byte) 13));
-                break;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            float height = getHeight();
+            Paint paint = this.b;
+            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
         }
     }
 
-    public /* synthetic */ g52(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a8b a8bVar = new a8b(this, this.a);
+        b8b b8bVar = new b8b();
+        b8bVar.b(400.0f);
+        b8bVar.a(1.0f);
+        a8bVar.m = b8bVar;
+        this.d = a8bVar;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        a8b a8bVar = this.d;
+        if (a8bVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        a8bVar.m.i = f * 100.0f;
+        a8bVar.h();
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        try {
+            this.b.setColor(fqd.u0(fqd.xi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

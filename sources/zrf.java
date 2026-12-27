@@ -1,49 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zrf implements euf {
-    public final short a;
+public final class zrf extends gsf {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ gsf w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zrf(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zrf(gsf gsfVar, int i, int i2) {
+        super((byte) 4);
+        this.w = gsfVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return euf.class;
+    @Override // java.util.List
+    public final Object get(int i) {
+        sbh.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof euf)) {
-            return false;
-        }
-        euf eufVar = (euf) obj;
-        return this.a == eufVar.zza() && ytf.a.equals(eufVar.zzb());
+    @Override // v9f
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ytf.a.hashCode() ^ 2041407134);
+    @Override // v9f
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ytf.a + ')';
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    @Override // euf
-    public final int zza() {
-        return this.a;
+    @Override // v9f
+    public final Object[] v() {
+        return this.w.v();
     }
 
-    @Override // euf
-    public final ytf zzb() {
-        return ytf.a;
+    @Override // gsf, java.util.List
+    /* renamed from: z */
+    public final gsf subList(int i, int i2) {
+        sbh.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

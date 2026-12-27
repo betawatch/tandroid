@@ -1,59 +1,94 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class eie extends c4 {
-    public static final Parcelable.Creator<eie> CREATOR = new n1g(7);
-    public final String a;
-    public final String b;
+public final class eie implements jh5 {
+    public final eje a;
+    public final int b;
+    public final long c;
+    public final AtomicLong d = new AtomicLong();
 
-    public eie(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public eie(eje ejeVar, int i, long j) {
+        this.a = ejeVar;
+        this.b = i;
+        this.c = j;
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
+    @Override // n9a
+    public final Surface a() {
+        return this.a.j(this.b);
+    }
+
+    @Override // n9a
+    public final se3 b() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // n78
+    public final void c(k14 k14Var, long j, bx4 bx4Var, boolean z) {
+        int i;
+        String scheme;
+        s57 s57Var = k14Var.a.b;
+        boolean equals = (s57Var == null || (scheme = s57Var.a.getScheme()) == null) ? false : scheme.equals("transformer_surface_asset");
+        long b = k14Var.b(j);
+        AtomicLong atomicLong = this.d;
+        if (bx4Var != null) {
+            if (bx4Var.G % q28.J2 != 0) {
+                ax4 a = bx4Var.a();
+                a.z = bx4Var.B;
+                a.A = bx4Var.A;
+                a.F = 0;
+                bx4Var = new bx4(a);
             }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
+            bx4 bx4Var2 = bx4Var;
+            if (equals) {
+                i = 4;
+            } else {
+                String str = bx4Var2.t;
+                str.getClass();
+                if (ht7.k(str)) {
+                    i = 2;
+                } else if (str.equals("video/raw")) {
+                    i = 3;
+                } else {
+                    if (!ht7.m(str)) {
+                        no6.j("MIME type not supported ".concat(str));
+                        return;
+                    }
+                    i = 1;
+                }
             }
-        } catch (JSONException unused) {
+            this.a.l(this.b, i, bx4Var2, k14Var.f.b, atomicLong.get() + this.c);
         }
-        return jSONObject;
+        atomicLong.addAndGet(b);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof eie)) {
-            return false;
-        }
-        eie eieVar = (eie) obj;
-        return pg1.d(this.a, eieVar.a) && pg1.d(this.b, eieVar.b);
+    @Override // n9a
+    public final int d() {
+        return this.a.g(this.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override // n9a
+    public final int e(Bitmap bitmap, ay2 ay2Var) {
+        return this.a.n(this.b, bitmap, ay2Var) ? 1 : 2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.s(parcel, r);
+    @Override // n9a
+    public final void f() {
+        this.a.q(this.b);
+    }
+
+    @Override // n9a
+    public final boolean g() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // n9a
+    public final boolean h(long j) {
+        return this.a.f(this.b);
     }
 }

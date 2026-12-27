@@ -1,28 +1,22 @@
 // default package
 
-import java.util.TreeMap;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gl3 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public long d = 0;
-    public int e;
-    public final int f;
-    public final int g;
-    public int[] h;
-    public final TreeMap i;
+public final class gl3 extends RuntimeException {
+    public final transient b23 a;
 
-    public gl3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.e = i;
-        this.f = i2;
-        this.g = i3;
-        this.h = iArr;
-        this.i = treeMap;
+    public gl3(b23 b23Var) {
+        this.a = b23Var;
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    @Override // java.lang.Throwable
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

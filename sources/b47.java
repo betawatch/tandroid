@@ -1,49 +1,86 @@
 // default package
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class b47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q57 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Serializable h;
 
-    public /* synthetic */ b47(q57 q57Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = q57Var;
-        this.c = arrayList;
+    public /* synthetic */ b47(c57 c57Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
+        this.e = c57Var;
+        this.c = z;
+        this.f = tL_messages_stickerSet;
+        this.b = i;
+        this.h = str;
+        this.d = z2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        q57 q57Var = this.b;
+        Object obj = this.f;
+        Serializable serializable = this.h;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                q57Var.getNotificationCenter().k(59, Long.valueOf(vh7.E0(((vh7) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
-                break;
-            default:
-                try {
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    fv6 fv6Var = new fv6();
-                    fv6 fv6Var2 = new fv6();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        try {
-                            at7.c((TLRPC.Message) arrayList.get(i), fv6Var, fv6Var2);
-                        } catch (Exception e) {
-                            q57Var.getMessagesStorage().p(e, true);
+                c57 c57Var = (c57) obj2;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                String str = (String) serializable;
+                boolean z = this.c;
+                int i = this.b;
+                if (z) {
+                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                        an.i3(new h27(c57Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 1000L);
+                        if (tL_messages_stickerSet == null) {
                         }
                     }
-                    q57Var.getMessagesStorage().O0(fv6Var, fv6Var2, arrayList2, arrayList3, 0);
-                    break;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
                 }
+                if (tL_messages_stickerSet == null) {
+                    if (!z) {
+                        c57Var.K1(str, null, i);
+                        break;
+                    }
+                } else {
+                    if (!z) {
+                        c57Var.K1(str, tL_messages_stickerSet, i);
+                    }
+                    an.h3(new pt6((Object) c57Var, (Object) str, (Object) tL_messages_stickerSet, (byte) 8));
+                    break;
+                }
+                break;
+            case 1:
+                ((ge7) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
+                break;
+            default:
+                an.h3(new ptb(fqd.o1((aqd) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 17));
+                break;
         }
+    }
+
+    public /* synthetic */ b47(ge7 ge7Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
+        this.e = ge7Var;
+        this.f = charSequence;
+        this.b = i;
+        this.h = arrayList;
+        this.c = z;
+        this.d = z2;
+    }
+
+    public /* synthetic */ b47(aqd aqdVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
+        this.e = aqdVar;
+        this.h = str;
+        this.b = i;
+        this.c = z;
+        this.f = document;
+        this.d = z2;
     }
 }

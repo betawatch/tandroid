@@ -4,9 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m30 implements jhe {
+public final /* synthetic */ class m30 implements xfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ y40 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class m30 implements jhe {
         this.b = y40Var;
     }
 
-    @Override // jhe
+    @Override // xfe
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         y40 y40Var = this.b;

@@ -1,255 +1,203 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
+import android.graphics.Rect;
 import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eod {
-    public final TextPaint a;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public int f;
-    public Layout.Alignment g;
-    public float h;
-    public boolean i;
-    public View j;
-    public wn k;
-    public byte l;
-    public PorterDuffColorFilter m;
-    public int n;
-    public boolean o;
-    public float p;
-    public LinearGradient q;
-    public Matrix r;
-    public Paint s;
-    public int t;
+public final class eod implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tod b;
 
-    public eod(CharSequence charSequence, float f, Typeface typeface) {
-        this.e = 9999.0f;
-        this.f = 1;
-        this.g = Layout.Alignment.ALIGN_NORMAL;
-        this.l = (byte) 0;
-        this.p = -1.0f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setTextSize(an.M(f));
-        textPaint.setTypeface(typeface);
-        p(charSequence);
+    public /* synthetic */ eod(tod todVar, byte b) {
+        this.a = b;
+        this.b = todVar;
     }
 
-    public final void a() {
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        if (this.g != alignment) {
-            this.g = alignment;
-            p(this.b.getText());
-        }
-    }
-
-    public final float b() {
-        float f = 0.0f;
-        for (int i = 0; i < this.b.getLineCount(); i++) {
-            f = Math.max(f, this.b.getLineWidth(i));
-        }
-        return f;
-    }
-
-    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
-        if (this.b == null) {
-            return;
-        }
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i);
-        textPaint.linkColor = i;
-        int alpha = textPaint.getAlpha();
-        if (f3 != 1.0f) {
-            textPaint.setAlpha((int) (alpha * f3));
-        }
-        canvas.save();
-        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
-        d(canvas);
-        canvas.restore();
-        textPaint.setAlpha(alpha);
-    }
-
-    public final void d(Canvas canvas) {
-        if (this.b != null) {
-            float f = this.p;
-            if (f >= 0.0f && this.c > f) {
-                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, r1.getHeight() + this.t, e38.d4, 31);
-            }
-            canvas.save();
-            canvas.translate(-this.d, 0.0f);
-            boolean z = this.o;
-            StaticLayout staticLayout = this.b;
-            TextPaint textPaint = this.a;
-            if (z) {
-                canvas.drawText(staticLayout.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
-            } else {
-                staticLayout.draw(canvas);
-            }
-            if (this.i) {
-                if (this.m == null || textPaint.getColor() != this.n) {
-                    int color = textPaint.getColor();
-                    this.n = color;
-                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int l;
+        int i;
+        int o;
+        byte b = this.a;
+        tod todVar = this.b;
+        switch (b) {
+            case 0:
+                if (todVar.N && todVar.E != null) {
+                    if (todVar.Z && todVar.W == null) {
+                        l = an.M(8.0f);
+                    } else if (todVar.W != null) {
+                        l = todVar.l() >> 1;
+                    }
+                    if (!todVar.Z && !todVar.j0) {
+                        boolean z = todVar.O;
+                        ood oodVar = todVar.W;
+                        if (z) {
+                            if (oodVar.getBottom() - l < todVar.F.getMeasuredHeight() - todVar.n()) {
+                                i = todVar.W.getBottom() - todVar.F.getMeasuredHeight();
+                                o = todVar.n();
+                                l = i + o;
+                            }
+                        } else if (oodVar.getTop() + l > todVar.o()) {
+                            i = -todVar.W.getTop();
+                            o = todVar.o();
+                            l = i + o;
+                        }
+                    }
+                    pn9 pn9Var = todVar.E;
+                    if (pn9Var != null) {
+                        if (!todVar.O) {
+                            l = -l;
+                        }
+                        pn9Var.scrollBy(0, l);
+                    }
+                    an.h3(this);
+                    break;
                 }
-                ao.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
-            }
-            canvas.restore();
-            float f2 = this.p;
-            if (f2 < 0.0f || this.c <= f2) {
-                return;
-            }
-            if (this.q == null) {
-                this.q = new LinearGradient(0.0f, 0.0f, an.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.r = new Matrix();
-                Paint paint = new Paint(1);
-                this.s = paint;
-                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                this.s.setShader(this.q);
-            }
-            canvas.save();
-            this.r.reset();
-            this.r.postTranslate(this.p - an.M(8.0f), 0.0f);
-            this.q.setLocalMatrix(this.r);
-            canvas.drawRect(this.p - an.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
-            canvas.restore();
-            canvas.restore();
+                break;
+            case 1:
+                tod todVar2 = this.b;
+                ptb ptbVar = todVar2.m0;
+                Rect rect = todVar2.B;
+                kn2 kn2Var = todVar2.a0;
+                ood oodVar2 = todVar2.X;
+                if (oodVar2 != null && todVar2.C != null) {
+                    ood oodVar3 = todVar2.W;
+                    CharSequence r = todVar2.r(oodVar2, true);
+                    pn9 pn9Var2 = todVar2.E;
+                    if (pn9Var2 != null) {
+                        pn9Var2.P0(false);
+                    }
+                    int i2 = todVar2.s;
+                    int i3 = todVar2.t;
+                    if (!rect.isEmpty()) {
+                        int i4 = rect.right;
+                        if (i2 > i4) {
+                            i2 = i4 - 1;
+                        }
+                        int i5 = rect.left;
+                        if (i2 < i5) {
+                            i2 = i5 + 1;
+                        }
+                        int i6 = rect.top;
+                        if (i3 < i6) {
+                            i3 = i6 + 1;
+                        }
+                        int i7 = rect.bottom;
+                        if (i3 > i7) {
+                            i3 = i7 - 1;
+                        }
+                    }
+                    int j = todVar2.j(i2, i3, todVar2.c, todVar2.d, oodVar2, true);
+                    if (j >= r.length()) {
+                        todVar2.h(j, kn2Var, true);
+                        Layout layout = (Layout) kn2Var.d;
+                        if (layout == null) {
+                            todVar2.v = -1;
+                            todVar2.u = -1;
+                            break;
+                        } else {
+                            int lineCount = layout.getLineCount() - 1;
+                            float f = i2 - todVar2.c;
+                            if (f < ((Layout) kn2Var.d).getLineRight(lineCount) + an.M(4.0f) && f > ((Layout) kn2Var.d).getLineLeft(lineCount)) {
+                                j = r.length() - 1;
+                            }
+                        }
+                    }
+                    if (j >= 0 && j < r.length() && r.charAt(j) != '\n') {
+                        int i8 = todVar2.c;
+                        int i9 = todVar2.d;
+                        todVar2.e(false);
+                        todVar2.C.setVisibility(0);
+                        todVar2.K(oodVar2, oodVar3);
+                        todVar2.u = j;
+                        todVar2.v = j;
+                        if (r instanceof Spanned) {
+                            Spanned spanned = (Spanned) r;
+                            l24[] l24VarArr = (l24[]) spanned.getSpans(0, r.length(), l24.class);
+                            int length = l24VarArr.length;
+                            int i10 = 0;
+                            while (true) {
+                                if (i10 < length) {
+                                    l24 l24Var = l24VarArr[i10];
+                                    int spanStart = spanned.getSpanStart(l24Var);
+                                    int spanEnd = spanned.getSpanEnd(l24Var);
+                                    if (j < spanStart || j > spanEnd) {
+                                        i10++;
+                                    } else {
+                                        todVar2.u = spanStart;
+                                        todVar2.v = spanEnd;
+                                    }
+                                } else {
+                                    ao[] aoVarArr = (ao[]) spanned.getSpans(0, r.length(), ao.class);
+                                    int length2 = aoVarArr.length;
+                                    int i11 = 0;
+                                    while (true) {
+                                        if (i11 < length2) {
+                                            ao aoVar = aoVarArr[i11];
+                                            int spanStart2 = spanned.getSpanStart(aoVar);
+                                            int spanEnd2 = spanned.getSpanEnd(aoVar);
+                                            if (j < spanStart2 || j > spanEnd2) {
+                                                i11++;
+                                            } else {
+                                                todVar2.u = spanStart2;
+                                                todVar2.v = spanEnd2;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (todVar2.u == todVar2.v) {
+                            while (true) {
+                                int i12 = todVar2.u;
+                                if (i12 > 0 && tod.x(r.charAt(i12 - 1))) {
+                                    todVar2.u--;
+                                }
+                            }
+                            while (todVar2.v < r.length() && tod.x(r.charAt(todVar2.v))) {
+                                todVar2.v++;
+                            }
+                        }
+                        todVar2.a = i8;
+                        todVar2.b = i9;
+                        todVar2.W = oodVar2;
+                        try {
+                            todVar2.C.performHapticFeedback(0, 1);
+                        } catch (Exception unused) {
+                        }
+                        an.r(ptbVar);
+                        an.h3(ptbVar);
+                        todVar2.S();
+                        todVar2.v();
+                        if (oodVar3 != null) {
+                            oodVar3.invalidate();
+                        }
+                        r7h r7hVar = todVar2.D;
+                        if (r7hVar != null) {
+                            r7hVar.a(true);
+                        }
+                        todVar2.i = true;
+                        todVar2.R = true;
+                        todVar2.k = true;
+                        todVar2.g = 0.0f;
+                        todVar2.f = 0.0f;
+                        todVar2.E();
+                    }
+                    todVar2.z = false;
+                    todVar2.e = false;
+                    break;
+                }
+                break;
+            default:
+                qt4 qt4Var = todVar.Y;
+                if (qt4Var != null && !todVar.P) {
+                    qt4Var.hide(Long.MAX_VALUE);
+                    an.i3(todVar.n0, 1000L);
+                    break;
+                }
+                break;
         }
-    }
-
-    public final void e(Canvas canvas, float f, float f2) {
-        f(canvas, f, f2, 1.0f);
-    }
-
-    public final void f(Canvas canvas, float f, float f2, float f3) {
-        if (this.b == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
-        TextPaint textPaint = this.a;
-        int alpha = textPaint.getAlpha();
-        textPaint.setAlpha((int) (alpha * f3));
-        d(canvas);
-        textPaint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final Paint.FontMetricsInt g() {
-        return this.a.getFontMetricsInt();
-    }
-
-    public final float h() {
-        return this.b.getHeight();
-    }
-
-    public final CharSequence i() {
-        StaticLayout staticLayout = this.b;
-        return (staticLayout == null || staticLayout.getText() == null) ? "" : this.b.getText();
-    }
-
-    public final float j() {
-        float f = this.p;
-        float f2 = this.c;
-        return f >= 0.0f ? Math.min(f, f2) : f2;
-    }
-
-    public final void k(float f) {
-        if (this.h != f) {
-            this.h = f;
-            p(this.b.getText());
-        }
-    }
-
-    public final void l(int i) {
-        this.f = i;
-        p(this.b.getText());
-    }
-
-    public final void m(int i) {
-        this.a.setColor(i);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void n(int i) {
-        if (this.l != i) {
-            this.l = i;
-            if (this.i) {
-                ao.release(this.j, this.k);
-                this.k = ao.update(this.l, this.j, this.k, this.b);
-            }
-        }
-    }
-
-    public final void o(float f) {
-        this.e = f;
-        p(this.b.getText());
-    }
-
-    public final void p(CharSequence charSequence) {
-        StaticLayout staticLayout;
-        if (this.f > 1) {
-            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
-            this.b = staticLayout;
-        } else {
-            StaticLayout staticLayout2 = new StaticLayout(an.O2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
-            this.b = staticLayout2;
-            staticLayout = staticLayout2;
-        }
-        if (this.g == Layout.Alignment.ALIGN_CENTER) {
-            this.c = staticLayout.getWidth();
-            this.d = 0.0f;
-        } else {
-            this.c = 0.0f;
-            this.d = staticLayout.getWidth();
-            for (int i = 0; i < this.b.getLineCount(); i++) {
-                this.c = Math.max(this.c, this.b.getLineWidth(i));
-                this.d = Math.min(this.d, this.b.getLineLeft(i));
-            }
-        }
-        View view = this.j;
-        if (view == null || !view.isAttachedToWindow()) {
-            return;
-        }
-        this.k = ao.update(this.l, this.j, this.k, this.b);
-    }
-
-    public final void q(View view) {
-        byte b = 1;
-        this.i = true;
-        this.j = view;
-        if (view.isAttachedToWindow()) {
-            this.k = ao.update(this.l, view, this.k, this.b);
-        }
-        view.addOnAttachStateChangeListener(new ro0(this, view, b));
-    }
-
-    public eod(String str, float f) {
-        this(str, f, null);
-    }
-
-    public eod(CharSequence charSequence, TextPaint textPaint) {
-        this.e = 9999.0f;
-        this.f = 1;
-        this.g = Layout.Alignment.ALIGN_NORMAL;
-        this.l = (byte) 0;
-        this.p = -1.0f;
-        this.a = textPaint;
-        p(charSequence);
     }
 }

@@ -1,27 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class q8e implements zb6, yb6 {
-    public final /* synthetic */ l9e a;
-    public final /* synthetic */ vh7 b;
-    public final /* synthetic */ q41 c;
-    public final /* synthetic */ kt2 d;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ q8e(l9e l9eVar, vh7 vh7Var, q41 q41Var, kt2 kt2Var) {
-        this.a = l9eVar;
-        this.b = vh7Var;
-        this.c = q41Var;
-        this.d = kt2Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class q8e extends bda {
+    public final /* synthetic */ b9e f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q8e(b9e b9eVar, Context context, bqd bqdVar) {
+        super(context, 14.0f, bqdVar);
+        this.f = b9eVar;
     }
 
-    @Override // zb6
+    @Override // bda
     public final void a(String str) {
-        an.h3(new pfb(this.a, this.b, str, this.c, this.d, (byte) 11));
-    }
-
-    @Override // yb6
-    public final void n(Exception exc) {
-        an.h3(new nbb((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 18));
+        jnb jnbVar = this.f.w;
+        inb inbVar = jnbVar.W;
+        int i = jnbVar.c;
+        if (jnbVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(jnbVar.R, true);
+            jnbVar.R = 0;
+        }
+        if (jnbVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(jnbVar.S, true);
+            jnbVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            jnbVar.V = null;
+            jnbVar.J.clear();
+            jnbVar.M.clear();
+            jnbVar.I.clear();
+            jnbVar.e.b(false);
+            jnbVar.f();
+        } else {
+            jnbVar.V = str.toLowerCase();
+        }
+        an.r(inbVar);
+        an.i3(inbVar, 300L);
     }
 }

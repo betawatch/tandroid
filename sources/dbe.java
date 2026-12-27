@@ -1,57 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class dbe extends kv2 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public class dbe extends URLSpan {
+    public final boolean a;
+    public final xod b;
+    public TLObject c;
+    public String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dbe(byte b) {
-        super((byte) 3);
-        this.d = b;
+    public dbe(String str, xod xodVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = xodVar;
     }
 
-    @Override // y2f
-    public final void j0(Canvas canvas, m2f m2fVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = m2fVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(m2fVar.a);
-                canvas.save();
-                canvas.concat(m2fVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, m2fVar.c(), m2fVar);
-                break;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(m2fVar.b());
-                paint2.setAlpha(m2fVar.a);
-                canvas.drawRect(m2fVar.b, paint2);
-                b(canvas, m2fVar.c(), m2fVar);
-                break;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(m2fVar.j);
-                paint3.setAlpha(m2fVar.a);
-                canvas.drawRect(m2fVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(m2fVar.e());
-                Bitmap bitmap = m2fVar.k;
-                paint4.setAlpha(m2fVar.a);
-                canvas.save();
-                canvas.concat(m2fVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                break;
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public void onClick(View view) {
+        String url = getURL();
+        if (!url.startsWith("@")) {
+            f31.u(view.getContext(), url);
+        } else {
+            f31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        xod xodVar = this.b;
+        if (xodVar != null) {
+            xodVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(i == color && !this.a);
+    }
+
+    public dbe(String str, int i) {
+        this(str, (xod) null);
+        this.a = true;
+    }
+
+    public dbe(String str) {
+        this(str, (xod) null);
     }
 }

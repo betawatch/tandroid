@@ -7,42 +7,42 @@ import android.util.Log;
 import android.util.SparseArray;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sh0 extends x63 {
-    public final knf b;
+public final class sh0 extends w63 {
+    public final vlf b;
 
-    public sh0(knf knfVar) {
+    public sh0(vlf vlfVar) {
         super((byte) 2);
-        this.b = knfVar;
+        this.b = vlfVar;
     }
 
-    @Override // x63
+    @Override // w63
     public final void d() {
         super.d();
         this.b.l();
     }
 
-    public final SparseArray h(t63 t63Var) {
+    public final SparseArray h(s63 s63Var) {
         rh0[] rh0VarArr;
-        if (t63Var == null) {
-            po6.j("No frame supplied.");
+        if (s63Var == null) {
+            no6.j("No frame supplied.");
             return null;
         }
-        noh b = noh.b(t63Var);
-        Bitmap bitmap = (Bitmap) t63Var.d;
-        knf knfVar = this.b;
+        ymh b = ymh.b(s63Var);
+        Bitmap bitmap = (Bitmap) s63Var.d;
+        vlf vlfVar = this.b;
         if (bitmap != null) {
-            if (knfVar.k()) {
+            if (vlfVar.k()) {
                 try {
-                    v68 v68Var = new v68(bitmap);
-                    tgh tghVar = (tgh) knfVar.m();
-                    g4h.h(tghVar);
-                    Parcel a = tghVar.a();
-                    int i = bzf.a;
-                    a.writeStrongBinder(v68Var);
-                    bzf.a(a, b);
-                    Parcel S = tghVar.S(a, 2);
+                    h68 h68Var = new h68(bitmap);
+                    efh efhVar = (efh) vlfVar.m();
+                    t2h.h(efhVar);
+                    Parcel a = efhVar.a();
+                    int i = mxf.a;
+                    a.writeStrongBinder(h68Var);
+                    mxf.a(a, b);
+                    Parcel S = efhVar.S(a, 2);
                     rh0[] rh0VarArr2 = (rh0[]) S.createTypedArray(rh0.CREATOR);
                     S.recycle();
                     rh0VarArr = rh0VarArr2;
@@ -54,22 +54,22 @@ public final class sh0 extends x63 {
                 rh0VarArr = new rh0[0];
             }
             if (rh0VarArr == null) {
-                po6.j("Internal barcode detector error; check logcat output.");
+                no6.j("Internal barcode detector error; check logcat output.");
                 return null;
             }
         } else {
-            ByteBuffer r = t63Var.r();
-            g4h.h(r);
-            if (knfVar.k()) {
+            ByteBuffer r = s63Var.r();
+            t2h.h(r);
+            if (vlfVar.k()) {
                 try {
-                    v68 v68Var2 = new v68(r);
-                    tgh tghVar2 = (tgh) knfVar.m();
-                    g4h.h(tghVar2);
-                    Parcel a2 = tghVar2.a();
-                    int i2 = bzf.a;
-                    a2.writeStrongBinder(v68Var2);
-                    bzf.a(a2, b);
-                    Parcel S2 = tghVar2.S(a2, 1);
+                    h68 h68Var2 = new h68(r);
+                    efh efhVar2 = (efh) vlfVar.m();
+                    t2h.h(efhVar2);
+                    Parcel a2 = efhVar2.a();
+                    int i2 = mxf.a;
+                    a2.writeStrongBinder(h68Var2);
+                    mxf.a(a2, b);
+                    Parcel S2 = efhVar2.S(a2, 1);
                     rh0[] rh0VarArr3 = (rh0[]) S2.createTypedArray(rh0.CREATOR);
                     S2.recycle();
                     rh0VarArr = rh0VarArr3;

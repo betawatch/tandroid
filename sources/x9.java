@@ -3,41 +3,41 @@
 import android.os.Bundle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x9 implements cg6 {
+public final class x9 implements ag6 {
     public final /* synthetic */ String a;
     public final /* synthetic */ u9 b;
     public final /* synthetic */ w9 c;
-    public final /* synthetic */ uu2 d;
+    public final /* synthetic */ tu2 d;
 
-    public x9(uu2 uu2Var, String str, u9 u9Var, w9 w9Var) {
-        this.d = uu2Var;
+    public x9(tu2 tu2Var, String str, u9 u9Var, w9 w9Var) {
+        this.d = tu2Var;
         this.a = str;
         this.b = u9Var;
         this.c = w9Var;
     }
 
-    @Override // cg6
-    public final void b(fg6 fg6Var, vf6 vf6Var) {
-        boolean equals = vf6.ON_START.equals(vf6Var);
+    @Override // ag6
+    public final void b(dg6 dg6Var, tf6 tf6Var) {
+        boolean equals = tf6.ON_START.equals(tf6Var);
         String str = this.a;
-        uu2 uu2Var = this.d;
+        tu2 tu2Var = this.d;
         if (!equals) {
-            if (vf6.ON_STOP.equals(vf6Var)) {
-                uu2Var.e.remove(str);
+            if (tf6.ON_STOP.equals(tf6Var)) {
+                tu2Var.e.remove(str);
                 return;
             } else {
-                if (vf6.ON_DESTROY.equals(vf6Var)) {
-                    uu2Var.e(str);
+                if (tf6.ON_DESTROY.equals(tf6Var)) {
+                    tu2Var.e(str);
                     return;
                 }
                 return;
             }
         }
-        HashMap hashMap = uu2Var.e;
-        Bundle bundle = uu2Var.g;
-        HashMap hashMap2 = uu2Var.f;
+        HashMap hashMap = tu2Var.e;
+        Bundle bundle = tu2Var.g;
+        HashMap hashMap2 = tu2Var.f;
         u9 u9Var = this.b;
         w9 w9Var = this.c;
         hashMap.put(str, new z9(u9Var, w9Var));

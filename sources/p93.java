@@ -1,65 +1,40 @@
 // default package
 
-import android.database.Cursor;
-import android.util.Log;
-import android.widget.Filter;
-import androidx.appcompat.widget.SearchView;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class p93 extends Filter {
-    public o93 a;
-
-    @Override // android.widget.Filter
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    @Override // android.widget.Filter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
-        Cursor cursor;
-        izb izbVar = (izb) this.a;
-        SearchView searchView = izbVar.w;
-        String charSequence2 = charSequence == null ? "" : charSequence.toString();
-        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
-            try {
-                cursor = izbVar.f(izbVar.x, charSequence2);
-            } catch (RuntimeException e) {
-                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
-            }
-            if (cursor != null) {
-                cursor.getCount();
-                Filter.FilterResults filterResults = new Filter.FilterResults();
-                if (cursor == null) {
-                    filterResults.count = cursor.getCount();
-                    filterResults.values = cursor;
-                } else {
-                    filterResults.count = 0;
-                    filterResults.values = null;
+public class p93 extends w63 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p93(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
                 }
-                return filterResults;
-            }
+                no6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                no6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                no6.j("type should not be empty");
+                throw null;
         }
-        cursor = null;
-        Filter.FilterResults filterResults2 = new Filter.FilterResults();
-        if (cursor == null) {
-        }
-        return filterResults2;
-    }
-
-    @Override // android.widget.Filter
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        o93 o93Var = this.a;
-        Cursor cursor = o93Var.c;
-        Object obj = filterResults.values;
-        if (obj == null || obj == cursor) {
-            return;
-        }
-        o93Var.b((Cursor) obj);
     }
 }

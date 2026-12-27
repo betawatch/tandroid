@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qog implements t68 {
-    public static final qog a = new qog();
-    public static final cj4 b = new cj4("detectorOptions", w50.o(kuf.i(jwf.class, new bvf(1))));
-    public static final cj4 c = new cj4("errorCodes", w50.o(kuf.i(jwf.class, new bvf(2))));
-    public static final cj4 d = new cj4("totalInitializationMs", w50.o(kuf.i(jwf.class, new bvf(3))));
-    public static final cj4 e = new cj4("loggingInitializationMs", w50.o(kuf.i(jwf.class, new bvf(4))));
-    public static final cj4 f = new cj4("otherErrors", w50.o(kuf.i(jwf.class, new bvf(5))));
+public abstract class qog {
+    public static final Object a(long j, o13 o13Var) {
+        if (j > 0) {
+            sd1 sd1Var = new sd1(1, hwg.a(o13Var));
+            sd1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(sd1Var.e).b(j, sd1Var);
+            }
+            Object q = sd1Var.q();
+            if (q == k23.a) {
+                return q;
+            }
+        }
+        return fce.a;
+    }
 
-    @Override // ha4
-    public final void a(Object obj, Object obj2) {
-        u8h u8hVar = (u8h) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, u8hVar.a);
-        u68Var.a(c, u8hVar.b);
-        u68Var.a(d, null);
-        u68Var.a(e, null);
-        u68Var.a(f, null);
+    public static final ak3 b(b23 b23Var) {
+        z13 z13Var = b23Var.get(qr5.a);
+        ak3 ak3Var = z13Var instanceof ak3 ? (ak3) z13Var : null;
+        return ak3Var == null ? mg3.a : ak3Var;
     }
 }

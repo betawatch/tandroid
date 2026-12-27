@@ -1,31 +1,54 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class r9h {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            o1e.a(view, charSequence);
-            return;
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
         }
-        q1e q1eVar = q1e.w;
-        if (q1eVar != null && q1eVar.a == view) {
-            q1e.b(null);
+        return i2;
+    }
+
+    public static h8a b(td8 td8Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, td8Var, false);
         }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new q1e(view, charSequence);
-            return;
+        td8Var.y((int) td8Var.r(), StandardCharsets.UTF_8);
+        long r = td8Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = td8Var.y((int) td8Var.r(), StandardCharsets.UTF_8);
         }
-        q1e q1eVar2 = q1e.x;
-        if (q1eVar2 != null && q1eVar2.a == view) {
-            q1eVar2.a();
+        if (z2 && (td8Var.A() & 1) == 0) {
+            throw wd8.a("framing bit expected to be set", null);
         }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+        return new h8a(strArr, (byte) 15);
+    }
+
+    public static boolean c(int i, td8 td8Var, boolean z) {
+        if (td8Var.a() < 7) {
+            if (z) {
+                return false;
+            }
+            throw wd8.a("too short header: " + td8Var.a(), null);
+        }
+        if (td8Var.A() != i) {
+            if (z) {
+                return false;
+            }
+            throw wd8.a("expected header type " + Integer.toHexString(i), null);
+        }
+        if (td8Var.A() == 118 && td8Var.A() == 111 && td8Var.A() == 114 && td8Var.A() == 98 && td8Var.A() == 105 && td8Var.A() == 115) {
+            return true;
+        }
+        if (z) {
+            return false;
+        }
+        throw wd8.a("expected characters 'vorbis'", null);
     }
 }

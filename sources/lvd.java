@@ -1,79 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lvd implements d45 {
-    public static final lvd a;
-    private static final xqa descriptor;
+public final class lvd {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    static {
-        lvd lvdVar = new lvd();
-        a = lvdVar;
-        qx8 qx8Var = new qx8("com.google.firebase.sessions.Time", lvdVar, 3);
-        qx8Var.j("ms", false);
-        qx8Var.j("us", true);
-        qx8Var.j("seconds", true);
-        descriptor = qx8Var;
+    public lvd(long j) {
+        g(j);
     }
 
-    @Override // d45
-    public final aa6[] a() {
-        ev6 ev6Var = ev6.a;
-        return new aa6[]{ev6Var, ev6Var, ev6Var};
-    }
-
-    @Override // aa6
-    public final void b(s50 s50Var, Object obj) {
-        nvd nvdVar = (nvd) obj;
-        nvdVar.getClass();
-        xqa xqaVar = descriptor;
-        s50 a2 = s50Var.a(xqaVar);
-        long j = nvdVar.a;
-        long j2 = nvdVar.c;
-        long j3 = nvdVar.b;
-        a2.f(xqaVar, 0, j);
-        if (a2.p(xqaVar) || j3 != j * 1000) {
-            a2.f(xqaVar, 1, j3);
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        if (a2.p(xqaVar) || j2 != j / 1000) {
-            a2.f(xqaVar, 2, j2);
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
         }
-        a2.l(xqaVar);
+        this.c = j;
+        return j + this.b;
     }
 
-    @Override // aa6
-    public final Object c(bsh bshVar) {
-        xqa xqaVar = descriptor;
-        bsh b = bshVar.b(xqaVar);
-        int i = 0;
-        long j = 0;
-        long j2 = 0;
-        long j3 = 0;
-        boolean z = true;
-        while (z) {
-            int c = b.c(xqaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                j = b.h(xqaVar, 0);
-                i |= 1;
-            } else if (c == 1) {
-                j2 = b.h(xqaVar, 1);
-                i |= 2;
-            } else {
-                if (c != 2) {
-                    throw new r96(c);
-                }
-                j3 = b.h(xqaVar, 2);
-                i |= 4;
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ufe.a;
+            long g0 = ufe.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + g0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - g0) < Math.abs(j5 - g0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = ufe.a;
+        return a(ufe.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ufe.a;
+            long g0 = ufe.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = g0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= g0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = ufe.a;
+        return a(ufe.g0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        v2h.q(this.a == 9223372036854775806L);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
             }
         }
-        b.o(xqaVar);
-        return new nvd(i, j, j2, j3);
-    }
-
-    @Override // aa6
-    public final xqa d() {
-        return descriptor;
     }
 }

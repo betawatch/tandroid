@@ -1,39 +1,20 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class scf implements Runnable {
-    private final TaskCompletionSource a;
+public final class scf {
+    public final yk6 a;
+    public final hg4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ rp9 e;
 
-    public scf() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public scf(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    /* JADX WARN: Multi-variable type inference failed */
+    public scf(rp9 rp9Var, yk6 yk6Var, hg4[] hg4VarArr, boolean z, int i) {
+        this.e = rp9Var;
+        this.a = yk6Var;
+        this.b = hg4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

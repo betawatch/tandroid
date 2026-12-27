@@ -1,14 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class dqf {
-    public static final ig4 a;
-    public static final ig4[] b;
+public final class dqf implements f68 {
+    public static final dqf a = new dqf();
 
     static {
-        ig4 ig4Var = new ig4("moduleinstall", 7L);
-        a = ig4Var;
-        b = new ig4[]{ig4Var};
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

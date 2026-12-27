@@ -1,141 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class gab extends FrameLayout implements ag4, hrd {
-    public final krd a;
-    public final FrameLayout b;
-    public final o85 c;
-    public final vg0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final bp0 r;
-    public boolean s;
-    public eab w;
+public final /* synthetic */ class gab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ String c;
 
-    public gab(Context context, krd krdVar) {
-        super(context);
-        this.r = new bp0(0, this, d93.h, 320L, false);
-        this.a = krdVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        o85 o85Var = new o85(krdVar, frameLayout, true);
-        this.c = o85Var;
-        frameLayout.setBackground(o85Var);
-        o85Var.x = true;
-        addView(frameLayout, tzg.e(-1, -1, e38.D1));
-        vg0 vg0Var = new vg0(context);
-        this.d = vg0Var;
-        vg0Var.getImageReceiver().L(0);
-        addView(vg0Var, tzg.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, tzg.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(an.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(an.M(5.0f), an.M(1.0f), an.M(5.0f), an.M(1.0f));
-        textView2.setBackground(ord.Z(an.M(10.0f), 285212671));
-        addView(textView2, tzg.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
+    public /* synthetic */ gab(hdb hdbVar, String str, byte b) {
+        this.a = b;
+        this.b = hdbVar;
+        this.c = str;
     }
 
-    @Override // ag4
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        a();
-    }
-
-    public final void a() {
-        int f;
-        o85 o85Var = this.c;
-        o85Var.B = null;
-        Integer num = this.h;
-        bp0 bp0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = ord.s(ord.v0(null, ord.X5, false), ord.q1(an.V1(0.15f, 1.0f, bp0Var.e), this.h.intValue()));
-            o85Var.B = this.h;
-            this.b.invalidate();
-            textView.setTextColor(gr2.f(bp0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = ord.X5;
-            int v0 = ord.v0(null, i, false);
-            int i2 = ord.A6;
-            int f2 = gr2.f(bp0Var.e, gr2.f(0.05f, v0, ord.v0(null, i2, false)), ord.v0(null, ord.xi, false));
-            textView.setTextColor(gr2.f(bp0Var.e, gr2.f(0.5f, ord.v0(null, i, false), ord.v0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = gr2.f(0.5f, gr2.p(this.w.a.center_color, e38.d4), gr2.p(this.w.a.pattern_color, e38.d4));
-            textView.setTextColor(-1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hdb hdbVar = this.b;
+                String str = this.c;
+                f31.w(hdbVar.getContext(), wp7.w1(hdbVar.a).r4.W1.f + str, false);
+                break;
+            case 1:
+                hdb hdbVar2 = this.b;
+                String str2 = this.c;
+                f31.w(hdbVar2.getContext(), wp7.w1(hdbVar2.a).r4.W1.f + str2, false);
+                break;
+            case 2:
+                hdb hdbVar3 = this.b;
+                String str3 = this.c;
+                f31.w(hdbVar3.getContext(), wp7.w1(hdbVar3.a).r4.W1.f + str3, false);
+                break;
+            case 3:
+                hdb hdbVar4 = this.b;
+                String str4 = this.c;
+                f31.w(hdbVar4.getContext(), wp7.w1(hdbVar4.a).r4.W1.f + str4, false);
+                break;
+            case 4:
+                hdb hdbVar5 = this.b;
+                String str5 = this.c;
+                long j = hdbVar5.R1;
+                hdbVar5.e2.setLoading(false);
+                if (!TextUtils.isEmpty(str5)) {
+                    hdbVar5.dismiss();
+                    e R = LaunchActivity.R();
+                    if (R != null) {
+                        if (R instanceof qx1) {
+                            qx1 qx1Var = (qx1) R;
+                            if (qx1Var.a() == j) {
+                                w51.b0(qx1Var).I(R.raw.gift, oo6.M0(2131744549, null), an.X2(oo6.a0(null, null, 2131744547, cm3.s(j)))).k(true);
+                                break;
+                            }
+                        }
+                        q28 f = q28.f(hdbVar5.a);
+                        Long valueOf = Long.valueOf(j);
+                        Boolean bool = Boolean.FALSE;
+                        f.k(6, valueOf, bool);
+                        q28.f(hdbVar5.a).k(5, Long.valueOf(j), bool);
+                        qx1 ra = qx1.ra(j);
+                        ra.whenFullyVisible(new uab(hdbVar5, ra, (byte) 4));
+                        R.presentFragment(ra);
+                        break;
+                    }
+                } else {
+                    hdbVar5.D2(0, true, null);
+                    break;
+                }
+                break;
+            case 5:
+                hdb hdbVar6 = this.b;
+                an.g(this.c);
+                p51 k = hdbVar6.j().k(false);
+                k.u = true;
+                k.j();
+                break;
+            case 6:
+                hdb hdbVar7 = this.b;
+                String str6 = this.c;
+                hdbVar7.dismiss();
+                f31.u(hdbVar7.getContext(), "https://" + wp7.w1(hdbVar7.a).S2 + "/" + str6);
+                break;
+            case 7:
+                hdb hdbVar8 = this.b;
+                String str7 = this.c;
+                f31.w(hdbVar8.getContext(), wp7.w1(hdbVar8.a).r4.W1.f + str7, false);
+                break;
+            default:
+                hdb hdbVar9 = this.b;
+                String str8 = this.c;
+                f31.w(hdbVar9.getContext(), wp7.w1(hdbVar9.a).r4.W1.f + str8, false);
+                break;
         }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (ord.G1(textView.getBackground(), f, false)) {
-            textView.invalidate();
-        }
-    }
-
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        vg0 vg0Var = this.d;
-        if (document == null) {
-            vg0Var.c();
-            this.n = null;
-            return;
-        }
-        if (this.n == document) {
-            return;
-        }
-        this.n = document;
-        TLRPC.PhotoSize y = hk4.y(document.thumbs, an.M(100.0f), false, null, false);
-        j0c f = bw3.f(document, ord.U6, 0.3f, null);
-        StringBuilder sb = new StringBuilder();
-        sb.append(i);
-        sb.append("_");
-        sb.append(i);
-        sb.append(z ? "_nolimit_pcache" : "");
-        String sb2 = sb.toString();
-        vg0Var.setLayoutParams(tzg.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
-        vg0Var.k(oz5.b(document), sb2, oz5.c(y, document), sb2, f, obj);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        eab eabVar;
-        try {
-            if (this.f == null || this.b == null || this.c == null) {
-                return;
-            }
-            if (this.h == null && !this.s && ((eabVar = this.w) == null || eabVar.a == null)) {
-                return;
-            }
-            a();
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // ag4
-    public final void e0(float f, int i) {
     }
 }

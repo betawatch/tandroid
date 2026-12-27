@@ -1,297 +1,98 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import java.util.Iterator;
-import java.util.Stack;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_agent;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class e59 extends AnimatorListenerAdapter {
+public final /* synthetic */ class e59 implements ege {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ProfileActivity b;
 
-    public e59(uza uzaVar, ap9 ap9Var) {
-        this.a = (byte) 25;
-        this.b = uzaVar;
+    public /* synthetic */ e59(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 26:
-                t1b t1bVar = (t1b) this.b;
-                AnimatorSet animatorSet = t1bVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    t1bVar.h = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i = 0;
-        switch (this.a) {
+    @Override // ege
+    public final void a(Object obj) {
+        String r;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
             case 0:
-                sqe sqeVar = (sqe) this.b;
-                if (!sqeVar.a) {
-                    sqeVar.c0.w.W = true;
-                    sqeVar.c0.w.invalidate();
-                    break;
+                String str = (String) obj;
+                RectF rectF = ProfileActivity.o7;
+                TL_agent.agentProvider d = profileActivity.getMessagesController().E0().d(str);
+                TLRPC.User b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
+                if (d != null) {
+                    str = d.title;
                 }
+                if (b2 == null || nee.p(b2) == null) {
+                    r = nee.r(b2);
+                } else {
+                    r = "@" + nee.p(b2);
+                }
+                w51.b0(profileActivity).L(R.raw.contact_check, oo6.a0(null, null, 2131754267, str), oo6.a0(null, null, 2131754266, r), oo6.M0(2131754262, null), new xi6(profileActivity, (byte) 7)).j();
                 break;
             case 1:
-                ((r79) this.b).b.h6 = null;
-                break;
-            case 2:
-                c99 c99Var = (c99) this.b;
-                if (!c99Var.I) {
-                    c99Var.setVisibility(8);
+                View view = (View) obj;
+                RectF rectF2 = ProfileActivity.o7;
+                if (view instanceof ind) {
+                    ind indVar = (ind) view;
+                    indVar.a.setLoading(profileActivity.x5);
+                    indVar.b.setLoading(profileActivity.x5);
                     break;
                 }
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.S2((Boolean) obj);
                 break;
             case 3:
-                nc9 nc9Var = (nc9) this.b;
-                if (animator.equals(nc9Var.d)) {
-                    nc9Var.d = null;
-                    break;
+                View view2 = (View) obj;
+                RectF rectF4 = ProfileActivity.o7;
+                if (view2 instanceof mr5) {
+                    ((mr5) view2).setTextColor(fqd.u0(fqd.F6, profileActivity.D0));
+                } else if (view2 instanceof ind) {
+                    ((ind) view2).updateColors();
+                } else if (view2 instanceof ymd) {
+                    ((ymd) view2).updateColors();
+                } else if (view2 instanceof s1) {
+                    ((s1) view2).updateColors();
+                } else if (view2 instanceof b48) {
+                    ((b48) view2).getCheckBox().invalidate();
+                } else if (view2 instanceof xa9) {
+                    xa9 xa9Var = (xa9) view2;
+                    ln2 ln2Var = xa9Var.r;
+                    int M = an.M(8.0f);
+                    int i = fqd.i6;
+                    bqd bqdVar = xa9Var.a;
+                    int q1 = fqd.q1(0.1f, fqd.u0(i, bqdVar));
+                    int q12 = fqd.q1(0.22f, fqd.u0(i, bqdVar));
+                    ln2Var.setBackground(fqd.h0(M, M, M, M, q1, q12, q12));
+                    ln2Var.setTextColor(fqd.u0(i, bqdVar));
+                } else if (view2 instanceof c99) {
+                    ((c99) view2).updateColors();
                 }
-                break;
-            case 4:
-                ProfileStoriesView profileStoriesView = (ProfileStoriesView) this.b;
-                n79 n79Var = profileStoriesView.h;
-                profileStoriesView.K = 1.0f;
-                n79Var.V = 1.0f;
-                n79Var.invalidate();
-                profileStoriesView.invalidate();
-                break;
-            case 5:
-                ((uf9) this.b).b();
-                break;
-            case 6:
-                ((dl9) this.b).h.setVisibility(8);
-                break;
-            case 7:
-                ((Runnable) this.b).run();
-                break;
-            case 8:
-                ((cm9) this.b).y.c();
-                break;
-            case 9:
-                oo9 oo9Var = (oo9) this.b;
-                View view = oo9Var.e1;
-                if (view != null) {
-                    view.setVisibility(8);
-                }
-                if (oo9Var.h1()) {
-                    oo9Var.invalidate();
-                    break;
-                }
-                break;
-            case 10:
-                uu9 uu9Var = (uu9) this.b;
-                if (!uu9Var.x) {
-                    uu9Var.w.setVisibility(8);
-                    break;
-                }
-                break;
-            case 11:
-                super.onAnimationEnd(animator);
-                ((j1a) this.b).w = null;
-                break;
-            case 12:
-                d6a d6aVar = (d6a) this.b;
-                if (d6aVar.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) d6aVar.getParent()).removeView(d6aVar);
-                    break;
-                }
-                break;
-            case 13:
-                tca tcaVar = (tca) this.b;
-                if (tcaVar.s != null) {
-                    tcaVar.j();
-                    tcaVar.s.invalidate();
-                    tcaVar.e.invalidate();
-                    tcaVar.invalidate();
-                    tcaVar.s = null;
-                    break;
-                }
-                break;
-            case 14:
-                ((yca) this.b).d = false;
-                break;
-            case 15:
-                ((kfa) this.b).S0.setVisibility(8);
-                break;
-            case 16:
-                ((xfa) this.b).d.c0.n0 = 1.0f;
-                break;
-            case 17:
-                SecretMediaViewer secretMediaViewer = ((xfa) this.b).d;
-                secretMediaViewer.c0.setVisibility(4);
-                secretMediaViewer.c0.n0 = 1.0f;
-                break;
-            case 18:
-                pja pjaVar = ((gia) this.b).e;
-                pjaVar.W0.I = 0.0f;
-                pjaVar.W0 = null;
-                pjaVar.l0.invalidate();
-                break;
-            case 19:
-                tu5.a();
-                pja pjaVar2 = (pja) this.b;
-                nia niaVar = pjaVar2.l0;
-                nia niaVar2 = pjaVar2.l0;
-                niaVar.setLayerType(0, null);
-                hia hiaVar = pjaVar2.j0;
-                hiaVar.setLayerType(0, null);
-                pjaVar2.i0.setLayerType(0, null);
-                pjaVar2.f0.setLayerType(0, null);
-                ga2 ga2Var = pjaVar2.r0;
-                if (ga2Var != null) {
-                    ga2Var.setLayerType(0, null);
-                }
-                View view2 = pjaVar2.q0;
-                if (view2 != null) {
-                    view2.setLayerType(0, null);
-                }
-                hiaVar.a();
-                pjaVar2.h0.m(false);
-                e38.e().k(e38.m1, 512);
-                pjaVar2.b2.e();
-                an.h3(new v28(e38.e(), (byte) 3));
-                pjaVar2.f();
-                pjaVar2.D(1.0f);
-                for (int i2 = 0; i2 < niaVar2.getChildCount(); i2++) {
-                    View childAt = niaVar2.getChildAt(i2);
-                    childAt.setScaleX(1.0f);
-                    childAt.setScaleY(1.0f);
-                }
-                while (true) {
-                    int childCount = pjaVar2.h0.b.getChildCount();
-                    u54 u54Var = pjaVar2.h0;
-                    if (i >= childCount) {
-                        u54Var.b.invalidate();
-                        pjaVar2.o0.invalidate();
-                        niaVar2.invalidate();
-                        break;
-                    } else {
-                        View childAt2 = u54Var.b.getChildAt(i);
-                        childAt2.setScaleX(1.0f);
-                        childAt2.setScaleY(1.0f);
-                        i++;
-                    }
-                }
-            case 20:
-                ((mla) this.b).Q = null;
-                break;
-            case 21:
-                wla wlaVar = (wla) this.b;
-                wlaVar.x = null;
-                wlaVar.r = 1.0f;
-                wlaVar.invalidate();
-                break;
-            case 22:
-                iqa iqaVar = (iqa) this.b;
-                if (animator == iqaVar.h) {
-                    iqaVar.h = null;
-                    break;
-                }
-                break;
-            case 23:
-                ((pwa) this.b).f = null;
-                break;
-            case 24:
-                k79 k79Var = (k79) this.b;
-                if (k79Var.getParent() != null) {
-                    ((ViewGroup) k79Var.getParent()).removeView(k79Var);
-                    break;
-                }
-                break;
-            case 25:
-                uza uzaVar = (uza) this.b;
-                it4 it4Var = uzaVar.c;
-                it4Var.setAlpha(1.0f);
-                ap9.w0(it4Var);
-                uzaVar.a.removeView(it4Var);
-                break;
-            case 26:
-                t1b t1bVar = (t1b) this.b;
-                AnimatorSet animatorSet = t1bVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    t1bVar.h = null;
-                    break;
-                }
-                break;
-            case 27:
-                v1b v1bVar = (v1b) this.b;
-                v1bVar.n.P0 = true;
-                v1bVar.invalidate();
-                break;
-            case 28:
-                y4b y4bVar = (y4b) this.b;
-                if (y4bVar.f == animator) {
-                    y4bVar.f = null;
-                    break;
-                }
+                c89 c89Var = profileActivity.d;
+                profileActivity.a.getClass();
+                c89Var.d(RecyclerView.U(view2));
+                profileActivity.d.getClass();
                 break;
             default:
-                r8b r8bVar = (r8b) this.b;
-                Stack stack = r8bVar.c;
-                Iterator it = r8bVar.h.iterator();
-                while (it.hasNext()) {
-                    n8b n8bVar = (n8b) it.next();
-                    if (stack.size() < r8bVar.d) {
-                        stack.push(n8bVar);
-                    }
-                    it.remove();
-                }
-                Runnable runnable = r8bVar.q;
-                if (runnable != null) {
-                    runnable.run();
-                    r8bVar.q = null;
-                }
-                r8bVar.r = null;
-                r8bVar.invalidateSelf();
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.getClass();
+                ArrayList arrayList = new ArrayList(1);
+                arrayList.add((TLRPC.InputStickerSet) obj);
+                profileActivity.showDialog(new h54(profileActivity, profileActivity.getParentActivity(), profileActivity.D0, arrayList));
                 break;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((c99) obj).setVisibility(0);
-                break;
-            case 14:
-                yca ycaVar = (yca) obj;
-                ycaVar.d = true;
-                if (ycaVar.getParent() instanceof HorizontalScrollView) {
-                    ((HorizontalScrollView) ycaVar.getParent()).requestDisallowInterceptTouchEvent(false);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
-    }
-
-    public /* synthetic */ e59(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

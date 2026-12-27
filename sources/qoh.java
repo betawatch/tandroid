@@ -1,39 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qoh extends c4 {
-    public static final Parcelable.Creator<qoh> CREATOR = new vbh((byte) 25);
-    public final ArrayList a;
+public final class qoh {
+    public final Object a;
 
-    public qoh(ArrayList arrayList) {
-        g4h.h(arrayList);
-        this.a = arrayList;
+    public qoh(koh kohVar) {
+        Charset charset = iph.a;
+        this.a = kohVar;
+        kohVar.a = this;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qoh)) {
-            return false;
-        }
-        ArrayList arrayList = ((qoh) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    public final void a(int i, Object obj, xqh xqhVar) {
+        koh kohVar = (koh) this.a;
+        kohVar.i(i, 3);
+        xqhVar.b((mnh) obj, kohVar.a);
+        kohVar.i(i, 4);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+    public final void b(int i, Object obj, xqh xqhVar) {
+        mnh mnhVar = (mnh) obj;
+        koh kohVar = (koh) this.a;
+        kohVar.j((i << 3) | 2);
+        kohVar.j(mnhVar.a(xqhVar));
+        xqhVar.b(mnhVar, kohVar.a);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.p(parcel, 1, this.a);
-        g6h.s(parcel, r);
+    public qoh(ob5 ob5Var) {
+        this.a = ob5Var;
     }
 }

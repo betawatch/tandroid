@@ -1,27 +1,42 @@
 // default package
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class kmf {
-    public static final Class a;
-    public static final boolean b;
+public final class kmf implements lj1 {
+    public final d7f a;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
+    public kmf(d7f d7fVar) {
+        this.a = d7fVar;
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    @Override // lj1
+    public final void a(xof xofVar) {
+        t2h.i(xofVar, "channel must not be null");
+    }
+
+    @Override // lj1
+    public final void b(xof xofVar) {
+        t2h.i(xofVar, "channel must not be null");
+    }
+
+    @Override // lj1
+    public final void c(xof xofVar) {
+        t2h.i(xofVar, "channel must not be null");
+    }
+
+    @Override // lj1
+    public final void d(xof xofVar) {
+        t2h.i(xofVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && kmf.class == obj.getClass() && this.a == ((kmf) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

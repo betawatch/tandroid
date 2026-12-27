@@ -1,207 +1,320 @@
 // default package
 
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface pf2 {
-    void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str);
-
-    void A1();
-
-    void B(wf2 wf2Var);
-
-    void B0(wf2 wf2Var, boolean z);
-
-    boolean B1(ao aoVar);
-
-    void D0(wf2 wf2Var);
-
-    void E(wf2 wf2Var, TLRPC.Document document, RectF rectF);
-
-    void F(wf2 wf2Var);
-
-    void F1(wf2 wf2Var, TLObject tLObject, boolean z);
-
-    void H(wf2 wf2Var, int i, float f, float f2, boolean z);
-
-    void H1(wf2 wf2Var);
-
-    void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    boolean J();
-
-    void J1(wf2 wf2Var);
-
-    void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z);
-
-    yu8 K1();
-
-    boolean L();
-
-    void L0(wf2 wf2Var);
-
-    void L1(String str, String str2);
-
-    void M0(wf2 wf2Var, float f, float f2);
-
-    boolean M1(long j);
-
-    int O();
-
-    boolean O0(wf2 wf2Var, q9c q9cVar);
-
-    void P(wf2 wf2Var);
-
-    String P0(wf2 wf2Var);
-
-    void P1(wf2 wf2Var);
-
-    int Q(wf2 wf2Var);
-
-    void Q0(wf2 wf2Var);
-
-    void R(wf2 wf2Var);
-
-    boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock);
-
-    void S0();
-
-    boolean S1(vh7 vh7Var);
-
-    by1 T();
-
-    void T0(wf2 wf2Var);
-
-    void U(vh7 vh7Var);
-
-    void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z);
-
-    void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia);
-
-    void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
-
-    void W(wf2 wf2Var, vc8 vc8Var);
-
-    void W0(wf2 wf2Var);
-
-    boolean W1(wf2 wf2Var, TLRPC.User user);
-
-    void X(wf2 wf2Var, TLRPC.User user, float f, float f2);
-
-    boolean Y1(wf2 wf2Var);
-
-    void Z(int i);
-
-    void Z0(wf2 wf2Var);
-
-    boolean a0();
-
-    boolean b();
-
-    CharacterStyle b0(wf2 wf2Var);
-
-    void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3);
-
-    void c2(wf2 wf2Var, float f, float f2);
-
-    boolean d0();
-
-    void d2();
-
-    void e0(vh7 vh7Var);
-
-    void e2(wf2 wf2Var);
-
-    void f0(String str);
-
-    void f1(wf2 wf2Var, float f, float f2);
-
-    void g0(wf2 wf2Var, int i);
-
-    void g1(wf2 wf2Var);
-
-    boolean h1(wf2 wf2Var, q9c q9cVar, boolean z);
-
-    void h2(wf2 wf2Var, boolean z, boolean z2);
-
-    boolean i();
-
-    void i0(wf2 wf2Var);
-
-    boolean i1();
-
-    boolean i2(int i);
-
-    void j();
-
-    boolean j1(vh7 vh7Var);
-
-    boolean j2(wf2 wf2Var, vh7 vh7Var);
-
-    boolean k0(wf2 wf2Var, boolean z);
-
-    boolean k1(wf2 wf2Var, int i);
-
-    void k2();
-
-    void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void l1(wf2 wf2Var, boolean z);
-
-    rpd l2();
-
-    void m1(sh7 sh7Var);
-
-    void m2(wf2 wf2Var);
-
-    void n(wf2 wf2Var);
-
-    void n0(wf2 wf2Var, int i, int i2);
-
-    boolean o0(wf2 wf2Var, TLRPC.Chat chat);
-
-    void p0(wf2 wf2Var, float f, float f2, boolean z);
-
-    void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i);
-
-    void q0();
-
-    void r();
-
-    boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer);
-
-    void r1(wf2 wf2Var, int i);
-
-    void s1(wf2 wf2Var, boolean z, boolean z2);
-
-    void t0(wf2 wf2Var, long j);
-
-    String u(long j);
-
-    boolean u0(wf2 wf2Var);
-
-    void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2);
-
-    int v0();
-
-    void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z);
-
-    void w(wf2 wf2Var, float f, float f2);
-
-    void w1(wf2 wf2Var);
-
-    boolean x1();
-
-    boolean y0(long j);
-
-    void y1(wf2 wf2Var, ct0 ct0Var);
+public final class pf2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final je0 c;
+    public final RectF d;
+    public final o71 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public boolean j;
+    public int k;
+    public float l;
+    public int[] m;
+    public int[] n;
+    public boolean o;
+    public int p;
+    public int q;
+    public float r;
+    public f3a s;
+    public int t;
+    public un6 u;
+    public boolean v;
+    public final float[] w;
+    public final /* synthetic */ vf2 x;
+
+    public pf2(vf2 vf2Var, boolean z) {
+        this.x = vf2Var;
+        ImageReceiver imageReceiver = new ImageReceiver(vf2Var);
+        this.b = imageReceiver;
+        this.c = new je0((bqd) null);
+        this.d = new RectF();
+        this.e = new o71(vf2Var);
+        this.w = new float[8];
+        this.a = z;
+        imageReceiver.p0(an.M(16.0f) / 2);
+        if (vf2Var.R0) {
+            imageReceiver.H();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x02cf  */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x0334  */
+    /* JADX WARN: Removed duplicated region for block: B:150:0x02b3  */
+    /* JADX WARN: Removed duplicated region for block: B:160:0x01ef  */
+    /* JADX WARN: Removed duplicated region for block: B:161:0x01bd  */
+    /* JADX WARN: Removed duplicated region for block: B:165:0x0122  */
+    /* JADX WARN: Removed duplicated region for block: B:169:0x00f6  */
+    /* JADX WARN: Removed duplicated region for block: B:171:0x00e5  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00c5  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00f0  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0120  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x01b7  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x01ce  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x0210  */
+    /* JADX WARN: Type inference failed for: r17v0 */
+    /* JADX WARN: Type inference failed for: r17v1 */
+    /* JADX WARN: Type inference failed for: r17v2 */
+    /* JADX WARN: Type inference failed for: r17v3 */
+    /* JADX WARN: Type inference failed for: r17v4 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(String str, TLObject tLObject, CharSequence charSequence, TextPaint textPaint, CharSequence charSequence2, int i, boolean z) {
+        int i2;
+        int F;
+        boolean z2;
+        boolean z3;
+        SpannableStringBuilder f4;
+        float f;
+        float f2;
+        int min;
+        int i3;
+        float f3;
+        int i4;
+        StaticLayout j3;
+        int i5;
+        boolean z4;
+        StaticLayout staticLayout;
+        TLRPC.ChatPhoto chatPhoto;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        CharSequence charSequence3 = charSequence;
+        int M = i - (z ? 0 : an.M(22.0f));
+        int i6 = i - M;
+        this.q = an.M(16.0f);
+        StaticLayout j32 = vf2.j3(M, vf2.He, str);
+        this.f = j32;
+        if (j32 != null) {
+            int M2 = an.M(4.0f) + vf2.R1(j32);
+            M -= M2;
+            this.q = dd9.v(6.0f, M2, this.q);
+        }
+        boolean z5 = tLObject instanceof TLRPC.User;
+        vf2 vf2Var = this.x;
+        if (z5) {
+            F = nee.f((TLRPC.User) tLObject);
+        } else {
+            if (!(tLObject instanceof TLRPC.Chat)) {
+                i2 = 0;
+                this.p = i2;
+                z2 = this.a;
+                z3 = tLObject == null && (!z2 ? TextUtils.isEmpty(charSequence3) : !(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null));
+                this.o = z3;
+                ImageReceiver imageReceiver = this.b;
+                if (z3) {
+                    imageReceiver.f();
+                } else {
+                    je0 je0Var = this.c;
+                    je0Var.o(tLObject);
+                    imageReceiver.T(tLObject, je0Var, null);
+                    M -= an.M(20.0f);
+                    this.q = dd9.v(20.0f, this.f == null ? an.M(6.0f) : 0, this.q);
+                }
+                f4 = vf2.f4(charSequence2);
+                int i7 = i / 2;
+                if (f4 != null) {
+                    f = 6.0f;
+                    f2 = 4.0f;
+                    min = 0;
+                } else {
+                    f = 6.0f;
+                    f2 = 4.0f;
+                    min = Math.min(i7, (int) Math.ceil(vf2.Ge.measureText(f4, 0, f4.length())));
+                }
+                uf2 uf2Var = vf2Var.Q6;
+                int i8 = (uf2Var == null || z2) ? ConnectionsManager.DEFAULT_DATACENTER_ID : (int) (i * 0.3f);
+                if (f4 != null) {
+                    min = 0;
+                } else if (!z2 && uf2Var == null) {
+                    min = Math.min(min, an.M(48.0f));
+                }
+                if (z2 && charSequence3 != null && charSequence3.length() > 14) {
+                    int i9 = 13;
+                    if (Character.isLowSurrogate(charSequence3.charAt(13)) && Character.isHighSurrogate(charSequence3.charAt(12))) {
+                        i9 = 12;
+                    }
+                    if (charSequence3 instanceof Spanned) {
+                        Spanned spanned = (Spanned) charSequence3;
+                        f3 = 20.0f;
+                        Object[] spans = spanned.getSpans(0, charSequence3.length(), Object.class);
+                        int length = spans.length;
+                        int i10 = 0;
+                        i4 = 1;
+                        while (i10 < length) {
+                            Object obj = spans[i10];
+                            int i11 = M;
+                            int spanStart = spanned.getSpanStart(obj);
+                            int spanEnd = spanned.getSpanEnd(obj);
+                            if (spanStart < i9 && spanEnd > i9) {
+                                i9 = spanStart;
+                            }
+                            i10++;
+                            M = i11;
+                        }
+                        i3 = M;
+                    } else {
+                        i3 = M;
+                        f3 = 20.0f;
+                        i4 = 1;
+                    }
+                    while (true) {
+                        if (i9 > 0) {
+                            if (!Character.isWhitespace(charSequence3.charAt(i9 - 1))) {
+                                charSequence3 = new SpannableStringBuilder(charSequence3.subSequence(0, i9)).append((char) 8230);
+                                break;
+                            }
+                            i9--;
+                        } else {
+                            break;
+                        }
+                    }
+                } else {
+                    i3 = M;
+                    f3 = 20.0f;
+                    i4 = 1;
+                }
+                j3 = vf2.j3(Math.min(i8, i3 - (f4 == null ? an.M(f2) + min : 0)), textPaint, charSequence3);
+                this.g = j3;
+                if (j3 == null) {
+                    int M3 = an.M(f2) + vf2.R1(j3);
+                    i5 = i3 - M3;
+                    this.q = ((this.f != null || this.o) ? 0 : an.M(f)) + M3 + this.q;
+                } else {
+                    i5 = i3;
+                }
+                this.i = null;
+                this.k = 0;
+                z4 = (!z2 || vf2Var.Q6 != null || f4 == null || i5 <= an.M(24.0f)) ? false : i4;
+                this.j = z4;
+                if (z4) {
+                    if (i5 > an.M(24.0f)) {
+                        TextPaint textPaint2 = vf2.Ge;
+                        if (vf2Var.Q6 == null) {
+                            i5 = Math.min(i7, i5);
+                        }
+                        staticLayout = vf2.j3(i5, textPaint2, f4);
+                    } else {
+                        staticLayout = null;
+                    }
+                    this.h = staticLayout;
+                } else {
+                    int M4 = this.o ? an.M(f3) : 0;
+                    StaticLayout staticLayout2 = this.g;
+                    int R1 = M4 + (staticLayout2 != null ? vf2.R1(staticLayout2) + an.M(f2) : 0);
+                    this.k = R1;
+                    int i12 = i5 + R1;
+                    this.m = new int[]{R1, 0};
+                    int[] iArr = {0, Math.max(0, Math.min(cz6.z(12.0f, an.M(60.0f), i6), i12 / 2))};
+                    this.n = iArr;
+                    StaticLayout t = vf2.t(f4, vf2.Ge, i12, this.m, iArr);
+                    this.h = t;
+                    boolean z6 = t.getParagraphDirection(0) == -1 ? i4 : false;
+                    if (z6) {
+                        int[] iArr2 = this.m;
+                        int[] iArr3 = this.n;
+                        iArr2[i4] = iArr3[i4];
+                        iArr3[i4] = 0;
+                        this.h = vf2.t(f4, vf2.Ge, i12, iArr2, iArr3);
+                    }
+                    if (this.h.getLineCount() > i4) {
+                        this.i = this.h;
+                    }
+                    this.l = this.k;
+                    if (z6) {
+                        float lineLeft = this.h.getLineLeft(0);
+                        this.l = lineLeft;
+                        StaticLayout staticLayout3 = this.i;
+                        if (staticLayout3 != null) {
+                            lineLeft = Math.min(lineLeft, staticLayout3.getLineLeft(1) + this.k);
+                            this.l = lineLeft;
+                        }
+                        this.l = Math.max(lineLeft, this.k);
+                    }
+                }
+                if (this.h != null) {
+                    if (this.g == null && this.f == null) {
+                        return;
+                    }
+                    this.q -= an.M(f2);
+                    return;
+                }
+                int M5 = this.q + ((this.f == null && !this.o && this.g == null) ? an.M(f) : 0);
+                boolean z7 = this.j;
+                StaticLayout staticLayout4 = this.h;
+                if (!z7) {
+                    this.q = vf2.R1(staticLayout4) + M5;
+                    return;
+                }
+                boolean z8 = staticLayout4.getParagraphDirection(0) == -1;
+                StaticLayout staticLayout5 = this.h;
+                int ceil = ((int) Math.ceil(z8 ? staticLayout5.getWidth() - this.l : staticLayout5.getLineWidth(0))) + M5;
+                this.q = ceil;
+                if (this.i == null || z8) {
+                    return;
+                }
+                this.q = Math.max(ceil, (M5 - this.k) + ((int) Math.ceil(r3.getLineWidth(1))));
+                return;
+            }
+            F = xg2.F((TLRPC.Chat) tLObject);
+        }
+        if (F < 7) {
+            i2 = fqd.u0(fqd.l8[F], vf2Var.pc);
+        } else {
+            np7 np7Var = wp7.w1(vf2Var.g6).K3;
+            mp7 d = np7Var != null ? np7Var.d(F) : null;
+            i2 = d != null ? d.e(0, vf2Var.pc) : fqd.u0(fqd.zd, vf2Var.pc);
+        }
+        this.p = i2;
+        z2 = this.a;
+        if (tLObject == null) {
+        }
+        this.o = z3;
+        ImageReceiver imageReceiver2 = this.b;
+        if (z3) {
+        }
+        f4 = vf2.f4(charSequence2);
+        int i72 = i / 2;
+        if (f4 != null) {
+        }
+        uf2 uf2Var2 = vf2Var.Q6;
+        if (uf2Var2 == null) {
+        }
+        if (f4 != null) {
+        }
+        if (z2) {
+        }
+        i3 = M;
+        f3 = 20.0f;
+        i4 = 1;
+        j3 = vf2.j3(Math.min(i8, i3 - (f4 == null ? an.M(f2) + min : 0)), textPaint, charSequence3);
+        this.g = j3;
+        if (j3 == null) {
+        }
+        this.i = null;
+        this.k = 0;
+        if (z2) {
+        }
+        this.j = z4;
+        if (z4) {
+        }
+        if (this.h != null) {
+        }
+    }
 }

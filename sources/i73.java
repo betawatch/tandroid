@@ -1,61 +1,74 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i73 implements u05 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public abstract class i73 {
+    public static final d73 a = new d73();
+    public static final Set b;
+    public static final boolean c;
+    public static final /* synthetic */ int d = 0;
 
-    public /* synthetic */ i73(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length == 0) {
+            set = u94.a;
+        } else if (length != 1) {
+            set = new LinkedHashSet(zx6.b(numArr.length));
+            for (Integer num : numArr) {
+                set.add(num);
+            }
+        } else {
+            set = Collections.singleton(numArr[0]);
+            set.getClass();
+        }
+        b = set;
+        c = true;
     }
 
-    @Override // u05
-    public final Object invoke() {
-        String[] names;
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((w05) obj2).invoke(((zp9) obj).a);
-                return rdeVar;
-            case 1:
-                ((w05) obj2).invoke(((zp9) obj).a);
-                return rdeVar;
-            default:
-                xqa xqaVar = (xqa) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                qmf.a((j96) obj, xqaVar);
-                int f = xqaVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = xqaVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof s96) {
-                            arrayList.add(obj3);
-                        }
-                    }
-                    s96 s96Var = (s96) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (s96Var != null && (names = s96Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = i46.a(xqaVar.e(), zqa.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new r96("The suggested name '" + str + "' for " + str2 + ' ' + xqaVar.g(i) + " is already one of the names for " + str2 + ' ' + xqaVar.g(((Number) ny6.a(linkedHashMap, str)).intValue()) + " in " + xqaVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
-                        }
-                    }
-                }
-                return linkedHashMap.isEmpty() ? t94.a : linkedHashMap;
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, j15 j15Var, Executor executor, z63 z63Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        z63Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
         }
+        Object invoke = j15Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (v73.a(cancellationSignal)) {
+            return true;
+        }
+        executor.execute(new rz2((Object) z63Var, invoke, (byte) 18));
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

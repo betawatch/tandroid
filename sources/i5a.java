@@ -1,69 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class i5a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m5a b;
+    public final /* synthetic */ y5a b;
+    public final /* synthetic */ u5a c;
 
-    public /* synthetic */ i5a(m5a m5aVar, byte b) {
-        this.a = b;
-        this.b = m5aVar;
+    public /* synthetic */ i5a(y5a y5aVar, u5a u5aVar, Exception exc) {
+        this.a = (byte) 2;
+        this.b = y5aVar;
+        this.c = u5aVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        m5a m5aVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (m5aVar.W0) {
-                    try {
-                        if (m5aVar.Z == null) {
-                            m5aVar.Z = new jh6();
-                        }
-                        if (m5aVar.p && m5aVar.Y == null) {
-                            m5aVar.Y = new x5a();
-                        }
-                        if (m5aVar.a0 == null) {
-                            m5aVar.a0 = new j7a();
-                            break;
-                        }
-                    } catch (RuntimeException e) {
-                        m5aVar.z(e);
-                        return;
-                    }
-                }
-                break;
+                y5a y5aVar = this.b;
+                u5a u5aVar = this.c;
+                ((lmd) y5aVar.e).c(u5aVar.a);
+                return;
             case 1:
-                m5aVar.j();
-                break;
-            case 2:
-                m5aVar.L1 = 0L;
-                m5aVar.I();
-                break;
-            case 3:
-                m5aVar.j2 = false;
-                if (m5aVar.W0) {
-                    if (m5aVar.N0 && m5aVar.z0 != 0) {
-                        m5aVar.j();
-                        break;
-                    } else if (m5aVar.d0 != 0) {
-                        m5aVar.g();
-                        m5aVar.s();
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                m5aVar.I();
-                break;
+                y5a y5aVar2 = this.b;
+                u5a u5aVar2 = this.c;
+                ((lmd) y5aVar2.e).c(u5aVar2.a);
+                return;
             default:
-                if (m5aVar.z0 != 0) {
-                    m5aVar.y0 = true;
-                    break;
+                y5a y5aVar3 = this.b;
+                u5a u5aVar3 = this.c;
+                v5a v5aVar = y5aVar3.e;
+                long j = u5aVar3.a;
+                lmd lmdVar = (lmd) v5aVar;
+                synchronized (lmdVar) {
+                    lmdVar.c(j);
                 }
-                break;
+                return;
         }
+    }
+
+    public /* synthetic */ i5a(y5a y5aVar, u5a u5aVar, int i, byte b) {
+        this.a = b;
+        this.b = y5aVar;
+        this.c = u5aVar;
     }
 }

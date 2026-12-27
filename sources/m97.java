@@ -1,32 +1,32 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class m97 {
-    public static void a(MediaRoute2Info.Builder builder, h87 h87Var) {
-        if (h87Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(h87Var.a());
+public final class m97 {
+    public final r06 a;
+    public final int b;
+    public final long c;
+
+    public m97(List list, int i, long j) {
+        this.a = r06.q(list);
+        this.b = i;
+        this.c = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof m97)) {
+            return false;
+        }
+        m97 m97Var = (m97) obj;
+        return this.a.equals(m97Var.a) && this.b == m97Var.b && this.c == m97Var.c;
     }
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+    public final int hashCode() {
+        return czg.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

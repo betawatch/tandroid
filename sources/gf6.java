@@ -1,73 +1,9 @@
 // default package
 
-import java.util.logging.Logger;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gf6 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
-
-    public gf6(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new pc1();
-                this.a = cls.getName();
-                break;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                break;
-        }
-    }
-
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((y39) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((pc1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public gf6(String str, kc5 kc5Var, w05 w05Var, k23 k23Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public gf6(int[] iArr, y39 y39Var) {
-        this.b = iArr;
-        this.a = y39Var;
-    }
+public interface gf6 extends List {
+    Object a();
 }

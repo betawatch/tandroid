@@ -1,29 +1,17 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class ja7 extends ia7 {
-    @Override // ia7
-    public final tb7 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        tb7 tb7Var = new tb7();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            yaf.i("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            po6.j("packageName should be nonempty");
-            return null;
-        }
-        tb7Var.a = new vb7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return tb7Var;
-    }
+public final class ja7 extends Handler {
+    public pt6 a;
+    public final /* synthetic */ ma7 b;
 
-    @Override // ia7
-    public final void d(tb7 tb7Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ja7(ma7 ma7Var, Looper looper) {
+        super(looper);
+        this.b = ma7Var;
     }
 }

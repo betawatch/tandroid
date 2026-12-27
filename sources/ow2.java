@@ -1,80 +1,32 @@
 // default package
 
 import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ow2 extends pw2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+public abstract class ow2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public ow2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public ow2(String str) {
+        this.a = str;
     }
 
-    @Override // pw2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
-            return false;
-        }
-        double max = Math.max(this.e, Math.min(this.f, d));
-        if (max == this.i || Math.abs(max - this.i) < this.g) {
-            return false;
-        }
-        this.i = max;
-        editor.putLong(e(), Double.doubleToRawLongBits(max));
-        return true;
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    @Override // pw2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h != 2) {
-            return false;
-        }
-        double d = this.i;
-        double d2 = this.d;
-        if (d == d2) {
-            return false;
-        }
-        this.i = d2;
-        editor.remove(e());
-        return true;
-    }
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
 
-    @Override // pw2
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                mk4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
-        }
-    }
+    public abstract boolean c(SharedPreferences.Editor editor);
 
-    public final String toString() {
-        return this.a + "=" + this.i;
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

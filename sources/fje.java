@@ -1,44 +1,48 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class fje implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ sh8 c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fje extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final jr6 d = new jr6("VideoInfo", null);
+    public static final Parcelable.Creator<fje> CREATOR = new yzf((byte) 9);
 
-    public fje(sh8 sh8Var, View view) {
-        this.c = sh8Var;
-        z8b z8bVar = new z8b((Object) view, (kt4) z8b.p, 0.0f);
-        sh8Var.c = z8bVar;
-        z8bVar.m.a(1.0f);
-        ((z8b) sh8Var.c).m.b(350.0f);
+    public fje(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = an.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
-            return;
+        if (!(obj instanceof fje)) {
+            return false;
         }
-        sh8 sh8Var = this.c;
-        ((z8b) sh8Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
-        }
-        ((z8b) sh8Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((z8b) sh8Var.c).h();
+        fje fjeVar = (fje) obj;
+        return this.b == fjeVar.b && this.a == fjeVar.a && this.c == fjeVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        s4h.s(parcel, r);
     }
 }

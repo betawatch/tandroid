@@ -1,48 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class ima extends ib8 {
-    public final /* synthetic */ ewb c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ lma e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ima implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xoa b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public ima(lma lmaVar, ewb ewbVar, Context context) {
-        this.e = lmaVar;
-        this.c = ewbVar;
-        this.d = context;
+    public /* synthetic */ ima(xoa xoaVar, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = xoaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
-    @Override // ib8
-    public final void a(poe poeVar, Object obj) {
-        poeVar.removeView((View) obj);
-        this.e.K.remove(obj);
-    }
-
-    @Override // ib8
-    public final int b() {
-        return this.e.J.size();
-    }
-
-    @Override // ib8
-    public final Object e(poe poeVar, int i) {
-        lma lmaVar = this.e;
-        hma hmaVar = new hma(this, this.c, this.d, lmaVar.L, new rx9(this, (byte) 6));
-        hmaVar.setTag(Integer.valueOf(i));
-        hmaVar.setShadowDrawable(lmaVar.s);
-        hmaVar.setPadding(0, an.M(16.0f), 0, 0);
-        hmaVar.f(lmaVar.H, (kma) lmaVar.J.get(i));
-        hmaVar.setListBottomPadding(lmaVar.d);
-        poeVar.addView(hmaVar);
-        lmaVar.K.add(hmaVar);
-        return hmaVar;
-    }
-
-    @Override // ib8
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        xoa xoaVar = this.b;
+        switch (b) {
+            case 0:
+                xoaVar.getMessagesController().y3(arrayList, j);
+                break;
+            case 1:
+                xoaVar.getMessagesController().y3(arrayList, j);
+                break;
+            default:
+                xoaVar.getMessagesController().y3(arrayList, j);
+                break;
+        }
     }
 }

@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class fvf implements t68 {
-    public static final fvf a = new fvf();
+import java.io.IOException;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public final class fvf extends IOException {
+    public static fvf a() {
+        return new fvf("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static fvf b() {
+        return new fvf("Failed to parse the message.");
     }
 }

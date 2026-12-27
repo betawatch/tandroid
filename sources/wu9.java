@@ -1,45 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum wu9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+public final class wu9 extends b86 {
+    public final c86 e;
 
-    public static final Parcelable.Creator<wu9> CREATOR = new klf((byte) 5);
-    public final String a;
-
-    wu9(String str) {
-        this.a = str;
+    public wu9(c86 c86Var) {
+        this.e = c86Var;
     }
 
-    public static wu9 a(String str) {
-        for (wu9 wu9Var : values()) {
-            if (str.equals(wu9Var.a)) {
-                return wu9Var;
-            }
+    @Override // b86
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // b86
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof iu2;
+        c86 c86Var = this.e;
+        if (z) {
+            c86Var.resumeWith(c4h.a(((iu2) v).a));
+        } else {
+            c86Var.resumeWith(blf.a(v));
         }
-        throw new vu9(qz6.n("Resident key requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

@@ -1,126 +1,93 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e58 implements tp3, ve, mc9 {
-    public final /* synthetic */ NotificationsCustomSettingsActivity a;
+public final class e58 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ h58 b;
 
-    public /* synthetic */ e58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.a = notificationsCustomSettingsActivity;
+    public e58(h58 h58Var, Context context) {
+        this.b = h58Var;
+        this.a = context;
     }
 
-    @Override // tp3
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // mc9
-    public final void i(q58 q58Var) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.x.add(0, q58Var);
-        notificationsCustomSettingsActivity.y0(true);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
-        int size = notificationsCustomSettingsActivity.x.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            q58 q58Var = (q58) notificationsCustomSettingsActivity.x.get(i2);
-            if (notificationsCustomSettingsActivity.s == 3) {
-                edit.remove("stories_" + q58Var.d);
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        o3b o3bVar;
+        h58 h58Var = this.b;
+        bqd bqdVar = h58Var.f;
+        SparseArray sparseArray = h58Var.M;
+        if (i == -1) {
+            o3bVar = ((e) h58Var).simpleActionBar;
+            if (o3bVar.M()) {
+                h58Var.l0();
+                return;
             } else {
-                edit.remove("notify2_" + q58Var.d).remove("custom_" + q58Var.d);
-            }
-            notificationsCustomSettingsActivity.getMessagesStorage().K1(q58Var.d, 0L);
-            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().W.f(q58Var.d);
-            if (dialog != null) {
-                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-            }
-        }
-        edit.commit();
-        int size2 = notificationsCustomSettingsActivity.x.size();
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = notificationsCustomSettingsActivity.x;
-            if (i3 >= size2) {
-                arrayList.clear();
-                notificationsCustomSettingsActivity.y.clear();
-                notificationsCustomSettingsActivity.y0(true);
-                notificationsCustomSettingsActivity.getNotificationCenter().k(e38.h0, new Object[0]);
+                h58Var.finishFragment();
                 return;
             }
-            notificationsCustomSettingsActivity.getNotificationsController().c0(((q58) arrayList.get(i3)).d, 0L, false);
-            i3++;
         }
-    }
-
-    @Override // tp3
-    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.getClass();
-        int i3 = 0;
-        long j = ((zs7) arrayList.get(0)).a;
-        if (notificationsCustomSettingsActivity.s != 3) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("dialog_id", j);
-            bundle.putBoolean("exception", true);
-            nc9 nc9Var = new nc9(bundle, notificationsCustomSettingsActivity.getResourceProvider());
-            nc9Var.s = new e58(notificationsCustomSettingsActivity);
-            notificationsCustomSettingsActivity.presentFragment(nc9Var, true);
-            return true;
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bqdVar, h58Var.getParentActivity());
+            String G = oo6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = G;
+            dfVar.X = an.X2(oo6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(oo6.M0(2131752532, null), new ns7((byte) 12));
+            alertDialog$Builder.j(oo6.M0(2131751521, null), new as6(this, (byte) 26));
+            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
+            if (textView != null) {
+                hrd.X(textView, fqd.k7, bqdVar);
+                return;
+            }
+            return;
         }
-        ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
-        if (arrayList2 != null) {
-            Iterator it = arrayList2.iterator();
-            while (it.hasNext()) {
-                if (((q58) it.next()).d == j) {
-                    it.remove();
+        if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                f58 f58Var = (f58) sparseArray.valueAt(0);
+                i3 = ((e) h58Var).currentAccount;
+                Uri a = f58Var.a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    f58 f58Var2 = (f58) sparseArray.valueAt(i4);
+                    i2 = ((e) h58Var).currentAccount;
+                    Uri a2 = f58Var2.a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
                 }
             }
+            h58Var.l0();
+            h58Var.q0();
+            h58Var.e.f();
         }
-        ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
-        if (arrayList3 != null) {
-            Iterator it2 = arrayList3.iterator();
-            while (it2.hasNext()) {
-                if (((q58) it2.next()).d == j) {
-                    it2.remove();
-                }
-            }
-        }
-        q58 q58Var = new q58();
-        q58Var.d = j;
-        q58Var.e = true;
-        Boolean bool = notificationsCustomSettingsActivity.n;
-        if (bool != null && bool.booleanValue()) {
-            i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        q58Var.c = i3;
-        ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
-        if (arrayList4 == null) {
-            arrayList4 = new ArrayList();
-            notificationsCustomSettingsActivity.x = arrayList4;
-        }
-        arrayList4.add(q58Var);
-        notificationsCustomSettingsActivity.y0(true);
-        return true;
-    }
-
-    @Override // tp3
-    public final boolean w(zp3 zp3Var) {
-        return false;
-    }
-
-    @Override // mc9
-    public final void m() {
     }
 }

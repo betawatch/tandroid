@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class ig0 {
     public static ExecutorService a;
@@ -26,8 +26,8 @@ public abstract class ig0 {
         synchronized (ig0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = ghe.a;
-                executorService = Executors.newSingleThreadExecutor(new cw2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                String str = ufe.a;
+                executorService = Executors.newSingleThreadExecutor(new bw2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }
         }

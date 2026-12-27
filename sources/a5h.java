@@ -1,92 +1,32 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.util.Base64;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class a5h {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int length = (bArr != null ? bArr.length : 0) + 32;
-        if (uuidArr != null) {
-            length += (uuidArr.length << 4) + 4;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(length);
-        allocate.putInt(length);
-        allocate.putInt(1886614376);
-        allocate.putInt(uuidArr != null ? 16777216 : 0);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
+    public static boolean a(fca fcaVar, String str) {
+        try {
+            Signature[] signatureArr = fcaVar.getPackageManager().getPackageInfo(str, 64).signatures;
+            if (signatureArr == null || signatureArr.length != 1) {
+                Log.d("SAVerificationClientU", "Wrong number of signatures returned");
+                return false;
             }
+            String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
+            boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
+            boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
+            Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
+            return equals || equals2;
+        } catch (PackageManager.NameNotFoundException e) {
+            String valueOf = String.valueOf(e);
+            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
+            sb.append("Unexpected NameNotFoundException: ");
+            sb.append(valueOf);
+            Log.d("SAVerificationClientU", sb.toString());
+            return false;
         }
-        if (bArr == null || bArr.length == 0) {
-            allocate.putInt(0);
-        } else {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
-        }
-        return allocate.array();
-    }
-
-    public static hf9 b(byte[] bArr) {
-        UUID[] uuidArr;
-        te8 te8Var = new te8(bArr);
-        if (te8Var.c < 32) {
-            return null;
-        }
-        te8Var.N(0);
-        int a = te8Var.a();
-        int m = te8Var.m();
-        if (m != a) {
-            rmf.g("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
-        }
-        int m2 = te8Var.m();
-        if (m2 != 1886614376) {
-            g19.q(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
-        }
-        int e = r11.e(te8Var.m());
-        if (e > 1) {
-            g19.q(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(te8Var.u(), te8Var.u());
-        if (e == 1) {
-            int E = te8Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(te8Var.u(), te8Var.u());
-            }
-        } else {
-            uuidArr = null;
-        }
-        int E2 = te8Var.E();
-        int a2 = te8Var.a();
-        if (E2 == a2) {
-            byte[] bArr2 = new byte[E2];
-            te8Var.k(0, E2, bArr2);
-            return new hf9(uuid, e, bArr2, uuidArr);
-        }
-        rmf.g("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-        return null;
-    }
-
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        hf9 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (uuid.equals(uuid2)) {
-            return (byte[]) b.b;
-        }
-        rmf.g("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-        return null;
     }
 }

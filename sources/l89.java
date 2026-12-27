@@ -1,53 +1,65 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class l89 implements dvb {
-    public final /* synthetic */ ProfileActivity a;
+public final /* synthetic */ class l89 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public l89(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public /* synthetic */ l89(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    @Override // dvb
-    public final hvb b(long j) {
-        ProfileActivity profileActivity = this.a;
-        if (j != profileActivity.a()) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 1:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 2:
+                eVar.presentFragment(new bl9());
+                break;
+            case 3:
+                eVar.presentFragment(new bwe());
+                break;
+            case 4:
+                bwe.X0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 5:
+                dl.q0(7, null, eVar);
+                break;
+            case 6:
+                dl.q0(8, null, eVar);
+                break;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 8:
+                uwb.s(1, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                break;
+            default:
+                if (w51.a(eVar)) {
+                    w51.b0(eVar).I(R.raw.contact_check, oo6.M0(2131742593, null), oo6.M0(2131742592, null)).j();
+                    break;
+                }
+                break;
         }
-        profileActivity.i0.setRoundRadiusForExpand((int) an.V1(profileActivity.C2(), 0.0f, profileActivity.o2));
-        n79 n79Var = profileActivity.i0;
-        boolean c0 = yg2.c0(profileActivity.I2);
-        if (n79Var == null || n79Var.getRootView() == null) {
-            return null;
-        }
-        float scaleX = ((View) n79Var.getParent()).getScaleX();
-        float f = n79Var.getImageReceiver().Q0 * scaleX;
-        float f2 = c0 ? 0.32f * f : f;
-        fvb fvbVar = new fvb(n79Var, (byte) 0);
-        float[] fArr = new float[2];
-        n79Var.getRootView().getLocationOnScreen(new int[2]);
-        an.t1(n79Var, (ViewGroup) n79Var.getRootView(), fArr);
-        float f3 = (n79Var.getImageReceiver().O0 * scaleX) + r4[0] + fArr[0];
-        float f4 = (n79Var.getImageReceiver().P0 * scaleX) + r4[1] + fArr[1];
-        fvbVar.c.set(f3, f4, f3 + f, f + f4);
-        fvbVar.e = n79Var.getImageReceiver();
-        fvbVar.b = f2;
-        return fvbVar;
-    }
-
-    @Override // dvb
-    public final void i(long j, l6a l6aVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.i0.setHasStories(profileActivity.j3());
-        if (j == profileActivity.a() && profileActivity.s2 && profileActivity.o2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.r2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new zi6(profileActivity, (byte) 17));
-        }
-        an.i3(l6aVar, 30L);
     }
 }

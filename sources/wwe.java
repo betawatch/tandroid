@@ -1,41 +1,117 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class wwe extends TextView {
-    public final mre a;
-    public final /* synthetic */ df5 b;
+public final class wwe extends Drawable {
+    public static float[] k;
+    public static Bitmap l;
+    public static Bitmap m;
+    public final int b;
+    public final int c;
+    public final Drawable d;
+    public float f;
+    public float g;
+    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
+    public static final int[] n = new int[2];
+    public static final int[] o = new int[2];
+    public final Paint a = new Paint(3);
+    public float e = -1.0f;
+    public int h = q28.d4;
+    public float i = 1.0f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wwe(Context context, df5 df5Var) {
-        super(context);
-        this.b = df5Var;
-        this.a = new mre(this, (byte) 10);
-    }
-
-    public final void a() {
-        mre mreVar = this.a;
-        removeCallbacks(mreVar);
-        int o = this.b.o();
-        setText(o > 0 ? qo6.a0(null, null, 2131742379, df5.c(o)) : qo6.M0(2131742378, null));
-        if (o <= 0 || !isAttachedToWindow()) {
+    public wwe(int i, int i2) {
+        this.b = i;
+        this.c = i2;
+        Drawable e = w50.e(a.b, R.drawable.wallet_card_diamond);
+        this.d = e;
+        if (l != null) {
             return;
         }
-        postDelayed(mreVar, 1000L);
+        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
+        e.setBounds(0, 0, 84, 84);
+        e.draw(new Canvas(createBitmap));
+        Paint paint = new Paint();
+        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
+        l = createBitmap.extractAlpha(paint, n);
+        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
+        m = createBitmap.extractAlpha(paint, o);
+        createBitmap.recycle();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public static float[] a(float f, float f2, float f3) {
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = max - Math.min(f, Math.min(f2, f3));
+        float f4 = 0.55f * max;
+        if (min > f4) {
+            float f5 = f4 / min;
+            f = jl4.z(f, max, f5, max);
+            f2 = jl4.z(f2, max, f5, max);
+            f3 = jl4.z(f3, max, f5, max);
+        }
+        return new float[]{f, f2, f3};
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.h <= 0 || this.e < 0.0f) {
+            return;
+        }
+        Rect bounds = getBounds();
+        if (this.i > 0.0f) {
+            float width = bounds.width() / 84.0f;
+            canvas.save();
+            canvas.translate(bounds.left, bounds.top);
+            canvas.scale(width, bounds.height() / 84.0f);
+            Paint paint = this.a;
+            paint.setColor(-16777216);
+            paint.setAlpha((int) (this.h * 0.35f * this.i));
+            Bitmap bitmap = l;
+            int[] iArr = n;
+            canvas.drawBitmap(bitmap, iArr[0], (an.M(1.0f) / width) + iArr[1], paint);
+            paint.setAlpha((int) (this.h * 0.55f * this.i));
+            Bitmap bitmap2 = m;
+            int[] iArr2 = o;
+            canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
+            canvas.restore();
+        }
+        Drawable drawable = this.d;
+        drawable.setBounds(bounds);
+        drawable.setAlpha(this.h);
+        drawable.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ti3 extends zi3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class ti3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-    public ti3(int i, v5e v5eVar, int i2, wi3 wi3Var, int i3) {
-        super(i, v5eVar, i2);
-        this.e = de9.c(i3, wi3Var.B0) ? 1 : 0;
-        this.f = this.d.b();
-    }
-
-    @Override // zi3
-    public final int a() {
-        return this.e;
+    public ti3(int i, bx4 bx4Var) {
+        this.a = (bx4Var.e & 1) != 0;
+        this.b = dd9.c(i, false);
     }
 
     @Override // java.lang.Comparable
     public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((ti3) obj).f);
+        ti3 ti3Var = (ti3) obj;
+        return zt2.a.d(this.b, ti3Var.b).d(this.a, ti3Var.a).f();
     }
 }

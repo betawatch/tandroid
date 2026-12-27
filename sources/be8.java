@@ -1,30 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class be8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class be8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce8 b;
+    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ be8(ce8 ce8Var, byte b) {
+    public /* synthetic */ be8(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = ce8Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ce8 ce8Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                ce8Var.K = null;
-                ce8Var.f.f(new s28(this, (byte) 9));
+                passcodeActivity.getMediaDataController().p();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    vi6 vi6Var = passcodeActivity.Y;
+                    if (vi6Var != null) {
+                        an.h3(vi6Var);
+                        passcodeActivity.Y = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                q28.e().k(53, new Object[0]);
                 break;
             default:
-                ce8Var.f.f(new s28(this, (byte) 10));
+                passcodeActivity.x.e(true, z);
+                an.r(passcodeActivity.X);
                 break;
         }
     }

@@ -1,48 +1,33 @@
 // default package
 
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class bh8 implements Comparator {
-    public final int a(h8c h8cVar) {
-        if (h8cVar instanceof i8c) {
-            return 0;
-        }
-        if (h8cVar instanceof m8c) {
-            return 1;
-        }
-        if (h8cVar instanceof n8c) {
-            return 2;
-        }
-        if (h8cVar instanceof o8c) {
-            return 3;
-        }
-        if (h8cVar instanceof p8c) {
-            return 4;
-        }
-        if (h8cVar instanceof q8c) {
-            return 5;
-        }
-        if (h8cVar instanceof k8c) {
-            return 6;
-        }
-        if (h8cVar instanceof l8c) {
-            return 7;
-        }
-        if (h8cVar instanceof j8c) {
-            return rh8.p1(((j8c) h8cVar).field);
-        }
-        return 100;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class bh8 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int a = a((h8c) obj);
-        int a2 = a((h8c) obj2);
-        if (a < a2) {
-            return -1;
+    public static String a(h11 h11Var, String str) {
+        f03 parent = h11Var.getParent();
+        ArrayList arrayList = ((rj0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            h11 h11Var2 = (h11) obj;
+            if (h11Var2.getType().equals(h11Var.getType())) {
+                if (h11Var2 == h11Var) {
+                    break;
+                }
+                i++;
+            }
         }
-        return a > a2 ? 1 : 0;
+        String concat = String.format("/%s[%d]", h11Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof h11 ? a((h11) parent, concat) : concat;
     }
 }

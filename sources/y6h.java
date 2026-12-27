@@ -1,30 +1,19 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class y6h {
-    public static SharedPreferences a;
+public final class y6h implements f68 {
+    public static final y6h a = new y6h();
 
-    public static void a(int i) {
-        SharedPreferences sharedPreferences = a;
-        if (sharedPreferences != null) {
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            for (String str : a.getAll().keySet()) {
-                if (str.startsWith("confirm_shown_" + i + "_")) {
-                    edit.remove(str);
-                }
-            }
-            edit.apply();
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static boolean b(int i, long j) {
-        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
-    }
-
-    public static void c(int i, long j) {
-        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
+        throw null;
     }
 }

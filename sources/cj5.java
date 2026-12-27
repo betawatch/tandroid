@@ -1,39 +1,30 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class cj5 implements Runnable {
-    public final /* synthetic */ pl5 a;
+public final class cj5 extends TextView {
+    public final RectF a;
+    public final /* synthetic */ nl5 b;
 
-    public cj5(pl5 pl5Var) {
-        this.a = pl5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cj5(nl5 nl5Var, Context context) {
+        super(context);
+        this.b = nl5Var;
+        this.a = new RectF();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        pl5 pl5Var = this.a;
-        i5b i5bVar = pl5Var.M1;
-        xk5 xk5Var = pl5Var.N1;
-        if (xk5Var == null || pl5Var.L) {
-            return;
-        }
-        wg2 wg2Var = pl5Var.S2;
-        int i = wg2Var != null ? wg2Var.b.schedule_date : pl5Var.b4;
-        if (i != 0) {
-            int currentTime = i - ConnectionsManager.getInstance(pl5Var.m1.a).getCurrentTime();
-            if (currentTime >= 86400) {
-                xk5Var.l(qo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-            } else {
-                xk5Var.l(an.k0(Math.abs(currentTime)), false);
-                if (currentTime < 0 && i5bVar.getTag() == null) {
-                    i5bVar.setTag(1);
-                    i5bVar.l(qo6.M0(2131742886, null), false);
-                }
-            }
-            pl5Var.O1.l(qo6.W(3, i, true), false);
-            an.i3(pl5Var.n4, 1000L);
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, an.M(12.0f), an.M(12.0f), this.b.Y2);
+        super.onDraw(canvas);
     }
 }

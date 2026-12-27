@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class s73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a73 b;
-    public final /* synthetic */ r45 c;
+public final class s73 extends i73 {
+    public final Context e;
+    public z63 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final h63 i;
 
-    public /* synthetic */ s73(a73 a73Var, r45 r45Var, byte b) {
-        this.a = b;
-        this.b = a73Var;
-        this.c = r45Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        a73 a73Var = this.b;
-        switch (b) {
-            case 0:
-                a73Var.v(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new q45("No provider data returned", (byte) 2);
-                }
-                a73Var.v(obj);
-                break;
-            default:
-                a73Var.v(obj);
-                break;
-        }
+    public s73(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new h63(this, new Handler(Looper.getMainLooper()), (byte) 3);
     }
 }

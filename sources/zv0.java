@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class zv0 {
     public final int a;
@@ -41,18 +41,18 @@ public final class zv0 {
         }
         this.f = System.currentTimeMillis();
         this.h = true;
-        qed qedVar = new qed();
+        gdd gddVar = new gdd();
         int i = this.a;
-        qedVar.peer = kq7.w1(i).n1(this.b);
-        qedVar.limit = 20;
+        gddVar.peer = wp7.w1(i).n1(this.b);
+        gddVar.limit = 20;
         int i2 = this.g;
-        qedVar.order_by_date = i2 == 3;
-        qedVar.order_by_revenue = i2 == 2;
+        gddVar.order_by_date = i2 == 3;
+        gddVar.order_by_revenue = i2 == 2;
         if (TextUtils.isEmpty(this.j)) {
-            qedVar.offset = "";
+            gddVar.offset = "";
         } else {
-            qedVar.offset = this.j;
+            gddVar.offset = this.j;
         }
-        ConnectionsManager.getInstance(i).sendRequest(qedVar, new sg(this, (byte) 7));
+        ConnectionsManager.getInstance(i).sendRequest(gddVar, new sg(this, (byte) 7));
     }
 }

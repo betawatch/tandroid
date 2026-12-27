@@ -18,9 +18,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kr0 implements lhe {
+public final /* synthetic */ class kr0 implements zfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -31,14 +31,14 @@ public final /* synthetic */ class kr0 implements lhe {
         this.c = obj2;
     }
 
-    @Override // lhe
+    @Override // zfe
     public final void a(Object obj, Object obj2, Object obj3) {
         String str;
         String str2;
         String str3;
         long j;
         long j2;
-        qub qubVar;
+        rtb rtbVar;
         long j3 = 0;
         str = "NULL_ERROR";
         String str4 = null;
@@ -46,7 +46,7 @@ public final /* synthetic */ class kr0 implements lhe {
         switch (this.a) {
             case 0:
                 or0 or0Var = (or0) this.b;
-                jhe jheVar = (jhe) this.c;
+                xfe xfeVar = (xfe) this.c;
                 Boolean bool = (Boolean) obj;
                 yl0 yl0Var = (yl0) obj2;
                 zl0 zl0Var = (zl0) obj3;
@@ -63,21 +63,21 @@ public final /* synthetic */ class kr0 implements lhe {
                             throw new RuntimeException("No cryptoObject found");
                         }
                     } catch (Exception e) {
-                        mk4.g(e, true);
+                        lk4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }
-                jheVar.a(bool, str4);
+                xfeVar.a(bool, str4);
                 return;
             case 1:
-                cd2 cd2Var = (cd2) this.b;
+                bd2 bd2Var = (bd2) this.b;
                 View view = (View) this.c;
-                cd2Var.getClass();
-                cd2Var.J0 = ((Boolean) obj).booleanValue();
-                cd2Var.L0 = ((Boolean) obj2).booleanValue();
-                cd2Var.M0 = ((Boolean) obj3).booleanValue();
-                ee0 ee0Var = cd2Var.e;
-                int M = an.M(cd2Var.J0 ? 16.0f : 32.0f);
+                bd2Var.getClass();
+                bd2Var.J0 = ((Boolean) obj).booleanValue();
+                bd2Var.L0 = ((Boolean) obj2).booleanValue();
+                bd2Var.M0 = ((Boolean) obj3).booleanValue();
+                ee0 ee0Var = bd2Var.e;
+                int M = an.M(bd2Var.J0 ? 16.0f : 32.0f);
                 if (ee0Var.getRoundRadius()[0] != M) {
                     ValueAnimator valueAnimator = ee0Var.y;
                     if (valueAnimator != null) {
@@ -89,17 +89,17 @@ public final /* synthetic */ class kr0 implements lhe {
                     ee0Var.y.setDuration(200L);
                     ee0Var.y.start();
                 }
-                ((hod) view).setChecked(cd2Var.J0);
-                cd2Var.C0(false, true);
-                if (cd2Var.S0) {
+                ((ymd) view).setChecked(bd2Var.J0);
+                bd2Var.C0(false, true);
+                if (bd2Var.S0) {
                     return;
                 }
-                TLRPC.Chat chat = cd2Var.B0;
-                if (chat.forum == cd2Var.J0 && chat.forum_tabs == cd2Var.L0 && chat.forum_sidebar == cd2Var.M0) {
+                TLRPC.Chat chat = bd2Var.B0;
+                if (chat.forum == bd2Var.J0 && chat.forum_tabs == bd2Var.L0 && chat.forum_sidebar == bd2Var.M0) {
                     return;
                 }
-                if (!yg2.T(chat) && cd2Var.J0) {
-                    Context parentActivity = cd2Var.getParentActivity();
+                if (!xg2.T(chat) && bd2Var.J0) {
+                    Context parentActivity = bd2Var.getParentActivity();
                     if (parentActivity == null) {
                         parentActivity = LaunchActivity.N1;
                     }
@@ -108,32 +108,32 @@ public final /* synthetic */ class kr0 implements lhe {
                     }
                     if (parentActivity != null) {
                         df dfVar = new df(3, null, parentActivity);
-                        cd2Var.S0 = true;
+                        bd2Var.S0 = true;
                         dfVar.r(250L);
-                        cd2Var.getMessagesController().R(cd2Var.getParentActivity(), cd2Var.A0, cd2Var, new eb2(cd2Var, dfVar, r6), null);
+                        bd2Var.getMessagesController().R(bd2Var.getParentActivity(), bd2Var.A0, bd2Var, new db2(bd2Var, dfVar, r6), null);
                         return;
                     }
                     return;
                 }
-                TLRPC.Chat chat2 = cd2Var.B0;
-                boolean z = chat2.forum_tabs != cd2Var.L0;
-                r6 = chat2.forum_sidebar == cd2Var.M0 ? (byte) 0 : (byte) 1;
-                cd2Var.getMessagesController().v5(cd2Var.A0, cd2Var.J0, cd2Var.L0, cd2Var.M0);
-                TLRPC.Chat chat3 = cd2Var.B0;
-                chat3.forum = cd2Var.J0;
-                chat3.forum_tabs = cd2Var.L0;
-                chat3.forum_sidebar = cd2Var.M0;
+                TLRPC.Chat chat2 = bd2Var.B0;
+                boolean z = chat2.forum_tabs != bd2Var.L0;
+                r6 = chat2.forum_sidebar == bd2Var.M0 ? (byte) 0 : (byte) 1;
+                bd2Var.getMessagesController().v5(bd2Var.A0, bd2Var.J0, bd2Var.L0, bd2Var.M0);
+                TLRPC.Chat chat3 = bd2Var.B0;
+                chat3.forum = bd2Var.J0;
+                chat3.forum_tabs = bd2Var.L0;
+                chat3.forum_sidebar = bd2Var.M0;
                 if (z || r6 != 0) {
-                    cd2Var.D0(z);
+                    bd2Var.D0(z);
                     return;
                 }
                 return;
             case 2:
                 final c cVar = (c) this.b;
-                jhe jheVar2 = (jhe) this.c;
-                xqc xqcVar = (xqc) obj;
+                xfe xfeVar2 = (xfe) this.c;
+                ppc ppcVar = (ppc) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (xqcVar == null) {
+                if (ppcVar == null) {
                     if (tL_error == null || (str2 = tL_error.text) == null) {
                         str2 = "NULL_ERROR";
                     }
@@ -141,14 +141,14 @@ public final /* synthetic */ class kr0 implements lhe {
                     if (tL_error != null && (str3 = tL_error.text) != null) {
                         str = str3;
                     }
-                    jheVar2.a(null, str);
+                    xfeVar2.a(null, str);
                     return;
                 }
-                final ae5 ae5Var = new ae5(jheVar2, (byte) 0);
-                ArrayList<Integer> arrayList = xqcVar.dcs;
+                final zd5 zd5Var = new zd5(xfeVar2, (byte) 0);
+                ArrayList<Integer> arrayList = ppcVar.dcs;
                 if (arrayList.size() <= 0) {
                     c.o("getSecretPhrase: no secret parts, zero dcs");
-                    ae5Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
+                    zd5Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
                     return;
                 }
                 final df dfVar2 = new df(3, null, c.E());
@@ -156,29 +156,29 @@ public final /* synthetic */ class kr0 implements lhe {
                 final long key_generate_temporary_private_key = ConferenceCall.key_generate_temporary_private_key();
                 byte[] key_to_public_key = ConferenceCall.key_to_public_key(key_generate_temporary_private_key);
                 final boolean[] zArr = new boolean[arrayList.size()];
-                final rqc[] rqcVarArr = new rqc[arrayList.size()];
+                final jpc[] jpcVarArr = new jpc[arrayList.size()];
                 final TLRPC.TL_error[] tL_errorArr = new TLRPC.TL_error[arrayList.size()];
                 for (final int i = 0; i < arrayList.size(); i++) {
                     final int intValue = arrayList.get(i).intValue();
                     c.V("getSecretPhrase: requesting " + i + " part from dc" + intValue);
-                    zjd zjdVar = new zjd();
-                    zjdVar.token = xqcVar.token;
-                    zjdVar.public_key = key_to_public_key;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(zjdVar, new oc(b), new jhe() { // from class: de5
-                        @Override // jhe
+                    pid pidVar = new pid();
+                    pidVar.token = ppcVar.token;
+                    pidVar.public_key = key_to_public_key;
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(pidVar, new oc(b), new xfe() { // from class: ce5
+                        @Override // xfe
                         public final void a(Object obj4, Object obj5) {
                             c cVar2 = c.this;
                             boolean[] zArr2 = zArr;
                             int i2 = i;
-                            rqc[] rqcVarArr2 = rqcVarArr;
+                            jpc[] jpcVarArr2 = jpcVarArr;
                             TLRPC.TL_error[] tL_errorArr2 = tL_errorArr;
                             int i3 = intValue;
                             long j4 = key_generate_temporary_private_key;
-                            ae5 ae5Var2 = ae5Var;
+                            zd5 zd5Var2 = zd5Var;
                             df dfVar3 = dfVar2;
                             boolean z2 = true;
                             zArr2[i2] = true;
-                            rqcVarArr2[i2] = (rqc) obj4;
+                            jpcVarArr2[i2] = (jpc) obj4;
                             tL_errorArr2[i2] = (TLRPC.TL_error) obj5;
                             c.V("getSecretPhrase: received " + i2 + " part from dc" + i3);
                             for (int i4 = 0; i4 < zArr2.length; i4++) {
@@ -188,12 +188,12 @@ public final /* synthetic */ class kr0 implements lhe {
                             }
                             if (z2) {
                                 c.V("getSecretPhrase: received all parts");
-                                o oVar = new o(cVar2, dfVar3, ae5Var2, (byte) 19);
-                                for (int i5 = 0; i5 < rqcVarArr2.length; i5++) {
-                                    rqc rqcVar = rqcVarArr2[i5];
-                                    if (rqcVar == null) {
+                                o oVar = new o(cVar2, dfVar3, zd5Var2, (byte) 19);
+                                for (int i5 = 0; i5 < jpcVarArr2.length; i5++) {
+                                    jpc jpcVar = jpcVarArr2[i5];
+                                    if (jpcVar == null) {
                                         TLRPC.TL_error tL_error2 = tL_errorArr2[i5];
-                                        StringBuilder l = ayb.l(i5, "getSecretPhrase: part ", ": ");
+                                        StringBuilder l = uwb.l(i5, "getSecretPhrase: part ", ": ");
                                         String str6 = tL_error2.text;
                                         if (str6 == null) {
                                             str6 = "NULL_ERROR";
@@ -204,16 +204,16 @@ public final /* synthetic */ class kr0 implements lhe {
                                         oVar.a(null, str7 != null ? str7 : "NULL_ERROR");
                                         return;
                                     }
-                                    if (rqcVar.data.length < 33) {
-                                        StringBuilder l2 = ayb.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
-                                        l2.append(rqcVarArr2[i5].data.length);
+                                    if (jpcVar.data.length < 33) {
+                                        StringBuilder l2 = uwb.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
+                                        l2.append(jpcVarArr2[i5].data.length);
                                         l2.append(")");
                                         c.o(l2.toString());
                                         oVar.a(null, "WALLET_PART_" + i5 + "_INVALID");
                                         return;
                                     }
                                 }
-                                Utilities.d.b(new sn7((Object) cVar2, (Object) rqcVarArr2, j4, (Object) oVar, (byte) 8));
+                                Utilities.d.b(new dn7((Object) cVar2, (Object) jpcVarArr2, j4, (Object) oVar, (byte) 8));
                             }
                         }
                     }, intValue, 0);
@@ -221,12 +221,12 @@ public final /* synthetic */ class kr0 implements lhe {
                 return;
             case 3:
                 c cVar2 = (c) this.b;
-                c0f c0fVar = (c0f) this.c;
+                oye oyeVar = (oye) this.c;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (tL_error2 == null) {
                     cVar2.G0(walletState);
-                    c0fVar.a(null);
+                    oyeVar.a(null);
                     return;
                 }
                 String str6 = tL_error2.text;
@@ -235,54 +235,54 @@ public final /* synthetic */ class kr0 implements lhe {
                 }
                 c.o("failed to disable backup: ".concat(str6));
                 String str7 = tL_error2.text;
-                c0fVar.a(str7 != null ? str7 : "NULL_ERROR");
+                oyeVar.a(str7 != null ? str7 : "NULL_ERROR");
                 return;
             case 4:
                 c cVar3 = (c) this.b;
-                xze xzeVar = (xze) this.c;
+                jye jyeVar = (jye) this.c;
                 TL_wallet.WalletState walletState2 = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (tL_error3 != null) {
                     String str8 = tL_error3.text;
-                    xzeVar.a(str8 != null ? str8 : "NULL_ERROR");
+                    jyeVar.a(str8 != null ? str8 : "NULL_ERROR");
                     return;
                 } else {
                     cVar3.G0(walletState2);
                     cVar3.f0();
-                    xzeVar.a(null);
+                    jyeVar.a(null);
                     return;
                 }
             case 5:
-                tl8 tl8Var = (tl8) this.b;
-                om6 om6Var = (om6) this.c;
+                tk8 tk8Var = (tk8) this.b;
+                mm6 mm6Var = (mm6) this.c;
                 Boolean bool2 = (Boolean) obj;
                 Boolean bool3 = (Boolean) obj3;
-                int i2 = tl8Var.R;
+                int i2 = tk8Var.R;
                 if (((Boolean) obj2).booleanValue()) {
-                    ufd ufdVar = new ufd();
-                    ufdVar.call = tl8Var.S;
-                    ufdVar.participant = kq7.w1(i2).n1(om6Var.c);
-                    ufdVar.report_spam = bool2.booleanValue();
-                    ConnectionsManager.getInstance(i2).sendRequest(ufdVar, null);
-                    long j4 = om6Var.c;
-                    ArrayList arrayList2 = tl8Var.r;
-                    ArrayList arrayList3 = tl8Var.s;
+                    ked kedVar = new ked();
+                    kedVar.call = tk8Var.S;
+                    kedVar.participant = wp7.w1(i2).n1(mm6Var.c);
+                    kedVar.report_spam = bool2.booleanValue();
+                    ConnectionsManager.getInstance(i2).sendRequest(kedVar, null);
+                    long j4 = mm6Var.c;
+                    ArrayList arrayList2 = tk8Var.r;
+                    ArrayList arrayList3 = tk8Var.s;
                     int i3 = 0;
                     boolean z2 = false;
                     while (i3 < arrayList2.size()) {
-                        if (((om6) arrayList2.get(i3)).c == j4) {
-                            om6 om6Var2 = (om6) arrayList2.get(i3);
+                        if (((mm6) arrayList2.get(i3)).c == j4) {
+                            mm6 mm6Var2 = (mm6) arrayList2.get(i3);
                             j2 = j3;
                             int i4 = 0;
                             while (true) {
                                 if (i4 < arrayList3.size()) {
-                                    if (((pm6) arrayList3.get(i4)).f.contains(om6Var2)) {
-                                        ((pm6) arrayList3.get(i4)).f.remove(om6Var2);
-                                        if (((pm6) arrayList3.get(i4)).f.isEmpty()) {
+                                    if (((nm6) arrayList3.get(i4)).f.contains(mm6Var2)) {
+                                        ((nm6) arrayList3.get(i4)).f.remove(mm6Var2);
+                                        if (((nm6) arrayList3.get(i4)).f.isEmpty()) {
                                             arrayList3.remove(i4);
                                             z2 = true;
                                         } else {
-                                            tl8Var.l();
+                                            tk8Var.l();
                                         }
                                     } else {
                                         i4++;
@@ -290,7 +290,7 @@ public final /* synthetic */ class kr0 implements lhe {
                                 }
                             }
                             arrayList2.remove(i3);
-                            tl8Var.e.O(true);
+                            tk8Var.e.O(true);
                             i3--;
                         } else {
                             j2 = j3;
@@ -301,68 +301,68 @@ public final /* synthetic */ class kr0 implements lhe {
                     j = j3;
                     if (z2) {
                         ConnectionsManager.getInstance(i2).getCurrentTime();
-                        Collections.sort(arrayList3, new v43(tl8Var));
-                        tl8Var.n.O(true);
-                        tl8Var.s();
+                        Collections.sort(arrayList3, new u43(tk8Var));
+                        tk8Var.n.O(true);
+                        tk8Var.s();
                     }
                 } else {
                     j = 0;
-                    tfd tfdVar = new tfd();
-                    tfdVar.call = tl8Var.S;
-                    tfdVar.messages.add(Integer.valueOf(om6Var.a));
-                    ConnectionsManager.getInstance(i2).sendRequest(tfdVar, null);
-                    tl8Var.b(om6Var.a);
+                    jed jedVar = new jed();
+                    jedVar.call = tk8Var.S;
+                    jedVar.messages.add(Integer.valueOf(mm6Var.a));
+                    ConnectionsManager.getInstance(i2).sendRequest(jedVar, null);
+                    tk8Var.b(mm6Var.a);
                 }
                 if (bool3.booleanValue()) {
-                    if (tl8Var.Q >= j) {
-                        kq7.w1(i2).u(tl8Var.Q);
+                    if (tk8Var.Q >= j) {
+                        wp7.w1(i2).u(tk8Var.Q);
                         return;
                     } else {
-                        kq7.w1(i2).d0(-tl8Var.Q, kq7.w1(i2).n1(om6Var.c), true, null);
+                        wp7.w1(i2).d0(-tk8Var.Q, wp7.w1(i2).n1(mm6Var.c), true, null);
                         return;
                     }
                 }
                 return;
             default:
-                cvb cvbVar = (cvb) this.b;
-                ve1 ve1Var = (ve1) this.c;
+                dub dubVar = (dub) this.b;
+                ue1 ue1Var = (ue1) this.c;
                 File file = (File) obj;
                 String str9 = (String) obj2;
                 Long l = (Long) obj3;
-                lvb lvbVar = cvbVar.V1;
-                bvb bvbVar = lvbVar.b1;
-                if (bvbVar != null) {
-                    bvbVar.S = false;
-                    bvbVar.b();
-                    bvb bvbVar2 = lvbVar.b1;
-                    bvbVar2.m(0L);
-                    owd owdVar = bvbVar2.J;
-                    if (owdVar != null) {
-                        owdVar.setProgress(0L);
+                nub nubVar = dubVar.V1;
+                cub cubVar = nubVar.b1;
+                if (cubVar != null) {
+                    cubVar.S = false;
+                    cubVar.b();
+                    cub cubVar2 = nubVar.b1;
+                    cubVar2.m(0L);
+                    bvd bvdVar = cubVar2.J;
+                    if (bvdVar != null) {
+                        bvdVar.setProgress(0L);
                     }
                 }
-                urb urbVar = lvbVar.O1;
-                if (urbVar != null) {
-                    urbVar.o0 = file;
-                    urbVar.p0 = str9;
-                    urbVar.q0 = l.longValue();
-                    urb urbVar2 = lvbVar.O1;
-                    urbVar2.s0 = 0.0f;
-                    urbVar2.t0 = 1.0f;
-                    urbVar2.r0 = 0L;
-                    urbVar2.u0 = 1.0f;
-                    lvbVar.t();
-                    if (lvbVar.b1 == null || (qubVar = lvbVar.z1) == null) {
-                        ve1Var.a(false);
+                vqb vqbVar = nubVar.O1;
+                if (vqbVar != null) {
+                    vqbVar.o0 = file;
+                    vqbVar.p0 = str9;
+                    vqbVar.q0 = l.longValue();
+                    vqb vqbVar2 = nubVar.O1;
+                    vqbVar2.s0 = 0.0f;
+                    vqbVar2.t0 = 1.0f;
+                    vqbVar2.r0 = 0L;
+                    vqbVar2.u0 = 1.0f;
+                    nubVar.t();
+                    if (nubVar.b1 == null || (rtbVar = nubVar.z1) == null) {
+                        ue1Var.a(false);
                         return;
                     }
-                    k7a d0 = qubVar.d0(lvbVar.O1.p0, true);
-                    cvbVar.setHasRoundVideo(true);
-                    lvbVar.b1.s(lvbVar.O1, d0, true);
-                    an.r(ve1Var.h);
-                    ve1Var.a.destroy(true, null);
+                    l6a d0 = rtbVar.d0(nubVar.O1.p0, true);
+                    dubVar.setHasRoundVideo(true);
+                    nubVar.b1.s(nubVar.O1, d0, true);
+                    an.r(ue1Var.h);
+                    ue1Var.a.destroy(true, null);
                     d0.setDraw(false);
-                    ve1Var.post(new wy9(ve1Var, d0, (byte) 13));
+                    ue1Var.post(new wz9(ue1Var, d0, (byte) 10));
                     return;
                 }
                 return;

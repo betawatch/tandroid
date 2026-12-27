@@ -1,66 +1,44 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class gs2 extends st8 {
-    public final /* synthetic */ is2 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class gs2 extends FrameLayout implements ypd {
+    public final vg0 a;
 
-    public gs2(is2 is2Var) {
-        this.a = is2Var;
+    public gs2(Context context) {
+        super(context);
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        vg0Var.setRoundRadius(an.M(20.0f));
+        addView(vg0Var, hyg.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
-    @Override // st8, yt8
-    public final void F() {
-        this.a.x.getImageReceiver().u0(true, true);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = fqd.P0;
+        vg0 vg0Var = this.a;
+        rx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
     }
 
-    @Override // st8, yt8
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            is2 is2Var = this.a;
-            TLRPC.Chat O0 = is2Var.getMessagesController().O0(Long.valueOf(is2Var.c));
-            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                is2Var.x.getLocationInWindow(iArr);
-                zt8 zt8Var = new zt8();
-                zt8Var.b = iArr[0];
-                zt8Var.c = iArr[1];
-                vg0 vg0Var = is2Var.x;
-                zt8Var.d = vg0Var;
-                ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-                zt8Var.a = imageReceiver;
-                zt8Var.f = -is2Var.c;
-                zt8Var.e = imageReceiver.o();
-                zt8Var.g = -1L;
-                zt8Var.h = is2Var.x.getImageReceiver().y();
-                zt8Var.k = 1.0f;
-                zt8Var.p = true;
-                return zt8Var;
-            }
-        }
-        return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(136.0f), TLObject.FLAG_30));
     }
 
-    @Override // st8, yt8
-    public final void g(String str, String str2, boolean z) {
-        this.a.J.p(str, str2, z);
+    @Override // ypd
+    public final void updateColors() {
     }
 
-    @Override // st8, yt8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // st8, yt8
-    public final int x() {
-        return 1;
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

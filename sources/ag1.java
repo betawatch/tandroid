@@ -2,28 +2,30 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class ag1 extends c4 {
-    public static final Parcelable.Creator<ag1> CREATOR = new n1g((byte) 18);
-    public String a;
-    public String b;
-    public String c;
+    public static final Parcelable.Creator<ag1> CREATOR = new y8g((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
     public int d;
-    public UserAddress e;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.l(parcel, 2, this.b);
-        g6h.l(parcel, 3, this.c);
+        int r = s4h.r(parcel, 20293);
+        s4h.h(parcel, 1, this.a);
+        boolean z = this.b;
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
         int i2 = this.d;
-        g6h.q(parcel, 4, 4);
+        s4h.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        g6h.k(parcel, 5, this.e, i);
-        g6h.s(parcel, r);
+        s4h.s(parcel, r);
     }
 }

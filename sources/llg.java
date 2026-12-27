@@ -1,102 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.io.IOException;
+
 /* loaded from: classes.dex */
-public final class llg implements vmg {
-    public final o3g a;
-    public final zqe b;
+public final class llg extends ftf {
+    private static volatile i3g zzbg;
+    private static final llg zzbir;
+    private wuf zzbiq = h4g.c;
 
-    public llg(zqe zqeVar, o3g o3gVar) {
-        jff jffVar = x9g.a;
-        this.b = zqeVar;
-        this.a = o3gVar;
+    static {
+        llg llgVar = new llg();
+        zzbir = llgVar;
+        ftf.c(llg.class, llgVar);
     }
 
-    @Override // vmg
-    public final void a(Object obj, byte[] bArr, int i, int i2, hz6 hz6Var) {
-        ydg ydgVar = (ydg) obj;
-        if (ydgVar.zzc == cqg.f) {
-            ydgVar.zzc = cqg.b();
+    public static llg f() {
+        return zzbir;
+    }
+
+    public static llg g(byte[] bArr) {
+        ftf ftfVar = (ftf) zzbir.a(4);
+        try {
+            b4g b4gVar = b4g.c;
+            b4gVar.getClass();
+            b4gVar.a(ftfVar.getClass()).c(ftfVar, bArr, 0, bArr.length, new elf());
+            b4gVar.a(ftfVar.getClass()).b(ftfVar);
+            if (ftfVar.zzex != 0) {
+                throw new RuntimeException();
+            }
+            boolean z = true;
+            byte byteValue = ((Byte) ftfVar.a(1)).byteValue();
+            if (byteValue != 1) {
+                if (byteValue == 0) {
+                    z = false;
+                } else {
+                    z = b4gVar.a(ftfVar.getClass()).g(ftfVar);
+                    ftfVar.a(2);
+                }
+            }
+            if (z) {
+                return (llg) ftfVar;
+            }
+            throw new fvf(new ju2().getMessage());
+        } catch (IOException e) {
+            if (e.getCause() instanceof fvf) {
+                throw ((fvf) e.getCause());
+            }
+            throw new fvf(e.getMessage());
+        } catch (IndexOutOfBoundsException unused) {
+            throw fvf.a();
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override // vmg
-    public final void b(Object obj, g9a g9aVar) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // vmg
-    public final boolean c(ydg ydgVar, ydg ydgVar2) {
-        return ydgVar.zzc.equals(ydgVar2.zzc);
-    }
-
-    @Override // vmg
-    public final int d(ydg ydgVar) {
-        return ydgVar.zzc.hashCode();
-    }
-
-    @Override // vmg
-    public final boolean e(Object obj) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // vmg
-    public final int f(ydg ydgVar) {
-        cqg cqgVar = ydgVar.zzc;
-        int i = cqgVar.d;
-        if (i != -1) {
-            return i;
+    /* JADX WARN: Type inference failed for: r2v12, types: [i3g, java.lang.Object] */
+    @Override // ftf
+    public final Object a(int i) {
+        i3g i3gVar;
+        switch (vlg.a[i - 1]) {
+            case 1:
+                return new llg();
+            case 2:
+                return new ilg(zzbir);
+            case 3:
+                return new n4g(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", klg.class});
+            case 4:
+                return zzbir;
+            case 5:
+                i3g i3gVar2 = zzbg;
+                if (i3gVar2 != null) {
+                    return i3gVar2;
+                }
+                synchronized (llg.class) {
+                    i3g i3gVar3 = zzbg;
+                    i3gVar = i3gVar3;
+                    if (i3gVar3 == null) {
+                        ?? etfVar = new etf();
+                        zzbg = etfVar;
+                        i3gVar = etfVar;
+                    }
+                }
+                return i3gVar;
+            case 6:
+                return (byte) 1;
+            default:
+                j9f.a();
+            case 7:
+                return null;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < cqgVar.a; i3++) {
-            int i4 = cqgVar.b[i3] >>> 3;
-            v6g v6gVar = (v6g) cqgVar.c[i3];
-            int b = y7g.b(8) << 1;
-            int b2 = y7g.b(i4) + y7g.b(16);
-            int b3 = y7g.b(24);
-            int h = v6gVar.h();
-            i2 += b + b2 + kuf.d(h, h, b3);
-        }
-        cqgVar.d = i2;
-        return i2;
     }
 
-    @Override // vmg
-    public final ydg zze() {
-        o3g o3gVar = this.a;
-        if (o3gVar instanceof ydg) {
-            return (ydg) ((ydg) o3gVar).d(4);
-        }
-        acg acgVar = (acg) ((ydg) o3gVar).d(5);
-        boolean m = acgVar.b.m();
-        ydg ydgVar = acgVar.b;
-        if (!m) {
-            return ydgVar;
-        }
-        ydgVar.getClass();
-        dmg.c.a(ydgVar.getClass()).zzf(ydgVar);
-        ydgVar.j();
-        return acgVar.b;
-    }
-
-    @Override // vmg
-    public final void zzf(Object obj) {
-        this.b.getClass();
-        cqg cqgVar = ((ydg) obj).zzc;
-        if (cqgVar.e) {
-            cqgVar.e = false;
-        }
-        jff jffVar = x9g.a;
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // vmg
-    public final void zzg(Object obj, Object obj2) {
-        jng.o(obj, obj2);
+    public final wuf e() {
+        return this.zzbiq;
     }
 }

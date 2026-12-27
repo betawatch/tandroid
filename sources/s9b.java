@@ -1,88 +1,75 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s9b implements wk3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s9b implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ TLRPC.TL_error f;
 
-    public s9b(char c) {
-        this.a = c;
+    public /* synthetic */ s9b(hdb hdbVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = hdbVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = tL_error;
     }
 
-    @Override // wk3
-    public final void a(fod fodVar, fod fodVar2, int i) {
-        wk3 wk3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                wk3Var = (wk3) linkedList.getFirst();
-                break;
-            } else {
-                wk3Var = (wk3) it.next();
-                if (wk3Var.c() <= i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        hdb hdbVar = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.H = password;
+                    TwoStepVerificationActivity.n0(password);
+                    w2c m0 = twoStepVerificationActivity.m0();
+                    rrc rrcVar = new rrc();
+                    rrcVar.password = m0;
+                    rrcVar.period = 600;
+                    ConnectionsManager.getInstance(hdbVar.a).sendRequest(rrcVar, new l9b(hdbVar, twoStepVerificationActivity, z, (byte) 1));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.B0();
+                    }
+                    w51.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
                     break;
                 }
-            }
+            default:
+                if (!(tLObject instanceof ogc)) {
+                    hdbVar.P1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    ogc ogcVar = (ogc) tLObject;
+                    aee.h(hdbVar.a).y = ogcVar;
+                    aee.h(hdbVar.a).u(false);
+                    hdbVar.C1(ogcVar.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
         }
-        wk3Var.a(fodVar, fodVar2, i);
     }
 
-    @Override // wk3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // wk3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // wk3
-    public final int d(vk3 vk3Var, vk3 vk3Var2) {
-        wk3 wk3Var;
-        int i = vk3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                wk3Var = (wk3) linkedList.getFirst();
-                break;
-            }
-            wk3Var = (wk3) it.next();
-            if (wk3Var.c() <= i) {
-                break;
-            }
-        }
-        return wk3Var.d(vk3Var, vk3Var2);
-    }
-
-    @Override // wk3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(wk3 wk3Var) {
-        int c = wk3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((wk3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(wk3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(wk3Var);
-        this.b = c;
+    public /* synthetic */ s9b(hdb hdbVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = hdbVar;
+        this.f = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 }

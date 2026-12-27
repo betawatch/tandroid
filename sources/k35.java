@@ -1,98 +1,84 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class k35 extends c35 {
-    public final /* synthetic */ byte q0 = 0;
-    public final /* synthetic */ Object r0;
+public final class k35 extends d01 {
+    public final j35 k1;
+    public ValueAnimator l1;
+    public a8b m1;
+    public Boolean n1;
+    public ege o1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k35(int i, Context context, ua3 ua3Var, float f, String str) {
-        super(i, context, ua3Var, null, true, f, false, false);
-        this.r0 = str;
+    public k35(Context context, bqd bqdVar, String str, float f) {
+        super(1, bqdVar, context, false);
+        E(-14737633);
+        j35 j35Var = new j35(aee.w0, context, new ta3(), f, str);
+        this.k1 = j35Var;
+        j35Var.K.setVisibility(8);
+        j35Var.setMultipleOnClick(false);
+        j35Var.setOnBackClickListener(new h35(this, (byte) 0));
+        j35Var.setOnSelectListener(new i35((Object) this, (byte) 0));
+        c5b c5bVar = new c5b(context, null);
+        this.b = c5bVar;
+        int i = this.v0;
+        c5bVar.setPadding(i, 0, i, 0);
+        this.b.addView(j35Var);
     }
 
-    @Override // c35
-    public final void a() {
-        switch (this.q0) {
-            case 1:
-                lvb lvbVar = (lvb) this.r0;
-                lvbVar.Q0.setTranslationY(lvbVar.n.getMeasuredHeight() - lvbVar.Q0.h());
-                wtb wtbVar = lvbVar.u2;
-                if (wtbVar != null) {
-                    wtbVar.run();
-                    lvbVar.u2 = null;
-                    break;
-                }
-                break;
-        }
+    public final /* synthetic */ void A0() {
+        super.dismiss();
     }
 
-    @Override // c35
-    public final void c(boolean z) {
-        switch (this.q0) {
-            case 1:
-                if (((lvb) this.r0).j0 == 0 && z) {
-                    an.h3(new oub(this, (byte) 0));
-                    break;
-                }
-                break;
-        }
+    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        z0(false, new h35(this, (byte) 1));
+        super.dismiss();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // d01, android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.q0) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                lvb lvbVar = (lvb) this.r0;
-                lvbVar.P0 = true;
-                lvbVar.d(false);
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.k1.h()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        dismiss();
+        return true;
     }
 
-    @Override // c35
-    public final String getTitle() {
-        switch (this.q0) {
-            case 0:
-                return (String) this.r0;
-            default:
-                return super.getTitle();
-        }
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        super.show();
+        z0(true, null);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.q0) {
-            case 1:
-                super.setTranslationY(f);
-                lvb lvbVar = (lvb) this.r0;
-                if (lvbVar.o2) {
-                    float i = Utilities.i(1.0f - (f / (lvbVar.n.getMeasuredHeight() - lvbVar.Q0.h())), 1.0f, 0.0f);
-                    lvbVar.r.b(an.M(-32.0f) * i);
-                    lvbVar.r.setAlpha(1.0f - (0.6f * i));
-                    lvbVar.m0.setAlpha(1.0f - i);
-                    break;
-                }
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
+    @Override // d01
+    public final boolean z() {
+        return !this.k1.x;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k35(lvb lvbVar, int i, Context context, ua3 ua3Var, j17 j17Var, boolean z, boolean z2, boolean z3) {
-        super(i, context, ua3Var, j17Var, z, 1.39f, z2, z3);
-        this.r0 = lvbVar;
+    public final void z0(boolean z, h35 h35Var) {
+        j35 j35Var = this.k1;
+        float translationY = j35Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - j35Var.h()) + (an.n * 2.5f);
+        this.n1 = Boolean.valueOf(z);
+        if (z) {
+            a8b a8bVar = new a8b(j35Var, a8b.p, height);
+            this.m1 = a8bVar;
+            a8bVar.m.a(0.75f);
+            this.m1.m.b(350.0f);
+            this.m1.a(new dm(this, height, h35Var));
+            this.m1.h();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.l1 = ofFloat;
+        ofFloat.addUpdateListener(new fh4((Object) this, (byte) 12));
+        this.l1.addListener(new v5((Object) this, (Object) h35Var, (byte) 27));
+        this.l1.setDuration(450L);
+        this.l1.setInterpolator(c93.h);
+        this.l1.start();
     }
 }

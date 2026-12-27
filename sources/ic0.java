@@ -2,32 +2,32 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class ic0 {
     public Object a;
     public Object b;
     public Object c;
     public Object d;
-    public Object e = new xvd();
+    public Object e = new kud();
     public Object f;
     public Object g;
     public Object h;
     public Object i;
     public Object j;
 
-    public ic0(td4 td4Var, nd4 nd4Var, y0c y0cVar, int i, int i2, int i3, int i4) {
-        this.a = td4Var;
-        this.c = nd4Var;
-        this.d = y0cVar;
-        this.f = y0cVar.a(td4Var.t, new gv3(this, (byte) 2));
-        this.g = new nxb(this, i);
-        this.h = new oxb(this, i2);
-        this.i = new pxb(this, i3);
-        this.j = new qxb(this, i4);
+    public ic0(sd4 sd4Var, md4 md4Var, rzb rzbVar, int i, int i2, int i3, int i4) {
+        this.a = sd4Var;
+        this.c = md4Var;
+        this.d = rzbVar;
+        this.f = rzbVar.a(sd4Var.t, new fv3(this, (byte) 2));
+        this.g = new pwb(this, i);
+        this.h = new qwb(this, i2);
+        this.i = new rwb(this, i3);
+        this.j = new swb(this, i4);
         r50 r50Var = new r50(this, (byte) 3);
         this.b = r50Var;
-        td4Var.m.a(r50Var);
+        sd4Var.m.a(r50Var);
     }
 
     public final void a(String str, String str2) {
@@ -35,13 +35,13 @@ public final class ic0 {
         if (hashMap != null) {
             hashMap.put(str, str2);
         } else {
-            dld.b("Property \"autoMetadata\" has not been set");
+            ujd.b("Property \"autoMetadata\" has not been set");
         }
     }
 
     public final jc0 b() {
         String str = ((String) this.a) == null ? " transportName" : "";
-        if (((ea4) this.e) == null) {
+        if (((da4) this.e) == null) {
             str = str.concat(" encodedPayload");
         }
         if (((Long) this.f) == null) {
@@ -54,9 +54,9 @@ public final class ic0 {
             str = str.concat(" autoMetadata");
         }
         if (str.isEmpty()) {
-            return new jc0((String) this.a, (Integer) this.c, (ea4) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+            return new jc0((String) this.a, (Integer) this.c, (da4) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
         }
-        dld.b("Missing required properties:".concat(str));
+        ujd.b("Missing required properties:".concat(str));
         return null;
     }
 }

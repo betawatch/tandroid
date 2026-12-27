@@ -1,29 +1,17 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ss5 extends jj0 {
-    public final List d;
-    public final long e;
+public final class ss5 {
+    public final dt5 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
 
-    public ss5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
-    }
-
-    @Override // zz6
-    public final long j0() {
-        a();
-        ft5 ft5Var = (ft5) this.d.get((int) this.c);
-        return this.e + ft5Var.e + ft5Var.c;
-    }
-
-    @Override // zz6
-    public final long y() {
-        a();
-        return this.e + ((ft5) this.d.get((int) this.c)).e;
+    public ss5(dt5 dt5Var, long j, int i) {
+        this.a = dt5Var;
+        this.b = j;
+        this.c = i;
+        this.d = (dt5Var instanceof at5) && ((at5) dt5Var).y;
     }
 }

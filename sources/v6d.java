@@ -1,43 +1,54 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class v6d extends TLMethod {
-    public TLRPC.InputUser bot;
+    public TLRPC.MessagesFilter filter;
     private int flags;
-    public TLRPC.InputGeoPoint geo_point;
-    public String offset;
+    public int offset_date;
+    public int offset_id;
     public TLRPC.InputPeer peer;
-    public String query;
+    public TLRPC.InputPeer saved_peer_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_BotResults.TLdeserialize(inputSerializedData, i, z);
+        zlc zlcVar;
+        if (343859772 != i) {
+            zlcVar = null;
+        } else {
+            zlcVar = new zlc();
+            zlcVar.periods = new ArrayList<>();
+            zlcVar.messages = new ArrayList<>();
+            zlcVar.chats = new ArrayList<>();
+            zlcVar.users = new ArrayList<>();
+        }
+        return (zlc) TLObject.TLdeserialize("messages.searchResultsCalendar", zlcVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getInlineBotResults";
+        return "messages.getSearchResultsCalendar";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1364105629);
-        int flag = TLObject.setFlag(this.flags, 1, this.geo_point != null);
+        outputSerializedData.writeInt32(1789130429);
+        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.bot.serializeToStream(outputSerializedData);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.geo_point.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeString(this.query);
-        outputSerializedData.writeString(this.offset);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
     }
 }

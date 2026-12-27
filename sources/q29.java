@@ -1,42 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class q29 {
+    public static final q29 a;
+    public static final q29 b;
+    public static final q29 c;
+    public static final /* synthetic */ q29[] d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class q29 extends no9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ r29 d;
-
-    public q29(r29 r29Var, Context context) {
-        this.d = r29Var;
-        this.c = context;
+    static {
+        q29 q29Var = new q29("DEFAULT", 0);
+        a = q29Var;
+        q29 q29Var2 = new q29("VERY_LOW", 1);
+        b = q29Var2;
+        q29 q29Var3 = new q29("HIGHEST", 2);
+        c = q29Var3;
+        d = new q29[]{q29Var, q29Var2, q29Var3};
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return !((t29) this.d.n.d.get(pp9Var.b())).a.current;
+    public static q29 valueOf(String str) {
+        return (q29) Enum.valueOf(q29.class, str);
     }
 
-    @Override // to9
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        e39 e39Var = (e39) pp9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        e39Var.a((t29) premiumPreviewFragment.d.get(i), i != b() - 1);
-        e39Var.c(premiumPreviewFragment.e == i, false);
-    }
-
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        p29 p29Var = new p29(this, this.c);
-        p29Var.setCirclePaintProvider(new il8((Object) this, (Object) p29Var, (byte) 13));
-        return new yn9(p29Var);
+    public static q29[] values() {
+        return (q29[]) d.clone();
     }
 }

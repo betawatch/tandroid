@@ -1,61 +1,51 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dof implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+public final class dof extends mkf {
+    public static final dof r = new dof(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public dof(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
+    public dof(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
+    @Override // mkf, jjf
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
+    @Override // jjf
+    public final int g() {
+        return this.n;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        yeh.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public dof(xsh xshVar) {
-        this.a = (byte) 4;
-        this.b = xshVar.a.iterator();
+    @Override // jjf
+    public final int h() {
+        return 0;
+    }
+
+    @Override // jjf
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

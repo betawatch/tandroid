@@ -1,44 +1,57 @@
 // default package
 
-import java.util.HashMap;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class r9e {
-    public final ld0 a;
-    public final String b;
-    public final la4 c;
-    public final b7e d;
-    public final s9e e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class r9e extends jv2 {
+    public final /* synthetic */ byte d;
 
-    public r9e(ld0 ld0Var, String str, la4 la4Var, b7e b7eVar, s9e s9eVar) {
-        this.a = ld0Var;
-        this.b = str;
-        this.c = la4Var;
-        this.d = b7eVar;
-        this.e = s9eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r9e(byte b) {
+        super((byte) 3);
+        this.d = b;
     }
 
-    public final void a(hc0 hc0Var, t9e t9eVar) {
-        b7e b7eVar = this.d;
-        if (b7eVar == null) {
-            yaf.i("Null transformer");
-            return;
+    @Override // j1f
+    public final void i0(Canvas canvas, x0f x0fVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = x0fVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(x0fVar.a);
+                canvas.save();
+                canvas.concat(x0fVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, x0fVar.c(), x0fVar);
+                break;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(x0fVar.b());
+                paint2.setAlpha(x0fVar.a);
+                canvas.drawRect(x0fVar.b, paint2);
+                b(canvas, x0fVar.c(), x0fVar);
+                break;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(x0fVar.j);
+                paint3.setAlpha(x0fVar.a);
+                canvas.drawRect(x0fVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(x0fVar.e());
+                Bitmap bitmap = x0fVar.k;
+                paint4.setAlpha(x0fVar.a);
+                canvas.save();
+                canvas.concat(x0fVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                break;
         }
-        s9e s9eVar = this.e;
-        ei3 ei3Var = s9eVar.c;
-        ld0 b = this.a.b(hc0Var.c);
-        ic0 ic0Var = new ic0();
-        ic0Var.h = new HashMap();
-        ic0Var.f = Long.valueOf(s9eVar.a.t());
-        ic0Var.g = Long.valueOf(s9eVar.b.t());
-        ic0Var.a = this.b;
-        ic0Var.e = new ea4(this.c, (byte[]) b7eVar.apply(hc0Var.b));
-        ic0Var.c = hc0Var.a;
-        bd0 bd0Var = hc0Var.d;
-        if (bd0Var != null) {
-            ic0Var.d = bd0Var.a;
-        }
-        ei3Var.b.execute(new xq1(ei3Var, b, t9eVar, ic0Var.b(), (byte) 12));
     }
 }

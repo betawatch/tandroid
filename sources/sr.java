@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sr extends mx4 {
+public final class sr extends lx4 {
     public final /* synthetic */ bs s;
     public final /* synthetic */ es w;
 
@@ -13,12 +13,12 @@ public final class sr extends mx4 {
         this.s = bsVar;
     }
 
-    @Override // mx4
-    public final a3b b() {
+    @Override // lx4
+    public final b2b b() {
         return this.s;
     }
 
-    @Override // mx4
+    @Override // lx4
     public final boolean c() {
         es esVar = this.w;
         if (esVar.getInternalPopup().a()) {

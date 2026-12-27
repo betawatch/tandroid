@@ -1,96 +1,131 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ax9 extends fw9 implements hrd, ppd {
-    public final krd n;
-    public final Paint r;
-    public final Paint s;
-    public ty9 w;
-    public boolean x;
+public final class ax9 extends ImageView implements ypd {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final bqd h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public ax9(Context context, krd krdVar) {
+    public ax9(int i, bqd bqdVar, Context context) {
         super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = krdVar;
-        setWillNotDraw(false);
+        this.e = (byte) 20;
+        this.f = fqd.X5;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = bqdVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        y4h.a(this);
         updateColors();
     }
 
-    @Override // hrd
+    public final void a() {
+        e(this.a);
+    }
+
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.el));
-        hashSet.add(Integer.valueOf(ord.fg));
+        hashSet.add(Integer.valueOf(fqd.xi));
+        hashSet.add(Integer.valueOf(fqd.A6));
+        hashSet.add(Integer.valueOf(fqd.c6));
+        hashSet.add(Integer.valueOf(this.f));
     }
 
-    @Override // fw9
+    public final void b() {
+        if (this.s) {
+            this.s = false;
+            updateColors();
+        }
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        dx9 dx9Var = new dx9(getContext(), this.b);
+        dx9Var.d = this.f;
+        dx9Var.a(this.d);
+        setImageDrawable(dx9Var);
+    }
+
     public final void e(int i) {
-        invalidate();
-    }
-
-    @Override // ppd
-    public final void g(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int h = (h() - i) / 4;
-        arrayList.add(t5h.a((i + h) - an.M(12.0f), 0, an.M(12.0f) + (h() - h), an.M(12.0f)));
-    }
-
-    public jn0 getRow() {
-        return this.a;
-    }
-
-    public final int h() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (!this.c) {
+            an.Q3(this, i);
+            return;
+        }
+        dx9 dx9Var = new dx9(getContext(), i);
+        dx9Var.d = this.f;
+        dx9Var.a(this.d);
+        an.R3(this, dx9Var);
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        qpd textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int h = (h() - i) / 4;
-        int i2 = i + h;
-        int h2 = h() - h;
-        ty9 ty9Var = this.w;
-        if (ty9Var != null && (textSelectionHelper = ty9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int U = RecyclerView.U(this);
-            if (U >= 0 && U >= textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - an.M(12.0f), 0.0f, an.M(12.0f) + h2, an.M(12.0f), an.M(6.0f), an.M(6.0f), this.s);
-                float M = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
-                RectF rectF = an.P;
-                rectF.set(i2, M, h2, an.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, an.M(0.5f), an.M(0.5f), this.r);
-            }
+    public void setEnabled(boolean z) {
+        if (this.n == z) {
+            return;
         }
-        canvas2 = canvas;
-        float M2 = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
-        RectF rectF2 = an.P;
-        rectF2.set(i2, M2, h2, an.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, an.M(0.5f), an.M(0.5f), this.r);
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(c93.h).start();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(12.0f));
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof dx9) {
+            ((dx9) getDrawable()).a(z);
+        }
     }
 
-    @Override // hrd
+    @Override // android.widget.ImageView, android.view.View
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
+    }
+
+    @Override // ypd
     public final void updateColors() {
-        int i = ord.el;
-        krd krdVar = this.n;
-        this.r.setColor(ord.u0(i, krdVar));
-        this.s.setColor(ord.u0(ord.fg, krdVar));
+        boolean z = this.r;
+        bqd bqdVar = this.h;
+        if (!z) {
+            setBackground(fqd.X(fqd.u0(this.f, bqdVar), fqd.u0(fqd.c6, bqdVar), an.M(this.e), an.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(fqd.u0(fqd.A6, bqdVar), PorterDuff.Mode.SRC_IN));
+        } else {
+            int v0 = fqd.v0(null, this.s ? fqd.xi : fqd.A6, false);
+            setBackground(fqd.X(fqd.s(fqd.u0(this.f, bqdVar), fqd.q1(0.1f, v0)), fqd.q1(0.1f, v0), an.M(this.e), an.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        }
     }
 }

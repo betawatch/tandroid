@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qxg implements t68 {
-    public static final qxg a = new qxg();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class qxg {
+    public static final void a(s4e s4eVar, String str) {
+        s4eVar.l(s4eVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            if (i != -1) {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                String str = i2 <= 0 ? "" : ".....";
+                String str2 = i3 >= charSequence.length() ? "" : ".....";
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length = charSequence.length();
+                if (i3 > length) {
+                    i3 = length;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
+            int length2 = charSequence.length() - 60;
+            if (length2 > 0) {
+                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
+            }
         }
-        throw null;
+        return charSequence;
     }
 }

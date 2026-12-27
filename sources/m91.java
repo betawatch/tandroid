@@ -1,41 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m91 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ pga c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ n91 e;
+import android.content.Context;
 
-    public /* synthetic */ m91(boolean[] zArr, pga pgaVar, long[] jArr, n91 n91Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = pgaVar;
-        this.d = jArr;
-        this.e = n91Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class m91 extends d01 {
+    public static final /* synthetic */ int l1 = 0;
+    public final /* synthetic */ byte k1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m91(int i, bqd bqdVar, Context context, boolean z) {
+        super(i, bqdVar, context, z);
+        this.k1 = (byte) 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // d01
+    public final boolean A() {
+        switch (this.k1) {
             case 0:
-                an.h3(new m91(this.b, this.c, this.d, this.e, (byte) 1));
+                return false;
+            default:
+                return super.A();
+        }
+    }
+
+    @Override // d01
+    public final void m0() {
+        switch (this.k1) {
+            case 2:
+                super.m0();
+                try {
+                    int u0 = fqd.u0(fqd.b5, this.K0);
+                    if (this.I0 != u0) {
+                        E(u0);
+                        break;
+                    }
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
+                }
                 break;
             default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                n91 n91Var = this.e;
-                if (j <= 0) {
-                    n91Var.dismiss();
-                    break;
-                } else {
-                    an.i3(new lu0(n91Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
-                }
+                super.m0();
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m91(byte b, Context context, boolean z) {
+        super(context, z);
+        this.k1 = b;
     }
 }

@@ -1,259 +1,617 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dz2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq7 b;
-    public final /* synthetic */ int c;
+public abstract class dz2 extends kn9 {
+    public ArrayList H;
+    public final boolean I;
+    public byte J;
+    public final boolean K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public float Q;
+    public final Context s;
+    public final int w;
+    public final boolean x;
+    public final dv6 y;
+    public final int r = aee.w0;
+    public float P = 1.0f;
+    public final ArrayList R = new ArrayList();
 
-    public /* synthetic */ dz2(kq7 kq7Var, int i, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-        this.c = i;
+    public dz2(Context context, int i, boolean z, dv6 dv6Var, int i2) {
+        this.s = context;
+        this.w = i;
+        this.x = z;
+        this.y = dv6Var;
+        this.I = i2 != 0;
+        this.K = i2 == 2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x011b, code lost:
-    
-        if (r5 <= 0) goto L108;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0069, code lost:
-    
-        if (r5 <= 0) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x00c2, code lost:
-    
-        if (r5 <= 0) goto L73;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x0114  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x011f A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0125 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0059 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x006d A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0073 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00b2 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00c6 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x00cc A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x00fb  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x010b A[ADDED_TO_REGION] */
-    @Override // java.util.Comparator
+    @Override // xm9
+    public final String F(int i) {
+        if (this.J == 2 || this.M) {
+            return null;
+        }
+        int i2 = this.w;
+        int i3 = this.r;
+        ArrayList arrayList = i2 == 2 ? a03.r(i3).n0 : a03.r(i3).l0;
+        int S = S(i);
+        if (S == -1) {
+            S = arrayList.size() - 1;
+        }
+        if (i2 == 0 || this.I) {
+            if (S <= 0 || S > arrayList.size()) {
+                return null;
+            }
+            return (String) arrayList.get(S - 1);
+        }
+        if (S < 0 || S >= arrayList.size()) {
+            return null;
+        }
+        return (String) arrayList.get(S);
+    }
+
+    @Override // xm9
+    public final void G(pn9 pn9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    @Override // kn9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        byte b = this.a;
-        int i7 = this.c;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.User b2 = kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
-                TLRPC.User b22 = kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
-                if (b2 != null) {
-                    if (b2.self) {
-                        i = i7 + 50000;
-                    } else {
-                        TLRPC.UserStatus userStatus = b2.status;
-                        if (userStatus != null) {
-                            i = userStatus.expires;
-                        }
-                    }
-                    if (b22 != null) {
-                        if (b22.self) {
-                            i2 = i7 + 50000;
-                        } else {
-                            TLRPC.UserStatus userStatus2 = b22.status;
-                            if (userStatus2 != null) {
-                                i2 = userStatus2.expires;
-                            }
-                        }
-                        if (i > 0 || i2 <= 0) {
-                            if (i < 0) {
-                                if (i2 < 0) {
-                                    if (i <= i2) {
-                                        if (i >= i2) {
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            }
-                            if (i == 0 || i2 == 0) {
-                                if ((i2 < 0 || i <= 0) && (i2 != 0 || i == 0)) {
-                                }
-                            }
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    i2 = 0;
-                    if (i > 0) {
-                    }
-                    if (i < 0) {
-                    }
-                    if (i == 0) {
-                    }
-                    if (i2 < 0) {
-                    }
+    public final int M(int i) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        boolean z = this.O;
+        int i2 = this.r;
+        if (z) {
+            if (i == 0) {
+                return 1;
+            }
+            if (i == 1) {
+                return a03.r(i2).e0.size() + 2;
+            }
+            return 0;
+        }
+        int i3 = this.w;
+        a03 r = a03.r(i2);
+        if (i3 == 2) {
+            hashMap = r.m0;
+            arrayList = a03.r(i2).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = a03.r(i2).l0;
+        }
+        boolean z2 = this.I;
+        boolean z3 = this.x;
+        if (i3 != 0 && !z2) {
+            if (!this.M) {
+                if (i < arrayList.size()) {
+                    int size = ((ArrayList) hashMap.get(arrayList.get(i))).size();
+                    return (i != arrayList.size() - 1 || z3) ? size + 1 : size;
                 }
-                i = 0;
-                if (b22 != null) {
+                if (z3) {
                 }
-                i2 = 0;
-                if (i > 0) {
+            }
+            return 1;
+        }
+        boolean z4 = this.M;
+        if (i == 0) {
+            if (z4) {
+                return 2;
+            }
+            return z2 ? 3 : 4;
+        }
+        if (!z4) {
+            if (this.J != 2) {
+                int i4 = i - 1;
+                if (i4 < arrayList.size()) {
+                    int size2 = ((ArrayList) hashMap.get(arrayList.get(i4))).size();
+                    arrayList.size();
+                    return size2;
                 }
-                if (i < 0) {
+            } else if (i == 1) {
+                if (this.H.isEmpty()) {
+                    return 0;
                 }
-                if (i == 0) {
-                }
-                if (i2 < 0) {
-                }
-                break;
-            case 1:
-                TLRPC.User b23 = kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
-                TLRPC.User b24 = kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
-                if (b23 != null) {
-                    if (b23.self) {
-                        i3 = i7 + 50000;
-                    } else {
-                        TLRPC.UserStatus userStatus3 = b23.status;
-                        if (userStatus3 != null) {
-                            i3 = userStatus3.expires;
-                        }
-                    }
-                    if (b24 != null) {
-                        if (b24.self) {
-                            i4 = i7 + 50000;
-                        } else {
-                            TLRPC.UserStatus userStatus4 = b24.status;
-                            if (userStatus4 != null) {
-                                i4 = userStatus4.expires;
-                            }
-                        }
-                        if (i3 > 0 || i4 <= 0) {
-                            if (i3 < 0) {
-                                if (i4 < 0) {
-                                    if (i3 <= i4) {
-                                        if (i3 >= i4) {
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            }
-                            if (i3 == 0 || i4 == 0) {
-                                if (i4 >= 0 && i3 == 0) {
-                                }
-                            }
-                        } else if (i3 <= i4) {
-                            if (i3 >= i4) {
-                            }
-                        }
-                    }
-                    i4 = 0;
-                    if (i3 > 0) {
-                    }
-                    if (i3 < 0) {
-                    }
-                    if (i3 == 0) {
-                    }
-                    if (i4 >= 0) {
-                    }
-                }
-                i3 = 0;
-                if (b24 != null) {
-                }
-                i4 = 0;
-                if (i3 > 0) {
-                }
-                if (i3 < 0) {
-                }
-                if (i3 == 0) {
-                }
-                if (i4 >= 0) {
-                }
-                break;
-            default:
-                TLObject tLObject = (TLObject) obj;
-                TLObject tLObject2 = (TLObject) obj2;
-                TLRPC.User b25 = tLObject2 instanceof TLRPC.TL_contact ? kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) tLObject2).user_id)) : null;
-                TLRPC.User b26 = tLObject instanceof TLRPC.TL_contact ? kq7Var.b2(Long.valueOf(((TLRPC.TL_contact) tLObject).user_id)) : null;
-                if (b25 != null) {
-                    if (b25.self) {
-                        i5 = i7 + 50000;
-                    } else {
-                        TLRPC.UserStatus userStatus5 = b25.status;
-                        if (userStatus5 != null) {
-                            i5 = userStatus5.expires;
-                        }
-                    }
-                    if (b26 != null) {
-                        if (b26.self) {
-                            i6 = i7 + 50000;
-                        } else {
-                            TLRPC.UserStatus userStatus6 = b26.status;
-                            if (userStatus6 != null) {
-                                i6 = userStatus6.expires;
-                            }
-                        }
-                        if (i5 > 0 || i6 <= 0) {
-                            if (i5 < 0) {
-                                if (i6 < 0) {
-                                    if (i5 <= i6) {
-                                        if (i5 >= i6) {
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            }
-                            if (i5 == 0 || i6 == 0) {
-                                if (i6 >= 0 && i5 == 0) {
-                                }
-                            }
-                        } else if (i5 <= i6) {
-                            if (i5 >= i6) {
-                            }
-                        }
-                    }
-                    i6 = 0;
-                    if (i5 > 0) {
-                    }
-                    if (i5 < 0) {
-                    }
-                    if (i5 == 0) {
-                    }
-                    if (i6 >= 0) {
-                    }
-                }
-                i5 = 0;
-                if (b26 != null) {
-                }
-                i6 = 0;
-                if (i5 > 0) {
-                }
-                if (i5 < 0) {
-                }
-                if (i5 == 0) {
-                }
-                if (i6 >= 0) {
-                }
-                break;
+                return this.H.size();
+            }
+            if (z3) {
+                return 0;
+            }
+            return a03.r(i2).e0.size();
         }
         return 1;
+    }
+
+    @Override // kn9
+    public final int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf(i * (-49612)), O(i, i2));
+    }
+
+    @Override // kn9
+    public final Object O(int i, int i2) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        int i3;
+        boolean z = this.O;
+        int i4 = this.r;
+        if (z && i == 1 && i2 > 1 && i2 - 2 < a03.r(i4).e0.size()) {
+            return a03.r(i4).e0.get(i3);
+        }
+        if (P(i, i2) == 2) {
+            return "Header";
+        }
+        int i5 = this.w;
+        a03 r = a03.r(i4);
+        if (i5 == 2) {
+            hashMap = r.m0;
+            arrayList = a03.r(i4).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = a03.r(i4).l0;
+        }
+        if (i5 != 0 && !this.I) {
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i));
+            if (i2 < arrayList2.size()) {
+                return wp7.w1(i4).b2(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+            }
+            return null;
+        }
+        if (i == 0) {
+            return null;
+        }
+        if (this.J != 2) {
+            int i6 = i - 1;
+            if (i6 < arrayList.size()) {
+                ArrayList arrayList3 = (ArrayList) hashMap.get(arrayList.get(i6));
+                if (i2 < arrayList3.size()) {
+                    return wp7.w1(i4).b2(Long.valueOf(((TLRPC.TL_contact) arrayList3.get(i2)).user_id));
+                }
+                return null;
+            }
+        } else if (i == 1) {
+            if (i2 < this.H.size()) {
+                return wp7.w1(i4).b2(Long.valueOf(((TLRPC.TL_contact) this.H.get(i2)).user_id));
+            }
+            return null;
+        }
+        if (!this.x || i2 < 0 || i2 >= a03.r(i4).e0.size()) {
+            return null;
+        }
+        return a03.r(i4).e0.get(i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:33:0x007d A[RETURN] */
+    @Override // kn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int P(int i, int i2) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        if (this.O) {
+            if (i == 0) {
+                return 4;
+            }
+            if (i != 1) {
+                return 8;
+            }
+            if (i2 != 0) {
+                return i2 != 1 ? 8 : 7;
+            }
+            return 5;
+        }
+        int i3 = this.r;
+        int i4 = this.w;
+        a03 r = a03.r(i3);
+        if (i4 == 2) {
+            hashMap = r.m0;
+            arrayList = a03.r(i3).n0;
+        } else {
+            hashMap = r.k0;
+            arrayList = a03.r(i3).l0;
+        }
+        boolean z = this.I;
+        if (i4 == 0 || z) {
+            if (i == 0) {
+                if (z) {
+                    if (i2 == 1) {
+                        return 5;
+                    }
+                    if (i2 == 2) {
+                        byte b = this.J;
+                        return (b == 1 || b == 2) ? 7 : 2;
+                    }
+                } else if (this.x) {
+                    if (i2 >= 2) {
+                        if (i2 == 2) {
+                            return 5;
+                        }
+                        if (i2 == 3) {
+                            if (this.M) {
+                                return 5;
+                            }
+                            byte b2 = this.J;
+                            if (b2 == 1 || b2 == 2) {
+                                return 7;
+                            }
+                        }
+                    }
+                } else {
+                    if (i2 == 2) {
+                        return 5;
+                    }
+                    if (i2 == 3) {
+                        if (this.M) {
+                            return 5;
+                        }
+                        byte b3 = this.J;
+                        if (b3 == 1 || b3 == 2) {
+                            return 7;
+                        }
+                    }
+                }
+            } else {
+                if (this.M) {
+                    return 4;
+                }
+                if (this.J != 2) {
+                    int i5 = i - 1;
+                    if (i5 < arrayList.size()) {
+                        if (i2 < ((ArrayList) hashMap.get(arrayList.get(i5))).size()) {
+                            return 0;
+                        }
+                    }
+                } else if (i == 1) {
+                    if (i2 < this.H.size()) {
+                        return 0;
+                    }
+                }
+            }
+            return 1;
+        }
+        if (this.M) {
+            return 4;
+        }
+        if (i2 < ((ArrayList) hashMap.get(arrayList.get(i))).size()) {
+            return 0;
+        }
+        return 3;
+    }
+
+    @Override // kn9
+    public final View T(int i, View view) {
+        int i2 = this.w;
+        int i3 = this.r;
+        a03.r(i3);
+        a03 r = a03.r(i3);
+        ArrayList arrayList = i2 == 2 ? r.n0 : r.l0;
+        View view2 = view;
+        if (view == null) {
+            of6 of6Var = new of6(this.s);
+            of6Var.setLayoutParams(new ViewGroup.LayoutParams(an.M(76.0f), an.M(64.0f)));
+            TextView textView = new TextView(of6Var.getContext());
+            of6Var.a = textView;
+            rw2.t(textView, 1, 22.0f);
+            hrd.X(textView, fqd.v6, null);
+            textView.setGravity(17);
+            of6Var.addView(textView, hyg.d(-1, -1.0f, q28.D1, 12.0f, 0.0f, 0.0f, 0.0f));
+            this.R.add(of6Var);
+            view2 = of6Var;
+        }
+        of6 of6Var2 = (of6) view2;
+        float f = this.Q;
+        if (f > 0.0f) {
+            of6Var2.setLetterTextSize(f);
+        }
+        of6Var2.setLetterProgress(this.P);
+        if (this.J == 2 || this.L || this.M) {
+            of6Var2.setLetter("");
+            return view2;
+        }
+        if (i2 != 0 && !this.I) {
+            if (i < arrayList.size()) {
+                of6Var2.setLetter((String) arrayList.get(i));
+                return view2;
+            }
+            of6Var2.setLetter("");
+            return view2;
+        }
+        if (i == 0) {
+            of6Var2.setLetter("");
+            return view2;
+        }
+        int i4 = i - 1;
+        if (i4 < arrayList.size()) {
+            of6Var2.setLetter((String) arrayList.get(i4));
+            return view2;
+        }
+        of6Var2.setLetter("");
+        return view2;
+    }
+
+    @Override // kn9
+    public final boolean V(int i, int i2, qo9 qo9Var) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        if (!this.O) {
+            int i3 = this.r;
+            int i4 = this.w;
+            a03 r = a03.r(i3);
+            if (i4 == 2) {
+                hashMap = r.m0;
+                arrayList = a03.r(i3).n0;
+            } else {
+                hashMap = r.k0;
+                arrayList = a03.r(i3).l0;
+            }
+            boolean z = this.I;
+            if (i4 == 0 || z) {
+                if (i == 0) {
+                    if (z) {
+                        if (i2 >= 1) {
+                            return false;
+                        }
+                    } else if (this.x) {
+                        if (i2 >= 2) {
+                            return false;
+                        }
+                    } else if (i2 >= 3) {
+                        return false;
+                    }
+                } else {
+                    if (this.M) {
+                        return false;
+                    }
+                    if (this.J != 2) {
+                        int i5 = i - 1;
+                        if (i5 < arrayList.size() && i2 >= ((ArrayList) hashMap.get(arrayList.get(i5))).size()) {
+                            return false;
+                        }
+                    } else if (i == 1 && i2 >= this.H.size()) {
+                        return false;
+                    }
+                }
+            } else if (this.M || i2 >= ((ArrayList) hashMap.get(arrayList.get(i))).size()) {
+                return false;
+            }
+        } else if (i != 1 || i2 <= 1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override // kn9
+    public final void W(int i, int i2, qo9 qo9Var) {
+        HashMap hashMap;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i3 = qo9Var.f;
+        View view = qo9Var.a;
+        int i4 = 7;
+        boolean z = this.I;
+        int i5 = this.r;
+        if (i3 == 0) {
+            xde xdeVar = (xde) view;
+            xdeVar.a0.a = false;
+            if (this.J != 2 && !this.L) {
+                i4 = 58;
+            }
+            xdeVar.b(i4, 1);
+            if (this.J == 2) {
+                arrayList2 = this.H;
+            } else {
+                int i6 = this.w;
+                a03 r = a03.r(i5);
+                if (i6 == 2) {
+                    hashMap = r.m0;
+                    arrayList = a03.r(i5).n0;
+                } else {
+                    hashMap = r.k0;
+                    arrayList = a03.r(i5).l0;
+                }
+                arrayList2 = (ArrayList) hashMap.get(arrayList.get(i - ((i6 == 0 || z) ? 1 : 0)));
+            }
+            TLRPC.User b2 = wp7.w1(i5).b2(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id));
+            xdeVar.d(b2, null, null, false);
+            xdeVar.c(this.y.h(b2.id) >= 0, false);
+            return;
+        }
+        if (i3 != 1) {
+            if (i3 == 2) {
+                kh5 kh5Var = (kh5) view;
+                byte b = this.J;
+                if (b == 0) {
+                    kh5Var.setText(oo6.M0(2131751703, null));
+                    return;
+                } else if (b == 1) {
+                    kh5Var.setText(oo6.M0(2131744811, null));
+                    return;
+                } else {
+                    kh5Var.setText(oo6.M0(2131744812, null));
+                    return;
+                }
+            }
+            if (i3 == 4) {
+                view.setPadding(0, an.M(!this.N ? 96.0f : 25.0f), 0, an.M(18.0f));
+                return;
+            }
+            if (i3 != 7) {
+                if (i3 == 8) {
+                    b66 b66Var = (b66) view;
+                    int i7 = i2 - 2;
+                    if (i7 < 0 || i7 >= a03.r(i5).e0.size()) {
+                        return;
+                    }
+                    b66Var.a((xz2) a03.r(i5).e0.get(i7), null);
+                    return;
+                }
+                return;
+            }
+            mr5 mr5Var = (mr5) view;
+            if (this.O && i2 == 1 && i == 1) {
+                mr5Var.setText(oo6.M0(2131748793, null));
+                return;
+            } else if (this.J == 1) {
+                mr5Var.setText(oo6.M0(2131744811, null));
+                return;
+            } else {
+                mr5Var.setText(oo6.M0(2131744812, null));
+                return;
+            }
+        }
+        ymd ymdVar = (ymd) view;
+        boolean z2 = this.x;
+        if (z2 || !z) {
+            int i8 = fqd.A6;
+            ymdVar.g(i8, i8);
+        } else {
+            int i9 = fqd.Rl;
+            ymdVar.g(i9, i9);
+        }
+        if (i != 0) {
+            xz2 xz2Var = (xz2) a03.r(i5).e0.get(i2);
+            String str = xz2Var.i;
+            if (str != null) {
+                String str2 = xz2Var.j;
+                if (str2 != null) {
+                    ymdVar.k(xz2Var.i + " " + xz2Var.j, false);
+                    return;
+                }
+                if (str2 == null) {
+                    ymdVar.k(str, false);
+                    return;
+                }
+            }
+            ymdVar.k(xz2Var.j, false);
+            return;
+        }
+        if (z2) {
+            if (i2 == 0) {
+                ymdVar.r(oo6.M0(2131748793, null), "", false, R.drawable.settings_invite, -14899731, -15431455, false);
+                return;
+            } else {
+                if (i2 == 1) {
+                    ymdVar.r(oo6.M0(2131745933, null), "", false, R.drawable.settings_calls, -11154873, -14175180, false);
+                    return;
+                }
+                return;
+            }
+        }
+        if (z) {
+            if (this.K) {
+                ymdVar.o(R.drawable.msg_link2, oo6.M0(2131752333, null), false);
+                return;
+            } else {
+                ymdVar.o(R.drawable.msg_link2, oo6.M0(2131748752, null), false);
+                return;
+            }
+        }
+        if (i2 == 0) {
+            ymdVar.r(oo6.M0(2131747907, null), "", false, R.drawable.settings_group, -14899731, -15431455, false);
+        } else if (i2 == 1) {
+            ymdVar.r(oo6.M0(2131747920, null), "", false, R.drawable.settings_channel, -11154873, -14175180, false);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void Y(int i, boolean z) {
+        this.J = i;
+        if (i != 2) {
+            f();
+            return;
+        }
+        if (this.H == null || z) {
+            int i2 = this.r;
+            this.H = new ArrayList(a03.r(i2).i0);
+            long j = aee.h(i2).n;
+            int size = this.H.size();
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    break;
+                }
+                if (((TLRPC.TL_contact) this.H.get(i3)).user_id == j) {
+                    this.H.remove(i3);
+                    break;
+                }
+                i3++;
+            }
+        }
+        Z();
+    }
+
+    public final void Z() {
+        int i = this.r;
+        if (this.H == null) {
+            return;
+        }
+        try {
+            int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+            Collections.sort(this.H, new cz2(wp7.w1(i), currentTime, (byte) 0));
+            f();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.s;
+        if (i == 0) {
+            xde xdeVar = new xde(context, 58, 1, false);
+            xdeVar.setCallCellStyle(58);
+            view = xdeVar;
+        } else if (i == 1) {
+            view = new ymd(context);
+        } else if (i == 2) {
+            view = new kh5(context, null);
+        } else if (i == 3) {
+            View wv3Var = new wv3(context, null);
+            wv3Var.setPadding(an.M(oo6.a0 ? 28.0f : 72.0f), an.M(8.0f), an.M(oo6.a0 ? 72.0f : 28.0f), an.M(8.0f));
+            view = wv3Var;
+        } else if (i == 4) {
+            FrameLayout qfaVar = new qfa(this, context, viewGroup, (byte) 10);
+            qfaVar.addView(new b03(context), hyg.e(-1, -2, 17));
+            qfaVar.setLayoutParams(new co9(-1, -2));
+            qfaVar.setTag(-33024);
+            view = qfaVar;
+        } else if (i == 7) {
+            view = new mr5(this.s, fqd.F6, 21, 14, 5, false, false, null);
+        } else if (i == 8) {
+            view = new b66(context, false);
+        } else if (i != 9) {
+            view = new iua(context, (dd9) null);
+        } else {
+            View fa2Var = new fa2(context, (byte) 5);
+            fa2Var.setId(9);
+            fa2Var.setTag(-33024);
+            view = fa2Var;
+        }
+        return new zm9(view);
     }
 }

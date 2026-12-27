@@ -1,62 +1,97 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class mc6 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mc6 implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ fc6 c;
+    public final /* synthetic */ Long d;
 
-    public mc6(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public /* synthetic */ mc6(LaunchActivity launchActivity, fc6 fc6Var, Long l, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.c = fc6Var;
+        this.d = l;
     }
 
-    public static mc6 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (mc6.class) {
-                        try {
-                            if (!e) {
-                                JLatexMathAndroid.init(a.b);
-                                e = true;
-                            }
-                        } finally {
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        Long l = this.d;
+        fc6 fc6Var = this.c;
+        LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                try {
+                    fc6Var.run();
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                }
+                e R = LaunchActivity.R();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (R != null) {
+                            storyItem.dialogId = l.longValue();
+                            gvb createOverlayStoryViewer = R.createOverlayStoryViewer();
+                            createOverlayStoryViewer.z();
+                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        w51 Y = w51.Y();
+                        if (Y != null) {
+                            rw2.v(null, 2131744056, Y, R.raw.story_bomb1, 36);
+                            break;
                         }
                     }
+                } else {
+                    w51 Y2 = w51.Y();
+                    if (Y2 != null) {
+                        rw2.v(null, 2131744056, Y2, R.raw.story_bomb2, 36);
+                        break;
+                    }
                 }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        try {
-                            i = build.icon().getIconDepth();
-                        } catch (Throwable th) {
-                            mk4.g(th, true);
+                break;
+            default:
+                String str2 = LaunchActivity.I1;
+                try {
+                    fc6Var.run();
+                } catch (Exception e2) {
+                    lk4.g(e2, true);
+                }
+                e R2 = LaunchActivity.R();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (R2 != null) {
+                            storyItem.dialogId = l.longValue();
+                            gvb createOverlayStoryViewer2 = R2.createOverlayStoryViewer();
+                            createOverlayStoryViewer2.z();
+                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        w51 Y3 = w51.Y();
+                        if (Y3 != null) {
+                            rw2.v(null, 2131744056, Y3, R.raw.story_bomb1, 36);
+                            break;
                         }
                     }
-                    return new mc6(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                } else {
+                    w51 Y4 = w51.Y();
+                    if (Y4 != null) {
+                        rw2.v(null, 2131744056, Y4, R.raw.story_bomb2, 36);
+                        break;
+                    }
                 }
-            } catch (Throwable th2) {
-                mk4.g(th2, true);
-            }
+                break;
         }
-        return null;
     }
 }

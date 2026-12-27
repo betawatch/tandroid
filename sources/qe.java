@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class qe extends LinearLayout implements hrd {
+public final class qe extends LinearLayout implements ypd {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -53,8 +53,8 @@ public final class qe extends LinearLayout implements hrd {
         ((View) getParent()).getLocationOnScreen(this.d);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = kl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
-        float z2 = kl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
+        float z = jl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
+        float z2 = jl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -180,7 +180,7 @@ public final class qe extends LinearLayout implements hrd {
         int i3;
         int measuredHeight;
         int i4;
-        mh6 mh6Var;
+        kh6 kh6Var;
         ViewGroup viewGroup;
         df dfVar = this.w;
         byte b = dfVar.j0;
@@ -199,7 +199,7 @@ public final class qe extends LinearLayout implements hrd {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int g = g19.g(48.0f, paddingLeft, TLObject.FLAG_30);
+        int g = g09.g(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = dfVar.x0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class qe extends LinearLayout implements hrd {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(an.M(g19.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(an.M(g09.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class qe extends LinearLayout implements hrd {
         } else {
             i3 = paddingTop;
         }
-        x8b x8bVar = dfVar.f;
-        if (x8bVar != null) {
-            x8bVar.measure(g, i2);
+        y7b y7bVar = dfVar.f;
+        if (y7bVar != null) {
+            y7bVar.measure(g, i2);
         }
         FrameLayout frameLayout = dfVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class qe extends LinearLayout implements hrd {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) dfVar.h.getLayoutParams();
             i3 -= (dfVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        tj9 tj9Var = dfVar.o0;
-        if (tj9Var != null) {
-            tj9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(dfVar.e0), TLObject.FLAG_30));
+        ti9 ti9Var = dfVar.o0;
+        if (ti9Var != null) {
+            ti9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(dfVar.e0), TLObject.FLAG_30));
             i3 -= dfVar.o0.getMeasuredHeight();
         }
         View view = dfVar.Z;
@@ -283,18 +283,18 @@ public final class qe extends LinearLayout implements hrd {
                 measuredHeight = dfVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                t14 t14Var = dfVar.n;
-                if (t14Var != null) {
-                    t14Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                s14 s14Var = dfVar.n;
+                if (s14Var != null) {
+                    s14Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (dfVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) dfVar.n.getLayoutParams();
                         measuredHeight = dfVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                mh6Var = dfVar.y0;
-                if (mh6Var != null) {
-                    mh6Var.measure(g, View.MeasureSpec.makeMeasureSpec(an.M(4.0f), TLObject.FLAG_30));
+                kh6Var = dfVar.y0;
+                if (kh6Var != null) {
+                    kh6Var.measure(g, View.MeasureSpec.makeMeasureSpec(an.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) dfVar.y0.getLayoutParams();
                     int measuredHeight2 = i3 - ((dfVar.y0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     dfVar.z0.measure(g, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class qe extends LinearLayout implements hrd {
                 }
             }
             i3 -= measuredHeight + i4;
-            mh6Var = dfVar.y0;
-            if (mh6Var != null) {
+            kh6Var = dfVar.y0;
+            if (kh6Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (dfVar.a0 ? an.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class qe extends LinearLayout implements hrd {
         super.requestLayout();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         int f;
         int f2;
@@ -349,7 +349,7 @@ public final class qe extends LinearLayout implements hrd {
                 }
                 FrameLayout frameLayout = dfVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    ord.B1(dfVar.V0, dfVar.r.getBackground());
+                    fqd.B1(dfVar.V0, dfVar.r.getBackground());
                 }
                 eo0 eo0Var = dfVar.H0;
                 if (eo0Var != null) {
@@ -360,40 +360,40 @@ public final class qe extends LinearLayout implements hrd {
                     qeVar.invalidate();
                 }
             }
-            mh6 mh6Var = dfVar.y0;
-            if (mh6Var != null) {
-                mh6Var.setProgressColor(dfVar.f(ord.z5));
-                dfVar.y0.setBackColor(dfVar.f(ord.A5));
+            kh6 kh6Var = dfVar.y0;
+            if (kh6Var != null) {
+                kh6Var.setProgressColor(dfVar.f(fqd.z5));
+                dfVar.y0.setBackColor(dfVar.f(fqd.A5));
                 dfVar.y0.invalidate();
             }
-            if (dfVar.w != null && (f = dfVar.f(ord.u5)) != dfVar.e1) {
+            if (dfVar.w != null && (f = dfVar.f(fqd.u5)) != dfVar.e1) {
                 dfVar.e1 = f;
                 an.z3(dfVar.w, f);
             }
             if (dfVar.h1) {
                 return;
             }
-            x8b x8bVar = dfVar.f;
-            if (x8bVar != null && x8bVar.getCurrentTextColor() == dfVar.f1) {
-                x8b x8bVar2 = dfVar.f;
-                int f3 = dfVar.f(ord.d5);
+            y7b y7bVar = dfVar.f;
+            if (y7bVar != null && y7bVar.getCurrentTextColor() == dfVar.f1) {
+                y7b y7bVar2 = dfVar.f;
+                int f3 = dfVar.f(fqd.d5);
                 dfVar.f1 = f3;
-                x8bVar2.setTextColor(f3);
+                y7bVar2.setTextColor(f3);
             }
-            t14 t14Var = dfVar.n;
-            if (t14Var == null || t14Var.getCurrentTextColor() != dfVar.g1) {
+            s14 s14Var = dfVar.n;
+            if (s14Var == null || s14Var.getCurrentTextColor() != dfVar.g1) {
                 return;
             }
-            t14 t14Var2 = dfVar.n;
-            int f4 = dfVar.f(dfVar.a0 ? ord.s6 : ord.d5);
+            s14 s14Var2 = dfVar.n;
+            int f4 = dfVar.f(dfVar.a0 ? fqd.s6 : fqd.d5);
             dfVar.g1 = f4;
-            t14Var2.setTextColor(f4);
+            s14Var2.setTextColor(f4);
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

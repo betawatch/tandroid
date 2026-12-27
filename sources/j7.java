@@ -10,7 +10,7 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class j7 extends Visibility {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final class j7 extends Visibility {
                 }
                 AnimatorSet animatorSet = new AnimatorSet();
                 animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.5f, 1.0f));
-                animatorSet.setInterpolator(d93.f);
+                animatorSet.setInterpolator(c93.f);
                 return animatorSet;
             case 1:
                 if (!(view instanceof s7)) {
@@ -36,31 +36,31 @@ public final class j7 extends Visibility {
                 }
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.5f, 1.0f));
-                animatorSet2.setInterpolator(d93.f);
+                animatorSet2.setInterpolator(c93.f);
                 return animatorSet2;
             case 2:
                 AnimatorSet animatorSet3 = new AnimatorSet();
                 animatorSet3.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.TRANSLATION_Y, an.M(20.0f), 0.0f));
-                animatorSet3.setInterpolator(d93.f);
+                animatorSet3.setInterpolator(c93.f);
                 return animatorSet3;
             case 3:
                 AnimatorSet animatorSet4 = new AnimatorSet();
                 animatorSet4.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.5f, 1.0f));
-                animatorSet4.setInterpolator(d93.f);
+                animatorSet4.setInterpolator(c93.f);
                 return animatorSet4;
             case 4:
                 ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat((Property<?, Float>) View.TRANSLATION_Y, an.M(100.0f), 0.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 0.0f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 0.0f, 1.0f));
-                if (view instanceof ate) {
+                if (view instanceof lre) {
                     view.setTranslationY(an.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((ate) view).J);
+                    ofPropertyValuesHolder.setStartDelay(((lre) view).J);
                 }
-                if (view instanceof ute) {
+                if (view instanceof fse) {
                     view.setTranslationY(an.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((ute) view).f);
+                    ofPropertyValuesHolder.setStartDelay(((fse) view).f);
                 }
                 return ofPropertyValuesHolder;
             default:
@@ -69,7 +69,7 @@ public final class j7 extends Visibility {
                 view.setScaleY(0.6f);
                 view.setScaleX(0.6f);
                 animatorSet5.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 0.6f, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.6f, 1.0f));
-                animatorSet5.setInterpolator(d93.k);
+                animatorSet5.setInterpolator(c93.k);
                 return animatorSet5;
         }
     }
@@ -83,7 +83,7 @@ public final class j7 extends Visibility {
                 }
                 AnimatorSet animatorSet = new AnimatorSet();
                 animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, view.getScaleX(), 0.5f));
-                animatorSet.setInterpolator(d93.f);
+                animatorSet.setInterpolator(c93.f);
                 return animatorSet;
             case 1:
                 if (!(view instanceof s7)) {
@@ -91,27 +91,27 @@ public final class j7 extends Visibility {
                 }
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, view.getScaleX(), 0.5f));
-                animatorSet2.setInterpolator(d93.f);
+                animatorSet2.setInterpolator(c93.f);
                 return animatorSet2;
             case 2:
                 AnimatorSet animatorSet3 = new AnimatorSet();
                 animatorSet3.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.TRANSLATION_Y, 0.0f, -an.M(20.0f)));
-                animatorSet3.setInterpolator(d93.f);
+                animatorSet3.setInterpolator(c93.f);
                 return animatorSet3;
             case 3:
                 AnimatorSet animatorSet4 = new AnimatorSet();
                 animatorSet4.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, view.getScaleX(), 0.5f));
-                animatorSet4.setInterpolator(d93.f);
+                animatorSet4.setInterpolator(c93.f);
                 return animatorSet4;
             case 4:
                 return ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat((Property<?, Float>) View.TRANSLATION_Y, view.getTranslationY(), an.M(100.0f)), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, view.getScaleY(), 0.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, view.getScaleX(), 0.0f));
             default:
                 AnimatorSet animatorSet5 = new AnimatorSet();
-                if (view instanceof nre) {
-                    ((nre) view).d = true;
+                if (view instanceof ype) {
+                    ((ype) view).d = true;
                 }
                 animatorSet5.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.7f, 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_X, 1.0f, 0.6f), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f, 0.6f));
-                animatorSet5.setInterpolator(d93.f);
+                animatorSet5.setInterpolator(c93.f);
                 return animatorSet5;
         }
     }

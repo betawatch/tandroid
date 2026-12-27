@@ -1,79 +1,41 @@
 // default package
 
-import android.util.Log;
-import java.lang.Thread;
-import java.util.concurrent.atomic.AtomicBoolean;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x43 implements Thread.UncaughtExceptionHandler {
-    public final kb5 a;
-    public final ff1 b;
-    public final Thread.UncaughtExceptionHandler c;
-    public final q33 d;
-    public final AtomicBoolean e = new AtomicBoolean(false);
+public final class x43 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
 
-    public x43(kb5 kb5Var, ff1 ff1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, q33 q33Var) {
-        this.a = kb5Var;
-        this.b = ff1Var;
-        this.c = uncaughtExceptionHandler;
-        this.d = q33Var;
+    public x43(ExecutorService executorService) {
+        this.a = executorService;
     }
 
-    public final boolean a(Thread thread, Throwable th) {
-        if (thread == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
-            return false;
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new pf(runnable, (byte) 6));
+            this.c = continueWithTask;
         }
-        if (th == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
-            return false;
-        }
-        if (!this.d.b()) {
-            return true;
-        }
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
-        }
-        return false;
+        return continueWithTask;
     }
 
-    @Override // java.lang.Thread.UncaughtExceptionHandler
-    public final void uncaughtException(Thread thread, Throwable th) {
-        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
-        AtomicBoolean atomicBoolean = this.e;
-        atomicBoolean.set(true);
-        try {
-            try {
-                if (a(thread, th)) {
-                    this.a.T0(this.b, thread, th);
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
-                }
-            } catch (Exception e) {
-                bbh bbhVar = bbh.d;
-                if (bbhVar.C1(6)) {
-                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
-                }
-                if (uncaughtExceptionHandler != null) {
-                    bbhVar.D1("Completed exception processing. Invoking default exception handler.");
-                } else {
-                    bbhVar.D1("Completed exception processing, but no default exception handler.");
-                }
-            }
-        } finally {
-            if (uncaughtExceptionHandler != null) {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
-                }
-                uncaughtExceptionHandler.uncaughtException(thread, th);
-            } else {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
-                }
-                System.exit(1);
-            }
-            atomicBoolean.set(false);
+    public final Task b(k33 k33Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new nq2(k33Var, (byte) 6));
+            this.c = continueWithTask;
         }
+        return continueWithTask;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

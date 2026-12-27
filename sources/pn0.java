@@ -14,9 +14,9 @@ import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class pn0 extends FrameLayout implements a38, hrd {
+public final class pn0 extends FrameLayout implements m28, ypd {
     public boolean H;
     public int I;
     public int J;
@@ -24,7 +24,7 @@ public final class pn0 extends FrameLayout implements a38, hrd {
     public TextView b;
     public me c;
     public me d;
-    public vj9 e;
+    public vi9 e;
     public ScrollView f;
     public AnimatorSet h;
     public TLRPC.TL_help_appUpdate n;
@@ -61,9 +61,9 @@ public final class pn0 extends FrameLayout implements a38, hrd {
         this.h.start();
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.a2) {
+        if (i == q28.a2) {
             String str = (String) objArr[0];
             String str2 = this.r;
             if (str2 == null || !str2.equals(str)) {
@@ -73,7 +73,7 @@ public final class pn0 extends FrameLayout implements a38, hrd {
             a.a.u((Activity) getContext(), this.n.document);
             return;
         }
-        if (i == e38.b2) {
+        if (i == q28.b2) {
             String str3 = (String) objArr[0];
             String str4 = this.r;
             if (str4 == null || !str4.equals(str3)) {
@@ -82,7 +82,7 @@ public final class pn0 extends FrameLayout implements a38, hrd {
             a(false);
             return;
         }
-        if (i == e38.Z1) {
+        if (i == q28.Z1) {
             String str5 = (String) objArr[0];
             String str6 = this.r;
             if (str6 == null || !str6.equals(str5)) {
@@ -108,18 +108,18 @@ public final class pn0 extends FrameLayout implements a38, hrd {
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 8) {
-            e38.f(this.s).n(this, e38.a2);
-            e38.f(this.s).n(this, e38.b2);
-            e38.f(this.s).n(this, e38.Z1);
+            q28.f(this.s).n(this, q28.a2);
+            q28.f(this.s).n(this, q28.b2);
+            q28.f(this.s).n(this, q28.Z1);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         GradientDrawable gradientDrawable = this.y;
         GradientDrawable gradientDrawable2 = this.x;
         try {
-            int v0 = ord.v0(null, ord.X5, false);
+            int v0 = fqd.v0(null, fqd.X5, false);
             if (!this.H || v0 != this.I) {
                 this.I = v0;
                 if (gradientDrawable2 != null) {
@@ -129,7 +129,7 @@ public final class pn0 extends FrameLayout implements a38, hrd {
                     gradientDrawable.setColors(new int[]{v0, 0});
                 }
             }
-            int v02 = ord.v0(null, ord.m8, false);
+            int v02 = fqd.v0(null, fqd.m8, false);
             ScrollView scrollView = this.f;
             if (scrollView != null && (!this.H || v02 != this.J)) {
                 this.J = v02;
@@ -138,11 +138,11 @@ public final class pn0 extends FrameLayout implements a38, hrd {
             this.H = true;
             invalidate();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

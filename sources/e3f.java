@@ -1,60 +1,77 @@
 // default package
 
-import android.util.LongSparseArray;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class e3f extends d6 {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class e3f extends WebViewClient {
+    public boolean a = true;
+    public boolean b;
+    public final /* synthetic */ InputStream c;
+    public final /* synthetic */ k3f d;
 
-    public e3f(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public e3f(k3f k3fVar, InputStream inputStream) {
+        this.d = k3fVar;
+        this.c = inputStream;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        n4b n4bVar;
-        n4b n4bVar2;
-        WallpapersListActivity wallpapersListActivity = this.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.i0;
-        if (i == -1) {
-            n4bVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (!n4bVar.M()) {
-                wallpapersListActivity.finishFragment();
-                return;
-            }
-            longSparseArray.clear();
-            n4bVar2 = ((e) wallpapersListActivity).simpleActionBar;
-            n4bVar2.L();
-            wallpapersListActivity.Q0();
-            return;
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        InputStream a;
+        String str2;
+        if (this.a) {
+            this.a = false;
+            String z2 = an.z2(null, R.raw.instant);
+            boolean z = z31.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(cz6.n("<script>\n", z2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
         }
-        if (i != 4) {
-            if (i == 3) {
-                zp3 zp3Var = new zp3(kl4.k(3, "onlySelect", "dialogsType", true));
-                zp3Var.H2 = new d3f(this);
-                wallpapersListActivity.presentFragment(zp3Var);
-                return;
+        k3f k3fVar = this.d;
+        if (str == null || !str.endsWith("/index.html")) {
+            e4f e4fVar = k3fVar.b;
+            rv6 rv6Var = e4fVar != null ? (rv6) ((HashMap) e4fVar.d).get(str) : null;
+            if (rv6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
             }
-            return;
-        }
-        if (wallpapersListActivity.getParentActivity() != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
-            String G = qo6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = G;
-            dfVar.X = qo6.a0("DeleteChatBackgroundsAlert", null, 2131751477, new Object[0]);
-            alertDialog$Builder.j(qo6.M0(2131751521, null), new d3f(this));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            wallpapersListActivity.showDialog(dfVar);
-            TextView textView = (TextView) dfVar.d(-1);
-            if (textView != null) {
-                qsd.X(textView, ord.k7, null);
+            sv6 sv6Var = (sv6) rv6Var.a.get("content-type");
+            String str3 = sv6Var == null ? null : sv6Var.a;
+            if (!"text/html".equalsIgnoreCase(str3) && !"text/css".equalsIgnoreCase(str3)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = rv6Var.a();
+                str2 = str3;
+            } catch (IOException e) {
+                lk4.g(e, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+            }
+        } else {
+            str2 = "application/octet-stream";
+            if (this.b) {
+                e4f e4fVar2 = k3fVar.b;
+                rv6 rv6Var2 = e4fVar2 != null ? (rv6) ((ArrayList) e4fVar2.c).get(0) : null;
+                if (rv6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                }
+                try {
+                    a = rv6Var2.a();
+                } catch (IOException e2) {
+                    lk4.g(e2, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                }
+            } else {
+                this.b = true;
+                a = this.c;
             }
         }
+        return new WebResourceResponse(str2, null, a);
     }
 }

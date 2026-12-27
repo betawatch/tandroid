@@ -1,40 +1,68 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pl8 implements View.OnLongClickListener {
+public final /* synthetic */ class pl8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fn8 b;
+    public final /* synthetic */ gvb b;
 
-    public /* synthetic */ pl8(fn8 fn8Var, byte b) {
+    public /* synthetic */ pl8(gvb gvbVar, byte b) {
         this.a = b;
-        this.b = fn8Var;
+        this.b = gvbVar;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fn8 fn8Var = this.b;
+        byte b2 = 0;
+        gvb gvbVar = this.b;
         switch (b) {
             case 0:
-                if (!fn8Var.p0(true)) {
-                    y66 I = y66.I(fn8Var.n0.w, fn8Var.f0, view);
-                    I.b(R.drawable.msg_edit, qo6.M0(2131748449, null), new ml8(fn8Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, qo6.M0(2131748448, null), new ml8(fn8Var, (byte) 7), fn8Var.o3 > 0);
-                    I.Y(5);
-                    I.l0 = true;
-                    I.c0();
-                    break;
-                } else {
+                gvbVar.U();
+                break;
+            case 1:
+                gvbVar.g0 = true;
+                gvbVar.k(true);
+                break;
+            case 2:
+                if (gvbVar.J != null) {
+                    vub vubVar = gvbVar.w;
+                    if (vubVar != null) {
+                        su5.c = true;
+                        vubVar.setLayerType(2, null);
+                    }
+                    gvbVar.J.addListener(new pub(gvbVar, b2));
+                    gvbVar.J.setDuration(320L);
+                    gvbVar.J.setInterpolator(c93.h);
+                    gvbVar.J.start();
                     break;
                 }
+                break;
+            case 3:
+                gvbVar.z0 = null;
+                gvbVar.U();
+                break;
+            case 4:
+                gvbVar.P(true);
+                break;
+            case 5:
+                gvbVar.W();
+                dvb dvbVar = gvbVar.w0;
+                ImageReceiver imageReceiver = dvbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.u0(false, true);
+                }
+                ImageReceiver imageReceiver2 = dvbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.u0(false, true);
+                    break;
+                }
+                break;
             default:
-                fn8Var.p0.j(fn8Var.p0(false));
+                gvbVar.i();
                 break;
         }
-        return true;
     }
 }

@@ -14,12 +14,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class dv0 extends e11 {
     public final int R1;
     public final String S1;
-    public wde T1;
+    public kce T1;
     public final av0 U1;
     public boolean V1;
     public boolean W1;
@@ -31,8 +31,8 @@ public final class dv0 extends e11 {
     /* JADX WARN: Type inference failed for: r11v1 */
     /* JADX WARN: Type inference failed for: r11v13 */
     /* JADX WARN: Type inference failed for: r11v2, types: [boolean, int] */
-    public dv0(Context context, int i, long j, pmc pmcVar, File file, TLRPC.WebPage webPage, krd krdVar, sw0 sw0Var, o oVar) {
-        super(context, (e) null, false, false, krdVar);
+    public dv0(Context context, int i, long j, hlc hlcVar, File file, TLRPC.WebPage webPage, bqd bqdVar, sw0 sw0Var, o oVar) {
+        super(context, (e) null, false, false, bqdVar);
         ?? r11;
         int i2;
         cv0 U0;
@@ -47,12 +47,12 @@ public final class dv0 extends e11 {
         this.V1 = false;
         this.W1 = false;
         this.R1 = i;
-        this.S1 = zfe.r(kq7.w1(i).b2(Long.valueOf(j)));
+        this.S1 = nee.r(wp7.w1(i).b2(Long.valueOf(j)));
         this.X1 = oVar;
         P0();
         this.B1 = an.M(4.0f);
         this.C1 = an.M(-10.0f);
-        TLRPC.BotInlineResult botInlineResult = pmcVar.result;
+        TLRPC.BotInlineResult botInlineResult = hlcVar.result;
         if (file != null && file.exists() && webPage == null) {
             str = botInlineResult.type;
             absolutePath = file.getAbsolutePath();
@@ -128,16 +128,16 @@ public final class dv0 extends e11 {
                             tL_documentAttributeSticker.stickerset = new TLRPC.TL_inputStickerSetEmpty();
                             tL_document2.attributes.add(tL_documentAttributeSticker);
                             TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
-                            int[] k1 = vh7.k1(botInlineResult);
+                            int[] k1 = hh7.k1(botInlineResult);
                             tL_documentAttributeImageSize.w = k1[0];
                             tL_documentAttributeImageSize.h = k1[1];
                             tL_document2.attributes.add(tL_documentAttributeImageSize);
                             tL_documentAttributeFilename.file_name = "sticker.webp";
                             try {
                                 if (botInlineResult.thumb != null) {
-                                    Bitmap H = nz5.H(new File(hk4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + nz5.x(botInlineResult.thumb.url, "webp")).getAbsolutePath(), null, 90.0f, 90.0f, true);
+                                    Bitmap H = lz5.H(new File(gk4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + lz5.x(botInlineResult.thumb.url, "webp")).getAbsolutePath(), null, 90.0f, 90.0f, true);
                                     if (H != null) {
-                                        TLRPC.PhotoSize V = nz5.V(H, 90.0f, 90.0f, 55, false);
+                                        TLRPC.PhotoSize V = lz5.V(H, 90.0f, 90.0f, 55, false);
                                         if (V != null) {
                                             tL_document2.thumbs.add(V);
                                             tL_document2.flags |= 1;
@@ -147,7 +147,7 @@ public final class dv0 extends e11 {
                                     }
                                 }
                             } catch (Throwable th) {
-                                mk4.g(th, true);
+                                lk4.g(th, true);
                                 break;
                             }
                             break;
@@ -172,7 +172,7 @@ public final class dv0 extends e11 {
                             }
                         case 3:
                             TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-                            tL_documentAttributeAudio.duration = vh7.j1(botInlineResult);
+                            tL_documentAttributeAudio.duration = hh7.j1(botInlineResult);
                             tL_documentAttributeAudio.title = botInlineResult.title;
                             int i4 = tL_documentAttributeAudio.flags;
                             tL_documentAttributeAudio.flags = i4 | 1;
@@ -187,17 +187,17 @@ public final class dv0 extends e11 {
                         case 4:
                             tL_documentAttributeFilename.file_name = "video.mp4";
                             TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
-                            int[] k12 = vh7.k1(botInlineResult);
+                            int[] k12 = hh7.k1(botInlineResult);
                             tL_documentAttributeVideo.w = k12[0];
                             tL_documentAttributeVideo.h = k12[1];
-                            tL_documentAttributeVideo.duration = vh7.j1(botInlineResult);
+                            tL_documentAttributeVideo.duration = hh7.j1(botInlineResult);
                             tL_documentAttributeVideo.supports_streaming = true;
                             tL_document2.attributes.add(tL_documentAttributeVideo);
                             try {
                                 if (botInlineResult.thumb != null) {
-                                    Bitmap H2 = nz5.H(new File(hk4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + nz5.x(botInlineResult.thumb.url, "jpg")).getAbsolutePath(), null, 90.0f, 90.0f, true);
+                                    Bitmap H2 = lz5.H(new File(gk4.B(4), Utilities.a(botInlineResult.thumb.url) + "." + lz5.x(botInlineResult.thumb.url, "jpg")).getAbsolutePath(), null, 90.0f, 90.0f, true);
                                     if (H2 != null) {
-                                        TLRPC.PhotoSize V2 = nz5.V(H2, 90.0f, 90.0f, 55, false);
+                                        TLRPC.PhotoSize V2 = lz5.V(H2, 90.0f, 90.0f, 55, false);
                                         if (V2 != null) {
                                             tL_document2.thumbs.add(V2);
                                             tL_document2.flags |= 1;
@@ -207,13 +207,13 @@ public final class dv0 extends e11 {
                                     }
                                 }
                             } catch (Throwable th2) {
-                                mk4.g(th2, true);
+                                lk4.g(th2, true);
                                 break;
                             }
                             break;
                         case 5:
                             TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
-                            tL_documentAttributeAudio2.duration = vh7.j1(botInlineResult);
+                            tL_documentAttributeAudio2.duration = hh7.j1(botInlineResult);
                             tL_documentAttributeAudio2.voice = true;
                             tL_documentAttributeFilename.file_name = "audio.ogg";
                             tL_document2.attributes.add(tL_documentAttributeAudio2);
@@ -227,7 +227,7 @@ public final class dv0 extends e11 {
                     }
                     if (tL_document2.thumbs.isEmpty()) {
                         TLRPC.TL_photoSize tL_photoSize = new TLRPC.TL_photoSize();
-                        int[] k13 = vh7.k1(botInlineResult);
+                        int[] k13 = hh7.k1(botInlineResult);
                         tL_photoSize.w = k13[0];
                         z = true;
                         tL_photoSize.h = k13[1];
@@ -245,7 +245,7 @@ public final class dv0 extends e11 {
                 case "photo":
                     if (file.exists()) {
                         i3 = 0;
-                        tL_photo2 = wpa.B(i).z(absolutePath, null, false);
+                        tL_photo2 = xoa.B(i).z(absolutePath, null, false);
                     } else {
                         i3 = 0;
                         tL_photo2 = null;
@@ -255,7 +255,7 @@ public final class dv0 extends e11 {
                         tL_photo2.date = ConnectionsManager.getInstance(i).getCurrentTime();
                         tL_photo2.file_reference = new byte[i3];
                         TLRPC.TL_photoSize tL_photoSize2 = new TLRPC.TL_photoSize();
-                        int[] k14 = vh7.k1(botInlineResult);
+                        int[] k14 = hh7.k1(botInlineResult);
                         tL_photoSize2.w = k14[i3];
                         tL_photoSize2.h = k14[1];
                         tL_photoSize2.size = 1;
@@ -281,33 +281,33 @@ public final class dv0 extends e11 {
             U0 = U0(i2, j, botInlineResult, null, null, webPage);
         }
         cv0 cv0Var = U0;
-        zn1 zn1Var = new zn1(krdVar, context, false);
-        zn1Var.setDelegate(new xu0());
-        zn1Var.setCustomText(qo6.M0(2131752922, null));
+        yn1 yn1Var = new yn1(bqdVar, context, false);
+        yn1Var.setDelegate(new xu0());
+        yn1Var.setCustomText(oo6.M0(2131752922, null));
         yu0 yu0Var = new yu0(context, i2);
         yu0Var.setDelegate(new zu0());
         yu0Var.N3(cv0Var, null, false, false, false, false);
-        LinearLayout j2 = de9.j(context, r11);
-        j2.addView(zn1Var, tzg.o(-1, -2));
-        j2.addView(yu0Var, tzg.o(-1, -2));
+        LinearLayout j2 = dd9.j(context, r11);
+        j2.addView(yn1Var, hyg.o(-1, -2));
+        j2.addView(yu0Var, hyg.o(-1, -2));
         av0 av0Var = new av0(context, null);
         this.U1 = av0Var;
-        av0Var.O(n39.d(null, i2, j, ord.I.o()));
-        av0Var.addView(j2, tzg.d(-1, -1.0f, e38.D1, 4.0f, 8.0f, 4.0f, 8.0f));
+        av0Var.O(n29.d(null, i2, j, fqd.I.o()));
+        av0Var.addView(j2, hyg.d(-1, -1.0f, q28.D1, 4.0f, 8.0f, 4.0f, 8.0f));
         FrameLayout frameLayout = new FrameLayout(context);
-        z71 g = ayb.g(24, krdVar, context, r11);
-        g.i(qo6.M0(2131752921, null), false, r11);
-        g.setOnClickListener(new vu0(this, pmcVar, oVar, i2, j, sw0Var));
-        frameLayout.addView(g, tzg.d(-1, 48.0f, e38.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        y71 g = uwb.g(24, bqdVar, context, r11);
+        g.i(oo6.M0(2131752921, null), false, r11);
+        g.setOnClickListener(new vu0(this, hlcVar, oVar, i2, j, sw0Var));
+        frameLayout.addView(g, hyg.d(-1, 48.0f, q28.D1, 10.0f, 10.0f, 10.0f, 10.0f));
         ViewGroup viewGroup = this.b;
         int i5 = this.v0;
-        viewGroup.addView(frameLayout, tzg.f(-2.0f, -1, 87, i5, 0, i5, 0));
-        oo9 oo9Var = this.m1;
+        viewGroup.addView(frameLayout, hyg.f(-2.0f, -1, 87, i5, 0, i5, 0));
+        pn9 pn9Var = this.m1;
         int i6 = this.v0;
-        oo9Var.setPadding(i6, 0, i6, an.M(68.0f) + r11);
+        pn9Var.setPadding(i6, 0, i6, an.M(68.0f) + r11);
         this.m1.z1();
-        int i7 = ord.U6;
-        p0(ord.u0(i7, this.K0));
+        int i7 = fqd.U6;
+        p0(fqd.u0(i7, this.K0));
         G(i7);
         this.T1.O(false);
     }
@@ -331,8 +331,8 @@ public final class dv0 extends e11 {
         tL_message.flags |= 2048;
         tL_message.via_bot_id = j;
         tL_message.date = ConnectionsManager.getInstance(i).getCurrentTime();
-        tL_message.peer_id = kq7.w1(i).C1(mfe.h(i).e());
-        tL_message.from_id = kq7.w1(i).C1(mfe.h(i).e());
+        tL_message.peer_id = wp7.w1(i).C1(aee.h(i).e());
+        tL_message.from_id = wp7.w1(i).C1(aee.h(i).e());
         TLRPC.BotInlineMessage botInlineMessage = botInlineResult.send_message;
         if (botInlineMessage != null) {
             if (botInlineMessage instanceof TLRPC.TL_botInlineMessageText) {
@@ -452,25 +452,25 @@ public final class dv0 extends e11 {
         return new cv0(i, tL_message, z, botInlineResult);
     }
 
-    public static void V0(Context context, int i, long j, String str, krd krdVar, sw0 sw0Var, o oVar) {
+    public static void V0(Context context, int i, long j, String str, bqd bqdVar, sw0 sw0Var, o oVar) {
         df dfVar = new df(3, null, context);
         dfVar.r(500L);
-        p7d p7dVar = new p7d();
-        p7dVar.bot = kq7.w1(i).s1(j);
-        p7dVar.id = str;
-        ConnectionsManager.getInstance(i).sendRequest(p7dVar, new pu0(i, dfVar, context, j, krdVar, sw0Var, oVar));
+        f6d f6dVar = new f6d();
+        f6dVar.bot = wp7.w1(i).s1(j);
+        f6dVar.id = str;
+        ConnectionsManager.getInstance(i).sendRequest(f6dVar, new pu0(i, dfVar, context, j, bqdVar, sw0Var, oVar));
     }
 
     @Override // e11
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(oo9Var, getContext(), this.R1, 0, true, new d(this, (byte) 17), this.K0);
-        this.T1 = wdeVar;
-        return wdeVar;
+    public final on9 C0(pn9 pn9Var) {
+        kce kceVar = new kce(pn9Var, getContext(), this.R1, 0, true, new d(this, (byte) 17), this.K0);
+        this.T1 = kceVar;
+        return kceVar;
     }
 
     @Override // e11
     public final CharSequence F0() {
-        return qo6.M0(2131752924, null);
+        return oo6.M0(2131752924, null);
     }
 
     @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
@@ -490,20 +490,20 @@ public final class dv0 extends e11 {
     public final void m0() {
         try {
             super.m0();
-            int u0 = ord.u0(ord.U6, this.K0);
+            int u0 = fqd.u0(fqd.U6, this.K0);
             if (u0 != this.Y1) {
                 this.Y1 = u0;
                 p0(u0);
             }
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
     @Override // d01, android.app.Dialog
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        oo9 oo9Var = this.m1;
-        oo9Var.B0(Math.max((oo9Var.getAdapter() == null ? 0 : oo9Var.getAdapter().b()) - 1, 0));
+        pn9 pn9Var = this.m1;
+        pn9Var.B0(Math.max((pn9Var.getAdapter() == null ? 0 : pn9Var.getAdapter().b()) - 1, 0));
     }
 }

@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hxd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nxd b;
-
-    public /* synthetic */ hxd(nxd nxdVar, byte b) {
-        this.a = b;
-        this.b = nxdVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public enum hxd extends izd {
+    public hxd() {
+        super("ScriptDataEscapedDash", 22);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nxd nxdVar = this.b;
-        switch (b) {
-            case 0:
-                nxdVar.b(false);
-                break;
-            case 1:
-                nxdVar.c();
-                break;
-            default:
-                nxdVar.b(false);
-                break;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        if (hn1Var.j()) {
+            swdVar.l(this);
+            swdVar.c = izd.a;
+            return;
+        }
+        char d = hn1Var.d();
+        gxd gxdVar = izd.O;
+        if (d == 0) {
+            swdVar.m(this);
+            swdVar.f((char) 65533);
+            swdVar.c = gxdVar;
+        } else if (d == '-') {
+            swdVar.f(d);
+            swdVar.c = izd.Q;
+        } else if (d == '<') {
+            swdVar.c = izd.R;
+        } else {
+            swdVar.f(d);
+            swdVar.c = gxdVar;
         }
     }
 }

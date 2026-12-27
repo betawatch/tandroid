@@ -1,40 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class l73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o73 b;
-    public final /* synthetic */ Throwable c;
+    public final /* synthetic */ n73 b;
 
-    public /* synthetic */ l73(o73 o73Var, Throwable th, byte b) {
+    public /* synthetic */ l73(n73 n73Var, byte b) {
         this.a = b;
-        this.b = o73Var;
-        this.c = th;
+        this.b = n73Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Throwable th = this.c;
-        o73 o73Var = this.b;
+        n73 n73Var = this.b;
         switch (b) {
             case 0:
-                a73 a73Var = o73Var.f;
-                if (a73Var != null) {
-                    a73Var.v(new k63(new h1((byte) 26), th.getMessage()));
+                z63 z63Var = n73Var.f;
+                if (z63Var != null) {
+                    z63Var.v(new l53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                     return;
                 } else {
-                    i46.f("callback");
+                    g46.f("callback");
                     throw null;
                 }
             default:
-                a73 a73Var2 = o73Var.f;
-                if (a73Var2 != null) {
-                    a73Var2.v(new m53(th.getMessage(), (byte) 2));
+                z63 z63Var2 = n73Var.f;
+                if (z63Var2 != null) {
+                    z63Var2.v(new j63(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
                     return;
                 } else {
-                    i46.f("callback");
+                    g46.f("callback");
                     throw null;
                 }
         }

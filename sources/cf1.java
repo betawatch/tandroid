@@ -1,28 +1,31 @@
 // default package
 
-import android.text.TextPaint;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cf1 implements bye {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TextPaint b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public interface cf1 {
+    FrameLayout A();
 
-    public /* synthetic */ cf1(TextPaint textPaint, byte b) {
-        this.a = b;
-        this.b = textPaint;
-    }
+    bqd B();
 
-    @Override // bye
-    public final void a(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
-    }
+    if1 E();
 
-    public final float b(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-        }
-        return textPaint.measureText(charSequence, 0, charSequence.length());
-    }
+    void I0(long j);
+
+    void J0(cb4 cb4Var);
+
+    if1 N();
+
+    long R();
+
+    FrameLayout W();
+
+    long a0();
+
+    void r(boolean z);
+
+    long x0();
+
+    void y0(if1 if1Var);
 }

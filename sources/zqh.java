@@ -1,63 +1,57 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zqh extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public final class zqh extends wmh {
+    public final transient shf h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zqh(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
-        this.e = m3Var;
+    public zqh(shf shfVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = shfVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        if (isEmpty) {
-            m3Var.k();
+    @Override // jjf
+    public final int c(Object[] objArr) {
+        jhh jhhVar = this.f;
+        if (jhhVar == null) {
+            jhhVar = new nqh(this);
+            this.f = jhhVar;
         }
+        return jhhVar.c(objArr);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        jhh jhhVar = this.f;
+        if (jhhVar == null) {
+            jhhVar = new nqh(this);
+            this.f = jhhVar;
+        }
+        return jhhVar.listIterator(0);
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zqh(m3 m3Var) {
-        super(m3Var, (char) 0);
-        this.e = m3Var;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

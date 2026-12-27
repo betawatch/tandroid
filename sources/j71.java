@@ -1,111 +1,429 @@
 // default package
 
+import android.text.TextUtils;
+import android.util.Pair;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j71 implements RequestDelegate {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j71 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l71 b;
+    public final /* synthetic */ ms7 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ j71(l71 l71Var, byte b) {
+    public /* synthetic */ j71(ms7 ms7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = l71Var;
+        this.b = ms7Var;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        SQLitePreparedStatement executeFast;
+        ms7 ms7Var;
+        SQLiteCursor queryFinalized;
+        TLRPC.PhotoSize y;
+        hh7 hh7Var;
+        boolean z;
         byte b = this.a;
-        final l71 l71Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                an.h3(new Runnable() { // from class: i71
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        l71 l71Var2 = l71Var;
-                        switch (b3) {
-                            case 0:
-                                int i = l71Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    l71Var2.b.add(tL_businessChatLink);
-                                    e38.f(i).k(128, new Object[0]);
-                                    e38.f(i).k(e38.M1, tL_businessChatLink);
-                                    l71Var2.f();
-                                    break;
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = l71Var2.b;
-                                int i2 = l71Var2.a;
-                                if (tLObject2 instanceof vgc) {
-                                    vgc vgcVar = (vgc) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(vgcVar.links);
-                                    kq7.w1(i2).q4(vgcVar.users, false);
-                                    kq7.w1(i2).j4(vgcVar.chats, false);
-                                    at7.b0(i2).r1(vgcVar.users, vgcVar.chats, true, true);
-                                    e38.f(i2).k(128, new Object[0]);
-                                    l71Var2.f();
-                                } else {
-                                    mk4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                l71Var2.c = false;
-                                l71Var2.d = true;
-                                break;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        r7 = null;
+        r7 = null;
+        SQLiteCursor sQLiteCursor = null;
+        r7 = null;
+        SQLitePreparedStatement sQLitePreparedStatement2 = null;
+        sQLitePreparedStatement = null;
+        sQLitePreparedStatement = null;
+        sQLitePreparedStatement = null;
+        sQLitePreparedStatement = null;
+        int i = 0;
+        ms7 ms7Var2 = this.b;
+        ArrayList arrayList = this.c;
+        try {
+            switch (b) {
+                case 0:
+                    try {
+                        try {
+                            SQLiteDatabase sQLiteDatabase3 = ms7Var2.b;
+                            sQLiteDatabase3.executeFast("DELETE FROM business_links").stepThis().dispose();
+                            sQLitePreparedStatement2 = sQLiteDatabase3.executeFast("REPLACE INTO business_links VALUES(?, ?)");
+                            while (i < arrayList.size()) {
+                                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
+                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_businessChatLink.getObjectSize());
+                                tL_businessChatLink.serializeToStream(nativeByteBuffer);
+                                sQLitePreparedStatement2.requery();
+                                sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer);
+                                sQLitePreparedStatement2.bindInteger(2, i);
+                                sQLitePreparedStatement2.step();
+                                i++;
+                            }
+                            if (sQLitePreparedStatement2 == null) {
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            if (sQLitePreparedStatement2 != null) {
+                                sQLitePreparedStatement2.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (Exception e) {
+                        lk4.g(e, true);
+                        if (sQLitePreparedStatement2 == null) {
+                            return;
                         }
                     }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                an.h3(new Runnable() { // from class: i71
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        l71 l71Var2 = l71Var;
-                        switch (b32) {
-                            case 0:
-                                int i = l71Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    l71Var2.b.add(tL_businessChatLink);
-                                    e38.f(i).k(128, new Object[0]);
-                                    e38.f(i).k(e38.M1, tL_businessChatLink);
-                                    l71Var2.f();
-                                    break;
+                    sQLitePreparedStatement2.dispose();
+                    return;
+                case 1:
+                    try {
+                        SQLiteDatabase sQLiteDatabase4 = ms7Var2.b;
+                        if (sQLiteDatabase4 != null) {
+                            sQLiteDatabase4.executeFast("DELETE FROM story_drafts WHERE id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e2) {
+                        lk4.g(e2, true);
+                        return;
+                    }
+                case 2:
+                    if (ms7Var2.getMessagesController().J1().p(arrayList)) {
+                        ms7Var2.getMessagesController().J1().k();
+                        return;
+                    }
+                    return;
+                case 3:
+                    ms7 ms7Var3 = this.b;
+                    try {
+                        try {
+                            String join = TextUtils.join(",", arrayList);
+                            SQLiteDatabase sQLiteDatabase5 = ms7Var3.b;
+                            Locale locale = Locale.US;
+                            queryFinalized = sQLiteDatabase5.queryFinalized("SELECT mid, uid FROM randoms_v2 WHERE random_id IN(" + join + ")", new Object[0]);
+                        } catch (Throwable th2) {
+                            th = th2;
+                        }
+                        try {
+                            dv6 dv6Var = new dv6();
+                            while (queryFinalized.next()) {
+                                long longValue = queryFinalized.longValue(1);
+                                ArrayList arrayList2 = (ArrayList) dv6Var.f(longValue);
+                                if (arrayList2 == null) {
+                                    arrayList2 = new ArrayList();
+                                    dv6Var.k(longValue, arrayList2);
                                 }
-                                break;
-                            default:
-                                ArrayList arrayList = l71Var2.b;
-                                int i2 = l71Var2.a;
-                                if (tLObject2 instanceof vgc) {
-                                    vgc vgcVar = (vgc) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(vgcVar.links);
-                                    kq7.w1(i2).q4(vgcVar.users, false);
-                                    kq7.w1(i2).j4(vgcVar.chats, false);
-                                    at7.b0(i2).r1(vgcVar.users, vgcVar.chats, true, true);
-                                    e38.f(i2).k(128, new Object[0]);
-                                    l71Var2.f();
-                                } else {
-                                    mk4.g(new RuntimeException("Unexpected response from server!"), true);
+                                arrayList2.add(Integer.valueOf(queryFinalized.intValue(0)));
+                            }
+                            queryFinalized.dispose();
+                            if (dv6Var.i()) {
+                                return;
+                            }
+                            int m = dv6Var.m();
+                            int i2 = 0;
+                            while (i2 < m) {
+                                long j = dv6Var.j(i2);
+                                ArrayList arrayList3 = (ArrayList) dv6Var.n(i2);
+                                an.h3(new j71(ms7Var3, arrayList3, (byte) 8));
+                                ms7Var = ms7Var3;
+                                try {
+                                    ms7Var.a2(arrayList3, null, null, null, null);
+                                    ms7Var.U0(0, 0, j, arrayList3, true);
+                                    ms7Var.Y1(j, 0L, arrayList3, null);
+                                    i2++;
+                                    ms7Var3 = ms7Var;
+                                } catch (Exception e3) {
+                                    e = e3;
+                                    ms7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                        return;
+                                    }
+                                    return;
                                 }
-                                l71Var2.c = false;
-                                l71Var2.d = true;
-                                break;
+                            }
+                            return;
+                        } catch (Exception e4) {
+                            e = e4;
+                            ms7Var = ms7Var3;
+                            sQLiteCursor = queryFinalized;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor = queryFinalized;
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (Exception e5) {
+                        e = e5;
+                        ms7Var = ms7Var3;
+                    }
+                case 4:
+                    HashSet hashSet = new HashSet();
+                    dv6 dv6Var2 = new dv6();
+                    dv6 dv6Var3 = new dv6();
+                    int i3 = 0;
+                    boolean z2 = false;
+                    while (i3 < arrayList.size()) {
+                        js7 js7Var = (js7) arrayList.get(i3);
+                        TLRPC.TL_messageReactions tL_messageReactions = js7Var.b;
+                        long j2 = js7Var.a;
+                        TLRPC.TL_messageReactions tL_messageReactions2 = js7Var.c;
+                        dv6Var2.b();
+                        dv6Var3.b();
+                        if (tL_messageReactions != null && tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
+                            int i4 = 0;
+                            while (i4 < tL_messageReactions.results.size()) {
+                                kl9 d = kl9.d(tL_messageReactions.results.get(i4).reaction);
+                                dv6Var2.k(d.h, d);
+                                i4++;
+                                ms7Var2 = ms7Var2;
+                            }
+                        }
+                        ms7 ms7Var4 = ms7Var2;
+                        if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
+                            for (int i5 = 0; i5 < tL_messageReactions2.results.size(); i5++) {
+                                kl9 d2 = kl9.d(tL_messageReactions2.results.get(i5).reaction);
+                                dv6Var3.k(d2.h, d2);
+                            }
+                        }
+                        for (int i6 = 0; i6 < dv6Var2.m(); i6++) {
+                            long j3 = dv6Var2.j(i6);
+                            kl9 kl9Var = (kl9) dv6Var2.n(i6);
+                            if (!dv6Var3.d(j3) && ms7Var4.getMessagesController().N5(j2, kl9Var, false)) {
+                                hashSet.add(Long.valueOf(j2));
+                                z2 = true;
+                            }
+                        }
+                        for (int i7 = 0; i7 < dv6Var3.m(); i7++) {
+                            long j4 = dv6Var3.j(i7);
+                            kl9 kl9Var2 = (kl9) dv6Var3.n(i7);
+                            if (!dv6Var2.d(j4) && ms7Var4.getMessagesController().N5(j2, kl9Var2, true)) {
+                                hashSet.add(Long.valueOf(j2));
+                                z2 = true;
+                            }
+                        }
+                        i3++;
+                        ms7Var2 = ms7Var4;
+                    }
+                    ms7 ms7Var5 = ms7Var2;
+                    if (!z2 || hashSet.isEmpty()) {
+                        return;
+                    }
+                    ms7Var5.getMessagesController().M5(hashSet);
+                    return;
+                case 5:
+                    ms7Var2.getFileLoader().h(arrayList);
+                    return;
+                case 6:
+                    ArrayList arrayList4 = ms7Var2.L;
+                    arrayList4.clear();
+                    SparseArray sparseArray = ms7Var2.M;
+                    sparseArray.clear();
+                    arrayList4.addAll(arrayList);
+                    while (i < arrayList.size()) {
+                        ((cp7) arrayList.get(i)).f = i;
+                        sparseArray.put(((cp7) arrayList.get(i)).a, (cp7) arrayList.get(i));
+                        i++;
+                    }
+                    ms7Var2.E1();
+                    return;
+                case 7:
+                    bx3 downloadController = ms7Var2.getDownloadController();
+                    downloadController.getClass();
+                    int size = arrayList.size();
+                    for (int i8 = 0; i8 < size; i8++) {
+                        cx3 cx3Var = (cx3) downloadController.h.get((Pair) arrayList.get(i8));
+                        if (cx3Var != null) {
+                            TLObject tLObject = cx3Var.a;
+                            if (tLObject instanceof TLRPC.Document) {
+                                downloadController.getFileLoader().g((TLRPC.Document) tLObject);
+                            } else if ((tLObject instanceof TLRPC.Photo) && (y = gk4.y(((TLRPC.Photo) tLObject).sizes, an.b1(false), false, null, false)) != null) {
+                                downloadController.getFileLoader().f(y);
+                            }
                         }
                     }
-                });
-                break;
+                    return;
+                case 8:
+                    ms7Var2.getNotificationCenter().k(7, arrayList, 0L, Boolean.FALSE);
+                    return;
+                case 9:
+                    ms7Var2.getNotificationCenter().k(61, arrayList);
+                    return;
+                case 10:
+                    ms7Var2.getFileLoader().h(arrayList);
+                    return;
+                case 11:
+                    HashSet hashSet2 = new HashSet();
+                    long[] jArr = new long[1];
+                    int i9 = 0;
+                    boolean z3 = false;
+                    while (i9 < arrayList.size()) {
+                        c57 mediaDataController = ms7Var2.getMediaDataController();
+                        int intValue = ((Integer) arrayList.get(i9)).intValue();
+                        ArrayList arrayList5 = mediaDataController.g1;
+                        int i10 = 0;
+                        while (true) {
+                            if (i10 >= arrayList5.size()) {
+                                hh7Var = null;
+                            } else if (((hh7) arrayList5.get(i10)).i1() == intValue) {
+                                hh7Var = (hh7) arrayList5.get(i10);
+                            } else {
+                                i10++;
+                            }
+                        }
+                        if (hh7Var == null || hh7.E0(hh7Var.k) != mediaDataController.getUserConfig().e()) {
+                            z = false;
+                        } else {
+                            z = mediaDataController.getMessagesController().X3(hh7Var.k);
+                            jArr[0] = hh7.X1(mediaDataController.getUserConfig().e(), hh7Var.k);
+                        }
+                        arrayList5.remove(hh7Var);
+                        if (z) {
+                            hashSet2.add(Long.valueOf(jArr[0]));
+                            z3 = true;
+                        }
+                        i9++;
+                        z3 = z3;
+                    }
+                    if (z3) {
+                        ms7Var2.getMessagesController().M5(hashSet2);
+                        return;
+                    }
+                    return;
+                case 12:
+                    for (int i11 = 0; i11 < arrayList.size(); i11++) {
+                        ms7Var2.getNotificationCenter().k(51, arrayList.get(i11));
+                    }
+                    return;
+                case 13:
+                    ms7Var2.getFileLoader().h(arrayList);
+                    return;
+                case 14:
+                    if (ms7Var2.getMessagesController().J1().p(arrayList)) {
+                        ms7Var2.getMessagesController().J1().k();
+                        return;
+                    }
+                    return;
+                case 15:
+                    try {
+                        ms7Var2.b.beginTransaction();
+                        try {
+                            executeFast = ms7Var2.b.executeFast("UPDATE messages_v2 SET imp = ? WHERE mid = ? AND uid = ?");
+                        } catch (Exception e6) {
+                            e = e6;
+                        } catch (Throwable th4) {
+                            th = th4;
+                        }
+                    } catch (Exception e7) {
+                        e = e7;
+                    }
+                    try {
+                        int size2 = arrayList.size();
+                        for (int i12 = 0; i12 < size2; i12++) {
+                            TLRPC.Message message = (TLRPC.Message) arrayList.get(i12);
+                            executeFast.requery();
+                            int i13 = message.stickerVerified;
+                            executeFast.bindInteger(1, i13 == 0 ? 1 : i13 == 2 ? 2 : 0);
+                            executeFast.bindInteger(2, message.id);
+                            executeFast.bindLong(3, hh7.E0(message));
+                            executeFast.step();
+                        }
+                        executeFast.dispose();
+                        ms7Var2.b.commitTransaction();
+                    } catch (Exception e8) {
+                        e = e8;
+                        sQLitePreparedStatement = executeFast;
+                        i = 1;
+                        ms7Var2.p(e, true);
+                        if (i != 0 && (sQLiteDatabase2 = ms7Var2.b) != null) {
+                            sQLiteDatabase2.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        return;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        sQLitePreparedStatement = executeFast;
+                        i = 1;
+                        if (i != 0 && (sQLiteDatabase = ms7Var2.b) != null) {
+                            sQLiteDatabase.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                    return;
+                case 16:
+                    ms7Var2.getFileLoader().h(arrayList);
+                    return;
+                case 17:
+                    if (ms7Var2.getMessagesController().J1().p(arrayList)) {
+                        ms7Var2.getMessagesController().J1().k();
+                        return;
+                    }
+                    return;
+                case 18:
+                    ms7Var2.getFileLoader().h(arrayList);
+                    return;
+                case 19:
+                    int size3 = arrayList.size();
+                    while (i < size3) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ms7Var2.getMessagesController().E3((hh7) obj);
+                    }
+                    return;
+                case 20:
+                    ms7Var2.getMessagesController().j4(arrayList, true);
+                    return;
+                case 21:
+                    ms7Var2.getMessagesController().q4(arrayList, true);
+                    return;
+                case 22:
+                    try {
+                        String join2 = TextUtils.join(",", arrayList);
+                        ms7Var2.b.executeFast("DELETE FROM contacts WHERE uid IN(" + join2 + ")").stepThis().dispose();
+                        return;
+                    } catch (Exception e9) {
+                        ms7Var2.p(e9, true);
+                        return;
+                    }
+                case 23:
+                    int size4 = arrayList.size();
+                    int i14 = 0;
+                    while (i14 < size4) {
+                        Object obj2 = arrayList.get(i14);
+                        i14++;
+                        Pair pair = (Pair) obj2;
+                        ms7Var2.getMessagesController().F4(((Integer) pair.second).intValue(), ((Long) pair.first).longValue(), false);
+                    }
+                    return;
+                default:
+                    try {
+                        ms7Var2.b.executeFast("DELETE FROM quick_replies_messages WHERE topic_id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
+                        return;
+                    } catch (Exception e10) {
+                        lk4.g(e10, true);
+                        return;
+                    }
+            }
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 }

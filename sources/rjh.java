@@ -1,37 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rjh extends oqh {
-    private static final rjh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public abstract class rjh {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
     static {
-        rjh rjhVar = new rjh();
-        zzb = rjhVar;
-        oqh.e(rjh.class, rjhVar);
-    }
-
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", sr5.n, "zzf"});
-        }
-        if (i2 == 3) {
-            return new rjh();
-        }
-        if (i2 == 4) {
-            return new pkg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -6,7 +6,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class w20 {
     public String a;
@@ -36,23 +36,23 @@ public abstract class w20 {
             randomAccessFile.close();
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
             if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new rv6(bufferedInputStream);
+                return new pv6(bufferedInputStream);
             }
             if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                ta8 ta8Var = new ta8(file);
-                if (ta8Var.s) {
+                v98 v98Var = new v98(file);
+                if (v98Var.s) {
                     return null;
                 }
-                return ta8Var;
+                return v98Var;
             }
             if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
-                return new bw6(bufferedInputStream, file.length());
+                return new zv6(bufferedInputStream, file.length());
             }
-            ta8 ta8Var2 = new ta8(file);
-            if (ta8Var2.s) {
+            v98 v98Var2 = new v98(file);
+            if (v98Var2.s) {
                 return null;
             }
-            return ta8Var2;
+            return v98Var2;
         } catch (Exception unused) {
             return null;
         }

@@ -1,77 +1,94 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class qqd extends bqe implements TextureView.SurfaceTextureListener {
-    public rqd P;
-    public final Object Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public int U;
-    public int V;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qqd extends FrameLayout implements ypd {
+    public final wfa a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
-    public qqd(String str) {
-        super(str);
-        this.Q = new Object();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qqd(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(an.M(16.0f));
+        wfa wfaVar = new wfa(context);
+        this.a = wfaVar;
+        wfaVar.setReportChanges(true);
+        wfaVar.setSeparatorsCount(18);
+        wfaVar.setDelegate(new qr8(this, (byte) 20));
+        wfaVar.setImportantForAccessibility(2);
+        addView(wfaVar, hyg.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // bqe
-    public final void g(float f) {
-        synchronized (this.Q) {
-            this.R = f == 0.0f;
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(fqd.Ej));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = fqd.v0(null, fqd.C6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(pwa.U0), getMeasuredWidth() - an.M(39.0f), an.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(pwa.U0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        wfa wfaVar = this.a;
+        if (wfaVar == null) {
+            return;
         }
-        super.g(f);
-    }
-
-    @Override // bqe, org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.Q) {
-            if (!this.R) {
-                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    rqd rqdVar = this.P;
-                    if (rqdVar != null) {
-                        rqdVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.T = videoFrame.getRotatedWidth();
-                    this.U = videoFrame.getRotatedHeight();
-                    this.V = videoFrame.getRotation();
-                }
+        try {
+            int v0 = fqd.v0(null, fqd.Ej, false);
+            if (v0 != this.d) {
+                this.d = v0;
+                wfaVar.setOuterColor(v0);
             }
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
-        super.onFrame(videoFrame);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new au3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

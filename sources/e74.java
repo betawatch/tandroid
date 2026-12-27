@@ -1,39 +1,69 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class e74 extends i54 {
-    public final /* synthetic */ TLRPC.StickerSet P1;
-    public final /* synthetic */ j94 Q1;
+public final class e74 extends y8e {
+    public final /* synthetic */ i94 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e74(j94 j94Var, e eVar, Context context, krd krdVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, krdVar, arrayList);
-        this.Q1 = j94Var;
-        this.P1 = stickerSet;
+    public e74(i94 i94Var) {
+        this.b = i94Var;
     }
 
-    @Override // i54
-    public final void B0(boolean z) {
-        j94 j94Var = this.Q1;
-        ArrayList arrayList = j94Var.t1;
-        TLRPC.StickerSet stickerSet = this.P1;
-        if (!z) {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-            arrayList.add(Long.valueOf(stickerSet.id));
+    @Override // y8e
+    public final boolean a() {
+        return this.b.x1.b();
+    }
+
+    @Override // y8e
+    public final String[] b() {
+        return this.b.a1;
+    }
+
+    @Override // y8e
+    public final boolean c() {
+        return this.b.x1.d();
+    }
+
+    @Override // y8e
+    public final boolean d(r8e r8eVar, MotionEvent motionEvent) {
+        g13 e = g13.e();
+        i94 i94Var = this.b;
+        i94Var.getMeasuredHeight();
+        return e.h(motionEvent, r8eVar, i94Var.j2, i94Var.d2);
+    }
+
+    @Override // y8e
+    public final boolean e(r8e r8eVar, if9 if9Var, MotionEvent motionEvent) {
+        g13 e = g13.e();
+        i94 i94Var = this.b;
+        i94Var.getMeasuredHeight();
+        return e.i(motionEvent, r8eVar, if9Var, i94Var.j2, i94Var.d2);
+    }
+
+    @Override // y8e
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.x1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override // y8e
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        i94 i94Var = this.b;
+        i94Var.x1.q(stickerSetCovered);
+        if (z) {
+            i94Var.X(true);
         }
-        j94Var.T();
     }
 
-    @Override // i54, d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        this.Q1.y2 = false;
-        super.dismiss();
+    @Override // y8e
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.x1.i(stickerSetCovered);
+    }
+
+    @Override // y8e
+    public final void i(String[] strArr) {
+        this.b.a1 = strArr;
     }
 }

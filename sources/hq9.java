@@ -1,51 +1,24 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hq9 extends c4 {
-    public static final Parcelable.Creator<hq9> CREATOR = new qrh((byte) 10);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public int f;
-    public final String h;
+    public static final Parcelable.Creator<hq9> CREATOR = new aa7((byte) 17);
+    public final Bundle a;
+    public pu b;
 
-    public hq9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.h = "fcm-25.1.3";
+    public hq9(Bundle bundle) {
+        this.a = bundle;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.l(parcel, 2, this.b);
-        g6h.l(parcel, 3, this.c);
-        g6h.l(parcel, 4, this.d);
-        g6h.l(parcel, 5, this.e);
-        int i2 = this.f;
-        g6h.q(parcel, 6, 4);
-        parcel.writeInt(i2);
-        g6h.l(parcel, 7, this.h);
-        g6h.s(parcel, r);
-    }
-
-    public hq9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = i;
-        this.h = str6;
+        int r = s4h.r(parcel, 20293);
+        s4h.b(parcel, 2, this.a);
+        s4h.s(parcel, r);
     }
 }

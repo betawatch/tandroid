@@ -9,9 +9,9 @@ import java.util.Collections;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class c50 implements jqh {
+public final class c50 implements uoh {
     public long a;
     public Object b;
     public Object c;
@@ -25,7 +25,7 @@ public final class c50 implements jqh {
                 break;
             default:
                 this.a = 0L;
-                this.b = awd.a;
+                this.b = nud.a;
                 this.c = null;
                 break;
         }
@@ -61,55 +61,55 @@ public final class c50 implements jqh {
         }
     }
 
-    public static boolean g(egc egcVar, egc egcVar2) {
-        l7c l7cVar;
-        if (egcVar == null || egcVar2 == null) {
-            return egcVar == egcVar2;
+    public static boolean g(wec wecVar, wec wecVar2) {
+        d6c d6cVar;
+        if (wecVar == null || wecVar2 == null) {
+            return wecVar == wecVar2;
         }
-        l7c l7cVar2 = egcVar.rect;
-        return l7cVar2 != null && (l7cVar = egcVar2.rect) != null && l7cVar2.x == l7cVar.x && l7cVar2.y == l7cVar.y && l7cVar2.w == l7cVar.w && l7cVar2.h == l7cVar.h;
+        d6c d6cVar2 = wecVar.rect;
+        return d6cVar2 != null && (d6cVar = wecVar2.rect) != null && d6cVar2.x == d6cVar.x && d6cVar2.y == d6cVar.y && d6cVar2.w == d6cVar.w && d6cVar2.h == d6cVar.h;
     }
 
-    public static boolean h(hgc hgcVar, hgc hgcVar2) {
-        if ((hgcVar instanceof mgc) && (hgcVar2 instanceof mgc)) {
-            mgc mgcVar = (mgc) hgcVar;
-            mgc mgcVar2 = (mgc) hgcVar2;
-            return g(mgcVar.primary, mgcVar2.primary) && g(mgcVar.secondary, mgcVar2.secondary);
+    public static boolean h(zec zecVar, zec zecVar2) {
+        if ((zecVar instanceof efc) && (zecVar2 instanceof efc)) {
+            efc efcVar = (efc) zecVar;
+            efc efcVar2 = (efc) zecVar2;
+            return g(efcVar.primary, efcVar2.primary) && g(efcVar.secondary, efcVar2.secondary);
         }
-        if ((hgcVar instanceof igc) && (hgcVar2 instanceof igc)) {
-            igc igcVar = (igc) hgcVar;
-            igc igcVar2 = (igc) hgcVar2;
-            return igcVar.swapped == igcVar2.swapped && igcVar.pip == igcVar2.pip;
+        if ((zecVar instanceof afc) && (zecVar2 instanceof afc)) {
+            afc afcVar = (afc) zecVar;
+            afc afcVar2 = (afc) zecVar2;
+            return afcVar.swapped == afcVar2.swapped && afcVar.pip == afcVar2.pip;
         }
-        if ((hgcVar instanceof lgc) && (hgcVar2 instanceof lgc)) {
-            fgc fgcVar = ((lgc) hgcVar).shape;
-            return fgcVar != null && fgcVar == ((lgc) hgcVar2).shape;
+        if ((zecVar instanceof dfc) && (zecVar2 instanceof dfc)) {
+            xec xecVar = ((dfc) zecVar).shape;
+            return xecVar != null && xecVar == ((dfc) zecVar2).shape;
         }
-        if ((hgcVar instanceof jgc) && (hgcVar2 instanceof jgc)) {
-            jgc jgcVar = (jgc) hgcVar;
-            jgc jgcVar2 = (jgc) hgcVar2;
-            return jgcVar.left == jgcVar2.left && jgcVar.bottom == jgcVar2.bottom;
+        if ((zecVar instanceof bfc) && (zecVar2 instanceof bfc)) {
+            bfc bfcVar = (bfc) zecVar;
+            bfc bfcVar2 = (bfc) zecVar2;
+            return bfcVar.left == bfcVar2.left && bfcVar.bottom == bfcVar2.bottom;
         }
-        if (!(hgcVar instanceof kgc) || !(hgcVar2 instanceof kgc)) {
+        if (!(zecVar instanceof cfc) || !(zecVar2 instanceof cfc)) {
             return false;
         }
-        kgc kgcVar = (kgc) hgcVar;
-        kgc kgcVar2 = (kgc) hgcVar2;
-        return kgcVar.x == kgcVar2.x && kgcVar.y == kgcVar2.y;
+        cfc cfcVar = (cfc) zecVar;
+        cfc cfcVar2 = (cfc) zecVar2;
+        return cfcVar.x == cfcVar2.x && cfcVar.y == cfcVar2.y;
     }
 
     public final d50 a() {
         Object obj;
-        if (!((awd) this.b).p() && (obj = this.c) != null) {
-            i4h.f(((awd) this.b).b(obj) != -1);
+        if (!((nud) this.b).p() && (obj = this.c) != null) {
+            v2h.f(((nud) this.b).b(obj) != -1);
         }
         return new d50(this);
     }
 
-    public final synchronized dgc b(int i, int i2) {
+    public final synchronized vec b(int i, int i2) {
         ArrayList arrayList = new ArrayList((ArrayList) this.c);
-        Collections.sort(arrayList, new sv7((byte) 23));
-        hgc[] hgcVarArr = new hgc[4];
+        Collections.sort(arrayList, new ev7((byte) 23));
+        zec[] zecVarArr = new zec[4];
         boolean[] zArr = new boolean[4];
         ArrayList arrayList2 = new ArrayList();
         int i3 = 0;
@@ -118,31 +118,31 @@ public final class c50 implements jqh {
             if (i3 >= arrayList.size()) {
                 break;
             }
-            a5a a5aVar = (a5a) arrayList.get(i3);
-            hgc hgcVar = a5aVar.d;
-            char c = hgcVar instanceof mgc ? (char) 0 : hgcVar instanceof igc ? (char) 1 : hgcVar instanceof lgc ? (char) 2 : (char) 3;
-            hgc hgcVar2 = hgcVarArr[c];
-            hgc hgcVar3 = hgcVar2;
-            if (hgcVar2 == null) {
+            b4a b4aVar = (b4a) arrayList.get(i3);
+            zec zecVar = b4aVar.d;
+            char c = zecVar instanceof efc ? (char) 0 : zecVar instanceof afc ? (char) 1 : zecVar instanceof dfc ? (char) 2 : (char) 3;
+            zec zecVar2 = zecVarArr[c];
+            zec zecVar3 = zecVar2;
+            if (zecVar2 == null) {
                 if (c == 1) {
-                    hgcVar3 = new igc();
+                    zecVar3 = new afc();
                 } else if (c != 2) {
-                    hgcVar3 = c != 3 ? null : new jgc();
+                    zecVar3 = c != 3 ? null : new bfc();
                 } else {
-                    lgc lgcVar = new lgc();
-                    lgcVar.shape = fgc.a;
-                    hgcVar3 = lgcVar;
+                    dfc dfcVar = new dfc();
+                    dfcVar.shape = xec.a;
+                    zecVar3 = dfcVar;
                 }
             }
-            if (hgcVar3 == null || !h(hgcVar3, a5aVar.d) || (a5aVar.c && hgcVarArr[c] != null && !zArr[c])) {
-                hgcVarArr[c] = a5aVar.d;
-                zArr[c] = a5aVar.c;
-                arrayList2.add(a5aVar);
+            if (zecVar3 == null || !h(zecVar3, b4aVar.d) || (b4aVar.c && zecVarArr[c] != null && !zArr[c])) {
+                zecVarArr[c] = b4aVar.d;
+                zArr[c] = b4aVar.c;
+                arrayList2.add(b4aVar);
                 if (c == 0) {
-                    mgc mgcVar = (mgc) a5aVar.d;
-                    egc egcVar = mgcVar.primary;
-                    l7c l7cVar = egcVar != null ? egcVar.rect : null;
-                    if (mgcVar.secondary == null && l7cVar != null && l7cVar.x == 0 && l7cVar.y == 0 && l7cVar.w == i * 10 && l7cVar.h == i2 * 10) {
+                    efc efcVar = (efc) b4aVar.d;
+                    wec wecVar = efcVar.primary;
+                    d6c d6cVar = wecVar != null ? wecVar.rect : null;
+                    if (efcVar.secondary == null && d6cVar != null && d6cVar.x == 0 && d6cVar.y == 0 && d6cVar.w == i * 10 && d6cVar.h == i2 * 10) {
                     }
                 }
                 z = false;
@@ -157,7 +157,7 @@ public final class c50 implements jqh {
             boolean z2 = false;
             boolean z3 = false;
             while (i4 < arrayList2.size() && arrayList2.size() > 1024) {
-                if (((a5a) arrayList2.get(i4)).d instanceof kgc) {
+                if (((b4a) arrayList2.get(i4)).d instanceof cfc) {
                     if (z3) {
                         arrayList2.remove(i4);
                         i4--;
@@ -171,23 +171,23 @@ public final class c50 implements jqh {
                 break;
             }
         }
-        dgc dgcVar = new dgc();
+        vec vecVar = new vec();
         for (int i5 = 0; i5 < arrayList2.size() && i5 < 1024; i5++) {
-            a5a a5aVar2 = (a5a) arrayList2.get(i5);
-            ggc ggcVar = new ggc();
-            ggcVar.pts = (a5aVar2.b * 90000) / 1000000;
-            ggcVar.instant = a5aVar2.c;
-            ggcVar.data = a5aVar2.d;
-            dgcVar.events.add(ggcVar);
+            b4a b4aVar2 = (b4a) arrayList2.get(i5);
+            yec yecVar = new yec();
+            yecVar.pts = (b4aVar2.b * 90000) / 1000000;
+            yecVar.instant = b4aVar2.c;
+            yecVar.data = b4aVar2.d;
+            vecVar.events.add(yecVar);
         }
-        return dgcVar;
+        return vecVar;
     }
 
     public final synchronized void d(long j, long j2) {
         ArrayList arrayList;
         ((ArrayList) this.b).clear();
-        Collections.sort((ArrayList) this.c, new sv7((byte) 23));
-        a5a[] a5aVarArr = new a5a[4];
+        Collections.sort((ArrayList) this.c, new ev7((byte) 23));
+        b4a[] b4aVarArr = new b4a[4];
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         while (true) {
@@ -197,27 +197,27 @@ public final class c50 implements jqh {
             if (i >= size) {
                 break;
             }
-            a5a a5aVar = (a5a) arrayList.get(i);
-            long j3 = a5aVar.b;
+            b4a b4aVar = (b4a) arrayList.get(i);
+            long j3 = b4aVar.b;
             if (j3 <= j) {
-                hgc hgcVar = a5aVar.d;
-                if (hgcVar instanceof mgc) {
+                zec zecVar = b4aVar.d;
+                if (zecVar instanceof efc) {
                     c = 0;
-                } else if (!(hgcVar instanceof igc)) {
-                    c = hgcVar instanceof lgc ? (char) 2 : (char) 3;
+                } else if (!(zecVar instanceof afc)) {
+                    c = zecVar instanceof dfc ? (char) 2 : (char) 3;
                 }
-                a5aVarArr[c] = a5aVar;
+                b4aVarArr[c] = b4aVar;
             } else if (j3 < j2) {
-                a5aVar.b = j3 - j;
-                arrayList2.add(a5aVar);
+                b4aVar.b = j3 - j;
+                arrayList2.add(b4aVar);
             }
             i++;
         }
         arrayList.clear();
         for (int i2 = 0; i2 < 4; i2++) {
-            a5a a5aVar2 = a5aVarArr[i2];
-            if (a5aVar2 != null) {
-                ((ArrayList) this.c).add(new a5a(0L, true, a5aVar2.d));
+            b4a b4aVar2 = b4aVarArr[i2];
+            if (b4aVar2 != null) {
+                ((ArrayList) this.c).add(new b4a(0L, true, b4aVar2.d));
             }
         }
         ((ArrayList) this.c).addAll(arrayList2);
@@ -229,10 +229,10 @@ public final class c50 implements jqh {
             long min = (j3 < 0 || j2 <= j3) ? j2 : j2 - Math.min((j2 - j3) / 2, 8000L);
             int i = 0;
             while (i < ((ArrayList) this.b).size()) {
-                a5a a5aVar = (a5a) ((ArrayList) this.b).get(i);
-                if (a5aVar.a <= j) {
-                    a5aVar.b = min;
-                    ((ArrayList) this.c).add(a5aVar);
+                b4a b4aVar = (b4a) ((ArrayList) this.b).get(i);
+                if (b4aVar.a <= j) {
+                    b4aVar.b = min;
+                    ((ArrayList) this.c).add(b4aVar);
                     ((ArrayList) this.b).remove(i);
                     i--;
                 }
@@ -251,19 +251,19 @@ public final class c50 implements jqh {
         ((ArrayList) this.b).clear();
     }
 
-    @Override // jqh
+    @Override // uoh
     public final rz zza() {
-        pyg pygVar = (pyg) this.b;
-        ghh ghhVar = (ghh) this.c;
+        axg axgVar = (axg) this.b;
+        rfh rfhVar = (rfh) this.c;
         long j = this.a;
-        r1e r1eVar = new r1e((byte) 4);
-        r1eVar.d = pgh.b;
-        nof nofVar = new nof((byte) 17);
-        nofVar.d = pygVar.e.a();
-        nofVar.b = ghhVar;
-        nofVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        r1eVar.f = new enh(nofVar);
-        return new rz(r1eVar, 0);
+        f0e f0eVar = new f0e((byte) 4);
+        f0eVar.d = afh.b;
+        ymf ymfVar = new ymf((byte) 17);
+        ymfVar.d = axgVar.e.a();
+        ymfVar.b = rfhVar;
+        ymfVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        f0eVar.f = new plh(ymfVar);
+        return new rz(f0eVar, 0);
     }
 
     public /* synthetic */ c50(long j, Object obj, Object obj2) {

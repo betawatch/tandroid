@@ -1,106 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class uge {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
-    public static WeakReference c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uge implements fge {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ InputSerializedData b;
 
-    public static void a(int i, String str) {
-        String d = d(i, str);
-        g().edit().remove(d.concat("_date")).remove(d.concat("_bot")).remove(d.concat("_accepted")).apply();
-        Runnable runnable = (Runnable) a.remove(d);
-        if (runnable != null) {
-            an.r(runnable);
-        }
+    public /* synthetic */ uge(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
-    public static void b(int i, String str, long j) {
-        String d = d(i, str);
-        HashMap hashMap = b;
-        Long l = (Long) hashMap.get(d);
-        if (l == null || SystemClock.elapsedRealtime() >= l.longValue()) {
-            kq7 w1 = kq7.w1(i);
-            TLRPC.User b2 = w1.b2(Long.valueOf(j));
-            byte b3 = 1;
-            if (b2 == null) {
-                b2 = at7.b0(i).k0(j);
-                w1.p4(b2, true, false);
-            }
-            TLRPC.User user = b2;
-            if (user == null) {
-                a(i, str);
-                return;
-            }
-            String r = zfe.r(user);
-            hashMap.put(d, Long.MAX_VALUE);
-            hi hiVar = new hi(d, i, str, r, j);
-            Pattern pattern = tge.a;
-            n2d n2dVar = new n2d();
-            n2dVar.username = str;
-            n2dVar.peer = kq7.o1(user);
-            ConnectionsManager.getInstance(i).sendRequest(n2dVar, new ed5(hiVar, b3), 1024);
-        }
-    }
-
-    public static boolean c(int i, String str) {
-        String d = d(i, str);
-        int i2 = g().getInt(d.concat("_date"), 0);
-        return i2 != 0 && ConnectionsManager.getInstance(i).getCurrentTime() - i2 < (g().getBoolean(d.concat("_accepted"), false) ? 86400 : 900);
-    }
-
-    public static String d(int i, String str) {
-        return mfe.h(i).e() + "_" + str.toLowerCase(Locale.ROOT);
-    }
-
-    public static long e(int i, String str) {
-        if (c(i, str)) {
-            return g().getLong(d(i, str).concat("_bot"), 0L);
-        }
-        return 0L;
-    }
-
-    public static void f(int i, long j, String str, int i2) {
-        String d = d(i, str);
-        HashMap hashMap = a;
-        Runnable runnable = (Runnable) hashMap.remove(d);
-        if (runnable != null) {
-            an.r(runnable);
-        }
-        if (i2 >= 48) {
-            return;
-        }
-        a21 a21Var = new a21((Object) d, i, (Object) str, (Object) r4, i2, (byte) 11);
-        Runnable[] runnableArr = {a21Var};
-        hashMap.put(d, a21Var);
-        an.i3(runnableArr[0], j);
-    }
-
-    public static SharedPreferences g() {
-        return a.b.getSharedPreferences("username_bot_payments", 0);
-    }
-
-    public static void h(int i, String str, long j) {
-        String d = d(i, str);
-        g().edit().putLong(d.concat("_bot"), j).apply();
-        if (j != 0) {
-            f(i, 5000L, str, 0);
-            return;
-        }
-        Runnable runnable = (Runnable) a.remove(d);
-        if (runnable != null) {
-            an.r(runnable);
+    @Override // fge
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
         }
     }
 }

@@ -7,17 +7,17 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class TL_phone {
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static abstract class PhoneCall extends TLObject {
         public long access_hash;
         public long admin_id;
         public boolean conference_supported;
         public ArrayList<TLRPC.PhoneConnection> connections = new ArrayList<>();
-        public l2c custom_parameters;
+        public e1c custom_parameters;
         public int date;
         public int duration;
         public int flags;
@@ -68,7 +68,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static abstract class PhoneCallProtocol extends TLObject {
         public int flags;
         public ArrayList<String> library_versions = new ArrayList<>();
@@ -82,7 +82,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCall extends PhoneCall {
         public static final int constructor = 810769141;
 
@@ -101,10 +101,10 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new dld((byte) 3), z);
+            this.connections = Vector.deserialize(inputSerializedData, new ujd((byte) 3), z);
             this.start_date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.custom_parameters = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.custom_parameters = e1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -134,7 +134,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallAccepted extends PhoneCall {
         public static final int constructor = 912311057;
 
@@ -168,7 +168,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallDiscarded extends PhoneCall {
         public static final int constructor = 1355435489;
 
@@ -208,7 +208,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallEmpty extends PhoneCall {
         public static final int constructor = 1399245077;
 
@@ -224,7 +224,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallProtocol extends PhoneCallProtocol {
         public static final int constructor = -58224696;
 
@@ -253,7 +253,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallProtocol_layer110 extends TL_phoneCallProtocol {
         public static final int constructor = -1564789301;
 
@@ -280,7 +280,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCallWaiting extends PhoneCall {
         public static final int constructor = -987599081;
 
@@ -318,7 +318,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_phoneCall_layer176 extends TL_phoneCall {
         public static final int constructor = -1770029977;
 
@@ -336,7 +336,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new dld((byte) 3), z);
+            this.connections = Vector.deserialize(inputSerializedData, new ujd((byte) 3), z);
             this.start_date = inputSerializedData.readInt32(z);
         }
 
@@ -361,7 +361,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class groupCall extends TLObject {
         public static final int constructor = -1636664659;
         public TLRPC.GroupCall call;
@@ -377,10 +377,10 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.call = TLRPC.GroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.participants = Vector.deserialize(inputSerializedData, new dld((byte) 4), z);
+            this.participants = Vector.deserialize(inputSerializedData, new ujd((byte) 4), z);
             this.participants_next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -394,7 +394,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class groupCallDonor extends TLObject {
         public static final int constructor = -297595771;
         public boolean anonymous;
@@ -438,7 +438,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class groupParticipants extends TLObject {
         public static final int constructor = -193506890;
         public int count;
@@ -455,10 +455,10 @@ public class TL_phone {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new dld((byte) 4), z);
+            this.participants = Vector.deserialize(inputSerializedData, new ujd((byte) 4), z);
             this.next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -474,7 +474,7 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class phoneCallRequested extends PhoneCall {
         public static final int constructor = 347139340;
 

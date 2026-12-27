@@ -1,147 +1,122 @@
 // default package
 
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class cmb extends FrameLayout {
-    public vg0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
-    public boolean h;
-    public b29 n;
-    public boolean r;
-    public boolean s;
-    public krd w;
+public final class cmb extends Drawable {
+    public final int a;
+    public final int b;
+    public final pn[] c;
+    public final boolean e;
+    public int d = q28.d4;
+    public final RectF f = new RectF();
+    public boolean g = false;
 
-    static {
-        new AccelerateInterpolator(0.5f);
+    public cmb(int i, ArrayList arrayList, boolean z) {
+        this.e = z;
+        int max = (int) Math.max(1.0d, Math.sqrt(arrayList.size()));
+        this.a = max;
+        int min = Math.min(max * max, arrayList.size());
+        this.b = min;
+        this.c = new pn[min];
+        if (!arrayList.isEmpty()) {
+            hh7.R2((TLRPC.Document) arrayList.get(0));
+        }
+        int i2 = max < 2 ? 1 : 0;
+        for (int i3 = 0; i3 < this.b; i3++) {
+            this.c[i3] = pn.l(i, i2, (TLRPC.Document) arrayList.get(i3));
+        }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        vg0 vg0Var = this.a;
-        if (view == vg0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (j2 / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        vg0Var.setScaleX(f);
-                        vg0Var.setScaleY(this.f);
-                        vg0Var.invalidate();
-                        invalidate();
-                    }
+    public final void a(vf2 vf2Var) {
+        for (int i = 0; i < this.b; i++) {
+            this.c[i].o(vf2Var);
+        }
+    }
+
+    public final boolean b(ArrayList arrayList) {
+        pn[] pnVarArr = this.c;
+        if (pnVarArr.length == arrayList.size()) {
+            for (int i = 0; i < pnVarArr.length; i++) {
+                TLRPC.Document document = pnVarArr[i].e;
+                if ((document == null ? 0L : document.id) == ((TLRPC.Document) arrayList.get(i)).id) {
                 }
-                f2 = (j2 / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    vg0Var.setScaleX(f);
-                    vg0Var.setScaleY(this.f);
-                    vg0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                vg0Var.setScaleX(f);
-                vg0Var.setScaleY(this.f);
-                vg0Var.invalidate();
-                invalidate();
             }
+            return true;
         }
-        return drawChild;
+        return false;
     }
 
-    public Object getParentObject() {
-        return this.c;
+    public final void c() {
+        this.g = false;
     }
 
-    public rh7 getSendAnimationData() {
-        vg0 vg0Var = this.a;
-        ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-        if (!imageReceiver.D()) {
-            return null;
-        }
-        rh7 rh7Var = new rh7();
-        vg0Var.getLocationInWindow(new int[2]);
-        rh7Var.a = imageReceiver.q() + r2[0];
-        rh7Var.b = imageReceiver.r() + r2[1];
-        rh7Var.c = imageReceiver.Q0;
-        return rh7Var;
+    public final void d() {
+        this.g = true;
     }
 
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        pn pnVar;
+        if (this.d <= 0) {
             return;
         }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        float centerX = rectF.centerX() - (an.M(48.0f) / 2.0f);
+        float centerY = rectF.centerY() - (an.M(48.0f) / 2.0f);
+        int M = an.M(48.0f);
+        int i = this.a;
+        float f = M / i;
+        float M2 = an.M(48.0f) / i;
+        canvas.save();
+        canvas.clipRect(centerX, centerY, an.M(48.0f) + centerX, an.M(48.0f) + centerY);
+        for (int i2 = 0; i2 < i; i2++) {
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = (i2 * i) + i3;
+                if (i4 >= 0) {
+                    pn[] pnVarArr = this.c;
+                    if (i4 < pnVarArr.length && (pnVar = pnVarArr[i4]) != null) {
+                        pnVar.setBounds((int) ((i3 * f) + centerX), (int) ((i2 * M2) + centerY), (int) (((i3 + 1) * f) + centerX), (int) (((i2 + 1) * M2) + centerY));
+                        pnVarArr[i4].setAlpha(this.d);
+                        pnVarArr[i4].setColorFilter(this.e ? fqd.q3 : fqd.p3);
+                        pnVarArr[i4].draw(canvas);
+                    }
+                }
             }
         }
-        if (str != null) {
-            StringBuilder l = w50.l(str, " ");
-            l.append(qo6.M0(2131753889, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(qo6.M0(2131753889, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
+        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + an.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(78.0f), TLObject.FLAG_30));
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(48.0f);
     }
 
-    public void setClearsInputField(boolean z) {
-        this.h = z;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(48.0f);
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        vg0 vg0Var = this.a;
-        if ((vg0Var.getImageReceiver().i1 != 0) != z) {
-            vg0Var.getImageReceiver().i1 = z ? 1 : 0;
-            vg0Var.invalidate();
-        }
-        super.setPressed(z);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

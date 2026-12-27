@@ -1,38 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qbe implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ybe b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ qbe(ybe ybeVar, byte b) {
-        this.a = b;
-        this.b = ybeVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qbe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rbe b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ e91 d;
+    public final /* synthetic */ TLRPC.TL_error e;
+
+    public /* synthetic */ qbe(rbe rbeVar, TLObject tLObject, e91 e91Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = rbeVar;
+        this.c = tLObject;
+        this.d = e91Var;
+        this.e = tL_error;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ybe ybeVar = this.b;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        e91 e91Var = this.d;
+        rbe rbeVar = this.b;
         switch (b) {
             case 0:
-                ybeVar.finishFragment();
+                sbe sbeVar = rbeVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    sbeVar.getClass();
+                    r1 = false;
+                }
+                e91Var.a(Boolean.valueOf(r1));
+                sbeVar.getClass();
                 break;
             case 1:
-                ybeVar.J0();
-                ybeVar.finishFragment();
-                break;
-            case 2:
-                ybeVar.U = "";
-                ybeVar.M0(false);
-                break;
-            case 3:
-                ybeVar.q0();
+                sbe sbeVar2 = rbeVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    wp7.w1(sbeVar2.a).f4((TLRPC.Updates) tLObject, false);
+                }
+                r61.a(sbeVar2.a).b();
+                e91Var.a(Boolean.valueOf(z && tL_error == null));
                 break;
             default:
-                ybeVar.w0();
+                sbe sbeVar3 = rbeVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    sbeVar3.getClass();
+                    r1 = false;
+                }
+                e91Var.a(Boolean.valueOf(r1));
+                sbeVar3.getClass();
                 break;
         }
+    }
+
+    public /* synthetic */ qbe(rbe rbeVar, e91 e91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = rbeVar;
+        this.d = e91Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

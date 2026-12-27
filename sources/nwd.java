@@ -1,215 +1,159 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public class nwd extends Path {
-    public final float[] b;
-    public ArrayList c;
-    public ArrayList d;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public final int a = an.M(10.0f);
-    public float e = 1.0f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class nwd extends z66 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public u00 m;
 
-    public nwd() {
-        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
-        float M = an.M(2.0f);
+    public nwd(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    public static int c(ArrayList arrayList) {
-        if (arrayList == null) {
-            return 0;
+    public final void A() {
+        if (this.m == null) {
+            this.m = new u00();
         }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) != null) {
-                i += ((gwd) arrayList.get(i2)).e;
-            }
-        }
-        return i;
-    }
-
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, gwd gwdVar) {
-        ArrayList arrayList;
-        float f9 = f;
-        float f10 = f2;
-        float f11 = f3;
-        if (gwdVar == null) {
-            rewind();
-            return;
-        }
-        int i = gwdVar.b;
-        go goVar = gwdVar.a;
-        float f12 = goVar.f(false, gwdVar.c);
-        if (this.e == f5 && Math.abs(this.f - f6) <= 1.0f && Math.abs(this.g - f7) <= 0.01f && Math.abs(this.h - f4) <= 0.1f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && Math.abs(this.l - f11) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
-            ArrayList arrayList2 = this.d;
-            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - f12) <= 0.01f) {
-                return;
-            }
-        }
-        ArrayList arrayList3 = this.c;
-        if (arrayList3 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList3.clear();
-        }
-        this.c.add(Integer.valueOf(i));
-        ArrayList arrayList4 = this.d;
-        if (arrayList4 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList4.clear();
-        }
-        this.d.add(Float.valueOf(f12));
-        this.j = f9;
-        this.k = f10;
-        this.l = f11;
-        this.h = f4;
-        this.g = f7;
-        this.f = f6;
-        this.i = f8;
-        float f13 = goVar.f(false, gwdVar.c);
-        this.e = f5;
-        rewind();
-        float round = Math.round(an.O(3.3333f)) * f5;
-        int max = Math.max(0, (int) (((f10 - this.a) - f9) / round));
-        int min = Math.min(i - 1, (int) Math.ceil(((r5 + f11) - f9) / round));
-        while (max <= min) {
-            float f14 = max;
-            float M = (f14 * round) + f9 + an.M(2.0f);
-            float f15 = f7 <= 0.0f ? 0.0f : (gwdVar.d[max] / f7) * f6 * 0.6f;
-            if (f14 < f13 && max + 1 > f13) {
-                f15 *= f13 - f14;
-            } else if (f14 > f13) {
-                f15 = 0.0f;
-            }
-            if (M < f10 || M > f11) {
-                f15 *= f4;
-                if (f15 <= 0.0f) {
-                    max++;
-                    f9 = f;
-                    f10 = f2;
-                    f11 = f3;
-                }
-            }
-            float max2 = Math.max(f15, an.V1(an.O(0.66f), an.O(1.5f), f4));
-            RectF rectF = an.P;
-            rectF.set(M, an.V1(f8 - max2, sw2.B(f6, max2, 2.0f, f8), f4), an.O(1.66f) + M, an.V1(f8, kl4.y(f6, max2, 2.0f, f8), f4));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f9 = f;
-            f10 = f2;
-            f11 = f3;
-        }
-    }
-
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
-        float f7;
-        float f8 = f;
-        float f9 = f3;
-        if (arrayList == null || arrayList.isEmpty()) {
-            rewind();
-            return;
-        }
-        float f10 = 0.0f;
-        if (Math.abs(this.f - f4) <= 1.0f && Math.abs(this.g - f5) <= 0.01f && Math.abs(this.h - 0.0f) <= 0.1f && Math.abs(this.i - f6) <= 1.0f && Math.abs(this.j - f8) <= 1.0f && Math.abs(this.k - f2) <= 1.0f && Math.abs(this.l - f9) <= 1.0f) {
-            ArrayList arrayList2 = this.c;
-            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((gwd) arrayList.get(i)).b)) {
+        String str = this.g;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                u00 u00Var = this.m;
+                String str2 = this.g;
+                int c = u00Var.c(str2);
+                if (c != -1) {
+                    u00Var.c[c] = sb2;
+                } else {
+                    int i = u00Var.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        no6.j("Must be true");
+                        return;
                     }
-                }
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
-                return;
-            }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((gwd) arrayList.get(i2)).a.f(false, ((gwd) arrayList.get(i2)).c))) {
-                    return;
+                    String[] strArr = u00Var.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        u00Var.b = strArr2;
+                        String[] strArr3 = u00Var.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        u00Var.c = strArr4;
+                    }
+                    String[] strArr5 = u00Var.b;
+                    int i4 = u00Var.a;
+                    strArr5[i4] = str2;
+                    u00Var.c[i4] = sb2;
+                    u00Var.a = i4 + 1;
                 }
             }
         }
-        ArrayList arrayList4 = this.c;
-        if (arrayList4 == null) {
-            this.c = new ArrayList();
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        z66.t(sb);
+        this.i = null;
+    }
+
+    @Override // z66
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public nwd s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        z66.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
+    }
+
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
+    }
+
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
+    }
+
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
         } else {
-            arrayList4.clear();
+            sb.append(str);
         }
-        int i3 = 0;
-        while (i3 < arrayList.size()) {
-            i3 = qz6.f(arrayList.get(i3) == null ? 0 : ((gwd) arrayList.get(i3)).b, i3, 1, this.c);
+    }
+
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
         }
-        ArrayList arrayList5 = this.d;
-        if (arrayList5 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList5.clear();
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
         }
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((gwd) arrayList.get(i4)).a.f(false, ((gwd) arrayList.get(i4)).c)));
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
         }
-        this.j = f8;
-        this.k = f2;
-        this.l = f9;
-        this.h = 0.0f;
-        this.g = f5;
-        this.f = f4;
-        this.i = f6;
-        ArrayList arrayList6 = this.d;
-        rewind();
-        float round = Math.round(an.O(3.3333f));
-        int i5 = 0;
-        for (int i6 = 0; i6 < arrayList.size(); i6++) {
-            if (arrayList.get(i6) != null) {
-                i5 = Math.max(i5, ((gwd) arrayList.get(i6)).b);
-            }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
         }
-        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
-        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
-        while (max <= min) {
-            float f11 = max;
-            float M = (f11 * round) + f8 + an.M(2.0f);
-            float f12 = f10;
-            int i7 = 0;
-            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                short s = (arrayList.get(i8) == null || max >= ((gwd) arrayList.get(i8)).b) ? (short) 0 : ((gwd) arrayList.get(i8)).d[max];
-                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
-                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = 0;
-                }
-                i7 += s;
-            }
-            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
-            if (M < f2 || M > f9) {
-                f13 *= f12;
-                if (f13 <= f12) {
-                    f7 = f12;
-                    max++;
-                    f8 = f;
-                    f9 = f3;
-                    f10 = f7;
-                }
-            }
-            f7 = f12;
-            float max2 = Math.max(f13, an.V1(an.O(0.66f), an.O(1.5f), f7));
-            RectF rectF = an.P;
-            rectF.set(M, an.V1(f6 - max2, sw2.B(f4, max2, 2.0f, f6), f7), an.O(1.66f) + M, an.V1(f6, kl4.y(f4, max2, 2.0f, f6), f7));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f8 = f;
-            f9 = f3;
-            f10 = f7;
-        }
+        no6.j("Must be false");
+        return null;
     }
 }

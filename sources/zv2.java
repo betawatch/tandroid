@@ -1,45 +1,67 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zv2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+public abstract class zv2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zv2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
+    public static xv2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str == null || (c = c(str)) == null) {
+            return null;
         }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+        if (num == null) {
+            num = (Integer) c.first;
+        }
+        yv2 yv2Var = new yv2(num.intValue(), 0);
+        if (num2 == null) {
+            num2 = (Integer) c.second;
+        }
+        yv2 yv2Var2 = new yv2(num2.intValue(), 1);
+        xv2 xv2Var = new xv2();
+        xv2Var.c = yv2Var;
+        xv2Var.d = yv2Var2;
+        return xv2Var;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new xc2(this, (byte) 18));
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public final int hashCode() {
-        return this.c;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    r3 = i >= 0 ? i : -1;
+                    split = str.split("\u200d");
+                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
+                        return null;
+                    }
+                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
+                        return null;
+                    }
+                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
+                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
+                    }
+                    return null;
+                }
+            }
+            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
+        }
+        i = -1;
+        split = str.split("\u200d");
+        return split.length == 2 ? null : null;
     }
 }

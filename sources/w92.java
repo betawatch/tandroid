@@ -1,35 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w92 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oa2 b;
+public final class w92 extends ss8 {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ na2 c;
 
-    public /* synthetic */ w92(oa2 oa2Var, byte b) {
-        this.a = b;
-        this.b = oa2Var;
+    public w92(na2 na2Var, int i) {
+        this.c = na2Var;
+        this.b = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        oa2 oa2Var = this.b;
-        switch (b) {
-            case 0:
-                oa2Var.T.setTranslationY(0.0f);
-                break;
-            case 1:
-                oa2Var.T.setTranslationY(0.0f);
-                break;
-            default:
-                oa2Var.u1 = false;
-                oa2Var.T.setTranslationY(0.0f);
-                oa2Var.p0();
-                break;
+    @Override // ss8, ys8
+    public final void C() {
+        if (this.a) {
+            this.c.s0(this.b);
         }
+    }
+
+    @Override // ss8, ys8
+    public final void I() {
+        this.c.w0(this.b, null);
+    }
+
+    @Override // ss8, ys8
+    public final void W() {
+        this.a = true;
+    }
+
+    @Override // ss8, ys8
+    public final boolean y() {
+        return false;
     }
 }

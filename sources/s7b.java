@@ -1,15 +1,501 @@
 // default package
 
-import android.view.ViewGroup;
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.widget.TextView;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Stack;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class s7b {
-    public boolean a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class s7b extends Drawable {
+    public static final short A;
+    public static final byte B;
+    public static final float[] C;
+    public static final float[][] D;
+    private static final Path E;
+    public static Paint F;
+    public final Paint[] a;
+    public final float[] b;
+    public final Stack c;
+    public int d;
+    public final float[] e;
+    public final int[] f;
+    public RectF g;
+    public final ArrayList h;
+    public View i;
+    public long j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public boolean o;
+    public boolean p;
+    public Runnable q;
+    public ValueAnimator r;
+    public int s;
+    public TimeInterpolator t;
+    public boolean u;
+    public PorterDuffColorFilter v;
+    public int w;
+    public int x;
+    public boolean y;
+    public final RectF z;
 
-    public abstract void a(ViewGroup viewGroup);
+    static {
+        short s = pwa.o() != 2 ? (short) 100 : (short) 150;
+        A = s;
+        B = pwa.o() != 2 ? (byte) 10 : (byte) 30;
+        C = new float[]{0.3f, 0.6f, 1.0f};
+        D = (float[][]) Array.newInstance((Class<?>) Float.TYPE, 3, s * 5);
+        E = new Path();
+    }
 
-    public abstract void b(zf0 zf0Var, ViewGroup viewGroup);
+    public s7b() {
+        float[] fArr = C;
+        this.a = new Paint[fArr.length];
+        this.b = new float[fArr.length];
+        this.c = new Stack();
+        this.e = new float[14];
+        this.f = new int[fArr.length];
+        this.h = new ArrayList();
+        this.n = -1.0f;
+        this.s = q28.d4;
+        this.t = new xd1((byte) 1);
+        this.z = new RectF();
+        for (int i = 0; i < fArr.length; i++) {
+            this.a[i] = new Paint();
+            Paint[] paintArr = this.a;
+            if (i == 0) {
+                paintArr[i].setStrokeWidth(an.M(1.4f));
+                this.a[i].setStyle(Paint.Style.STROKE);
+                this.a[i].setStrokeCap(Paint.Cap.ROUND);
+            } else {
+                paintArr[i].setStrokeWidth(an.M(1.2f));
+                this.a[i].setStyle(Paint.Style.STROKE);
+                this.a[i].setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.b[i] = this.a[i].getStrokeWidth() * 0.5f;
+        }
+        pwa.o();
+        h(0);
+    }
 
-    public abstract void c(ViewGroup viewGroup);
+    public static void a(View view, Layout layout, int i, int i2, Spanned spanned, Stack stack, ArrayList arrayList, ArrayList arrayList2) {
+        int i3;
+        int i4;
+        if (layout != null) {
+            yod[] yodVarArr = (yod[]) spanned.getSpans(0, layout.getText().length(), yod.class);
+            for (int i5 = 0; i5 < Math.min(100, yodVarArr.length); i5++) {
+                if (yodVarArr[i5].b()) {
+                    int spanStart = spanned.getSpanStart(yodVarArr[i5]);
+                    int spanEnd = spanned.getSpanEnd(yodVarArr[i5]);
+                    if (i == -1 && i2 == -1) {
+                        int lineForOffset = layout.getLineForOffset(spanEnd);
+                        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        int i7 = TLObject.FLAG_31;
+                        for (int lineForOffset2 = layout.getLineForOffset(spanStart); lineForOffset2 <= lineForOffset; lineForOffset2++) {
+                            i6 = Math.min(i6, (int) layout.getLineLeft(lineForOffset2));
+                            i7 = Math.max(i7, (int) layout.getLineRight(lineForOffset2));
+                        }
+                        i3 = i6;
+                        i4 = i7;
+                    } else {
+                        i3 = i;
+                        i4 = i2;
+                    }
+                    layout.getSelectionPath(spanStart, spanEnd, new n7b(view, layout, stack, arrayList, i3, i4, arrayList2));
+                }
+            }
+            if (!(view instanceof TextView) || stack == null) {
+                return;
+            }
+            stack.clear();
+        }
+    }
+
+    public static void b(View view, Layout layout, int i, int i2, Stack stack, ArrayList arrayList) {
+        if (layout.getText() instanceof Spanned) {
+            a(view, layout, i, i2, (Spanned) layout.getText(), stack, arrayList, null);
+        }
+    }
+
+    public static void c(View view, Layout layout, Stack stack, ArrayList arrayList) {
+        if (layout.getText() instanceof Spanned) {
+            a(view, layout, -1, -1, (Spanned) layout.getText(), stack, arrayList, null);
+        }
+    }
+
+    public static void d(Canvas canvas, ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        E.rewind();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Rect bounds = ((s7b) arrayList.get(i)).getBounds();
+            E.addRect(bounds.left, bounds.top, bounds.right, bounds.bottom, Path.Direction.CW);
+        }
+        canvas.clipPath(E, Region.Op.DIFFERENCE);
+    }
+
+    public static void g(View view, boolean z, int i, int i2, AtomicReference atomicReference, int i3, Layout layout, List list, Canvas canvas, boolean z2) {
+        StaticLayout staticLayout;
+        AtomicReference atomicReference2;
+        yod[] yodVarArr;
+        int i4;
+        if (list == null || list.isEmpty()) {
+            layout.draw(canvas);
+            return;
+        }
+        Layout layout2 = (Layout) atomicReference.get();
+        int i5 = 0;
+        if (layout2 == null || !layout.getText().toString().equals(layout2.getText().toString()) || layout.getWidth() != layout2.getWidth() || layout.getHeight() != layout2.getHeight()) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(layout.getText());
+            if (layout.getText() instanceof Spanned) {
+                Spanned spanned = (Spanned) layout.getText();
+                yod[] yodVarArr2 = (yod[]) spanned.getSpans(0, spanned.length(), yod.class);
+                int i6 = 0;
+                while (i6 < Math.min(100, yodVarArr2.length)) {
+                    yod yodVar = yodVarArr2[i6];
+                    if (yodVar.b()) {
+                        int spanStart = spanned.getSpanStart(yodVar);
+                        int spanEnd = spanned.getSpanEnd(yodVar);
+                        l24[] l24VarArr = (l24[]) spanned.getSpans(spanStart, spanEnd, l24.class);
+                        int length = l24VarArr.length;
+                        while (true) {
+                            yodVarArr = yodVarArr2;
+                            if (i5 >= length) {
+                                break;
+                            }
+                            l24 l24Var = l24VarArr[i5];
+                            spannableStringBuilder.setSpan(new al2(l24Var, (byte) 3), spanned.getSpanStart(l24Var), spanned.getSpanEnd(l24Var), spanned.getSpanFlags(yodVar));
+                            spannableStringBuilder.removeSpan(l24Var);
+                            i5++;
+                            yodVarArr2 = yodVarArr;
+                            i6 = i6;
+                            length = length;
+                            l24VarArr = l24VarArr;
+                        }
+                        i4 = i6;
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(0), spanStart, spanEnd, spanned.getSpanFlags(yodVar));
+                        spannableStringBuilder.removeSpan(yodVar);
+                    } else {
+                        yodVarArr = yodVarArr2;
+                        i4 = i6;
+                    }
+                    i6 = i4 + 1;
+                    yodVarArr2 = yodVarArr;
+                    i5 = 0;
+                }
+            }
+            if (i3 == 1) {
+                staticLayout = new StaticLayout(spannableStringBuilder, layout.getPaint(), layout.getWidth(), Layout.Alignment.ALIGN_CENTER, 1.0f, an.M(1.66f), false);
+            } else if (Build.VERSION.SDK_INT >= 24) {
+                layout2 = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), layout.getPaint(), layout.getWidth()).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(layout.getAlignment()).setLineSpacing(layout.getSpacingAdd(), layout.getSpacingMultiplier()).build();
+                atomicReference2 = atomicReference;
+                atomicReference2.set(layout2);
+            } else {
+                staticLayout = new StaticLayout(spannableStringBuilder, layout.getPaint(), layout.getWidth(), layout.getAlignment(), layout.getSpacingMultiplier(), layout.getSpacingAdd(), false);
+            }
+            atomicReference2 = atomicReference;
+            layout2 = staticLayout;
+            atomicReference2.set(layout2);
+        }
+        if (list.isEmpty()) {
+            layout.draw(canvas);
+        } else {
+            canvas.save();
+            canvas.translate(0.0f, i2);
+            layout2.draw(canvas);
+            canvas.restore();
+        }
+        if (list.isEmpty()) {
+            return;
+        }
+        E.rewind();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Rect bounds = ((s7b) it.next()).getBounds();
+            E.addRect(bounds.left, bounds.top, bounds.right, bounds.bottom, Path.Direction.CW);
+        }
+        int i7 = 0;
+        if (!list.isEmpty() && ((s7b) list.get(0)).n != -1.0f) {
+            canvas.save();
+            Path path = E;
+            canvas.clipPath(path);
+            path.rewind();
+            if (!list.isEmpty()) {
+                ((s7b) list.get(0)).e(path);
+            }
+            canvas.clipPath(path);
+            canvas.translate(0.0f, -view.getPaddingTop());
+            layout.draw(canvas);
+            canvas.restore();
+            i7 = 0;
+        }
+        boolean z3 = ((s7b) list.get(i7)).n != -1.0f;
+        if (z3) {
+            int measuredWidth = view.getMeasuredWidth();
+            if (z2 && (view.getParent() instanceof View)) {
+                measuredWidth = ((View) view.getParent()).getMeasuredWidth();
+            }
+            canvas.saveLayer(0.0f, 0.0f, measuredWidth, view.getMeasuredHeight(), null, 31);
+        } else {
+            canvas.save();
+        }
+        canvas.translate(0.0f, -view.getPaddingTop());
+        Iterator it2 = list.iterator();
+        while (it2.hasNext()) {
+            s7b s7bVar = (s7b) it2.next();
+            s7bVar.u = z;
+            if (s7bVar.i != view) {
+                s7bVar.i = view;
+            }
+            boolean z4 = s7bVar.p;
+            s7bVar.p = false;
+            if (z4) {
+                s7bVar.h(fr2.f(Math.max(0.0f, s7bVar.n), i, (i3 == 1 ? layout.getPaint() : fqd.i2).getColor()));
+            } else {
+                s7bVar.h(i);
+            }
+            s7bVar.draw(canvas);
+        }
+        if (z3) {
+            Path path2 = E;
+            path2.rewind();
+            ((s7b) list.get(0)).e(path2);
+            if (F == null) {
+                Paint paint = new Paint(1);
+                F = paint;
+                paint.setColor(-16777216);
+                F.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            }
+            canvas.drawPath(path2, F);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            return;
+        }
+        u7b u7bVar = u7b.l;
+        if (u7bVar == null) {
+            u7bVar = new u7b();
+            u7b.l = u7bVar;
+        }
+        int i = u7bVar.k;
+        y4b[] y4bVarArr = u7bVar.c;
+        byte b = 0;
+        if (y4bVarArr[0] == null) {
+            y4bVarArr[0] = new y4b(i);
+            u7bVar.g = new Paint();
+            u7bVar.i = new ArrayList(100);
+            float f = i;
+            int i2 = (int) (f / 10.0f);
+            int M = (int) ((f / an.M(200.0f)) * 60.0f);
+            int i3 = 0;
+            while (true) {
+                if (i3 >= 10) {
+                    break;
+                }
+                int i4 = 0;
+                for (int i5 = 10; i4 < i5; i5 = 10) {
+                    s7b s7bVar = new s7b();
+                    s7bVar.x = i;
+                    int i6 = i2 * i3;
+                    int i7 = i2 * i4;
+                    s7bVar.setBounds(i6, i7 - an.M(5.0f), an.M(3.0f) + i6 + i2, an.M(5.0f) + i7 + i2);
+                    int min = Math.min(A * 5, M);
+                    s7bVar.d = min;
+                    while (true) {
+                        Stack stack = s7bVar.c;
+                        if (s7bVar.h.size() + stack.size() < min) {
+                            stack.push(new o7b());
+                        }
+                    }
+                    s7bVar.h(-1);
+                    u7bVar.i.add(s7bVar);
+                    i4++;
+                }
+                i3++;
+            }
+            u7bVar.a(new Canvas((Bitmap) y4bVarArr[0].b));
+            u7bVar.g.setShader((BitmapShader) y4bVarArr[0].c);
+            u7bVar.h = System.currentTimeMillis();
+        }
+        Paint paint = u7bVar.g;
+        paint.setColorFilter(this.v);
+        canvas.drawRect(bounds, paint);
+        if (gl6.e(128)) {
+            pl2 e = pl2.e();
+            pl2.d();
+            e.c.add(this);
+            u7b u7bVar2 = u7b.l;
+            if (u7bVar2 == null) {
+                u7bVar2 = new u7b();
+                u7b.l = u7bVar2;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            if (currentTimeMillis - u7bVar2.h <= 32 || u7bVar2.j) {
+                return;
+            }
+            u7bVar2.h = currentTimeMillis;
+            u7bVar2.j = true;
+            u7bVar2.a.postRunnable(new t7b(u7bVar2, (u7bVar2.d + 1) % 2, b));
+        }
+    }
+
+    public final void e(Path path) {
+        path.addCircle(this.k, this.l, lzg.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
+    }
+
+    public final boolean f() {
+        return this.m > 0.0f && this.n > 0.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(int i) {
+        if (this.w == i) {
+            return;
+        }
+        int i2 = 0;
+        while (true) {
+            float[] fArr = C;
+            if (i2 >= fArr.length) {
+                this.v = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+                this.w = i;
+                return;
+            } else {
+                this.a[i2].setColor(fr2.p(i, (int) (this.s * fArr[i2])));
+                i2++;
+            }
+        }
+    }
+
+    public final void i(float f, float f2, float f3) {
+        RectF rectF = this.g;
+        if (rectF == null) {
+            rectF = new RectF();
+            this.g = rectF;
+        }
+        if (rectF.left == 0.0f && rectF.right == f2 && rectF.top == f && rectF.bottom == f3) {
+            return;
+        }
+        rectF.left = 0.0f;
+        rectF.top = f;
+        rectF.right = f2;
+        rectF.bottom = f3;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        View view = this.i;
+        if (view != null) {
+            if (view.getParent() == null || !this.u) {
+                view.invalidate();
+            } else {
+                ((View) view.getParent()).invalidate();
+            }
+        }
+    }
+
+    public final void j(float f, float f2, float f3, boolean z) {
+        this.k = f;
+        this.l = f2;
+        this.m = f3;
+        this.n = z ? 1.0f : 0.0f;
+        this.o = z;
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        int alpha = this.o ? q28.d4 : this.a[C.length - 1].getAlpha();
+        ValueAnimator duration = ValueAnimator.ofFloat(this.n, z ? 0.0f : 1.0f).setDuration((long) lzg.a(this.m * 0.3f, 250.0f, 550.0f));
+        this.r = duration;
+        duration.setInterpolator(this.t);
+        this.r.addUpdateListener(new tz0(this, alpha, (byte) 3));
+        this.r.addListener(new f49((Object) this, (byte) 29));
+        this.r.start();
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.z;
+        rectF.set(rect);
+        rectF.inset(0.0f, an.M(2.5f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.s = i;
+        int i2 = 0;
+        while (true) {
+            float[] fArr = C;
+            if (i2 >= fArr.length) {
+                return;
+            }
+            this.a[i2].setAlpha((int) (fArr[i2] * i));
+            i2++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            o7b o7bVar = (o7b) it.next();
+            if (!getBounds().contains((int) o7bVar.a, (int) o7bVar.b)) {
+                it.remove();
+            }
+            Stack stack = this.c;
+            if (stack.size() < this.d) {
+                stack.push(o7bVar);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        for (Paint paint : this.a) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
 }

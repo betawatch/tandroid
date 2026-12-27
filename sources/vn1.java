@@ -1,31 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vn1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zn1 b;
+public interface vn1 {
+    void D(yn1 yn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
-    public /* synthetic */ vn1(zn1 zn1Var, byte b) {
-        this.a = b;
-        this.b = zn1Var;
-    }
+    void G(yn1 yn1Var, int i);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zn1 zn1Var = this.b;
-        switch (b) {
-            case 0:
-                wn1 wn1Var = zn1Var.o0;
-                if (wn1Var != null) {
-                    wn1Var.x0(zn1Var);
-                    break;
-                }
-                break;
-            default:
-                zn1Var.requestLayout();
-                break;
-        }
-    }
+    void W0(yn1 yn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    boolean X0(yn1 yn1Var, float f, float f2);
+
+    long a();
+
+    void b0(long j);
+
+    long c();
+
+    void g0(yn1 yn1Var);
+
+    boolean i();
+
+    void k(yn1 yn1Var);
+
+    void m(yn1 yn1Var, String str);
+
+    void o(yn1 yn1Var, int i, int i2);
+
+    void p(yn1 yn1Var);
+
+    void v0(yn1 yn1Var);
+
+    void w0(yn1 yn1Var);
+
+    e y();
+
+    void z(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void z0(qd2 qd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
 }

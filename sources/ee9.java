@@ -1,107 +1,83 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ee9 extends t3 implements RandomAccess {
-    public static final ee9 d = new ee9(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+public final class ee9 {
+    public final /* synthetic */ byte a;
+    public final lvd b;
+    public final td8 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    public ee9(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            po6.h(this.c, ayb.l(i, "Index:", ", Size:"));
-            return;
-        }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[de9.g(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
-        }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            po6.h(this.c, ayb.l(i, "Index:", ", Size:"));
+    public ee9(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new lvd(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new td8();
+                break;
+            default:
+                this.b = new lvd(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new td8();
+                break;
         }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    public final ee9 h(int i) {
-        if (i >= this.c) {
-            return new ee9(Arrays.copyOf(this.b, i), this.c, true);
+    public static long c(td8 td8Var) {
+        int i = td8Var.b;
+        if (td8Var.a() < 9) {
+            return -9223372036854775807L;
         }
-        lf8.d();
-        return null;
-    }
-
-    @Override // t3, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        byte[] bArr = new byte[9];
+        td8Var.k(0, 9, bArr);
+        td8Var.N(i);
+        byte b = bArr[0];
+        if ((b & 196) != 68) {
+            return -9223372036854775807L;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
+        byte b2 = bArr[2];
+        if ((b2 & 4) != 4) {
+            return -9223372036854775807L;
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        byte b3 = bArr[4];
+        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
+            return -9223372036854775807L;
+        }
+        long j = b;
+        long j2 = b2;
+        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+    }
+
+    public final void a(og3 og3Var) {
+        byte b = this.a;
+        td8 td8Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = ufe.b;
+                td8Var.L(bArr.length, bArr);
+                this.d = true;
+                og3Var.f = 0;
+                break;
+            default:
+                byte[] bArr2 = ufe.b;
+                td8Var.L(bArr2.length, bArr2);
+                this.d = true;
+                og3Var.f = 0;
+                break;
+        }
     }
 }

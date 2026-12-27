@@ -1,157 +1,108 @@
 // default package
 
-import android.opengl.GLES20;
-import android.opengl.GLSurfaceView;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class cs3 implements GLSurfaceView.Renderer {
-    public long a;
-    public boolean b;
-    public int c;
-    public final /* synthetic */ es3 d;
+public final class cs3 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public cs3(es3 es3Var) {
-        this.d = es3Var;
+    public /* synthetic */ cs3(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onDrawFrame(GL10 gl10) {
-        if (this.d.r) {
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(TLObject.FLAG_14);
-            return;
-        }
-        final byte b = 1;
-        if (!this.d.y) {
-            final byte b2 = 0;
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-            GLES20.glClear(TLObject.FLAG_14);
-            if (this.d.H) {
-                return;
-            }
-            this.d.H = true;
-            final int i = this.d.I;
-            this.d.post(new Runnable(this) { // from class: bs3
-                public final /* synthetic */ cs3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    switch (b2) {
-                        case 0:
-                            cs3 cs3Var = this.b;
-                            cs3Var.d.d(i);
-                            break;
-                        default:
-                            cs3 cs3Var2 = this.b;
-                            int i2 = i;
-                            es3 es3Var = cs3Var2.d;
-                            if (es3Var.e && !es3Var.r && i2 == cs3Var2.d.K) {
-                                es3 es3Var2 = cs3Var2.d;
-                                es3Var2.s = true;
-                                Runnable runnable = es3Var2.w;
-                                es3Var2.w = null;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                            break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 2:
+                ctd ctdVar = (ctd) this.b;
+                int i = ctdVar.g6;
+                boolean z = false;
+                if (ctdVar.Ne == 2 && c57.e0(i).T() != null) {
+                    boolean V5 = ctdVar.getMessageObject().V5(kl9.b(c57.e0(i).T()), false);
+                    ctdVar.N3(ctdVar.getMessageObject(), null, false, false, false, false);
+                    ctdVar.requestLayout();
+                    gl9.b(false);
+                    z = true;
+                    if (V5) {
+                        ftd ftdVar = ctdVar.Oe;
+                        gl9.d(ftdVar.y, null, ftdVar.r[1], null, motionEvent.getX(), motionEvent.getY(), kl9.b(c57.e0(i).T()), ctdVar.g6, 0);
+                        gl9.f();
                     }
+                    ctdVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
                 }
-            });
-            return;
-        }
-        try {
-            long nanoTime = System.nanoTime();
-            this.d.a.G = this.a == 0 ? 0.016666668f : Math.min(0.1f, (nanoTime - r5) / 1.0E9f);
-            this.a = nanoTime;
-            es3 es3Var = this.d;
-            es3Var.a.c.A = es3Var.x;
-            this.d.a.onDrawFrame(gl10);
-            int glGetError = GLES20.glGetError();
-            if (glGetError != 0) {
-                throw new IllegalStateException("Diamond GL error: " + glGetError);
-            }
-            if (this.b) {
-                return;
-            }
-            this.b = true;
-            final int i2 = this.c;
-            this.d.post(new Runnable(this) { // from class: bs3
-                public final /* synthetic */ cs3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    switch (b) {
-                        case 0:
-                            cs3 cs3Var = this.b;
-                            cs3Var.d.d(i2);
-                            break;
-                        default:
-                            cs3 cs3Var2 = this.b;
-                            int i22 = i2;
-                            es3 es3Var2 = cs3Var2.d;
-                            if (es3Var2.e && !es3Var2.r && i22 == cs3Var2.d.K) {
-                                es3 es3Var22 = cs3Var2.d;
-                                es3Var22.s = true;
-                                Runnable runnable = es3Var22.w;
-                                es3Var22.w = null;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-        } catch (RuntimeException e) {
-            mk4.g(e, true);
-            this.d.r = true;
-            this.d.post(new bg3((Object) this, (byte) 17));
+                return z;
+            default:
+                return super.onDoubleTap(motionEvent);
         }
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        this.b = false;
-        this.c = this.d.K;
-        if (this.d.r) {
-            return;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ds3 ds3Var = (ds3) this.b;
+                ds3Var.n = true;
+                ds3Var.a();
+                return true;
+            case 1:
+                return true;
+            default:
+                return super.onDown(motionEvent);
         }
-        this.d.a.onSurfaceChanged(gl10, i, i2);
     }
 
-    @Override // android.opengl.GLSurfaceView.Renderer
-    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        es3 es3Var = this.d;
-        int i = es3Var.K + 1;
-        es3Var.K = i;
-        this.c = i;
-        this.b = false;
-        this.a = 0L;
-        this.d.r = false;
-        a25 a25Var = this.d.a;
-        a25Var.c = null;
-        try {
-            a25Var.onSurfaceCreated(gl10, eGLConfig);
-        } catch (RuntimeException e) {
-            mk4.g(e, true);
-            this.d.r = true;
-            this.d.post(new bg3((Object) this, (byte) 17));
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 0:
+                z15 z15Var = ((ds3) this.b).a;
+                z15Var.d -= f * 0.5f;
+                z15Var.i -= f2 * 0.05f;
+                return true;
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
         }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ds3 ds3Var = (ds3) view;
+                z15 z15Var = ds3Var.a;
+                if (Math.abs(z15Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, ds3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    ds3Var.a();
+                    float f = z15Var.d;
+                    float f2 = z15Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ds3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    ds3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    ds3Var.d.addUpdateListener(new tn(this, f, x, f2, y, (byte) 2));
+                    ds3Var.d.addListener(new pi2((Object) this, (byte) 16));
+                    ds3Var.d.start();
+                    break;
+                }
+                break;
+            case 1:
+                td7 td7Var = ((sd7) view).e;
+                if (!td7Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (td7Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= td7Var.f.getRight() || td7Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= td7Var.f.getBottom())) {
+                    td7Var.e(false);
+                }
+                break;
+        }
+        return super.onSingleTapUp(motionEvent);
     }
 }

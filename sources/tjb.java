@@ -1,320 +1,190 @@
 // default package
 
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLObject;
-import sun.misc.Unsafe;
+import android.util.SparseIntArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class tjb implements cv4, x15, dv4 {
-    public static final /* synthetic */ long e = cz.a.objectFieldOffset(tjb.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ Object _state$volatile;
-    public ujb[] a;
-    public int b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class tjb extends jpg {
+    public int a;
+    public final ljb b;
+    public final vh6 c;
+    public final SparseIntArray d = new SparseIntArray();
+    public int e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int k = -1;
+    public int l = -1;
+    public int m = -1;
+    public int n = -1;
+    public int o = -1;
+    public int p = -1;
+    public int q = -1;
+    public int r = -1;
+    public int s = -1;
+    public int t = -1;
+    public int u = -1;
+    public int v = -1;
+    public int w = -1;
+    public int x = -1;
 
-    public tjb(Object obj) {
-        this._state$volatile = obj;
+    public tjb(ljb ljbVar, vh6 vh6Var) {
+        this.b = ljbVar;
+        this.c = vh6Var;
     }
 
-    public final void a(ujb ujbVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            ujbVar.getClass();
-            ujbVar.a.set(null);
+    @Override // jpg
+    public final boolean a(int i, int i2) {
+        return this.d.get(i) == this.b.d(i2);
+    }
+
+    @Override // jpg
+    public final boolean b(int i, int i2) {
+        SparseIntArray sparseIntArray = this.d;
+        int i3 = sparseIntArray.get(i);
+        ljb ljbVar = this.b;
+        if (i3 == 13 && ljbVar.d(i2) == 13) {
+            return true;
         }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = wnf.a;
+        if (sparseIntArray.get(i) == 10 && ljbVar.d(i2) == 10) {
+            return true;
         }
-        d(null, obj);
+        int i4 = this.w;
+        if (i >= i4 && i <= this.x) {
+            return i - i4 == i2 - ljbVar.M;
+        }
+        if (i == this.e && i2 == ljbVar.e) {
+            return true;
+        }
+        if (i == this.f && i2 == ljbVar.h) {
+            return true;
+        }
+        if (i == this.g && i2 == ljbVar.r) {
+            return true;
+        }
+        if (i == this.h && i2 == ljbVar.s) {
+            return true;
+        }
+        if (i == this.i && i2 == ljbVar.w) {
+            return true;
+        }
+        if (i == this.j && i2 == ljbVar.x) {
+            return true;
+        }
+        if (i == this.k && i2 == ljbVar.y) {
+            return true;
+        }
+        if (i == this.l && i2 == ljbVar.n) {
+            return true;
+        }
+        if (i == this.m && i2 == ljbVar.H) {
+            return true;
+        }
+        if (i == this.q && i2 == ljbVar.O) {
+            return true;
+        }
+        if (i == this.r && i2 == ljbVar.P) {
+            return true;
+        }
+        if (i == this.s && i2 == ljbVar.Q) {
+            return true;
+        }
+        if (i == this.t && i2 == ljbVar.R) {
+            return true;
+        }
+        if (i == this.u && i2 == ljbVar.S) {
+            return true;
+        }
+        if (i == this.v && i2 == ljbVar.T) {
+            return true;
+        }
+        if (i == this.n && i2 == ljbVar.I) {
+            return true;
+        }
+        if (i == this.o && i2 == ljbVar.J) {
+            return true;
+        }
+        return i == this.p && i2 == ljbVar.K;
     }
 
-    @Override // dv4
-    public final Object c(Object obj, p13 p13Var) {
-        b(obj);
-        return rde.a;
+    @Override // jpg
+    public final int c() {
+        return this.b.g0;
     }
 
-    public final boolean d(Object obj, Object obj2) {
+    @Override // jpg
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e() {
         int i;
-        ujb[] ujbVarArr;
-        dy2 dy2Var;
-        synchronized (this) {
-            Unsafe unsafe = cz.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !i46.a(objectVolatile, obj)) {
-                return false;
+        long j;
+        View m;
+        SparseIntArray sparseIntArray = this.d;
+        sparseIntArray.clear();
+        ljb ljbVar = this.b;
+        this.a = ljbVar.g0;
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            sparseIntArray.put(i3, ljbVar.d(i3));
+        }
+        this.e = ljbVar.e;
+        this.f = ljbVar.h;
+        this.g = ljbVar.r;
+        this.h = ljbVar.s;
+        this.i = ljbVar.w;
+        this.j = ljbVar.x;
+        this.k = ljbVar.y;
+        this.l = ljbVar.n;
+        this.m = ljbVar.H;
+        this.w = ljbVar.M;
+        this.x = ljbVar.N;
+        this.n = ljbVar.I;
+        this.o = ljbVar.J;
+        this.p = ljbVar.K;
+        this.q = ljbVar.O;
+        this.r = ljbVar.P;
+        this.s = ljbVar.Q;
+        this.t = ljbVar.R;
+        this.u = ljbVar.S;
+        this.v = ljbVar.T;
+        ljbVar.E();
+        vh6 vh6Var = this.c;
+        int K0 = vh6Var.K0();
+        int M0 = vh6Var.M0();
+        while (true) {
+            if (K0 > M0) {
+                i = 0;
+                j = -1;
+                break;
+            } else {
+                if (ljbVar.c(K0) != -1 && (m = vh6Var.m(K0)) != null) {
+                    j = ljbVar.c(K0);
+                    i = m.getTop();
+                    break;
+                }
+                K0++;
             }
-            if (i46.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) != 0) {
-                this.d = i2 + 2;
-                return true;
-            }
-            int i3 = i2 + 1;
-            this.d = i3;
-            ujb[] ujbVarArr2 = this.a;
+        }
+        oae.b(this, true).c(ljbVar);
+        if (j != -1) {
             while (true) {
-                if (ujbVarArr2 != null) {
-                    for (ujb ujbVar : ujbVarArr2) {
-                        if (ujbVar != null) {
-                            AtomicReference atomicReference = ujbVar.a;
-                            while (true) {
-                                Object obj3 = atomicReference.get();
-                                if (obj3 != null && obj3 != (dy2Var = npf.b)) {
-                                    dy2 dy2Var2 = npf.a;
-                                    if (obj3 != dy2Var2) {
-                                        while (!atomicReference.compareAndSet(obj3, dy2Var2)) {
-                                            if (atomicReference.get() != obj3) {
-                                                break;
-                                            }
-                                        }
-                                        ((td1) obj3).resumeWith(rde.a);
-                                        break;
-                                    }
-                                    while (!atomicReference.compareAndSet(obj3, dy2Var)) {
-                                        if (atomicReference.get() != obj3) {
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                if (i2 >= ljbVar.g0) {
+                    i2 = -1;
+                    break;
+                } else if (ljbVar.c(i2) == j) {
+                    break;
+                } else {
+                    i2++;
                 }
-                synchronized (this) {
-                    i = this.d;
-                    if (i == i3) {
-                        this.d = i3 + 1;
-                        return true;
-                    }
-                    ujbVarArr = this.a;
-                }
-                ujbVarArr2 = ujbVarArr;
-                i3 = i;
+            }
+            if (i2 > 0) {
+                vh6Var.g1(i2, i);
             }
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x00cd, code lost:
-    
-        if (r13.equals(r15) == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x012c, code lost:
-    
-        if (r9 == r1) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00b0, code lost:
-    
-        if (r15 != r1) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00b2 A[Catch: all -> 0x0135, TRY_ENTER, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00f8 A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x012f A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r2v0, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v1, types: [ujb] */
-    /* JADX WARN: Type inference failed for: r2v11 */
-    /* JADX WARN: Type inference failed for: r2v13 */
-    /* JADX WARN: Type inference failed for: r2v14 */
-    /* JADX WARN: Type inference failed for: r2v15, types: [ujb] */
-    /* JADX WARN: Type inference failed for: r2v16, types: [ujb] */
-    /* JADX WARN: Type inference failed for: r2v17, types: [ujb] */
-    /* JADX WARN: Type inference failed for: r2v19, types: [ujb] */
-    /* JADX WARN: Type inference failed for: r2v20 */
-    /* JADX WARN: Type inference failed for: r2v21 */
-    /* JADX WARN: Type inference failed for: r2v22 */
-    /* JADX WARN: Type inference failed for: r2v23 */
-    /* JADX WARN: Type inference failed for: r8v3, types: [tjb] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x00f6 -> B:14:0x00b0). Please report as a decompilation issue!!! */
-    @Override // cv4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object f(dv4 dv4Var, p13 p13Var) {
-        sjb sjbVar;
-        ?? r2;
-        ujb ujbVar;
-        AtomicReference atomicReference;
-        tjb tjbVar;
-        dv4 dv4Var2;
-        z76 z76Var;
-        Object obj;
-        Object andSet;
-        try {
-            if (p13Var instanceof sjb) {
-                sjbVar = (sjb) p13Var;
-                int i = sjbVar.n;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    sjbVar.n = i - TLObject.FLAG_31;
-                    Object obj2 = sjbVar.f;
-                    l23 l23Var = l23.a;
-                    r2 = sjbVar.n;
-                    if (r2 != 0) {
-                        q5h.b(obj2);
-                        synchronized (this) {
-                            ujb[] ujbVarArr = this.a;
-                            if (ujbVarArr == null) {
-                                ujbVarArr = new ujb[2];
-                                this.a = ujbVarArr;
-                            } else if (this.b >= ujbVarArr.length) {
-                                Object[] copyOf = Arrays.copyOf(ujbVarArr, ujbVarArr.length << 1);
-                                this.a = (ujb[]) copyOf;
-                                ujbVarArr = (ujb[]) copyOf;
-                            }
-                            int i2 = this.c;
-                            do {
-                                ujbVar = ujbVarArr[i2];
-                                if (ujbVar == null) {
-                                    ujbVar = new ujb();
-                                    ujbVarArr[i2] = ujbVar;
-                                }
-                                i2++;
-                                if (i2 >= ujbVarArr.length) {
-                                    i2 = 0;
-                                }
-                                atomicReference = ujbVar.a;
-                            } while (atomicReference.get() != null);
-                            atomicReference.set(npf.a);
-                            this.c = i2;
-                            this.b++;
-                        }
-                        r2 = ujbVar;
-                    } else if (r2 == 1) {
-                        r2 = sjbVar.c;
-                        dv4Var = sjbVar.b;
-                        this = sjbVar.a;
-                        try {
-                            q5h.b(obj2);
-                            r2 = r2;
-                        } catch (Throwable th) {
-                            ?? r8 = this;
-                            th = th;
-                            r8.a(r2);
-                            throw th;
-                        }
-                    } else if (r2 == 2) {
-                        obj = sjbVar.e;
-                        z76Var = sjbVar.d;
-                        ujb ujbVar2 = sjbVar.c;
-                        dv4Var2 = sjbVar.b;
-                        tjbVar = sjbVar.a;
-                        q5h.b(obj2);
-                        r2 = ujbVar2;
-                        AtomicReference atomicReference2 = r2.a;
-                        dy2 dy2Var = npf.a;
-                        andSet = atomicReference2.getAndSet(dy2Var);
-                        andSet.getClass();
-                        if (andSet != npf.b) {
-                        }
-                        if (tjbVar != null) {
-                        }
-                    } else {
-                        if (r2 != 3) {
-                            dld.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        obj = sjbVar.e;
-                        z76Var = sjbVar.d;
-                        r2 = sjbVar.c;
-                        dv4Var2 = sjbVar.b;
-                        tjbVar = sjbVar.a;
-                        q5h.b(obj2);
-                        if (tjbVar != null) {
-                            Object objectVolatile = cz.a.getObjectVolatile(tjbVar, e);
-                            if (z76Var != null && !z76Var.isActive()) {
-                                throw z76Var.getCancellationException();
-                            }
-                            if (obj != null) {
-                                r2 = r2;
-                            }
-                            Object obj3 = objectVolatile == wnf.a ? null : objectVolatile;
-                            sjbVar.a = tjbVar;
-                            sjbVar.b = dv4Var2;
-                            sjbVar.c = r2;
-                            sjbVar.d = z76Var;
-                            sjbVar.e = objectVolatile;
-                            sjbVar.n = 2;
-                            if (dv4Var2.c(obj3, sjbVar) != l23Var) {
-                                obj = objectVolatile;
-                                r2 = r2;
-                                AtomicReference atomicReference22 = r2.a;
-                                dy2 dy2Var2 = npf.a;
-                                andSet = atomicReference22.getAndSet(dy2Var2);
-                                andSet.getClass();
-                                if (andSet != npf.b) {
-                                    sjbVar.a = tjbVar;
-                                    sjbVar.b = dv4Var2;
-                                    sjbVar.c = r2;
-                                    sjbVar.d = z76Var;
-                                    sjbVar.e = obj;
-                                    sjbVar.n = 3;
-                                    rde rdeVar = rde.a;
-                                    td1 td1Var = new td1(1, uxg.a(sjbVar));
-                                    td1Var.s();
-                                    AtomicReference atomicReference3 = r2.a;
-                                    while (true) {
-                                        if (atomicReference3.compareAndSet(dy2Var2, td1Var)) {
-                                            break;
-                                        }
-                                        if (atomicReference3.get() != dy2Var2) {
-                                            td1Var.resumeWith(rdeVar);
-                                            break;
-                                        }
-                                    }
-                                    Object q = td1Var.q();
-                                    if (q == l23.a) {
-                                    }
-                                }
-                                if (tjbVar != null) {
-                                    throw new ClassCastException();
-                                }
-                            }
-                            return l23Var;
-                        }
-                    }
-                    tjbVar = this;
-                    dv4Var2 = dv4Var;
-                    z76Var = (z76) sjbVar.getContext().get(ju7.b);
-                    obj = null;
-                    if (tjbVar != null) {
-                    }
-                }
-            }
-            if (r2 != 0) {
-            }
-            tjbVar = this;
-            dv4Var2 = dv4Var;
-            z76Var = (z76) sjbVar.getContext().get(ju7.b);
-            obj = null;
-            if (tjbVar != null) {
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        sjbVar = new sjb(this, p13Var);
-        Object obj22 = sjbVar.f;
-        l23 l23Var2 = l23.a;
-        r2 = sjbVar.n;
-    }
-
-    @Override // x15
-    public final cv4 n(int i, s31 s31Var) {
-        return ((((i < 0 || i >= 2) && i != -2) || s31Var != s31.b) && !((i == 0 || i == -3) && s31Var == s31.a)) ? new il1(this, p94.a, i, s31Var, (byte) 1) : this;
     }
 }

@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xg implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class xg implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((qhe) obj3).a(Integer.valueOf(((vj) obj).getValue() + (((tj) obj2).getValue() * 60)));
+                ((ege) obj3).a(Integer.valueOf(((vj) obj).getValue() + (((tj) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -80,26 +80,26 @@ public final /* synthetic */ class xg implements DialogInterface.OnDismissListen
                 break;
             case 5:
                 float f = ChatActivityEnterView.s9;
-                ((qd) obj2).Q.remove((z12) obj);
+                ((qd) obj2).Q.remove((y12) obj);
                 ((ChatActivityEnterView) obj3).P0 = null;
                 break;
             case 6:
-                wu6 wu6Var = (wu6) obj3;
+                uu6 uu6Var = (uu6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (wu6Var.i0 == ((df) obj2)) {
-                    wu6Var.i0 = null;
+                if (uu6Var.i0 == ((df) obj2)) {
+                    uu6Var.i0 = null;
                 }
-                if (!zArr2[0] && wu6Var.o()) {
-                    wu6Var.t(false);
+                if (!zArr2[0] && uu6Var.o()) {
+                    uu6Var.t(false);
                     break;
                 }
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                qhe qheVar = (qhe) obj;
+                ege egeVar = (ege) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    qheVar.a("USER_DECLINED");
+                    egeVar.a("USER_DECLINED");
                     break;
                 }
                 break;

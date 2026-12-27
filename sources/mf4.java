@@ -1,21 +1,25 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface mf4 {
-    mf4 a();
+public interface mf4 extends vb3 {
+    void b(int i, int i2, byte[] bArr);
 
-    int b(nf4 nf4Var, q41 q41Var);
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    boolean c(nf4 nf4Var);
+    boolean e(byte[] bArr, int i, int i2, boolean z);
 
-    void d(long j, long j2);
+    long getLength();
 
-    List e();
+    long getPosition();
 
-    void f(of4 of4Var);
+    long h();
 
-    void release();
+    void m(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
+
+    void s();
+
+    void u(int i);
 }

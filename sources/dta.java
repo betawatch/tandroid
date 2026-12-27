@@ -1,32 +1,34 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
+public final class dta extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ dta(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    static {
+        yae.h(new dta());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.x0(z);
-                break;
-            default:
-                sessionsActivity.x0(z);
-                break;
-        }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ((eta) view).set(zaeVar.A);
+    }
+
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.A == zaeVar2.A;
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new eta(context, bqdVar);
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d;
     }
 }

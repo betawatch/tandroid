@@ -1,43 +1,38 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lef extends lq9 {
-    public final Context a;
-    public final /* synthetic */ wb5 b;
+public abstract class lef {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lef(wb5 wb5Var, Context context) {
-        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = wb5Var;
-        this.a = context.getApplicationContext();
+    static {
+        lef.class.getClassLoader();
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        int i2 = xb5.a;
-        wb5 wb5Var = this.b;
-        Context context = this.a;
-        int c = wb5Var.c(context, i2);
-        int i3 = rc5.e;
-        if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = wb5Var.a(c, context, "n");
-            wb5Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(uwb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
+    }
+
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
     }
 }

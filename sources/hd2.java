@@ -1,71 +1,44 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hd2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qd2 b;
+public final class hd2 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ pd2 b;
 
-    public /* synthetic */ hd2(qd2 qd2Var, byte b) {
-        this.a = b;
-        this.b = qd2Var;
+    public hd2(pd2 pd2Var, Context context) {
+        this.b = pd2Var;
+        this.a = context;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qd2 qd2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(qd2Var.getParentActivity());
-                String M0 = qo6.M0(R.string.AppName, null);
+    @Override // d6
+    public final void b(int i) {
+        pd2 pd2Var = this.b;
+        if (i == -1) {
+            pd2Var.finishFragment();
+            return;
+        }
+        if (i == 1) {
+            r3b r3bVar = pd2Var.r;
+            if (r3bVar == null || !r3bVar.y.f) {
+                String K = xg2.K(pd2Var.b0, false);
+                if (!pd2Var.Z || TextUtils.isEmpty(K)) {
+                    pd2Var.n0();
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pd2Var.getResourceProvider(), this.a);
+                String M0 = oo6.M0(pd2Var.e0 ? 2131748341 : 2131748339, null);
                 df dfVar = alertDialog$Builder.a;
                 dfVar.V = M0;
-                byte b2 = 2;
-                if (qd2Var.e0) {
-                    dfVar.X = an.X2(qo6.a0("RevokeLinkAlertChannel", null, 2131745582, qd2Var.getMessagesController().S2 + "/" + yg2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    dfVar.X = an.X2(qo6.a0("RevokeLinkAlert", null, 2131745583, qd2Var.getMessagesController().S2 + "/" + yg2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                alertDialog$Builder.j(qo6.M0(2131745585, null), new eb2(qd2Var, currentChannel, b2));
-                qd2Var.showDialog(dfVar);
-                break;
-            case 1:
-                if (!qd2Var.Z) {
-                    qd2Var.Z = true;
-                    qd2Var.q0();
-                    break;
-                }
-                break;
-            case 2:
-                if (qd2Var.Z) {
-                    if (!qd2Var.g0) {
-                        qd2Var.o0();
-                        break;
-                    } else {
-                        qd2Var.Z = false;
-                        qd2Var.q0();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                jx6 jx6Var = new jx6(qd2Var.d0, 0, 0L);
-                jx6Var.u0(qd2Var.c0, qd2Var.p0);
-                qd2Var.presentFragment(jx6Var);
-                break;
-            default:
-                boolean z = !qd2Var.f0;
-                qd2Var.f0 = z;
-                ((lod) view).setChecked(z);
-                break;
+                dfVar.X = an.X2(oo6.a0(null, null, pd2Var.e0 ? 2131748342 : 2131748340, cz6.p(pd2Var.getMessagesController().S2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(oo6.M0(2131751694, null), new te1(this, (byte) 24));
+                alertDialog$Builder.g(oo6.M0(2131752532, null), null);
+                pd2Var.showDialog(dfVar);
+            }
         }
     }
 }

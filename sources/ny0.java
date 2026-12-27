@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ny0 implements l52, g45, ve {
+public final /* synthetic */ class ny0 implements k52, f45, ve {
     public final /* synthetic */ nz0 a;
 
     public /* synthetic */ ny0(nz0 nz0Var) {
         this.a = nz0Var;
     }
 
-    @Override // l52
+    @Override // k52
     public final void e(boolean z) {
         nz0 nz0Var = this.a;
         if (nz0Var.i0 && z) {
@@ -18,7 +18,7 @@ public final /* synthetic */ class ny0 implements l52, g45, ve {
         nz0Var.m(true);
     }
 
-    @Override // g45
+    @Override // f45
     public final Object k(Object obj) {
         return Boolean.valueOf(this.a.f.getKeyboardHeight() >= an.M(20.0f));
     }

@@ -1,26 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class xob extends TL_stories.StoryItem {
-    public final zob a;
+public final /* synthetic */ class xob implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zob b;
+    public final /* synthetic */ TL_stories.PeerStories c;
 
-    public xob(zob zobVar, long j, q1c q1cVar) {
-        this.a = zobVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = q1cVar.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = q1cVar.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = q1cVar.date;
+    public /* synthetic */ xob(zob zobVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = zobVar;
+        this.c = peerStories;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        zob zobVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    zobVar.l(cm3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                break;
+            default:
+                zobVar.g(cm3.n(peerStories.peer), peerStories);
+                break;
         }
     }
 }

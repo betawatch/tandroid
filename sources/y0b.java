@@ -1,60 +1,33 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class y0b extends st8 {
-    public final /* synthetic */ z0b a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class y0b {
+    public static final pu2 b;
+    public final Context a;
 
-    public y0b(z0b z0bVar) {
-        this.a = z0bVar;
+    static {
+        ou2 b2 = pu2.b(y0b.class);
+        b2.a(wk3.b(nt7.class));
+        b2.a(wk3.b(Context.class));
+        b2.f = new b6f((byte) 5);
+        b = b2.b();
     }
 
-    @Override // st8, yt8
-    public final boolean K() {
-        return true;
+    public y0b(Context context) {
+        this.a = context;
     }
 
-    @Override // st8, yt8
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        wf2 wf2Var;
-        vh7 messageObject;
-        b1b b1bVar = this.a.c;
-        bza bzaVar = b1bVar.r;
-        if (bzaVar != null) {
-            int childCount = bzaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = b1bVar.r.getChildAt(i2);
-                if (!(childAt instanceof wf2) || vh7Var == null || (messageObject = (wf2Var = (wf2) childAt).getMessageObject()) == null || messageObject.i1() != vh7Var.i1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? wf2Var.Z1(i) : wf2Var.Z1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    zt8 zt8Var = new zt8();
-                    zt8Var.b = iArr[0];
-                    zt8Var.c = childAt.getPaddingTop() + iArr[1];
-                    zt8Var.d = b1bVar.r;
-                    zt8Var.m = null;
-                    zt8Var.a = imageReceiver;
-                    if (z) {
-                        zt8Var.e = imageReceiver.o();
-                    }
-                    zt8Var.h = imageReceiver.y();
-                    zt8Var.j = 0;
-                    zt8Var.i = 0;
-                    return zt8Var;
-                }
-            }
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
         }
-        return null;
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

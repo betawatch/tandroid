@@ -1,35 +1,19 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mv3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final /* synthetic */ i13 a;
+public final class mv3 implements Runnable {
+    public final boolean a;
+    public final az5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mv3(i13 i13Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = i13Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public mv3(int i, az5 az5Var) {
+        this.a = i;
+        this.b = az5Var;
     }
 
-    @Override // java.util.concurrent.ThreadPoolExecutor
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                mk4.g(e, true);
-            }
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.d(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.b.run();
     }
 }

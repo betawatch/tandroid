@@ -1,67 +1,88 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import java.util.AbstractList;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp8 implements ve, bl, eo9, m8 {
+public final /* synthetic */ class tp8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bq8 b;
+    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ zs8 c;
 
-    public /* synthetic */ tp8(bq8 bq8Var, byte b) {
+    public /* synthetic */ tp8(PhotoViewer photoViewer, zs8 zs8Var, byte b) {
         this.a = b;
-        this.b = bq8Var;
+        this.b = photoViewer;
+        this.c = zs8Var;
     }
 
-    @Override // bl
-    public final void D(int i, int i2, boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVar;
+        AbstractList abstractList;
+        AbstractList abstractList2;
         byte b = this.a;
-        bq8 bq8Var = this.b;
+        zs8 zs8Var = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.l0.setImageBitmap(null);
+                if (zs8Var != null && !an.S1() && (jyaVar = zs8Var.m) != null) {
+                    jyaVar.setImageBitmap(null);
+                }
+                try {
+                    if (photoViewer.k0.getParent() != null) {
+                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
+                        photoViewer.b1();
+                        break;
+                    }
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
+                }
+                break;
             case 1:
-                bq8Var.r0(i, z);
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                photoViewer.i0.setLayerType(0, null);
+                photoViewer.p4 = (byte) 0;
+                photoViewer.I0();
+                photoViewer.d1(zs8Var);
+                MediaController.x().D0();
+                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof c35)) {
+                    for (Object obj : abstractList) {
+                        if (obj instanceof f17) {
+                            ((f17) obj).g();
+                        }
+                    }
+                    break;
+                }
                 break;
             default:
-                bq8Var.r0(i, z);
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                us8 us8Var = photoViewer.i0;
+                if (us8Var != null) {
+                    us8Var.setLayerType(0, null);
+                    photoViewer.p4 = (byte) 0;
+                    photoViewer.d1(zs8Var);
+                    photoViewer.i0.setScaleX(1.0f);
+                    photoViewer.i0.setScaleY(1.0f);
+                    MediaController.x().D0();
+                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof c35)) {
+                        for (Object obj2 : abstractList2) {
+                            if (obj2 instanceof f17) {
+                                ((f17) obj2).g();
+                            }
+                        }
+                        break;
+                    }
+                }
                 break;
-        }
-    }
-
-    @Override // eo9
-    public final boolean e(int i, View view) {
-        bq8 bq8Var = this.b;
-        if (bq8Var.c0) {
-            bq8Var.n0(view, bq8Var.N.e.get(i));
-            return true;
-        }
-        if (!(view instanceof uo8)) {
-            return false;
-        }
-        tp9 tp9Var = bq8Var.Z;
-        boolean z = !((uo8) view).d();
-        bq8Var.b0 = z;
-        tp9Var.d(i, view, z);
-        return false;
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        bq8 bq8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (bq8Var = this.b).q0) != null && o8Var.isShowing()) {
-            bq8Var.q0.d(true);
-        }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        bq8 bq8Var = this.b;
-        aq8 aq8Var = bq8Var.x0;
-        if (aq8Var != null) {
-            aq8Var.a();
-        } else {
-            bq8Var.k0();
         }
     }
 }

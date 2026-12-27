@@ -1,18 +1,15 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public interface q6f {
+    void b(boolean z);
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class q6f {
-    public final /* synthetic */ r6f a;
+    void d();
 
-    public q6f(r6f r6fVar) {
-        this.a = r6fVar;
-    }
+    void h();
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        an.h3(new f4f(this, str, (byte) 9));
-    }
+    void k();
+
+    void setCursor(String str);
 }

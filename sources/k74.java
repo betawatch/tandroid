@@ -1,38 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class k74 extends FrameLayout {
-    public final /* synthetic */ j94 a;
+public final class k74 extends ph5 {
+    public final /* synthetic */ i94 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k74(j94 j94Var, Context context) {
-        super(context);
-        this.a = j94Var;
+    public k74(i94 i94Var) {
+        super(8);
+        this.Q = i94Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        j94 j94Var = this.a;
-        p74 p74Var = j94Var.M;
-        l64 l64Var = j94Var.c0;
-        w74 w74Var = j94Var.T;
-        if (view != w74Var && view != l64Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // bo9
+    public final void u0(RecyclerView recyclerView, no9 no9Var, int i) {
+        try {
+            z24 z24Var = new z24((byte) 2, recyclerView.getContext(), this);
+            z24Var.a = i;
+            v0(z24Var);
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
-        canvas.save();
-        float y = p74Var.getY() + p74Var.getMeasuredHeight() + 1.0f;
-        if (view == w74Var && l64Var != null) {
-            y = Math.max(y, l64Var.getY() + l64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (an.M(16.0f) * j94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

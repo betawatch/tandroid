@@ -1,43 +1,38 @@
 // default package
 
-import java.io.IOException;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public class we8 extends IOException {
-    public final boolean a;
-    public final byte b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class we8 extends ve8 {
+    public final /* synthetic */ xe8 n0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public we8(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public we8(xe8 xe8Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = xe8Var;
     }
 
-    public static we8 a(String str, Exception exc) {
-        return new we8(str, exc, true, 1);
+    @Override // ve8
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
+        }
+        ux3 ux3Var = launchActivity.B0;
+        ux3Var.setScaleX(an.V1(1.0f, 1.25f, f));
+        ux3Var.setScaleY(an.V1(1.0f, 1.25f, f));
     }
 
-    public static we8 b(String str, Exception exc) {
-        return new we8(str, exc, true, 4);
-    }
-
-    public static we8 c(String str) {
-        return new we8(str, null, true, 8);
-    }
-
-    public static we8 d(String str) {
-        return new we8(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return ayb.j(sb, this.b, "}");
+    @Override // ve8
+    public final void j() {
+        super/*android.app.Dialog*/.dismiss();
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
+        }
+        ux3 ux3Var = launchActivity.B0;
+        ux3Var.setScaleX(1.0f);
+        ux3Var.setScaleY(1.0f);
     }
 }

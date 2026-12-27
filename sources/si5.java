@@ -1,38 +1,20 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class si5 extends zo9 {
-    public final /* synthetic */ pl5 a;
+public final class si5 extends xq {
+    public final /* synthetic */ nl5 c;
 
-    public si5(pl5 pl5Var) {
-        this.a = pl5Var;
+    public si5(nl5 nl5Var) {
+        this.c = nl5Var;
     }
 
-    @Override // zo9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
-        int U = RecyclerView.U(view);
-        if (U >= 0) {
-            rect.setEmpty();
-            kl5 kl5Var = this.a.H1;
-            int i = kl5Var.K;
-            if (U < i || U >= kl5Var.L) {
-                return;
-            }
-            int i2 = U - i;
-            int i3 = pl5.t5 ? 6 : 2;
-            int i4 = i2 % i3;
-            if (i4 == 0) {
-                rect.right = an.M(2.0f);
-            } else if (i4 == i3 - 1) {
-                rect.left = an.M(2.0f);
-            } else {
-                rect.left = an.M(1.0f);
-            }
+    @Override // xq
+    public final int i(int i) {
+        int size = this.c.f4.e.size();
+        if (size <= 1 || size == 2) {
+            return 6;
         }
+        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ip0 extends View {
     public final hp a;
@@ -23,7 +23,7 @@ public final class ip0 extends View {
         this.b = 1.0f;
         hp hpVar = new hp(false, false, true);
         this.a = hpVar;
-        hpVar.n(0.3f, 250L, d93.h);
+        hpVar.n(0.3f, 250L, c93.h);
         hpVar.setCallback(this);
         hpVar.w(an.M(11.5f));
         hpVar.x(an.o());

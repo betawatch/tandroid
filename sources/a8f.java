@@ -1,37 +1,44 @@
 // default package
 
-import org.telegram.utils.twidget.z;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a8f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b8f b;
-
-    public /* synthetic */ a8f(b8f b8fVar, byte b) {
-        this.a = b;
-        this.b = b8fVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public class a8f extends z7f {
+    public a8f(h8f h8fVar, WindowInsets windowInsets) {
+        super(h8fVar, windowInsets);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b8f b8fVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = b8fVar.e;
-                if (zVar != null) {
-                    zVar.f(b8fVar.w);
-                    break;
-                }
-                break;
-            default:
-                z zVar2 = b8fVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(b8fVar.w);
-                    break;
-                }
-                break;
+    @Override // e8f
+    public h8f a() {
+        return h8f.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override // e8f
+    public rv3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
+        return new rv3(displayCutout);
+    }
+
+    @Override // y7f, e8f
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof a8f)) {
+            return false;
+        }
+        a8f a8fVar = (a8f) obj;
+        return Objects.equals(this.c, a8fVar.c) && Objects.equals(this.g, a8fVar.g) && y7f.B(this.h, a8fVar.h);
+    }
+
+    @Override // e8f
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

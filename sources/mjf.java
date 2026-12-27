@@ -1,37 +1,17 @@
 // default package
 
-import java.util.Map;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mjf extends n3 {
+public final class mjf extends n3 implements Serializable {
     public final Object b;
-    public int c;
-    public final /* synthetic */ wt2 d;
+    public final m3 c;
 
-    public mjf(wt2 wt2Var, int i) {
+    public mjf(Object obj, m3 m3Var) {
         super((byte) 2, false);
-        this.d = wt2Var;
-        Object[] objArr = wt2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        wt2 wt2Var = this.d;
-        if (i != -1 && i < wt2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = wt2Var.d;
-            objArr.getClass();
-            if (eeh.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = wt2.w;
-        this.c = wt2Var.s(obj);
+        this.b = obj;
+        this.c = m3Var;
     }
 
     @Override // java.util.Map.Entry
@@ -41,39 +21,11 @@ public final class mjf extends n3 {
 
     @Override // java.util.Map.Entry
     public final Object getValue() {
-        wt2 wt2Var = this.d;
-        Map m = wt2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = wt2Var.e;
-        objArr.getClass();
-        return objArr[i];
+        return this.c;
     }
 
     @Override // n3, java.util.Map.Entry
     public final Object setValue(Object obj) {
-        wt2 wt2Var = this.d;
-        Map m = wt2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            wt2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = wt2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,384 +1,177 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vn5 {
-    public final qj9 a = new qj9(R.raw.voice_mini, an.M(24.0f), an.M(24.0f), true, null);
-    public final qj9 b = new qj9(R.raw.hand_2, an.M(15.0f), an.M(15.0f), true, null);
-    public tj9 c;
-    public boolean d;
-    public boolean e;
+public abstract class vn5 extends FrameLayout implements ypd {
+    public j4b a;
+    public j4b b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
     public boolean f;
-    public un5 g;
-    public TLRPC.GroupCallParticipant h;
-    public final tn5 i;
-    public final tn5 j;
-    public boolean k;
-    public final tn5 l;
-    public final tn5 m;
+    public int h;
+    public byte n;
+    public Paint r;
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [tn5] */
-    /* JADX WARN: Type inference failed for: r0v1, types: [tn5] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [tn5] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [tn5] */
-    public vn5() {
-        final byte b = 0;
-        this.i = new Runnable(this) { // from class: tn5
-            public final /* synthetic */ vn5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                int i = 0;
-                vn5 vn5Var = this.b;
-                switch (b2) {
-                    case 0:
-                        vn5Var.b.O(0, null);
-                        qj9 qj9Var = vn5Var.a;
-                        qj9Var.O(0, null);
-                        tj9 tj9Var = vn5Var.c;
-                        if (tj9Var != null) {
-                            tj9Var.setAnimation(qj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        qj9 qj9Var2 = vn5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = e38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        qj9Var2.L(i2);
-                        qj9Var2.O(i2 - 1, vn5Var.i);
-                        qj9Var2.I(i);
-                        tj9 tj9Var2 = vn5Var.c;
-                        if (tj9Var2 != null) {
-                            tj9Var2.setAnimation(qj9Var2);
-                            vn5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        vn5Var.e = false;
-                        un5 un5Var = vn5Var.g;
-                        if (un5Var != null) {
-                            un5Var.a();
-                        }
-                        vn5Var.d = false;
-                        break;
-                    default:
-                        vn5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.j = new Runnable(this) { // from class: tn5
-            public final /* synthetic */ vn5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                int i = 0;
-                vn5 vn5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        vn5Var.b.O(0, null);
-                        qj9 qj9Var = vn5Var.a;
-                        qj9Var.O(0, null);
-                        tj9 tj9Var = vn5Var.c;
-                        if (tj9Var != null) {
-                            tj9Var.setAnimation(qj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        qj9 qj9Var2 = vn5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = e38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        qj9Var2.L(i2);
-                        qj9Var2.O(i2 - 1, vn5Var.i);
-                        qj9Var2.I(i);
-                        tj9 tj9Var2 = vn5Var.c;
-                        if (tj9Var2 != null) {
-                            tj9Var2.setAnimation(qj9Var2);
-                            vn5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        vn5Var.e = false;
-                        un5 un5Var = vn5Var.g;
-                        if (un5Var != null) {
-                            un5Var.a();
-                        }
-                        vn5Var.d = false;
-                        break;
-                    default:
-                        vn5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.l = new Runnable(this) { // from class: tn5
-            public final /* synthetic */ vn5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                int i = 0;
-                vn5 vn5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        vn5Var.b.O(0, null);
-                        qj9 qj9Var = vn5Var.a;
-                        qj9Var.O(0, null);
-                        tj9 tj9Var = vn5Var.c;
-                        if (tj9Var != null) {
-                            tj9Var.setAnimation(qj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        qj9 qj9Var2 = vn5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = e38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        qj9Var2.L(i2);
-                        qj9Var2.O(i2 - 1, vn5Var.i);
-                        qj9Var2.I(i);
-                        tj9 tj9Var2 = vn5Var.c;
-                        if (tj9Var2 != null) {
-                            tj9Var2.setAnimation(qj9Var2);
-                            vn5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        vn5Var.e = false;
-                        un5 un5Var = vn5Var.g;
-                        if (un5Var != null) {
-                            un5Var.a();
-                        }
-                        vn5Var.d = false;
-                        break;
-                    default:
-                        vn5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b4 = 3;
-        this.m = new Runnable(this) { // from class: tn5
-            public final /* synthetic */ vn5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b4;
-                int i = 0;
-                vn5 vn5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        vn5Var.b.O(0, null);
-                        qj9 qj9Var = vn5Var.a;
-                        qj9Var.O(0, null);
-                        tj9 tj9Var = vn5Var.c;
-                        if (tj9Var != null) {
-                            tj9Var.setAnimation(qj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        qj9 qj9Var2 = vn5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = e38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        qj9Var2.L(i2);
-                        qj9Var2.O(i2 - 1, vn5Var.i);
-                        qj9Var2.I(i);
-                        tj9 tj9Var2 = vn5Var.c;
-                        if (tj9Var2 != null) {
-                            tj9Var2.setAnimation(qj9Var2);
-                            vn5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        vn5Var.e = false;
-                        un5 un5Var = vn5Var.g;
-                        if (un5Var != null) {
-                            un5Var.a();
-                        }
-                        vn5Var.d = false;
-                        break;
-                    default:
-                        vn5Var.c(true);
-                        break;
-                }
-            }
-        };
+    public final void a(int i, int i2) {
+        j4b j4bVar = this.a;
+        hrd.q(j4bVar);
+        ImageView imageView = this.c;
+        hrd.q(imageView);
+        j4bVar.setTextColor(i2);
+        j4bVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
     }
 
-    public final void a(double d) {
-        if (d > 1.5d) {
-            boolean z = this.d;
-            tn5 tn5Var = this.l;
-            if (z) {
-                an.r(tn5Var);
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        j4b j4bVar = this.b;
+        j4bVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        j4bVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, an.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
+    }
+
+    public j4b getTextView() {
+        return this.a;
+    }
+
+    public ImageView getValueImageView() {
+        return this.d;
+    }
+
+    public j4b getValueTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        ImageView imageView = this.c;
+        if (this.f) {
+            if (oo6.a0) {
+                M = 0.0f;
+            } else {
+                M = an.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
             }
-            if (!this.e) {
-                this.e = true;
-                un5 un5Var = this.g;
-                if (un5Var != null) {
-                    un5Var.a();
-                }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (oo6.a0) {
+                i = an.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+            } else {
+                i = 0;
             }
-            an.i3(tn5Var, 500L);
-            this.d = true;
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
     }
 
-    public final void b() {
-        this.g = null;
-        this.e = false;
-        an.r(this.l);
-        an.r(this.j);
-        an.r(this.m);
-        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void c(boolean z) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        qj9 qj9Var;
-        int i;
-        boolean L;
-        if (this.c == null || (groupCallParticipant = this.h) == null || (qj9Var = this.a) == null) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        if (TextUtils.isEmpty(text)) {
             return;
         }
-        boolean z2 = groupCallParticipant.muted_by_you && !groupCallParticipant.self;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
-        boolean z3 = elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500 ? groupCallParticipant2.hasVoiceDelayed : groupCallParticipant2.hasVoice;
-        boolean z4 = !groupCallParticipant2.self ? (!groupCallParticipant2.muted || (this.e && z3)) && !z2 : VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3);
-        TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
-        boolean z5 = (((!groupCallParticipant3.muted || this.e) && !z2) || groupCallParticipant3.can_self_unmute || groupCallParticipant3.raise_hand_rating == 0) ? false : true;
-        if (z5) {
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            long j = this.h.lastRaiseHandDate;
-            long j2 = elapsedRealtime2 - j;
-            if (j != 0 && j2 <= 5000) {
-                an.i3(this.m, 5000 - j2);
-            }
-            L = qj9Var.L(136);
+        CharSequence text2 = this.b.getText();
+        if (TextUtils.isEmpty(text2)) {
+            accessibilityNodeInfo.setText(text);
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        byte b = this.n;
+        byte b2 = this.e;
+        j4b j4bVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i5 = i4 - i2;
+        int i6 = i3 - i;
+        j4b j4bVar2 = this.b;
+        int textHeight = (i5 - j4bVar2.getTextHeight()) / 2;
+        int M2 = oo6.a0 ? an.M(b2) : 0;
+        j4bVar2.layout(M2, textHeight, j4bVar2.getMeasuredWidth() + M2, j4bVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i5 - j4bVar.getTextHeight()) / 2;
+        if (oo6.a0) {
+            M = (getMeasuredWidth() - j4bVar.getMeasuredWidth()) - an.M(imageView2.getVisibility() == 0 ? this.h : b2);
         } else {
-            this.c.setAnimation(qj9Var);
-            qj9Var.O(0, null);
-            if (!z4) {
-                i = 69;
-            } else if (this.f) {
-                L = qj9Var.L(36);
-            } else {
-                i = 99;
-            }
-            L = qj9Var.L(i);
+            M = an.M(imageView2.getVisibility() == 0 ? this.h : b2);
         }
-        if (!z) {
-            qj9Var.J(qj9Var.f - 1, false, true);
-            this.c.invalidate();
-        } else if (L) {
-            if (z5) {
-                qj9Var.I(99);
-                qj9Var.L(136);
-            } else if (z4 && this.f && !z5) {
-                qj9Var.I(0);
-                qj9Var.L(36);
-            } else if (z4) {
-                qj9Var.I(69);
-                qj9Var.L(99);
-            } else {
-                qj9Var.I(36);
-                qj9Var.L(69);
-            }
-            this.c.d();
-            this.c.invalidate();
+        j4bVar.layout(M, textHeight2, j4bVar.getMeasuredWidth() + M, j4bVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M3 = an.M(5.0f);
+            int M4 = !oo6.a0 ? an.M(b) : (i6 - imageView2.getMeasuredWidth()) - an.M(b);
+            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
         }
-        this.c.setAnimation(qj9Var);
-        this.f = z5;
-        if (this.k != z2) {
-            this.k = z2;
-            un5 un5Var = this.g;
-            if (un5Var != null) {
-                un5Var.a();
-            }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
+            int M5 = oo6.a0 ? an.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - an.M(23.0f);
+            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = an.M(48.0f);
+        j4b j4bVar = this.b;
+        j4bVar.measure(g09.g(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - an.M(r2 + 71)) - j4bVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), TLObject.FLAG_30));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        setMeasuredDimension(size, an.M(50.0f) + (this.f ? 1 : 0));
+    }
+
+    public void setOffsetFromImage(int i) {
+        this.h = i;
+    }
+
+    public void setTextColor(int i) {
+        j4b j4bVar = this.a;
+        hrd.q(j4bVar);
+        j4bVar.setTextColor(i);
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        try {
+            this.r.setColor(fqd.v0(null, fqd.Pg, false));
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

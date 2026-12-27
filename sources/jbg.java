@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jbg implements t68 {
-    public static final jbg a = new jbg();
+public final class jbg extends sxg {
+    private static final jbg zzd;
+    private static volatile i6h zze;
+    private pzg zzc = z6h.d;
 
     static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
+        jbg jbgVar = new jbg();
+        zzd = jbgVar;
+        sxg.g(jbg.class, jbgVar);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Type inference failed for: r2v12, types: [i6h, java.lang.Object] */
+    @Override // sxg
+    public final Object d(int i) {
+        i6h i6hVar;
+        switch (scg.a[i - 1]) {
+            case 1:
+                return new jbg();
+            case 2:
+                return new gbg(zzd);
+            case 3:
+                return new x6h(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", bcg.class});
+            case 4:
+                return zzd;
+            case 5:
+                i6h i6hVar2 = zze;
+                if (i6hVar2 != null) {
+                    return i6hVar2;
+                }
+                synchronized (jbg.class) {
+                    i6h i6hVar3 = zze;
+                    i6hVar = i6hVar3;
+                    if (i6hVar3 == null) {
+                        ?? nxgVar = new nxg();
+                        zze = nxgVar;
+                        i6hVar = nxgVar;
+                    }
+                }
+                return i6hVar;
+            case 6:
+                return (byte) 1;
+            default:
+                j9f.a();
+            case 7:
+                return null;
         }
-        throw null;
     }
 }

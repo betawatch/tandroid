@@ -1,65 +1,45 @@
 // default package
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class haa implements Runnable {
+public final /* synthetic */ class haa implements Runnable {
     public final /* synthetic */ byte a;
-    public final Runnable b;
+    public final /* synthetic */ jaa b;
 
-    public /* synthetic */ haa(Runnable runnable, byte b) {
+    public /* synthetic */ haa(jaa jaaVar, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = jaaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        jaa jaaVar = this.b;
         switch (b) {
             case 0:
-                try {
-                    runnable.run();
-                    break;
-                } catch (Exception e) {
-                    l0h.b("Executor", "Background execution failure.", e);
-                    return;
-                }
+                jaaVar.o = false;
+                jaaVar.l = false;
+                break;
             case 1:
-                runnable.run();
+                jaaVar.o = false;
                 break;
             case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
+                jaaVar.k();
                 break;
             case 3:
-                Deque deque = (Deque) du7.b.get();
-                g4h.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
+                jaaVar.g(false);
+                break;
+            default:
+                if (!jaaVar.o) {
+                    jaaVar.o = true;
+                    ArrayList arrayList = new ArrayList(jaaVar.j);
+                    ms7 b0 = ms7.b0(jaaVar.a);
+                    b0.a.b(new dg9((Object) jaaVar, (Object) b0, (Object) arrayList, (byte) 18));
+                    break;
                 }
                 break;
-            default:
-                du7.b.set(new ArrayDeque());
-                runnable.run();
-                break;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
         }
     }
 }

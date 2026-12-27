@@ -1,43 +1,70 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jqb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qqb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class jqb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile tl4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public /* synthetic */ jqb(qqb qqbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = qqbVar;
-        this.c = f;
-        this.d = f2;
+    public jqb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        qqb qqbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qqbVar.setScrollY((int) an.V1(f2, 0.0f, floatValue));
-                pqb pqbVar = qqbVar.e0;
-                pqbVar.x = an.V1(f, 0.0f, floatValue);
-                pqbVar.invalidate();
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qqbVar.setScrollY((int) an.V1(f2, Math.min((qqbVar.getMeasuredHeight() - qqbVar.x0) - an.M(64.0f), qqbVar.u0.getBottom() - qqbVar.getMeasuredHeight()), floatValue2));
-                pqb pqbVar2 = qqbVar.e0;
-                pqbVar2.x = an.V1(f, 1.0f, floatValue2);
-                pqbVar2.invalidate();
-                break;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.e = true;
+        tl4 tl4Var = this.c;
+        if (tl4Var != null) {
+            try {
+                tl4Var.close();
+            } catch (Throwable unused) {
+            }
         }
+    }
+
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (j >= this.b) {
+            return -1;
+        }
+        if (i2 == 0) {
+            return 0;
+        }
+        if (this.c == null || j != this.d) {
+            tl4 tl4Var = this.c;
+            this.c = null;
+            if (tl4Var != null) {
+                tl4Var.close();
+            }
+            tl4 tl4Var2 = new tl4();
+            tl4Var2.open(new jc3(j, this.a));
+            this.c = tl4Var2;
+            this.d = j;
+        }
+        int read = this.c.read(bArr, i, i2);
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (read <= 0) {
+            return read == 0 ? 0 : -1;
+        }
+        this.d += read;
+        return read;
     }
 }

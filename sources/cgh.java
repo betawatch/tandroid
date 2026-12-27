@@ -1,56 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class cgh {
-    public static String a(v6g v6gVar) {
-        StringBuilder sb = new StringBuilder(v6gVar.h());
-        for (int i = 0; i < v6gVar.h(); i++) {
-            byte c = v6gVar.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class cgh extends zoh {
+    private static final cgh zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
+
+    static {
+        cgh cghVar = new cgh();
+        zzb = cghVar;
+        zoh.e(cgh.class, cghVar);
+    }
+
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return sb.toString();
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        if (i2 == 3) {
+            return new cgh();
+        }
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

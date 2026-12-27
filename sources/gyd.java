@@ -1,39 +1,39 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum gyd extends u0e {
+public enum gyd extends izd {
     public gyd() {
-        super("RcdataLessthanSign", 10);
+        super("CommentStartDash", 45);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.m('/')) {
-            eydVar.e();
-            eydVar.a(u0e.w);
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        iwd iwdVar = swdVar.n;
+        char d = hn1Var.d();
+        hyd hydVar = izd.n0;
+        if (d == 0) {
+            swdVar.m(this);
+            iwdVar.e.append((char) 65533);
+            swdVar.c = hydVar;
             return;
         }
-        if (in1Var.o() && eydVar.o != null) {
-            String str = "</" + eydVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (in1Var.p(lowerCase) <= -1 && in1Var.p(upperCase) <= -1) {
-                zxd d = eydVar.d(false);
-                String str2 = eydVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                eydVar.i = d;
-                eydVar.k();
-                in1Var.q();
-                eydVar.c = u0e.a;
-                return;
-            }
+        if (d == '-') {
+            swdVar.c = izd.m0;
+            return;
         }
-        eydVar.h("<");
-        eydVar.c = u0e.c;
+        dxd dxdVar = izd.a;
+        if (d == '>') {
+            swdVar.m(this);
+            swdVar.i();
+            swdVar.c = dxdVar;
+        } else if (d != 65535) {
+            iwdVar.e.append(d);
+            swdVar.c = hydVar;
+        } else {
+            swdVar.l(this);
+            swdVar.i();
+            swdVar.c = dxdVar;
+        }
     }
 }

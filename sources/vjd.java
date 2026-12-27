@@ -1,32 +1,49 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vjd implements h2b, zf4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zjd b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class vjd extends TLMethod {
-    public TL_account.TL_birthday birthday;
-    public TLRPC.InputUser id;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public /* synthetic */ vjd(zjd zjdVar, byte b) {
+        this.a = b;
+        this.b = zjdVar;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "users.suggestBirthday";
+    @Override // zf4
+    public final void P(int i, float f, float f2, ag4 ag4Var) {
+        byte b = this.a;
+        zjd zjdVar = this.b;
+        switch (b) {
+            case 1:
+                zjdVar.P0();
+                break;
+            case 2:
+                zjdVar.P0();
+                break;
+            default:
+                zjdVar.a0.setAlpha(f);
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-61656206);
-        this.id.serializeToStream(outputSerializedData);
-        this.birthday.serializeToStream(outputSerializedData);
+    @Override // h2b
+    public final int b() {
+        return this.b.e0;
+    }
+
+    @Override // zf4
+    public final void e0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

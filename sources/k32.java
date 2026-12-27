@@ -1,40 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class k32 extends st8 {
-    public final /* synthetic */ t17 a;
-    public final /* synthetic */ t42 b;
+public final class k32 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s42 b;
 
-    public k32(t42 t42Var, t17 t17Var) {
-        this.b = t42Var;
-        this.a = t17Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k32(s42 s42Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = s42Var;
     }
 
-    @Override // st8, yt8
-    public final void L(int i, sje sjeVar, final boolean z, final int i2, int i3, final boolean z2) {
-        t42 t42Var = this.b;
-        t42Var.x4 = true;
-        if (t42Var.g3 == null) {
-            return;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.draw(canvas);
+                s42 s42Var = this.b;
+                ja5 ja5Var = s42Var.f1;
+                if (ja5Var != null) {
+                    canvas.save();
+                    canvas.translate(-getLeft(), -getTop());
+                    s42Var.e4.a(canvas, s42Var.i3);
+                    canvas.translate(getLeft(), getTop());
+                    ja5Var.draw(canvas);
+                    s42Var.g1.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
         }
-        final t17 t17Var = this.a;
-        t17Var.s = sjeVar;
-        dl.X(t42Var.Q2, 0L, t42Var.f0() + 1, new qhe() { // from class: j32
-            @Override // qhe
-            public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
-                arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
-                hashMap.clear();
-                arrayList.add(0);
-                hashMap.put(0, t17Var);
-                k32.this.b.g3.J0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
-            }
-        });
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.hasOverlappingRendering();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                s42 s42Var = this.b;
+                String format = String.format("%d", Integer.valueOf(Math.max(1, s42Var.K1.getSelectedItemsCount())));
+                TextPaint textPaint = s42Var.V1;
+                int max = Math.max(an.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), an.M(24.0f));
+                int measuredWidth = getMeasuredWidth() / 2;
+                int i = fqd.w5;
+                bqd bqdVar = s42Var.a;
+                textPaint.setColor(fr2.p(fqd.u0(i, bqdVar), (int) (((s42Var.h2 * 0.42d) + 0.58d) * Color.alpha(r6))));
+                Paint paint = s42Var.X1;
+                paint.setColor(fqd.u0(fqd.b5, bqdVar));
+                RectF rectF = s42Var.W1;
+                int i2 = max / 2;
+                rectF.set(measuredWidth - i2, 0.0f, i2 + measuredWidth, getMeasuredHeight());
+                canvas.drawRoundRect(rectF, an.M(12.0f), an.M(12.0f), paint);
+                paint.setColor(fqd.u0(fqd.Q9, bqdVar));
+                rectF.set(an.M(2.0f) + r8, an.M(2.0f), r4 - an.M(2.0f), getMeasuredHeight() - an.M(2.0f));
+                canvas.drawRoundRect(rectF, an.M(10.0f), an.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (r3 / 2), an.M(16.2f), textPaint);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
     }
 }

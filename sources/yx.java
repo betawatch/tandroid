@@ -12,9 +12,9 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yx implements aqd, jw7, hmd {
+public final class yx implements rod, vv7, ykd {
     public SpannableStringBuilder H;
     public int I = -1;
     public int J = -1;
@@ -24,13 +24,13 @@ public final class yx implements aqd, jw7, hmd {
     public Stack N;
     public AtomicReference O;
     public View P;
-    public final zu5 a;
+    public final xu5 a;
     public View b;
     public boolean c;
     public StaticLayout d;
-    public fj6 e;
-    public fj6 f;
-    public fj6 h;
+    public dj6 e;
+    public dj6 f;
+    public dj6 h;
     public TL_iv.PageBlock n;
     public TL_iv.RichText r;
     public int s;
@@ -38,68 +38,68 @@ public final class yx implements aqd, jw7, hmd {
     public int x;
     public CharSequence y;
 
-    public yx(zu5 zu5Var) {
-        this.a = zu5Var;
+    public yx(xu5 xu5Var) {
+        this.a = xu5Var;
     }
 
-    @Override // aqd
+    @Override // rod
     public final Layout a() {
         return this.d;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final int b() {
         return 0;
     }
 
-    @Override // aqd
+    @Override // rod
     public final Rect c() {
         return null;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void d(Canvas canvas, View view) {
         float width;
         Object obj;
         TL_iv.RichText richText;
         this.c = true;
         this.b = view;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         float f = 0.0f;
-        if (zu5Var.I.isEmpty()) {
+        if (xu5Var.I.isEmpty()) {
             this.h = null;
         } else {
-            my myVar = (my) zu5Var.I.get(zu5Var.K);
+            my myVar = (my) xu5Var.I.get(xu5Var.K);
             if (myVar.c != this.n || ((obj = myVar.b) != (richText = this.r) && (!(obj instanceof String) || richText != null))) {
                 this.h = null;
             } else if (-1 != myVar.a) {
-                fj6 fj6Var = new fj6(true);
-                this.h = fj6Var;
-                fj6Var.n = false;
-                fj6Var.d(this.d, myVar.a, 0.0f);
+                dj6 dj6Var = new dj6(true);
+                this.h = dj6Var;
+                dj6Var.n = false;
+                dj6Var.d(this.d, myVar.a, 0.0f);
                 this.h.o = 0;
                 StaticLayout staticLayout = this.d;
                 int i = myVar.a;
-                staticLayout.getSelectionPath(i, zu5Var.J.length() + i, this.h);
+                staticLayout.getSelectionPath(i, xu5Var.J.length() + i, this.h);
                 this.h.n = true;
             }
         }
-        fj6 fj6Var2 = this.h;
-        if (fj6Var2 != null) {
-            canvas.drawPath(fj6Var2, o.D1);
+        dj6 dj6Var2 = this.h;
+        if (dj6Var2 != null) {
+            canvas.drawPath(dj6Var2, o.D1);
         }
-        fj6 fj6Var3 = this.e;
-        if (fj6Var3 != null) {
-            canvas.drawPath(fj6Var3, o.C1);
+        dj6 dj6Var3 = this.e;
+        if (dj6Var3 != null) {
+            canvas.drawPath(dj6Var3, o.C1);
         }
-        fj6 fj6Var4 = this.f;
-        if (fj6Var4 != null) {
-            canvas.drawPath(fj6Var4, o.E1);
+        dj6 dj6Var4 = this.f;
+        if (dj6Var4 != null) {
+            canvas.drawPath(dj6Var4, o.E1);
         }
-        if (zu5Var.c.h(canvas, this)) {
+        if (xu5Var.c.h(canvas, this)) {
             view.invalidate();
         }
-        if (zu5Var.d == this && zu5Var.b == null && zu5Var.h) {
+        if (xu5Var.d == this && xu5Var.b == null && xu5Var.h) {
             int lineCount = this.d.getLineCount();
             StaticLayout staticLayout2 = this.d;
             if (lineCount == 1) {
@@ -114,53 +114,53 @@ public final class yx implements aqd, jw7, hmd {
         if (arrayList == null || arrayList.isEmpty()) {
             this.d.draw(canvas);
         } else {
-            r8b.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
+            s7b.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
         }
         this.c = false;
     }
 
-    @Override // jw7
+    @Override // vv7
     public final boolean e() {
         return false;
     }
 
-    @Override // jw7
+    @Override // vv7
     public final View f() {
         View view = this.P;
         return view != null ? view : this.b;
     }
 
-    @Override // jw7
+    @Override // vv7
     public final String g() {
         return null;
     }
 
-    @Override // aqd
+    @Override // rod
     public final CharSequence getPrefix() {
         return this.y;
     }
 
-    @Override // aqd
+    @Override // rod
     public final int getRow() {
         return this.x;
     }
 
-    @Override // aqd
+    @Override // rod
     public final CharSequence getText() {
         return this.d.getText();
     }
 
-    @Override // aqd
+    @Override // rod
     public final int getX() {
         return this.s;
     }
 
-    @Override // aqd
+    @Override // rod
     public final int getY() {
         return this.w;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void h(View view) {
         if (view == null) {
             view = this.P;
@@ -169,17 +169,17 @@ public final class yx implements aqd, jw7, hmd {
         this.P = null;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void i(int i) {
         this.x = i;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void j(int i) {
         this.w = i;
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void k(View view) {
         this.P = view;
         StaticLayout staticLayout = this.d;
@@ -188,7 +188,7 @@ public final class yx implements aqd, jw7, hmd {
         }
     }
 
-    @Override // hmd
+    @Override // ykd
     public final void l(int i) {
         this.s = i;
     }

@@ -1,27 +1,39 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class aab implements aa5, ba5 {
-    public final /* synthetic */ iab a;
+public final /* synthetic */ class aab implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ f75 c;
 
-    @Override // ba5
-    public final int c() {
-        return this.a.U0();
+    public /* synthetic */ aab(hdb hdbVar, f75 f75Var, byte b) {
+        this.a = b;
+        this.b = hdbVar;
+        this.c = f75Var;
     }
 
-    @Override // aa5
-    public final void r(int i) {
-        iab iabVar = this.a;
-        kx3 kx3Var = iabVar.l2;
-        if (Build.VERSION.SDK_INT < 31 || kx3Var == null) {
-            return;
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        f75 f75Var = this.c;
+        hdb hdbVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                hdbVar.e2.setLoading(bool.booleanValue());
+                if (f75Var != null) {
+                    f75Var.A0(bool.booleanValue());
+                    break;
+                }
+                break;
+            default:
+                hdbVar.e2.setLoading(bool.booleanValue());
+                if (f75Var != null) {
+                    f75Var.A0(bool.booleanValue());
+                    break;
+                }
+                break;
         }
-        if (e1g.a(i, 4)) {
-            kx3Var.h(iabVar.Y0.e());
-        }
-        kx3Var.e(iabVar.q2, iabVar.b.getWidth(), iabVar.b.getHeight());
     }
 }

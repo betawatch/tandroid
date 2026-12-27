@@ -20,7 +20,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.Components.ThemeEditorView.EditorAlert;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class t extends FrameLayout {
     public float a;
@@ -59,8 +59,8 @@ public final class t extends FrameLayout {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yw5 yw5Var;
-        ArrayList<ssd> arrayList;
+        ww5 ww5Var;
+        ArrayList<jrd> arrayList;
         ArrayList arrayList2;
         boolean z;
         boolean z2;
@@ -81,58 +81,58 @@ public final class t extends FrameLayout {
             if (motionEvent.getAction() == 1 && !this.c && themeEditorView.n == null) {
                 LaunchActivity launchActivity = (LaunchActivity) themeEditorView.d;
                 if (an.S1()) {
-                    yw5Var = launchActivity.t0;
-                    if (yw5Var != null && yw5Var.getFragmentStack().isEmpty()) {
-                        yw5Var = null;
+                    ww5Var = launchActivity.t0;
+                    if (ww5Var != null && ww5Var.getFragmentStack().isEmpty()) {
+                        ww5Var = null;
                     }
-                    if (yw5Var == null) {
-                        yw5Var = launchActivity.u0;
-                        if (yw5Var != null) {
+                    if (ww5Var == null) {
+                        ww5Var = launchActivity.u0;
+                        if (ww5Var != null) {
                         }
                     }
-                    if (yw5Var == null) {
-                        yw5Var = launchActivity.O();
+                    if (ww5Var == null) {
+                        ww5Var = launchActivity.O();
                     }
-                    if (yw5Var != null) {
-                        org.telegram.ui.ActionBar.e eVar = !yw5Var.getFragmentStack().isEmpty() ? (org.telegram.ui.ActionBar.e) yw5Var.getFragmentStack().get(yw5Var.getFragmentStack().size() - 1) : null;
+                    if (ww5Var != null) {
+                        org.telegram.ui.ActionBar.e eVar = !ww5Var.getFragmentStack().isEmpty() ? (org.telegram.ui.ActionBar.e) ww5Var.getFragmentStack().get(ww5Var.getFragmentStack().size() - 1) : null;
                         if (eVar != null) {
                             ArrayList arrayList3 = new ArrayList();
                             HashSet hashSet = new HashSet();
                             try {
                                 arrayList = eVar.getThemeDescriptions();
                             } catch (Exception e) {
-                                mk4.g(e, true);
+                                lk4.g(e, true);
                                 arrayList = null;
                             }
                             if (arrayList != null) {
                                 for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                                    ssd ssdVar = arrayList.get(i4);
-                                    if (ssdVar != null) {
-                                        arrayList3.add(ssdVar);
-                                        hashSet.add(Integer.valueOf(ssdVar.e));
+                                    jrd jrdVar = arrayList.get(i4);
+                                    if (jrdVar != null) {
+                                        arrayList3.add(jrdVar);
+                                        hashSet.add(Integer.valueOf(jrdVar.e));
                                     }
                                 }
                             }
-                            HashSet<Integer> r = qsd.r();
+                            HashSet<Integer> r = hrd.r();
                             try {
                                 eVar.addThemeColorKeys(r);
                             } catch (Exception e2) {
-                                mk4.g(e2, true);
+                                lk4.g(e2, true);
                             }
                             ArrayList arrayList4 = new ArrayList(r);
-                            Collections.sort(arrayList4, new rfa((byte) 18));
+                            Collections.sort(arrayList4, new sea((byte) 18));
                             for (int i5 = 0; i5 < arrayList4.size(); i5++) {
                                 Integer num = (Integer) arrayList4.get(i5);
                                 int intValue = num.intValue();
-                                if (intValue >= 0 && intValue < ord.Z4 && hashSet.add(num)) {
-                                    arrayList3.add(new ssd((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, intValue));
+                                if (intValue >= 0 && intValue < fqd.Z4 && hashSet.add(num)) {
+                                    arrayList3.add(new jrd((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ird) null, intValue));
                                 }
                             }
                             if (!arrayList3.isEmpty()) {
                                 ThemeEditorView.EditorAlert editorAlert = themeEditorView.new EditorAlert(themeEditorView.d, arrayList3);
                                 themeEditorView.n = editorAlert;
                                 editorAlert.setOnDismissListener(new h5((byte) 6));
-                                themeEditorView.n.setOnDismissListener(new ar8(this, (byte) 13));
+                                themeEditorView.n.setOnDismissListener(new aq8(this, (byte) 13));
                                 themeEditorView.n.show();
                                 if (themeEditorView.d != null) {
                                     try {
@@ -140,7 +140,7 @@ public final class t extends FrameLayout {
                                         animatorSet.playTogether(ObjectAnimator.ofFloat(themeEditorView.c, (Property<t, Float>) property, 1.0f, 0.0f), ObjectAnimator.ofFloat(themeEditorView.c, (Property<t, Float>) View.SCALE_X, 1.0f, 0.0f), ObjectAnimator.ofFloat(themeEditorView.c, (Property<t, Float>) View.SCALE_Y, 1.0f, 0.0f));
                                         animatorSet.setInterpolator(themeEditorView.k);
                                         animatorSet.setDuration(150L);
-                                        animatorSet.addListener(new tsd(themeEditorView, objArr == true ? 1 : 0));
+                                        animatorSet.addListener(new krd(themeEditorView, objArr == true ? 1 : 0));
                                         animatorSet.start();
                                     } catch (Exception unused) {
                                     }
@@ -149,10 +149,10 @@ public final class t extends FrameLayout {
                         }
                     }
                 }
-                yw5Var = null;
-                if (yw5Var == null) {
+                ww5Var = null;
+                if (ww5Var == null) {
                 }
-                if (yw5Var != null) {
+                if (ww5Var != null) {
                 }
             }
         } else if (Math.abs(this.a - rawX) >= an.d1(true, 0.3f) || Math.abs(this.b - rawY) >= an.d1(false, 0.3f)) {
@@ -182,7 +182,7 @@ public final class t extends FrameLayout {
                         f2 = w50.B(i6, i7, 0.5f, 1.0f);
                     } else {
                         if (i6 > an.q.x - layoutParams.width) {
-                            f2 = ayb.x((i6 - r9) + r8, i7, 0.5f, 1.0f);
+                            f2 = uwb.x((i6 - r9) + r8, i7, 0.5f, 1.0f);
                         }
                     }
                     if (themeEditorView.c.getAlpha() != f2) {
@@ -283,7 +283,7 @@ public final class t extends FrameLayout {
                             if (z) {
                                 z2 = true;
                                 arrayList2.add(ObjectAnimator.ofFloat(themeEditorView.c, (Property<t, Float>) property, 0.0f));
-                                animatorSet2.addListener(new tsd(themeEditorView, 1 == true ? 1 : 0));
+                                animatorSet2.addListener(new krd(themeEditorView, 1 == true ? 1 : 0));
                             } else {
                                 z2 = true;
                             }

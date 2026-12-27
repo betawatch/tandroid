@@ -1,26 +1,11 @@
 // default package
 
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class pc5 extends Exception {
+    public final int a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pc5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pga b;
-
-    public /* synthetic */ pc5(pga pgaVar, byte b) {
-        this.a = b;
-        this.b = pgaVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        pga pgaVar = this.b;
-        switch (b) {
-            case 0:
-                return pgaVar.c(motionEvent);
-            default:
-                return pgaVar.d(motionEvent);
-        }
+    public pc5(int i) {
+        this.a = i;
     }
 }

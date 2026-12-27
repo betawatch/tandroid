@@ -1,172 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class cve implements kt7 {
-    public final String a;
-    public final String b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-    public cve(String str, String str2) {
-        this.a = xzf.d(str);
-        this.b = str2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class cve extends xy7 {
+    public final /* synthetic */ ViewGroup V1;
+    public final /* synthetic */ View[] W1;
+    public final /* synthetic */ Context X1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cve(Context context, ViewGroup viewGroup, bqd bqdVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, bqdVar);
+        this.V1 = viewGroup2;
+        this.W1 = viewArr;
+        this.X1 = context2;
     }
 
-    @Override // kt7
-    public final cx4 a() {
-        return null;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // kt7
-    public final void b(r67 r67Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
-            case 0:
-                Integer g = wxg.g(str2);
-                if (g != null) {
-                    r67Var.p = g;
-                    break;
-                }
-                break;
-            case 1:
-                Integer g2 = wxg.g(str2);
-                if (g2 != null) {
-                    r67Var.E = g2;
-                    break;
-                }
-                break;
-            case 2:
-                Integer g3 = wxg.g(str2);
-                if (g3 != null) {
-                    r67Var.o = g3;
-                    break;
-                }
-                break;
-            case 3:
-                r67Var.c = str2;
-                break;
-            case 4:
-                r67Var.F = str2;
-                break;
-            case 5:
-                r67Var.a = str2;
-                break;
-            case 6:
-                r67Var.g = str2;
-                break;
-            case 7:
-                r67Var.C = str2;
-                break;
-            case '\b':
-                Integer g4 = wxg.g(str2);
-                if (g4 != null) {
-                    r67Var.D = g4;
-                    break;
-                }
-                break;
-            case '\t':
-                r67Var.d = str2;
-                break;
-            case '\n':
-                r67Var.b = str2;
-                break;
+    @Override // xy7, e11
+    public final void K0(float f) {
+        super.K0(f);
+        if (this.V1 instanceof qne) {
+            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
     }
 
-    @Override // kt7
-    public final byte[] c() {
-        return null;
+    @Override // e11
+    public final boolean Q0() {
+        return !(this.V1 instanceof qne);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cve.class == obj.getClass()) {
-            cve cveVar = (cve) obj;
-            if (this.a.equals(cveVar.a) && this.b.equals(cveVar.b)) {
-                return true;
+    @Override // xy7
+    public final int U0() {
+        return fqd.u0(fqd.X5, this.K0);
+    }
+
+    @Override // xy7, d01, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.V1 instanceof qne) {
+            View[] viewArr = this.W1;
+            if (viewArr[0] == null) {
+                sla slaVar = new sla(this, this.X1);
+                viewArr[0] = slaVar;
+                this.b.addView(slaVar, 0, hyg.e(-1, 50, 80));
             }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.m1.setPadding(0, 0, 0, 0);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + sw2.k(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

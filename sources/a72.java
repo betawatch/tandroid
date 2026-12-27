@@ -1,138 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class a72 extends h42 {
-    public final j94 M;
-    public final oo9 N;
-    public final xh6 O;
-    public final HorizontalScrollView P;
-    public final boolean Q;
+public final /* synthetic */ class a72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l72 b;
 
-    public a72(t42 t42Var, Context context, krd krdVar, boolean z) {
-        super(t42Var, krdVar, context);
-        this.Q = z;
-        this.n = true;
-        e eVar = t42Var.n1;
-        boolean z2 = !z;
-        j94 j94Var = new j94(eVar, z2, z, false, getContext(), true, null, null, false, krdVar, false, true);
-        this.M = j94Var;
-        j94Var.A0 = false;
-        j94Var.G(z2, z, false, false);
-        j94Var.q2 = true;
-        a74 a74Var = j94Var.y;
-        if (a74Var != null) {
-            a74Var.setVisibility(8);
+    public /* synthetic */ a72(l72 l72Var, byte b) {
+        this.a = b;
+        this.b = l72Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l72 l72Var = this.b;
+        switch (b) {
+            case 0:
+                if (!l72Var.E0) {
+                    l72Var.D0.setVisibility(4);
+                    break;
+                }
+                break;
+            case 1:
+                l72Var.o0();
+                break;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor = l72Var.k0;
+                s42 s42Var = l72Var.d;
+                if (!l72Var.c0 && !l72Var.b1 && !s42Var.Q && l72Var.Z0 && l72Var.h1 == null && editTextBoldCursor.hasFocus() && l72Var.isShown()) {
+                    s42Var.v(editTextBoldCursor);
+                    break;
+                }
+                break;
+            case 3:
+                if (!l72Var.c0 && l72Var.Z0 && l72Var.isShown()) {
+                    l72Var.r0();
+                    break;
+                }
+                break;
+            case 4:
+                if (!l72Var.c0) {
+                    float f = l72Var.B0;
+                    if (f < 1.0f && l72Var.A0 == null) {
+                        a8b a8bVar = new a8b(new lt4(f));
+                        l72Var.A0 = a8bVar;
+                        b8b b8bVar = new b8b(1.0f);
+                        b8bVar.a(0.55f);
+                        b8bVar.b(65.0f);
+                        a8bVar.m = b8bVar;
+                        l72Var.A0.f(0.001f);
+                        l72Var.A0.b(new y30(l72Var, (byte) 3));
+                        l72Var.A0.a(new yy0(l72Var, (byte) 5));
+                        l72Var.A0.h();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                l72Var.k1 = false;
+                break;
+            default:
+                if (l72Var.Z0 && !l72Var.c0) {
+                    l72Var.q0();
+                    if (l72Var.a1) {
+                        l72Var.r0();
+                        break;
+                    }
+                }
+                break;
         }
-        j94Var.r2 = true;
-        ImageView imageView = j94Var.H;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        j94Var.U2 = true;
-        addView(j94Var, tzg.c(-1.0f, -1));
-        HorizontalScrollView w = j94Var.w(z2 ? 1 : 0);
-        this.P = w;
-        oo9 v = j94Var.v(z2 ? 1 : 0);
-        this.N = v;
-        v.l(new x(this, (byte) 22));
-        this.O = (xh6) v.getLayoutManager();
-        a(v);
-        w.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // h42
-    public final void L(int i, int i2) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        t42 t42Var = this.d;
-        layoutParams.topMargin = t42Var.N0();
-        int M = (t42Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - an.M(52.0f);
-        if (M < 0) {
-            M = 0;
-        }
-        int M2 = an.M(36.0f) + M;
-        oo9 oo9Var = this.N;
-        if (oo9Var.getPaddingTop() != M2) {
-            oo9Var.setPadding(an.M(6.0f), M2, an.M(6.0f), an.M(48.0f));
-        }
-    }
-
-    @Override // h42
-    public final void T(h42 h42Var) {
-        try {
-            this.d.k2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(qo6.M0(this.Q ? 2131745208 : 2131745214, null));
-        this.O.g1(0, 0);
-    }
-
-    @Override // h42
-    public final void V() {
-        this.N.E0(0);
-    }
-
-    @Override // h42
-    public int getCurrentItemTop() {
-        oo9 oo9Var = this.N;
-        if (oo9Var.getChildCount() <= 0) {
-            oo9Var.setTopGlowOffset(oo9Var.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        View childAt = oo9Var.getChildAt(0);
-        yn9 yn9Var = (yn9) oo9Var.J(childAt);
-        int top = childAt.getTop() - an.M(36.0f);
-        int M = an.M(7.0f);
-        if (top < an.M(7.0f) || yn9Var == null || yn9Var.b() != 0) {
-            top = M;
-        }
-        oo9Var.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override // h42
-    public int getFirstOffset() {
-        return an.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // h42
-    public int getListTopPadding() {
-        return this.N.getPaddingTop();
-    }
-
-    @Override // h42
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.M);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.P.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // h42
-    public final int r() {
-        return 1;
-    }
-
-    public void setDelegate(k84 k84Var) {
-        this.M.setDelegate(k84Var);
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
     }
 }

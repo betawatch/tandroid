@@ -1,32 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rm5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wm5 b;
+public final class rm5 implements Runnable {
+    public final /* synthetic */ sm5 a;
 
-    public /* synthetic */ rm5(wm5 wm5Var, byte b) {
-        this.a = b;
-        this.b = wm5Var;
+    public rm5(sm5 sm5Var) {
+        this.a = sm5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wm5 wm5Var = this.b;
-        switch (b) {
-            case 0:
-                wm5Var.b.setVisibility(8);
-                wm5Var.I = false;
-                wm5Var.J = 0.0f;
-                break;
-            default:
-                wm5Var.e.setVisibility(8);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || !sharedInstance.isMicMute()) {
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || xg2.w(14, sharedInstance.getChat())) {
+            sm5 sm5Var = this.a;
+            an.i3(sm5Var.f, 90L);
+            try {
+                sm5Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            sm5Var.c = true;
         }
     }
 }

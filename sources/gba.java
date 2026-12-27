@@ -1,45 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gba implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iba b;
+public class gba extends b2 implements l23 {
+    public final o13 e;
 
-    public /* synthetic */ gba(iba ibaVar, byte b) {
-        this.a = b;
-        this.b = ibaVar;
+    public gba(o13 o13Var, b23 b23Var) {
+        super(b23Var, true);
+        this.e = o13Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iba ibaVar = this.b;
-        switch (b) {
-            case 0:
-                ibaVar.o = false;
-                ibaVar.l = false;
-                break;
-            case 1:
-                ibaVar.o = false;
-                break;
-            case 2:
-                ibaVar.k();
-                break;
-            case 3:
-                ibaVar.g(false);
-                break;
-            default:
-                if (!ibaVar.o) {
-                    ibaVar.o = true;
-                    ArrayList arrayList = new ArrayList(ibaVar.j);
-                    at7 b0 = at7.b0(ibaVar.a);
-                    b0.a.b(new zc9(ibaVar, b0, arrayList, (byte) 19));
-                    break;
-                }
-                break;
+    @Override // l86
+    public final boolean A() {
+        return true;
+    }
+
+    @Override // l86
+    public void f(Object obj) {
+        m9f.a(hwg.a(this.e), xjg.a(obj));
+    }
+
+    @Override // l86
+    public void g(Object obj) {
+        this.e.resumeWith(xjg.a(obj));
+    }
+
+    @Override // l23
+    public final l23 getCallerFrame() {
+        o13 o13Var = this.e;
+        if (o13Var instanceof l23) {
+            return (l23) o13Var;
         }
+        return null;
     }
 }

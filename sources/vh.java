@@ -8,14 +8,10 @@ import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 import org.telegram.messenger.SmsReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vh implements y58, ve, a68, wj3, g45, OnSuccessListener, OnFailureListener {
+public final /* synthetic */ class vh implements k58, ve, m58, vj3, f45, OnSuccessListener, OnFailureListener {
     public final /* synthetic */ byte a;
-
-    public /* synthetic */ vh(ml mlVar) {
-        this.a = (byte) 20;
-    }
 
     public static /* bridge */ /* synthetic */ OnBackInvokedDispatcher a(Object obj) {
         return (OnBackInvokedDispatcher) obj;
@@ -25,7 +21,7 @@ public final /* synthetic */ class vh implements y58, ve, a68, wj3, g45, OnSucce
         throw new ConcurrentModificationException();
     }
 
-    @Override // y58
+    @Override // k58
     public final String c(int i) {
         switch (this.a) {
             case 2:
@@ -86,7 +82,7 @@ public final /* synthetic */ class vh implements y58, ve, a68, wj3, g45, OnSucce
                 }
                 break;
             case 10:
-                boolean z = qo6.c0;
+                boolean z = oo6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -99,16 +95,16 @@ public final /* synthetic */ class vh implements y58, ve, a68, wj3, g45, OnSucce
         return String.format("%02d", Integer.valueOf(i));
     }
 
-    @Override // wj3
-    public final void g(ke9 ke9Var) {
+    @Override // vj3
+    public final void g(kd9 kd9Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        ke9Var.get().getClass();
+        kd9Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // g45
+    @Override // f45
     public final Object k(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
@@ -138,15 +134,15 @@ public final /* synthetic */ class vh implements y58, ve, a68, wj3, g45, OnSucce
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        boolean z = a41.a;
-        mk4.b("sms listener registered");
+        boolean z = z31.a;
+        lk4.b("sms listener registered");
     }
 
     public /* synthetic */ vh(byte b) {
         this.a = b;
     }
 
-    @Override // a68
-    public final void f(c68 c68Var, int i) {
+    @Override // m58
+    public final void f(o58 o58Var, int i) {
     }
 }

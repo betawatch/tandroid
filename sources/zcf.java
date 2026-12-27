@@ -1,89 +1,66 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
 import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class zcf extends dbf implements IInterface {
-    public final /* synthetic */ byte b;
+public final class zcf extends idf {
+    public final cj0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zcf(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
+    public zcf(int i, cj0 cj0Var) {
+        super(i);
+        this.b = cj0Var;
+    }
+
+    @Override // idf
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
     }
 
-    public void T(Status status, mu7 mu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(cff cffVar);
-
-    public void V(Status status, ou7 ou7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // dbf
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) eef.a(parcel, Status.CREATOR);
-                    mu7 mu7Var = (mu7) eef.a(parcel, mu7.CREATOR);
-                    eef.d(parcel);
-                    T(status, mu7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) eef.a(parcel, Status.CREATOR);
-                    ou7 ou7Var = (ou7) eef.a(parcel, ou7.CREATOR);
-                    eef.d(parcel);
-                    V(status2, ou7Var);
-                    break;
-                } else {
-                    if (i == 3) {
-                        eef.d(parcel);
-                        yaf.a();
-                    } else if (i == 4) {
-                        eef.d(parcel);
-                        yaf.a();
-                    }
-                    break;
-                }
-            default:
-                switch (i) {
-                    case 3:
-                        eef.d(parcel);
-                        break;
-                    case 4:
-                        eef.d(parcel);
-                        break;
-                    case 6:
-                        eef.d(parcel);
-                        break;
-                    case 7:
-                        eef.d(parcel);
-                        break;
-                    case 8:
-                        cff cffVar = (cff) eef.a(parcel, cff.CREATOR);
-                        eef.d(parcel);
-                        U(cffVar);
-                        break;
-                    case 9:
-                        eef.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                break;
+    @Override // idf
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, cz6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        return true;
+    }
+
+    @Override // idf
+    public final void c(m7b m7bVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) m7bVar.b;
+        cj0 cj0Var = this.b;
+        map.put(cj0Var, valueOf);
+        cj0Var.b(new zdf(m7bVar, cj0Var));
+    }
+
+    @Override // idf
+    public final void d(fcf fcfVar) {
+        try {
+            cj0 cj0Var = this.b;
+            try {
+                try {
+                    cj0Var.n(fcfVar.b);
+                } catch (DeadObjectException e) {
+                    cj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                cj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

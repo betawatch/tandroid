@@ -1,79 +1,58 @@
 // default package
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class kk9 implements Parcelable {
-    public static final Parcelable.Creator<kk9> CREATOR = new oa7((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class kk9 extends ao9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wk9 b;
 
-    public kk9(int i, float f) {
-        this.a = i;
-        this.b = f;
+    public /* synthetic */ kk9(wk9 wk9Var, byte b) {
+        this.a = b;
+        this.b = wk9Var;
     }
 
-    public static kk9 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new kk9(6, f);
+    @Override // ao9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
+        byte b = this.a;
+        wk9 wk9Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, no9Var);
+                if (!wk9Var.n()) {
+                    int U = RecyclerView.U(view);
+                    if (U == 0) {
+                        rect.left = an.M(6.0f);
+                    }
+                    rect.right = an.M(4.0f);
+                    if (U == wk9Var.e0.b() - 1) {
+                        if ((!wk9Var.b0.isEmpty() && !wp7.w1(wk9Var.N).T3()) || wk9Var.n()) {
+                            rect.right = an.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = an.M(6.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
+                    break;
+                }
+                break;
+            default:
+                int U2 = RecyclerView.U(view);
+                if (U2 == 0) {
+                    rect.left = an.M(8.0f);
+                }
+                if (U2 == wk9Var.e0.b() - 1) {
+                    rect.right = an.M(8.0f);
+                    break;
+                }
+                break;
         }
-        rmf.d("Rating", "Invalid percentage-based rating value");
-        return null;
-    }
-
-    public static kk9 d(float f, int i) {
-        float f2;
-        if (i == 3) {
-            f2 = 3.0f;
-        } else if (i == 4) {
-            f2 = 4.0f;
-        } else {
-            if (i != 5) {
-                rmf.d("Rating", "Invalid rating style (" + i + ") for a star rating");
-                return null;
-            }
-            f2 = 5.0f;
-        }
-        if (f >= 0.0f && f <= f2) {
-            return new kk9(i, f);
-        }
-        rmf.d("Rating", "Trying to set out of range star-based rating");
-        return null;
-    }
-
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
-    }
-
-    public final boolean b() {
-        return this.b >= 0.0f;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
     }
 }

@@ -1,120 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import android.widget.ToggleButton;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class x61 extends ImageView {
-    public final /* synthetic */ byte a;
+public final class x61 extends p04 {
+    public final /* synthetic */ byte I;
+    public final /* synthetic */ z61 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x61(b14 b14Var, Context context) {
-        super(context);
-        this.a = (byte) 1;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public x61(z61 z61Var, Context context, String str, int i, bqd bqdVar, byte b) {
+        super(context, str, false, false, i, bqdVar);
+        this.I = b;
+        switch (b) {
             case 1:
-                super.dispatchDraw(canvas);
+                this.J = z61Var;
+                super(context, str, true, false, i, bqdVar);
                 break;
             default:
-                super.dispatchDraw(canvas);
+                this.J = z61Var;
                 break;
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 3:
-                return isEnabled();
-            default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.onDraw(canvas);
-                invalidate();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 6:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-                accessibilityNodeInfo.setCheckable(true);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+    @Override // p04
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.I;
+        z61 z61Var = this.J;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = z61Var.a) != null) {
+                    zaVar.E0(2);
                     break;
                 }
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (z && (zaVar2 = z61Var.a) != null) {
+                    zaVar2.E0(3);
+                    break;
+                }
                 break;
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        switch (this.a) {
+    @Override // p04
+    public final void b(Editable editable) {
+        byte b = this.I;
+        z61 z61Var = this.J;
+        switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                Matrix imageMatrix = getImageMatrix();
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-                int intrinsicWidth = getDrawable().getIntrinsicWidth();
-                int intrinsicHeight = getDrawable().getIntrinsicHeight();
-                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
-                    f = measuredHeight;
-                    f2 = intrinsicHeight;
-                } else {
-                    f = measuredWidth;
-                    f2 = intrinsicWidth;
-                }
-                float f3 = f / f2;
-                imageMatrix.setScale(f3, f3);
-                setImageMatrix(imageMatrix);
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            case 5:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                z61Var.n.c(z61Var.s.getText().toString(), z61Var.w.getText().toString());
+                z61Var.o0(true);
                 break;
             default:
-                super.onMeasure(i, i2);
+                z61Var.n.c(z61Var.s.getText().toString(), z61Var.w.getText().toString());
+                z61Var.o0(true);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x61(Context context, byte b) {
-        super(context);
-        this.a = b;
     }
 }

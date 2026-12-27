@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gm implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -46,38 +46,38 @@ public final /* synthetic */ class gm implements ValueAnimator.AnimatorUpdateLis
                 }
                 break;
             case 1:
-                xe2 xe2Var = (xe2) obj3;
-                dg2 dg2Var = (dg2) obj2;
-                wf2 wf2Var = (wf2) obj;
+                we2 we2Var = (we2) obj3;
+                cg2 cg2Var = (cg2) obj2;
+                vf2 vf2Var = (vf2) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                boolean z = xe2Var.l;
-                int i2 = xe2Var.s;
+                boolean z = we2Var.l;
+                int i2 = we2Var.s;
                 if (z) {
-                    dg2Var.h0 = (-i2) * floatValue2;
-                    dg2Var.i0 = (-xe2Var.t) * floatValue2;
-                    dg2Var.k0 = (-xe2Var.u) * floatValue2;
-                    dg2Var.j0 = (-xe2Var.v) * floatValue2;
+                    cg2Var.h0 = (-i2) * floatValue2;
+                    cg2Var.i0 = (-we2Var.t) * floatValue2;
+                    cg2Var.k0 = (-we2Var.u) * floatValue2;
+                    cg2Var.j0 = (-we2Var.v) * floatValue2;
                 } else {
-                    dg2Var.h0 = ((-i2) * floatValue2) - wf2Var.getAnimationOffsetX();
-                    dg2Var.i0 = ((-xe2Var.t) * floatValue2) - wf2Var.getAnimationOffsetX();
-                    dg2Var.k0 = ((-xe2Var.u) * floatValue2) - wf2Var.getTranslationY();
-                    dg2Var.j0 = ((-xe2Var.v) * floatValue2) - wf2Var.getTranslationY();
+                    cg2Var.h0 = ((-i2) * floatValue2) - vf2Var.getAnimationOffsetX();
+                    cg2Var.i0 = ((-we2Var.t) * floatValue2) - vf2Var.getAnimationOffsetX();
+                    cg2Var.k0 = ((-we2Var.u) * floatValue2) - vf2Var.getTranslationY();
+                    cg2Var.j0 = ((-we2Var.v) * floatValue2) - vf2Var.getTranslationY();
                 }
-                wf2Var.invalidate();
+                vf2Var.invalidate();
                 break;
             case 2:
-                rb6 rb6Var = (rb6) obj3;
+                pb6 pb6Var = (pb6) obj3;
                 ViewGroup viewGroup = (ViewGroup) obj2;
                 ViewGroup viewGroup2 = (ViewGroup) obj;
-                rb6Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rb6Var.J0.invalidate();
-                rb6Var.G0.invalidate();
-                rb6Var.H0.invalidate();
-                while (i < rb6Var.J0.getChildCount()) {
-                    rb6Var.J0.getChildAt(i).setAlpha(((i == rb6Var.L0 ? rb6Var.M0 : i == rb6Var.K0 ? 1.0f - rb6Var.M0 : 0.0f) * 0.4f) + 0.6f);
+                pb6Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pb6Var.J0.invalidate();
+                pb6Var.G0.invalidate();
+                pb6Var.H0.invalidate();
+                while (i < pb6Var.J0.getChildCount()) {
+                    pb6Var.J0.getChildAt(i).setAlpha(((i == pb6Var.L0 ? pb6Var.M0 : i == pb6Var.K0 ? 1.0f - pb6Var.M0 : 0.0f) * 0.4f) + 0.6f);
                     i++;
                 }
-                float interpolation = d93.f.getInterpolation(rb6Var.M0);
+                float interpolation = c93.f.getInterpolation(pb6Var.M0);
                 if (viewGroup != null && viewGroup2 != null) {
                     float f = 1.0f - interpolation;
                     float f2 = (f * 0.4f) + 0.6f;
@@ -94,18 +94,18 @@ public final /* synthetic */ class gm implements ValueAnimator.AnimatorUpdateLis
                 }
                 break;
             case 3:
-                sd8 sd8Var = (sd8) obj3;
+                sc8 sc8Var = (sc8) obj3;
                 ViewGroup viewGroup3 = (ViewGroup) obj2;
                 ViewGroup viewGroup4 = (ViewGroup) obj;
-                sd8Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sd8Var.A0.invalidate();
-                sd8Var.x0.invalidate();
-                sd8Var.y0.invalidate();
-                while (i < sd8Var.A0.getChildCount()) {
-                    sd8Var.A0.getChildAt(i).setAlpha(((i == sd8Var.D0 ? sd8Var.E0 : i == sd8Var.C0 ? 1.0f - sd8Var.E0 : 0.0f) * 0.4f) + 0.6f);
+                sc8Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sc8Var.A0.invalidate();
+                sc8Var.x0.invalidate();
+                sc8Var.y0.invalidate();
+                while (i < sc8Var.A0.getChildCount()) {
+                    sc8Var.A0.getChildAt(i).setAlpha(((i == sc8Var.D0 ? sc8Var.E0 : i == sc8Var.C0 ? 1.0f - sc8Var.E0 : 0.0f) * 0.4f) + 0.6f);
                     i++;
                 }
-                float interpolation2 = d93.f.getInterpolation(sd8Var.E0);
+                float interpolation2 = c93.f.getInterpolation(sc8Var.E0);
                 if (viewGroup3 != null && viewGroup4 != null) {
                     float f4 = 1.0f - interpolation2;
                     float f5 = (f4 * 0.4f) + 0.6f;
@@ -123,14 +123,14 @@ public final /* synthetic */ class gm implements ValueAnimator.AnimatorUpdateLis
                 break;
             case 4:
                 boolean[] zArr = (boolean[]) obj;
-                fn8 fn8Var = ((lm8) obj3).a;
-                fn8Var.Z2 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
-                fn8Var.invalidate();
-                if (fn8Var.Z2 > 0.8f && !zArr[0]) {
+                fm8 fm8Var = ((ll8) obj3).a;
+                fm8Var.Z2 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
+                fm8Var.invalidate();
+                if (fm8Var.Z2 > 0.8f && !zArr[0]) {
                     zArr[0] = true;
-                    fn8Var.U2 = true;
+                    fm8Var.U2 = true;
                     try {
-                        fn8Var.performHapticFeedback(3);
+                        fm8Var.performHapticFeedback(3);
                         break;
                     } catch (Exception unused) {
                         return;
@@ -138,36 +138,36 @@ public final /* synthetic */ class gm implements ValueAnimator.AnimatorUpdateLis
                 }
                 break;
             case 5:
-                r29 r29Var = (r29) obj3;
-                o29 o29Var = (o29) obj2;
-                PremiumPreviewFragment premiumPreviewFragment = r29Var.n;
+                r19 r19Var = (r19) obj3;
+                o19 o19Var = (o19) obj2;
+                PremiumPreviewFragment premiumPreviewFragment = r19Var.n;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o29Var.setAlpha(floatValue3);
-                o29Var.setScaleX(floatValue3);
-                o29Var.setScaleY(floatValue3);
+                o19Var.setAlpha(floatValue3);
+                o19Var.setScaleX(floatValue3);
+                o19Var.setScaleY(floatValue3);
                 float animatedFraction = ((ValueAnimator) obj).getAnimatedFraction();
                 while (i < premiumPreviewFragment.Y.getChildCount()) {
                     View childAt = premiumPreviewFragment.Y.getChildAt(i);
-                    if (childAt != r29Var.e) {
-                        childAt.setTranslationY((o29Var.getMeasuredHeight() * animatedFraction) + (childAt == r29Var.c ? 0.0f - (an.M(15.0f) * animatedFraction) : (an.M(8.0f) * animatedFraction) + 0.0f));
+                    if (childAt != r19Var.e) {
+                        childAt.setTranslationY((o19Var.getMeasuredHeight() * animatedFraction) + (childAt == r19Var.c ? 0.0f - (an.M(15.0f) * animatedFraction) : (an.M(8.0f) * animatedFraction) + 0.0f));
                     }
                     i++;
                 }
                 break;
             case 6:
-                zod zodVar = (zod) obj3;
-                zodVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((eu1) obj2).getEditField().setAlpha(zodVar.a);
-                ((xg7) obj).invalidate();
+                qnd qndVar = (qnd) obj3;
+                qndVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((du1) obj2).getEditField().setAlpha(qndVar.a);
+                ((jg7) obj).invalidate();
                 break;
             default:
-                qxd qxdVar = (qxd) obj3;
+                ewd ewdVar = (ewd) obj3;
                 AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
-                kp2 kp2Var = (kp2) obj;
-                qxdVar.getClass();
+                jp2 jp2Var = (jp2) obj;
+                ewdVar.getClass();
                 if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
                     atomicBoolean2.set(true);
-                    qxdVar.setDrawable(kp2Var);
+                    ewdVar.setDrawable(jp2Var);
                     break;
                 }
                 break;

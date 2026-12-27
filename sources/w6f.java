@@ -1,19 +1,23 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class w6f {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+    public final w5f a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    public w6f(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    public w6f(w5f w5fVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = w5fVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

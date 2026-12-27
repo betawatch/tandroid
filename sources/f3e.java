@@ -1,50 +1,136 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class f3e extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ u3e c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class f3e implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final xs7 b;
+    public final PowerManager.WakeLock c;
+    public final d3e d;
+    public final long e;
 
-    public /* synthetic */ f3e(u3e u3eVar, boolean z, byte b) {
-        this.a = b;
-        this.c = u3eVar;
-        this.b = z;
+    public f3e(d3e d3eVar, Context context, xs7 xs7Var, long j) {
+        this.d = d3eVar;
+        this.a = context;
+        this.e = j;
+        this.b = xs7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        u3e u3eVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                u3eVar.e1(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = u3eVar.getParentActivity();
-                    i = ((e) u3eVar).classGuid;
-                    an.l3(parentActivity, i);
-                    u3eVar.v0.setVisibility(8);
-                    u3eVar.c1(true);
-                    break;
-                } else {
-                    u3eVar.u0.setVisibility(8);
-                    break;
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = n;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
+            n = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
+    }
+
+    public static boolean b(Context context, String str, Boolean bool) {
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        boolean z = context.checkCallingOrSelfPermission(str) == 0;
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = h;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
+            h = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
+    }
+
+    public final synchronized boolean d() {
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
+        if (activeNetworkInfo != null) {
+            z = activeNetworkInfo.isConnected();
+        }
+        return z;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        d3e d3eVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    d3eVar.c(true);
+                    if (!this.b.e()) {
+                        d3eVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (!a(context) || d()) {
+                            if (d3eVar.d()) {
+                                d3eVar.c(false);
+                            } else {
+                                d3eVar.e(this.e);
+                            }
+                            if (c(context)) {
+                                wakeLock.release();
+                                return;
+                            }
+                            return;
+                        }
+                        new e3e(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    d3eVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
                 }
-            default:
-                if (!z) {
-                    u3eVar.s0.setVisibility(8);
-                    break;
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
                 }
-                break;
+                throw th;
+            }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
     }
 }

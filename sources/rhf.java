@@ -1,67 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rhf extends c4 {
-    public static final Parcelable.Creator<rhf> CREATOR = new zgf(10);
-    public double a;
-    public boolean b;
-    public int c;
-    public vt d;
-    public int e;
-    public cmf f;
-    public double h;
+public final class rhf {
+    public final Context a;
+    public final String b;
+    public final hgf c;
+    public final jg1 d;
+    public final zmf e;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rhf)) {
-            return false;
-        }
-        rhf rhfVar = (rhf) obj;
-        if (this.a == rhfVar.a && this.b == rhfVar.b && this.c == rhfVar.c && pg1.d(this.d, rhfVar.d) && this.e == rhfVar.e) {
-            cmf cmfVar = this.f;
-            if (pg1.d(cmfVar, cmfVar) && this.h == rhfVar.h) {
-                return true;
+    public rhf(Context context, jg1 jg1Var, zmf zmfVar) {
+        String g;
+        boolean isEmpty = DesugarCollections.unmodifiableList(jg1Var.b).isEmpty();
+        String str = jg1Var.a;
+        if (isEmpty) {
+            g = r1g.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(jg1Var.b);
+            if (str == null) {
+                no6.j("applicationId cannot be null");
+                throw null;
             }
+            if (unmodifiableList == null) {
+                no6.j("namespaces cannot be null");
+                throw null;
+            }
+            g = y4b.g(new y4b(str, unmodifiableList));
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        double d = this.a;
-        g6h.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        g6h.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        g6h.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        g6h.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        g6h.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        g6h.s(parcel, r);
+        this.c = new hgf(this);
+        this.a = context.getApplicationContext();
+        t2h.f(g);
+        this.b = g;
+        this.d = jg1Var;
+        this.e = zmfVar;
     }
 }

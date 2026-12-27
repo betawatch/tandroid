@@ -1,63 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class za2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ib2 b;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public /* synthetic */ za2(ib2 ib2Var, byte b) {
-        this.a = b;
-        this.b = ib2Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class za2 implements x72, z42 {
+    public final /* synthetic */ hb2 a;
+    public final /* synthetic */ s42 b;
+
+    public /* synthetic */ za2(hb2 hb2Var, s42 s42Var) {
+        this.a = hb2Var;
+        this.b = s42Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ib2 ib2Var = this.b;
-        switch (b) {
-            case 0:
-                ib2 ib2Var2 = this.b;
-                ib2Var2.W(true, 2147483646, 0, 0L, false);
-                vj7 vj7Var = ib2Var2.o0;
-                if (vj7Var != null) {
-                    vj7Var.f(false);
-                    ib2Var2.o0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                ib2 ib2Var3 = this.b;
-                ib2Var3.W(false, 0, 0, 0L, false);
-                vj7 vj7Var2 = ib2Var3.o0;
-                if (vj7Var2 != null) {
-                    vj7Var2.f(true);
-                    ib2Var3.o0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (!mfe.h(ib2Var.M).p()) {
-                    new w19(ib2Var.d.n1, ib2Var.getContext(), ib2Var.M, 43, true).show();
-                    break;
-                }
-                break;
-            case 3:
-                if (ib2Var.d0 && ib2Var.f0 == null && ib2Var.g0 == 0) {
-                    ib2Var.q0();
-                    break;
-                }
-                break;
-            case 4:
-                zz9 zz9Var = ib2Var.O;
-                if (zz9Var != null) {
-                    zz9Var.setSendEnabled(ib2Var.N.R3());
-                    break;
-                }
-                break;
-            default:
-                ib2Var.y0();
-                break;
+    @Override // x72
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        s42 s42Var = this.b;
+        if (messageMedia == null || messageMedia.geo == null) {
+            s42Var.V(true);
+            return;
         }
+        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        pageblockmap.w = 600;
+        pageblockmap.h = 400;
+        hb2 hb2Var = this.a;
+        hb2Var.N.W1(pageblockmap);
+        hb2Var.s0(true);
+        s42Var.V(true);
+    }
+
+    @Override // z42
+    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.N.f2((hh7) arrayList.get(0));
+        }
+        this.b.V(true);
     }
 }

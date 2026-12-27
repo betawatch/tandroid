@@ -1,32 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class i12 extends rx1 {
-    public boolean je;
-    public final /* synthetic */ TLRPC.User ke;
-    public final /* synthetic */ TLRPC.User le;
-    public final /* synthetic */ long me;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class i12 extends i94 {
+    public final /* synthetic */ ChatActivityEnterView X2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i12(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.ke = user;
-        this.le = user2;
-        this.me = j;
+    public i12(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, bqd bqdVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, bqdVar, z3, z4);
+        this.X2 = chatActivityEnterView;
     }
 
-    @Override // rx1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.je) {
+    @Override // i94, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.X2;
+        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 0) {
             return;
         }
-        this.je = true;
-        x51.b0(this).I(R.raw.contact_check, qo6.a0(null, null, 2131751662, zfe.r(this.ke)), an.S2(qo6.a0(null, null, 2131751663, zfe.r(this.le)), -1, 0, new hv(this, this.me, (byte) 6), null)).j();
+        chatActivityEnterView.R3.h(f);
     }
 }

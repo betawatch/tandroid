@@ -1,48 +1,38 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sab implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ geb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class sab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
+    public final /* synthetic */ u71[] c;
+    public final /* synthetic */ TL_stars.UniqueStarGiftValueInfo d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ sab(geb gebVar, long j, long j2, qhe qheVar, long j3) {
-        this.b = gebVar;
-        this.c = j;
-        this.d = j2;
-        this.f = qheVar;
-        this.e = j3;
+    public /* synthetic */ sab(o oVar, u71[] u71VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
+        this.a = b;
+        this.b = oVar;
+        this.c = u71VarArr;
+        this.d = uniqueStarGiftValueInfo;
+        this.e = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
+        String str = this.e;
+        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
+        u71[] u71VarArr = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                geb gebVar = this.b;
-                gebVar.getClass();
-                an.h3(new lbb(gebVar, (df) obj, tLObject, this.c, this.d, this.e, tL_error));
+                oVar.a(u71VarArr[0], oo6.a0(null, null, 2131749239, vk0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
                 break;
             default:
-                an.h3(new lbb(this.b, tLObject, this.c, this.d, (qhe) obj, tL_error, this.e));
+                oVar.a(u71VarArr[0], oo6.a0(null, null, 2131749247, vk0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
                 break;
         }
-    }
-
-    public /* synthetic */ sab(geb gebVar, df dfVar, long j, long j2, long j3) {
-        this.b = gebVar;
-        this.f = dfVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

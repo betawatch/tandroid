@@ -1,267 +1,160 @@
 // default package
 
+import android.os.Handler;
+import android.os.Message;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Intro;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lb5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lb5 extends Handler {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final /* synthetic */ ob5 c;
 
-    public /* synthetic */ lb5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public lb5(ob5 ob5Var) {
+        this.c = ob5Var;
     }
 
-    private final void a() {
-        je5 je5Var = (je5) this.b;
-        synchronized (je5Var) {
-            if (je5Var.a) {
+    public static void a(t87 t87Var, int i, Object obj, int i2) {
+        z87 z87Var = t87Var.a;
+        s87 s87Var = t87Var.b;
+        int i3 = 65280 & i;
+        if (i3 != 256) {
+            if (i3 != 512) {
+                if (i3 == 768 && i == 769) {
+                    s87Var.l((b97) obj);
+                }
                 return;
             }
-            je5Var.a = true;
-            Runnable runnable = je5Var.b;
-            if (runnable != null) {
-                runnable.run();
-                je5Var.b = null;
+            switch (i) {
+                case 513:
+                    s87Var.a();
+                    break;
+                case 514:
+                    s87Var.c();
+                    break;
+                case 515:
+                    s87Var.b();
+                    break;
+            }
+        }
+        x87 x87Var = (i == 264 || i == 262) ? (x87) ((hd8) obj).b : (x87) obj;
+        x87 x87Var2 = (i == 264 || i == 262) ? (x87) ((hd8) obj).a : null;
+        if (x87Var != null) {
+            boolean z = true;
+            if ((t87Var.d & 2) == 0 && !x87Var.h(t87Var.c)) {
+                b97 b97Var = z87.c().u;
+                z = ((b97Var == null ? false : b97Var.d) && x87Var.d() && i == 262 && i2 == 3 && x87Var2 != null) ? true ^ x87Var2.d() : false;
+            }
+            if (z) {
+                switch (i) {
+                    case q28.f4 /* 257 */:
+                        s87Var.d(x87Var);
+                        break;
+                    case q28.g4 /* 258 */:
+                        s87Var.f(x87Var);
+                        break;
+                    case q28.h4 /* 259 */:
+                        s87Var.e(x87Var);
+                        break;
+                    case q28.i4 /* 260 */:
+                        s87Var.k(x87Var);
+                        break;
+                    case q28.j4 /* 261 */:
+                        s87Var.getClass();
+                        break;
+                    case q28.k4 /* 262 */:
+                        s87Var.h(z87Var, x87Var, i2);
+                        break;
+                    case q28.l4 /* 263 */:
+                        s87Var.j(z87Var, x87Var, i2);
+                        break;
+                    case q28.m4 /* 264 */:
+                        s87Var.h(z87Var, x87Var, i2);
+                        break;
+                }
             }
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        n46 n46Var;
-        EGLDisplay eGLDisplay;
-        EGLSurface eGLSurface;
-        switch (this.a) {
-            case 0:
-                ((pb5) this.b).k();
-                return;
-            case 1:
-                he5 he5Var = (he5) this.b;
-                synchronized (he5Var) {
-                    if (he5Var.a) {
-                        return;
+    public final void b(int i, Object obj) {
+        obtainMessage(i, obj).sendToTarget();
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int q;
+        ArrayList arrayList = this.a;
+        ob5 ob5Var = this.c;
+        ArrayList arrayList2 = ob5Var.i;
+        fv8 fv8Var = ob5Var.s;
+        int i = message.what;
+        Object obj = message.obj;
+        int i2 = message.arg1;
+        if (i == 259 && ob5Var.e().c.equals(((x87) obj).c)) {
+            ob5Var.o(true);
+        }
+        int i3 = 0;
+        ArrayList arrayList3 = this.b;
+        if (i == 262) {
+            x87 x87Var = (x87) ((hd8) obj).b;
+            fv8Var.x(x87Var);
+            if (ob5Var.v != null && x87Var.d()) {
+                int size = arrayList3.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj2 = arrayList3.get(i4);
+                    i4++;
+                    fv8Var.w((x87) obj2);
+                }
+                arrayList3.clear();
+            }
+        } else if (i != 264) {
+            switch (i) {
+                case q28.f4 /* 257 */:
+                    fv8Var.v((x87) obj);
+                    break;
+                case q28.g4 /* 258 */:
+                    fv8Var.w((x87) obj);
+                    break;
+                case q28.h4 /* 259 */:
+                    x87 x87Var2 = (x87) obj;
+                    fv8Var.getClass();
+                    if (x87Var2.c() != fv8Var && (q = fv8Var.q(x87Var2)) >= 0) {
+                        fv8Var.C((ev8) fv8Var.L.get(q));
+                        break;
                     }
-                    he5Var.a = true;
-                    Runnable runnable = he5Var.b;
-                    if (runnable != null) {
-                        runnable.run();
-                        he5Var.b = null;
-                    }
-                    return;
-                }
-            case 2:
-                ((re5) this.b).close();
-                return;
-            case 3:
-                a();
-                return;
-            case 4:
-                ie5 ie5Var = (ie5) this.b;
-                ie5Var.c = true;
-                ie5Var.a();
-                return;
-            case 5:
-                mf5 mf5Var = (mf5) this.b;
-                mf5Var.c("AUTH_CANCELED");
-                mf5Var.e();
-                if (zvg.b == mf5Var) {
-                    zvg.b = null;
-                    return;
-                }
-                return;
-            case 6:
-                ((uy7) this.b).dismiss();
-                return;
-            case 7:
-                oh5 oh5Var = (oh5) this.b;
-                oh5Var.b.j3.O(true);
-                oh5Var.h0(true);
-                return;
-            case 8:
-                xh5 xh5Var = (xh5) this.b;
-                xh5Var.p = false;
-                if (xh5Var.e != 0) {
-                    xh5Var.n();
-                    if (xh5Var.q) {
-                        xh5Var.q = false;
-                        xh5Var.c();
-                        return;
-                    }
-                    if (xh5Var.e == 3) {
-                        xh5Var.e();
-                    } else {
-                        xh5Var.d();
-                    }
-                    xh5Var.a.invalidate();
-                    xh5Var.b.s();
-                    return;
-                }
-                return;
-            case 9:
-                al5 al5Var = (al5) this.b;
-                pl5 pl5Var = al5Var.f;
-                mj5 mj5Var = pl5Var.k1;
-                oz5 oz5Var = al5Var.d;
-                if (oz5Var != null) {
-                    mj5Var.O0 = oz5Var;
-                    mj5Var.u1 = null;
-                    mj5Var.v1 = null;
-                    al5Var.d = null;
-                }
-                TLRPC.Chat O0 = kq7.w1(pl5Var.m1.a).O0(Long.valueOf(-al5Var.e));
-                oz5 a = oz5.a(0, O0);
-                oz5 a2 = oz5.a(1, O0);
-                if (oz5.e(al5Var.b) == null) {
-                    a2 = oz5.e(al5Var.c);
-                }
-                mj5Var.setCreateThumbFromParent(false);
-                mj5Var.H(null, a, a2, true);
-                al5Var.c = null;
-                al5Var.b = null;
-                an.a4(pl5Var.I1);
-                al5Var.a(1.0f);
-                return;
-            case 10:
-                wb wbVar = ((dl5) this.b).g;
-                if (wbVar != null) {
-                    wbVar.invalidate();
-                    return;
-                }
-                return;
-            case 11:
-                ((rl5) this.b).invalidate();
-                return;
-            case 12:
-                bm5 bm5Var = (bm5) this.b;
-                GroupCallMessage groupCallMessage = bm5Var.L;
-                if (groupCallMessage != null) {
-                    bm5Var.a.a(groupCallMessage.isSendDelayed(), true);
-                    bm5Var.b.a(bm5Var.L.isSendError(), true);
-                    return;
-                }
-                return;
-            case 13:
-                ((pm5) this.b).requestLayout();
-                return;
-            case 14:
-                ((wm5) this.b).h(true);
-                return;
-            case 15:
-                fn5 fn5Var = (fn5) this.b;
-                int i = fn5.c0;
-                gn5 gn5Var = fn5Var.b0;
-                dn5 dn5Var = gn5Var.b;
-                if (dn5Var != null) {
-                    if (dn5Var.a.contains(fn5Var) || gn5Var.b.c.contains(fn5Var)) {
-                        gn5Var.b.i(false);
-                        return;
+                    break;
+            }
+        } else {
+            x87 x87Var3 = (x87) ((hd8) obj).b;
+            arrayList3.add(x87Var3);
+            fv8Var.v(x87Var3);
+            fv8Var.x(x87Var3);
+        }
+        try {
+            int size2 = arrayList2.size();
+            while (true) {
+                size2--;
+                if (size2 < 0) {
+                    int size3 = arrayList.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList.get(i3);
+                        i3++;
+                        a((t87) obj3, i, obj, i2);
                     }
                     return;
                 }
-                return;
-            case 16:
-                qn5 qn5Var = (qn5) this.b;
-                qn5Var.T0 = null;
-                qn5Var.setVisibleParticipant(true);
-                return;
-            case 17:
-                ap5 ap5Var = (ap5) this.b;
-                ap5Var.x = null;
-                ap5Var.y = null;
-                ap5Var.H = null;
-                ap5Var.I = null;
-                ap5Var.K = null;
-                ap5Var.J = null;
-                ap5Var.L = 0.0d;
-                ap5Var.m0(false, true);
-                ap5Var.d.m(null, null, ap5Var.r, null);
-                ap5Var.f.setAnimation(ap5Var.T);
-                ap5Var.T.I(0);
-                return;
-            case 18:
-                sw2.v(null, 2131749020, x51.b0(((kp5) this.b).c), R.raw.done, 36);
-                return;
-            case 19:
-                gp3 gp3Var = ((bfa) ((gr5) this.b)).i0;
-                if (gp3Var.A0.canScrollVertically(-1)) {
-                    return;
+                z87 z87Var = (z87) ((WeakReference) arrayList2.get(size2)).get();
+                if (z87Var == null) {
+                    arrayList2.remove(size2);
+                } else {
+                    arrayList.addAll(z87Var.b);
                 }
-                gp3Var.z0.g1(0, 0);
-                return;
-            case 20:
-                ((ks5) this.b).b.a();
-                return;
-            case 21:
-                yo0 yo0Var = (yo0) this.b;
-                Utilities.g.b(new jn4((Object) yo0Var, (Object) new ArrayList(((qs5) yo0Var.c).f), (Object) ((qs5) yo0Var.c).r, (byte) 24));
-                return;
-            case 22:
-                ((kc5) this.b).b1();
-                return;
-            case 23:
-                ((HttpGetFileTask) this.b).lambda$doInBackground$1();
-                return;
-            case 24:
-                ((ba3) this.b).requestLayout();
-                return;
-            case 25:
-                ((nz5) ((tl) this.b).b).e(null);
-                return;
-            case 26:
-                i16 i16Var = (i16) this.b;
-                tj9 tj9Var = i16Var.o1;
-                if (i16Var.q1) {
-                    tj9Var.getAnimatedDrawable().G(0);
-                    tj9Var.setAnimation(i16Var.r1);
-                    tj9Var.d();
-                    return;
-                }
-                return;
-            case 27:
-                o46 o46Var = (o46) this.b;
-                n46 n46Var2 = o46Var.M;
-                int i2 = ord.X5;
-                int v0 = ord.v0(null, i2, false);
-                int i3 = n46.H;
-                n46Var2.a(R.drawable.intro_powerful_mask, 17, v0, true);
-                o46Var.M.c();
-                n46 n46Var3 = o46Var.M;
-                n46Var3.b(n46Var3.w, 23, true);
-                o46Var.M.d();
-                Intro.a(ord.v0(null, i2, false));
-                return;
-            case 28:
-                l46 l46Var = (l46) this.b;
-                long currentTimeMillis = System.currentTimeMillis();
-                o46 o46Var2 = (o46) l46Var.b;
-                Intro.setPage(o46Var2.L);
-                Intro.setDate((currentTimeMillis - o46Var2.N) / 1000.0f);
-                Intro.onDrawFrame(0);
-                n46 n46Var4 = o46Var2.M;
-                if (n46Var4 == null || !n46Var4.isAlive() || (eGLDisplay = (n46Var = o46Var2.M).c) == null || (eGLSurface = n46Var.f) == null) {
-                    return;
-                }
-                try {
-                    n46Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            default:
-                o46 o46Var3 = (o46) ((fx0) this.b).c;
-                o46Var3.presentFragment(new xu6(), true);
-                o46Var3.Q = true;
-                return;
+            }
+        } finally {
+            arrayList.clear();
         }
     }
 }

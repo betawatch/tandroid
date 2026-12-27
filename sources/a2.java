@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class a2 extends rj0 implements h11 {
     public rj0 d;
@@ -45,7 +45,7 @@ public abstract class a2 extends rj0 implements h11 {
     }
 
     @Override // h11
-    public final g03 getParent() {
+    public final f03 getParent() {
         return this.d;
     }
 
@@ -61,7 +61,7 @@ public abstract class a2 extends rj0 implements h11 {
     }
 
     @Override // h11
-    public final void setParent(g03 g03Var) {
-        this.d = (rj0) g03Var;
+    public final void setParent(f03 f03Var) {
+        this.d = (rj0) f03Var;
     }
 }

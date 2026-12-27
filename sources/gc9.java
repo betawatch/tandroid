@@ -1,533 +1,464 @@
 // default package
 
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantLock;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.LinearInterpolator;
+import android.widget.TextView;
+import java.math.BigDecimal;
+import java.util.Locale;
+import java.util.WeakHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class gc9 {
-    public static final gc9 x = new gc9();
-    public volatile int b;
-    public int c;
-    public int d;
-    public int e;
-    public fc9 f;
-    public long g;
-    public int h;
-    public int k;
-    public int l;
-    public double m;
-    public double t;
-    public boolean w;
-    public final ReentrantLock a = new ReentrantLock();
-    public double i = Double.NaN;
-    public final float[] j = new float[1024];
-    public final float[] n = new float[1024];
-    public final float[] o = new float[1024];
-    public final float[] p = new float[1024];
-    public final float[] q = new float[512];
-    public final float[] r = new float[512];
-    public final float[] s = new float[512];
-    public final ec9 u = new ec9();
-    public final ec9 v = new ec9();
+public final class gc9 extends Dialog {
+    public final RectF H;
+    public final za5 I;
+    public final go0 J;
+    public Bitmap K;
+    public r26 L;
+    public float M;
+    public float N;
+    public boolean O;
+    public final s63 P;
+    public final RectF Q;
+    public final RectF R;
+    public ValueAnimator S;
+    public ValueAnimator T;
+    public float U;
+    public boolean V;
+    public boolean W;
+    public boolean X;
+    public Runnable Y;
+    public final int[] Z;
+    public final e a;
+    public final r89 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final RectF f;
+    public final ec9 h;
+    public final fc9 n;
+    public final nwe r;
+    public final gye s;
+    public final l69 w;
+    public final TextView x;
+    public final Paint y;
 
-    public gc9() {
-        for (int i = 0; i < 1024; i++) {
-            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
-        }
-        for (int i2 = 0; i2 < 512; i2++) {
-            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
-            this.q[i2] = (float) Math.cos(d);
-            this.r[i2] = (float) Math.sin(d);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:145:0x0264  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x01bf  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0238  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0288 A[LOOP:5: B:54:0x0286->B:55:0x0288, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x029b A[LOOP:6: B:58:0x0299->B:59:0x029b, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x02eb A[LOOP:7: B:62:0x02e9->B:63:0x02eb, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0326 A[LOOP:9: B:69:0x0322->B:71:0x0326, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x035c  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x035e A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0367  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(float f) {
-        float[] fArr;
+    public gc9(final e eVar, r89 r89Var, TLRPC.User user, final TL_wallet.card cardVar) {
+        super(eVar.getParentActivity(), R.style.TransparentDialog);
+        final byte b;
         int i;
-        float f2;
-        double[] dArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        double d;
-        int i9;
-        int i10;
-        int i11;
-        double d2;
-        double d3;
-        int i12;
-        int i13;
-        double d4;
-        int i14;
-        int i15;
-        double exp;
-        int i16 = this.k;
-        int i17 = 0;
-        int i18 = 1024;
-        float[] fArr2 = this.j;
-        if (i16 < 1024) {
-            this.k = i16 + 1;
-            fArr2[i16] = f;
-        } else {
-            System.arraycopy(fArr2, 1, fArr2, 0, 1023);
-            fArr2[1023] = f;
+        String a0;
+        RectF rectF = new RectF();
+        this.f = rectF;
+        this.y = new Paint(3);
+        this.H = new RectF();
+        za5 za5Var = new za5();
+        this.I = za5Var;
+        this.L = r26.e;
+        this.P = new s63((byte) 13);
+        this.Q = new RectF();
+        this.R = new RectF();
+        this.Z = new int[2];
+        this.a = eVar;
+        this.b = r89Var;
+        boolean z = user != null && user.id == aee.h(eVar.getCurrentAccount()).e();
+        this.e = z;
+        boolean z2 = (user == null || z || !wp7.w1(eVar.getCurrentAccount()).r4.C0.f) ? false : true;
+        this.c = z2;
+        this.d = (user == null || z || z2) ? false : true;
+        r89Var.getLocationOnScreen(new int[2]);
+        rectF.set(r89Var.w);
+        rectF.offset(r13[0], r13[1]);
+        an.T(getWindow());
+        ec9 ec9Var = new ec9(this, getContext());
+        this.h = ec9Var;
+        fc9 fc9Var = new fc9(this, getContext());
+        this.n = fc9Var;
+        fc9Var.setAlpha(0.0f);
+        ec9Var.addView(fc9Var, hyg.c(-1.0f, -1));
+        ec9Var.setClipChildren(false);
+        ec9Var.setClipToPadding(false);
+        ec9Var.setOnClickListener(new py8(this, (byte) 10));
+        yb8 yb8Var = new yb8(this, (byte) 24);
+        WeakHashMap weakHashMap = dme.a;
+        vle.i(ec9Var, yb8Var);
+        nwe nweVar = new nwe(getContext());
+        this.r = nweVar;
+        nweVar.setDiamondOnCard(true);
+        int currentAccount = eVar.getCurrentAccount();
+        String r = nee.r(user);
+        Locale locale = Locale.ROOT;
+        nweVar.setCardHolder(r.toUpperCase(locale));
+        if (!TextUtils.isEmpty(cardVar.address)) {
+            nweVar.setCardNumber(nwe.d(cardVar.address.toUpperCase(locale)));
         }
-        this.g++;
-        this.m += f * f;
-        int i19 = this.l + 1;
-        this.l = i19;
-        if (i19 >= 512) {
-            this.l = 0;
-            if (this.k == 1024) {
-                int i20 = 0;
-                while (true) {
-                    fArr = this.n;
-                    if (i20 >= 1024) {
+        long j = cardVar.totalBalance();
+        nweVar.j(currentAccount, j);
+        CharSequence s = c.F(currentAccount).s(j, false);
+        if (!TextUtils.isEmpty(s)) {
+            nweVar.S.c(s, false, true);
+        }
+        nweVar.k(cardVar.hasStakedBalance() ? cardVar.staked_balance : 0L, (cardVar.hasStakedBalance() && cardVar.hasMonthlyProfit()) ? Math.max(0L, cardVar.monthly_profit) : 0L);
+        final byte b2 = 0;
+        nweVar.setCardOnClickListener(new View.OnClickListener(this) { // from class: dc9
+            public final /* synthetic */ gc9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                TL_wallet.card cardVar2 = cardVar;
+                e eVar2 = eVar;
+                gc9 gc9Var = this.b;
+                switch (b3) {
+                    case 0:
+                        if (!gc9Var.V) {
+                            if (!gc9Var.e) {
+                                if (!TextUtils.isEmpty(cardVar2.address)) {
+                                    bwe.Z0(gc9Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !gc9Var.c ? null : new h98((Object) gc9Var, (Object) eVar2, (Object) cardVar2, (byte) 29), eVar2.getResourceProvider());
+                                    break;
+                                }
+                            } else {
+                                bwe.Y0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), gc9Var.getContext());
+                                break;
+                            }
+                        }
                         break;
-                    }
-                    fArr[Integer.reverse(i20) >>> 22] = fArr2[i20] * this.p[i20];
-                    i20++;
-                }
-                float[] fArr3 = this.o;
-                Arrays.fill(fArr3, 0.0f);
-                int i21 = 2;
-                while (i21 <= i18) {
-                    int i22 = i21 >> 1;
-                    int i23 = i18 / i21;
-                    int i24 = 0;
-                    while (i24 < i18) {
-                        for (int i25 = 0; i25 < i22; i25++) {
-                            int i26 = i24 + i25;
-                            int i27 = i26 + i22;
-                            int i28 = i25 * i23;
-                            float f3 = this.q[i28];
-                            float f4 = this.r[i28];
-                            float f5 = fArr[i27];
-                            float f6 = fArr3[i27];
-                            float f7 = (f5 * f3) - (f6 * f4);
-                            float f8 = (f6 * f3) + (f5 * f4);
-                            fArr[i27] = fArr[i26] - f7;
-                            fArr3[i27] = fArr3[i26] - f8;
-                            fArr[i26] = fArr[i26] + f7;
-                            fArr3[i26] = fArr3[i26] + f8;
+                    default:
+                        if (!gc9Var.V) {
+                            if (gc9Var.e) {
+                                gc9Var.Y = new l89(eVar2, (byte) 3);
+                            } else if (gc9Var.d) {
+                                gc9Var.Y = new l89(eVar2, (byte) 4);
+                            } else if (gc9Var.c && !TextUtils.isEmpty(cardVar2.address)) {
+                                gc9Var.Y = new ac9(eVar2, cardVar2, (byte) 1);
+                            }
+                            gc9Var.dismiss();
+                            break;
                         }
-                        i24 += i21;
-                        i18 = 1024;
-                    }
-                    i21 <<= 1;
-                    i18 = 1024;
-                }
-                int max = Math.max(1, (int) (153600.0d / this.c));
-                int i29 = 1;
-                float f9 = 0.0f;
-                double d5 = 0.0d;
-                for (int i30 = 512; i29 < i30; i30 = 512) {
-                    float f10 = fArr[i29];
-                    float f11 = fArr3[i29];
-                    float f12 = (f11 * f11) + (f10 * f10);
-                    int i31 = i29;
-                    if (i29 <= max) {
-                        d5 += f12;
-                    }
-                    float log1p = (float) Math.log1p(Math.sqrt(f12));
-                    float[] fArr4 = this.s;
-                    f9 += Math.max(0.0f, log1p - fArr4[i31]);
-                    fArr4[i31] = log1p;
-                    i29 = i31 + 1;
-                }
-                float log10 = (float) (Math.log10(d5 + 1.0E-9d) * 10.0d);
-                float log102 = (float) (Math.log10((this.m / 512.0d) + 1.0E-12d) * 10.0d);
-                fc9 fc9Var = this.f;
-                double d6 = this.g / this.c;
-                double d7 = fc9Var.a;
-                int i32 = fc9Var.b;
-                if (i32 > 0) {
-                    double d8 = d6 - fc9Var.c[i32 - 1];
-                    if (d8 <= 0.5d / d7 || d8 > 0.25d) {
-                        fc9Var.b = 0;
-                        fc9Var.i = 0;
-                        fc9Var.j = false;
-                        fc9Var.p = 0.0f;
-                        fc9Var.o = 0.0f;
-                        fc9Var.q = false;
-                        fc9Var.w = 0;
-                        fc9Var.x = null;
-                        i = 1;
-                        f2 = log102;
-                        fc9Var.z = Double.NEGATIVE_INFINITY;
-                        i32 = 0;
-                        dArr = fc9Var.c;
-                        if (i32 != dArr.length) {
-                            i2 = i;
-                            int i33 = (int) (d7 * 24.0d);
-                            if (i32 > i33 + 256) {
-                                int i34 = i32 - i33;
-                                System.arraycopy(dArr, i34, dArr, 0, i32 - i34);
-                                float[] fArr5 = fc9Var.d;
-                                System.arraycopy(fArr5, i34, fArr5, 0, fc9Var.b - i34);
-                                float[] fArr6 = fc9Var.e;
-                                System.arraycopy(fArr6, i34, fArr6, 0, fc9Var.b - i34);
-                                float[] fArr7 = fc9Var.f;
-                                System.arraycopy(fArr7, i34, fArr7, 0, fc9Var.b - i34);
-                                int min = Math.min(i34, fc9Var.i);
-                                float[] fArr8 = fc9Var.g;
-                                System.arraycopy(fArr8, min, fArr8, 0, fc9Var.i - min);
-                                float[] fArr9 = fc9Var.h;
-                                System.arraycopy(fArr9, min, fArr9, 0, fc9Var.i - min);
-                                fc9Var.i -= min;
-                                fc9Var.b -= i34;
-                            } else {
-                                int i35 = i32 << i2;
-                                fc9Var.c = Arrays.copyOf(dArr, i35);
-                                fc9Var.d = Arrays.copyOf(fc9Var.d, i35);
-                                fc9Var.e = Arrays.copyOf(fc9Var.e, i35);
-                                fc9Var.f = Arrays.copyOf(fc9Var.f, i35);
-                                fc9Var.g = Arrays.copyOf(fc9Var.g, i35);
-                                fc9Var.h = Arrays.copyOf(fc9Var.h, i35);
-                            }
-                        } else {
-                            i2 = i;
-                        }
-                        double[] dArr2 = fc9Var.c;
-                        int i36 = fc9Var.b;
-                        dArr2[i36] = d6;
-                        fc9Var.d[i36] = log10;
-                        fc9Var.e[i36] = f2;
-                        fc9Var.f[i36] = f9;
-                        fc9Var.b = i36 + i2;
-                        fc9Var.f();
-                        if (d6 - fc9Var.z >= 1.0d && (i3 = fc9Var.b) >= 210) {
-                            int max2 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
-                            double d9 = fc9Var.c[i3 - 1];
-                            fc9Var.z = d9;
-                            float[] fArr10 = fc9Var.d;
-                            int i37 = fc9Var.b;
-                            float[] copyOf = Arrays.copyOf(fArr10, i37);
-                            Arrays.sort(copyOf);
-                            float f13 = copyOf[i37 / 10];
-                            float f14 = copyOf[(i37 * 98) / 100];
-                            boolean z = i2;
-                            float[] fArr11 = new float[2];
-                            fArr11[0] = f13;
-                            fArr11[z ? 1 : 0] = f14;
-                            float[] fArr12 = fc9Var.e;
-                            int i38 = fc9Var.b;
-                            float[] copyOf2 = Arrays.copyOf(fArr12, i38);
-                            Arrays.sort(copyOf2);
-                            float f15 = copyOf2[i38 / 10];
-                            float f16 = copyOf2[(i38 * 98) / 100];
-                            float[] fArr13 = new float[2];
-                            fArr13[0] = f15;
-                            fArr13[z ? 1 : 0] = f16;
-                            if (fc9Var.j) {
-                                fc9Var.k = fArr11[0];
-                                fc9Var.l = fArr11[z ? 1 : 0];
-                                fc9Var.m = fArr13[0];
-                                fc9Var.n = fArr13[z ? 1 : 0];
-                                fc9Var.j = z;
-                                fc9Var.f();
-                            } else {
-                                float f17 = fc9Var.k;
-                                fc9Var.k = kl4.z(fArr11[0], f17, 0.3f, f17);
-                                float f18 = fc9Var.l;
-                                fc9Var.l = kl4.z(fArr11[z ? 1 : 0], f18, 0.3f, f18);
-                                float f19 = fc9Var.m;
-                                fc9Var.m = kl4.z(fArr13[0], f19, 0.3f, f19);
-                                float f20 = fc9Var.n;
-                                fc9Var.n = kl4.z(fArr13[z ? 1 : 0], f20, 0.3f, f20);
-                            }
-                            float[] fArr14 = fc9Var.f;
-                            i4 = i3 - max2;
-                            int i39 = (int) (d7 * 0.5d);
-                            double[] dArr3 = new double[i4 + 1];
-                            i5 = 0;
-                            while (i5 < i4) {
-                                int i40 = i5 + 1;
-                                dArr3[i40] = dArr3[i5] + fArr14[i5 + max2];
-                                i5 = i40;
-                            }
-                            float[] fArr15 = new float[i4];
-                            i6 = 0;
-                            while (i6 < i4) {
-                                int max3 = Math.max(i17, i6 - i39);
-                                int min2 = Math.min(i4, i6 + i39 + 1);
-                                double d10 = dArr3[min2] - dArr3[max3];
-                                int i41 = min2 - max3;
-                                int i42 = max2;
-                                fArr15[i6] = Math.max(0.0f, fArr14[i42 + i6] - ((float) (d10 / i41)));
-                                i6++;
-                                i17 = i17;
-                                max2 = i42;
-                            }
-                            i7 = i17;
-                            int i43 = max2;
-                            float[] fArr16 = (float[]) fArr15.clone();
-                            Arrays.sort(fArr16);
-                            float max4 = Math.max(fArr16[(i4 * 99) / 100], 1.0E-6f);
-                            for (i8 = i7; i8 < i4; i8++) {
-                                fArr15[i8] = Math.min(fArr15[i8] / max4, 1.5f);
-                            }
-                            fc9Var.x = fArr15;
-                            fc9Var.y = fc9Var.c[i43];
-                            d = 60.0d * d7;
-                            i9 = (int) (d / 180.0d);
-                            i10 = (int) (d / 70.0d);
-                            i11 = i7;
-                            d2 = 0.0d;
-                            while (i9 <= i10 && i9 < i4) {
-                                i14 = i4;
-                                i15 = i7;
-                                double d11 = 0.0d;
-                                while (i15 < i14 - i9) {
-                                    d11 += fArr15[i15] * fArr15[i15 + i9];
-                                    i15++;
-                                    d = d;
-                                }
-                                double d12 = d;
-                                double log = Math.log((d12 / i9) / 120.0d) / 0.6931471805599453d;
-                                exp = Math.exp((-0.5d) * log * log) * d11;
-                                if (exp <= d2) {
-                                    d2 = exp;
-                                    i11 = i9;
-                                }
-                                i9++;
-                                i4 = i14;
-                                d = d12;
-                            }
-                            if (i11 > 0) {
-                                float[] fArr17 = fc9Var.x;
-                                double d13 = i11;
-                                double d14 = i11 - 1;
-                                double d15 = -1.0d;
-                                double d16 = 0.0d;
-                                while (true) {
-                                    d3 = d7;
-                                    int i44 = 1;
-                                    if (d14 > i11 + 1) {
-                                        break;
-                                    }
-                                    double d17 = d15;
-                                    double d18 = 0.0d;
-                                    while (d18 < d14) {
-                                        double d19 = d18;
-                                        double d20 = 0.0d;
-                                        while (true) {
-                                            d4 = d17;
-                                            double d21 = d19;
-                                            if (d21 >= fArr17.length - i44) {
-                                                break;
-                                            }
-                                            d20 += fc9.a(fArr17, d21);
-                                            d19 = d21 + d14;
-                                            d17 = d4;
-                                            i44 = 1;
-                                        }
-                                        if (d20 > d4) {
-                                            d13 = d14;
-                                            d16 = d18;
-                                            d17 = d20;
-                                        } else {
-                                            d17 = d4;
-                                        }
-                                        d18 += 0.5d;
-                                        i44 = 1;
-                                    }
-                                    d14 += 0.01d;
-                                    d7 = d3;
-                                    d15 = d17;
-                                }
-                                double[] dArr4 = new double[2];
-                                dArr4[i7] = d13;
-                                dArr4[1] = d16;
-                                double d22 = dArr4[i7] / d3;
-                                double d23 = fc9Var.y;
-                                double d24 = (dArr4[1] / d3) + d23;
-                                boolean z2 = fc9Var.q;
-                                double max5 = Math.max(d23, d9 - 0.5d);
-                                if (fc9Var.q) {
-                                    int c = fc9Var.c(max5);
-                                    double d25 = fc9Var.s;
-                                    double d26 = c - fc9Var.t;
-                                    double d27 = fc9Var.r;
-                                    double d28 = (d26 * d27) + d25;
-                                    if (Math.abs((d22 / d27) - 1.0d) < 0.04d) {
-                                        double rint = (Math.rint((d28 - d24) / d22) * d22) + d24;
-                                        double d29 = fc9Var.r;
-                                        fc9Var.r = ((d22 - d29) * 0.3d) + d29;
-                                        fc9Var.s = ((rint - d28) * 0.3d) + d28;
-                                        fc9Var.t = c;
-                                        i13 = 0;
-                                        fc9Var.w = 0;
-                                    } else {
-                                        if (fc9Var.w <= 0 || Math.abs((d22 / fc9Var.v) - 1.0d) >= 0.04d) {
-                                            fc9Var.w = 1;
-                                            i12 = 1;
-                                        } else {
-                                            i12 = fc9Var.w + 1;
-                                            fc9Var.w = i12;
-                                        }
-                                        fc9Var.v = d22;
-                                        if (i12 >= 2) {
-                                            fc9Var.s = (Math.floor((max5 - d24) / d22) * d22) + d24;
-                                            fc9Var.r = d22;
-                                            fc9Var.t = c;
-                                            i13 = 0;
-                                            fc9Var.w = 0;
-                                        } else {
-                                            i13 = 0;
-                                        }
-                                    }
-                                } else {
-                                    fc9Var.q = true;
-                                    fc9Var.r = d22;
-                                    fc9Var.s = d24;
-                                    i13 = i7;
-                                    fc9Var.t = i13;
-                                    fc9Var.u = i13;
-                                    fc9Var.w = i13;
-                                }
-                                if (fc9Var.q) {
-                                    float[] fArr18 = new float[4];
-                                    int c2 = fc9Var.c(d9);
-                                    for (int c3 = fc9Var.c(fc9Var.y) + 1; c3 <= c2; c3++) {
-                                        int b = fc9Var.b(((c3 - fc9Var.t) * fc9Var.r) + fc9Var.s);
-                                        if (b >= 0 && b < fc9Var.i) {
-                                            int i45 = ((c3 % 4) + 4) % 4;
-                                            fArr18[i45] = fArr18[i45] + fc9Var.g[b];
-                                        }
-                                    }
-                                    for (int i46 = 1; i46 < 4; i46++) {
-                                        if (fArr18[i46] > fArr18[i13]) {
-                                            i13 = i46;
-                                        }
-                                    }
-                                    if (!z2 || fArr18[i13] > fArr18[fc9Var.u] * 1.15f) {
-                                        fc9Var.u = i13;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                i = 1;
-                f2 = log102;
-                dArr = fc9Var.c;
-                if (i32 != dArr.length) {
-                }
-                double[] dArr22 = fc9Var.c;
-                int i362 = fc9Var.b;
-                dArr22[i362] = d6;
-                fc9Var.d[i362] = log10;
-                fc9Var.e[i362] = f2;
-                fc9Var.f[i362] = f9;
-                fc9Var.b = i362 + i2;
-                fc9Var.f();
-                if (d6 - fc9Var.z >= 1.0d) {
-                    int max22 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
-                    double d92 = fc9Var.c[i3 - 1];
-                    fc9Var.z = d92;
-                    float[] fArr102 = fc9Var.d;
-                    int i372 = fc9Var.b;
-                    float[] copyOf3 = Arrays.copyOf(fArr102, i372);
-                    Arrays.sort(copyOf3);
-                    float f132 = copyOf3[i372 / 10];
-                    float f142 = copyOf3[(i372 * 98) / 100];
-                    boolean z3 = i2;
-                    float[] fArr112 = new float[2];
-                    fArr112[0] = f132;
-                    fArr112[z3 ? 1 : 0] = f142;
-                    float[] fArr122 = fc9Var.e;
-                    int i382 = fc9Var.b;
-                    float[] copyOf22 = Arrays.copyOf(fArr122, i382);
-                    Arrays.sort(copyOf22);
-                    float f152 = copyOf22[i382 / 10];
-                    float f162 = copyOf22[(i382 * 98) / 100];
-                    float[] fArr132 = new float[2];
-                    fArr132[0] = f152;
-                    fArr132[z3 ? 1 : 0] = f162;
-                    if (fc9Var.j) {
-                    }
-                    float[] fArr142 = fc9Var.f;
-                    i4 = i3 - max22;
-                    int i392 = (int) (d7 * 0.5d);
-                    double[] dArr32 = new double[i4 + 1];
-                    i5 = 0;
-                    while (i5 < i4) {
-                    }
-                    float[] fArr152 = new float[i4];
-                    i6 = 0;
-                    while (i6 < i4) {
-                    }
-                    i7 = i17;
-                    int i432 = max22;
-                    float[] fArr162 = (float[]) fArr152.clone();
-                    Arrays.sort(fArr162);
-                    float max42 = Math.max(fArr162[(i4 * 99) / 100], 1.0E-6f);
-                    while (i8 < i4) {
-                    }
-                    fc9Var.x = fArr152;
-                    fc9Var.y = fc9Var.c[i432];
-                    d = 60.0d * d7;
-                    i9 = (int) (d / 180.0d);
-                    i10 = (int) (d / 70.0d);
-                    i11 = i7;
-                    d2 = 0.0d;
-                    while (i9 <= i10) {
-                        i14 = i4;
-                        i15 = i7;
-                        double d112 = 0.0d;
-                        while (i15 < i14 - i9) {
-                        }
-                        double d122 = d;
-                        double log2 = Math.log((d122 / i9) / 120.0d) / 0.6931471805599453d;
-                        exp = Math.exp((-0.5d) * log2 * log2) * d112;
-                        if (exp <= d2) {
-                        }
-                        i9++;
-                        i4 = i14;
-                        d = d122;
-                    }
-                    if (i11 > 0) {
-                    }
+                        break;
                 }
             }
-            this.m = 0.0d;
+        });
+        nweVar.setOnClickListener(new o30((byte) 1));
+        nweVar.setAlpha(0.0f);
+        ec9Var.addView(nweVar, hyg.c(-2.0f, -2));
+        gye gyeVar = new gye(eVar, nweVar, null, cardVar);
+        this.s = gyeVar;
+        ec9Var.addView(gyeVar, hyg.c(-1.0f, -1));
+        go0 go0Var = new go0(za5Var, za5Var, za5Var);
+        this.J = go0Var;
+        go0Var.h = new tne(ec9Var);
+        go0Var.i = ec9Var;
+        l69 l69Var = new l69(getContext());
+        this.w = l69Var;
+        eo0 c = go0Var.c(l69Var, new xn0(fqd.X5, eVar.getResourceProvider()), false);
+        c.r(an.M(8.0f));
+        c.s(an.M(22.0f));
+        l69Var.setBackground(c);
+        y4h.b(l69Var, 0.02f, 1.2f);
+        y71 y71Var = new y71(eVar.getResourceProvider(), getContext(), true);
+        y71Var.setUseWrapContent(true);
+        y71Var.setPadding(an.M(16.0f), 0, an.M(16.0f), 0);
+        y71Var.setRoundRadius(19);
+        CharSequence M0 = oo6.M0(z ? 2131742484 : z2 ? 2131742439 : 2131748918, null);
+        if (z2) {
+            SpannableStringBuilder append = new SpannableStringBuilder("G  ").append(M0);
+            gr2 gr2Var = new gr2(R.drawable.mini_gram_24, 0);
+            gr2Var.c(an.M(20.0f));
+            gr2Var.y = -1;
+            b = 1;
+            append.setSpan(gr2Var, 0, 1, 33);
+            y71Var.i(append, false, true);
+        } else {
+            y71Var.i(M0, false, true);
+            b = 1;
+        }
+        y71Var.setStateListAnimator(null);
+        l69Var.addView(y71Var, hyg.e(-2, -1, 17));
+        l69Var.setContentDescription(M0);
+        l69Var.setOnClickListener(new View.OnClickListener(this) { // from class: dc9
+            public final /* synthetic */ gc9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                TL_wallet.card cardVar2 = cardVar;
+                e eVar2 = eVar;
+                gc9 gc9Var = this.b;
+                switch (b3) {
+                    case 0:
+                        if (!gc9Var.V) {
+                            if (!gc9Var.e) {
+                                if (!TextUtils.isEmpty(cardVar2.address)) {
+                                    bwe.Z0(gc9Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !gc9Var.c ? null : new h98((Object) gc9Var, (Object) eVar2, (Object) cardVar2, (byte) 29), eVar2.getResourceProvider());
+                                    break;
+                                }
+                            } else {
+                                bwe.Y0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), gc9Var.getContext());
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        if (!gc9Var.V) {
+                            if (gc9Var.e) {
+                                gc9Var.Y = new l89(eVar2, (byte) 3);
+                            } else if (gc9Var.d) {
+                                gc9Var.Y = new l89(eVar2, (byte) 4);
+                            } else if (gc9Var.c && !TextUtils.isEmpty(cardVar2.address)) {
+                                gc9Var.Y = new ac9(eVar2, cardVar2, (byte) 1);
+                            }
+                            gc9Var.dismiss();
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        l69Var.setAlpha(0.0f);
+        l69Var.setVisibility(c() ? 0 : 8);
+        ec9Var.addView(l69Var, hyg.e(-2, 60, 81));
+        TextView textView = new TextView(getContext());
+        this.x = textView;
+        textView.setTextSize(14.0f);
+        textView.setTypeface(an.o());
+        textView.setGravity(17);
+        textView.setLineSpacing(an.M(18.0f) - textView.getPaint().getFontMetricsInt(null), 1.0f);
+        d();
+        textView.setAlpha(0.0f);
+        if (z) {
+            textView.setText(oo6.M0(2131742465, null));
+        } else if (user != null) {
+            String k = nee.k(user, true);
+            long j2 = cardVar.totalBalance();
+            boolean z3 = new BigDecimal(c.v(j2, false)).signum() == 0;
+            String replace = c.z(nwe.e(j2).toString()).toString().replace(' ', (char) 160);
+            if (z3) {
+                a0 = cardVar.hasStakedBalance() ? oo6.a0(null, null, 2131742467, k) : null;
+                i = 0;
+            } else {
+                if (cardVar.hasStakedBalance()) {
+                    long j3 = cardVar.staked_balance;
+                    if (j3 > 0) {
+                        i = 0;
+                        a0 = oo6.a0(null, null, 2131742468, k, replace, c.z(f0f.d(j3)).toString().replace(' ', (char) 160));
+                    }
+                }
+                i = 0;
+                a0 = oo6.a0(null, null, 2131742469, k, replace);
+            }
+            if (a0 != null) {
+                textView.setText(ls5.b(a0, textView.getPaint()));
+            }
+            textView.setVisibility((user != null || TextUtils.isEmpty(textView.getText())) ? 8 : i);
+            ec9Var.addView(textView, hyg.e(-2, -2, 49));
+        }
+        i = 0;
+        textView.setVisibility((user != null || TextUtils.isEmpty(textView.getText())) ? 8 : i);
+        ec9Var.addView(textView, hyg.e(-2, -2, 49));
+    }
+
+    public final void a(float f) {
+        boolean z;
+        ValueAnimator valueAnimator = this.S;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (f != 1.0f) {
+            z = false;
+        } else {
+            if (this.X) {
+                return;
+            }
+            this.X = true;
+            z = true;
+        }
+        this.O = z;
+        nwe nweVar = this.r;
+        nweVar.getClass();
+        nweVar.setLayerType(2, null);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M, f);
+        this.S = ofFloat;
+        ofFloat.setDuration(f == 1.0f ? 650L : 380L);
+        this.S.setInterpolator(new LinearInterpolator());
+        this.S.addUpdateListener(new bc9(this, (byte) 1));
+        this.S.addListener(new v7(this, f, (byte) 5));
+        this.S.start();
+    }
+
+    public final void b() {
+        if (this.W) {
+            return;
+        }
+        this.W = true;
+        this.r.setLayerType(0, null);
+        this.b.setEjectProgress(0.0f);
+        super.dismiss();
+        this.s.p();
+        this.I.b(null);
+        this.K = null;
+        if (this.Y == null || this.a.getParentActivity() == null) {
+            return;
+        }
+        Runnable runnable = this.Y;
+        this.Y = null;
+        an.h3(runnable);
+    }
+
+    public final boolean c() {
+        return this.c || this.d || this.e;
+    }
+
+    public final void d() {
+        boolean o = fqd.I.o();
+        Bitmap bitmap = this.K;
+        TextView textView = this.x;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            ec9 ec9Var = this.h;
+            if (ec9Var.getWidth() > 0 && ec9Var.getHeight() > 0) {
+                o = an.B(this.K.getPixel(Utilities.j((int) (((((float) (textView.getRight() + textView.getLeft())) / 2.0f) / ((float) ec9Var.getWidth())) * ((float) this.K.getWidth())), this.K.getWidth() - 1, 0), Utilities.j((int) (((((float) (textView.getBottom() + textView.getTop())) / 2.0f) / ((float) ec9Var.getHeight())) * ((float) this.K.getHeight())), this.K.getHeight() - 1, 0))) < 0.5f;
+            }
+        }
+        textView.setTextColor(fqd.q1(0.41f, o ? -1 : -16777216));
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.W || this.V) {
+            return;
+        }
+        this.V = true;
+        ValueAnimator valueAnimator = this.T;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.w.setEnabled(false);
+        if (!this.h.isAttachedToWindow() || this.M == 0.0f) {
+            b();
+        } else {
+            a(0.0f);
         }
     }
 
-    public final double b(double d) {
-        int i = 0;
-        double d2 = 0.0d;
-        while (true) {
-            ec9 ec9Var = this.u;
-            if (i >= ec9Var.f) {
-                return d2 * this.t;
-            }
-            double d3 = ec9Var.d[i] - d;
-            if (d3 > 0.0d && d3 < 3.0d) {
-                d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * ec9Var.e[i];
-            }
-            i++;
+    public final void e() {
+        float f;
+        float interpolation = c93.g.getInterpolation(Math.max(0.0f, Math.min(1.0f, this.M / 0.4f)));
+        float j = rw2.j(this.M, 0.3f, 0.7f, 1.0f, 0.0f);
+        float interpolation2 = c93.h.getInterpolation(j);
+        if (this.O) {
+            double d = 6.614378f * j;
+            f = 1.0f - (((1.1338935f * ((float) Math.sin(d))) + ((float) Math.cos(d))) * ((float) Math.exp((-7.5f) * j)));
+        } else {
+            f = interpolation2;
+        }
+        nwe nweVar = this.r;
+        float width = nweVar.getWidth();
+        float height = nweVar.getHeight();
+        RectF rectF = this.f;
+        float max = Math.max(0.2f, Math.min(1.0f, rectF.width() / Math.max(1.0f, height)));
+        float V1 = an.V1(max, 1.0f, f);
+        float centerY = rectF.centerY();
+        int[] iArr = this.Z;
+        float f2 = centerY - iArr[1];
+        float f3 = max * width;
+        float centerX = rectF.centerX() - iArr[0];
+        float f4 = width / 2.0f;
+        float f5 = height / 2.0f;
+        float V12 = an.V1(centerX, nweVar.getLeft() + f4, f);
+        float V13 = an.V1((f3 * interpolation) + (f2 - (f3 / 2.0f)), nweVar.getTop() + f5, f);
+        float f6 = 1.0f - f;
+        float f7 = (-90.0f) * f6;
+        double d2 = f7;
+        float cos = (float) Math.cos(Math.toRadians(d2));
+        float sin = (float) Math.sin(Math.toRadians(d2));
+        float f8 = centerX - V12;
+        float f9 = f2 - V13;
+        float f10 = (((sin * f9) + (cos * f8)) / V1) + f4;
+        float f11 = (((cos * f9) + ((-sin) * f8)) / V1) + f5;
+        float V14 = an.V1(f10, f4, interpolation2);
+        float V15 = an.V1(f11, f5, interpolation2);
+        float f12 = V14 - f4;
+        float f13 = V15 - f5;
+        nweVar.setPivotX(V14);
+        nweVar.setPivotY(V15);
+        nweVar.setScaleX(V1);
+        nweVar.setScaleY(V1);
+        nweVar.setRotation(f7);
+        nweVar.setRotationX(35.0f * f6);
+        nweVar.setTranslationX((((cos * f12) - (sin * f13)) * V1) + ((V12 - nweVar.getLeft()) - V14));
+        nweVar.setTranslationY(wr1.g(cos, f13, sin * f12, V1, (V13 - nweVar.getTop()) - V15));
+        nweVar.setAlpha(this.M > 0.0f ? 1.0f : 0.0f);
+        nweVar.setUseGyroscope(this.U * interpolation2);
+        float f14 = 1.0f - interpolation2;
+        this.N = Math.max(0.0f, f2 * f14);
+        this.b.setEjectProgress(interpolation);
+        this.n.setAlpha(this.M);
+        this.s.setAlpha(interpolation2);
+        l69 l69Var = this.w;
+        l69Var.setAlpha(interpolation2);
+        TextView textView = this.x;
+        textView.setAlpha(interpolation2);
+        textView.setTranslationY((-an.M(8.0f)) * f14);
+        l69Var.setTranslationY(an.M(16.0f) * f14);
+        l69Var.setScaleX(an.V1(0.8f, 1.0f, interpolation2));
+        l69Var.setScaleY(an.V1(0.8f, 1.0f, interpolation2));
+        this.h.invalidate();
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        ec9 ec9Var = this.h;
+        setContentView(ec9Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.height = -1;
+        attributes.width = -1;
+        attributes.gravity = q28.D1;
+        attributes.dimAmount = 0.0f;
+        attributes.flags = (attributes.flags & (-3)) | (-2147286784);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        window.setNavigationBarColor(0);
+        ec9Var.setSystemUiVisibility(1792);
+        an.o3(ec9Var, !fqd.I.o());
+        an.s3(window, !fqd.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (an.O1(getContext())) {
+            jba.d(new hy8(this, (byte) 7));
+            super.show();
+            WeakHashMap weakHashMap = dme.a;
+            tle.c(this.h);
         }
     }
 }

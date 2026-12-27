@@ -1,27 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.app.Activity;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ut4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nrd b;
+    public final /* synthetic */ zt4 b;
 
-    public /* synthetic */ ut4(nrd nrdVar, byte b) {
+    public /* synthetic */ ut4(zt4 zt4Var, byte b) {
         this.a = b;
-        this.b = nrdVar;
+        this.b = zt4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        nrd nrdVar = this.b;
+        zt4 zt4Var = this.b;
         switch (b) {
             case 0:
-                e38.e().k(e38.C4, nrdVar, Boolean.TRUE, null, -1);
+                pwa.L();
+                Toast.makeText(zt4Var.getContext(), oo6.M0(pwa.F0 ? 2131751541 : 2131751542, null), 0).show();
+                break;
+            case 1:
+                ProfileActivity.J3((Activity) zt4Var.getContext(), false);
                 break;
             default:
-                nrdVar.r();
-                break;
+                zt4Var.n = true;
+                try {
+                    zt4Var.performHapticFeedback(0);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

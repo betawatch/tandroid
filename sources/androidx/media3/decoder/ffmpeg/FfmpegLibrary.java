@@ -1,6 +1,6 @@
 package androidx.media3.decoder.ffmpeg;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class FfmpegLibrary {
     public static String a;
@@ -8,7 +8,7 @@ public final class FfmpegLibrary {
     public static String c;
 
     static {
-        m67.a("media3.decoder.ffmpeg");
+        y57.a("media3.decoder.ffmpeg");
         b = -1;
     }
 
@@ -123,7 +123,7 @@ public final class FfmpegLibrary {
         if (ffmpegHasDecoder(a2)) {
             return true;
         }
-        rmf.g("FfmpegLibrary", "No " + a2 + " decoder available. Check the FFmpeg build configuration.");
+        flf.g("FfmpegLibrary", "No " + a2 + " decoder available. Check the FFmpeg build configuration.");
         return false;
     }
 

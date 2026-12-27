@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-final class zzhv extends b0c implements k15 {
+final class zzhv extends uyb implements j15 {
     int zza;
     final /* synthetic */ zzib zzb;
     final /* synthetic */ zzxn zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhv(zzib zzibVar, zzxn zzxnVar, p13 p13Var) {
-        super(2, p13Var);
+    public zzhv(zzib zzibVar, zzxn zzxnVar, o13 o13Var) {
+        super(2, o13Var);
         this.zzb = zzibVar;
         this.zzc = zzxnVar;
     }
 
     @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, p13Var);
+    public final o13 create(Object obj, o13 o13Var) {
+        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, o13Var);
         zzhvVar.zzd = obj;
         return zzhvVar;
     }
 
-    @Override // k15
+    @Override // j15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhv) create((zzhk) obj, (p13) obj2)).invokeSuspend(rde.a);
+        return ((zzhv) create((zzhk) obj, (o13) obj2)).invokeSuspend(fce.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0045, code lost:
@@ -46,10 +46,10 @@ final class zzhv extends b0c implements k15 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        l23 l23Var = l23.a;
+        k23 k23Var = k23.a;
         try {
             if (i == 0) {
-                q5h.b(obj);
+                c4h.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzib zzibVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -60,11 +60,11 @@ final class zzhv extends b0c implements k15 {
                 obj = new zzhg(new zzhw(zzibVar, zzN, zzM, null));
             } else {
                 if (i != 1) {
-                    q5h.b(obj);
-                    return exb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
+                    c4h.b(obj);
+                    return gwb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
                 }
                 zzhkVar = (zzhk) this.zzd;
-                q5h.b(obj);
+                c4h.b(obj);
             }
             this.zzd = null;
             this.zza = 2;

@@ -1,131 +1,139 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class z37 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ ii0 n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c57 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ z37(q57 q57Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = q57Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    public /* synthetic */ z37(c57 c57Var, boolean z, byte b) {
+        this.a = b;
+        this.b = c57Var;
+        this.c = z;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00b9  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        Throwable th;
         int i;
+        ArrayList arrayList;
+        long j;
         int i2;
-        byte b = this.a;
-        Object obj = this.r;
-        ii0 ii0Var = this.n;
-        switch (b) {
+        boolean z;
+        int i3;
+        switch (this.a) {
             case 0:
-                q57 q57Var = (q57) ii0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i3 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i4 = this.e;
-                int i5 = this.f;
-                long j2 = this.d;
-                if (i3 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            q57Var.getMessagesStorage().H(i4, i5, j, j2);
-                            j2 = j2;
-                            i5 = i5;
-                            i4 = i4;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                            }
-                        }
-                    } catch (Exception e) {
-                        mk4.g(e, true);
-                        return;
-                    }
-                }
-                q57Var.getMessagesStorage().b.beginTransaction();
-                int i6 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                SQLitePreparedStatement executeFast = i6 != 0 ? q57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)") : q57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
-                int size = arrayList.size();
-                int i7 = 0;
-                while (i7 < size) {
-                    Object obj2 = arrayList.get(i7);
-                    i7++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (q57.u(message)) {
-                        executeFast.requery();
-                        vh7.E5(message);
-                        i = i6;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i2 = i3;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i8 = 3;
-                        if (i != 0) {
-                            executeFast.bindLong(3, j2);
-                            i8 = 4;
-                        }
-                        executeFast.bindInteger(i8, message.date);
-                        executeFast.bindInteger(i8 + 1, i5);
-                        executeFast.bindByteBuffer(i8 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i = i6;
-                        i2 = i3;
-                    }
-                    i6 = i;
-                    i3 = i2;
-                }
-                int i9 = i3;
-                executeFast.dispose();
-                if (!z || i4 != 0 || i9 != 0) {
-                    int i10 = (z && i9 == 0) ? 1 : ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    if (i9 != 0) {
-                        q57Var.getMessagesStorage().v(j, i10, ((TLRPC.Message) arrayList.get(0)).id, i5, j2);
-                    } else if (i4 != 0) {
-                        q57Var.getMessagesStorage().v(j, i10, i4, i5, j2);
-                    } else {
-                        q57Var.getMessagesStorage().v(j, i10, ConnectionsManager.DEFAULT_DATACENTER_ID, i5, j2);
-                    }
-                }
-                q57Var.getMessagesStorage().b.commitTransaction();
-                break;
+                c57 c57Var = this.b;
+                boolean[] zArr = c57Var.A0;
+                boolean z2 = this.c;
+                zArr[z2 ? 1 : 0] = false;
+                c57Var.B0[z2 ? 1 : 0] = true;
+                return;
             default:
-                ((at7) ii0Var).H0(this.b, this.e, this.f, this.c, this.d, (TLRPC.messages_Messages) obj, this.h);
-                break;
+                c57 c57Var2 = this.b;
+                boolean z3 = this.c;
+                ArrayList arrayList2 = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                ArrayList arrayList3 = null;
+                long j2 = 0;
+                try {
+                    SQLiteDatabase sQLiteDatabase = c57Var2.getMessagesStorage().b;
+                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
+                    sb.append(z3 ? 1 : 0);
+                    sb.append(" AND id = ");
+                    sb.append(z3 ? 2 : 1);
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                    try {
+                        if (queryFinalized.next()) {
+                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                            if (byteBufferValue != null) {
+                                arrayList = new ArrayList();
+                                try {
+                                    int readInt32 = byteBufferValue.readInt32(false);
+                                    for (int i4 = 0; i4 < readInt32; i4++) {
+                                        arrayList.add(TLRPC.StickerSetCovered.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
+                                    }
+                                    byteBufferValue.reuse();
+                                    arrayList3 = arrayList;
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    i = 0;
+                                    sQLiteCursor = queryFinalized;
+                                    try {
+                                        lk4.g(th, true);
+                                        if (sQLiteCursor != null) {
+                                            sQLiteCursor.dispose();
+                                        }
+                                        i2 = i;
+                                        arrayList3 = arrayList;
+                                        j = j2;
+                                        z = 0;
+                                        c57Var2.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                        return;
+                                    } finally {
+                                    }
+                                }
+                            }
+                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                            if (byteBufferValue2 != null) {
+                                int readInt322 = byteBufferValue2.readInt32(false);
+                                for (int i5 = 0; i5 < readInt322; i5++) {
+                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
+                                }
+                                byteBufferValue2.reuse();
+                            }
+                            int intValue = queryFinalized.intValue(2);
+                            try {
+                                j2 = queryFinalized.longValue(3);
+                                r1 = intValue;
+                                i3 = queryFinalized.intValue(4) == 1 ? 1 : 0;
+                            } catch (Throwable th3) {
+                                i = intValue;
+                                th = th3;
+                                arrayList = arrayList3;
+                                sQLiteCursor = queryFinalized;
+                                lk4.g(th, true);
+                                if (sQLiteCursor != null) {
+                                }
+                                i2 = i;
+                                arrayList3 = arrayList;
+                                j = j2;
+                                z = 0;
+                                c57Var2.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                return;
+                            }
+                        } else {
+                            i3 = 0;
+                        }
+                        queryFinalized.dispose();
+                        i2 = r1;
+                        j = j2;
+                        z = i3;
+                    } catch (Throwable th4) {
+                        th = th4;
+                        i = 0;
+                    }
+                } catch (Throwable th5) {
+                    th = th5;
+                    i = 0;
+                    arrayList = null;
+                }
+                c57Var2.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                return;
         }
-    }
-
-    public /* synthetic */ z37(at7 at7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
-        this.n = at7Var;
-        this.b = i;
-        this.r = messages_messages;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
     }
 }

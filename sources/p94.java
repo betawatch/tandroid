@@ -1,40 +1,20 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class p94 implements c23, Serializable {
-    public static final p94 a = new p94();
+public final class p94 extends s06 {
+    public static final p94 h = new p94(zp9.h, 0);
 
-    @Override // c23
-    public final a23 get(b23 b23Var) {
-        b23Var.getClass();
-        return null;
+    @Override // s06, r3
+    public final Map a() {
+        return this.e;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // c23
-    public final c23 minusKey(b23 b23Var) {
-        b23Var.getClass();
-        return this;
-    }
-
-    @Override // c23
-    public final c23 plus(c23 c23Var) {
-        c23Var.getClass();
-        return c23Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // c23
-    public final Object fold(Object obj, k15 k15Var) {
-        return obj;
+    @Override // s06
+    /* renamed from: m */
+    public final v06 a() {
+        return this.e;
     }
 }

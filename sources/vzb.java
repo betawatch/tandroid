@@ -1,423 +1,456 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
+import android.app.PendingIntent;
+import android.app.PictureInPictureParams;
+import android.app.PictureInPictureUiState;
+import android.app.RemoteAction;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.Rational;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class vzb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class vzb {
+    public final qh3 a;
+    public LaunchActivity b;
+    public yzb c;
+    public ze6 d;
+    public hu8 e;
+    public hu8 f;
+    public iu8 g;
+    public View h;
+    public boolean i;
+    public boolean j;
+    public n97 k;
+    public String n;
+    public boolean o;
+    public boolean q;
+    public String r;
+    public boolean u;
+    public final RectF l = new RectF();
+    public final int[] m = new int[2];
+    public final Rect p = new Rect();
+    public final StringBuilder s = new StringBuilder();
+    public final ArrayList t = new ArrayList();
+    public final tl v = new tl(this, 13);
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
+    public vzb(qh3 qh3Var) {
+        this.a = qh3Var;
     }
 
-    public vzb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
+    public final void a(hu8 hu8Var) {
+        PictureInPictureParams b = b(hu8Var);
+        String str = this.r;
+        if (str == null || !str.equals(this.n)) {
+            this.n = this.r;
+            an.v3(this.b, b);
+        }
     }
 
-    public static Object a(Object obj) {
-        return obj instanceof Activity ? obj : obj instanceof ContextWrapper ? a(((ContextWrapper) obj).getBaseContext()) : obj;
+    public final PictureInPictureParams b(hu8 hu8Var) {
+        PictureInPictureParams.Builder c = zl.c();
+        StringBuilder sb = this.s;
+        boolean z = false;
+        sb.setLength(0);
+        int R = hu8Var.a.R();
+        eu8 eu8Var = hu8Var.a;
+        int q0 = eu8Var.q0();
+        if (R > 0 && q0 > 0) {
+            float f = R / q0;
+            Rational rational = f < 0.45f ? new Rational(45, 100) : f > 2.35f ? new Rational(q28.K3, 100) : new Rational(R, q0);
+            c.setAspectRatio(rational);
+            sb.append(rational);
+        }
+        byte b = hu8Var.c;
+        Rect rect = this.p;
+        if (b != 2) {
+            this.q = e(hu8Var, rect);
+        }
+        if (this.q) {
+            c.setSourceRectHint(rect);
+            sb.append('|');
+            sb.append(rect.toShortString());
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.t;
+        arrayList2.clear();
+        eu8Var.w0(this.b.getMaxNumPictureInPictureActions(), arrayList2);
+        for (int i = 0; i < arrayList2.size(); i++) {
+            du8 du8Var = (du8) arrayList2.get(i);
+            Intent intent = new Intent("org.telegram.utils.pip.ACTION");
+            intent.setPackage(this.b.getPackageName());
+            intent.putExtra("action_id", (int) du8Var.a);
+            PendingIntent broadcast = PendingIntent.getBroadcast(this.b, du8Var.a, intent, 201326592);
+            Icon createWithResource = Icon.createWithResource(this.b, du8Var.b);
+            String str = du8Var.c;
+            RemoteAction remoteAction = new RemoteAction(createWithResource, str, str, broadcast);
+            remoteAction.setEnabled(du8Var.d);
+            arrayList.add(remoteAction);
+        }
+        arrayList2.clear();
+        if (!arrayList.isEmpty() && !this.u) {
+            this.u = true;
+            IntentFilter intentFilter = new IntentFilter("org.telegram.utils.pip.ACTION");
+            int i2 = Build.VERSION.SDK_INT;
+            LaunchActivity launchActivity = this.b;
+            tl tlVar = this.v;
+            if (i2 >= 33) {
+                launchActivity.registerReceiver(tlVar, intentFilter, 4);
+            } else {
+                launchActivity.registerReceiver(tlVar, intentFilter);
+            }
+        }
+        c.setActions(arrayList);
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            RemoteAction remoteAction2 = (RemoteAction) arrayList.get(i3);
+            sb.append('|');
+            sb.append(remoteAction2.getTitle());
+            sb.append(remoteAction2.isEnabled());
+        }
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 31) {
+            if (i4 >= 31 && hu8Var.c != 2) {
+                z = true;
+            }
+            c.setAutoEnterEnabled(z);
+            sb.append('|');
+            sb.append(z);
+        }
+        this.r = sb.toString();
+        return c.build();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x003c, code lost:
-    
-        r15 = r2.a;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0043, code lost:
-    
-        if (r3 == r4) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0045, code lost:
-    
-        if (r3 != 3) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0047, code lost:
-    
-        r3 = r17.getName();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x004b, code lost:
-    
-        if (r10 == false) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0051, code lost:
-    
-        if (r3.equals(r11) == false) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0053, code lost:
-    
-        r8 = r17;
-        r10 = false;
-        r11 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x025b, code lost:
-    
-        r3 = r8.next();
-        r4 = 2;
-        r9 = r9;
-        r10 = r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005d, code lost:
-    
-        if (r3.equals("group") == false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005f, code lost:
-    
-        r2.b = 0;
-        r2.c = 0;
-        r2.d = 0;
-        r2.e = 0;
-        r2.f = true;
-        r2.g = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0073, code lost:
-    
-        if (r3.equals("item") == false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0077, code lost:
-    
-        if (r2.h != false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0079, code lost:
-    
-        r3 = r2.z;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x007b, code lost:
-    
-        if (r3 == null) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0083, code lost:
-    
-        if (r3.a.hasSubMenu() == false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0085, code lost:
-    
-        r2.h = true;
-        r2.b(r15.addSubMenu(r2.b, r2.i, r2.j, r2.k).getItem());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x009b, code lost:
-    
-        r2.h = true;
-        r2.b(r15.add(r2.b, r2.i, r2.j, r2.k));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00b1, code lost:
-    
-        if (r3.equals("menu") == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00b3, code lost:
-    
-        r8 = r17;
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x006b, code lost:
-    
-        r8 = r17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00b8, code lost:
-    
-        if (r10 == false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00bb, code lost:
-    
-        r3 = r17.getName();
-        r14 = r3.equals("group");
-        r8 = r16.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00c6, code lost:
-    
-        if (r14 == false) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00c8, code lost:
-    
-        r3 = r8.obtainStyledAttributes(r18, lj9.p);
-        r2.b = r3.getResourceId(1, 0);
-        r2.c = r3.getInt(3, 0);
-        r2.d = r3.getInt(4, 0);
-        r2.e = r3.getInt(5, 0);
-        r2.f = r3.getBoolean(2, true);
-        r2.g = r3.getBoolean(0, true);
-        r3.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00fe, code lost:
-    
-        if (r3.equals("item") == false) goto L88;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0100, code lost:
-    
-        r3 = r8.obtainStyledAttributes(r18, lj9.q);
-        r2.i = r3.getResourceId(2, 0);
-        r2.j = (r3.getInt(5, r2.c) & (-65536)) | (r3.getInt(6, r2.d) & 65535);
-        r2.k = r3.getText(7);
-        r2.l = r3.getText(8);
-        r2.m = r3.getResourceId(0, 0);
-        r13 = r3.getString(9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013f, code lost:
-    
-        if (r13 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0141, code lost:
-    
-        r13 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0147, code lost:
-    
-        r2.n = r13;
-        r2.o = r3.getInt(16, org.telegram.tgnet.TLObject.FLAG_12);
-        r13 = r3.getString(10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0159, code lost:
-    
-        if (r13 != null) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x015b, code lost:
-    
-        r13 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0161, code lost:
-    
-        r2.p = r13;
-        r2.q = r3.getInt(20, org.telegram.tgnet.TLObject.FLAG_12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0171, code lost:
-    
-        if (r3.hasValue(11) == false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0173, code lost:
-    
-        r2.r = r3.getBoolean(11, false) ? 1 : 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x017e, code lost:
-    
-        r2.s = r3.getBoolean(3, false);
-        r2.t = r3.getBoolean(4, r2.f);
-        r2.u = r3.getBoolean(1, r2.g);
-        r2.v = r3.getInt(21, -1);
-        r2.y = r3.getString(12);
-        r2.w = r3.getResourceId(13, 0);
-        r2.x = r3.getString(15);
-        r4 = r3.getString(14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bb, code lost:
-    
-        if (r4 == null) goto L62;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x01bd, code lost:
-    
-        r13 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x01c0, code lost:
-    
-        if (r13 == false) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x01c4, code lost:
-    
-        if (r2.w != 0) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01c8, code lost:
-    
-        if (r2.x != null) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x01ca, code lost:
-    
-        r2.z = (mf7) r2.a(r4, vzb.f, r16.b);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x01e3, code lost:
-    
-        r2.A = r3.getText(17);
-        r2.B = r3.getText(22);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x01f9, code lost:
-    
-        if (r3.hasValue(19) == false) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x01fb, code lost:
-    
-        r2.D = tx3.b(r3.getInt(19, -1), r2.D);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x0211, code lost:
-    
-        if (r3.hasValue(18) == false) goto L86;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0217, code lost:
-    
-        if (r3.hasValue(18) == false) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0219, code lost:
-    
-        r12 = r3.getResourceId(18, 0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x021d, code lost:
-    
-        if (r12 == 0) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x021f, code lost:
-    
-        r8 = te.g(r8, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x0223, code lost:
-    
-        if (r8 != null) goto L85;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x0229, code lost:
-    
-        r2.C = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x022f, code lost:
-    
-        r3.recycle();
-        r2.h = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0225, code lost:
-    
-        r8 = r3.getColorStateList(18);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x022c, code lost:
-    
-        r2.C = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0208, code lost:
-    
-        r2.D = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x01d7, code lost:
-    
-        if (r13 == false) goto L71;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0034, code lost:
-    
-        r9 = false;
-        r10 = false;
-        r11 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x01d9, code lost:
-    
-        android.util.Log.w("SupportMenuInflater", "Ignoring attribute 'actionProviderClass'. Action view already specified.");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x01e0, code lost:
-    
-        r2.z = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x01bf, code lost:
-    
-        r13 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x017a, code lost:
-    
-        r2.r = r2.e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x015d, code lost:
-    
-        r13 = r13.charAt(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0143, code lost:
-    
-        r13 = r13.charAt(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x023a, code lost:
-    
-        if (r3.equals("menu") == false) goto L91;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x023c, code lost:
-    
-        r2.h = true;
-        r3 = r15.addSubMenu(r2.b, r2.i, r2.j, r2.k);
-        r2.b(r3.getItem());
-        r8 = r17;
-        b(r8, r18, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0038, code lost:
-    
-        if (r9 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x0257, code lost:
-    
-        r8 = r17;
-        r11 = r3;
-        r10 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0262, code lost:
-    
-        ar4.i("Unexpected end of document");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0267, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:?, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x003a, code lost:
-    
-        if (r3 == 1) goto L99;
-     */
+    public final void c() {
+        LaunchActivity launchActivity;
+        h();
+        if (this.u && (launchActivity = this.b) != null) {
+            this.u = false;
+            try {
+                launchActivity.unregisterReceiver(this.v);
+            } catch (Exception e) {
+                lk4.g(e, true);
+            }
+        }
+        yzb yzbVar = this.c;
+        if (yzbVar != null) {
+            an.F2(yzbVar);
+            this.c = null;
+        }
+        ze6 ze6Var = this.d;
+        if (ze6Var != null) {
+            ze6Var.a();
+            this.d = null;
+        }
+        this.b = null;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.j = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0044  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Menu menu) {
-        uzb uzbVar = new uzb(this, menu);
-        int eventType = xmlResourceParser.getEventType();
-        while (true) {
-            int i = 2;
-            if (eventType == 2) {
-                String name = xmlResourceParser.getName();
-                if (!name.equals("menu")) {
-                    ar4.i("Expecting menu, got ".concat(name));
+    public final void d() {
+        Bitmap bitmap;
+        ze6 ze6Var;
+        yzb yzbVar;
+        lu4 lu4Var;
+        hu8 hu8Var = this.f;
+        iu8 iu8Var = this.g;
+        View view = this.h;
+        qh3.e("system: exit to app");
+        if (hu8Var != null && view == null && iu8Var != null && hu8Var.d != 1 && iu8Var.isAvailable()) {
+            try {
+                bitmap = iu8Var.getBitmap();
+            } catch (Throwable th) {
+                lk4.g(th, true);
+            }
+            this.f = null;
+            this.g = null;
+            this.h = null;
+            this.i = false;
+            this.o = false;
+            ze6Var = this.d;
+            if (ze6Var != null) {
+                ze6Var.b(false);
+            }
+            yzbVar = this.c;
+            if (yzbVar != null) {
+                yzbVar.a(null, null);
+            }
+            qh3 qh3Var = this.a;
+            if (hu8Var != null) {
+                eu8 eu8Var = hu8Var.a;
+                if (view != null) {
+                    hu8Var.c = hu8Var.d;
+                    eu8Var.m(view);
+                    eu8Var.G(view);
+                    qh3Var.d();
                     return;
                 }
-                eventType = xmlResourceParser.next();
-            } else {
-                eventType = xmlResourceParser.next();
-                if (eventType == 1) {
-                    break;
+                if (iu8Var != null) {
+                    if (hu8Var.d != 1 || (lu4Var = hu8Var.e) == null) {
+                        hu8Var.c = (byte) 0;
+                        SurfaceTexture surfaceTexture = iu8Var.a;
+                        iu8Var.a = null;
+                        if (surfaceTexture == null && Build.VERSION.SDK_INT >= 26) {
+                            surfaceTexture = zl.d();
+                        }
+                        if (surfaceTexture != null) {
+                            eu8Var.q(surfaceTexture, bitmap);
+                        }
+                    } else {
+                        hu8Var.c = (byte) 1;
+                        lu4Var.m = iu8Var;
+                        an.F2(iu8Var);
+                        lu4Var.l.addView(iu8Var, 0, hyg.c(-1.0f, -1));
+                        lu4Var.a();
+                        lu4Var.l();
+                    }
+                    qh3Var.d();
+                    return;
                 }
+            }
+            qh3Var.d();
+        }
+        bitmap = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
+        this.i = false;
+        this.o = false;
+        ze6Var = this.d;
+        if (ze6Var != null) {
+        }
+        yzbVar = this.c;
+        if (yzbVar != null) {
+        }
+        qh3 qh3Var2 = this.a;
+        if (hu8Var != null) {
+        }
+        qh3Var2.d();
+    }
+
+    public final boolean e(hu8 hu8Var, Rect rect) {
+        if (this.b != null) {
+            if (hu8Var.g()) {
+                lu4 lu4Var = hu8Var.e;
+                RectF rectF = this.l;
+                lu4Var.g(rectF);
+                rectF.round(rect);
+            } else {
+                hu8Var.a.E(rect);
+            }
+            if (!rect.isEmpty()) {
+                View decorView = this.b.getWindow().getDecorView();
+                int[] iArr = this.m;
+                decorView.getLocationOnScreen(iArr);
+                rect.offset(-iArr[0], -iArr[1]);
+                float width = rect.width() / rect.height();
+                if (rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight()) && Math.abs(((rect.width() / rect.height()) / width) - 1.0f) < 0.02f) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void f(Object obj) {
+        hu8 hu8Var;
+        if (Build.VERSION.SDK_INT >= 35 && g09.B(obj) && ((PictureInPictureUiState) obj).isTransitioningToPip() && this.f == null && (hu8Var = this.e) != null) {
+            i(hu8Var);
+        }
+    }
+
+    public final void g() {
+        int i;
+        if (this.b == null || (i = Build.VERSION.SDK_INT) < 26 || i >= 31 || this.f != null) {
+            return;
+        }
+        j();
+        hu8 hu8Var = this.e;
+        if (hu8Var != null) {
+            PictureInPictureParams b = b(hu8Var);
+            i(this.e);
+            try {
+                if (this.b.enterPictureInPictureMode(b)) {
+                    return;
+                }
+                d();
+            } catch (Exception e) {
+                lk4.g(e, true);
+                d();
             }
         }
     }
 
-    @Override // android.view.MenuInflater
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof hf7)) {
-            super.inflate(i, menu);
+    public final void h() {
+        n97 n97Var = this.k;
+        if (n97Var != null) {
+            try {
+                synchronized (n97.c) {
+                    n97.d.remove(n97Var.a.i);
+                }
+                n97Var.a.p();
+            } catch (Exception unused) {
+            }
+            this.k = null;
+        }
+    }
+
+    public final void i(hu8 hu8Var) {
+        lu4 lu4Var;
+        if (this.c == null || this.b == null) {
             return;
         }
-        XmlResourceParser xmlResourceParser = null;
+        StringBuilder sb = new StringBuilder("system: start enter, from state ");
+        byte b = hu8Var.c;
+        eu8 eu8Var = hu8Var.a;
+        sb.append((int) b);
+        qh3.e(sb.toString());
+        Rect rect = new Rect();
+        if (!e(hu8Var, rect)) {
+            rect.setEmpty();
+        }
+        this.f = hu8Var;
+        iu8 iu8Var = null;
+        this.e = null;
+        this.o = true;
+        hu8Var.d = hu8Var.c;
+        View F = hu8Var.e == null ? eu8Var.F(this.b) : null;
+        boolean z = F != null && rect.isEmpty();
+        ze6 ze6Var = this.d;
+        if (ze6Var != null && !z) {
+            ze6Var.b(true);
+        }
+        if (F != null) {
+            if (z) {
+                F.setVisibility(4);
+            }
+            this.c.a(F, rect);
+            eu8Var.i0(F);
+        } else if (hu8Var.c != 1 || (lu4Var = hu8Var.e) == null) {
+            iu8Var = new iu8(this.b);
+            this.c.a(iu8Var, rect);
+            eu8Var.M(iu8Var);
+        } else {
+            iu8 iu8Var2 = lu4Var.m;
+            lu4Var.m = null;
+            lu4Var.d();
+            lu4Var.m();
+            if (iu8Var2 != null) {
+                an.F2(iu8Var2);
+            }
+            this.c.a(iu8Var2, rect);
+            iu8Var = iu8Var2;
+        }
+        this.c.bringToFront();
+        this.g = iu8Var;
+        this.h = F;
+        hu8Var.c = (byte) 2;
+        k(hu8Var);
+    }
+
+    public final void j() {
+        hu8 hu8Var;
+        lu4 lu4Var;
+        LaunchActivity launchActivity = this.b;
+        if (launchActivity == null || Build.VERSION.SDK_INT < 26) {
+            return;
+        }
+        hu8 hu8Var2 = this.f;
+        if (hu8Var2 != null) {
+            if (!this.o) {
+                a(hu8Var2);
+            }
+            k(this.f);
+            return;
+        }
+        if (!n2h.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
+            hu8Var = null;
+        } else {
+            ArrayList arrayList = (ArrayList) this.a.c;
+            int size = arrayList.size() - 1;
+            while (true) {
+                if (size >= 0) {
+                    hu8Var = (hu8) arrayList.get(size);
+                    boolean z = hu8Var.a.N() != 1;
+                    eu8 eu8Var = hu8Var.a;
+                    if (z && hu8Var.c == 0 && eu8Var.J() == null && eu8Var.L() && eu8Var.U()) {
+                        break;
+                    } else {
+                        size--;
+                    }
+                } else {
+                    hu8Var = null;
+                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                        hu8 hu8Var3 = (hu8) arrayList.get(size2);
+                        boolean z2 = hu8Var3.a.N() != 1;
+                        eu8 eu8Var2 = hu8Var3.a;
+                        if (z2 && hu8Var3.c == 1 && eu8Var2.U() && ((lu4Var = hu8Var3.e) == null ? !(!hu8Var3.g || hu8Var3.h) : !(lu4Var.h || lu4Var.n != null)) && (hu8Var == null || eu8Var2.p() > hu8Var.a.p())) {
+                            hu8Var = hu8Var3;
+                        }
+                    }
+                    if (hu8Var == null) {
+                        for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                            hu8 hu8Var4 = (hu8) arrayList.get(size3);
+                            boolean z3 = hu8Var4.a.N() != 1;
+                            eu8 eu8Var3 = hu8Var4.a;
+                            if (z3 && hu8Var4.c == 0 && eu8Var3.a0() && eu8Var3.U() && (hu8Var == null || eu8Var3.p() > hu8Var.a.p())) {
+                                hu8Var = hu8Var4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.e = hu8Var;
+        if (hu8Var != null) {
+            this.j = true;
+            a(hu8Var);
+        } else if (this.j) {
+            this.j = false;
+            this.n = null;
+            an.c3(this.b);
+        }
+        h();
+    }
+
+    public final void k(hu8 hu8Var) {
+        zv8 X = hu8Var != null ? hu8Var.a.X() : null;
+        if (X == null) {
+            h();
+            return;
+        }
+        n97 n97Var = this.k;
+        if (n97Var != null) {
+            ma7 ma7Var = n97Var.a;
+            ma7Var.t();
+            if (ma7Var.t.a == X) {
+                return;
+            }
+        }
+        h();
         try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
+            h97 h97Var = new h97(this.b, X);
+            h97Var.c = "utils-pip-media-session";
+            this.k = h97Var.a();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
     }
 }

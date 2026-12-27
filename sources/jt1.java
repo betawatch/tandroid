@@ -1,92 +1,58 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jt1 implements View.OnTouchListener {
-    public View a;
-    public o8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final k45 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ImageView w;
-    public final /* synthetic */ rx1 x;
+public final class jt1 extends vb2 {
+    public final /* synthetic */ qx1 E0;
 
-    public jt1(rx1 rx1Var, ImageView imageView) {
-        this.x = rx1Var;
-        this.w = imageView;
-        k45 k45Var = new k45((Context) null, new zo4((Object) this, (byte) 14));
-        this.f = k45Var;
-        this.h = new int[2];
-        k45Var.v = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jt1(qx1 qx1Var, Context context, qx1 qx1Var2, boolean z, bqd bqdVar) {
+        super(context, qx1Var2, z, bqdVar);
+        this.E0 = qx1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
+    @Override // vb2
+    public final boolean a() {
+        boolean z;
+        qx1 qx1Var = this.E0;
+        if (qx1Var.yb || qx1Var.isInPreviewMode()) {
+            return false;
         }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    } else {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    }
-                }
-            }
+        z = ((e) qx1Var).inBubbleMode;
+        if (z || qx1Var.o0 == null || qx1Var.L3) {
+            return false;
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > an.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > an.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
+        return (!qx1Var.u8() || qx1Var.B4) && !nee.B(qx1Var.f);
+    }
+
+    @Override // vb2
+    public final boolean d() {
+        qx1 qx1Var = this.E0;
+        TLRPC.User user = qx1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            qx1Var.showDialog(new ht2(qx1Var, qx1Var.f.linked_community_id, null, null));
+            return true;
         }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            }
-            if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
+        TLRPC.Chat chat = qx1Var.e;
+        if (chat == null || chat.linked_community_id == 0) {
+            return false;
         }
+        qx1Var.showDialog(new ht2(qx1Var, qx1Var.e.linked_community_id, null, null));
         return true;
+    }
+
+    @Override // vb2
+    public final void f() {
+        qx1 qx1Var = this.E0;
+        qx1Var.Ma(qx1Var.t8() ? "" : null);
+    }
+
+    @Override // vb2
+    public final boolean o() {
+        return this.E0.k4 == 3;
     }
 }

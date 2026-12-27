@@ -1,34 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jd2 extends lga {
-    public final /* synthetic */ qd2 R;
+public final class jd2 implements gi6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ pd2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jd2(qd2 qd2Var, Context context, t1 t1Var, krd krdVar) {
-        super(context, t1Var, krdVar, false);
-        this.R = qd2Var;
+    public jd2(pd2 pd2Var, Context context) {
+        this.b = pd2Var;
+        this.a = context;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.R.P && super.onInterceptTouchEvent(motionEvent);
+    @Override // gi6
+    public final void d() {
+        this.b.l0(true);
     }
 
-    @Override // android.widget.ScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.R.P && super.onTouchEvent(motionEvent);
+    @Override // gi6
+    public final void e() {
+        pd2 pd2Var = this.b;
+        q56 q56Var = new q56(this.a, pd2Var.p0, pd2Var.c0, pd2Var.s0, pd2Var, pd2Var.d0, true, xg2.T(pd2Var.b0));
+        pd2Var.t0 = q56Var;
+        q56Var.show();
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = an.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    @Override // gi6
+    public final void a() {
+    }
+
+    @Override // gi6
+    public final void f() {
     }
 }

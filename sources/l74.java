@@ -1,26 +1,29 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class l74 extends rh5 {
-    public final /* synthetic */ j94 Q;
+public final class l74 extends xq {
+    public final /* synthetic */ i94 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l74(j94 j94Var) {
-        super(8);
-        this.Q = j94Var;
+    public l74(i94 i94Var) {
+        this.c = i94Var;
     }
 
-    @Override // ap9
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        try {
-            a34 a34Var = new a34((byte) 2, recyclerView.getContext(), this);
-            a34Var.a = i;
-            v0(a34Var);
-        } catch (Exception e) {
-            mk4.g(e, true);
+    @Override // xq
+    public final int i(int i) {
+        i94 i94Var = this.c;
+        t74 t74Var = i94Var.V;
+        k74 k74Var = i94Var.U;
+        un9 adapter = i94Var.T.getAdapter();
+        i84 i84Var = i94Var.W;
+        if (adapter == i84Var) {
+            int d = i84Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return k74Var.J;
+            }
+        } else if ((i94Var.h0 && i == 0) || i == t74Var.d || i == t74Var.c || i == t74Var.f || t74Var.r.indexOfKey(i) >= 0 || t74Var.w.indexOfKey(i) >= 0) {
+            return k74Var.J;
         }
+        return 1;
     }
 }

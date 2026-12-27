@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.io.Serializable;
+import java.util.Comparator;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xpf extends ppf {
-    public final mf9 a;
+public final class xpf extends uvf implements Serializable {
+    public final Comparator a;
 
-    public xpf(mf9 mf9Var) {
-        this.a = mf9Var;
+    public xpf(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    @Override // ppf
-    public final Object a() {
-        return this.a;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
-    @Override // ppf
-    public final boolean b() {
-        return true;
-    }
-
+    @Override // java.util.Comparator
     public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
         if (obj instanceof xpf) {
             return this.a.equals(((xpf) obj).a);
         }
@@ -27,10 +30,10 @@ public final class xpf extends ppf {
     }
 
     public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return qz6.n("Optional.of(", this.a.toString(), ")");
+        return this.a.toString();
     }
 }

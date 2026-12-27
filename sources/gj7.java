@@ -1,45 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gj7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vj7 b;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ gj7(vj7 vj7Var, byte b) {
-        this.a = b;
-        this.b = vj7Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class gj7 extends vf2 {
+    public int Ke;
+    public int Le;
+    public int Me;
+    public final /* synthetic */ hj7 Ne;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gj7(hj7 hj7Var, Context context, int i, bqd bqdVar) {
+        super(context, i, true, null, bqdVar);
+        this.Ne = hj7Var;
+        this.Ke = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Le = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Me = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        vj7 vj7Var = this.b;
-        switch (b) {
-            case 0:
-                vj7Var.l();
-                break;
-            case 1:
-                vj7Var.getClass();
-                q8b.f(false);
-                q8b q8bVar = vj7Var.l0;
-                if (q8bVar != null) {
-                    q8bVar.b(vj7Var.I);
-                }
-                an.h3(new gj7(vj7Var, b2));
-                break;
-            case 2:
-                q8b.f(false);
-                q8b q8bVar2 = vj7Var.l0;
-                if (q8bVar2 != null) {
-                    q8bVar2.b(vj7Var.I);
-                }
-                an.h3(new gj7(vj7Var, (byte) 3));
-                break;
-            default:
-                vj7Var.k();
-                break;
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override // vf2
+    public final r7b k3() {
+        return r7b.d(1, this, this.Ne.I);
+    }
+
+    @Override // vf2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.Hb.x0 || i2 == 0 || this.Ke == Integer.MAX_VALUE || i4 == 0 || this.Le == Integer.MAX_VALUE) {
+            return;
+        }
+        if (this.Me == (getMessageObject() == null ? 0 : getMessageObject().i1())) {
+            if (!this.Ne.D0) {
+                setTranslationY(-(i2 - this.Ke));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(c93.h).start();
+            }
+            this.Ke = getTop();
+            this.Le = getBottom();
+            this.Me = getMessageObject() != null ? getMessageObject().i1() : 0;
         }
     }
 }

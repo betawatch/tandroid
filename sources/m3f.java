@@ -1,94 +1,192 @@
 // default package
 
-import java.math.RoundingMode;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class m3f implements l3f {
-    public final of4 a;
-    public final z5e b;
-    public final kq2 c;
-    public final cx4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class m3f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qf4 b;
 
-    public m3f(of4 of4Var, z5e z5eVar, kq2 kq2Var, String str, int i) {
-        this.a = of4Var;
-        this.b = z5eVar;
-        this.c = kq2Var;
-        int i2 = kq2Var.a;
-        int i3 = kq2Var.b;
-        int i4 = (kq2Var.d * i2) / 8;
-        int i5 = kq2Var.c;
-        if (i5 != i4) {
-            throw we8.a("Expected block size: " + i4 + "; got: " + i5, null);
-        }
-        int i6 = i3 * i4;
-        int i7 = i6 << 3;
-        int max = Math.max(i4, i6 / 10);
-        this.e = max;
-        bx4 bx4Var = new bx4();
-        bx4Var.r = vt7.n("audio/wav");
-        bx4Var.s = vt7.n(str);
-        bx4Var.i = i7;
-        bx4Var.j = i7;
-        bx4Var.t = max;
-        bx4Var.M = i2;
-        int i8 = kq2Var.f;
-        bx4Var.N = i8 == 0 ? -1 : i8 << 2;
-        bx4Var.O = i3;
-        bx4Var.P = i;
-        this.d = new cx4(bx4Var);
+    public /* synthetic */ m3f(qf4 qf4Var, byte b) {
+        this.a = b;
+        this.b = qf4Var;
     }
 
-    @Override // l3f
-    public final boolean a(pg3 pg3Var, long j) {
-        int i;
-        int i2;
-        long j2 = j;
-        while (j2 > 0 && (i = this.g) < (i2 = this.e)) {
-            int f = this.b.f(pg3Var, (int) Math.min(i2 - i, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final qf4 qf4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!qf4Var.c) {
+                    qf4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (p3f p3fVar : ((HashMap) qf4Var.d).values()) {
+                        if (!TextUtils.isEmpty(p3fVar.b) && currentTimeMillis - p3fVar.a <= 604800000) {
+                            arrayList.add(0, p3fVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() { // from class: n3f
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b4 = b2;
+                                        ArrayList arrayList2 = arrayList;
+                                        qf4 qf4Var2 = qf4Var;
+                                        switch (b4) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    p3f p3fVar2 = (p3f) arrayList2.get(i);
+                                                    ((HashMap) qf4Var2.d).put(p3fVar2.b, p3fVar2);
+                                                }
+                                                qf4Var2.a = true;
+                                                qf4Var2.b = false;
+                                                break;
+                                            default:
+                                                File file = new File(gk4.B(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        lk4.g(e, true);
+                                                        qf4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                o3f o3fVar = new o3f();
+                                                o3fVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(o3fVar.getObjectSize());
+                                                o3fVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    lk4.g(e2, true);
+                                                }
+                                                an.h3(new m3f(qf4Var2, (byte) 2));
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                            }
+                        }
+                    }
+                    Utilities.e.b(new Runnable() { // from class: n3f
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            ArrayList arrayList2 = arrayList;
+                            qf4 qf4Var2 = qf4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        p3f p3fVar2 = (p3f) arrayList2.get(i);
+                                        ((HashMap) qf4Var2.d).put(p3fVar2.b, p3fVar2);
+                                    }
+                                    qf4Var2.a = true;
+                                    qf4Var2.b = false;
+                                    break;
+                                default:
+                                    File file = new File(gk4.B(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            lk4.g(e, true);
+                                            qf4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    o3f o3fVar = new o3f();
+                                    o3fVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(o3fVar.getObjectSize());
+                                    o3fVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        lk4.g(e2, true);
+                                    }
+                                    an.h3(new m3f(qf4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                }
+                break;
+            case 1:
+                File file = new File(gk4.B(4), "webmetacache.dat");
+                if (file.exists()) {
+                    final ArrayList arrayList2 = new ArrayList();
+                    try {
+                        SerializedData serializedData = new SerializedData(file);
+                        o3f o3fVar = new o3f();
+                        o3fVar.readParams(serializedData, true);
+                        arrayList2.addAll(o3fVar.a);
+                    } catch (Exception e) {
+                        lk4.g(e, true);
+                    }
+                    an.h3(new Runnable() { // from class: n3f
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            ArrayList arrayList22 = arrayList2;
+                            qf4 qf4Var2 = qf4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList22.size(); i++) {
+                                        p3f p3fVar2 = (p3f) arrayList22.get(i);
+                                        ((HashMap) qf4Var2.d).put(p3fVar2.b, p3fVar2);
+                                    }
+                                    qf4Var2.a = true;
+                                    qf4Var2.b = false;
+                                    break;
+                                default:
+                                    File file2 = new File(gk4.B(4), "webmetacache.dat");
+                                    if (!file2.exists()) {
+                                        try {
+                                            file2.createNewFile();
+                                        } catch (Exception e2) {
+                                            lk4.g(e2, true);
+                                            qf4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    o3f o3fVar2 = new o3f();
+                                    o3fVar2.a.addAll(arrayList22);
+                                    SerializedData serializedData2 = new SerializedData(o3fVar2.getObjectSize());
+                                    o3fVar2.serializeToStream(serializedData2);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                        fileOutputStream.write(serializedData2.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e22) {
+                                        lk4.g(e22, true);
+                                    }
+                                    an.h3(new m3f(qf4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                } else {
+                    qf4Var.a = true;
+                    break;
+                }
+            default:
+                qf4Var.c = false;
+                break;
         }
-        kq2 kq2Var = this.c;
-        int i3 = kq2Var.c;
-        int i4 = this.g / i3;
-        if (i4 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = kq2Var.b;
-            String str = ghe.a;
-            long g0 = j3 + ghe.g0(j4, 1000000L, j5, RoundingMode.DOWN);
-            int i5 = i4 * i3;
-            int i6 = this.g - i5;
-            this.b.a(g0, 1, i5, i6, null);
-            this.h += i4;
-            this.g = i6;
-        }
-        return j2 <= 0;
-    }
-
-    @Override // l3f
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
-    }
-
-    @Override // l3f
-    public final void c(int i, long j) {
-        p3f p3fVar = new p3f(this.c, 1, i, j);
-        this.a.F0(p3fVar);
-        cx4 cx4Var = this.d;
-        z5e z5eVar = this.b;
-        z5eVar.g(cx4Var);
-        z5eVar.d(p3fVar.e);
     }
 }

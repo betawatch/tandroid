@@ -6,7 +6,7 @@ import org.telegram.ui.Components.PollVotesAlert$UserCell;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class po extends rp {
     public final /* synthetic */ byte b;
@@ -38,39 +38,39 @@ public final class po extends rp {
                 ((PhotoViewer) obj).setAnimationValue(f);
                 break;
             case 4:
-                ((vl3) obj).setClipProgress(f);
+                ((ul3) obj).setClipProgress(f);
                 break;
             case 5:
-                ((u41) obj).setInOutOffset(f);
+                ((t41) obj).setInOutOffset(f);
                 break;
             case 6:
-                rx1.Yd = (int) f;
+                qx1.Yd = (int) f;
                 break;
             case 7:
-                ((wf2) obj).setTimeAlpha(f);
+                ((vf2) obj).setTimeAlpha(f);
                 break;
             case 8:
-                ((rh7) obj).d = f;
+                ((dh7) obj).d = f;
                 break;
             case 9:
-                ((n72) obj).b(f);
+                ((m72) obj).b(f);
                 break;
             case 10:
                 ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
                 break;
             case 11:
-                ((m89) obj).setCrossfadeProgress(f);
+                ((n79) obj).setCrossfadeProgress(f);
                 break;
             case 12:
-                xi9 xi9Var = (xi9) obj;
-                xi9Var.K = f;
-                xi9Var.c();
-                xi9Var.invalidateSelf();
+                xh9 xh9Var = (xh9) obj;
+                xh9Var.K = f;
+                xh9Var.c();
+                xh9Var.invalidateSelf();
                 break;
             case 13:
-                xi9 xi9Var2 = (xi9) obj;
-                xi9Var2.L = f;
-                xi9Var2.invalidateSelf();
+                xh9 xh9Var2 = (xh9) obj;
+                xh9Var2.L = f;
+                xh9Var2.invalidateSelf();
                 break;
             case 14:
                 ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
@@ -79,14 +79,14 @@ public final class po extends rp {
                 ((SecretMediaViewer) obj).setAnimationValue(f);
                 break;
             case 16:
-                bga bgaVar = (bga) obj;
-                if (bgaVar.a != f) {
-                    bgaVar.a = f;
-                    SecretMediaViewer secretMediaViewer = bgaVar.r;
+                cfa cfaVar = (cfa) obj;
+                if (cfaVar.a != f) {
+                    cfaVar.a = f;
+                    SecretMediaViewer secretMediaViewer = cfaVar.r;
                     secretMediaViewer.U.setAlpha(f);
-                    if (!bgaVar.b) {
-                        if (bgaVar.c) {
-                            bgaVar.setTranslationY((1.0f - f) * an.O(24.0f));
+                    if (!cfaVar.b) {
+                        if (cfaVar.c) {
+                            cfaVar.setTranslationY((1.0f - f) * an.O(24.0f));
                         }
                         secretMediaViewer.T.setAlpha(f);
                         break;
@@ -97,32 +97,32 @@ public final class po extends rp {
                         float f3 = 1.0f - (0.1f * f2);
                         secretMediaViewer.U.setScaleX(f3);
                         secretMediaViewer.U.setScaleY(f3);
-                        ame ameVar = secretMediaViewer.S;
-                        if (ameVar.y != f2) {
-                            ameVar.y = f2;
-                            ameVar.v.invalidate();
+                        kke kkeVar = secretMediaViewer.S;
+                        if (kkeVar.y != f2) {
+                            kkeVar.y = f2;
+                            kkeVar.v.invalidate();
                             break;
                         }
                     }
                 }
                 break;
             case 17:
-                lod lodVar = (lod) obj;
-                lodVar.setAnimationProgress(f);
-                lodVar.invalidate();
+                cnd cndVar = (cnd) obj;
+                cndVar.setAnimationProgress(f);
+                cndVar.invalidate();
                 break;
             case 18:
-                mod modVar = (mod) obj;
-                modVar.setAnimationProgress(f);
-                modVar.invalidate();
+                dnd dndVar = (dnd) obj;
+                dndVar.setAnimationProgress(f);
+                dndVar.invalidate();
                 break;
             case 19:
-                kpd kpdVar = (kpd) obj;
-                kpdVar.setAnimationProgress(f);
-                kpdVar.invalidate();
+                bod bodVar = (bod) obj;
+                bodVar.setAnimationProgress(f);
+                bodVar.invalidate();
                 break;
             default:
-                ((xge) obj).D0(f);
+                ((lfe) obj).D0(f);
                 break;
         }
     }
@@ -139,39 +139,39 @@ public final class po extends rp {
             case 3:
                 return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
             case 4:
-                return Float.valueOf(((vl3) obj).getClipProgress());
+                return Float.valueOf(((ul3) obj).getClipProgress());
             case 5:
-                return Float.valueOf(((u41) obj).inOutOffset);
+                return Float.valueOf(((t41) obj).inOutOffset);
             case 6:
-                return Float.valueOf(rx1.Yd);
+                return Float.valueOf(qx1.Yd);
             case 7:
-                return Float.valueOf(((wf2) obj).getTimeAlpha());
+                return Float.valueOf(((vf2) obj).getTimeAlpha());
             case 8:
-                return Float.valueOf(((rh7) obj).d);
+                return Float.valueOf(((dh7) obj).d);
             case 9:
-                return Float.valueOf(((n72) obj).d);
+                return Float.valueOf(((m72) obj).d);
             case 10:
                 return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
             case 11:
-                return Float.valueOf(((m89) obj).W);
+                return Float.valueOf(((n79) obj).W);
             case 12:
-                return Float.valueOf(((xi9) obj).K);
+                return Float.valueOf(((xh9) obj).K);
             case 13:
-                return Float.valueOf(((xi9) obj).L);
+                return Float.valueOf(((xh9) obj).L);
             case 14:
                 return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
             case 15:
                 return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
             case 16:
-                return Float.valueOf(((bga) obj).a);
+                return Float.valueOf(((cfa) obj).a);
             case 17:
-                return Float.valueOf(((lod) obj).s);
+                return Float.valueOf(((cnd) obj).s);
             case 18:
-                return Float.valueOf(((mod) obj).h);
+                return Float.valueOf(((dnd) obj).h);
             case 19:
-                return Float.valueOf(((kpd) obj).f);
+                return Float.valueOf(((bod) obj).f);
             default:
-                return Float.valueOf(((xge) obj).x1);
+                return Float.valueOf(((lfe) obj).x1);
         }
     }
 }

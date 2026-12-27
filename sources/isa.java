@@ -1,32 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class isa {
-    public final osa a;
-    public final rt b;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
 
-    public isa(osa osaVar, rt rtVar) {
-        this.a = osaVar;
-        this.b = rtVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class isa extends UndoView {
+    public final /* synthetic */ SessionsActivity n0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isa(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.n0 = sessionsActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            hsc hscVar = new hsc();
+            hscVar.hash = tL_authorization.hash;
+            i2 = ((e) this.n0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(hscVar, new tn7(this, tL_authorization, (byte) 23));
         }
-        if (!(obj instanceof isa)) {
-            return false;
-        }
-        isa isaVar = (isa) obj;
-        return this.a.equals(isaVar.a) && this.b.equals(isaVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (ec4.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + ec4.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+        super.d(i, z);
     }
 }

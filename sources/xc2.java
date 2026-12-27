@@ -1,260 +1,125 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.view.View;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xc2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class xc2 extends ss8 {
+    public final /* synthetic */ bd2 a;
 
-    public /* synthetic */ xc2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public xc2(bd2 bd2Var) {
+        this.a = bd2Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0141  */
-    @Override // java.lang.Runnable
+    @Override // ss8, ys8
+    public final void F() {
+        this.a.e.getImageReceiver().u0(true, true);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0027, code lost:
+    
+        if (r11 != null) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0040, code lost:
+    
+        if (r11 != null) goto L23;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x007e  */
+    @Override // ss8, ys8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        Bitmap bitmap2 = null;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cd2 cd2Var = ((yc2) obj).a;
-                cd2Var.e.setImageDrawable(cd2Var.r);
-                cd2Var.g0.o(R.drawable.msg_addphoto, qo6.M0(2131752136, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = cd2Var.H0;
-                if (user != null) {
-                    user.photo = null;
-                    cd2Var.getMessagesController().p4(cd2Var.H0, true, false);
-                }
-                cd2Var.T0 = true;
-                if (cd2Var.W0 == null) {
-                    cd2Var.W0 = new qj9(R.raw.camera_outline, an.M(50.0f), an.M(50.0f), false, null);
-                }
-                cd2Var.g0.e.setTranslationX(-an.M(8.0f));
-                cd2Var.g0.e.setAnimation(cd2Var.W0);
-                break;
-            case 1:
-                pf2 pf2Var = ((eg2) obj).e;
-                if (pf2Var != null) {
-                    pf2Var.j();
-                    break;
-                }
-                break;
-            case 2:
-                ((og2) obj).p();
-                break;
-            case 3:
-                ((kh2) obj).setVisibility(8);
-                break;
-            case 4:
-                ai2 ai2Var = (ai2) ((mgf) obj).b;
-                zh2 zh2Var = ai2Var.b;
-                if (zh2Var != null) {
-                    zh2Var.a(true);
-                }
-                ai2Var.a.S5(true);
-                break;
-            case 5:
-                ((gg) obj).a(0);
-                break;
-            case 6:
-                lk2 lk2Var = (lk2) obj;
-                wde wdeVar = lk2Var.Y1;
-                if (wdeVar != null) {
-                    wdeVar.O(true);
-                }
-                lk2Var.U0(true);
-                break;
-            case 7:
-                uk2 uk2Var = (uk2) ((g4a) obj).b;
-                uk2Var.c.j3.O(true);
-                uk2Var.o0();
-                break;
-            case 8:
-                ((ll2) obj).invalidateSelf();
-                break;
-            case 9:
-                ((hn2) obj).dismiss();
-                break;
-            case 10:
-                ((sp2) obj).g = -1L;
-                break;
-            case 11:
-                ((up2) obj).a();
-                break;
-            case 12:
-                ((cu2) obj).a();
-                break;
-            case 13:
-                ((av2) obj).invalidateOptionsMenu();
-                break;
-            case 14:
-                yu2 yu2Var = (yu2) obj;
-                Runnable runnable = yu2Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                    yu2Var.b = null;
-                    break;
-                }
-                break;
-            case 15:
-                cv2.b((cv2) obj);
-                break;
-            case 16:
-                jv2 jv2Var = (jv2) obj;
-                ArrayList arrayList = jv2Var.c;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj2 = arrayList.get(i);
-                    i++;
-                    ((View) obj2).invalidate();
-                }
-                jv2Var.invalidateSelf();
-                break;
-            case 17:
-                ((yv2) obj).invalidateSelf();
-                break;
-            case 18:
-                zv2 zv2Var = (zv2) obj;
-                StringBuilder sb = new StringBuilder("emoji/compound/0_");
-                zv2Var.getClass();
-                sb.append(zv2Var.a);
-                sb.append("_");
-                String j = ayb.j(sb, zv2Var.b ? 1 : 0, ".png");
-                HashMap hashMap = p24.a;
-                try {
-                    int i2 = an.p > 1.0f ? 1 : 2;
-                    try {
-                        InputStream open = a.b.getAssets().open(j);
-                        BitmapFactory.Options options = new BitmapFactory.Options();
-                        options.inJustDecodeBounds = false;
-                        options.inSampleSize = i2;
-                        bitmap = BitmapFactory.decodeStream(open, null, options);
-                        try {
-                            open.close();
-                        } catch (Throwable th) {
-                            th = th;
-                            mk4.g(th, true);
-                            bitmap2 = bitmap;
-                            if (bitmap2 != null) {
-                            }
-                            zv2.f.remove(Integer.valueOf(zv2Var.c));
-                            return;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        bitmap = null;
-                    }
-                    bitmap2 = bitmap;
-                } catch (Throwable th3) {
-                    if (a41.a) {
-                        mk4.e("Error loading emoji", th3);
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        bd2 bd2Var = this.a;
+        long j = bd2Var.G0;
+        if (fileLocation != null) {
+            if (bd2Var.H0 != null) {
+                TLRPC.User b2 = j == 0 ? null : bd2Var.getMessagesController().b2(Long.valueOf(j));
+                if (b2 != null) {
+                    TLRPC.UserProfilePhoto userProfilePhoto = b2.photo;
+                    if (userProfilePhoto != null) {
+                        fileLocation2 = userProfilePhoto.photo_big;
                     }
                 }
-                if (bitmap2 != null) {
-                    zv2.e.put(zv2Var.c, bitmap2);
-                    xt3 xt3Var = p24.l;
-                    an.r(xt3Var);
-                    an.h3(xt3Var);
-                }
-                zv2.f.remove(Integer.valueOf(zv2Var.c));
-            case 19:
-                ((s50) obj).o(true);
-                break;
-            case 20:
-                ((d13) obj).a.d();
-                break;
-            case 21:
-                r23 r23Var = (r23) obj;
-                long j2 = r23Var.b;
-                if (j2 > 0) {
-                    long j3 = j2 - 1;
-                    r23Var.b = j3;
-                    r23Var.a.m(j3);
-                }
-                if (r23Var.b <= 0) {
-                    r23Var.c = false;
-                }
-                if (r23Var.c) {
-                    an.i3(r23Var.d, 1000L);
-                    break;
-                }
-                break;
-            case 22:
-                ((h33) obj).X1.O(true);
-                break;
-            case 23:
-                z53 z53Var = ((y53) obj).c;
-                TLRPC.Peer peer = z53Var.X1;
-                e eVar = z53Var.Z1;
-                q63 q63Var = new q63(eVar, peer, z53Var.a2, z53Var.S1.size() > 1, z53Var.R1);
-                if (eVar.getParentActivity() == null) {
-                    q63Var.show();
-                    break;
-                } else {
-                    eVar.showDialog(q63Var);
-                    break;
-                }
-            case 24:
-                ((h73) obj).e().v(new q45("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                break;
-            case 25:
-                j83 j83Var = (j83) obj;
-                cb4 cb4Var = j83Var.b.M;
-                if (cb4Var != null) {
-                    cb4Var.b();
-                }
-                j83Var.b.k();
-                break;
-            case 26:
-                ((ValueAnimator) obj).start();
-                break;
-            case 27:
-                e eVar2 = ((t93) obj).k2.s;
-                if (!(eVar2 instanceof rx1)) {
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        R.showDialog(new w19(eVar2, 11, false));
-                        break;
+                fileLocation2 = null;
+                if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                    int[] iArr = new int[2];
+                    bd2Var.e.getLocationInWindow(iArr);
+                    zs8 zs8Var = new zs8();
+                    zs8Var.b = iArr[0];
+                    zs8Var.c = iArr[1];
+                    ee0 ee0Var = bd2Var.e;
+                    zs8Var.d = ee0Var;
+                    ImageReceiver imageReceiver = ee0Var.getImageReceiver();
+                    zs8Var.a = imageReceiver;
+                    if (j == 0) {
+                        j = -bd2Var.A0;
                     }
-                } else {
-                    eVar2.showDialog(new w19(eVar2, 11, false));
-                    break;
+                    zs8Var.f = j;
+                    zs8Var.e = imageReceiver.o();
+                    zs8Var.g = -1L;
+                    zs8Var.h = bd2Var.e.getImageReceiver().y();
+                    zs8Var.k = bd2Var.d.getScaleX();
+                    zs8Var.p = true;
+                    return zs8Var;
                 }
-                break;
-            case 28:
-                ff3 ff3Var = (ff3) obj;
-                nl Q = ff3Var.Q();
-                ff3Var.V(Q, 1028, new bf3(Q));
-                ff3Var.f.d();
-                break;
-            default:
-                of3 of3Var = (of3) obj;
-                if (of3Var.d0 >= 300000) {
-                    of3Var.n.D();
-                    of3Var.d0 = 0L;
-                    break;
+            } else {
+                TLRPC.Chat O0 = bd2Var.getMessagesController().O0(Long.valueOf(bd2Var.A0));
+                if (O0 != null) {
+                    TLRPC.ChatPhoto chatPhoto = O0.photo;
+                    if (chatPhoto != null) {
+                        fileLocation2 = chatPhoto.photo_big;
+                    }
                 }
-                break;
+                fileLocation2 = null;
+                if (fileLocation2 != null) {
+                    int[] iArr2 = new int[2];
+                    bd2Var.e.getLocationInWindow(iArr2);
+                    zs8 zs8Var2 = new zs8();
+                    zs8Var2.b = iArr2[0];
+                    zs8Var2.c = iArr2[1];
+                    ee0 ee0Var2 = bd2Var.e;
+                    zs8Var2.d = ee0Var2;
+                    ImageReceiver imageReceiver2 = ee0Var2.getImageReceiver();
+                    zs8Var2.a = imageReceiver2;
+                    if (j == 0) {
+                    }
+                    zs8Var2.f = j;
+                    zs8Var2.e = imageReceiver2.o();
+                    zs8Var2.g = -1L;
+                    zs8Var2.h = bd2Var.e.getImageReceiver().y();
+                    zs8Var2.k = bd2Var.d.getScaleX();
+                    zs8Var2.p = true;
+                    return zs8Var2;
+                }
+            }
         }
+        return null;
+    }
+
+    @Override // ss8, ys8
+    public final boolean N() {
+        bd2 bd2Var = this.a;
+        long j = bd2Var.G0;
+        if (j == 0) {
+            return true;
+        }
+        ufd ufdVar = new ufd();
+        ufdVar.bot = bd2Var.getMessagesController().s1(j);
+        ufdVar.id = new TLRPC.TL_inputPhotoEmpty();
+        bd2Var.getConnectionsManager().sendRequest(ufdVar, new sg(this, (byte) 12));
+        return false;
+    }
+
+    @Override // ss8, ys8
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
+    }
+
+    @Override // ss8, ys8
+    public final int x() {
+        return 1;
     }
 }

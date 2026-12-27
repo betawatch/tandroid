@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
             case 1:
                 bs bsVar = (bs) obj;
                 es esVar2 = bsVar.a0;
-                WeakHashMap weakHashMap = sne.a;
+                WeakHashMap weakHashMap = dme.a;
                 if (!esVar2.isAttachedToWindow() || !esVar2.getGlobalVisibleRect(bsVar.Y)) {
                     bsVar.dismiss();
                     break;
@@ -53,19 +53,19 @@ public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 break;
             case 2:
-                eg1 eg1Var = (eg1) obj;
-                ArrayList arrayList = eg1Var.n;
-                if (eg1Var.a() && arrayList.size() > 0 && !((dg1) arrayList.get(0)).a.R) {
-                    View view = eg1Var.I;
+                dg1 dg1Var = (dg1) obj;
+                ArrayList arrayList = dg1Var.n;
+                if (dg1Var.a() && arrayList.size() > 0 && !((cg1) arrayList.get(0)).a.R) {
+                    View view = dg1Var.I;
                     if (view != null && view.isShown()) {
                         int size = arrayList.size();
                         while (b2 < size) {
-                            ((dg1) arrayList.get(b2)).a.f();
+                            ((cg1) arrayList.get(b2)).a.f();
                             b2++;
                         }
                         break;
                     } else {
-                        eg1Var.dismiss();
+                        dg1Var.dismiss();
                         break;
                     }
                 }
@@ -80,23 +80,23 @@ public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 break;
             case 4:
-                e87 e87Var = (e87) obj;
-                e87Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = e87Var.b0;
+                q77 q77Var = (q77) obj;
+                q77Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = q77Var.b0;
                 if (hashSet != null && hashSet.size() != 0) {
-                    u77 u77Var = new u77(e87Var, b2);
-                    int firstVisiblePosition = e87Var.Y.getFirstVisiblePosition();
+                    g77 g77Var = new g77(q77Var, b2);
+                    int firstVisiblePosition = q77Var.Y.getFirstVisiblePosition();
                     boolean z = false;
-                    while (i < e87Var.Y.getChildCount()) {
-                        View childAt = e87Var.Y.getChildAt(i);
-                        if (e87Var.b0.contains((l97) e87Var.Z.getItem(firstVisiblePosition + i))) {
+                    while (i < q77Var.Y.getChildCount()) {
+                        View childAt = q77Var.Y.getChildAt(i);
+                        if (q77Var.b0.contains((x87) q77Var.Z.getItem(firstVisiblePosition + i))) {
                             AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(e87Var.C0);
+                            alphaAnimation.setDuration(q77Var.C0);
                             alphaAnimation.setFillEnabled(true);
                             alphaAnimation.setFillAfter(true);
                             z = z;
                             if (!z) {
-                                alphaAnimation.setAnimationListener(u77Var);
+                                alphaAnimation.setAnimationListener(g77Var);
                                 z = true;
                             }
                             childAt.clearAnimation();
@@ -107,26 +107,26 @@ public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
                     }
                     break;
                 } else {
-                    e87Var.j(true);
+                    q77Var.j(true);
                     break;
                 }
             case 5:
-                lb8 lb8Var = (lb8) obj;
-                lb8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = lb8Var.e.getCurrentItem();
-                lb8Var.h = currentItem;
-                lb8Var.d(currentItem, 0);
+                la8 la8Var = (la8) obj;
+                la8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = la8Var.e.getCurrentItem();
+                la8Var.h = currentItem;
+                la8Var.d(currentItem, 0);
                 break;
             default:
-                x9b x9bVar = (x9b) obj;
-                zf7 zf7Var = x9bVar.n;
-                if (x9bVar.a() && !zf7Var.R) {
-                    View view2 = x9bVar.y;
+                y8b y8bVar = (y8b) obj;
+                lf7 lf7Var = y8bVar.n;
+                if (y8bVar.a() && !lf7Var.R) {
+                    View view2 = y8bVar.y;
                     if (view2 != null && view2.isShown()) {
-                        zf7Var.f();
+                        lf7Var.f();
                         break;
                     } else {
-                        x9bVar.dismiss();
+                        y8bVar.dismiss();
                         break;
                     }
                 }

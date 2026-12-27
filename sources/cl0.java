@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cl0 implements aha {
+public final class cl0 implements bga {
     public final el0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class cl0 implements aha {
         this.f = j5;
     }
 
-    @Override // aha
+    @Override // bga
     public final boolean c() {
         return true;
     }
 
-    @Override // aha
+    @Override // bga
     public final boolean d() {
         return false;
     }
 
-    @Override // aha
-    public final zga e(long j) {
-        cha chaVar = new cha(j, dl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
-        return new zga(chaVar, chaVar);
+    @Override // bga
+    public final aga e(long j) {
+        dga dgaVar = new dga(j, dl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new aga(dgaVar, dgaVar);
     }
 
-    @Override // aha
+    @Override // bga
     public final long h() {
         return this.b;
     }

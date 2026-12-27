@@ -1,87 +1,207 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.Rect;
 import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class of2 extends tf2 {
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ wf2 e;
+public interface of2 {
+    void A(vf2 vf2Var, TLRPC.User user, TLRPC.Document document, String str);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public of2(wf2 wf2Var, int i) {
-        this.e = wf2Var;
-        this.d = i;
-    }
+    void A0(vf2 vf2Var, boolean z);
 
-    @Override // tf2
-    public final void a() {
-        nh7 nh7Var;
-        cg2 cg2Var;
-        Rect bounds = getBounds();
-        float f = bounds.left;
-        float f2 = bounds.top;
-        float f3 = bounds.right;
-        float f4 = bounds.bottom;
-        RectF rectF = this.b;
-        rectF.set(f, f2, f3, f4);
-        this.c.rewind();
-        wf2 wf2Var = this.e;
-        int[] iArr = wf2Var.O2;
-        boolean z = this.d;
-        int i = iArr[z ? 1 : 0];
-        if (i == 3 || i == 4) {
-            this.c.addCircle(rectF.centerX(), rectF.centerY(), an.M(iArr[z ? 1 : 0] == 3 ? 16.0f : 20.0f), Path.Direction.CW);
-            return;
-        }
-        if (i != 2) {
-            float M = i == 0 ? an.M(6.0f) : 0.0f;
-            this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        vh7 vh7Var = wf2Var.W5;
-        boolean z2 = vh7Var != null && vh7Var.a4();
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (!wf2Var.H2) {
-                if (i2 == (z2 ? 3 : 2)) {
-                    float[] fArr = wf2.Ee;
-                    int i3 = i2 << 1;
-                    float M2 = an.M(pxa.U0);
-                    fArr[i3 + 1] = M2;
-                    fArr[i3] = M2;
-                } else if (((wf2Var.I6 && wf2Var.O == null) || wf2Var.I) && (i2 == 2 || i2 == 3)) {
-                    float[] fArr2 = wf2.Ee;
-                    int i4 = i2 << 1;
-                    int i5 = i4 + 1;
-                    float M3 = an.M(wf2Var.I ? Math.min(5, pxa.U0) : pxa.U0);
-                    fArr2[i5] = M3;
-                    fArr2[i4] = M3;
-                }
-            }
-            float[] fArr3 = wf2.Ee;
-            int i6 = i2 << 1;
-            fArr3[i6 + 1] = 0.0f;
-            fArr3[i6] = 0.0f;
-        }
-        if (z2 || wf2Var.M || (nh7Var = wf2Var.O) != null || (nh7Var != null && ((cg2Var = wf2Var.A2) == null || !cg2Var.b))) {
-            this.c.addRoundRect(rectF, wf2.Ee, Path.Direction.CW);
-        } else {
-            this.c.moveTo(rectF.left + an.M(6.0f), rectF.top);
-            this.c.lineTo(rectF.left + an.M(6.0f), (rectF.bottom - an.M(6.0f)) - an.M(5.0f));
-            RectF rectF2 = an.P;
-            rectF2.set(rectF.left + an.M(-7.0f), rectF.bottom - an.M(23.0f), rectF.left + an.M(6.0f), rectF.bottom);
-            this.c.arcTo(rectF2, 0.0f, 83.0f, false);
-            float f5 = rectF.right;
-            float[] fArr4 = wf2.Ee;
-            float f6 = f5 - (fArr4[4] * 2.0f);
-            float f7 = rectF.bottom;
-            rectF2.set(f6, f7 - (fArr4[5] * 2.0f), f5, f7);
-            this.c.arcTo(rectF2, 90.0f, -90.0f, false);
-            this.c.lineTo(rectF.right, rectF.top);
-            this.c.close();
-        }
-        this.c.close();
-    }
+    boolean A1(ao aoVar);
+
+    void B(vf2 vf2Var);
+
+    void C0(vf2 vf2Var);
+
+    void E(vf2 vf2Var, TLRPC.Document document, RectF rectF);
+
+    void E1(vf2 vf2Var, TLObject tLObject, boolean z);
+
+    void F(vf2 vf2Var);
+
+    void G1(vf2 vf2Var);
+
+    void H(vf2 vf2Var, int i, float f, float f2, boolean z);
+
+    void H0(vf2 vf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
+
+    void I1(vf2 vf2Var);
+
+    boolean J();
+
+    yt8 J1();
+
+    void K(vf2 vf2Var, CharacterStyle characterStyle, boolean z);
+
+    void K0(vf2 vf2Var);
+
+    void K1(String str, String str2);
+
+    boolean L();
+
+    void L0(vf2 vf2Var, float f, float f2);
+
+    boolean L1(long j);
+
+    boolean N0(vf2 vf2Var, i8c i8cVar);
+
+    void N1(vf2 vf2Var, hj8 hj8Var);
+
+    int O();
+
+    String O0(vf2 vf2Var);
+
+    void P(vf2 vf2Var);
+
+    void P0(vf2 vf2Var);
+
+    void P1(vf2 vf2Var);
+
+    int Q(vf2 vf2Var);
+
+    boolean Q0(vf2 vf2Var, TL_iv.PageBlock pageBlock);
+
+    void R(vf2 vf2Var);
+
+    void R0();
+
+    void S0(vf2 vf2Var);
+
+    boolean S1(hh7 hh7Var);
+
+    ay1 T();
+
+    void T0(vf2 vf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    void U(hh7 hh7Var);
+
+    void U1(vf2 vf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z);
+
+    void V(vf2 vf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia);
+
+    void V0(vf2 vf2Var);
+
+    void V1(vf2 vf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
+
+    void W(vf2 vf2Var, TLRPC.User user, float f, float f2);
+
+    boolean W1(vf2 vf2Var, TLRPC.User user);
+
+    void Y(int i);
+
+    void Y0(vf2 vf2Var);
+
+    boolean Y1(vf2 vf2Var);
+
+    boolean Z();
+
+    CharacterStyle a0(vf2 vf2Var);
+
+    void a1(vf2 vf2Var, ArrayList arrayList, int i, int i2, int i3);
+
+    boolean b();
+
+    boolean c0();
+
+    void c2(vf2 vf2Var, float f, float f2);
+
+    void d0(hh7 hh7Var);
+
+    void d2();
+
+    void e0(String str);
+
+    void e1(vf2 vf2Var, float f, float f2);
+
+    void e2(vf2 vf2Var);
+
+    void f0(vf2 vf2Var, int i);
+
+    void f1(vf2 vf2Var);
+
+    boolean g1(vf2 vf2Var, i8c i8cVar, boolean z);
+
+    void h0(vf2 vf2Var);
+
+    boolean h1();
+
+    void h2(vf2 vf2Var, boolean z, boolean z2);
+
+    boolean i();
+
+    boolean i1(hh7 hh7Var);
+
+    boolean i2(int i);
+
+    void j();
+
+    boolean j0(vf2 vf2Var, boolean z);
+
+    boolean j1(vf2 vf2Var, int i);
+
+    boolean j2(vf2 vf2Var, hh7 hh7Var);
+
+    void k0(vf2 vf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
+
+    void k1(vf2 vf2Var, boolean z);
+
+    void k2();
+
+    void l1(eh7 eh7Var);
+
+    iod l2();
+
+    void m0(vf2 vf2Var, int i, int i2);
+
+    void m2(vf2 vf2Var);
+
+    void n(vf2 vf2Var);
+
+    boolean n0(vf2 vf2Var, TLRPC.Chat chat);
+
+    void o0(vf2 vf2Var, float f, float f2, boolean z);
+
+    void p0();
+
+    void q(vf2 vf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i);
+
+    boolean q0(vf2 vf2Var, TLRPC.PollAnswer pollAnswer);
+
+    void q1(vf2 vf2Var, int i);
+
+    void r();
+
+    void r1(vf2 vf2Var, boolean z, boolean z2);
+
+    void s0(vf2 vf2Var, long j);
+
+    boolean t0(vf2 vf2Var);
+
+    void t1(hh7 hh7Var, String str, String str2, String str3, String str4, int i, int i2);
+
+    String u(long j);
+
+    int u0();
+
+    void u1(vf2 vf2Var, TLRPC.WebPage webPage, String str, boolean z);
+
+    void v1(vf2 vf2Var);
+
+    void w(vf2 vf2Var, float f, float f2);
+
+    boolean w1();
+
+    boolean x0(long j);
+
+    void x1(vf2 vf2Var, ct0 ct0Var);
+
+    void z1();
 }

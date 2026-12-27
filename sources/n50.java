@@ -2,7 +2,7 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class n50 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,9 +22,9 @@ public final /* synthetic */ class n50 implements Runnable {
             case 0:
                 y50 y50Var = this.b;
                 v50 v50Var = this.c;
-                sa7 sa7Var = y50Var.g;
+                ea7 ea7Var = y50Var.g;
                 long j = v50Var.a;
-                sa7Var.getClass();
+                ea7Var.getClass();
                 return;
             case 1:
                 y50 y50Var2 = this.b;
@@ -39,20 +39,20 @@ public final /* synthetic */ class n50 implements Runnable {
             case 3:
                 y50 y50Var4 = this.b;
                 v50 v50Var4 = this.c;
-                sa7 sa7Var2 = y50Var4.g;
+                ea7 ea7Var2 = y50Var4.g;
                 long j2 = v50Var4.a;
-                sa7Var2.getClass();
+                ea7Var2.getClass();
                 return;
             default:
                 y50 y50Var5 = this.b;
                 v50 v50Var5 = this.c;
-                sa7 sa7Var3 = y50Var5.g;
+                ea7 ea7Var3 = y50Var5.g;
                 long j3 = v50Var5.a;
-                synchronized (((k50) sa7Var3.c).c) {
-                    file = (File) ((k50) sa7Var3.c).d.remove(Long.valueOf(j3));
+                synchronized (((k50) ea7Var3.c).c) {
+                    file = (File) ((k50) ea7Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((k50) sa7Var3.c).a.post(new j50(sa7Var3, j3, (e17) sa7Var3.b, file, (byte) 0));
+                    ((k50) ea7Var3.c).a.post(new j50(ea7Var3, j3, (q07) ea7Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

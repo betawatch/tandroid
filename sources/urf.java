@@ -1,37 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class urf extends apf {
-    public final transient esf h;
-    public final transient yrf n;
+public final class urf implements f68 {
+    public static final urf a = new urf();
 
-    public urf(esf esfVar, yrf yrfVar) {
-        super((byte) 1);
-        this.h = esfVar;
-        this.n = yrfVar;
+    static {
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
     }
 
-    @Override // ykf
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,40 +1,51 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.util.Log;
 import j$.util.Objects;
 import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i33 implements FilenameFilter {
-    public final /* synthetic */ byte a;
+public final class i33 {
+    public final lb3 a;
+    public final fa7 b;
 
-    public /* synthetic */ i33(byte b) {
-        this.a = b;
+    public i33(lb3 lb3Var, sl4 sl4Var) {
+        this.a = lb3Var;
+        this.b = new fa7(sl4Var);
     }
 
-    @Override // java.io.FilenameFilter
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                return str.startsWith("event") && !str.endsWith("_");
+    public final String a(String str) {
+        String substring;
+        fa7 fa7Var = this.b;
+        synchronized (fa7Var) {
+            if (Objects.equals((String) fa7Var.c, str)) {
+                return (String) fa7Var.d;
+            }
+            sl4 sl4Var = (sl4) fa7Var.b;
+            h33 h33Var = fa7.n;
+            File file = new File((File) sl4Var.d, str);
+            file.mkdirs();
+            List e = sl4.e(file.listFiles(h33Var));
+            if (e.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(e, fa7.r)).getName().substring(4);
+            }
+            return substring;
+        }
+    }
+
+    public final void b(String str) {
+        fa7 fa7Var = this.b;
+        synchronized (fa7Var) {
+            if (!Objects.equals((String) fa7Var.c, str)) {
+                fa7.h0((sl4) fa7Var.b, str, (String) fa7Var.d);
+                fa7Var.c = str;
+            }
         }
     }
 }

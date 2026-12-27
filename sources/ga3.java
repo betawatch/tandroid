@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+import android.text.Spanned;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class ga3 {
-    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
-    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
-    public static final float[] c = {95.047f, 100.0f, 108.883f};
-    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public static int a(float f) {
-        if (f < 1.0f) {
-            return -16777216;
-        }
-        if (f > 99.0f) {
-            return -1;
-        }
-        float f2 = (f + 16.0f) / 116.0f;
-        float f3 = f > 8.0f ? f2 * f2 * f2 : f / 903.2963f;
-        float f4 = f2 * f2 * f2;
-        if (f4 <= 0.008856452f) {
-            f4 = ((f2 * 116.0f) - 16.0f) / 903.2963f;
-        }
-        float f5 = f4;
-        float[] fArr = c;
-        return gr2.e(f5 * fArr[0], f3 * fArr[1], f4 * fArr[2]);
+    static {
+        String str = ufe.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    public static float b(int i) {
-        float f = i / 255.0f;
-        return (f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d)) * 100.0f;
-    }
-
-    public static float c() {
-        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
+        }
+        return bundle2;
     }
 }

@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class fy7 {
-    public final int a;
-    public final boolean b;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-    public fy7(int i, int i2, boolean z) {
-        this.a = i2;
-        this.b = z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class fy7 extends FrameLayout {
+    public final FrameLayout a;
+
+    public fy7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, hyg.e(-1, -2, 80));
+    }
+
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

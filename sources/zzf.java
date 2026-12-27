@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zzf implements t68 {
-    public static final zzf a = new zzf();
+public abstract class zzf {
+    public static final StringBuilder a;
 
     static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+        Locale locale = Locale.ROOT;
+        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
+        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
+        a = new StringBuilder(33);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a(long j, StringBuilder sb) {
+        if (j == 0) {
+            sb.append("0s");
+            return;
         }
-        throw null;
+        sb.ensureCapacity(sb.length() + 27);
+        boolean z = false;
+        if (j < 0) {
+            sb.append("-");
+            if (j != Long.MIN_VALUE) {
+                j = -j;
+            } else {
+                j = Long.MAX_VALUE;
+                z = true;
+            }
+        }
+        if (j >= 86400000) {
+            sb.append(j / 86400000);
+            sb.append("d");
+            j %= 86400000;
+        }
+        if (true == z) {
+            j = 25975808;
+        }
+        if (j >= 3600000) {
+            sb.append(j / 3600000);
+            sb.append("h");
+            j %= 3600000;
+        }
+        if (j >= 60000) {
+            sb.append(j / 60000);
+            sb.append("m");
+            j %= 60000;
+        }
+        if (j >= 1000) {
+            sb.append(j / 1000);
+            sb.append("s");
+            j %= 1000;
+        }
+        if (j > 0) {
+            sb.append(j);
+            sb.append("ms");
+        }
     }
 }

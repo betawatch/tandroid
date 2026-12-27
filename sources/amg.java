@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class amg implements t68 {
-    public static final amg a = new amg();
-
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
+public abstract class amg {
+    public static final m13 a(b23 b23Var) {
+        if (b23Var.get(vt7.b) == null) {
+            b23Var = b23Var.plus(new z76());
+        }
+        return new m13(b23Var);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object b(j15 j15Var, o13 o13Var) {
+        gba gbaVar = new gba(o13Var, o13Var.getContext());
+        return v8h.a(gbaVar, gbaVar, j15Var);
     }
 }

@@ -1,37 +1,45 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ata implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+public final /* synthetic */ class ata implements cge, dge, v68 {
+    public final /* synthetic */ jta a;
 
-    public /* synthetic */ ata(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public /* synthetic */ ata(jta jtaVar) {
+        this.a = jtaVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                zgc zgcVar = (zgc) obj;
-                if (zgcVar != null) {
-                    sessionsActivity.f = zgcVar.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.z0();
-                        sessionsActivity.a.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                sessionsActivity.v0((Boolean) obj);
-                break;
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        r26 J0 = an.J0(h8fVar, false);
+        int i = J0.d;
+        jta jtaVar = this.a;
+        jtaVar.g0 = i;
+        int i2 = J0.b;
+        if (jtaVar.T != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = jtaVar.T.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                jtaVar.T.setLayoutParams(layoutParams);
+            }
         }
+        wi0.i(jtaVar.c, i2, i, an.M(12.0f), jtaVar.h0);
+        return h8f.b;
+    }
+
+    @Override // dge
+    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.r0(zaeVar, view));
+    }
+
+    @Override // cge
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.q0((zae) obj);
     }
 }

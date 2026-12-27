@@ -1,65 +1,57 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dt9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final r9e h;
-    public final ti4 i;
-    public int j;
-    public long k;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class dt9 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public dt9(r9e r9eVar, xta xtaVar, ti4 ti4Var) {
-        double d = xtaVar.d;
-        double d2 = xtaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = xtaVar.f * 1000;
-        this.h = r9eVar;
-        this.i = ti4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    static {
+        yae.h(new dt9());
     }
 
-    public final int a() {
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        et9 et9Var = (et9) view;
+        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zaeVar.H;
+        int i = zaeVar.A;
+        String str = (String) zaeVar.m;
+        boolean z2 = zaeVar.e;
+        ti9 ti9Var = et9Var.c;
+        ct9 ct9Var = et9Var.g0;
+        if (ct9Var == null || et9Var.f0 != stargiftattributemodel.document.id) {
+            et9Var.f0 = stargiftattributemodel.document.id;
+            if (ct9Var != null) {
+                ct9Var.o(ti9Var);
+            }
+            et9Var.g0 = new ct9(3, et9Var.e0, stargiftattributemodel.document);
         }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
-        if (this.j != min) {
-            this.j = min;
-            this.k = System.currentTimeMillis();
+        if (ti9Var.isAttachedToWindow()) {
+            et9Var.g0.b(ti9Var);
         }
-        return min;
+        CharSequence charSequence = stargiftattributemodel.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = an.y1(charSequence, str, et9Var.S);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new wae(an.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        et9Var.k(charSequence, 0, et9Var.g0);
+        et9Var.setChecked(z2);
     }
 
-    public final void b(va0 va0Var, TaskCompletionSource taskCompletionSource) {
-        String str = "Sending report through Google DataTransport: " + va0Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
-        }
-        this.h.a(new hc0(null, va0Var.a, q39.c, null), new uh((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) va0Var, (byte) 6));
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new et9(i, bqdVar, context);
     }
 }

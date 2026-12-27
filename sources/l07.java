@@ -1,32 +1,36 @@
 // default package
 
-import android.text.TextUtils;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class l07 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ege b;
+    public final /* synthetic */ Uri c;
 
-    public l07(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ l07(ege egeVar, Uri uri, byte b) {
+        this.a = b;
+        this.b = egeVar;
+        this.c = uri;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Uri uri = this.c;
+        ege egeVar = this.b;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                egeVar.a(uri);
+                break;
+            default:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                egeVar.a(uri);
+                break;
         }
-        if (obj == null || obj.getClass() != l07.class) {
-            return false;
-        }
-        l07 l07Var = (l07) obj;
-        return TextUtils.equals(this.a, l07Var.a) && this.b == l07Var.b && this.c == l07Var.c;
-    }
-
-    public final int hashCode() {
-        return ((sw2.k(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
     }
 }

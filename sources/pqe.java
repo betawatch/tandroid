@@ -1,22 +1,42 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class pqe implements RendererCommon.RendererEvents {
-    public final /* synthetic */ yqe a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pqe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ String f;
 
-    public pqe(yqe yqeVar) {
-        this.a = yqeVar;
+    public /* synthetic */ pqe(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        an.h3(new g8e(this, (byte) 26));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                break;
+            default:
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                break;
+        }
     }
 }

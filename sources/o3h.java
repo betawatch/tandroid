@@ -1,130 +1,92 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
+import java.nio.ByteBuffer;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public abstract class o3h {
-    public static int a = 1500;
-
-    public static boolean a() {
-        Activity activity = LaunchActivity.N1;
-        if (activity == null) {
-            activity = an.X(a.b);
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
+        int length = (bArr != null ? bArr.length : 0) + 32;
+        if (uuidArr != null) {
+            length += (uuidArr.length << 4) + 4;
         }
-        if (activity == null) {
-            return false;
-        }
-        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
-    }
-
-    public static void b(String[] strArr, String[] strArr2, qhe qheVar) {
-        Activity activity = LaunchActivity.N1;
-        if (activity == null) {
-            activity = an.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) != 0) {
-                for (String str2 : strArr) {
-                    if (activity.shouldShowRequestPermissionRationale(str2)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                        int i = ord.F5;
-                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, ord.v0(null, i, false), null);
-                        alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.X = an.X2(qo6.M0(2131746874, null));
-                        alertDialog$Builder.j(qo6.M0(2131746865, null), new jg(activity, (byte) 3));
-                        alertDialog$Builder.g(qo6.M0(2131751695, null), null);
-                        alertDialog$Builder.a.show();
-                        qheVar.a(Boolean.FALSE);
-                        return;
-                    }
-                }
-                e(strArr2, new pn8(strArr2, activity, qheVar, (byte) 1));
-                return;
+        ByteBuffer allocate = ByteBuffer.allocate(length);
+        allocate.putInt(length);
+        allocate.putInt(1886614376);
+        allocate.putInt(uuidArr != null ? 16777216 : 0);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
             }
         }
-        qheVar.a(Boolean.TRUE);
+        if (bArr == null || bArr.length == 0) {
+            allocate.putInt(0);
+        } else {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
+        }
+        return allocate.array();
     }
 
-    public static void c(int i, int i2, String[] strArr, String[] strArr2, qhe qheVar) {
-        Activity activity = LaunchActivity.N1;
-        if (activity == null) {
-            activity = an.X(a.b);
+    public static he9 b(byte[] bArr) {
+        UUID[] uuidArr;
+        td8 td8Var = new td8(bArr);
+        if (td8Var.c < 32) {
+            return null;
         }
-        if (activity == null) {
-            return;
+        td8Var.N(0);
+        int a = td8Var.a();
+        int m = td8Var.m();
+        if (m != a) {
+            flf.g("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
         }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) == 0) {
-                qheVar.a(Boolean.TRUE);
-                return;
+        int m2 = td8Var.m();
+        if (m2 != 1886614376) {
+            g09.q(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = q11.e(td8Var.m());
+        if (e > 1) {
+            g09.q(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(td8Var.u(), td8Var.u());
+        if (e == 1) {
+            int E = td8Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(td8Var.u(), td8Var.u());
             }
+        } else {
+            uuidArr = null;
         }
-        for (String str2 : strArr) {
-            if (!activity.shouldShowRequestPermissionRationale(str2)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                int i3 = ord.F5;
-                alertDialog$Builder.l(i, 72, ord.v0(null, i3, false), null);
-                alertDialog$Builder.m(i3, null);
-                alertDialog$Builder.a.X = an.X2(qo6.M0(i2, null));
-                alertDialog$Builder.j(qo6.M0(2131746865, null), new jg(activity, (byte) 2));
-                alertDialog$Builder.g(qo6.M0(2131751695, null), null);
-                alertDialog$Builder.a.show();
-                qheVar.a(Boolean.FALSE);
-                return;
-            }
+        int E2 = td8Var.E();
+        int a2 = td8Var.a();
+        if (E2 == a2) {
+            byte[] bArr2 = new byte[E2];
+            td8Var.k(0, E2, bArr2);
+            return new he9(uuid, e, bArr2, uuidArr);
         }
-        e(strArr2, new pn8(strArr2, activity, qheVar, (byte) 0));
+        flf.g("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+        return null;
     }
 
-    public static boolean d(String str) {
-        Context context = LaunchActivity.N1;
-        if (context == null) {
-            context = an.X(a.b);
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        he9 b = b(bArr);
+        if (b == null) {
+            return null;
         }
-        return context != null && context.checkSelfPermission(str) == 0;
-    }
-
-    public static void e(String[] strArr, qhe qheVar) {
-        Activity activity = LaunchActivity.N1;
-        if (activity == null) {
-            activity = an.X(a.b);
+        UUID uuid2 = (UUID) b.c;
+        if (uuid.equals(uuid2)) {
+            return (byte[]) b.b;
         }
-        if (activity == null) {
-            return;
-        }
-        int i = a;
-        a = i + 1;
-        a38[] a38VarArr = new a38[1];
-        a38VarArr[0] = new qn8(i, qheVar, a38VarArr);
-        e38.e().a(a38VarArr[0], e38.y5);
-        activity.requestPermissions(strArr, i);
-    }
-
-    public static void f() {
-        Activity activity = LaunchActivity.N1;
-        if (activity == null) {
-            activity = an.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-        try {
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+        flf.g("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+        return null;
     }
 }

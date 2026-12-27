@@ -1,11 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface wae {
-    void a(int i, te8 te8Var);
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-    void b(ywd ywdVar, of4 of4Var, vae vaeVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class wae extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    void c();
+    public wae() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = fqd.v0(null, i, false);
+        }
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    public wae(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    public wae(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
+    }
 }

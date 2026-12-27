@@ -1,37 +1,36 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c33 implements jz4, s78 {
-    public final /* synthetic */ h33 a;
+public final /* synthetic */ class c33 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e11 b;
 
-    public /* synthetic */ c33(h33 h33Var) {
-        this.a = h33Var;
+    public /* synthetic */ c33(e11 e11Var, byte b) {
+        this.a = b;
+        this.b = e11Var;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
-        WindowInsets g = w9fVar.g();
-        h33 h33Var = this.a;
-        h33Var.n0(g);
-        h33Var.S1.a(w9fVar.a.f(8).d > 0, true);
-        return w9f.b;
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        e11 e11Var = this.b;
+        switch (b) {
+            case 0:
+                ((g33) e11Var).V1.addAll((List) obj2);
+                break;
+            default:
+                ((yja) e11Var).e2.addAll((List) obj2);
+                break;
+        }
     }
 
-    @Override // jz4
-    public final void a(int i) {
-        int min = Math.min(i, an.M(144.0f));
-        if (i > 0) {
-            min -= an.M(8.0f);
-        }
-        h33 h33Var = this.a;
-        if (h33Var.f2 != min) {
-            h33Var.f2 = min;
-            h33Var.R1.a(min);
-            h33Var.b2.postOnAnimation(new xc2(h33Var, (byte) 22));
-        }
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

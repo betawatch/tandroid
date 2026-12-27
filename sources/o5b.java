@@ -1,18 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class o5b extends b0c implements k15 {
-    @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        return new o5b(2, p13Var);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q5b b;
+
+    public /* synthetic */ o5b(q5b q5bVar, byte b) {
+        this.a = b;
+        this.b = q5bVar;
     }
 
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        o5b o5bVar = (o5b) create((dv4) obj, (p13) obj2);
-        rde rdeVar = rde.a;
-        o5bVar.invokeSuspend(rdeVar);
-        return rdeVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q5b q5bVar = this.b;
+        switch (b) {
+            case 0:
+                q5bVar.X0 = false;
+                if (!q5bVar.a1 && q5bVar.Y0) {
+                    q5bVar.y(true);
+                    break;
+                }
+                break;
+            case 1:
+                q5bVar.X0 = false;
+                break;
+            case 2:
+                q5bVar.a1 = false;
+                if (!q5bVar.X0 && q5bVar.Y0) {
+                    q5bVar.y(true);
+                    break;
+                }
+                break;
+            default:
+                q5bVar.a1 = false;
+                break;
+        }
     }
 }

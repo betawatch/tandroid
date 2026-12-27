@@ -1,43 +1,27 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class w0c implements ef6, Serializable {
-    public u05 a;
-    public volatile Object b;
-    public final Object c;
+public final class w0c extends TLObject {
+    public int onlines;
 
-    public w0c(u05 u05Var) {
-        u05Var.getClass();
-        this.a = u05Var;
-        this.b = yhg.c;
-        this.c = this;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatOnlines";
     }
 
-    @Override // ef6
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        yhg yhgVar = yhg.c;
-        if (obj2 != yhgVar) {
-            return obj2;
-        }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == yhgVar) {
-                u05 u05Var = this.a;
-                u05Var.getClass();
-                obj = u05Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.onlines = inputSerializedData.readInt32(z);
     }
 
-    public final String toString() {
-        return this.b != yhg.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-264117680);
+        outputSerializedData.writeInt32(this.onlines);
     }
 }

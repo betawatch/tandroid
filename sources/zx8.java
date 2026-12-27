@@ -1,48 +1,64 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zx8 extends vx8 {
-    public final t17 b;
-    public final vpa c;
+public final /* synthetic */ class zx8 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ fy8 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ TLRPC.PollAnswer d;
+    public final /* synthetic */ e e;
+    public final /* synthetic */ ArrayList f;
 
-    public zx8(vpa vpaVar) {
-        oz5 oz5Var;
-        this.c = vpaVar;
-        t17 t17Var = vpaVar.y;
-        this.b = t17Var;
-        this.a.p0(an.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.n0(0, 0, true);
-        String str = t17Var.g;
-        int i = t17Var.C;
-        if (str != null) {
-            oz5Var = oz5.g(str);
-        } else {
-            String str2 = t17Var.c;
-            if (str2 != null) {
-                oz5Var = oz5.g(str2);
-            } else if (t17Var.I == null) {
-                imageReceiver.f();
-                oz5Var = null;
-            } else if (!t17Var.b || t17Var.d()) {
-                StringBuilder l = ayb.l(i, "thumb://", ":");
-                l.append(t17Var.I);
-                oz5Var = oz5.g(l.toString());
-                imageReceiver.n0(t17Var.J, t17Var.K, true);
-            } else {
-                StringBuilder l2 = ayb.l(i, "vthumb://", ":");
-                l2.append(t17Var.I);
-                oz5Var = oz5.g(l2.toString());
-            }
+    public /* synthetic */ zx8(fy8 fy8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = fy8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        fy8 fy8Var = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(fy8Var.L, arrayList, null);
+                } else {
+                    eVar.getSendMessagesHelper().v0(fy8Var.L, null, null);
+                }
+                fy8Var.b(true);
+                break;
+            default:
+                if (z) {
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(fy8Var.L, arrayList, null);
+                } else {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(fy8Var.L, arrayList2, null);
+                }
+                fy8Var.b(true);
+                break;
         }
-        oz5 oz5Var2 = oz5Var;
-        if (oz5Var2 != null) {
-            imageReceiver.c0(oz5Var2, null, null, null, null, 0);
-        } else {
-            imageReceiver.f();
-        }
+    }
+
+    public /* synthetic */ zx8(fy8 fy8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = fy8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

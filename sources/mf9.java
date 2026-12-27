@@ -1,52 +1,127 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class mf9 extends c4 {
-    public static final Parcelable.Creator<mf9> CREATOR = new zgf((byte) 28);
-    public final pf9 a;
-    public final q81 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mf9 extends View {
+    public final int a;
+    public pn b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public mf9(String str, int i) {
-        g4h.h(str);
-        try {
-            this.a = pf9.a(str);
-            try {
-                this.b = q81.a(i);
-            } catch (p81 e) {
-                throw new IllegalArgumentException(e);
+    public mf9(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        gn gnVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = jl4.z(f, f3, 0.35f, f3);
             }
-        } catch (of9 e2) {
-            throw new IllegalArgumentException(e2);
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            pn pnVar = this.b;
+            if (pnVar == null || (gnVar = pnVar.k) == null || !gnVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            pn pnVar2 = this.b;
+            if (pnVar2 != null) {
+                float f5 = width / 2.0f;
+                pnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                sf9.b(canvas, this.b);
+            }
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mf9)) {
-            return false;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
         }
-        mf9 mf9Var = (mf9) obj;
-        return this.a.equals(mf9Var.a) && this.b.equals(mf9Var.b);
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = pn.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return w50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        this.a.getClass();
-        g6h.l(parcel, 2, "public-key");
-        g6h.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        g6h.s(parcel, r);
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
+        }
     }
 }

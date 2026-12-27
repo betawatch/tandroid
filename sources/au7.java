@@ -1,32 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class au7 extends ara {
-    public final ArrayList a;
+public final class au7 extends c4 {
+    public static final Parcelable.Creator<au7> CREATOR = new mbf((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public au7(String str, ArrayList arrayList) {
-        super(r3, null);
-        String str2;
-        str.getClass();
-        if (arrayList.size() == 1) {
-            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
-        } else {
-            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
-        }
-        this.a = arrayList;
+    public au7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public au7(ArrayList arrayList, String str, au7 au7Var) {
-        super(str, au7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        s4h.s(parcel, r);
     }
 }

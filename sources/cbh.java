@@ -1,10 +1,14 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class cbh implements Closeable {
-    public static final /* synthetic */ int a = 0;
-    public static final /* synthetic */ int b = 0;
+public abstract class cbh {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                j9f.i(uwb.i(i2, "at index "));
+                return;
+            }
+        }
+    }
 }

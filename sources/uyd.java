@@ -1,39 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum uyd extends u0e {
+public enum uyd extends izd {
     public uyd() {
-        super("ScriptDataEscapedDashDash", 23);
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.j()) {
-            eydVar.l(this);
-            eydVar.c = u0e.a;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        char d = hn1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            swdVar.c = izd.A0;
             return;
         }
-        char d = in1Var.d();
-        syd sydVar = u0e.O;
-        if (d == 0) {
-            eydVar.m(this);
-            eydVar.f((char) 65533);
-            eydVar.c = sydVar;
+        if (d == '\"') {
+            swdVar.m(this);
+            swdVar.c = izd.D0;
+            return;
+        }
+        if (d == '\'') {
+            swdVar.m(this);
+            swdVar.c = izd.E0;
+            return;
+        }
+        dxd dxdVar = izd.a;
+        if (d == '>') {
+            swdVar.j();
+            swdVar.c = dxdVar;
+        } else if (d != 65535) {
+            swdVar.m(this);
+            swdVar.c = izd.G0;
         } else {
-            if (d == '-') {
-                eydVar.f(d);
-                return;
-            }
-            if (d == '<') {
-                eydVar.c = u0e.R;
-            } else if (d != '>') {
-                eydVar.f(d);
-                eydVar.c = sydVar;
-            } else {
-                eydVar.f(d);
-                eydVar.c = u0e.f;
-            }
+            swdVar.l(this);
+            swdVar.j();
+            swdVar.c = dxdVar;
         }
     }
 }

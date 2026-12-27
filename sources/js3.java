@@ -1,121 +1,59 @@
 // default package
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.security.keystore.KeyGenParameterSpec;
-import java.io.File;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.KeyPairGenerator;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class js3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ h5e c;
 
-    public /* synthetic */ js3(byte b, boolean z) {
+    public /* synthetic */ js3(boolean[] zArr, h5e h5eVar, byte b) {
         this.a = b;
-        this.b = z;
+        this.b = zArr;
+        this.c = h5eVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        CountDownLatch e;
-        byte b = this.a;
-        KeyPairGenerator keyPairGenerator = null;
-        byte b2 = 2;
-        boolean z = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (DictationAsr.X()) {
-                    if (du3.d() && (e = du3.e()) != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    w9c f = du3.f(du3.a(), "tinypar");
-                    if (f != null) {
-                        DictationAsr.D().mkdirs();
-                        if (du3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
-                            for (ys3 ys3Var : DictationAsr.k0()) {
-                                synchronized (ys3Var) {
-                                    DictationAsr.u0(ys3Var);
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+                boolean[] zArr = this.b;
+                h5e h5eVar = this.c;
+                xs3[] xs3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    h5eVar.a(null, null, true);
+                    break;
                 }
-                return;
+                break;
             case 1:
-                KeyPairGenerator keyPairGenerator2 = dug.b;
-                if (keyPairGenerator2 == null) {
-                    try {
-                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        dug.b = keyPairGenerator2;
-                    } catch (Exception e2) {
-                        mk4.g(e2, true);
-                    }
+                boolean[] zArr2 = this.b;
+                h5e h5eVar2 = this.c;
+                xs3[] xs3VarArr2 = DictationAsr.a;
+                if (!zArr2[0]) {
+                    h5eVar2.a(null, null, true);
+                    break;
                 }
-                keyPairGenerator = keyPairGenerator2;
-                if (keyPairGenerator != null) {
-                    try {
-                        Locale locale = Locale.getDefault();
-                        Locale locale2 = Locale.ENGLISH;
-                        Locale.setDefault(locale2);
-                        Resources resources = a.b.getResources();
-                        Configuration configuration = resources.getConfiguration();
-                        configuration.setLocale(locale2);
-                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
-                        keyPairGenerator.generateKeyPair();
-                        Locale.setDefault(locale);
-                        Resources resources2 = a.b.getResources();
-                        Configuration configuration2 = resources2.getConfiguration();
-                        configuration2.setLocale(locale);
-                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
-                        an.h3(new js3(b2, z));
-                        return;
-                    } catch (InvalidAlgorithmParameterException e3) {
-                        mk4.g(e3, true);
-                        return;
-                    } catch (Exception e4) {
-                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
-                            return;
-                        }
-                        mk4.g(e4, true);
-                        return;
-                    }
-                }
-                return;
+                break;
             case 2:
-                e38.e().k(e38.S1, Boolean.valueOf(z));
-                return;
-            case 3:
-                Iterator it = il6.n.iterator();
-                while (it.hasNext()) {
-                    qhe qheVar = (qhe) it.next();
-                    if (qheVar != null) {
-                        qheVar.a(Boolean.valueOf(z));
-                    }
+                boolean[] zArr3 = this.b;
+                h5e h5eVar3 = this.c;
+                xs3[] xs3VarArr3 = DictationAsr.a;
+                if (!zArr3[0]) {
+                    h5eVar3.a(null, null, true);
+                    break;
                 }
-                return;
-            case 4:
-                OpusDred.lambda$loadDocument$9(z);
-                return;
+                break;
             default:
-                e38.e().k(e38.w4, Boolean.FALSE, Boolean.valueOf(z));
-                return;
+                boolean[] zArr4 = this.b;
+                h5e h5eVar4 = this.c;
+                xs3[] xs3VarArr4 = DictationAsr.a;
+                if (!zArr4[0]) {
+                    h5eVar4.a(null, null, true);
+                    break;
+                }
+                break;
         }
     }
 }

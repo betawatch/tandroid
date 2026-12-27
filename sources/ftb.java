@@ -1,53 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.DialogInterface;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ftb extends lh3 {
-    public final /* synthetic */ ktb F;
+public final /* synthetic */ class ftb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nub b;
 
-    public ftb(ktb ktbVar) {
-        this.F = ktbVar;
+    public /* synthetic */ ftb(nub nubVar, byte b) {
+        this.a = b;
+        this.b = nubVar;
     }
 
-    @Override // lh3
-    public final void M() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-    }
-
-    @Override // lh3
-    public final void O() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-    }
-
-    @Override // lh3
-    public final void P(pp9 pp9Var) {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-        ktbVar.f.invalidate();
-    }
-
-    @Override // lh3
-    public final void Q() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-    }
-
-    @Override // g5b
-    public final boolean t(pp9 pp9Var) {
-        return true;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        nub nubVar = this.b;
+        switch (b) {
+            case 0:
+                nubVar.b1.x(3, false);
+                nubVar.u0 = null;
+                break;
+            default:
+                cub cubVar = nubVar.b1;
+                if (cubVar != null) {
+                    cubVar.x(4, false);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,60 +1,39 @@
 // default package
 
-import java.util.AbstractList;
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fl6 extends z6e implements ListIterator {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ AbstractList c;
+public final class fl6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final f15 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fl6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public fl6(List list, f15 f15Var) {
+        list.getClass();
+        this.a = list;
+        this.b = f15Var;
     }
 
-    @Override // z6e
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((gl6) abstractList).b.apply(obj);
-            default:
-                return ((hl6) abstractList).b.apply(obj);
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new dl6(this, this.a.listIterator(i), (byte) 1);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 }

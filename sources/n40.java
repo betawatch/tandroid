@@ -14,7 +14,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class n40 extends a {
     public final /* synthetic */ byte L1;
@@ -32,7 +32,7 @@ public final class n40 extends a {
         switch (this.L1) {
             case 1:
                 super.C();
-                ((zp3) this.M1).h.a(false, true);
+                ((yp3) this.M1).h.a(false, true);
                 break;
             default:
                 super.C();
@@ -44,8 +44,8 @@ public final class n40 extends a {
     public final boolean F() {
         switch (this.L1) {
             case 1:
-                ro3 ro3Var = ((zp3) this.M1).K3;
-                return ro3Var != null && ro3Var.c();
+                qo3 qo3Var = ((yp3) this.M1).K3;
+                return qo3Var != null && qo3Var.c();
             default:
                 return super.F();
         }
@@ -55,8 +55,8 @@ public final class n40 extends a {
     public final void G(boolean z) {
         switch (this.L1) {
             case 1:
-                ro3 ro3Var = ((zp3) this.M1).K3;
-                if (ro3Var != null && ro3Var.c() && getBackButton() != null) {
+                qo3 qo3Var = ((yp3) this.M1).K3;
+                if (qo3Var != null && qo3Var.c() && getBackButton() != null) {
                     getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
                 }
                 super.G(z);
@@ -71,7 +71,7 @@ public final class n40 extends a {
     public final void I(String str) {
         switch (this.L1) {
             case 1:
-                ((zp3) this.M1).c0.b(true);
+                ((yp3) this.M1).c0.b(true);
                 setSearchFieldText("");
                 break;
             default:
@@ -110,7 +110,7 @@ public final class n40 extends a {
     public final boolean V(View view) {
         switch (this.L1) {
             case 1:
-                return super.V(view) || view == ((zp3) this.M1).q0;
+                return super.V(view) || view == ((yp3) this.M1).q0;
             default:
                 return super.V(view);
         }
@@ -121,7 +121,7 @@ public final class n40 extends a {
         switch (this.L1) {
             case 1:
                 super.W(viewArr, zArr);
-                ((zp3) this.M1).h.a(true, true);
+                ((yp3) this.M1).h.a(true, true);
                 break;
             default:
                 super.W(viewArr, zArr);
@@ -133,9 +133,9 @@ public final class n40 extends a {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.L1) {
             case 1:
-                zp3 zp3Var = (zp3) this.M1;
-                mp3 mp3Var = zp3Var.b0;
-                if (mp3Var == null || mp3Var.getAlpha() <= 0.0f || !zp3Var.b.f) {
+                yp3 yp3Var = (yp3) this.M1;
+                lp3 lp3Var = yp3Var.b0;
+                if (lp3Var == null || lp3Var.getAlpha() <= 0.0f || !yp3Var.b.f) {
                     break;
                 }
                 break;
@@ -163,9 +163,9 @@ public final class n40 extends a {
         switch (this.L1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                af6 af6Var = profileActivity.b0;
+                ye6 ye6Var = profileActivity.b0;
                 Rect rect = profileActivity.P2;
-                af6Var.getHitRect(rect);
+                ye6Var.getHitRect(rect);
                 if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     break;
                 }
@@ -194,12 +194,12 @@ public final class n40 extends a {
                 break;
             case 3:
                 super.setAlpha(f);
-                ((sz8) obj).b.invalidate();
+                ((sy8) obj).b.invalidate();
                 break;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((w19) obj).b.invalidate();
+                    ((w09) obj).b.invalidate();
                     break;
                 }
                 break;
@@ -216,9 +216,9 @@ public final class n40 extends a {
     public final void setSearchFieldText(String str) {
         switch (this.L1) {
             case 1:
-                zp3 zp3Var = (zp3) this.M1;
-                zp3Var.b0.r.setText(str);
-                n7 n7Var = zp3Var.b0.r;
+                yp3 yp3Var = (yp3) this.M1;
+                yp3Var.b0.r.setText(str);
+                n7 n7Var = yp3Var.b0.r;
                 n7Var.setSelection(n7Var.length());
                 break;
             default:
@@ -232,15 +232,15 @@ public final class n40 extends a {
         switch (this.L1) {
             case 4:
                 super.setTag(obj);
-                w19 w19Var = (w19) this.M1;
-                n40 n40Var = w19Var.G1;
+                w09 w09Var = (w09) this.M1;
+                n40 n40Var = w09Var.G1;
                 if (n40Var != null && n40Var.getTag() != null) {
-                    an.q3(w19Var, gr2.h(ord.u0(ord.b5, w19Var.K0)) > 0.699999988079071d);
+                    an.q3(w09Var, fr2.h(fqd.u0(fqd.b5, w09Var.K0)) > 0.699999988079071d);
                     break;
                 } else {
-                    e eVar = w19Var.k1;
+                    e eVar = w09Var.k1;
                     if (eVar != null) {
-                        an.q3(w19Var, eVar.isLightStatusBar());
+                        an.q3(w09Var, eVar.isLightStatusBar());
                         break;
                     }
                 }
@@ -256,7 +256,7 @@ public final class n40 extends a {
         View view;
         switch (this.L1) {
             case 1:
-                if (f != getTranslationY() && (view = ((zp3) this.M1).fragmentView) != null) {
+                if (f != getTranslationY() && (view = ((yp3) this.M1).fragmentView) != null) {
                     view.invalidate();
                 }
                 super.setTranslationY(f);
@@ -271,13 +271,13 @@ public final class n40 extends a {
     public final void t(boolean z) {
         switch (this.L1) {
             case 1:
-                zp3 zp3Var = (zp3) this.M1;
-                zp3Var.b0.r.getText().clear();
-                if (z && zp3Var.b0.r.isFocused()) {
-                    an.x1(zp3Var.b0.r);
+                yp3 yp3Var = (yp3) this.M1;
+                yp3Var.b0.r.getText().clear();
+                if (z && yp3Var.b0.r.isFocused()) {
+                    an.x1(yp3Var.b0.r);
                 }
-                zp3Var.b0.r.clearFocus();
-                zp3Var.c0.b(false);
+                yp3Var.b0.r.clearFocus();
+                yp3Var.c0.b(false);
                 break;
             default:
                 super.t(z);
@@ -286,9 +286,9 @@ public final class n40 extends a {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n40(a38 a38Var, Context context, krd krdVar, byte b) {
-        super(context, krdVar);
+    public /* synthetic */ n40(m28 m28Var, Context context, bqd bqdVar, byte b) {
+        super(context, bqdVar);
         this.L1 = b;
-        this.M1 = a38Var;
+        this.M1 = m28Var;
     }
 }

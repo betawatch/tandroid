@@ -1,196 +1,171 @@
 // default package
 
-import android.graphics.Path;
-import java.util.Arrays;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Trace;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class f6a {
-    final Path a = new Path();
-    public final float[] b = new float[1024];
-    public final float[] c = new float[1024];
-    public final float[] d = new float[1024];
-    public final float[] e = new float[4];
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
+public final /* synthetic */ class f6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public final void a(float[] fArr, float f, float f2, float f3, float f4) {
-        boolean z;
-        float[] fArr2;
-        float f5;
-        float f6;
-        float[] fArr3;
-        int i;
-        float f7;
-        float f8;
-        float f9;
-        boolean z2 = this.j;
-        float[] fArr4 = this.e;
-        if (z2 && this.f == f && this.g == f2 && this.h == f3 && this.i == f4 && Arrays.equals(fArr4, fArr)) {
-            return;
-        }
-        float f10 = f3 / 2.0f;
-        float f11 = f + f10;
-        float f12 = f10 + f2;
-        float f13 = 0.0f;
-        float[] fArr5 = this.b;
-        if (f4 <= 0.0f || f3 <= f4 * 2.0f) {
-            z = true;
-            b7a.a(f11, f12, Math.max(0.0f, f3 - (f4 * 2.0f)), fArr, fArr5);
-        } else {
-            float[] fArr6 = this.c;
-            b7a.a(f11, f12, f3, fArr, fArr6);
-            int length = fArr6.length / 2;
-            int i2 = 0;
-            z = true;
-            while (true) {
-                fArr2 = this.d;
-                if (i2 >= length) {
-                    break;
-                }
-                int i3 = i2 + 1;
-                int i4 = (i3 % length) << 1;
-                int i5 = (((i2 + length) - 1) % length) << 1;
-                float f14 = -(fArr6[i4 + 1] - fArr6[i5 + 1]);
-                float f15 = f13;
-                float f16 = fArr6[i4] - fArr6[i5];
-                float hypot = (float) Math.hypot(f14, f16);
-                if (hypot > f15) {
-                    f9 = f14 / hypot;
-                    f16 /= hypot;
-                } else {
-                    f9 = f14;
-                }
-                int i6 = i2 << 1;
-                float f17 = fArr6[i6];
-                int i7 = i6 + 1;
-                if (kl4.z(f12, fArr6[i7], f16, (f11 - f17) * f9) < f15) {
-                    f9 = -f9;
-                    f16 = -f16;
-                }
-                fArr2[i6] = (f9 * f4) + f17;
-                fArr2[i7] = (f16 * f4) + fArr6[i7];
-                i2 = i3;
-                f13 = f15;
-            }
-            float f18 = f13;
-            int i8 = 0;
-            while (i8 < length) {
-                int i9 = i8 << 1;
-                float f19 = fArr6[i9] - f11;
-                int i10 = i9 + 1;
-                float f20 = fArr6[i10] - f12;
-                int i11 = i8;
-                int i12 = length;
-                float hypot2 = (float) Math.hypot(f19, f20);
-                if (hypot2 <= f4) {
-                    fArr5[i9] = f11;
-                    fArr5[i10] = f12;
-                    fArr3 = fArr6;
-                } else {
-                    float f21 = f19 / hypot2;
-                    float f22 = f20 / hypot2;
-                    int i13 = -64;
-                    float f23 = Float.MAX_VALUE;
-                    while (true) {
-                        f5 = 1.0f;
-                        if (i13 >= 64) {
-                            break;
+    public /* synthetic */ f6a(long j, long[] jArr) {
+        this.a = (byte) 1;
+        this.b = j;
+        this.c = jArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                an.h3(new f6a(j, l0h.d((File) obj)));
+                return;
+            case 1:
+                long[] jArr = (long[]) obj;
+                g6a.b.remove(Long.valueOf(j));
+                if (jArr != null) {
+                    g6a.a.put(Long.valueOf(j), jArr);
+                    ArrayList arrayList = (ArrayList) g6a.c.remove(Long.valueOf(j));
+                    if (arrayList != null) {
+                        int size = arrayList.size();
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            ((Runnable) obj2).run();
                         }
-                        int i14 = (((i11 + i13) % i12) + i12) % i12;
-                        int i15 = (i14 + 1) % i12;
-                        int i16 = i14 << 1;
-                        float f24 = fArr2[i16];
-                        float f25 = f24 - f11;
-                        float f26 = fArr2[i16 + 1];
-                        float f27 = f26 - f12;
-                        int i17 = i15 << 1;
-                        int i18 = i13;
-                        float f28 = fArr2[i17] - f24;
-                        float f29 = fArr2[i17 + 1] - f26;
-                        int i19 = i10;
-                        float f30 = (f21 * f29) - (f22 * f28);
-                        if (Math.abs(f30) < 1.0E-9f) {
-                            f8 = f22;
-                        } else {
-                            f8 = f22;
-                            float c = w50.c(f27, f28, f25 * f29, f30);
-                            float c2 = w50.c(f27, f21, f25 * f8, f30);
-                            if (c > f18 && c2 >= f18 && c2 <= 1.0f && c < f23) {
-                                f23 = c;
-                            }
-                        }
-                        i13 = i18 + 1;
-                        f22 = f8;
-                        i10 = i19;
+                        return;
                     }
-                    int i20 = i10;
-                    float f31 = f22;
-                    float min = f23 == Float.MAX_VALUE ? hypot2 - f4 : Math.min(f23, hypot2 - (0.5f * f4));
-                    int i21 = 0;
-                    while (i21 < 4 && min > f18) {
-                        float f32 = (f21 * min) + f11;
-                        float f33 = (f31 * min) + f12;
-                        int length2 = fArr6.length / 2;
-                        f6 = min;
-                        fArr3 = fArr6;
-                        float f34 = Float.MAX_VALUE;
-                        int i22 = -64;
-                        while (i22 < 64) {
-                            int i23 = (((i11 + i22) % length2) + length2) % length2;
-                            int i24 = (i23 + 1) % length2;
-                            int i25 = i23 << 1;
-                            float f35 = fArr3[i25];
-                            float f36 = fArr3[i25 + 1];
-                            int i26 = i24 << 1;
-                            float f37 = fArr3[i26] - f35;
-                            float f38 = fArr3[i26 + 1] - f36;
-                            float f39 = (f38 * f38) + (f37 * f37);
-                            if (f39 > f18) {
-                                float f40 = (((f33 - f36) * f38) + ((f32 - f35) * f37)) / f39;
-                                i = i22;
-                                f7 = Math.max(f18, Math.min(f5, f40));
-                            } else {
-                                i = i22;
-                                f7 = 0.0f;
-                            }
-                            float f41 = f32 - ((f37 * f7) + f35);
-                            float f42 = f33 - ((f38 * f7) + f36);
-                            f34 = Math.min(f34, (f42 * f42) + (f41 * f41));
-                            i22 = i + 1;
-                            f18 = 0.0f;
-                            f5 = 1.0f;
-                        }
-                        float sqrt = (float) Math.sqrt(f34);
-                        if (sqrt >= 0.99f * f4) {
-                            break;
-                        }
-                        min = Math.max(0.0f, f6 - (f4 - sqrt));
-                        i21++;
-                        fArr6 = fArr3;
-                        f18 = 0.0f;
-                        f5 = 1.0f;
-                    }
-                    f6 = min;
-                    fArr3 = fArr6;
-                    fArr5[i9] = (f21 * f6) + f11;
-                    fArr5[i20] = (f31 * f6) + f12;
+                    return;
                 }
-                i8 = i11 + 1;
-                length = i12;
-                fArr6 = fArr3;
-                f18 = 0.0f;
-            }
+                return;
+            case 2:
+                yja yjaVar = (yja) obj;
+                HashSet hashSet = yjaVar.Y1;
+                hashSet.remove(Long.valueOf(j));
+                yjaVar.S1.b(true, hashSet, new sja(yjaVar, (byte) 4), null);
+                yjaVar.e1(true, false);
+                return;
+            case 3:
+                ((x0) obj).a(Long.valueOf(j));
+                return;
+            case 4:
+                w51.b0((xhb) obj).I(R.raw.stars_topup, oo6.M0(2131750099, null), oo6.H(',', "Gift2Converted", (int) j)).k(true);
+                return;
+            case 5:
+                w51.b0((fkb) obj).I(R.raw.stars_topup, oo6.M0(2131750099, null), oo6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
+                return;
+            case 6:
+                e m0 = fkb.m0(wp7.w1(((nob) obj).a).O0(Long.valueOf(-j)), true);
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    nub nubVar = nub.K2;
+                    if (nubVar == null || !nubVar.d) {
+                        R.presentFragment(m0);
+                        return;
+                    }
+                    ti0 ti0Var = new ti0();
+                    ti0Var.a = true;
+                    R.showAsSheet(m0, ti0Var);
+                    return;
+                }
+                return;
+            case 7:
+                ms7 ms7Var = ((zob) obj).b;
+                SQLiteDatabase sQLiteDatabase = ms7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    ms7Var.p(th, true);
+                    return;
+                }
+            case 8:
+                lsb lsbVar = (lsb) obj;
+                Context context = lsbVar.getContext();
+                qsb qsbVar = lsbVar.d0;
+                e eVar = qsbVar.i1;
+                int i2 = qsb.W1;
+                dl.P(context, eVar, qsbVar.K0, new d32((Object) lsbVar, j, (byte) 13));
+                return;
+            case 9:
+                nub nubVar2 = (nub) obj;
+                iub iubVar = nubVar2.J;
+                if (iubVar != null) {
+                    iubVar.f(true);
+                    nubVar2.J = null;
+                }
+                eub eubVar = nubVar2.y;
+                iub b2 = eubVar != null ? eubVar.b(j) : null;
+                nubVar2.J = b2;
+                if (b2 != null) {
+                    nubVar2.N = b2.a;
+                    nubVar2.r.c();
+                    aub aubVar = nubVar2.l0;
+                    boolean z = nubVar2.N;
+                    if (!z && z) {
+                        i = -14737633;
+                    }
+                    aubVar.setBackgroundColor(i);
+                    nubVar2.L.set(nubVar2.J.c);
+                    iub iubVar2 = nubVar2.J;
+                    nubVar2.K = iubVar2.b;
+                    iubVar2.e();
+                    if (pwa.o() > 1) {
+                        gl6.e(360928);
+                    }
+                }
+                nubVar2.y = null;
+                Activity activity = nubVar2.b;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).B0.post(new vsb(nubVar2, (byte) 6));
+                    return;
+                } else {
+                    nubVar2.p(true);
+                    return;
+                }
+            case 10:
+                uud uudVar = ((bvd) obj).a;
+                if (uudVar != null) {
+                    uudVar.C(j, false);
+                    return;
+                }
+                return;
+            case 11:
+                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
+                return;
+            default:
+                z zVar = (z) obj;
+                Trace.beginSection("WidgetSandbox:Destroy");
+                try {
+                    zVar.c.d(j);
+                    return;
+                } finally {
+                    Trace.endSection();
+                }
         }
-        g6a.g(fArr5, this.a);
-        System.arraycopy(fArr, 0, fArr4, 0, fArr4.length);
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = z;
+    }
+
+    public /* synthetic */ f6a(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

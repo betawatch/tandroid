@@ -1,42 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class hw3 implements je9 {
-    public static final Object c = new Object();
-    public volatile je9 a;
-    public volatile Object b;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-    public static je9 a(je9 je9Var) {
-        if (je9Var instanceof hw3) {
-            return je9Var;
-        }
-        hw3 hw3Var = new hw3();
-        hw3Var.b = c;
-        hw3Var.a = je9Var;
-        return hw3Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class hw3 extends ej0 {
+    public mw3 d;
+
+    @Override // ej0
+    public final un9 a() {
+        mw3 mw3Var = new mw3(aee.w0, this.a);
+        this.d = mw3Var;
+        mw3Var.r = this;
+        return mw3Var;
     }
 
-    @Override // je9
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        mw3 mw3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = mw3Var.f;
+        ow3 ow3Var = new ow3(context, mw3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            ow3Var.a((nw3) arrayList.get(i4));
+            ow3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
+            ((nw3) arrayList.get(i4)).e = i3;
+            i3 += ow3Var.getMeasuredHeight();
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+        mw3Var.n = i3;
     }
 }

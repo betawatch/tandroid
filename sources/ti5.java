@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ti5 {
-    public final /* synthetic */ pl5 a;
+public final class ti5 extends kh3 {
+    public final /* synthetic */ nl5 F;
 
-    public ti5(pl5 pl5Var) {
-        this.a = pl5Var;
+    public ti5(nl5 nl5Var) {
+        this.F = nl5Var;
+    }
+
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        nl5 nl5Var = this.F;
+        nl5Var.I1.invalidate();
+        nl5Var.S3.invalidate();
+        nl5Var.b.invalidate();
+        nl5Var.B1();
     }
 }

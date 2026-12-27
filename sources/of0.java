@@ -3,27 +3,27 @@
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class of0 extends d86 {
+public final class of0 extends b86 {
     public static final /* synthetic */ long n = cz.a.objectFieldOffset(of0.class.getDeclaredField("_disposer$volatile"));
     private volatile /* synthetic */ Object _disposer$volatile;
-    public final td1 e;
-    public uv3 f;
+    public final sd1 e;
+    public tv3 f;
     public final /* synthetic */ qf0 h;
 
-    public of0(qf0 qf0Var, td1 td1Var) {
+    public of0(qf0 qf0Var, sd1 sd1Var) {
         this.h = qf0Var;
-        this.e = td1Var;
+        this.e = sd1Var;
     }
 
-    @Override // d86
+    @Override // b86
     public final void l(Throwable th) {
-        td1 td1Var = this.e;
+        sd1 sd1Var = this.e;
         if (th != null) {
-            dy2 E = td1Var.E(new ju2(th, false), null);
+            cy2 E = sd1Var.E(new iu2(th, false), null);
             if (E != null) {
-                td1Var.e(E);
+                sd1Var.e(E);
                 pf0 pf0Var = (pf0) cz.a.getObjectVolatile(this, n);
                 if (pf0Var != null) {
                     pf0Var.b();
@@ -36,12 +36,12 @@ public final class of0 extends d86 {
         AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = qf0.b;
         qf0 qf0Var = this.h;
         if (atomicIntegerFieldUpdater.decrementAndGet(qf0Var) == 0) {
-            xj3[] xj3VarArr = qf0Var.a;
-            ArrayList arrayList = new ArrayList(xj3VarArr.length);
-            for (xj3 xj3Var : xj3VarArr) {
-                arrayList.add(xj3Var.getCompleted());
+            wj3[] wj3VarArr = qf0Var.a;
+            ArrayList arrayList = new ArrayList(wj3VarArr.length);
+            for (wj3 wj3Var : wj3VarArr) {
+                arrayList.add(wj3Var.getCompleted());
             }
-            td1Var.resumeWith(arrayList);
+            sd1Var.resumeWith(arrayList);
         }
     }
 }

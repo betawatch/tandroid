@@ -1,114 +1,96 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cpf implements Serializable, Iterable {
-    public static final cpf c = new cpf(dvf.b);
-    public static final pof d;
-    public int a = 0;
-    public final byte[] b;
+public final class cpf extends ygf {
+    public final /* synthetic */ jpf c;
 
-    static {
-        d = kmf.a() ? new vgf() : new jff();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cpf(jpf jpfVar) {
+        super((byte) 1);
+        this.c = jpfVar;
     }
 
-    public cpf(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static cpf g(int i, int i2, byte[] bArr) {
-        return new cpf(d.c(i, i2, bArr));
-    }
-
-    public final int c() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof cpf) || size() != ((cpf) obj).size()) {
-            return false;
-        }
-        if (size() == 0) {
-            return true;
-        }
-        if (!(obj instanceof cpf)) {
-            return obj.equals(this);
-        }
-        cpf cpfVar = (cpf) obj;
-        int i = this.a;
-        int i2 = cpfVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int size = size();
-        if (size > cpfVar.size()) {
-            int size2 = size();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(size);
-            sb.append(size2);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (size > cpfVar.size()) {
-            int size3 = cpfVar.size();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(size);
-            sb2.append(", ");
-            sb2.append(size3);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = cpfVar.b;
-        int c2 = c() + size;
-        int c3 = c();
-        int c4 = cpfVar.c();
-        while (c3 < c2) {
-            if (this.b[c3] != bArr[c4]) {
-                return false;
+    @Override // ygf
+    public final void T(vt vtVar, String str, String str2, boolean z) {
+        jpf jpfVar = this.c;
+        jpfVar.u = vtVar;
+        jpfVar.v = str;
+        mjh mjhVar = new mjh(new Status(0, null, null, null), vtVar, str, str2, z);
+        synchronized (jpfVar.s) {
+            TaskCompletionSource taskCompletionSource = jpfVar.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(mjhVar);
             }
-            c3++;
-            c4++;
+            jpfVar.p = null;
         }
-        return true;
     }
 
-    public final byte h(int i) {
-        return this.b[i];
+    @Override // ygf
+    public final void V(int i) {
+        this.c.i(i);
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
+    @Override // ygf
+    public final void W(int i) {
+        jpf jpfVar = this.c;
+        jpf.g(jpfVar, i);
+        if (jpfVar.E != null) {
+            jpf.k(jpfVar).post(new mof(this, i, (byte) 2));
         }
-        int size = size();
-        int c2 = c();
-        int i2 = size;
-        for (int i3 = c2; i3 < c2 + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
     }
 
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new h81(this);
+    @Override // ygf
+    public final void X(int i) {
+        jpf.g(this.c, i);
     }
 
-    public final int size() {
-        return this.b.length;
+    @Override // ygf
+    public final void Y(qff qffVar) {
+        jpf.k(this.c).post(new dwf(this, qffVar, (byte) 18));
     }
 
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    @Override // ygf
+    public final void Z(int i) {
+        jpf.g(this.c, i);
+    }
+
+    @Override // ygf
+    public final void b0(int i) {
+        jpf.k(this.c).post(new mof(this, i, (byte) 1));
+    }
+
+    @Override // ygf
+    public final void c0(cgf cgfVar) {
+        jpf.k(this.c).post(new y15((Object) this, (Object) cgfVar, (byte) 20));
+    }
+
+    @Override // ygf
+    public final void d0(int i) {
+        jpf.k(this.c).post(new mof(this, i, (byte) 0));
+    }
+
+    @Override // ygf
+    public final void e0(long j) {
+        jpf.f(this.c, j, 0);
+    }
+
+    @Override // ygf
+    public final void f0(int i, long j) {
+        jpf.f(this.c, j, i);
+    }
+
+    @Override // ygf
+    public final void h0(int i) {
+        jpf.k(this.c).post(new mof(this, i, (byte) 3));
+    }
+
+    @Override // ygf
+    public final void i0(String str, String str2) {
+        jpf.H.b("Receive (type=text, ns=%s) %s", str, str2);
+        jpf.k(this.c).post(new p12(this, str, str2, false, (byte) 5));
     }
 }

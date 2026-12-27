@@ -1,278 +1,201 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class deh {
-    public static int a(byte[] bArr, int i, hz6 hz6Var) {
-        int f = f(bArr, i, hz6Var);
-        int i2 = hz6Var.b;
-        if (i2 < 0) {
-            yaf.m("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            return 0;
+public final class deh extends zoh {
+    private static final deh zzb;
+    private hph zzA;
+    private hph zzB;
+    private hph zzC;
+    private dkh zzD;
+    private int zzE;
+    private int zzF;
+    private mgh zzG;
+    private int zzH;
+    private aeh zzI;
+    private hph zzJ;
+    private mgh zzK;
+    private int zzL;
+    private int zzM;
+    private int zzN;
+    private int zzO;
+    private int zzP;
+    private int zzQ;
+    private ykh zzR;
+    private qdh zzS;
+    private qeh zzT;
+    private mch zzU;
+    private fih zzV;
+    private akh zzW;
+    private lih zzX;
+    private hph zzY;
+    private int zzZ;
+    private xih zzaa;
+    private hph zzab;
+    private boolean zzac;
+    private boolean zzad;
+    private int zzae;
+    private vch zzaf;
+    private ujh zzag;
+    private whh zzah;
+    private vfh zzai;
+    private uih zzaj;
+    private mkh zzak;
+    private xfh zzal;
+    private int zzam;
+    private int zzan;
+    private int zzao;
+    private hph zzap;
+    private nlh zzaq;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
+    private int zzh;
+    private fhh zzi;
+    private hjh zzj;
+    private chh zzk;
+    private vgh zzl;
+    private wdh zzm;
+    private ejh zzn;
+    private jdh zzo;
+    private vkh zzp;
+    private sgh zzr;
+    private clg zzs;
+    private int zzv;
+    private rih zzw;
+    private hph zzz;
+    private byte zzar = 2;
+    private String zzq = "";
+    private String zzt = "";
+    private String zzu = "";
+    private String zzx = "";
+    private cph zzy = aph.d;
+
+    static {
+        deh dehVar = new deh();
+        zzb = dehVar;
+        zoh.e(deh.class, dehVar);
+    }
+
+    public deh() {
+        vqh vqhVar = vqh.d;
+        this.zzz = vqhVar;
+        this.zzA = vqhVar;
+        this.zzB = vqhVar;
+        this.zzC = vqhVar;
+        this.zzJ = vqhVar;
+        this.zzY = vqhVar;
+        this.zzab = vqhVar;
+        this.zzap = vqhVar;
+    }
+
+    public static beh m() {
+        return (beh) zzb.j();
+    }
+
+    public static beh n(deh dehVar) {
+        yoh j = zzb.j();
+        zoh zohVar = j.a;
+        if (!zohVar.equals(dehVar)) {
+            if (!j.b.g()) {
+                zoh zohVar2 = (zoh) zohVar.h(4, null);
+                uqh.c.a(zohVar2.getClass()).d(zohVar2, j.b);
+                j.b = zohVar2;
+            }
+            zoh zohVar3 = j.b;
+            uqh.c.a(zohVar3.getClass()).d(zohVar3, dehVar);
         }
-        if (i2 > bArr.length - f) {
-            yaf.m("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
+        return (beh) j;
+    }
+
+    public static /* synthetic */ void o(deh dehVar, int i) {
+        dehVar.zzd |= TLObject.FLAG_31;
+        dehVar.zzQ = i;
+    }
+
+    public static /* synthetic */ void p(deh dehVar, qdh qdhVar) {
+        dehVar.zzS = qdhVar;
+        dehVar.zze |= 2;
+    }
+
+    public static /* synthetic */ void q(deh dehVar, qeh qehVar) {
+        dehVar.zzT = qehVar;
+        dehVar.zze |= 4;
+    }
+
+    public static void r(deh dehVar, ndh ndhVar) {
+        hph hphVar = dehVar.zzY;
+        if (!((onh) hphVar).a) {
+            hphVar = zoh.b(hphVar);
+            dehVar.zzY = hphVar;
         }
+        hphVar.add(ndhVar);
+    }
+
+    public static /* synthetic */ void s(deh dehVar, vch vchVar) {
+        dehVar.zzaf = vchVar;
+        dehVar.zze |= TLObject.FLAG_12;
+    }
+
+    public static /* synthetic */ void t(deh dehVar, long j) {
+        dehVar.zzd |= 2;
+        dehVar.zzg = j;
+    }
+
+    public static /* synthetic */ void u(deh dehVar, String str) {
+        dehVar.zzd |= 2048;
+        dehVar.zzq = str;
+    }
+
+    public static /* synthetic */ void v(deh dehVar, String str) {
+        str.getClass();
+        dehVar.zzd |= TLObject.FLAG_14;
+        dehVar.zzt = str;
+    }
+
+    public static /* synthetic */ void w(deh dehVar, String str) {
+        str.getClass();
+        dehVar.zzd |= 32768;
+        dehVar.zzu = str;
+    }
+
+    public static /* synthetic */ void x(deh dehVar, int i) {
+        dehVar.zzd |= 65536;
+        dehVar.zzv = i;
+    }
+
+    public static /* synthetic */ void y(deh dehVar, String str) {
+        dehVar.zzd |= 262144;
+        dehVar.zzx = str;
+    }
+
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
         if (i2 == 0) {
-            hz6Var.d = v6g.c;
-            return f;
+            return Byte.valueOf(this.zzar);
         }
-        hz6Var.d = v6g.l(f, i2, bArr);
-        return f + i2;
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001@\u0000\u0002\u0001@@\u0000\t\u0001\u0001ဂ\u0000\u0002ဂ\u0001\u0003᠌\u0002\u0004ဉ\u0003\u0005ဉ\u0004\u0006ဉ\u0005\u0007ဉ\u0006\bဉ\u0007\tဈ\u000e\nဉ\b\u000bဉ\t\fဉ\n\rဈ\u000b\u000eဉ\f\u000fဉ\r\u0010ဉ\u0011\u0011ဈ\u0012\u0012\u0016\u0013\u001b\u0014\u001b\u0015\u001b\u0016\u001b\u0017᠌\u0014\u0018ဉ\u0018\u0019\u001b\u001aဉ\u0019\u001b᠌\u001b\u001cင\u001c\u001dင\u001d\u001eင\u001e\u001fဆ\u001f ဉ !ဉ!\"ဉ##᠌\u0015$ဉ\u0016%ᐉ$&ဉ%'ဉ&(\u001b)᠌'*ဉ(+\u001b,᠌\u001a-ဇ).ဇ*/᠌+0ဉ,1င\u00172ဉ-3ဉ.4ဉ05ဉ16ဉ27᠌38᠌49᠌5:\u001b;ဈ\u000f<ဉ6=ဉ/>ဉ\u0013?ဉ\"@င\u0010", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", nch.y, "zzi", "zzj", "zzk", "zzl", "zzm", "zzt", "zzn", "zzo", "zzp", "zzq", "zzr", "zzs", "zzw", "zzx", "zzy", "zzz", ihh.class, "zzA", zhh.class, "zzB", cgh.class, "zzC", gkh.class, "zzE", gph.x, "zzI", "zzJ", mgh.class, "zzK", "zzM", qr5.r, "zzN", "zzO", "zzP", "zzQ", "zzR", "zzS", "zzU", "zzF", tfh.x, "zzG", "zzV", "zzW", "zzX", "zzY", ndh.class, "zzZ", hoh.x, "zzaa", "zzab", tdh.class, "zzL", yn2.s, "zzac", "zzad", "zzae", tfh.s, "zzaf", "zzH", "zzag", "zzah", "zzaj", "zzak", "zzal", "zzam", jgg.h, "zzan", hoh.w, "zzao", vt7.h, "zzap", pkh.class, "zzu", "zzaq", "zzai", "zzD", "zzT", "zzv"});
+        }
+        if (i2 == 3) {
+            return new deh();
+        }
+        if (i2 == 4) {
+            return new beh(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        this.zzar = zohVar == null ? (byte) 0 : (byte) 1;
+        return null;
     }
 
-    public static int b(byte[] bArr, int i) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int c(vmg vmgVar, int i, byte[] bArr, int i2, int i3, weg wegVar, hz6 hz6Var) {
-        ydg zze = vmgVar.zze();
-        vmg vmgVar2 = vmgVar;
-        byte[] bArr2 = bArr;
-        int i4 = i3;
-        hz6 hz6Var2 = hz6Var;
-        int k = k(zze, vmgVar2, bArr2, i2, i4, hz6Var2);
-        vmgVar2.zzf(zze);
-        hz6Var2.d = zze;
-        wegVar.add(zze);
-        while (k < i4) {
-            hz6 hz6Var3 = hz6Var2;
-            int i5 = i4;
-            int f = f(bArr2, k, hz6Var3);
-            if (i != hz6Var3.b) {
-                break;
-            }
-            byte[] bArr3 = bArr2;
-            vmg vmgVar3 = vmgVar2;
-            ydg zze2 = vmgVar3.zze();
-            k = k(zze2, vmgVar3, bArr3, f, i5, hz6Var3);
-            vmgVar2 = vmgVar3;
-            bArr2 = bArr3;
-            i4 = i5;
-            hz6Var2 = hz6Var3;
-            vmgVar2.zzf(zze2);
-            hz6Var2.d = zze2;
-            wegVar.add(zze2);
-        }
-        return k;
-    }
-
-    public static int d(byte[] bArr, int i, weg wegVar, hz6 hz6Var) {
-        deg degVar = (deg) wegVar;
-        int f = f(bArr, i, hz6Var);
-        int i2 = hz6Var.b + f;
-        while (f < i2) {
-            f = f(bArr, f, hz6Var);
-            degVar.h(hz6Var.b);
-        }
-        if (f == i2) {
-            return f;
-        }
-        yaf.m("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static int e(int i, byte[] bArr, int i2, int i3, cqg cqgVar, hz6 hz6Var) {
-        if ((i >>> 3) == 0) {
-            yaf.m("Protocol message contained an invalid tag (zero).");
-            return 0;
-        }
-        int i4 = i & 7;
-        if (i4 == 0) {
-            int i5 = i(bArr, i2, hz6Var);
-            cqgVar.c(i, Long.valueOf(hz6Var.a));
-            return i5;
-        }
-        if (i4 == 1) {
-            cqgVar.c(i, Long.valueOf(l(i2, bArr)));
-            return i2 + 8;
-        }
-        if (i4 == 2) {
-            int f = f(bArr, i2, hz6Var);
-            int i6 = hz6Var.b;
-            if (i6 < 0) {
-                yaf.m("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-                return 0;
-            }
-            if (i6 > bArr.length - f) {
-                yaf.m("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                return 0;
-            }
-            if (i6 == 0) {
-                cqgVar.c(i, v6g.c);
-            } else {
-                cqgVar.c(i, v6g.l(f, i6, bArr));
-            }
-            return f + i6;
-        }
-        if (i4 != 3) {
-            if (i4 == 5) {
-                cqgVar.c(i, Integer.valueOf(b(bArr, i2)));
-                return i2 + 4;
-            }
-            yaf.m("Protocol message contained an invalid tag (zero).");
-            return 0;
-        }
-        int i7 = (i & (-8)) | 4;
-        cqg b = cqg.b();
-        int i8 = hz6Var.c + 1;
-        hz6Var.c = i8;
-        if (i8 >= 100) {
-            yaf.m("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        int i9 = 0;
-        while (true) {
-            if (i2 >= i3) {
-                break;
-            }
-            int f2 = f(bArr, i2, hz6Var);
-            int i10 = hz6Var.b;
-            if (i10 == i7) {
-                i9 = i10;
-                i2 = f2;
-                break;
-            }
-            i2 = e(i10, bArr, f2, i3, b, hz6Var);
-            i9 = i10;
-        }
-        hz6Var.c--;
-        if (i2 > i3 || i9 != i7) {
-            yaf.m("Failed to parse the message.");
-            return 0;
-        }
-        cqgVar.c(i, b);
-        return i2;
-    }
-
-    public static int f(byte[] bArr, int i, hz6 hz6Var) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b < 0) {
-            return g(b, bArr, i2, hz6Var);
-        }
-        hz6Var.b = b;
-        return i2;
-    }
-
-    public static int g(int i, byte[] bArr, int i2, hz6 hz6Var) {
-        byte b = bArr[i2];
-        int i3 = i2 + 1;
-        int i4 = i & e38.K1;
-        if (b >= 0) {
-            hz6Var.b = i4 | (b << 7);
-            return i3;
-        }
-        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i3];
-        if (b2 >= 0) {
-            hz6Var.b = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            hz6Var.b = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            hz6Var.b = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                hz6Var.b = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int h(int i, byte[] bArr, int i2, int i3, weg wegVar, hz6 hz6Var) {
-        deg degVar = (deg) wegVar;
-        int f = f(bArr, i2, hz6Var);
-        degVar.h(hz6Var.b);
-        while (f < i3) {
-            int f2 = f(bArr, f, hz6Var);
-            if (i != hz6Var.b) {
-                break;
-            }
-            f = f(bArr, f2, hz6Var);
-            degVar.h(hz6Var.b);
-        }
-        return f;
-    }
-
-    public static int i(byte[] bArr, int i, hz6 hz6Var) {
-        long j = bArr[i];
-        int i2 = i + 1;
-        if (j >= 0) {
-            hz6Var.a = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b = bArr[i2];
-        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
-            i3 = i5;
-        }
-        hz6Var.a = j2;
-        return i3;
-    }
-
-    public static int j(Object obj, vmg vmgVar, byte[] bArr, int i, int i2, int i3, hz6 hz6Var) {
-        flg flgVar = (flg) vmgVar;
-        int i4 = hz6Var.c + 1;
-        hz6Var.c = i4;
-        if (i4 >= 100) {
-            yaf.m("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        int o = flgVar.o(obj, bArr, i, i2, i3, hz6Var);
-        hz6Var.c--;
-        hz6Var.d = obj;
-        return o;
-    }
-
-    public static int k(Object obj, vmg vmgVar, byte[] bArr, int i, int i2, hz6 hz6Var) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = g(i4, bArr, i3, hz6Var);
-            i4 = hz6Var.b;
-        }
-        int i5 = i3;
-        if (i4 < 0 || i4 > i2 - i5) {
-            yaf.m("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
-        }
-        int i6 = hz6Var.c + 1;
-        hz6Var.c = i6;
-        if (i6 >= 100) {
-            yaf.m("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        int i7 = i5 + i4;
-        vmgVar.a(obj, bArr, i5, i7, hz6Var);
-        hz6Var.c--;
-        hz6Var.d = obj;
-        return i7;
-    }
-
-    public static long l(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    public final qdh l() {
+        qdh qdhVar = this.zzS;
+        return qdhVar == null ? qdh.n() : qdhVar;
     }
 }

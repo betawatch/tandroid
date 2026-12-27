@@ -1,63 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x2h extends ydg {
-    private static final x2h zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
+public final class x2h implements f68 {
+    public static final x2h a = new x2h();
 
     static {
-        x2h x2hVar = new x2h();
-        zzb = x2hVar;
-        ydg.k(x2h.class, x2hVar);
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static /* synthetic */ void n(x2h x2hVar, boolean z) {
-        x2hVar.zzd |= 8;
-        x2hVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(x2h x2hVar) {
-        x2hVar.zzd |= 16;
-        x2hVar.zzi = 0;
-    }
-
-    public static /* synthetic */ void p(x2h x2hVar, long j) {
-        x2hVar.zzd |= 4;
-        x2hVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(x2h x2hVar) {
-        x2hVar.zzd |= 2;
-        x2hVar.zzf = true;
-    }
-
-    public static p2h r() {
-        return (p2h) zzb.f();
-    }
-
-    @Override // ydg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new pmg(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new x2h();
-        }
-        if (i2 == 4) {
-            return new p2h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

@@ -1,131 +1,221 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xbb implements View.OnClickListener {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class xbb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ geb b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ xbb(geb gebVar, byte b) {
+    public /* synthetic */ xbb(Object obj, byte b) {
         this.a = b;
-        this.b = gebVar;
+        this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0100  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x012c  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        int i;
-        TLRPC.Message message;
-        TLRPC.Message message2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        boolean z;
         byte b = this.a;
-        int i2 = 0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        geb gebVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                gebVar.S1();
+                acb acbVar = (acb) obj;
+                acbVar.I = 1.0f;
+                acbVar.J = -1;
+                zbb zbbVar = acbVar.L;
+                if (zbbVar != null && (z = zbbVar.l) && z) {
+                    zbbVar.l = false;
+                    zbbVar.b();
+                }
+                acbVar.K = null;
                 break;
             case 1:
-                gebVar.N1();
+                xk2 xk2Var = ((lhb) obj).c;
+                xk2Var.setScaleX(1.0f);
+                xk2Var.setScaleY(1.0f);
                 break;
             case 2:
-                TL_stars.TL_starGiftUnique A1 = gebVar.A1();
-                if (u98.B(A1)) {
-                    if (!gebVar.f1()) {
-                        u98.v(gebVar.getContext(), gebVar.a, gebVar.K0, gebVar.j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(A1.fixed_sale));
-                        break;
-                    } else if (!u98.p(A1)) {
-                        gebVar.W1();
-                        break;
-                    } else {
-                        gebVar.X1();
-                        break;
-                    }
-                } else if (view.getAlpha() < 0.99f) {
-                    gebVar.h1();
-                    break;
-                } else {
-                    TL_stars.TL_starGiftUnique A12 = gebVar.A1();
-                    if (A12 != null) {
-                        if (A12.resell_amount != null) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gebVar.K0, gebVar.getContext());
-                            alertDialog$Builder.a.V = qo6.a0(null, null, 2131749752, gebVar.r1());
-                            alertDialog$Builder.a.X = qo6.M0(2131749753, null);
-                            alertDialog$Builder.j(qo6.M0(2131750312, null), new acb(gebVar, A12, objArr2 == true ? 1 : 0));
-                            alertDialog$Builder.g(qo6.M0(2131752532, null), new oga((byte) 8));
-                            alertDialog$Builder.o();
-                            break;
-                        } else {
-                            vh7 vh7Var = gebVar.E2;
-                            if (vh7Var != null && (message2 = vh7Var.k) != null) {
-                                TLRPC.MessageAction messageAction = message2.action;
-                                if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                                    i = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).can_resell_at;
-                                    if (i > ConnectionsManager.getInstance(gebVar.a).getCurrentTime()) {
-                                        wib.r1(gebVar.getContext(), gebVar.a, null, new bcb(gebVar, A12, objArr == true ? 1 : 0), gebVar.K0);
-                                        break;
-                                    } else {
-                                        Context context = gebVar.getContext();
-                                        vh7 vh7Var2 = gebVar.E2;
-                                        if (vh7Var2 != null && (message = vh7Var2.k) != null) {
-                                            TLRPC.MessageAction messageAction2 = message.action;
-                                            if (messageAction2 instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                                                i2 = ((TLRPC.TL_messageActionStarGiftUnique) messageAction2).can_resell_at;
-                                                gebVar.z2(i2 - ConnectionsManager.getInstance(gebVar.a).getCurrentTime(), context, true);
-                                                break;
-                                            }
-                                        }
-                                        TL_stars.SavedStarGift savedStarGift = gebVar.C2;
-                                        if (savedStarGift != null) {
-                                            i2 = savedStarGift.can_resell_at;
-                                        }
-                                        gebVar.z2(i2 - ConnectionsManager.getInstance(gebVar.a).getCurrentTime(), context, true);
-                                    }
-                                }
-                            }
-                            TL_stars.SavedStarGift savedStarGift2 = gebVar.C2;
-                            i = savedStarGift2 != null ? savedStarGift2.can_resell_at : 0;
-                            if (i > ConnectionsManager.getInstance(gebVar.a).getCurrentTime()) {
-                            }
-                        }
-                    }
-                }
+                ((fkb) obj).e0.setVisibility(8);
                 break;
             case 3:
-                gebVar.Q1();
+                clb clbVar = (clb) obj;
+                clbVar.setCategoriesShownT(((Float) clbVar.A3.getAnimatedValue()).floatValue());
+                clbVar.A3 = null;
                 break;
             case 4:
-                qj9 x = gebVar.Z1.d[0].getImageReceiver().x();
-                if (x != null && !x.m0) {
-                    x.J(0, false, false);
-                    x.D(false);
+                cnb cnbVar = (cnb) obj;
+                cnbVar.v1.setVisibility(8);
+                cnbVar.y1.setImageDrawable(null);
+                break;
+            case 5:
+                int i = 0;
+                while (true) {
+                    ef5[] ef5VarArr = (ef5[]) obj;
+                    if (i >= ef5VarArr.length) {
+                        break;
+                    } else {
+                        ef5 ef5Var = ef5VarArr[i];
+                        if (ef5Var != null) {
+                            ef5Var.c = false;
+                        }
+                        i++;
+                    }
+                }
+            case 6:
+                super.onAnimationEnd(animator);
+                ((mnb) obj).L = null;
+                break;
+            case 7:
+            default:
+                super.onAnimationEnd(animator);
+                break;
+            case 8:
+                qpb qpbVar = (qpb) obj;
+                qpbVar.M = false;
+                qpbVar.L = 0.0f;
+                qpbVar.invalidate();
+                qpbVar.requestLayout();
+                qpbVar.O.requestLayout();
+                break;
+            case 9:
+                ((lsb) obj).R = false;
+                break;
+            case 10:
+                jsb jsbVar = (jsb) obj;
+                jsbVar.setTranslationY(0.0f);
+                jsbVar.d = null;
+                break;
+            case 11:
+                ((cxb) obj).e = false;
+                break;
+            case 12:
+                ((vod) obj).setVisibility(4);
+                break;
+            case 13:
+                wqd wqdVar = (wqd) obj;
+                if (wqdVar.J == animator) {
+                    wqdVar.J = null;
+                    wqdVar.x = null;
+                    wqdVar.H = -1;
+                    wqdVar.I = 1.0f;
+                    wqdVar.getTextView().setAlpha(1.0f);
+                    wqdVar.requestLayout();
+                    wqdVar.invalidate();
                     break;
                 }
                 break;
-            case 5:
-                gebVar.d2();
+            case 14:
+                atd atdVar = ((psd) obj).a;
+                if (!atdVar.u1.a()) {
+                    atdVar.W1.setVisibility(8);
+                    break;
+                }
                 break;
-            case 6:
-                gebVar.d2();
+            case 15:
+                super.onAnimationEnd(animator);
+                cs3 cs3Var = (cs3) ((jb) obj).b;
+                ((ctd) cs3Var.b).getTransitionParams().e();
+                ((ctd) cs3Var.b).getTransitionParams().h = false;
+                ((ctd) cs3Var.b).getTransitionParams().N1 = 1.0f;
                 break;
+            case 16:
+                ((b0e) obj).setVisibility(8);
+                break;
+            case 17:
+                super.onAnimationEnd(animator);
+                ((l0e) obj).d = null;
+                break;
+            case 18:
+                super.onAnimationEnd(animator);
+                ((f2e) obj).setScrollEnabled(true);
+                break;
+            case 19:
+                dd ddVar = ((u3e) obj).f;
+                ddVar.setScaleX(1.0f);
+                ddVar.setScaleY(1.0f);
+                ddVar.invalidate();
+                break;
+            case 20:
+                y3e y3eVar = (y3e) obj;
+                y3eVar.P = 1.0f;
+                y3eVar.h.invalidate();
+                break;
+            case 21:
+                ((a5e) obj).S = null;
+                break;
+            case 22:
+                ((b9e) obj).P = null;
+                break;
+            case 23:
+                UndoView undoView = (UndoView) obj;
+                undoView.setVisibility(4);
+                undoView.setScaleX(1.0f);
+                undoView.setScaleY(1.0f);
+                undoView.setAlpha(1.0f);
+                break;
+            case 24:
+                nde ndeVar = (nde) obj;
+                if (ndeVar.a.getTag() == null) {
+                    ndeVar.a.setVisibility(4);
+                    break;
+                }
+                break;
+            case 25:
+                super.onAnimationEnd(animator);
+                jfe jfeVar = (jfe) obj;
+                jfeVar.b = 0.0f;
+                jfeVar.setTranslationY(0.0f);
+                jfeVar.a = null;
+                break;
+            case 26:
+                qfe qfeVar = (qfe) obj;
+                qfeVar.d = null;
+                qfeVar.a = null;
+                qfeVar.b = false;
+                qfeVar.f.c.setAllowDrawCursor(true);
+                break;
+            case 27:
+                tke tkeVar = (tke) ((qp2) obj).b;
+                tkeVar.N = true;
+                tkeVar.invalidate();
+                break;
+            case 28:
+                pne pneVar = (pne) obj;
+                pneVar.N = false;
+                pneVar.setEnabled(true);
+                one oneVar = pneVar.H;
+                if (oneVar != null) {
+                    oneVar.a(1.0f);
+                }
+                pneVar.invalidate();
+                break;
+            case 29:
+                foe foeVar = (foe) obj;
+                foeVar.i = false;
+                foeVar.l.setAlpha(35);
+                foeVar.k.setAlpha(q28.m1);
+                foeVar.j.setAlpha(35);
+                foeVar.c();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
             case 7:
-                gebVar.onBackPressed();
+                super.onAnimationStart(animator);
+                av9 av9Var = (av9) this.b;
+                qi9 qi9Var = ((qob) ((ArrayList) av9Var.d).get(av9Var.c)).c;
+                qi9Var.P = 2;
+                qi9Var.start();
                 break;
             default:
-                gebVar.T1(false);
+                super.onAnimationStart(animator);
                 break;
         }
     }

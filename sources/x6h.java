@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x6h implements t68 {
-    public static final x6h a = new x6h();
-    public static final cj4 b = new cj4("errorCode", w50.o(kuf.h(euf.class, new zrf(1))));
-    public static final cj4 c = new cj4("durationMs", w50.o(kuf.h(euf.class, new zrf(2))));
-    public static final cj4 d = new cj4("subjectSegmenterOptions", w50.o(kuf.h(euf.class, new zrf(3))));
+public final class x6h {
+    public final vng a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    @Override // ha4
-    public final void a(Object obj, Object obj2) {
-        enh enhVar = (enh) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, enhVar.a);
-        u68Var.a(c, enhVar.b);
-        u68Var.a(d, enhVar.c);
+    public x6h(vng vngVar, String str, Object[] objArr) {
+        this.a = vngVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 }

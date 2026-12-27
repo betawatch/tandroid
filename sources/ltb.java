@@ -1,69 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ltb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ fla c;
+public final /* synthetic */ class ltb implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ mtb b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ ltb(fla flaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = flaVar;
-        this.b = arrayList;
+    public /* synthetic */ ltb(mtb mtbVar, Runnable runnable, boolean z) {
+        this.b = mtbVar;
+        this.c = runnable;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fla flaVar = this.c;
-        ArrayList arrayList = this.b;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        mtb mtbVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    flaVar.removeView((View) arrayList.get(i));
-                }
-                flaVar.getClass();
-                mtb mtbVar = (mtb) flaVar.n;
-                flaVar.h.clear();
-                flaVar.b = null;
-                flaVar.c = false;
-                mtbVar.b.setAllowDrawCursor(true);
-                btb btbVar = mtbVar.h;
-                if (btbVar != null) {
-                    btbVar.run();
-                }
-                if (mtbVar.P) {
-                    mtbVar.fullScroll(e38.N1);
-                    mtbVar.P = false;
-                    break;
-                }
+                mtbVar.g(runnable, z);
                 break;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    flaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = flaVar.h;
-                mtb mtbVar2 = (mtb) flaVar.n;
-                arrayList2.clear();
-                flaVar.b = null;
-                flaVar.c = false;
-                mtbVar2.b.setAllowDrawCursor(true);
-                btb btbVar2 = mtbVar2.h;
-                if (btbVar2 != null) {
-                    btbVar2.run();
-                }
-                if (mtbVar2.P) {
-                    mtbVar2.fullScroll(e38.N1);
-                    mtbVar2.P = false;
-                    break;
-                }
+                runnable.run();
+                nub nubVar = mtbVar.a;
+                hs5 hs5Var = nubVar.X0;
+                hs5Var.a.t(oo6.M0(z ? 2131744110 : 2131744111, null), false, true);
+                hs5Var.invalidate();
+                nubVar.f(true, true);
+                nubVar.d0(true);
+                nubVar.M0.a(false, true);
+                nubVar.N0.b(true, true);
+                nubVar.i0(true, true);
                 break;
         }
+    }
+
+    public /* synthetic */ ltb(mtb mtbVar, boolean z, Runnable runnable) {
+        this.b = mtbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

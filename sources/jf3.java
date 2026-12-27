@@ -1,172 +1,95 @@
 // default package
 
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.LinkedHashMap;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class jf3 {
-    public int b;
-    public long h;
-    public long j;
-    public boolean k;
-    public final SparseArray a = new SparseArray();
-    public b50 c = b50.e;
-    public int d = -1;
-    public hf3[] e = new hf3[0];
-    public long f = -9223372036854775807L;
-    public long g = -1;
-    public long i = Long.MAX_VALUE;
+    public final Context a;
+    public Boolean b;
 
-    public final int a(b50 b50Var, long j) {
-        c();
-        c();
-        b50 b50Var2 = this.c;
-        if (b50Var.a != b50Var2.a || !yzf.a(b50Var) || !yzf.a(b50Var2)) {
-            throw new e50("Can not add source. MixerFormat=" + this.c, b50Var);
-        }
-        long s = ghe.s(b50Var.a, j - this.f);
-        int i = this.b;
-        this.b = i + 1;
-        this.a.append(i, new if3(this, b50Var, ml1.a(b50Var.b, this.c.b), s));
-        LinkedHashMap linkedHashMap = je3.a;
-        synchronized (je3.class) {
-        }
-        return i;
+    public jf3(Context context) {
+        this.a = context == null ? null : context.getApplicationContext();
     }
 
-    public final hf3 b(long j) {
-        ByteBuffer order = ByteBuffer.allocateDirect(this.d * this.c.d).order(ByteOrder.nativeOrder());
-        order.mark();
-        return new hf3(order, j, j + this.d);
-    }
-
-    public final void c() {
-        i4h.p("Audio mixer is not configured.", !this.c.equals(b50.e));
-    }
-
-    public final void d(b50 b50Var) {
-        i4h.p("Audio mixer already configured.", this.c.equals(b50.e));
-        if (!yzf.a(b50Var)) {
-            throw new e50("Can not mix to this AudioFormat.", b50Var);
+    public final b30 a(c20 c20Var, bx4 bx4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        bx4Var.getClass();
+        int i = bx4Var.P;
+        c20Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 29 || i == -1) {
+            return b30.d;
         }
-        this.c = b50Var;
-        this.d = (500 * b50Var.a) / 1000;
-        this.f = 0L;
-        LinkedHashMap linkedHashMap = je3.a;
-        synchronized (je3.class) {
-        }
-        this.e = new hf3[]{b(0L), b(this.d)};
-        this.g = Math.min(this.i, this.h + this.d);
-    }
-
-    public final ByteBuffer e() {
-        c();
-        if (f()) {
-            return f50.a;
-        }
-        long j = this.i;
-        if (this.a.size() == 0) {
-            j = Math.min(j, this.j);
-        }
-        for (int i = 0; i < this.a.size(); i++) {
-            j = Math.min(j, ((if3) this.a.valueAt(i)).a);
-        }
-        if (j <= this.h) {
-            return f50.a;
-        }
-        hf3 hf3Var = this.e[0];
-        long min = Math.min(j, hf3Var.b);
-        ByteBuffer duplicate = ((ByteBuffer) hf3Var.c).duplicate();
-        duplicate.position(((int) (this.h - hf3Var.a)) * this.c.d).limit(((int) (min - hf3Var.a)) * this.c.d);
-        ByteBuffer order = duplicate.slice().order(ByteOrder.nativeOrder());
-        if (min == hf3Var.b) {
-            hf3[] hf3VarArr = this.e;
-            hf3 hf3Var2 = hf3VarArr[1];
-            hf3VarArr[0] = hf3Var2;
-            hf3VarArr[1] = b(hf3Var2.b);
-        }
-        this.h = min;
-        this.g = Math.min(this.i, min + this.d);
-        order.remaining();
-        LinkedHashMap linkedHashMap = je3.a;
-        synchronized (je3.class) {
-        }
-        if (!this.k && f()) {
-            je3.c();
-            this.k = true;
-        }
-        return order;
-    }
-
-    public final boolean f() {
-        c();
-        long j = this.h;
-        if (j < this.i) {
-            return j >= this.j && this.a.size() == 0;
-        }
-        return true;
-    }
-
-    public final void g(int i, ByteBuffer byteBuffer) {
-        long j;
-        c();
-        if (byteBuffer.hasRemaining()) {
-            SparseArray sparseArray = this.a;
-            String str = ghe.a;
-            i4h.p("Source not found.", sparseArray.indexOfKey(i) >= 0);
-            if3 if3Var = (if3) sparseArray.get(i);
-            if (if3Var.a < this.g) {
-                long min = Math.min(if3Var.a + (byteBuffer.remaining() / if3Var.b.d), this.g);
-                if (if3Var.c.d) {
-                    if3Var.a(min, byteBuffer);
-                    return;
-                }
-                long j2 = if3Var.a;
-                long j3 = this.h;
-                if (j2 < j3) {
-                    if3Var.a(Math.min(min, j3), byteBuffer);
-                    if (if3Var.a == min) {
-                        return;
-                    }
-                }
-                hf3[] hf3VarArr = this.e;
-                int length = hf3VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    hf3 hf3Var = hf3VarArr[i2];
-                    long j4 = if3Var.a;
-                    if (j4 < hf3Var.b) {
-                        int i3 = ((int) (j4 - hf3Var.a)) * this.c.d;
-                        ByteBuffer byteBuffer2 = (ByteBuffer) hf3Var.c;
-                        byteBuffer2.position(byteBuffer2.position() + i3);
-                        long min2 = Math.min(min, hf3Var.b);
-                        ByteBuffer byteBuffer3 = (ByteBuffer) hf3Var.c;
-                        b50 b50Var = this.c;
-                        i4h.f(min2 >= if3Var.a);
-                        int i4 = (int) (min2 - if3Var.a);
-                        b50 b50Var2 = if3Var.b;
-                        ml1 ml1Var = if3Var.c;
-                        if3Var.d.getClass();
-                        j = min;
-                        yzf.c(byteBuffer, b50Var2, byteBuffer3, b50Var, ml1Var, i4, true);
-                        if3Var.a = min2;
-                        ((ByteBuffer) hf3Var.c).reset();
-                        if (if3Var.a == j) {
-                            break;
-                        }
-                    } else {
-                        j = min;
-                    }
-                    i2++;
-                    min = j;
-                }
-                LinkedHashMap linkedHashMap = je3.a;
-                synchronized (je3.class) {
-                }
+        Boolean bool2 = this.b;
+        if (bool2 != null) {
+            booleanValue = bool2.booleanValue();
+        } else {
+            Context context = this.a;
+            if (context != null) {
+                String parameters = z20.e(context).getParameters("offloadVariableRateSupported");
+                bool = Boolean.valueOf(parameters != null && parameters.equals("offloadVariableRateSupported=1"));
+                this.b = bool;
+            } else {
+                bool = Boolean.FALSE;
+                this.b = bool;
             }
+            booleanValue = bool.booleanValue();
+        }
+        String str = bx4Var.t;
+        str.getClass();
+        int c = ht7.c(str, bx4Var.l);
+        if (c == 0 || i2 < ufe.u(c)) {
+            return b30.d;
+        }
+        int i3 = bx4Var.O;
+        if (i3 == -1) {
+            i3 = ufe.v(bx4Var.N);
+        }
+        if (i3 == 0) {
+            return b30.d;
+        }
+        try {
+            AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+            if (i2 >= 33) {
+                int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, c20Var.b());
+                if ((directPlaybackSupport & 1) == 0) {
+                    return b30.d;
+                }
+                r4 = (directPlaybackSupport & 3) == 3;
+                a30 a30Var = new a30();
+                a30Var.a = true;
+                a30Var.b = r4;
+                a30Var.c = booleanValue;
+                return a30Var.a();
+            }
+            if (i2 < 31) {
+                if (!AudioManager.isOffloadedPlaybackSupported(build, c20Var.b())) {
+                    return b30.d;
+                }
+                a30 a30Var2 = new a30();
+                a30Var2.a = true;
+                a30Var2.c = booleanValue;
+                return a30Var2.a();
+            }
+            int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, c20Var.b());
+            if (playbackOffloadSupport == 0) {
+                return b30.d;
+            }
+            a30 a30Var3 = new a30();
+            if (i2 > 32 && playbackOffloadSupport == 2) {
+                r4 = true;
+            }
+            a30Var3.a = true;
+            a30Var3.b = r4;
+            a30Var3.c = booleanValue;
+            return a30Var3.a();
+        } catch (IllegalArgumentException unused) {
+            return b30.d;
         }
     }
 }

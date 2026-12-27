@@ -1,70 +1,206 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class ma5 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+public final class ma5 implements cf7 {
+    public final wi0 a;
+    public final wn0 b;
+    public final bqd c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public x3b h;
+    public boolean n;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+    public ma5(wi0 wi0Var, wn0 wn0Var, bqd bqdVar, int i) {
+        this.a = wi0Var;
+        this.b = wn0Var;
+        this.c = bqdVar;
+        this.d = i;
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
-            return;
+    @Override // cf7
+    public final boolean a() {
+        return false;
+    }
+
+    @Override // cf7
+    public final void b(x3b x3bVar, t7 t7Var) {
+        boolean z = x3bVar != null;
+        this.n = z;
+        this.e.setVisibility(z ? 4 : 0);
+    }
+
+    @Override // cf7
+    public final boolean c(t7 t7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
+        return true;
+    }
+
+    @Override // cf7
+    public final boolean d() {
+        return false;
+    }
+
+    public final boolean e(FrameLayout frameLayout, View view, x3b x3bVar, w66 w66Var) {
+        FrameLayout frameLayout2;
+        if (x3bVar == null || x3bVar.L || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(w66Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? rt3.e(gr2.f(f9, -14717953, -7447553)) : gr2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
+        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
         }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        this.e = frameLayout;
+        this.f = view;
+        this.h = x3bVar;
+        w66Var.p = new sz0(x3bVar, (byte) 2);
+        x3bVar.h(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) w66Var.H);
+        return true;
+    }
+
+    @Override // cf7
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // cf7
+    public final boolean g(t7 t7Var) {
+        return false;
+    }
+
+    @Override // cf7
+    public final int getButtonsGlassBackgroundColor() {
+        return this.b.l();
+    }
+
+    @Override // cf7
+    public final wn0 getButtonsGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override // cf7
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override // cf7
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final wn0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override // cf7
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override // cf7
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override // cf7
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final bqd getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override // cf7
+    public final int getMenuRise() {
+        return an.M(8.0f);
+    }
+
+    @Override // cf7
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override // cf7
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override // cf7
+    public final x3b getOpenMenuOverlay() {
+        if (this.n) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override // cf7
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // cf7
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // cf7
+    public final /* synthetic */ float j(RectF rectF) {
+        cz6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override // cf7
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // cf7
+    public final boolean l(t7 t7Var) {
+        return true;
+    }
+
+    @Override // cf7
+    public final eo0 m(x3b x3bVar) {
+        eo0 c = this.a.e.c(x3bVar, null, false);
+        c.q(this.b);
+        g09.s(c, an.M(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override // cf7
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // cf7
+    public final void setMenuGlassFrostedProgress(float f) {
+        bb5 bb5Var = this.a.f;
+        if (bb5Var != null) {
+            bb5Var.l(f);
+        }
     }
 }

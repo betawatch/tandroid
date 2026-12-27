@@ -1,165 +1,294 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.BubbleActivity;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class i83 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final /* synthetic */ j83 d;
+public abstract class i83 extends FrameLayout {
+    public final m83 H;
+    public boolean I;
+    public final cub a;
+    public np8 b;
+    public final go c;
+    public final go d;
+    public final h83 e;
+    public final FrameLayout f;
+    public final a83 h;
+    public final l83 n;
+    public final FrameLayout r;
+    public float s;
+    public final int[] w;
+    public final int[] x;
+    public final int[] y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i83(j83 j83Var, Context context) {
+    public i83(Context context, cub cubVar) {
         super(context);
-        this.d = j83Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
+        this.s = 0.0f;
+        final byte b = 2;
+        this.w = new int[2];
+        this.x = new int[2];
+        this.y = new int[2];
+        this.H = new m83();
+        this.a = cubVar;
+        h83 h83Var = new h83(this, context);
+        this.e = h83Var;
+        c93 c93Var = c93.h;
+        this.c = new go(h83Var, 0L, 320L, c93Var);
+        this.d = new go(h83Var, 0L, 320L, c93Var);
+        final byte b2 = 1;
+        a83 a83Var = new a83(this, context, b2);
+        this.h = a83Var;
+        a83Var.setListener(new jb5(this));
+        addView(a83Var);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.f = frameLayout;
+        addView(frameLayout, hyg.e(-1, -1, q28.D1));
+        l83 l83Var = new l83(context);
+        this.n = l83Var;
+        l83Var.setListener(new b83(this, b2));
+        frameLayout.addView(l83Var, hyg.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.r = frameLayout2;
+        frameLayout.addView(frameLayout2, hyg.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        rw2.t(textView, 1, 14.0f);
+        final byte b3 = 0;
+        textView.setBackground(fqd.d0(-12763843, 0, -1));
+        textView.setTextColor(-1);
+        textView.setText(oo6.M0(2131752532, null));
+        textView.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
+        frameLayout2.addView(textView, hyg.e(-2, -1, q28.z1));
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: g83
+            public final /* synthetic */ i83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b3;
+                i83 i83Var = this.b;
+                switch (b4) {
+                    case 0:
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                    case 1:
+                        i83Var.h.l(true);
+                        l83 l83Var2 = i83Var.n;
+                        l83Var2.setRotated(false);
+                        l83Var2.setMirrored(false);
+                        l83Var2.b(0.0f);
+                        break;
+                    default:
+                        np8 np8Var = i83Var.b;
+                        if (np8Var != null) {
+                            np8Var.M0 = new x07();
+                            i83Var.h.a(i83Var.b.M0);
+                            np8 np8Var2 = i83Var.b;
+                            np8Var2.M0.z = np8Var2.getOrientation();
+                            i83Var.b.k();
+                            i83Var.b.requestLayout();
+                            i83Var.b.E0.requestLayout();
+                            i83Var.b.E0.invalidate();
+                            i83Var.b.E0.post(new wc2(i83Var, (byte) 25));
+                        }
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                }
+            }
+        });
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(an.o());
+        textView2.setBackground(fqd.d0(-12763843, 0, -1));
+        textView2.setTextColor(-1);
+        textView2.setText(oo6.M0(2131751619, null));
+        textView2.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
+        frameLayout2.addView(textView2, hyg.e(-2, -1, q28.x1));
+        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: g83
+            public final /* synthetic */ i83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b2;
+                i83 i83Var = this.b;
+                switch (b4) {
+                    case 0:
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                    case 1:
+                        i83Var.h.l(true);
+                        l83 l83Var2 = i83Var.n;
+                        l83Var2.setRotated(false);
+                        l83Var2.setMirrored(false);
+                        l83Var2.b(0.0f);
+                        break;
+                    default:
+                        np8 np8Var = i83Var.b;
+                        if (np8Var != null) {
+                            np8Var.M0 = new x07();
+                            i83Var.h.a(i83Var.b.M0);
+                            np8 np8Var2 = i83Var.b;
+                            np8Var2.M0.z = np8Var2.getOrientation();
+                            i83Var.b.k();
+                            i83Var.b.requestLayout();
+                            i83Var.b.E0.requestLayout();
+                            i83Var.b.E0.invalidate();
+                            i83Var.b.E0.post(new wc2(i83Var, (byte) 25));
+                        }
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                }
+            }
+        });
+        TextView textView3 = new TextView(context);
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(an.o());
+        textView3.setBackground(fqd.d0(-12763843, 0, -1));
+        textView3.setTextColor(-15098625);
+        textView3.setText(oo6.M0(2131744138, null));
+        textView3.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
+        frameLayout2.addView(textView3, hyg.e(-2, -1, q28.B1));
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: g83
+            public final /* synthetic */ i83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b;
+                i83 i83Var = this.b;
+                switch (b4) {
+                    case 0:
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                    case 1:
+                        i83Var.h.l(true);
+                        l83 l83Var2 = i83Var.n;
+                        l83Var2.setRotated(false);
+                        l83Var2.setMirrored(false);
+                        l83Var2.b(0.0f);
+                        break;
+                    default:
+                        np8 np8Var = i83Var.b;
+                        if (np8Var != null) {
+                            np8Var.M0 = new x07();
+                            i83Var.h.a(i83Var.b.M0);
+                            np8 np8Var2 = i83Var.b;
+                            np8Var2.M0.z = np8Var2.getOrientation();
+                            i83Var.b.k();
+                            i83Var.b.requestLayout();
+                            i83Var.b.E0.requestLayout();
+                            i83Var.b.E0.invalidate();
+                            i83Var.b.E0.post(new wc2(i83Var, (byte) 25));
+                        }
+                        ((ztb) i83Var).J.l0(-1, false, true);
+                        break;
+                }
+            }
+        });
+        new LinearLayout(context);
     }
 
-    private float getContainerHeight() {
-        boolean z = getContext() instanceof BubbleActivity;
-        b83 b83Var = this.d.h;
-        return ((getHeight() - (b83Var.I + (!z ? an.m : 0))) - b83Var.H) - an.M(32.0f);
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getCurrentHeight() {
+        np8 np8Var = this.b;
+        if (np8Var == null) {
+            return 1;
+        }
+        return (np8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
     }
 
-    private float getContainerWidth() {
-        return getWidth() - an.M(32.0f);
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getCurrentWidth() {
+        np8 np8Var = this.b;
+        if (np8Var == null) {
+            return 1;
+        }
+        return (np8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int currentWidth;
-        int currentHeight;
-        boolean z;
-        l17 l17Var;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        j83 j83Var = this.d;
-        b83 b83Var = j83Var.h;
-        int[] iArr = j83Var.y;
-        bvb bvbVar = j83Var.a;
-        if (j83Var.b == null) {
+        super.dispatchDraw(canvas);
+    }
+
+    public float getAppearProgress() {
+        return this.s;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float M = an.M(52.0f);
+        a83 a83Var = this.h;
+        a83Var.setTopPadding(M);
+        a83Var.setBottomPadding(an.M(116.0f) + this.f.getPaddingBottom());
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    public void set(np8 np8Var) {
+        if (np8Var == null) {
             return;
         }
-        canvas.save();
-        Paint paint = this.a;
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (j83Var.s * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        if (j83Var.s < 1.0f) {
-            this.b.rewind();
-            float width = bvbVar.getWidth();
-            float height = bvbVar.getHeight();
-            RectF rectF = this.c;
-            rectF.set(0.0f, 0.0f, width, height);
-            int[] iArr2 = j83Var.x;
-            rectF.offset(iArr2[0], iArr2[1]);
-            RectF rectF2 = an.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-            an.Z1(j83Var.s, rectF, rectF2, rectF);
-            float Y1 = an.Y1(j83Var.s, an.M(12.0f), 0);
-            this.b.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-            canvas.clipPath(this.b);
+        this.b = np8Var;
+        setVisibility(0);
+        this.I = false;
+        a83 a83Var = this.h;
+        a83Var.N = true;
+        getLocationOnScreen(this.w);
+        this.a.getLocationOnScreen(this.x);
+        np8Var.getLocationOnScreen(this.y);
+        x07 x07Var = np8Var.M0;
+        if (x07Var == null) {
+            x07Var = null;
         }
-        float f5 = j83Var.s;
-        float f6 = 1.0f - f5;
-        int[] iArr3 = j83Var.w;
-        canvas.translate((-iArr3[0]) * f6, (-iArr3[1]) * f6);
-        if (f6 > 0.0f) {
-            if (j83Var.I) {
-                j83Var.b.getLocationOnScreen(iArr);
-            }
-            canvas.translate(iArr[0] * f6, iArr[1] * f6);
-            l17 l17Var2 = j83Var.b.M0;
-            if (l17Var2 != null) {
-                f4 = l17Var2.e;
-                f3 = l17Var2.f;
-            } else {
-                f3 = 1.0f;
-                f4 = 1.0f;
-            }
-            float V1 = an.V1(1.0f, (j83Var.b.getScaleX() * (r9.getWidth() / f4)) / bvbVar.getWidth(), f6);
-            canvas.scale(V1, V1);
-            canvas.rotate(j83Var.b.getRotation() * f6);
-            canvas.translate(((j83Var.b.getContentWidth() * f4) / 2.0f) * f6, ((j83Var.b.getContentHeight() * f3) / 2.0f) * f6);
-        }
-        canvas.translate(((getContainerWidth() / 2.0f) + an.M(16.0f)) * f5, (((getContainerHeight() + an.M(32.0f)) / 2.0f) + b83Var.I + (!(getContext() instanceof BubbleActivity) ? an.m : 0)) * f5);
-        if (f6 > 0.0f) {
-            float contentWidth = j83Var.b.getContentWidth();
-            float contentHeight = j83Var.b.getContentHeight();
-            l17 l17Var3 = j83Var.b.M0;
-            if (l17Var3 != null) {
-                f2 = l17Var3.e;
-                f = l17Var3.f;
-            } else {
-                f = 1.0f;
-                f2 = 1.0f;
-            }
-            float V12 = (an.V1(1.0f, f2, f6) * contentWidth) / 2.0f;
-            float V13 = (an.V1(1.0f, f, f6) * contentHeight) / 2.0f;
-            float V14 = an.V1(1.0f, 4.0f, f5);
-            canvas.clipRect((-V12) * V14, (-V13) * V14, V12 * V14, V13 * V14);
-        }
-        currentWidth = j83Var.getCurrentWidth();
-        n83 n83Var = j83Var.H;
-        currentHeight = j83Var.getCurrentHeight();
-        int i = n83Var.i;
-        if (i == 90 || i == 270) {
-            currentHeight = currentWidth;
-            currentWidth = currentHeight;
-        }
-        float z2 = kl4.z(n83Var.l, 1.0f, f6, 1.0f);
-        float f7 = currentWidth;
-        float containerWidth = getContainerWidth() / f7;
-        float f8 = currentHeight;
-        if (containerWidth * f8 > getContainerHeight()) {
-            containerWidth = getContainerHeight() / f8;
-        }
-        canvas.translate(n83Var.d * 1.0f, n83Var.e * 1.0f);
-        float f9 = (n83Var.f / z2) * containerWidth;
-        nq8 nq8Var = j83Var.b;
-        float V15 = (nq8Var == null || (l17Var = nq8Var.M0) == null) ? an.V1(1.0f, f9, f5) : an.V1(l17Var.c, f9, f5);
-        canvas.scale(V15, V15);
-        canvas.translate(n83Var.b * f7 * 1.0f, n83Var.c * f8 * 1.0f);
-        float f10 = j83Var.d.f(false, i) + j83Var.b.getOrientation() + n83Var.g;
-        l17 l17Var4 = j83Var.b.M0;
-        canvas.rotate(l17Var4 == null ? an.V1(0.0f, f10, j83Var.s) : an.V1(l17Var4.d + l17Var4.k, f10, j83Var.s));
-        canvas.rotate(j83Var.b.getOrientation());
-        go goVar = j83Var.c;
-        if (j83Var.I) {
-            l17 l17Var5 = j83Var.b.M0;
-            if (l17Var5 != null && l17Var5.l) {
-                z = true;
-            }
-            z = false;
+        a83Var.p(np8Var.getOrientation(), this.H, x07Var);
+        float rotation = a83Var.getRotation();
+        l83 l83Var = this.n;
+        l83Var.setRotation(rotation);
+        go goVar = this.c;
+        if (x07Var != null) {
+            l83Var.b(x07Var.d);
+            l83Var.setRotated(x07Var.k != 0);
+            l83Var.setMirrored(x07Var.l);
+            goVar.g(x07Var.l, false);
         } else {
-            s83 s83Var = b83Var.P;
-            if (s83Var != null) {
-                z = s83Var.j;
-            }
-            z = false;
+            l83Var.b(0.0f);
+            l83Var.setRotated(false);
+            l83Var.setMirrored(false);
+            goVar.getClass();
+            goVar.f(false, 0.0f);
         }
-        canvas.scale(an.V1(1.0f, -1.0f, goVar.e(z)), 1.0f);
-        canvas.translate((-j83Var.b.getContentWidth()) / 2.0f, (-j83Var.b.getContentHeight()) / 2.0f);
-        nq8 nq8Var2 = j83Var.b;
-        Paint paint2 = nq8Var2.K0;
-        Bitmap bitmap = nq8Var2.F0;
-        if (bitmap != null) {
-            paint2.setAlpha(e38.d4);
-            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+        a83Var.r(false);
+        h83 h83Var = this.e;
+        h83Var.setVisibility(0);
+        h83Var.invalidate();
+    }
+
+    public void setAppearProgress(float f) {
+        if (Math.abs(this.s - f) < 0.001f) {
+            return;
         }
-        canvas.restore();
+        this.s = f;
+        this.e.invalidate();
+        a83 a83Var = this.h;
+        CropAreaView cropAreaView = a83Var.a;
+        CropAreaView cropAreaView2 = a83Var.a;
+        cropAreaView.setDimAlpha(0.5f * f);
+        cropAreaView2.setFrameAlpha(f);
+        cropAreaView2.invalidate();
     }
 }

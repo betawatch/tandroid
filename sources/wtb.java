@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wtb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lvb b;
-    public final /* synthetic */ boolean c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
 
-    public /* synthetic */ wtb(lvb lvbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = lvbVar;
-        this.c = z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class wtb extends ImageSpan {
+    public final /* synthetic */ Drawable a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wtb(Drawable drawable, Drawable drawable2) {
+        super(drawable);
+        this.a = drawable2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                lvbVar.V = null;
-                lvbVar.e = false;
-                lvbVar.p(z);
-                break;
-            case 1:
-                lvbVar.d(z);
-                break;
-            default:
-                if (!z) {
-                    lvbVar.N0.b(false, false);
-                    break;
-                }
-                break;
-        }
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(0.0f, an.M(1.0f) + ((i5 - i3) / 2));
+        this.a.setAlpha(paint.getAlpha());
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
     }
 }

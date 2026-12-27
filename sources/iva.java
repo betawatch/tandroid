@@ -1,64 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class iva extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public final class iva implements vr3 {
+    public final /* synthetic */ bwa a;
 
-    public iva(Context context, de9 de9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public iva(bwa bwaVar) {
+        this.a = bwaVar;
+    }
+
+    @Override // vr3
+    public final void a(dv6 dv6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((wr3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !xg2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-    }
-
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public iva(Context context, Object obj) {
-        this(context, (de9) null);
-    }
-
-    public iva(Context context) {
-        this(context, (de9) null);
-    }
-
-    public iva(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+        bwa bwaVar = this.a;
+        bwaVar.y2 = arrayList;
+        for (int i2 = 0; i2 < bwaVar.y2.size(); i2++) {
+            wr3 wr3Var = (wr3) bwaVar.y2.get(i2);
+            TLObject tLObject2 = wr3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                wp7.w1(bwaVar.a).p4((TLRPC.User) wr3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                wp7.w1(bwaVar.a).h4((TLRPC.Chat) wr3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                wp7.w1(bwaVar.a).m4((TLRPC.EncryptedChat) wr3Var.a, true);
+            }
         }
+        bwaVar.G1.f();
     }
 }

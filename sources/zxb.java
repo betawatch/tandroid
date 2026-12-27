@@ -1,240 +1,316 @@
 // default package
 
-import android.graphics.Color;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class zxb {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zxb {
+    public final bqd a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final hqa i;
 
-    static {
-        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
-        for (int i = 0; i < 38; i++) {
-            a.put(strArr[i], 0);
-        }
-        b = new HashMap();
+    public zxb(bqd bqdVar, hqa hqaVar) {
+        this.a = bqdVar;
+        this.i = hqaVar;
     }
 
-    public static zxb a(Object obj) {
-        String optString;
-        double d = 1.0d;
-        int i = 0;
-        if (!(obj instanceof JSONArray)) {
-            if (obj instanceof JSONObject) {
-                JSONObject jSONObject = (JSONObject) obj;
-                if (jSONObject.has("stops")) {
-                    JSONArray optJSONArray = jSONObject.optJSONArray("stops");
-                    int length = optJSONArray == null ? 0 : optJSONArray.length();
-                    double[] dArr = new double[length];
-                    zxb[] zxbVarArr = new zxb[length];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        JSONArray optJSONArray2 = optJSONArray.optJSONArray(i2);
-                        dArr[i2] = optJSONArray2.optDouble(0);
-                        zxbVarArr[i2] = a(optJSONArray2.opt(1));
-                    }
-                    return new uxb(new yxb(), jSONObject.optDouble("base", 1.0d), dArr, zxbVarArr);
-                }
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(oo6.M0(2131743794, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
             }
-            if (!(obj instanceof String)) {
-                return new vxb(e(obj));
-            }
-            String str = (String) obj;
-            txb d2 = (str.startsWith("#") || str.startsWith("rgb") || str.startsWith("hsl")) ? d(str) : null;
-            if (d2 != null) {
-                obj = d2;
-            }
-            return new vxb(obj);
         }
-        JSONArray jSONArray = (JSONArray) obj;
-        if (jSONArray.length() <= 0 || !(jSONArray.opt(0) instanceof String) || !a.containsKey(jSONArray.optString(0))) {
-            return new vxb(e(jSONArray));
-        }
-        optString = jSONArray.optString(0);
-        optString.getClass();
-        switch (optString) {
-            case "interpolate":
-                JSONArray optJSONArray3 = jSONArray.optJSONArray(1);
-                if (optJSONArray3 != null && "exponential".equals(optJSONArray3.optString(0))) {
-                    d = optJSONArray3.optDouble(1, 1.0d);
-                }
-                double d3 = d;
-                zxb a2 = a(jSONArray.opt(2));
-                int length2 = (jSONArray.length() - 3) / 2;
-                double[] dArr2 = new double[length2];
-                zxb[] zxbVarArr2 = new zxb[length2];
-                while (i < length2) {
-                    int i3 = i << 1;
-                    dArr2[i] = jSONArray.optDouble(i3 + 3);
-                    zxbVarArr2[i] = a(jSONArray.opt(i3 + 4));
-                    i++;
-                }
-                return new uxb(a2, d3, dArr2, zxbVarArr2);
-            case "step":
-                zxb a3 = a(jSONArray.opt(1));
-                zxb a4 = a(jSONArray.opt(2));
-                int length3 = (jSONArray.length() - 3) / 2;
-                double[] dArr3 = new double[length3];
-                zxb[] zxbVarArr3 = new zxb[length3];
-                while (i < length3) {
-                    int i4 = i << 1;
-                    dArr3[i] = jSONArray.optDouble(i4 + 3);
-                    zxbVarArr3[i] = a(jSONArray.opt(i4 + 4));
-                    i++;
-                }
-                return new xxb(a3, a4, dArr3, zxbVarArr3);
-            case "zoom":
-                return new yxb();
-            case "match":
-                zxb a5 = a(jSONArray.opt(1));
-                int length4 = (jSONArray.length() - 3) / 2;
-                Object[][] objArr = new Object[length4][];
-                zxb[] zxbVarArr4 = new zxb[length4];
-                for (int i5 = 0; i5 < length4; i5++) {
-                    int i6 = i5 << 1;
-                    Object opt = jSONArray.opt(i6 + 2);
-                    if (opt instanceof JSONArray) {
-                        JSONArray jSONArray2 = (JSONArray) opt;
-                        objArr[i5] = new Object[jSONArray2.length()];
-                        for (int i7 = 0; i7 < jSONArray2.length(); i7++) {
-                            objArr[i5][i7] = e(jSONArray2.opt(i7));
-                        }
-                    } else {
-                        objArr[i5] = new Object[]{e(opt)};
-                    }
-                    zxbVarArr4[i5] = a(jSONArray.opt(i6 + 3));
-                }
-                return new wxb(a5, objArr, zxbVarArr4, a(jSONArray.opt(jSONArray.length() - 1)));
-            case "literal":
-                return new vxb(e(jSONArray.opt(1)));
-            default:
-                zxb[] zxbVarArr5 = new zxb[jSONArray.length() - 1];
-                for (int i8 = 1; i8 < jSONArray.length(); i8++) {
-                    zxbVarArr5[i8 - 1] = a(jSONArray.opt(i8));
-                }
-                return new sxb(optString, zxbVarArr5);
-        }
+        sb.append(oo6.M0(i, null));
     }
 
-    public static boolean b(Object obj, Object obj2) {
-        return (obj == null || obj2 == null) ? obj == obj2 : ((obj instanceof Double) && (obj2 instanceof Double)) ? ((Double) obj).doubleValue() == ((Double) obj2).doubleValue() : obj.equals(obj2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0195  */
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x01a6, code lost:
+    
+        r3 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01ad, code lost:
+    
+        if (r8.document != null) goto L96;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x01af, code lost:
+    
+        r8 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x01b4, code lost:
+    
+        if (r3 == r8) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x01b2, code lost:
+    
+        r8 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x01a9, code lost:
+    
+        r3 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x0193, code lost:
+    
+        r2 = r2 | 8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:145:0x0191, code lost:
+    
+        if (r11 != (r8.photo == null ? r18 : r17)) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x01c3, code lost:
+    
+        if (r3 == (r8 != null ? r18 : r17)) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0125, code lost:
+    
+        if (r14.b == r3.b) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0180, code lost:
+    
+        if (r11.id != r12.id) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
+    
+        r3 = r3.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0197, code lost:
+    
+        if (r3 == null) goto L92;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0199, code lost:
+    
+        r11 = r8.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x019b, code lost:
+    
+        if (r11 == null) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01a3, code lost:
+    
+        if (r3.id == r11.id) goto L107;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0166  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static txb d(String str) {
-        String lowerCase;
+    public final void a(hh7 hh7Var) {
+        float f;
         int i;
-        txb txbVar;
-        txb txbVar2;
-        HashMap hashMap = b;
-        synchronized (hashMap) {
-            txb txbVar3 = (txb) hashMap.get(str);
-            if (txbVar3 != null) {
-                return txbVar3;
-            }
-            txb txbVar4 = null;
-            try {
-                lowerCase = str.trim().toLowerCase(Locale.ROOT);
-            } catch (Exception unused) {
-            }
-            if (!lowerCase.startsWith("#")) {
-                if (lowerCase.startsWith("rgb")) {
-                    String[] split = lowerCase.substring(lowerCase.indexOf(40) + 1, lowerCase.indexOf(41)).split(",");
-                    txbVar = new txb(Color.argb(Math.round((split.length > 3 ? Float.parseFloat(split[3].trim()) : 1.0f) * 255.0f), Math.round(Float.parseFloat(split[0].trim())), Math.round(Float.parseFloat(split[1].trim())), Math.round(Float.parseFloat(split[2].trim()))));
-                } else if (lowerCase.startsWith("hsl")) {
-                    String[] split2 = lowerCase.substring(lowerCase.indexOf(40) + 1, lowerCase.indexOf(41)).split(",");
-                    txbVar2 = new txb((gr2.a(new float[]{Float.parseFloat(split2[0].trim()), Float.parseFloat(split2[1].trim().replace("%", "")) / 100.0f, Float.parseFloat(split2[2].trim().replace("%", "")) / 100.0f}) & 16777215) | (Math.round((split2.length > 3 ? Float.parseFloat(split2[3].trim()) : 1.0f) * 255.0f) << 24));
-                } else if ("transparent".equals(lowerCase)) {
-                    txbVar = new txb(0);
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.SuggestedPost suggestedPost;
+        TLRPC.SuggestedPost suggestedPost2;
+        int i5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.MessageMedia messageMedia2;
+        int i6;
+        int i7;
+        TLRPC.Message message;
+        TLRPC.SuggestedPost suggestedPost3 = (hh7Var == null || (message = hh7Var.k) == null) ? null : message.suggested_post;
+        if (suggestedPost3 == null) {
+            return;
+        }
+        hl hlVar = wj7.b(suggestedPost3).a;
+        bqd bqdVar = this.a;
+        Paint c = bqdVar != null ? bqdVar.c("paintChatActionText3") : null;
+        if (c == null) {
+            c = fqd.W0("paintChatActionText3");
+        }
+        TextPaint textPaint = (TextPaint) c;
+        this.g = an.M(14.0f) << 1;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        if (hlVar != null && !hlVar.l()) {
+            arrayList.add(new yxb(new vmd(oo6.M0(2131743797, null), textPaint), new vmd(oo6.g(hlVar.g()), textPaint)));
+        }
+        if (suggestedPost3.schedule_date > 0) {
+            arrayList.add(new yxb(new vmd(oo6.M0(2131743796, null), textPaint), new vmd(oo6.g(oo6.x(suggestedPost3.schedule_date, true)), textPaint)));
+        }
+        int size = arrayList.size();
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        int i8 = 0;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            yxb yxbVar = (yxb) obj;
+            f2 = Math.max(f2, yxbVar.a.j());
+            f3 = Math.max(f3, yxbVar.b.j());
+            int h = ((int) yxbVar.a.h()) + this.g;
+            this.g = h;
+            this.g = an.M(7.0f) + h;
+        }
+        int M = (int) (f3 + f2 + an.M(11.0f));
+        int max = Math.max(M, an.M(160.0f));
+        String k = cm3.k(aee.w0, hh7Var.d1());
+        hh7 hh7Var2 = hh7Var.C;
+        TLRPC.Message message2 = hh7Var2 != null ? hh7Var2.k : null;
+        TLRPC.Message message3 = hh7Var.k;
+        if (message2 == null || (suggestedPost = message2.suggested_post) == null || message3 == null || (suggestedPost2 = message3.suggested_post) == null) {
+            f = 11.0f;
+            i = 1;
+            i2 = 0;
+            i3 = 0;
+        } else {
+            TL_stars.StarsAmount starsAmount = suggestedPost.price;
+            f = 11.0f;
+            TL_stars.StarsAmount starsAmount2 = suggestedPost2.price;
+            hl m = hl.m(starsAmount);
+            hl m2 = hl.m(starsAmount2);
+            if (m == m2) {
+                i = 1;
+                i2 = 0;
+            } else {
+                if (m == null || m2 == null) {
+                    i = 1;
+                    i2 = 0;
                 } else {
-                    if (!"white".equals(lowerCase)) {
-                        if ("black".equals(lowerCase)) {
-                            txbVar = new txb(-16777216);
-                        }
-                        if (txbVar4 != null) {
-                        }
-                        return txbVar4;
-                    }
-                    txbVar = new txb(-1);
-                }
-                txbVar4 = txbVar;
-                if (txbVar4 != null) {
-                }
-                return txbVar4;
-            }
-            String substring = lowerCase.substring(1);
-            if (substring.length() == 3 || substring.length() == 4) {
-                StringBuilder sb = new StringBuilder();
-                for (char c : substring.toCharArray()) {
-                    sb.append(c);
-                    sb.append(c);
-                }
-                substring = sb.toString();
-            }
-            if (substring.length() != 6) {
-                if (substring.length() == 8) {
-                    long parseLong = Long.parseLong(substring, 16);
-                    txbVar4 = new txb((int) (((255 & parseLong) << 24) | (parseLong >> 8)));
-                }
-                if (txbVar4 != null) {
-                    HashMap hashMap2 = b;
-                    synchronized (hashMap2) {
-                        hashMap2.put(str, txbVar4);
+                    i2 = 0;
+                    i = 1;
+                    if (m.a == m2.a) {
                     }
                 }
-                return txbVar4;
+                i5 = i2;
+                i3 = i5 ^ 1;
+                if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+                    i3 |= 2;
+                }
+                if (!TextUtils.equals(hh7Var.v, hh7Var.C.v)) {
+                    i3 |= 4;
+                }
+                if (!TextUtils.equals(hh7Var.z, hh7Var.C.z)) {
+                    i3 |= 4;
+                }
+                messageMedia = message2.media;
+                messageMedia2 = message3.media;
+                if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia = null;
+                }
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia2 = null;
+                }
+                if (messageMedia != null) {
+                    i6 = i;
+                } else if (messageMedia2 != null) {
+                    if (messageMedia.getClass() == messageMedia2.getClass()) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null) {
+                            TLRPC.Photo photo2 = messageMedia2.photo;
+                            if (photo2 == null) {
+                                i7 = i2;
+                            }
+                        } else {
+                            i7 = i;
+                        }
+                    }
+                    i3 |= 8;
+                } else {
+                    i6 = i2;
+                }
             }
-            txbVar2 = new txb(((int) Long.parseLong(substring, 16)) | (-16777216));
-            txbVar4 = txbVar2;
-            if (txbVar4 != null) {
+            i5 = i;
+            i3 = i5 ^ 1;
+            if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
             }
-            return txbVar4;
+            if (!TextUtils.equals(hh7Var.v, hh7Var.C.v)) {
+            }
+            if (!TextUtils.equals(hh7Var.z, hh7Var.C.z)) {
+            }
+            messageMedia = message2.media;
+            messageMedia2 = message3.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia != null) {
+            }
         }
-    }
-
-    public static Object e(Object obj) {
-        if (obj == null || obj == JSONObject.NULL) {
-            return null;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (i3 != 0) {
+            hh7 hh7Var3 = hh7Var.C;
+            if (hh7Var3 != null) {
+                cm3.k(aee.w0, hh7Var3.d1());
+            }
+            StringBuilder sb = new StringBuilder();
+            int i9 = i3 & 4;
+            int i10 = i3 & 2;
+            int i11 = i3 & 8;
+            int i12 = i3 & 1;
+            int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
+            if (i12 != 0) {
+                b(sb, 2131743790, i13 == 1 ? 1 : i2);
+                i4 = 1;
+            } else {
+                i4 = i2;
+            }
+            if (i10 != 0) {
+                i4++;
+                b(sb, 2131743788, i13 == i4 ? 1 : i2);
+            }
+            if (i9 != 0) {
+                i4++;
+                b(sb, 2131743789, i13 == i4 ? 1 : i2);
+            }
+            if (i11 != 0) {
+                b(sb, 2131743791, i13 == i4 + 1 ? 1 : i2);
+            }
+            if (hh7Var.a4()) {
+                Object[] objArr = new Object[1];
+                objArr[i2] = sb;
+                spannableStringBuilder.append((CharSequence) oo6.a0(null, null, 2131743792, objArr));
+            } else {
+                Object[] objArr2 = new Object[2];
+                objArr2[i2] = k;
+                objArr2[1] = sb;
+                spannableStringBuilder.append((CharSequence) oo6.a0(null, null, 2131743793, objArr2));
+            }
+        } else if (hh7Var.a4()) {
+            spannableStringBuilder.append((CharSequence) oo6.M0(2131743787, null));
+        } else {
+            Object[] objArr3 = new Object[i];
+            objArr3[i2] = k;
+            spannableStringBuilder.append((CharSequence) oo6.a0(null, null, 2131743795, objArr3));
         }
-        if (obj instanceof Number) {
-            return Double.valueOf(((Number) obj).doubleValue());
+        this.b = new StaticLayout(an.V2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        int i14 = i2;
+        int i15 = i14;
+        while (i14 < this.b.getLineCount()) {
+            i15 = (int) Math.max(i15, this.b.getLineWidth(i14));
+            i14++;
         }
-        if (!(obj instanceof JSONArray)) {
-            return obj;
-        }
-        JSONArray jSONArray = (JSONArray) obj;
-        ArrayList arrayList = new ArrayList(jSONArray.length());
-        for (int i = 0; i < jSONArray.length(); i++) {
-            arrayList.add(e(jSONArray.opt(i)));
-        }
-        return arrayList;
-    }
-
-    public static float f(Object obj, float f) {
-        return obj instanceof Double ? ((Double) obj).floatValue() : obj instanceof Boolean ? ((Boolean) obj).booleanValue() ? 1.0f : 0.0f : f;
-    }
-
-    public static String g(Object obj) {
-        if (!(obj instanceof Double)) {
-            return String.valueOf(obj);
-        }
-        double doubleValue = ((Double) obj).doubleValue();
-        return (doubleValue != Math.rint(doubleValue) || Math.abs(doubleValue) >= 1.0E15d) ? Double.toString(doubleValue) : Long.toString((long) doubleValue);
-    }
-
-    public static boolean h(Object obj) {
-        return obj instanceof Boolean ? ((Boolean) obj).booleanValue() : obj instanceof Double ? ((Double) obj).doubleValue() != 0.0d : obj instanceof String ? !((String) obj).isEmpty() : obj != null;
-    }
-
-    public Object c(m65 m65Var) {
-        return Double.valueOf(m65Var.a);
+        int height = this.b.getHeight() + this.g;
+        this.g = height;
+        this.g = an.M(5.0f) + height;
+        int max2 = Math.max(M, i15) + (an.M(24.0f) << 1);
+        this.h = max2;
+        this.d = (max2 - max) / 2;
+        this.e = (max2 - M) / 2;
+        this.f = (int) (an.M(f) + r1 + f2);
     }
 }

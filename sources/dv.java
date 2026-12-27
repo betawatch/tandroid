@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dv implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -23,8 +23,8 @@ public final /* synthetic */ class dv implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ dv(f31 f31Var, df[] dfVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = f31Var;
+    public /* synthetic */ dv(e31 e31Var, df[] dfVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = e31Var;
         this.f = dfVarArr;
         this.b = tLObject;
         this.c = i;
@@ -40,7 +40,7 @@ public final /* synthetic */ class dv implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        pp9 N;
+        qo9 N;
         boolean z = true;
         int i = 0;
         boolean z2 = false;
@@ -50,16 +50,16 @@ public final /* synthetic */ class dv implements Runnable {
                 TLObject tLObject = this.b;
                 int i2 = this.c;
                 TLRPC.WebPage webPage = (TLRPC.WebPage) this.f;
-                vh7 vh7Var = (vh7) this.h;
+                hh7 hh7Var = (hh7) this.h;
                 boolean z3 = this.d;
                 String str = (String) this.n;
-                boolean z4 = tLObject instanceof tnc;
+                boolean z4 = tLObject instanceof lmc;
                 TLObject tLObject2 = tLObject;
                 if (z4) {
-                    tnc tncVar = (tnc) tLObject;
-                    kq7.w1(i2).q4(tncVar.users, false);
-                    kq7.w1(i2).j4(tncVar.chats, false);
-                    tLObject2 = tncVar.webpage;
+                    lmc lmcVar = (lmc) tLObject;
+                    wp7.w1(i2).q4(lmcVar.users, false);
+                    wp7.w1(i2).j4(lmcVar.chats, false);
+                    tLObject2 = lmcVar.webpage;
                 }
                 if (!(tLObject2 instanceof TLRPC.TL_webPage)) {
                     if (tLObject2 instanceof TLRPC.TL_webPageNotModified) {
@@ -74,10 +74,10 @@ public final /* synthetic */ class dv implements Runnable {
                                 while (true) {
                                     m[] mVarArr = oVar.y0;
                                     if (i >= mVarArr.length) {
-                                        if (vh7Var != null) {
+                                        if (hh7Var != null) {
                                             TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-                                            tL_messages_messages.messages.add(vh7Var.k);
-                                            at7.b0(i2).m1(-2, 0, vh7Var.r1 ? 1 : 0, vh7.E0(vh7Var.k), 0L, tL_messages_messages, false);
+                                            tL_messages_messages.messages.add(hh7Var.k);
+                                            ms7.b0(i2).m1(-2, 0, hh7Var.r1 ? 1 : 0, hh7.E0(hh7Var.k), 0L, tL_messages_messages, false);
                                             break;
                                         }
                                     } else {
@@ -95,11 +95,11 @@ public final /* synthetic */ class dv implements Runnable {
                     TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) tLObject2;
                     if (tL_webPage.cached_page != null) {
                         if (!oVar.h0.isEmpty() && oVar.h0.get(0) == webPage) {
-                            if (vh7Var != null) {
-                                vh7Var.k.media.webpage = tL_webPage;
+                            if (hh7Var != null) {
+                                hh7Var.k.media.webpage = tL_webPage;
                                 TLRPC.TL_messages_messages tL_messages_messages2 = new TLRPC.TL_messages_messages();
-                                tL_messages_messages2.messages.add(vh7Var.k);
-                                at7.b0(i2).m1(-2, 0, vh7Var.r1 ? 1 : 0, vh7.E0(vh7Var.k), 0L, tL_messages_messages2, false);
+                                tL_messages_messages2.messages.add(hh7Var.k);
+                                ms7.b0(i2).m1(-2, 0, hh7Var.r1 ? 1 : 0, hh7.E0(hh7Var.k), 0L, tL_messages_messages2, false);
                             }
                             ArrayList arrayList = oVar.h0;
                             if (z3) {
@@ -115,26 +115,26 @@ public final /* synthetic */ class dv implements Runnable {
                                 }
                             }
                         }
-                        fv6 fv6Var = new fv6(1);
-                        fv6Var.k(tL_webPage.id, tL_webPage);
-                        at7 b0 = at7.b0(i2);
-                        if (!at7.t0(fv6Var)) {
-                            b0.a.b(new sq7(b0, fv6Var, z2 ? 1 : 0));
+                        dv6 dv6Var = new dv6(1);
+                        dv6Var.k(tL_webPage.id, tL_webPage);
+                        ms7 b0 = ms7.b0(i2);
+                        if (!ms7.t0(dv6Var)) {
+                            b0.a.b(new eq7(b0, dv6Var, z2 ? 1 : 0));
                             break;
                         }
                     }
                 }
                 break;
             default:
-                f31 f31Var = (f31) this.e;
+                e31 e31Var = (e31) this.e;
                 df[] dfVarArr = (df[]) this.f;
                 TLObject tLObject3 = this.b;
                 int i5 = this.c;
                 Uri uri = (Uri) this.h;
                 Context context = (Context) this.n;
                 boolean z5 = this.d;
-                if (f31Var != null) {
-                    f31Var.b();
+                if (e31Var != null) {
+                    e31Var.b();
                 } else {
                     try {
                         dfVarArr[0].dismiss();
@@ -144,25 +144,25 @@ public final /* synthetic */ class dv implements Runnable {
                 }
                 if (tLObject3 instanceof TL_account.webPagePreview) {
                     TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject3;
-                    kq7.w1(i5).q4(webpagepreview.users, false);
-                    kq7.w1(i5).j4(webpagepreview.chats, false);
+                    wp7.w1(i5).q4(webpagepreview.users, false);
+                    wp7.w1(i5).j4(webpagepreview.chats, false);
                     TLRPC.MessageMedia messageMedia = webpagepreview.media;
                     if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                         TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
                         TLRPC.WebPage webPage2 = tL_messageMediaWebPage.webpage;
                         if ((webPage2 instanceof TLRPC.TL_webPage) && webPage2.cached_page != null) {
-                            e38.f(i5).k(94, tL_messageMediaWebPage.webpage, uri.toString());
+                            q28.f(i5).k(94, tL_messageMediaWebPage.webpage, uri.toString());
                             String uri2 = uri.toString();
-                            if (ni4.i != null && uri2.equals(ni4.j)) {
-                                ni4.j = null;
+                            if (mi4.i != null && uri2.equals(mi4.j)) {
+                                mi4.j = null;
                                 if (!z) {
-                                    qi4 qi4Var = ni4.i;
-                                    qi4Var.g = "open_link";
-                                    qi4Var.h = "external";
+                                    pi4 pi4Var = mi4.i;
+                                    pi4Var.g = "open_link";
+                                    pi4Var.h = "external";
                                 }
                             }
                             if (z) {
-                                g31.r(context, uri, z5, false);
+                                f31.r(context, uri, z5, false);
                                 break;
                             }
                         }
@@ -170,8 +170,8 @@ public final /* synthetic */ class dv implements Runnable {
                 }
                 z = false;
                 String uri22 = uri.toString();
-                if (ni4.i != null) {
-                    ni4.j = null;
+                if (mi4.i != null) {
+                    mi4.j = null;
                     if (!z) {
                     }
                 }
@@ -181,12 +181,12 @@ public final /* synthetic */ class dv implements Runnable {
         }
     }
 
-    public /* synthetic */ dv(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, vh7 vh7Var, boolean z, String str) {
+    public /* synthetic */ dv(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, hh7 hh7Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = vh7Var;
+        this.h = hh7Var;
         this.d = z;
         this.n = str;
     }

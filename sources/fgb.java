@@ -1,64 +1,54 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fgb implements qhe {
-    public final /* synthetic */ sgb a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ jhe e;
-    public final /* synthetic */ Context f;
-    public final /* synthetic */ krd g;
-    public final /* synthetic */ TLRPC.ChatInvite h;
-    public final /* synthetic */ String i;
+public final /* synthetic */ class fgb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d01[] b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ fgb(sgb sgbVar, long j, int i, boolean[] zArr, jhe jheVar, Context context, krd krdVar, TLRPC.ChatInvite chatInvite, String str) {
-        this.a = sgbVar;
-        this.b = j;
-        this.c = i;
-        this.d = zArr;
-        this.e = jheVar;
-        this.f = context;
-        this.g = krdVar;
-        this.h = chatInvite;
-        this.i = str;
+    public /* synthetic */ fgb(Context context, d01[] d01VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = d01VarArr;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        qhe qheVar = (qhe) obj;
-        sgb sgbVar = this.a;
-        long j = sgbVar.f.amount;
-        long j2 = this.b;
-        boolean[] zArr = this.d;
-        jhe jheVar = this.e;
-        TLRPC.ChatInvite chatInvite = this.h;
-        String str = this.i;
-        if (j >= j2) {
-            sgbVar.Z(str, chatInvite, new web(qheVar, zArr, jheVar));
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        d01 d01Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        d01[] d01VarArr = this.b;
+        switch (b) {
+            case 0:
+                z8b z8bVar = new z8b(context);
+                if (!an.S1() && !an.w1(d01VarArr[0].i1) && (d01Var = d01VarArr[0]) != null && (eVar = d01Var.i1) != null) {
+                    z8bVar.U(eVar);
+                }
+                z8bVar.show();
+                break;
+            case 1:
+                d01VarArr[0].dismiss();
+                f31.u(context, oo6.M0(2131751958, null));
+                break;
+            case 2:
+                d01VarArr[0].dismiss();
+                f31.w(context, oo6.M0(2131751953, null), false);
+                break;
+            default:
+                d01VarArr[0].dismiss();
+                f31.u(context, oo6.M0(2131751950, null));
+                break;
         }
-        boolean p5 = kq7.w1(this.c).p5();
-        Context context = this.f;
-        krd krdVar = this.g;
-        if (p5) {
-            boolean[] zArr2 = {false};
-            lib libVar = new lib(context, krdVar, j2, 1, chatInvite.title, new bo7((Object) sgbVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) jheVar, (Object) qheVar, (byte) 17), 0L);
-            libVar.setOnDismissListener(new dx0(sgbVar, qheVar, zArr2, zArr, jheVar, (byte) 2));
-            libVar.show();
-            return;
-        }
-        if (qheVar != null) {
-            qheVar.a(Boolean.FALSE);
-        }
-        if (!zArr[0]) {
-            jheVar.a("cancelled", 0L);
-            zArr[0] = true;
-        }
-        sgb.d0(context, krdVar);
+    }
+
+    public /* synthetic */ fgb(d01[] d01VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = d01VarArr;
+        this.c = context;
     }
 }

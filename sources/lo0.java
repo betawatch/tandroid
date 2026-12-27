@@ -12,12 +12,12 @@ import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e21, d6b, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, or9, i3b, bo9, gpe, bl {
+public final /* synthetic */ class lo0 implements io0, k58, ve, dge, e4b, f4b, d21, e5b, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, pq9, j2b, cn9, rne, bl {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ lo0(rf1 rf1Var, int i, b61 b61Var) {
+    public /* synthetic */ lo0(qf1 qf1Var, int i, a61 a61Var) {
         this.a = (byte) 21;
     }
 
@@ -34,12 +34,12 @@ public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e
         MediaController.x().A0(1, i, z, false);
     }
 
-    @Override // gpe
+    @Override // rne
     public final void a(View view, RectF rectF) {
         view.invalidate();
     }
 
-    @Override // e5b
+    @Override // f4b
     public final void b(Object obj, float f) {
         nz0 nz0Var = (nz0) obj;
         nz0Var.c = f;
@@ -49,7 +49,7 @@ public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e
         nz0Var.H();
     }
 
-    @Override // y58
+    @Override // k58
     public final String c(int i) {
         switch (this.a) {
             case 1:
@@ -59,7 +59,7 @@ public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e
         }
     }
 
-    @Override // or9
+    @Override // pq9
     public final void call() {
         throw null;
     }
@@ -69,55 +69,55 @@ public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e
         CallSessionFileRotatingLogSink.lambda$dispose$0(j);
     }
 
-    @Override // phe
-    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+    @Override // dge
+    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
     @Override // io0
-    public final int f(krd krdVar, boolean z) {
+    public final int f(bqd bqdVar, boolean z) {
         switch (this.a) {
             case 0:
-                return ord.q1(0.7f, ord.u0(ord.X5, krdVar));
+                return fqd.q1(0.7f, fqd.u0(fqd.X5, bqdVar));
             default:
                 return TLObject.FLAG_31;
         }
     }
 
-    @Override // i3b
+    @Override // j2b
     public final float g(RecyclerView recyclerView) {
-        return k3b.j(recyclerView);
+        return l2b.j(recyclerView);
     }
 
-    @Override // d5b
+    @Override // e4b
     public final float get(Object obj) {
         return ((nz0) obj).c;
     }
 
-    @Override // i3b
+    @Override // j2b
     public final RecyclerView i(View view) {
-        return ((dm1) view).a;
+        return ((cm1) view).a;
     }
 
-    @Override // d6b
+    @Override // e5b
     public final void m(int i) {
         if (i == 0) {
-            pxa.B(3);
+            pwa.B(3);
             return;
         }
         if (i == 1) {
-            pxa.B(0);
+            pwa.B(0);
         } else if (i == 2) {
-            pxa.B(1);
+            pwa.B(1);
         } else if (i == 3) {
-            pxa.B(2);
+            pwa.B(2);
         }
     }
 
-    @Override // i3b
+    @Override // j2b
     public final /* synthetic */ void n(RecyclerView recyclerView) {
-        de9.a(recyclerView);
+        dd9.a(recyclerView);
     }
 
     @Override // ve
@@ -157,11 +157,11 @@ public final /* synthetic */ class lo0 implements io0, y58, ve, phe, d5b, e5b, e
         this.a = b;
     }
 
-    @Override // e21
+    @Override // d21
     public final void cancel() {
     }
 
-    @Override // d6b
+    @Override // e5b
     public final void p() {
     }
 }

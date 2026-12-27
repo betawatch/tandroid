@@ -1,47 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class zm1 extends bn1 {
-    public static final zm1 c = new zm1("CharMatcher.any()", (byte) 0);
-    public static final zm1 d = new zm1("CharMatcher.ascii()", (byte) 1);
-    public static final zm1 e = new zm1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final zm1 f = new zm1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+import java.util.Arrays;
 
-    public zm1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public class zm1 extends en1 {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+
+    public zm1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
     }
 
-    @Override // fn1
-    public final boolean b(char c2) {
-        switch (this.b) {
+    @Override // en1
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
             default:
-                return false;
+                return !((en1) obj).b(c);
         }
     }
 
-    @Override // bn1, fn1
-    public final fn1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
+    @Override // en1
+    public final en1 c() {
+        switch (this.a) {
+            case 1:
+                return (en1) this.b;
             default:
                 return super.c();
         }
     }
 
     public final String toString() {
-        return this.a;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(en1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((en1) obj) + ".negate()";
+        }
+    }
+
+    public zm1(en1 en1Var) {
+        this.b = en1Var;
     }
 }

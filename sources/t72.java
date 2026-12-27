@@ -1,32 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.location.Location;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t72 implements bl {
+public final /* synthetic */ class t72 implements fy2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a82 b;
-    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
+    public final /* synthetic */ z72 b;
 
-    public /* synthetic */ t72(a82 a82Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+    public /* synthetic */ t72(z72 z72Var, byte b) {
         this.a = b;
-        this.b = a82Var;
-        this.c = tL_messageMediaVenue;
+        this.b = z72Var;
     }
 
-    @Override // bl
-    public final void D(int i, int i2, boolean z) {
+    @Override // fy2
+    public final void accept(Object obj) {
         byte b = this.a;
-        a82 a82Var = this.b;
+        z72 z72Var = this.b;
         switch (b) {
             case 0:
-                a82Var.I0.b(this.c, a82Var.J0, z, i, 0L);
-                a82Var.d.V(true);
+                z72Var.i0((lc5) obj);
                 break;
             default:
-                a82Var.I0.b(this.c, a82Var.J0, z, i, 0L);
-                a82Var.d.V(true);
+                z72Var.p0((Location) obj);
                 break;
         }
     }

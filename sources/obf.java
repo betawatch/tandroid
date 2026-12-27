@@ -1,39 +1,80 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class obf extends nbf {
-    public static final obf s = new obf(new Object[0]);
-    public final transient Object[] r;
+public final class obf implements acf {
+    public final ccf a;
 
-    public obf(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public obf(ccf ccfVar) {
+        this.a = ccfVar;
     }
 
-    @Override // nbf, kbf
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    @Override // acf
+    public final cj0 b(cj0 cj0Var) {
+        ccf ccfVar = this.a;
+        try {
+            xbf xbfVar = ccfVar.o;
+            ea7 ea7Var = xbfVar.Q;
+            ((Set) ea7Var.b).add(cj0Var);
+            cj0Var.g.set((vcf) ea7Var.c);
+            xp xpVar = cj0Var.o;
+            rb5 rb5Var = (rb5) xbfVar.I.get(xpVar);
+            t2h.i(rb5Var, "Appropriate Api was not requested.");
+            if (!rb5Var.q() && ccfVar.i.containsKey(xpVar)) {
+                cj0Var.o(new Status(17, null, null, null));
+                return cj0Var;
+            }
+            try {
+                cj0Var.n(rb5Var);
+            } catch (DeadObjectException e) {
+                cj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                cj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return cj0Var;
+        } catch (DeadObjectException unused) {
+            nbf nbfVar = new nbf(this, this);
+            vbf vbfVar = ccfVar.e;
+            vbfVar.sendMessage(vbfVar.obtainMessage(1, nbfVar));
+            return cj0Var;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ech.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // acf
+    public final void j(int i) {
+        ccf ccfVar = this.a;
+        ccfVar.h();
+        ccfVar.p.s(i);
     }
 
-    @Override // kbf
-    public final Object[] k() {
-        return this.r;
+    @Override // acf
+    public final boolean z() {
+        ccf ccfVar = this.a;
+        ccfVar.o.getClass();
+        ccfVar.h();
+        return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    @Override // acf
+    public final void B() {
+    }
+
+    @Override // acf
+    public final void a() {
+    }
+
+    @Override // acf
+    public final void f(Bundle bundle) {
+    }
+
+    @Override // acf
+    public final void A(mx2 mx2Var, zp zpVar, boolean z) {
     }
 }

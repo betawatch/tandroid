@@ -1,16 +1,32 @@
 // default package
 
-import android.text.TextPaint;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingRegistrar;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rg3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+public final /* synthetic */ class rg3 implements dv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zg9 b;
 
-    public rg3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    public /* synthetic */ rg3(zg9 zg9Var, byte b) {
+        this.a = b;
+        this.b = zg9Var;
+    }
+
+    @Override // dv2
+    public final Object x(iq2 iq2Var) {
+        FirebaseMessaging lambda$getComponents$0;
+        byte b = this.a;
+        zg9 zg9Var = this.b;
+        switch (b) {
+            case 0:
+                return new tg3((Context) iq2Var.a(Context.class), ((xq4) iq2Var.a(xq4.class)).d(), iq2Var.G(qr5.class), iq2Var.c(bj3.class), (Executor) iq2Var.g(zg9Var));
+            default:
+                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(zg9Var, iq2Var);
+                return lambda$getComponents$0;
+        }
     }
 }

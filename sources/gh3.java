@@ -5,36 +5,60 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class gh3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ pp9 b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ lh3 e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qo9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ViewPropertyAnimator f;
+    public final /* synthetic */ h4b h;
 
-    public gh3(lh3 lh3Var, pp9 pp9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = lh3Var;
-        this.b = pp9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public /* synthetic */ gh3(h4b h4bVar, qo9 qo9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = h4bVar;
+        this.b = qo9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
                     break;
                 }
                 break;
             default:
-                super.onAnimationCancel(animator);
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (!(view2 instanceof ul3)) {
+                    if (view2 instanceof iq3) {
+                        ((iq3) view2).a = false;
+                        break;
+                    }
+                } else {
+                    ((ul3) view2).setMoving(false);
+                    break;
+                }
                 break;
         }
     }
@@ -42,31 +66,34 @@ public final class gh3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pp9 pp9Var = this.b;
-        lh3 lh3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        qo9 qo9Var = this.b;
+        h4b h4bVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (lh3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                lh3Var.Q();
-                lh3Var.d(pp9Var);
-                lh3Var.A.remove(pp9Var);
-                lh3Var.G();
+                kh3 kh3Var = (kh3) h4bVar;
+                kh3Var.P(qo9Var);
+                kh3Var.v(qo9Var);
+                kh3Var.z.remove(qo9Var);
+                kh3Var.G();
+                kh3Var.z(qo9Var);
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
-                lh3Var.M();
-                lh3Var.u(pp9Var);
-                lh3Var.y.remove(pp9Var);
-                lh3Var.G();
+                xn3 xn3Var = (xn3) h4bVar;
+                xn3Var.v(qo9Var);
+                xn3Var.w.remove(qo9Var);
+                xn3Var.A();
+                View view = qo9Var.a;
+                if (view instanceof ul3) {
+                    ((ul3) view).setMoving(false);
+                } else if (view instanceof iq3) {
+                    ((iq3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
                 break;
         }
     }
@@ -74,13 +101,6 @@ public final class gh3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationStart(Animator animator) {
         byte b = this.a;
-    }
-
-    public gh3(lh3 lh3Var, pp9 pp9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = lh3Var;
-        this.b = pp9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
     }
 
     private final void a(Animator animator) {

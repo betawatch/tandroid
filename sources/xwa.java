@@ -1,60 +1,72 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xwa extends tr3 {
-    public final /* synthetic */ ywa n;
+public final /* synthetic */ class xwa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t0b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xwa(ywa ywaVar, Context context, int i, krd krdVar) {
-        super(i, krdVar, context, true, true);
-        this.n = ywaVar;
+    public /* synthetic */ xwa(t0b t0bVar, byte b) {
+        this.a = b;
+        this.b = t0bVar;
     }
 
-    @Override // tr3, to9
-    public final void t(pp9 pp9Var, int i) {
-        TLRPC.Chat chat;
-        hs5 hs5Var = (hs5) pp9Var.a;
-        bxa bxaVar = this.n.O;
-        TLRPC.User user = null;
-        if (bxaVar.b2 || bxaVar.c2) {
-            int i2 = ord.Wg;
-            int i3 = ord.Og;
-            qsd.X(hs5Var.b, i2, null);
-            hs5Var.L = i3;
-            hs5Var.w.b(ord.v5, i3, ord.w5);
-        }
-        t9c t9cVar = (t9c) q57.e0(bxaVar.a).m1.get(i);
-        TLRPC.Peer peer = t9cVar.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = kq7.w1(bxaVar.a).b2(Long.valueOf(t9cVar.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = kq7.w1(bxaVar.a).O0(Long.valueOf(t9cVar.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = kq7.w1(bxaVar.a).O0(Long.valueOf(t9cVar.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        t0b t0bVar = this.b;
+        switch (b) {
+            case 0:
+                int closestTab = t0bVar.getClosestTab();
+                w66 K = w66.K(t0bVar.k1, view);
+                K.Q = false;
+                if (t0bVar.M(closestTab, new d79(K, (byte) 15))) {
+                    if (closestTab == 13 || closestTab == 11) {
+                        K.d0(0.0f, -an.M(52.0f));
+                    } else {
+                        K.q0 = true;
+                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    break;
                 }
-            }
-        }
-        boolean z = j == hs5Var.getDialogId();
-        hs5Var.setTag(Long.valueOf(j));
-        hs5Var.a(j, true, user != null ? zfe.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = bxaVar.O1.h(j) >= 0;
-        if (hs5Var.x) {
-            hs5Var.w.a(z2, z);
+                break;
+            case 1:
+                v3b v3bVar = t0bVar.h;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = v3bVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (t0bVar.M(t0bVar.getClosestTab(), new qr8(t0bVar, (byte) 14))) {
+                    v3bVar.U(null, null);
+                    break;
+                }
+                break;
+            case 2:
+                t0bVar.E(true);
+                break;
+            case 3:
+                if (t0bVar.h0.getAlpha() >= 0.1f) {
+                    vxa vxaVar = t0bVar.O;
+                    if (vxaVar != null && vxaVar.h()) {
+                        vxaVar.j();
+                    }
+                    yxa yxaVar = t0bVar.P;
+                    if (yxaVar != null && yxaVar.f) {
+                        t0bVar.w1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                e eVar = t0bVar.k1;
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                nub.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                break;
         }
     }
 }

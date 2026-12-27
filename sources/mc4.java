@@ -1,54 +1,57 @@
 // default package
 
-import android.os.Process;
-import android.util.Log;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
+import android.media.MediaDataSource;
+import java.io.DataInputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class mc4 extends MediaDataSource {
+    public long a;
+    public final /* synthetic */ rc4 b;
 
-    public /* synthetic */ mc4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mc4(rc4 rc4Var) {
+        this.b = rc4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(10);
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ExecutorService executorService = (ExecutorService) obj;
-                try {
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
-                    }
-                    executorService.shutdown();
-                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
-                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
-                        }
-                        executorService.shutdownNow();
-                        break;
-                    }
-                } catch (InterruptedException unused) {
-                    Locale locale = Locale.US;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
-                    }
-                    executorService.shutdownNow();
-                    return;
-                }
-                break;
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return -1L;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        rc4 rc4Var = this.b;
+        DataInputStream dataInputStream = rc4Var.a;
+        if (i2 == 0) {
+            return 0;
         }
+        if (j >= 0) {
+            try {
+                long j2 = this.a;
+                if (j2 != j) {
+                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
+                        rc4Var.b(j);
+                        this.a = j;
+                    }
+                }
+                if (i2 > dataInputStream.available()) {
+                    i2 = dataInputStream.available();
+                }
+                int read = rc4Var.read(bArr, i, i2);
+                if (read >= 0) {
+                    this.a += read;
+                    return read;
+                }
+            } catch (IOException unused) {
+            }
+            this.a = -1L;
+            return -1;
+        }
+        return -1;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tm0 implements eke {
+public final /* synthetic */ class tm0 implements pie {
     public final /* synthetic */ byte a;
     public final /* synthetic */ vm0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class tm0 implements eke {
         this.b = vm0Var;
     }
 
-    @Override // eke
+    @Override // pie
     public final void run() {
         byte b = this.a;
         vm0 vm0Var = this.b;
@@ -21,10 +21,10 @@ public final /* synthetic */ class tm0 implements eke {
                     vm0Var.s = true;
                     break;
                 } else {
-                    hi3 hi3Var = vm0Var.h;
-                    hi3Var.getClass();
-                    hi3Var.b();
-                    je3.c();
+                    gi3 gi3Var = vm0Var.h;
+                    gi3Var.getClass();
+                    gi3Var.b();
+                    ie3.c();
                     break;
                 }
             case 1:
@@ -32,9 +32,9 @@ public final /* synthetic */ class tm0 implements eke {
                 vm0Var.u();
                 break;
             default:
-                o95 o95Var = vm0Var.n;
-                if (o95Var != null) {
-                    o95Var.a();
+                n95 n95Var = vm0Var.n;
+                if (n95Var != null) {
+                    n95Var.a();
                 }
                 vm0Var.d.clear();
                 break;

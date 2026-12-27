@@ -1,29 +1,42 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fsb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ksb b;
+public final class fsb extends nsb {
+    public final /* synthetic */ lsb Q;
 
-    public /* synthetic */ fsb(ksb ksbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fsb(lsb lsbVar, Context context, bqd bqdVar, csb csbVar) {
+        super(context, bqdVar, csbVar);
+        this.Q = lsbVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                ksbVar.V0();
-                break;
-            default:
-                ksbVar.Y0();
-                break;
+    @Override // nsb
+    public final void setContainerHeight(float f) {
+        super.setContainerHeight(f);
+        lsb lsbVar = this.Q;
+        kh5 kh5Var = lsbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = lsbVar.e;
+        kh5Var.setTranslationY((Math.min(an.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        lsb lsbVar = this.Q;
+        kh5 kh5Var = lsbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = lsbVar.e;
+        kh5Var.setTranslationY((Math.min(an.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

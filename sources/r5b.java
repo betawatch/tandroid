@@ -1,64 +1,46 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class r5b extends ij0 {
-    public final int I;
-    public final cx4 J;
-    public long K;
-    public boolean L;
+public final class r5b {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public r5b(ec3 ec3Var, kc3 kc3Var, cx4 cx4Var, int i, Object obj, long j, long j2, long j3, int i2, cx4 cx4Var2) {
-        super(ec3Var, kc3Var, cx4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.I = i2;
-        this.J = cx4Var2;
+    public r5b(long j, int i, long j2) {
+        v2h.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // pn6
-    public final void a() {
-        jlb jlbVar = this.r;
-        sa7 sa7Var = this.y;
-        sa7Var.getClass();
-        int i = 0;
-        for (saa saaVar : (saa[]) sa7Var.c) {
-            if (saaVar.I != 0) {
-                saaVar.I = 0L;
-                saaVar.C = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && r5b.class == obj.getClass()) {
+            r5b r5bVar = (r5b) obj;
+            if (this.a == r5bVar.a && this.b == r5bVar.b && this.c == r5bVar.c) {
+                return true;
             }
         }
-        z5e K = sa7Var.K(this.I);
-        K.g(this.J);
-        try {
-            long open = jlbVar.open(this.b.b(this.K));
-            if (open != -1) {
-                open += this.K;
-            }
-            pg3 pg3Var = new pg3(jlbVar, this.K, open);
-            while (true) {
-                long j = this.K;
-                if (i == -1) {
-                    K.a(this.h, 1, (int) j, 0, null);
-                    lpg.a(jlbVar);
-                    this.L = true;
-                    return;
-                }
-                this.K = j + i;
-                i = K.f(pg3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            lpg.a(jlbVar);
-            throw th;
-        }
+        return false;
     }
 
-    @Override // yz6
-    public final boolean c() {
-        return this.L;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
-    @Override // pn6
-    public final void p() {
+    public final String toString() {
+        String str = ufe.a;
+        Locale locale = Locale.US;
+        StringBuilder o = g09.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

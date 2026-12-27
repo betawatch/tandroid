@@ -1,52 +1,168 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class z2e extends fp9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ u3e c;
+public final class z2e extends FrameLayout implements v66 {
+    public final vg0 a;
+    public final Paint b;
+    public boolean c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public StaticLayout f;
+    public String h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public Drawable w;
+    public Drawable x;
+    public final /* synthetic */ a3e y;
 
-    public z2e(u3e u3eVar) {
-        this.c = u3eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z2e(a3e a3eVar, Context context) {
+        super(context);
+        this.y = a3eVar;
+        this.b = new Paint(1);
+        setWillNotDraw(false);
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        addView(vg0Var, hyg.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // fp9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        u3e u3eVar = this.c;
-        int K0 = u3eVar.J.K0();
-        if (K0 != -1) {
-            pp9 N = recyclerView.N(K0);
-            int top = N != null ? N.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        u3eVar.P0(z || !u3eVar.O, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+    @Override // v66
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+    }
+
+    @Override // v66
+    public final void e(Canvas canvas, float f) {
+        int u0 = fqd.u0(fqd.X5, this.y.e);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), paint);
+        draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Drawable drawable;
+        Drawable drawable2;
+        a3e a3eVar = this.y;
+        TextPaint textPaint = a3eVar.t0;
+        bqd bqdVar = a3eVar.e;
+        float translationY = getTranslationY();
+        Paint paint = this.b;
+        if (translationY != 0.0f) {
+            paint.setColor(fqd.u0(fqd.X5, bqdVar));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            paint = paint;
+        } else {
+            canvas2 = canvas;
         }
+        if (this.s) {
+            paint.setColor(fqd.q1(0.06f, fqd.u0(fqd.A6, bqdVar)));
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), paint);
+        }
+        int M = an.M(12.0f);
+        int width = getWidth() - an.M(12.0f);
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(an.M(26.0f) + M, ((an.M(20.0f) - this.d.getHeight()) / 2.0f) + an.M(10.0f));
+            this.d.draw(canvas2);
+            canvas2.restore();
+        }
+        float f4 = width;
+        if (this.f != null) {
+            float width2 = f4 - r6.getWidth();
+            canvas2.save();
+            canvas2.translate(width2, ((an.M(20.0f) - this.f.getHeight()) / 2.0f) + an.M(10.0f));
+            this.f.draw(canvas2);
+            canvas2.restore();
+            f = width2 - an.M(6.0f);
+        } else {
+            f = f4;
+        }
+        int u0 = fqd.u0(fqd.s6, bqdVar);
+        if (!this.r || (drawable2 = this.x) == null) {
+            f2 = 12.0f;
+            f3 = 2.0f;
+        } else {
+            drawable2.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M2 = an.M(13.0f);
+            int i = (int) f;
+            f2 = 12.0f;
+            f3 = 2.0f;
+            this.x.setBounds(i - M2, an.M(14.0f), i, an.M(14.0f) + M2);
+            this.x.draw(canvas2);
+            f -= an.M(6.0f) + M2;
+        }
+        if (this.n && (drawable = this.w) != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M3 = an.M(f2);
+            int i2 = (int) f;
+            this.w.setBounds(i2 - M3, an.M(14.0f), i2, an.M(14.0f) + M3);
+            this.w.draw(canvas2);
+        }
+        if (this.e != null) {
+            canvas2.save();
+            canvas2.translate(M, an.M(34.0f));
+            this.e.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.h != null) {
+            float max = Math.max(an.M(23.0f), textPaint.measureText(this.h) + an.M(14.0f));
+            paint.setColor(fqd.u0(this.n ? fqd.P8 : fqd.O8, bqdVar));
+            RectF rectF2 = an.P;
+            rectF2.set(f4 - max, an.M(34.0f), f4, an.M(57.0f));
+            canvas2.drawRoundRect(rectF2, an.M(11.5f), an.M(11.5f), paint);
+            textPaint.setColor(fqd.u0(fqd.Q8, bqdVar));
+            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
+        }
+        if (!this.c || this.s) {
+            return;
+        }
+        paint.setColor(fqd.u0(fqd.X6, bqdVar));
+        canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.e;
+        int height = (staticLayout == null || staticLayout.getText().length() <= 0) ? 0 : this.e.getHeight();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(an.M(48.0f), an.M(height > an.M(24.0f) ? 6.0f : 10.0f) + an.M(34.0f) + height), TLObject.FLAG_30));
+    }
+
+    @Override // v66
+    public final /* synthetic */ void setScrimHidden(boolean z) {
+        jl4.b(this, z);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if ((getTranslationY() != 0.0f) != (f != 0.0f)) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

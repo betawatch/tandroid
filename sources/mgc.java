@@ -1,41 +1,32 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class mgc extends hgc {
-    private int flags;
-    public egc primary;
-    public egc secondary;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mgc extends lgc {
+    public long hash;
+    public ArrayList<TLRPC.TL_theme> themes;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "videoMessageTrackEventDataTrackMap";
+        return "account.themes";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.primary = (egc) TLObject.TLdeserialize("videoMessageMappedTrack", -973837270 != readInt32 ? null : new egc(), inputSerializedData, readInt32, z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.secondary = (egc) TLObject.TLdeserialize("videoMessageMappedTrack", -973837270 == readInt322 ? new egc() : null, inputSerializedData, readInt322, z);
-        }
+        this.hash = inputSerializedData.readInt64(z);
+        this.themes = Vector.deserialize(inputSerializedData, new uzb((byte) 17), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-324598041);
-        int flag = TLObject.setFlag(this.flags, 1, this.secondary != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.primary.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.secondary.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1707242387);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.themes);
     }
 }

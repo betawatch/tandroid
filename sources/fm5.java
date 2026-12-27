@@ -1,88 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fm5 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class fm5 extends kh3 {
+    public final /* synthetic */ hm5 F;
 
-    public /* synthetic */ fm5(geb gebVar, TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer, long j, long j2, qhe qheVar) {
-        this.d = gebVar;
-        this.e = tL_inputInvoiceStarGiftTransfer;
-        this.b = j;
-        this.c = j2;
-        this.f = qheVar;
+    public fm5(hm5 hm5Var) {
+        this.F = hm5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((em5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, tL_error);
-                break;
-            default:
-                final geb gebVar = (geb) obj3;
-                final TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer = (TLRPC.TL_inputInvoiceStarGiftTransfer) obj2;
-                final qhe qheVar = (qhe) obj;
-                final long j = this.b;
-                final long j2 = this.c;
-                an.h3(new Runnable() { // from class: gbb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.PaymentForm;
-                        geb gebVar2 = geb.this;
-                        qhe qheVar2 = qheVar;
-                        if (!z) {
-                            TLRPC.TL_error tL_error2 = tL_error;
-                            qheVar2.a(tL_error2);
-                            q51 Z = gebVar2.j().Z(tL_error2);
-                            Z.u = true;
-                            Z.j();
-                            return;
-                        }
-                        TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                        int i = 0;
-                        kq7.w1(gebVar2.a).q4(paymentForm.users, false);
-                        bfd bfdVar = new bfd();
-                        bfdVar.form_id = paymentForm.form_id;
-                        bfdVar.invoice = tL_inputInvoiceStarGiftTransfer;
-                        ArrayList<u5c> arrayList = paymentForm.invoice.prices;
-                        int size = arrayList.size();
-                        long j3 = 0;
-                        while (i < size) {
-                            u5c u5cVar = arrayList.get(i);
-                            i++;
-                            j3 += u5cVar.amount;
-                        }
-                        ConnectionsManager.getInstance(gebVar2.a).sendRequest(bfdVar, new sab(gebVar2, j, j2, qheVar2, j3));
-                    }
-                });
-                break;
+    @Override // kh3
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override // h4b
+    public final void w(qo9 qo9Var) {
+        kl9 kl9Var;
+        gm5 gm5Var;
+        hm5 hm5Var = this.F;
+        em5 em5Var = hm5Var.W0;
+        int b = qo9Var.b();
+        List list = em5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) em5Var.c.get(b);
         }
-    }
-
-    public /* synthetic */ fm5(GroupCallMessagesController groupCallMessagesController, em5 em5Var, GroupCallMessage groupCallMessage, long j, long j2) {
-        this.d = groupCallMessagesController;
-        this.e = em5Var;
-        this.f = groupCallMessage;
-        this.b = j;
-        this.c = j2;
+        if (groupCallMessage == null || (kl9Var = groupCallMessage.visibleReaction) == null) {
+            return;
+        }
+        View view = qo9Var.a;
+        if (!(view instanceof zl5) || (gm5Var = hm5Var.b1) == null) {
+            return;
+        }
+        nl5 nl5Var = ((pj5) gm5Var).a;
+        gl9 gl9Var = new gl9(nl5Var.getContext(), null, nl5Var.C1, (zl5) view, null, 0.0f, 0.0f, kl9Var, nl5Var.a, 1, false);
+        gl9.B = gl9Var;
+        dl9 dl9Var = gl9Var.i;
+        dl9Var.setTag(R.id.parent_tag, 1);
+        nl5Var.c.addView(dl9Var);
+        gl9Var.s = true;
+        gl9Var.y = System.currentTimeMillis();
     }
 }

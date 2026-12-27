@@ -1,45 +1,120 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lt3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final class lt3 extends FrameLayout {
+    public final TextView a;
+    public final pn b;
+    public final Drawable c;
+    public final boolean d;
+    public final Paint e;
+    public final Paint f;
+    public long h;
 
-    public lt3() {
+    public lt3(Context context, gs3 gs3Var, int i, int i2, boolean z) {
+        super(context);
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        xr1.r(paint, Paint.Style.STROKE, 1.25f);
+        this.e = paint;
+        this.f = new Paint(1);
+        this.d = z;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 19.0f);
+        textView.setGravity(17);
+        addView(textView, hyg.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        long j = gs3Var.b;
+        if (j != 0) {
+            this.b = pn.m(i2, j, null, 2);
+        } else if (gs3Var.f != 0) {
+            Drawable mutate = context.getResources().getDrawable(gs3Var.f).mutate();
+            this.c = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(fqd.v0(null, fqd.z8, false), PorterDuff.Mode.SRC_IN));
+        } else if (gs3Var.d) {
+            ud udVar = new ud(context);
+            this.c = udVar;
+            udVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        textView2.setText(gs3Var.a());
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTextColor(i);
+        textView2.setSingleLine(true);
+        textView2.setGravity(16);
+        addView(textView2, hyg.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        wr1.r(paint, Paint.Style.STROKE, 1.75f);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(i);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + an.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - an.M(f2));
-        this.b.lineTo(an.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + an.M(f2));
-        canvas.drawPath(this.b, paint2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight() / 2.0f;
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            int M = an.M(24.0f);
+            int M2 = an.M(16.0f);
+            gn gnVar = pnVar.k;
+            if (gnVar != null && gnVar.B() && this.h == 0) {
+                this.h = SystemClock.uptimeMillis();
+            }
+            float min = this.h == 0 ? 0.0f : Math.min(1.0f, (SystemClock.uptimeMillis() - this.h) / 260.0f);
+            if (min < 1.0f) {
+                int q1 = fqd.q1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
+                Paint paint = this.f;
+                paint.setColor(q1);
+                canvas.drawRoundRect(an.M(1.0f) + M2, height - an.M(11.0f), (M2 + M) - an.M(1.0f), height + an.M(11.0f), an.M(7.0f), an.M(7.0f), paint);
+                invalidate();
+            }
+            pnVar.setAlpha((int) (min * 255.0f));
+            float f = M / 2.0f;
+            pnVar.setBounds(M2, (int) (height - f), M + M2, (int) (f + height));
+            pnVar.draw(canvas);
+        } else {
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                int M3 = an.M(24.0f);
+                int M4 = an.M(16.0f);
+                float f2 = M3 / 2.0f;
+                drawable.setBounds(M4, (int) (height - f2), M3 + M4, (int) (f2 + height));
+                drawable.draw(canvas);
+            }
+        }
+        if (this.d) {
+            float width = getWidth() - an.M(26.0f);
+            Paint paint2 = this.e;
+            canvas.drawLine(width - an.M(5.0f), height, width - an.M(1.5f), height + an.M(3.5f), paint2);
+            canvas.drawLine(width - an.M(1.5f), height + an.M(3.5f), width + an.M(5.5f), height - an.M(4.0f), paint2);
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(this.c + 3.0f + 1.0f);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.b(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.o(this);
+        }
     }
 }

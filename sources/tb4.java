@@ -1,16 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tb4 {
-    public final ke9 a;
+public abstract class tb4 extends e23 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public ju e;
 
-    public tb4(ke9 ke9Var) {
-        ke9Var.getClass();
-        this.a = ke9Var;
+    public final void i(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    public final void a(isa isaVar) {
-        ((q9e) ((p9e) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new la4("json"), new bv3(this, (byte) 15)).a(hc0.a(isaVar), new zwd((byte) 8));
+    public final void j(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
+
+    public abstract long l();
+
+    public final boolean m() {
+        ju juVar = this.e;
+        if (juVar == null) {
+            return false;
+        }
+        pv3 pv3Var = (pv3) (juVar.isEmpty() ? null : juVar.removeFirst());
+        if (pv3Var == null) {
+            return false;
+        }
+        pv3Var.run();
+        return true;
+    }
+
+    public abstract void shutdown();
 }

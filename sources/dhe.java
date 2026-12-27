@@ -1,262 +1,240 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class dhe {
-    public final /* synthetic */ byte a;
+    public static final Matrix p = new Matrix();
+    private final Path a;
+    private final Path b;
+    public final Matrix c;
+    public Paint d;
+    public Paint e;
+    public PathMeasure f;
+    public final ahe g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public String m;
+    public Boolean n;
+    public final pu o;
 
-    public /* synthetic */ dhe(byte b) {
-        this.a = b;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(int i, int i2, byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
-                }
-                int i3 = i + i2;
-                char[] cArr = new char[i2];
-                int i4 = 0;
-                while (i < i3) {
-                    byte b = bArr[i];
-                    if (b < 0) {
-                        while (i < i3) {
-                            int i5 = i + 1;
-                            byte b2 = bArr[i];
-                            if (b2 >= 0) {
-                                int i6 = i4 + 1;
-                                cArr[i4] = (char) b2;
-                                while (i5 < i3) {
-                                    byte b3 = bArr[i5];
-                                    if (b3 >= 0) {
-                                        i5++;
-                                        cArr[i6] = (char) b3;
-                                        i6++;
-                                    } else {
-                                        i4 = i6;
-                                        i = i5;
-                                    }
-                                }
-                                i4 = i6;
-                                i = i5;
-                            } else if (b2 < -32) {
-                                if (i5 >= i3) {
-                                    throw r46.a();
-                                }
-                                i += 2;
-                                byte b4 = bArr[i5];
-                                int i7 = i4 + 1;
-                                if (b2 < -62 || qah.a(b4)) {
-                                    throw r46.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
-                                i4 = i7;
-                            } else if (b2 < -16) {
-                                if (i5 >= i3 - 1) {
-                                    throw r46.a();
-                                }
-                                int i8 = i + 2;
-                                byte b5 = bArr[i5];
-                                i += 3;
-                                byte b6 = bArr[i8];
-                                int i9 = i4 + 1;
-                                if (qah.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || qah.a(b6)))) {
-                                    throw r46.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
-                                i4 = i9;
-                            } else {
-                                if (i5 >= i3 - 2) {
-                                    throw r46.a();
-                                }
-                                byte b7 = bArr[i5];
-                                int i10 = i + 3;
-                                byte b8 = bArr[i + 2];
-                                i += 4;
-                                byte b9 = bArr[i10];
-                                int i11 = i4 + 1;
-                                if (qah.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || qah.a(b8) || qah.a(b9)) {
-                                    throw r46.a();
-                                }
-                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
-                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
-                                cArr[i11] = (char) ((i12 & 1023) + 56320);
-                                i4 += 2;
-                            }
-                        }
-                        return new String(cArr, 0, i4);
-                    }
-                    i++;
-                    cArr[i4] = (char) b;
-                    i4++;
-                }
-                while (i < i3) {
-                }
-                return new String(cArr, 0, i4);
-            default:
-                Charset charset = d46.a;
-                String str = new String(bArr, i, i2, charset);
-                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
-                    return str;
-                }
-                throw r46.a();
+    public dhe(dhe dheVar) {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = q28.d4;
+        this.m = null;
+        this.n = null;
+        pu puVar = new pu(0);
+        this.o = puVar;
+        this.g = new ahe(dheVar.g, puVar);
+        this.a = new Path(dheVar.a);
+        this.b = new Path(dheVar.b);
+        this.h = dheVar.h;
+        this.i = dheVar.i;
+        this.j = dheVar.j;
+        this.k = dheVar.k;
+        this.l = dheVar.l;
+        this.m = dheVar.m;
+        String str = dheVar.m;
+        if (str != null) {
+            puVar.put(str, this);
         }
+        this.n = dheVar.n;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(String str, byte[] bArr, int i, int i2) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(ahe aheVar, Matrix matrix, Canvas canvas, int i, int i2) {
         int i3;
-        char charAt;
         int i4;
-        int i5;
-        char charAt2;
-        char c = 2048;
-        char c2 = 128;
-        char c3 = 55296;
-        switch (this.a) {
-            case 0:
-                int length = str.length();
-                int i6 = i2 + i;
-                int i7 = 0;
-                while (i7 < length) {
-                    int i8 = i7 + i;
-                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
-                        bArr[i8] = (byte) charAt;
-                        i7++;
+        Matrix matrix2 = aheVar.a;
+        ArrayList arrayList = aheVar.b;
+        matrix2.set(matrix);
+        Matrix matrix3 = aheVar.a;
+        matrix3.preConcat(aheVar.j);
+        canvas.save();
+        char c = 0;
+        int i5 = 0;
+        while (i5 < arrayList.size()) {
+            bhe bheVar = (bhe) arrayList.get(i5);
+            if (bheVar instanceof ahe) {
+                a((ahe) bheVar, matrix3, canvas, i, i2);
+            } else if (bheVar instanceof che) {
+                che cheVar = (che) bheVar;
+                float f = i / this.j;
+                float f2 = i2 / this.k;
+                float min = Math.min(f, f2);
+                Matrix matrix4 = this.c;
+                matrix4.set(matrix3);
+                matrix4.postScale(f, f2);
+                float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
+                matrix3.mapVectors(fArr);
+                float hypot = (float) Math.hypot(fArr[c], fArr[1]);
+                boolean z = c;
+                i3 = i5;
+                float hypot2 = (float) Math.hypot(fArr[2], fArr[3]);
+                float f3 = (fArr[z ? 1 : 0] * fArr[3]) - (fArr[1] * fArr[2]);
+                float max = Math.max(hypot, hypot2);
+                float abs = max > 0.0f ? Math.abs(f3) / max : 0.0f;
+                if (abs != 0.0f) {
+                    Path path = this.a;
+                    path.reset();
+                    hh8[] hh8VarArr = cheVar.a;
+                    if (hh8VarArr != null) {
+                        y1h.f(hh8VarArr, path);
                     }
-                    if (i7 != length) {
-                        return i + length;
-                    }
-                    int i9 = i + i7;
-                    while (i7 < length) {
-                        char charAt3 = str.charAt(i7);
-                        if (charAt3 < 128 && i9 < i6) {
-                            bArr[i9] = (byte) charAt3;
-                            i9++;
-                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
-                            int i10 = i9 + 1;
-                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
-                            i9 += 2;
-                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
-                                if (i9 > i6 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new ehe(i7, length);
-                                    }
-                                    yaf.l(charAt3, i9);
-                                    return 0;
-                                }
-                                int i11 = i7 + 1;
-                                if (i11 != str.length()) {
-                                    char charAt4 = str.charAt(i11);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i9] = (byte) ((codePoint >>> 18) | 240);
-                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i12 = i9 + 3;
-                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i9 += 4;
-                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
-                                        i7 = i11;
-                                    } else {
-                                        i7 = i11;
-                                    }
-                                }
-                                throw new ehe(i7 - 1, length);
+                    Path path2 = this.a;
+                    this.b.reset();
+                    if (cheVar instanceof yge) {
+                        this.b.setFillType(cheVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                        this.b.addPath(path2, matrix4);
+                        canvas.clipPath(this.b);
+                    } else {
+                        zge zgeVar = (zge) cheVar;
+                        float f4 = zgeVar.i;
+                        if (f4 != 0.0f || zgeVar.j != 1.0f) {
+                            float f5 = zgeVar.k;
+                            float f6 = (f4 + f5) % 1.0f;
+                            float f7 = (zgeVar.j + f5) % 1.0f;
+                            PathMeasure pathMeasure = this.f;
+                            PathMeasure pathMeasure2 = pathMeasure;
+                            if (pathMeasure == null) {
+                                PathMeasure pathMeasure3 = new PathMeasure();
+                                this.f = pathMeasure3;
+                                pathMeasure2 = pathMeasure3;
                             }
-                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i13 = i9 + 2;
-                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i9 += 3;
-                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
-                        }
-                        i7++;
-                    }
-                    return i9;
-                }
-                if (i7 != length) {
-                }
-                break;
-            default:
-                long j = i;
-                long j2 = i2 + j;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
-                }
-                int i14 = 0;
-                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
-                    ree.j(bArr, j, (byte) charAt2);
-                    i14++;
-                    j++;
-                }
-                if (i14 != length2) {
-                    while (i14 < length2) {
-                        char charAt5 = str.charAt(i14);
-                        if (charAt5 >= c2 || j >= j2) {
-                            if (charAt5 >= c || j > j2 - 2) {
-                                i4 = i14;
-                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
-                                    if (j > j2 - 4) {
-                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
-                                            throw new ehe(i4, length2);
-                                        }
-                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
-                                    }
-                                    i14 = i4 + 1;
-                                    if (i14 != length2) {
-                                        char charAt6 = str.charAt(i14);
-                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
-                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
-                                            ree.j(bArr, j, (byte) ((codePoint2 >>> 18) | 240));
-                                            ree.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                            long j3 = j + 3;
-                                            ree.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                            j += 4;
-                                            ree.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
-                                        }
-                                    } else {
-                                        i14 = i4;
-                                    }
-                                    throw new ehe(i14 - 1, length2);
-                                }
-                                ree.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
-                                long j4 = j + 2;
-                                ree.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
-                                j += 3;
-                                ree.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
+                            pathMeasure2.setPath(this.a, z);
+                            float length = this.f.getLength();
+                            float f8 = f6 * length;
+                            float f9 = f7 * length;
+                            path2.reset();
+                            PathMeasure pathMeasure4 = this.f;
+                            if (f8 > f9) {
+                                pathMeasure4.getSegment(f8, length, path2, true);
+                                this.f.getSegment(0.0f, f9, path2, true);
                             } else {
-                                i4 = i14;
-                                long j5 = j + 1;
-                                ree.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
-                                j += 2;
-                                ree.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
+                                pathMeasure4.getSegment(f8, f9, path2, true);
                             }
-                            i14 = i4;
-                        } else {
-                            ree.j(bArr, j, (byte) charAt5);
-                            j++;
+                            path2.rLineTo(0.0f, 0.0f);
                         }
-                        i14++;
-                        c = 2048;
-                        c2 = 128;
-                        c3 = 55296;
+                        this.b.addPath(path2, matrix4);
+                        jr jrVar = zgeVar.f;
+                        if (((Shader) jrVar.c) == null && jrVar.b == 0) {
+                            i4 = 16777215;
+                        } else {
+                            if (this.e == null) {
+                                Paint paint = new Paint(1);
+                                this.e = paint;
+                                paint.setStyle(Paint.Style.FILL);
+                            }
+                            Paint paint2 = this.e;
+                            Shader shader = (Shader) jrVar.c;
+                            if (shader != null) {
+                                shader.setLocalMatrix(matrix4);
+                                paint2.setShader(shader);
+                                paint2.setAlpha(Math.round(zgeVar.h * 255.0f));
+                                i4 = 16777215;
+                            } else {
+                                paint2.setShader(null);
+                                paint2.setAlpha(q28.d4);
+                                int i6 = jrVar.b;
+                                float f10 = zgeVar.h;
+                                PorterDuff.Mode mode = ghe.w;
+                                i4 = 16777215;
+                                paint2.setColor((i6 & 16777215) | (((int) (Color.alpha(i6) * f10)) << 24));
+                            }
+                            paint2.setColorFilter(null);
+                            this.b.setFillType(zgeVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                            canvas.drawPath(this.b, paint2);
+                        }
+                        jr jrVar2 = zgeVar.d;
+                        if (((Shader) jrVar2.c) != null || jrVar2.b != 0) {
+                            if (this.d == null) {
+                                Paint paint3 = new Paint(1);
+                                this.d = paint3;
+                                paint3.setStyle(Paint.Style.STROKE);
+                            }
+                            Paint paint4 = this.d;
+                            Paint.Join join = zgeVar.m;
+                            if (join != null) {
+                                paint4.setStrokeJoin(join);
+                            }
+                            Paint.Cap cap = zgeVar.l;
+                            if (cap != null) {
+                                paint4.setStrokeCap(cap);
+                            }
+                            paint4.setStrokeMiter(zgeVar.n);
+                            Shader shader2 = (Shader) jrVar2.c;
+                            if (shader2 != null) {
+                                shader2.setLocalMatrix(matrix4);
+                                paint4.setShader(shader2);
+                                paint4.setAlpha(Math.round(zgeVar.g * 255.0f));
+                            } else {
+                                paint4.setShader(null);
+                                paint4.setAlpha(q28.d4);
+                                int i7 = jrVar2.b;
+                                float f11 = zgeVar.g;
+                                PorterDuff.Mode mode2 = ghe.w;
+                                paint4.setColor((i7 & i4) | (((int) (Color.alpha(i7) * f11)) << 24));
+                            }
+                            paint4.setColorFilter(null);
+                            paint4.setStrokeWidth(zgeVar.e * min * abs);
+                            canvas.drawPath(this.b, paint4);
+                        }
                     }
                 }
-                return (int) j;
+                i5 = i3 + 1;
+                c = 0;
+            }
+            i3 = i5;
+            i5 = i3 + 1;
+            c = 0;
         }
+        canvas.restore();
+    }
+
+    public float getAlpha() {
+        return getRootAlpha() / 255.0f;
+    }
+
+    public int getRootAlpha() {
+        return this.l;
+    }
+
+    public void setAlpha(float f) {
+        setRootAlpha((int) (f * 255.0f));
+    }
+
+    public void setRootAlpha(int i) {
+        this.l = i;
+    }
+
+    public dhe() {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = q28.d4;
+        this.m = null;
+        this.n = null;
+        this.o = new pu(0);
+        this.g = new ahe();
+        this.a = new Path();
+        this.b = new Path();
     }
 }

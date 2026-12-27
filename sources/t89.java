@@ -1,53 +1,41 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class t89 extends ClickableSpan {
-    public final /* synthetic */ cgc a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ b99 c;
+public final class t89 implements rz5 {
+    public final /* synthetic */ Runnable[] a;
 
-    public t89(b99 b99Var, cgc cgcVar, String str) {
-        this.c = b99Var;
-        this.a = cgcVar;
-        this.b = str;
+    public t89(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        cgc cgcVar = this.a;
-        boolean z = cgcVar.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.x5 != this) {
-                profileActivity.T3(this);
-                o2d o2dVar = new o2d();
-                g4c g4cVar = new g4c();
-                g4cVar.username = cgcVar.username;
-                o2dVar.collectible = g4cVar;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(o2dVar, new pk7(this, cgcVar, (byte) 18)), profileActivity.getClassGuid());
-                return;
+    @Override // rz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.A()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                qi9 x = imageReceiver.x();
+                if (x == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (x.u()) {
+                    x.C0 = new e89(runnableArr, (byte) 3);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
             }
-            return;
-        }
-        profileActivity.T3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.I2;
-        if (chat == null || !chat.noforwards) {
-            an.g(str);
-            profileActivity.P.j(56, 0L, null);
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+    @Override // rz5
+    public final void v(ImageReceiver imageReceiver) {
+    }
+
+    @Override // rz5
+    public final void N(int i, Drawable drawable) {
     }
 }

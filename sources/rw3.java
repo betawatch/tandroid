@@ -1,43 +1,56 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.net.Uri;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rw3 implements Runnable {
+public final /* synthetic */ class rw3 implements ege {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ww3 b;
-    public final /* synthetic */ File c;
+    public final /* synthetic */ vw3 b;
 
-    public /* synthetic */ rw3(ww3 ww3Var, File file, byte b) {
+    public /* synthetic */ rw3(vw3 vw3Var, byte b) {
         this.a = b;
-        this.b = ww3Var;
-        this.c = file;
+        this.b = vw3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ege
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        ww3 ww3Var = this.b;
+        vw3 vw3Var = this.b;
         switch (b) {
             case 0:
-                if (ww3Var.c && ww3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), ww3Var.getContext(), 1, null, null, new sw3(ww3Var, (byte) 1));
+                Float f = (Float) obj;
+                uw3 uw3Var = vw3Var.n;
+                if (uw3Var != null) {
+                    uw3Var.setProgress(f.floatValue());
                     break;
                 }
                 break;
             case 1:
-                ww3Var.r.c(file);
-                if (ww3Var.c && ww3Var.r != null) {
-                    an.h3(new rw3(ww3Var, file, b2));
+                Uri uri = (Uri) obj;
+                if (vw3Var.c && vw3Var.r != null) {
+                    vw3Var.n.b(R.raw.ic_save_to_gallery, 3500, oo6.N0("VideoSavedHint"));
+                    vw3Var.c = false;
+                    vw3Var.d();
+                    vw3Var.w = uri;
                     break;
                 }
                 break;
             default:
-                MediaController.b0(file.getAbsolutePath(), ww3Var.getContext(), 0, null, null, new sw3(ww3Var, (byte) 2));
+                Uri uri2 = (Uri) obj;
+                vw3Var.c = false;
+                vw3Var.d();
+                uw3 uw3Var2 = vw3Var.n;
+                if (uw3Var2 != null) {
+                    uw3Var2.a();
+                    vw3Var.n = null;
+                }
+                uw3 uw3Var3 = new uw3(vw3Var.getContext());
+                vw3Var.n = uw3Var3;
+                uw3Var3.b(R.raw.ic_save_to_gallery, 2500, oo6.N0("PhotoSavedHint"));
+                vw3Var.b.addView(vw3Var.n);
+                vw3Var.w = uri2;
                 break;
         }
     }

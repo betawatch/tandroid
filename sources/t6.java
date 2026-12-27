@@ -8,7 +8,7 @@ import org.telegram.ui.Components.i0;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t6 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class t6 implements TextView.OnEditorActionListener
 
     @Override // android.widget.TextView.OnEditorActionListener
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        q4b q4bVar;
-        wf2 wf2Var;
-        q4b q4bVar2;
-        hx9 hx9Var;
+        r3b r3bVar;
+        vf2 vf2Var;
+        r3b r3bVar2;
+        iw9 iw9Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -42,11 +42,11 @@ public final /* synthetic */ class t6 implements TextView.OnEditorActionListener
                 an.x1(((bd) obj).a);
                 return true;
             case 2:
-                dm7 dm7Var = (dm7) obj;
+                ol7 ol7Var = (ol7) obj;
                 if (i != 6) {
                     return false;
                 }
-                dm7Var.run();
+                ol7Var.run();
                 return true;
             case 3:
                 rv0 rv0Var = (rv0) obj;
@@ -56,122 +56,122 @@ public final /* synthetic */ class t6 implements TextView.OnEditorActionListener
                 rv0Var.H0();
                 return true;
             case 4:
-                ih1 ih1Var = (ih1) obj;
+                hh1 hh1Var = (hh1) obj;
                 if (i != 5) {
                     return false;
                 }
-                ih1Var.b.d.requestFocus();
-                p04 p04Var = ih1Var.b.d;
-                p04Var.setSelection(p04Var.length());
+                hh1Var.b.d.requestFocus();
+                o04 o04Var = hh1Var.b.d;
+                o04Var.setSelection(o04Var.length());
                 return true;
             case 5:
-                oh1 oh1Var = (oh1) obj;
-                if (i != 6 || (q4bVar = oh1Var.c.a) == null) {
+                nh1 nh1Var = (nh1) obj;
+                if (i != 6 || (r3bVar = nh1Var.c.a) == null) {
                     return false;
                 }
-                q4bVar.performClick();
+                r3bVar.performClick();
                 return true;
             case 6:
-                rx1 rx1Var = (rx1) obj;
+                qx1 qx1Var = (qx1) obj;
                 if (i == 6) {
-                    tx8 tx8Var = rx1Var.Wd;
-                    if (tx8Var != null && (wf2Var = tx8Var.n) != null) {
-                        rx1Var.Va(wf2Var);
+                    tw8 tw8Var = qx1Var.Wd;
+                    if (tw8Var != null && (vf2Var = tw8Var.n) != null) {
+                        qx1Var.Va(vf2Var);
                         return true;
                     }
                 } else {
-                    rx1Var.getClass();
+                    qx1Var.getClass();
                 }
                 return false;
             case 7:
-                m72 m72Var = (m72) obj;
+                l72 l72Var = (l72) obj;
                 if (i == 6) {
-                    z71 z71Var = m72Var.D0;
-                    if (z71Var.h0) {
-                        z71Var.performClick();
+                    y71 y71Var = l72Var.D0;
+                    if (y71Var.h0) {
+                        y71Var.performClick();
                         return true;
                     }
                 }
                 return false;
             case 8:
-                cd2 cd2Var = (cd2) obj;
-                if (i != 6 || (q4bVar2 = cd2Var.a) == null) {
+                bd2 bd2Var = (bd2) obj;
+                if (i != 6 || (r3bVar2 = bd2Var.a) == null) {
                     return false;
                 }
-                q4bVar2.performClick();
+                r3bVar2.performClick();
                 return true;
             case 9:
-                uk2 uk2Var = (uk2) obj;
-                nk2 nk2Var = uk2Var.J;
+                tk2 tk2Var = (tk2) obj;
+                mk2 mk2Var = tk2Var.J;
                 if (i != 6) {
                     return false;
                 }
-                uk2Var.y = false;
-                an.r(nk2Var);
-                if (TextUtils.isEmpty(uk2Var.f.getText())) {
-                    uk2Var.H = null;
-                    uk2Var.d.b();
-                    uk2Var.c.j3.O(true);
+                tk2Var.y = false;
+                an.r(mk2Var);
+                if (TextUtils.isEmpty(tk2Var.f.getText())) {
+                    tk2Var.H = null;
+                    tk2Var.d.b();
+                    tk2Var.c.j3.O(true);
                 } else {
-                    an.h3(nk2Var);
+                    an.h3(mk2Var);
                 }
-                uk2Var.o0();
+                tk2Var.o0();
                 return true;
             case 10:
-                jo2 jo2Var = (jo2) obj;
+                io2 io2Var = (io2) obj;
                 if (i != 5) {
                     return false;
                 }
-                jo2Var.a();
+                io2Var.a();
                 return true;
             case 11:
-                p04 p04Var2 = ((q04) obj).d;
+                o04 o04Var2 = ((p04) obj).d;
                 if (i != 5) {
                     return false;
                 }
-                p04Var2.requestFocus();
-                p04Var2.setSelection(p04Var2.length());
+                o04Var2.requestFocus();
+                o04Var2.setSelection(o04Var2.length());
                 return true;
             case 12:
-                h53 h53Var = (h53) obj;
+                g53 g53Var = (g53) obj;
                 if (i != 6) {
                     return false;
                 }
-                h53Var.run();
+                g53Var.run();
                 return true;
             case 13:
-                n65 n65Var = (n65) obj;
+                m65 m65Var = (m65) obj;
                 if (i != 3) {
                     return false;
                 }
-                n65Var.y = textView.getText().toString();
-                n65Var.f();
-                n65Var.i(n65Var.y);
+                m65Var.y = textView.getText().toString();
+                m65Var.f();
+                m65Var.i(m65Var.y);
                 an.x1(textView);
-                n65Var.g();
+                m65Var.g();
                 return true;
             case 14:
-                return i == 6 && ((vo5) obj).A0();
+                return i == 6 && ((to5) obj).A0();
             case 15:
-                rs6 rs6Var = (rs6) obj;
+                ps6 ps6Var = (ps6) obj;
                 if (i != 5) {
                     return false;
                 }
-                rs6Var.h(null);
+                ps6Var.h(null);
                 return true;
             case 16:
-                ys6 ys6Var = (ys6) obj;
+                ws6 ws6Var = (ws6) obj;
                 if (i != 5) {
                     return false;
                 }
-                ys6Var.h(null);
+                ws6Var.h(null);
                 return true;
             case 17:
-                mt6 mt6Var = (mt6) obj;
+                kt6 kt6Var = (kt6) obj;
                 if (i != 5) {
                     return false;
                 }
-                mt6Var.h(null);
+                kt6Var.h(null);
                 return true;
             case 18:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
@@ -186,30 +186,30 @@ public final /* synthetic */ class t6 implements TextView.OnEditorActionListener
                 passcodeActivity.C0();
                 return true;
             case 19:
-                vf8 vf8Var = (vf8) obj;
+                ve8 ve8Var = (ve8) obj;
                 if (i != 6) {
                     return false;
                 }
-                vf8Var.n(false);
+                ve8Var.n(false);
                 return true;
             case 20:
-                nh8 nh8Var = (nh8) obj;
+                ng8 ng8Var = (ng8) obj;
                 if (i != 5) {
                     return false;
                 }
-                nh8Var.h(null);
+                ng8Var.h(null);
                 return true;
             case 21:
-                df9 df9Var = (df9) obj;
+                de9 de9Var = (de9) obj;
                 if (i != 5) {
                     if (i != 6) {
                         return false;
                     }
-                    df9Var.finishFragment();
+                    de9Var.finishFragment();
                     return true;
                 }
                 int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr = df9Var.a;
+                EditTextBoldCursor[] editTextBoldCursorArr = de9Var.a;
                 if (intValue >= editTextBoldCursorArr.length) {
                     return true;
                 }
@@ -223,37 +223,37 @@ public final /* synthetic */ class t6 implements TextView.OnEditorActionListener
                 rkVar.k1.a.callOnClick();
                 return true;
             case 23:
-                ix9 ix9Var = (ix9) obj;
-                if (i != 5 || (hx9Var = ix9Var.i2) == null || ix9Var.r2) {
+                jw9 jw9Var = (jw9) obj;
+                if (i != 5 || (iw9Var = jw9Var.i2) == null || jw9Var.r2) {
                     return false;
                 }
-                if (ix9Var.o2) {
-                    ix9Var.N();
+                if (jw9Var.o2) {
+                    jw9Var.N();
                     return true;
                 }
-                hx9Var.I1(ix9Var);
+                iw9Var.H1(jw9Var);
                 return true;
             case 24:
-                ad adVar = ((aea) obj).d;
+                ad adVar = ((bda) obj).d;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
                     adVar.m();
                     an.x1(adVar);
                 }
                 return false;
             case 25:
-                gka gkaVar = (gka) obj;
+                fja fjaVar = (fja) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    an.x1(gkaVar.W1);
+                    an.x1(fjaVar.W1);
                 }
                 return false;
             case 26:
-                bxa bxaVar = (bxa) obj;
+                bwa bwaVar = (bwa) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    an.x1(bxaVar.s2.r);
+                    an.x1(bwaVar.s2.r);
                 }
                 return false;
             case 27:
-                ((n4b) obj).R(i, keyEvent);
+                ((o3b) obj).R(i, keyEvent);
                 return false;
             case 28:
                 i0 i0Var = (i0) obj;

@@ -1,54 +1,111 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class d3h extends t2h {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public enum d3h implements iuf {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(q28.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(q28.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(q28.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(q28.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(q28.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(q28.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(q28.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
+
+    public final short a;
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // t2h
-    public final void a(hzg hzgVar, hzg hzgVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) cch.l(hzgVar2, j);
-        int size = list.size();
-        List list2 = (List) cch.l(hzgVar, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof y2h ? new j2h(size) : ((list2 instanceof s7h) && (list2 instanceof e1h)) ? ((e1h) list2).zza(size) : new ArrayList(size);
-            cch.d(j, hzgVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                cch.d(j, hzgVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof nbh) {
-                nbh nbhVar = (nbh) list2;
-                j2h j2hVar = new j2h(nbhVar.a.size() + size);
-                j2hVar.addAll(nbhVar);
-                cch.d(j, hzgVar, j2hVar);
-                arrayList = j2hVar;
-            } else if ((list2 instanceof s7h) && (list2 instanceof e1h)) {
-                e1h e1hVar = (e1h) list2;
-                if (!e1hVar.zza()) {
-                    list2 = e1hVar.zza(list2.size() + size);
-                    cch.d(j, hzgVar, list2);
-                }
-            }
-            list2 = arrayList;
-        }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        cch.d(j, hzgVar, list);
+    d3h(int i) {
+        this.a = i;
+    }
+
+    @Override // iuf
+    public final int zza() {
+        return this.a;
     }
 }

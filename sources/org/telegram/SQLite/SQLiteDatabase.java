@@ -2,7 +2,7 @@ package org.telegram.SQLite;
 
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class SQLiteDatabase {
     private boolean inTransaction;
@@ -15,7 +15,7 @@ public class SQLiteDatabase {
 
     public void beginTransaction() {
         if (this.inTransaction) {
-            boolean z = a41.a;
+            boolean z = z31.a;
             commitTransaction();
         }
         this.inTransaction = true;
@@ -36,8 +36,8 @@ public class SQLiteDatabase {
                 commitTransaction();
                 closedb(this.sqliteHandle);
             } catch (SQLiteException e) {
-                if (a41.a) {
-                    mk4.e(e.getMessage(), e);
+                if (z31.a) {
+                    lk4.e(e.getMessage(), e);
                 }
             }
             this.isOpen = false;
@@ -83,7 +83,7 @@ public class SQLiteDatabase {
                 sb.append(query.stringValue(i));
                 sb.append(", ");
             }
-            mk4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
+            lk4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
         }
         query.dispose();
     }

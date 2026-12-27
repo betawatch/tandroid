@@ -1,39 +1,42 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class wcd extends TLMethod {
-    public Boolean canceled;
-    private int flags;
-    public TLRPC.InputPeer peer;
-    public String subscription_id;
+    public int hash;
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+        snc sncVar;
+        if (i == -1551326360) {
+            sncVar = new snc();
+        } else if (i != 785918357) {
+            sncVar = null;
+        } else {
+            rnc rncVar = new rnc();
+            rncVar.gifts = new ArrayList<>();
+            rncVar.chats = new ArrayList<>();
+            rncVar.users = new ArrayList<>();
+            sncVar = rncVar;
+        }
+        return (qnc) TLObject.TLdeserialize("payments.StarGifts", sncVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.changeStarsSubscription";
+        return "payments.getStarGifts";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-948500360);
-        int flag = TLObject.setFlag(this.flags, 1, this.canceled != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.subscription_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.canceled.booleanValue());
-        }
+        outputSerializedData.writeInt32(-1000983152);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

@@ -1,109 +1,136 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class uoe extends AnimatorListenerAdapter {
+public final /* synthetic */ class uoe implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fpe b;
+    public final /* synthetic */ jpe b;
 
-    public /* synthetic */ uoe(fpe fpeVar, byte b) {
+    public /* synthetic */ uoe(jpe jpeVar, byte b) {
         this.a = b;
-        this.b = fpeVar;
+        this.b = jpeVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fpe fpeVar = this.b;
+        jpe jpeVar = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = fpeVar.e;
-                View[] viewArr2 = fpeVar.e;
-                if (viewArr[1] != null) {
-                    fpeVar.G();
-                    fpeVar.h.put(fpeVar.f[1], viewArr2[1]);
-                    fpeVar.removeView(viewArr2[1]);
-                    fpeVar.F(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                fpeVar.W = null;
-                fpeVar.w(true);
-                voe voeVar = fpeVar.Q;
-                if (voeVar != null) {
-                    voeVar.w.invalidate();
-                    fpeVar.Q.w.n1();
-                    fpeVar.Q.invalidate();
-                }
-                fpeVar.t();
-                fpeVar.N.e();
+                jpeVar.x0.b();
                 break;
             case 1:
-                fpeVar.x = null;
-                View[] viewArr3 = fpeVar.e;
-                if (viewArr3[1] != null) {
-                    if (!fpeVar.J) {
-                        fpeVar.G();
-                    }
-                    fpeVar.h.put(fpeVar.f[1], viewArr3[1]);
-                    fpeVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                fpeVar.y = false;
-                fpeVar.M = false;
-                voe voeVar2 = fpeVar.Q;
-                if (voeVar2 != null) {
-                    voeVar2.setEnabled(true);
-                }
-                fpeVar.w(false);
-                fpeVar.t();
-                fpeVar.N.e();
+                jpeVar.x0.b();
                 break;
             case 2:
-                fpeVar.x = null;
-                View[] viewArr4 = fpeVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    fpeVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                fpeVar.y = false;
-                voe voeVar3 = fpeVar.Q;
-                if (voeVar3 != null) {
-                    voeVar3.setEnabled(true);
-                    voe voeVar4 = fpeVar.Q;
-                    voeVar4.N = false;
-                    voeVar4.a = 1.0f;
-                    voeVar4.w.n1();
-                    fpeVar.Q.invalidate();
+                jpeVar.x0.b();
+                break;
+            case 3:
+                roe roeVar = jpeVar.d0;
+                roeVar.g0 = false;
+                roeVar.invalidate();
+                break;
+            case 4:
+                jpeVar.x0.b();
+                break;
+            case 5:
+                jpeVar.t0 = jpeVar.s0;
+                jpeVar.y();
+                break;
+            case 6:
+                jpeVar.s();
+                break;
+            case 7:
+                int[] iArr = new int[2];
+                jpeVar.i0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                jpeVar.e.getLocationOnScreen(iArr);
+                jpeVar.e.setTranslationX(an.M(42.0f) + (i - iArr[0]));
+                jpeVar.e.setTranslationY(an.M(44.0f) + (i2 - iArr[1]));
+                jpeVar.h.getLocationOnScreen(iArr);
+                jpeVar.h.setTranslationX(an.M(42.0f) + (i - iArr[0]));
+                jpeVar.h.setTranslationY(an.M(44.0f) + (i2 - iArr[1]));
+                jpeVar.f.getLocationOnScreen(iArr);
+                jpeVar.f.setTranslationX(an.M(42.0f) + (i - iArr[0]));
+                jpeVar.f.setTranslationY(an.M(44.0f) + (i2 - iArr[1]));
+                jpeVar.n.getLocationOnScreen(iArr);
+                jpeVar.n.setTranslationX((((jpeVar.i0.getWidth() + i) - iArr[0]) - an.M(49.0f)) - an.M(60.0f));
+                jpeVar.n.setTranslationY(an.M(44.0f) + (i2 - iArr[1]));
+                jpeVar.n.setAlpha(1.0f);
+                jpeVar.e.setAlpha(1.0f);
+                jpeVar.h.setAlpha(1.0f);
+                jpeVar.f.setAlpha(1.0f);
+                jpeVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                jpeVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                jpeVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                jpeVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                break;
+            case 8:
+                jpeVar.x0.b();
+                break;
+            case 9:
+                int i3 = pwa.b1;
+                if (i3 < 2) {
+                    pwa.b1 = i3 + 1;
+                    SharedPreferences.Editor edit = wp7.g1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", pwa.b1);
+                    edit.apply();
+                    jpeVar.R0.setTranslationY(jpeVar.R.getY() + an.M(36.0f));
+                    jpeVar.R0.y();
                     break;
                 }
                 break;
-            default:
-                fpeVar.x = null;
-                View[] viewArr5 = fpeVar.e;
-                if (viewArr5[1] != null) {
-                    if (!fpeVar.J) {
-                        fpeVar.G();
+            case 10:
+                jpeVar.x0.b();
+                break;
+            case 11:
+                jpeVar.x0.setAlpha(1.0f);
+                jpeVar.x0.invalidate();
+                ValueAnimator a = jpeVar.a(true);
+                jpeVar.L.setAlpha(0.0f);
+                jpeVar.M.setAlpha(0.0f);
+                jpeVar.R.setAlpha(0.0f);
+                jpeVar.b0.setAlpha(0.0f);
+                jpeVar.m0.setAlpha(0.0f);
+                jpeVar.k0.setAlpha(0.0f);
+                jpeVar.l0.setAlpha(0.0f);
+                jpeVar.O.setAlpha(0.0f);
+                jpeVar.P0.setAlpha(0.0f);
+                jpeVar.c0.f0 = true;
+                an.i3(new hfe((Object) jpeVar, (Object) a, (byte) 25), 32L);
+                break;
+            case 12:
+                jpeVar.U0 = false;
+                yre yreVar = jpeVar.Q0;
+                boolean z = yreVar != null && yreVar.c0;
+                if (jpeVar.C0 && jpeVar.A0 && !jpeVar.F0 && !z) {
+                    jpeVar.N0 = System.currentTimeMillis();
+                    jpeVar.r(false);
+                    jpeVar.t0 = jpeVar.s0;
+                    jpeVar.y();
+                    break;
+                }
+                break;
+            case 13:
+                if (jpeVar.s0 == 3) {
+                    jpeVar.H.b(true, false);
+                    xre xreVar = jpeVar.w;
+                    if (!xreVar.V) {
+                        xreVar.V = true;
+                        break;
                     }
-                    fpeVar.h.put(fpeVar.f[1], viewArr5[1]);
-                    fpeVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
                 }
-                fpeVar.y = false;
-                fpeVar.M = false;
-                voe voeVar5 = fpeVar.Q;
-                if (voeVar5 != null) {
-                    voeVar5.setEnabled(true);
+                break;
+            default:
+                if (!jpeVar.J0 && !jpeVar.H0) {
+                    jpeVar.g();
+                    break;
                 }
-                fpeVar.w(false);
-                fpeVar.t();
-                fpeVar.N.e();
                 break;
         }
     }

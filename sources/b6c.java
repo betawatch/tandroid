@@ -2,32 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class b6c extends TLObject {
-    public String country;
-    public int nearest_dc;
-    public int this_dc;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public enum b6c implements TLEnum {
+    a(1268654752),
+    b(-1161583078);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "nearestDc";
+    private final int constructor;
+
+    b6c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.country = inputSerializedData.readString(z);
-        this.this_dc = inputSerializedData.readInt32(z);
-        this.nearest_dc = inputSerializedData.readInt32(z);
+    public static b6c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        b6c b6cVar = i != -1161583078 ? i != 1268654752 ? null : a : b;
+        if (b6cVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "ReactionNotificationsFrom", i, z);
+        }
+        return b6cVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1910892683);
-        outputSerializedData.writeString(this.country);
-        outputSerializedData.writeInt32(this.this_dc);
-        outputSerializedData.writeInt32(this.nearest_dc);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

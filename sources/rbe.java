@@ -1,75 +1,87 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rbe implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ybe b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class rbe extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final /* synthetic */ sbe i;
 
-    public /* synthetic */ rbe(ybe ybeVar, byte b) {
-        this.a = b;
-        this.b = ybeVar;
+    public rbe(sbe sbeVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = sbeVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+            return;
+        }
+        if (readInt32 != 2058772877) {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            return;
+        }
+        this.a = true;
+        long readInt64 = nativeByteBuffer.readInt64(true);
+        this.c = readInt64;
+        this.b = readInt64;
+        this.d = nativeByteBuffer.readInt32(true);
+        this.e = nativeByteBuffer.readString(true);
+        this.f = nativeByteBuffer.readString(true);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final ybe ybeVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: ube
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ybe ybeVar2 = ybeVar;
-                        switch (b4) {
-                            case 0:
-                                ybeVar2.r0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                ybeVar2.s0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                an.h3(new tbe(ybeVar, tL_error, b3));
-                break;
-            case 2:
-                an.h3(new tbe(ybeVar, tL_error, b2));
-                break;
-            case 3:
-                an.h3(new tbe(ybeVar, tL_error, (byte) 3));
-                break;
-            default:
-                ybeVar.getClass();
-                an.h3(new Runnable() { // from class: ube
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ybe ybeVar2 = ybeVar;
-                        switch (b4) {
-                            case 0:
-                                ybeVar2.r0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                ybeVar2.s0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final long a() {
+        return (wp7.w1(this.i.a).r4.y3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
         }
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
+    }
+
+    public rbe(sbe sbeVar, rbc rbcVar) {
+        this.i = sbeVar;
+        this.b = rbcVar.hash;
+        this.d = rbcVar.date;
+        this.e = rbcVar.device;
+        this.f = rbcVar.location;
+    }
+
+    public rbe(sbe sbeVar, sbc sbcVar) {
+        this.i = sbeVar;
+        this.a = true;
+        long j = sbcVar.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = sbcVar.date;
+        this.e = sbcVar.device;
+        this.f = sbcVar.location;
     }
 }

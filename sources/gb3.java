@@ -1,25 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface gb3 {
-    long C(long j, long j2);
+public final class gb3 extends sib {
+    public final Object b;
+    public final int c;
 
-    long C0(long j, long j2);
-
-    dk9 N(long j);
-
-    long R1();
-
-    long Z1(long j);
-
-    long b2(long j, long j2);
-
-    long f(long j);
-
-    long t(long j, long j2);
-
-    boolean t1();
-
-    long y(long j, long j2);
+    public gb3(int i, int i2, Object obj) {
+        super(i2);
+        this.b = obj;
+        this.c = i;
+    }
 }

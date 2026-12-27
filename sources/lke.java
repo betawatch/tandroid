@@ -1,51 +1,46 @@
 // default package
 
-import android.util.Range;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lke {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+public final /* synthetic */ class lke implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ m7b b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public lke() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public /* synthetic */ lke(m7b m7bVar, int i, long j) {
+        this.b = m7bVar;
+        this.d = i;
+        this.c = j;
     }
 
-    public final void a(long j, long j2) {
-        double doubleValue;
-        i4h.f(j != -9223372036854775807L);
-        i4h.f(j2 != -9223372036854775807L);
-        long j3 = this.a;
-        if (j3 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j3) {
-                doubleValue = (j2 - r4) / (j - j3);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        m7b m7bVar = this.b;
+        switch (b) {
+            case 0:
+                oke okeVar = (oke) m7bVar.c;
+                String str = ufe.a;
+                ef3 ef3Var = ((md4) okeVar).a.s;
+                nl R = ef3Var.R((jc7) ef3Var.d.e);
+                ef3Var.V(R, 1018, new af3(R, i, j));
+                break;
+            default:
+                oke okeVar2 = (oke) m7bVar.c;
+                String str2 = ufe.a;
+                ef3 ef3Var2 = ((md4) okeVar2).a.s;
+                nl R2 = ef3Var2.R((jc7) ef3Var2.d.e);
+                ef3Var2.V(R2, 1021, new af3(R2, j, i));
+                break;
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
     }
 
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        i4h.f(f > 0.0f);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+    public /* synthetic */ lke(m7b m7bVar, long j, int i) {
+        this.b = m7bVar;
+        this.c = j;
+        this.d = i;
     }
 }

@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bp implements rbf {
-    private final vbf a;
-    private final vbf b;
-    private final vbf c;
+public final class bp implements caf {
+    private final gaf a;
+    private final gaf b;
+    private final gaf c;
 
-    public bp(vbf vbfVar, vbf vbfVar2, vbf vbfVar3, vbf vbfVar4) {
-        this.a = vbfVar;
-        this.b = vbfVar2;
-        this.c = vbfVar3;
+    public bp(gaf gafVar, gaf gafVar2, gaf gafVar3, gaf gafVar4) {
+        this.a = gafVar;
+        this.b = gafVar2;
+        this.c = gafVar3;
     }
 
-    @Override // vbf
+    @Override // gaf
     public final /* bridge */ /* synthetic */ Object a() {
-        return new bn((Context) this.a.a(), (qcf) this.b.a(), ((au) this.c).a(), new j());
+        return new bn((Context) this.a.a(), (bbf) this.b.a(), ((au) this.c).a(), new j());
     }
 }

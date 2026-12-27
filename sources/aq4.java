@@ -1,44 +1,50 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class aq4 extends lh3 {
-    @Override // lh3
-    public final void D(pp9 pp9Var) {
-        View view = pp9Var.a;
-        ViewPropertyAnimator animate = view.animate();
-        this.A.add(pp9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new y32(this, pp9Var, animate, view, (byte) 3)).start();
+public final class aq4 extends jpg {
+    public final /* synthetic */ fq4 a;
+
+    public aq4(fq4 fq4Var) {
+        this.a = fq4Var;
     }
 
-    @Override // lh3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
+    @Override // jpg
+    public final boolean b(int i, int i2) {
+        fq4 fq4Var = this.a;
+        dq4 dq4Var = (dq4) fq4Var.j3.get(i);
+        dq4 dq4Var2 = (dq4) fq4Var.i3.get(i2);
+        if (!dq4Var.b(dq4Var2)) {
+            return false;
+        }
+        byte b = dq4Var.d;
+        if (b != 4) {
+            return b == 6 ? dq4Var.c.equals(dq4Var2.c) : b == 7;
+        }
+        TLObject tLObject = dq4Var.f;
+        if (tLObject instanceof TLRPC.User) {
+            TLObject tLObject2 = dq4Var2.f;
+            if (tLObject2 instanceof TLRPC.User) {
+                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
+            }
+        }
+        if (!(tLObject instanceof TLRPC.Chat)) {
+            return false;
+        }
+        TLObject tLObject3 = dq4Var2.f;
+        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
     }
 
-    @Override // lh3
-    public final long L() {
-        return 0L;
+    @Override // jpg
+    public final int c() {
+        return this.a.i3.size();
     }
 
-    @Override // yo9
-    public final long h() {
-        return 220L;
-    }
-
-    @Override // yo9
-    public final long j() {
-        return 220L;
-    }
-
-    @Override // lh3, g5b
-    public final void p(pp9 pp9Var) {
-        super.p(pp9Var);
-        View view = pp9Var.a;
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
+    @Override // jpg
+    public final int d() {
+        return this.a.j3.size();
     }
 }

@@ -1,32 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class jmd {
-    public final int a;
-    public final int b;
+    public final File a;
+    public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public TLRPC.InputFile f;
+    public TLRPC.InputEncryptedFile g;
+    public byte[] h;
+    public byte[] i;
 
-    public jmd(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final int a() {
-        return this.b - this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || jmd.class != obj.getClass()) {
-            return false;
-        }
-        jmd jmdVar = (jmd) obj;
-        return this.b == jmdVar.b && this.a == jmdVar.a;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public jmd(File file) {
+        this.a = file;
     }
 }

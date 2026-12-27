@@ -1,18 +1,25 @@
 // default package
 
-import org.telegram.utils.code.highlight.PrismaHighlighter;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class lo2 {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class lo2 implements AutoCloseable {
-    public final /* synthetic */ PrismaHighlighter a;
-
-    public lo2(PrismaHighlighter prismaHighlighter) {
-        this.a = prismaHighlighter;
+    public lo2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lo2)) {
+            return false;
+        }
+        lo2 lo2Var = (lo2) obj;
+        return this.a.equals(lo2Var.a) && this.b.equals(lo2Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

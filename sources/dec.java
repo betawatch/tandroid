@@ -2,31 +2,26 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dec extends x9c {
-    public long channel_id;
-    public int read_max_id;
-    public int top_msg_id;
+public final class dec extends p8c {
+    public TLRPC.TL_theme theme;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateReadChannelDiscussionOutbox";
+        return "updateTheme";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.top_msg_id = inputSerializedData.readInt32(z);
-        this.read_max_id = inputSerializedData.readInt32(z);
+        this.theme = TLRPC.Theme.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1767677564);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.top_msg_id);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(-2112423005);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

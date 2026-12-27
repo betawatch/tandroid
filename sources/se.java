@@ -8,7 +8,7 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class se extends cf {
     public float k;
@@ -75,7 +75,7 @@ public final class se extends cf {
         try {
             window.setAttributes(layoutParams);
         } catch (Throwable th) {
-            mk4.g(th, true);
+            lk4.g(th, true);
         }
     }
 
@@ -152,10 +152,10 @@ public final class se extends cf {
             valueAnimator.cancel();
         }
         float f2 = window.getAttributes().dimAmount;
-        vo7 vo7Var = new vo7(this, new ValueAnimator[]{r7}, window, (byte) 1);
+        ho7 ho7Var = new ho7(this, new ValueAnimator[]{r7}, window, (byte) 1);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        ofFloat.addUpdateListener(new f0(vo7Var, (byte) 6));
-        ofFloat.setDuration(220L).setInterpolator(d93.g);
+        ofFloat.addUpdateListener(new f0(ho7Var, (byte) 6));
+        ofFloat.setDuration(220L).setInterpolator(c93.g);
         this.l = ofFloat;
         return ofFloat;
     }

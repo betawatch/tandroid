@@ -1,78 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Outline;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class tme extends View {
-    public final Paint a;
-    public final hp b;
-    public boolean c;
+public final class tme extends ViewOutlineProvider {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public tme(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(TLObject.FLAG_31);
-        hp hpVar = new hp(false, true, true);
-        this.b = hpVar;
-        hpVar.n(0.2f, 200L, d93.h);
-        hpVar.w(an.M(13.0f));
-        hpVar.u(-1);
-        hpVar.x(an.o());
-        hpVar.setCallback(this);
-        hpVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (TextUtils.equals(sb, hpVar.i)) {
-            return;
-        }
-        hpVar.a();
-        hpVar.t(sb, false, true);
+    public tme(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    public final void a(boolean z) {
-        if (this.c || !z) {
-            this.c = false;
-            animate().cancel();
-            if (z) {
-                g19.u(animate().translationY(an.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), d93.h, 220L);
-                return;
-            }
-            setTranslationY(an.M(6.0f));
-            setScaleX(0.8f);
-            setScaleY(0.8f);
-            setAlpha(0.0f);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hp hpVar = this.b;
-        float c = hpVar.c();
-        RectF rectF = an.P;
-        rectF.set(((getWidth() - c) / 2.0f) - an.M(6.0f), an.M(2.0f), ((getWidth() + c) / 2.0f) + an.M(6.0f), an.M(23.0f));
-        canvas.drawRoundRect(rectF, an.M(5.0f), an.M(5.0f), this.a);
-        hpVar.setBounds((int) rectF.left, ((int) rectF.top) - an.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hpVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(25.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || super.verifyDrawable(drawable);
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i = this.b;
+        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
     }
 }

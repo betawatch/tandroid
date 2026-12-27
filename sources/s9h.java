@@ -1,19 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s9h implements t68 {
-    public static final s9h a = new s9h();
+import java.nio.ByteBuffer;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class s9h {
+    public static boolean a(int i, byte[] bArr) {
+        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
+            }
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (a(i5, bArr)) {
+                    i5 = i6;
+                } else {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
         }
-        throw null;
+        return -1;
+    }
+
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
+    }
+
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
+        }
+        return j;
     }
 }

@@ -1,43 +1,26 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class kpe extends npe {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ lpe c;
+public final class kpe implements Continuation, p5e, dph {
+    public static final /* synthetic */ kpe a = new kpe();
 
-    public kpe(lpe lpeVar) {
-        this.c = lpeVar;
+    @Override // p5e
+    public final Object apply(Object obj) {
+        return ((zyg) obj).a();
     }
 
-    @Override // npe, mpe
-    public final void b() {
-        if (this.a) {
-            return;
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new do2(intent);
         }
-        this.a = true;
-        npe npeVar = (npe) this.c.e;
-        if (npeVar != null) {
-            npeVar.b();
-        }
-    }
-
-    @Override // mpe
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        lpe lpeVar = this.c;
-        if (i == ((ArrayList) lpeVar.c).size()) {
-            npe npeVar = (npe) lpeVar.e;
-            if (npeVar != null) {
-                npeVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            lpeVar.b = false;
-        }
+        return null;
     }
 }

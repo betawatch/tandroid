@@ -1,147 +1,161 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cj1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cj1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ y71 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ d01 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ bqd n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    public /* synthetic */ cj1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public /* synthetic */ cj1(y71 y71Var, xld xldVar, wp7 wp7Var, long j, TLRPC.User user, String[] strArr, int i, d01 d01Var, boolean z, bqd bqdVar) {
+        this.b = y71Var;
+        this.r = xldVar;
+        this.s = wp7Var;
+        this.c = j;
+        this.d = user;
+        this.w = strArr;
+        this.e = i;
+        this.f = d01Var;
+        this.h = z;
+        this.n = bqdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        byte b2 = 1;
-        Context context = this.b;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
         switch (b) {
             case 0:
-                g31.u(context, qo6.M0(2131752443, null));
-                break;
-            case 1:
-                ord.H(context, false);
-                break;
-            case 2:
-                new zp5(context).show();
-                break;
-            case 3:
-                wm5.k(context);
-                break;
-            case 4:
-                g31.u(context, qo6.M0(2131744419, null));
-                break;
-            case 5:
-                Activity X = an.X(context);
-                if (X == null) {
-                    X = LaunchActivity.N1;
-                }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
+                long[] jArr = (long[]) obj3;
+                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
+                final Context context = (Context) obj;
+                final y71 y71Var = this.b;
+                if (!y71Var.U) {
+                    y71Var.setLoading(true);
+                    final long j = jArr[0];
+                    qbd qbdVar = new qbd();
+                    final int i = this.e;
+                    qbdVar.bot = wp7.w1(i).s1(starrefprogram.bot_id);
+                    qbdVar.peer = wp7.w1(i).n1(j);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                    final d01 d01Var = this.f;
+                    final long j2 = this.c;
+                    final boolean z = this.h;
+                    final bqd bqdVar = this.n;
+                    final TLRPC.User user = this.d;
+                    connectionsManager.sendRequest(qbdVar, new RequestDelegate() { // from class: wi1
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            an.h3(new aj1(y71.this, tLObject, i, j, d01Var, starrefprogram, j2, z, context, bqdVar, user, tL_error));
+                        }
+                    });
                     break;
                 }
-                break;
-            case 6:
-                (Build.VERSION.SDK_INT >= 28 ? zb9.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new cj1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                break;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new cj1(context, (byte) 8));
-                break;
-            case 8:
-                jof.b(context, new oc(b2), jof.a, false);
-                break;
-            case 9:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 10:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 11:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 12:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 13:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 14:
-                g31.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 15:
-                new zp5(context).show();
-                break;
-            case 16:
-                g31.u(context, qo6.M0(2131744419, null));
-                break;
-            case 17:
-                g31.u(context, qo6.M0(2131744419, null));
-                break;
-            case 18:
-                g31.u(context, qo6.M0(2131747299, null));
-                break;
-            case 19:
-                g31.u(context, qo6.M0(2131744472, null));
-                break;
-            case 20:
-                g31.u(context, qo6.M0(2131744419, null));
-                break;
-            case 21:
-                g31.u(context, qo6.M0(2131744497, null));
-                break;
-            case 22:
-                Activity X2 = an.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).u0(new PremiumPreviewFragment(0, kh6.h1(10)));
-                    break;
-                }
-                break;
-            case 23:
-                Activity X3 = an.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).u0(new PremiumPreviewFragment(0, kh6.h1(9)));
-                    break;
-                }
-                break;
-            case 24:
-                new zp5(context).show();
-                break;
-            case 25:
-                g31.w(context, qo6.M0(2131743645, null), false);
-                break;
-            case 26:
-                g31.w(context, qo6.M0(2131743645, null), false);
-                break;
-            case 27:
-                new rxe(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new wd((byte) 10));
-                break;
-            case 28:
-                g31.u(context, qo6.M0(2131742289, null));
                 break;
             default:
-                z.d(context);
+                xld xldVar = (xld) obj3;
+                vx8 vx8Var = xldVar.f;
+                final wp7 wp7Var = (wp7) obj2;
+                String[] strArr = (String[]) obj;
+                final y71 y71Var2 = this.b;
+                if (!y71Var2.U) {
+                    EditTextBoldCursor textView = vx8Var.getTextView();
+                    if (textView.getText().toString().trim().length() > 16) {
+                        float f = -xldVar.y;
+                        xldVar.y = f;
+                        an.F3(f, textView, null);
+                        oz0.H.a();
+                        break;
+                    } else {
+                        y71Var2.setLoading(true);
+                        an.x1(vx8Var);
+                        final m3d m3dVar = new m3d();
+                        final long j3 = this.c;
+                        m3dVar.peer = wp7Var.n1(j3);
+                        final TLRPC.User user2 = this.d;
+                        m3dVar.participant = wp7.r1(user2);
+                        m3dVar.rank = strArr[0];
+                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
+                        oc ocVar = new oc((byte) 0);
+                        final d01 d01Var2 = this.f;
+                        final boolean z2 = this.h;
+                        final bqd bqdVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(m3dVar, ocVar, new xfe() { // from class: qld
+                            @Override // xfe
+                            public final void a(Object obj4, Object obj5) {
+                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
+                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
+                                d01 d01Var3 = d01Var2;
+                                if (updates == null) {
+                                    if (tL_error != null) {
+                                        g09.v(d01Var3.H, bqdVar2, tL_error, false);
+                                        y71Var2.setLoading(false);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                long j4 = -j3;
+                                long j5 = user2.id;
+                                m3d m3dVar2 = m3dVar;
+                                String str = m3dVar2.rank;
+                                wp7 wp7Var2 = wp7.this;
+                                wp7Var2.K5(j4, j5, str);
+                                wp7Var2.f4(updates, false);
+                                d01Var3.dismiss();
+                                e T = LaunchActivity.T();
+                                if (TextUtils.isEmpty(m3dVar2.rank) || T == null) {
+                                    return;
+                                }
+                                p51 I = w51.b0(T).I(R.raw.contact_check, oo6.M0(z2 ? 2131743737 : 2131743736, null), m3dVar2.rank);
+                                t41 t41Var = I.e;
+                                if (t41Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                                    ((FrameLayout.LayoutParams) t41Var.getLayoutParams()).width = -2;
+                                    ((FrameLayout.LayoutParams) t41Var.getLayoutParams()).gravity |= 1;
+                                }
+                                I.j();
+                            }
+                        });
+                        break;
+                    }
+                }
                 break;
         }
     }
 
-    public /* synthetic */ cj1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public /* synthetic */ cj1(y71 y71Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, d01 d01Var, long j, boolean z, Context context, bqd bqdVar, TLRPC.User user) {
+        this.b = y71Var;
+        this.r = jArr;
+        this.e = i;
+        this.s = starrefprogram;
+        this.f = d01Var;
+        this.c = j;
+        this.h = z;
+        this.w = context;
+        this.n = bqdVar;
+        this.d = user;
     }
 }

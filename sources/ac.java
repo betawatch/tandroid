@@ -9,7 +9,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ac extends TextView {
     public final /* synthetic */ byte a;
@@ -150,7 +150,7 @@ public final class ac extends TextView {
                 break;
             case 23:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = g19.g(52.0f, View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+                    i = g09.g(52.0f, View.MeasureSpec.getSize(i), TLObject.FLAG_31);
                 }
                 super.onMeasure(i, i2);
                 break;
@@ -173,16 +173,16 @@ public final class ac extends TextView {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.a) {
             case 10:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 13:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 21:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 26:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             default:
                 super.setText(charSequence, bufferType);

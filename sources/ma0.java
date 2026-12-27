@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ma0 implements t68 {
+public final class ma0 implements f68 {
     public static final ma0 a = new ma0();
-    public static final cj4 b = cj4.c("eventType");
-    public static final cj4 c = cj4.c("sessionData");
-    public static final cj4 d = cj4.c("applicationInfo");
+    public static final bj4 b = bj4.c("eventType");
+    public static final bj4 c = bj4.c("sessionData");
+    public static final bj4 d = bj4.c("applicationInfo");
 
-    @Override // ha4
+    @Override // ga4
     public final void a(Object obj, Object obj2) {
-        isa isaVar = (isa) obj;
-        u68 u68Var = (u68) obj2;
-        isaVar.getClass();
-        u68Var.a(b, ec4.b);
-        u68Var.a(c, isaVar.a);
-        u68Var.a(d, isaVar.b);
+        jra jraVar = (jra) obj;
+        g68 g68Var = (g68) obj2;
+        jraVar.getClass();
+        g68Var.a(b, dc4.b);
+        g68Var.a(c, jraVar.a);
+        g68Var.a(d, jraVar.b);
     }
 }

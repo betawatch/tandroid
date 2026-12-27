@@ -1,25 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public enum qzd extends u0e {
-    public qzd() {
-        super("MarkupDeclarationOpen", 43);
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qzd extends on9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public pzd e;
+    public int f;
+    public final /* synthetic */ rzd h;
+
+    public qzd(rzd rzdVar) {
+        this.h = rzdVar;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.k("--")) {
-            eydVar.n.s();
-            eydVar.c = u0e.l0;
-        } else if (in1Var.l("DOCTYPE")) {
-            eydVar.c = u0e.r0;
-        } else if (in1Var.k("[CDATA[")) {
-            eydVar.e();
-            eydVar.c = u0e.H0;
-        } else {
-            eydVar.m(this);
-            eydVar.a(u0e.j0);
-        }
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return true;
+    }
+
+    @Override // un9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        bp5 bp5Var = (bp5) qo9Var.a;
+        bp5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        bp5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        return new zm9(new bp5(viewGroup.getContext(), 1, 0, false));
     }
 }

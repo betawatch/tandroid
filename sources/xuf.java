@@ -1,83 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class xuf {
-    public static final /* synthetic */ int a = 0;
+public final class xuf extends fxg {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    static {
-        int i = cvf.G;
+    public xuf(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = vsf.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            vsf.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
+    @Override // l2h
+    public final void t(dgg dggVar) {
+        h7h.a(dggVar.a, Boolean.TRUE, this.b);
     }
 
-    public static zsg b(int i, int i2, yk0 yk0Var, String str, xvg xvgVar) {
-        try {
-            gug s = zug.s();
-            int i3 = yk0Var.a;
-            s.b();
-            zug.r((zug) s.b, i3);
-            String str2 = yk0Var.c;
-            s.b();
-            zug.o((zug) s.b, str2);
-            int i4 = yk0Var.b;
-            if (i4 != 0) {
-                s.b();
-                zug.p((zug) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                zug.q((zug) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                zug.n((zug) s.b, str);
-            }
-            nsg u = zsg.u();
-            u.c(s);
-            u.b();
-            zsg.t((zsg) u.b, i2);
-            if (!xvgVar.equals(xvg.b)) {
-                u.b();
-                zsg.p((zsg) u.b, xvgVar);
-            }
-            return (zsg) u.a();
-        } catch (Throwable th) {
-            vsf.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
-    }
-
-    public static ztg c(int i, xvg xvgVar) {
-        try {
-            htg s = ztg.s();
-            s.b();
-            ztg.r((ztg) s.b, i);
-            if (!xvgVar.equals(xvg.b)) {
-                s.b();
-                ztg.o((ztg) s.b, xvgVar);
-            }
-            return (ztg) s.a();
-        } catch (Exception e) {
-            vsf.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+    @Override // l2h
+    public final void zze() {
     }
 }

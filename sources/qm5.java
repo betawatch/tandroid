@@ -1,85 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class qm5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ViewGroup c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class qm5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ um5 b;
 
-    public qm5(zod zodVar, xg7 xg7Var, wf2 wf2Var, eu1 eu1Var, rx1 rx1Var) {
-        this.f = zodVar;
-        this.b = xg7Var;
-        this.c = wf2Var;
-        this.d = eu1Var;
-        this.e = rx1Var;
+    public /* synthetic */ qm5(um5 um5Var, byte b) {
+        this.a = b;
+        this.b = um5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
+        um5 um5Var = this.b;
         switch (b) {
             case 0:
-                me meVar = (me) viewGroup;
-                WindowManager windowManager = (WindowManager) obj2;
-                um5 um5Var = (um5) view;
-                if (um5Var.getParent() != null) {
-                    um5Var.setVisibility(8);
-                    meVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(um5Var);
-                    windowManager.removeView(meVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((xa1) obj);
+                um5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                um5Var.i();
+                sm5 sm5Var = um5Var.a;
+                if (sm5Var.getParent() != null) {
+                    um5Var.n.updateViewLayout(sm5Var, um5Var.s);
                     break;
                 }
                 break;
             default:
-                rx1 rx1Var = (rx1) obj2;
-                zod zodVar = (zod) obj;
-                zodVar.E.e();
-                xg7 xg7Var = (xg7) view;
-                xg7Var.a.remove(zodVar);
-                xg7Var.a();
-                xg7Var.c.invalidate();
-                wf2 wf2Var = (wf2) viewGroup;
-                wf2Var.setEnterTransitionInProgress(false);
-                wf2Var.getTransitionParams().E0.set(wf2Var.getBackgroundDrawableLeft(), wf2Var.getBackgroundDrawableTop(), wf2Var.getBackgroundDrawableRight(), wf2Var.getBackgroundDrawableBottom());
-                eu1 eu1Var = (eu1) frameLayout;
-                eu1Var.setTextTransitionIsRunning(false);
-                eu1Var.getEditField().setAlpha(1.0f);
-                fy1 fy1Var = eu1Var.l7;
-                if (eu1Var.k7) {
-                    an.r(fy1Var);
-                    fy1Var.run();
+                um5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm5 sm5Var2 = um5Var.a;
+                if (sm5Var2.getParent() != null) {
+                    um5Var.n.updateViewLayout(sm5Var2, um5Var.s);
+                    break;
                 }
-                ((kh2[]) rx1Var.g0.b)[0].c.setAlpha(1.0f);
-                ((kh2[]) rx1Var.g0.b)[0].d.setAlpha(1.0f);
-                ao.release((View) null, zodVar.I);
                 break;
         }
-    }
-
-    public qm5(um5 um5Var, me meVar, FrameLayout frameLayout, WindowManager windowManager, xa1 xa1Var) {
-        this.b = um5Var;
-        this.c = meVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = xa1Var;
     }
 }

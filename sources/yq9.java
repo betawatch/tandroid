@@ -1,281 +1,293 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class yq9 extends x06 {
-    public static final yq9 h = new yq9(null, new Object[0], 0);
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient int f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class yq9 extends jv3 {
+    public final /* synthetic */ ar9 H;
+    public final SurfaceTexture a;
+    public EGL10 b;
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public boolean f;
+    public volatile boolean h;
+    public int n;
+    public int r;
+    public xq9 s;
+    public final po0 w;
+    public final mj7 x;
+    public final xq9 y;
 
-    public yq9(Object obj, Object[] objArr, int i) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq9(ar9 ar9Var, SurfaceTexture surfaceTexture, po0 po0Var) {
+        super("CanvasInternal", true);
+        this.H = ar9Var;
+        this.x = new mj7(this, (byte) 17);
+        this.y = new xq9(this, (byte) 0);
+        this.w = po0Var;
+        this.a = surfaceTexture;
     }
 
-    public static yq9 j(int i, Object[] objArr, jr jrVar) {
-        if (i == 0) {
-            return h;
-        }
-        if (i == 1) {
-            Objects.requireNonNull(objArr[0]);
-            Objects.requireNonNull(objArr[1]);
-            return new yq9(null, objArr, 1);
-        }
-        i4h.m(i, objArr.length >> 1);
-        Object k = k(objArr, i, f16.o(i), 0);
-        if (k instanceof Object[]) {
-            Object[] objArr2 = (Object[]) k;
-            w06 w06Var = (w06) objArr2[2];
-            if (jrVar == null) {
-                throw w06Var.a();
+    public final void a() {
+        if (this.f) {
+            if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
+                return;
             }
-            jrVar.d = w06Var;
-            Object obj = objArr2[0];
-            int intValue = ((Integer) objArr2[1]).intValue();
-            objArr = Arrays.copyOf(objArr, intValue << 1);
-            k = obj;
-            i = intValue;
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = this.e;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d);
         }
-        return new yq9(k, objArr, i);
     }
 
-    public static Object k(Object[] objArr, int i, int i2, int i3) {
-        int i4;
-        w06 w06Var = null;
-        int i5 = 1;
-        if (i == 1) {
-            Objects.requireNonNull(objArr[i3]);
-            Objects.requireNonNull(objArr[i3 ^ 1]);
-            return null;
+    public final void finish() {
+        po0 po0Var = this.w;
+        if (this.e != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.e);
+            this.e = null;
         }
-        int i6 = i2 - 1;
-        if (i2 <= 128) {
-            byte[] bArr = new byte[i2];
-            Arrays.fill(bArr, (byte) -1);
-            int i7 = 0;
-            for (int i8 = 0; i8 < i; i8++) {
-                int i9 = (i8 << 1) + i3;
-                int i10 = (i7 << 1) + i3;
-                Object obj = objArr[i9];
-                Objects.requireNonNull(obj);
-                Object obj2 = objArr[i9 ^ 1];
-                Objects.requireNonNull(obj2);
-                int a = awg.a(obj.hashCode());
-                while (true) {
-                    int i11 = a & i6;
-                    int i12 = bArr[i11] & 255;
-                    if (i12 == 255) {
-                        bArr[i11] = (byte) i10;
-                        if (i7 < i8) {
-                            objArr[i10] = obj;
-                            objArr[i10 ^ 1] = obj2;
-                        }
-                        i7++;
-                    } else {
-                        if (obj.equals(objArr[i12])) {
-                            int i13 = i12 ^ 1;
-                            Object obj3 = objArr[i13];
-                            Objects.requireNonNull(obj3);
-                            w06Var = new w06(obj, obj2, obj3);
-                            objArr[i13] = obj2;
-                            break;
-                        }
-                        a = i11 + 1;
+        EGLContext eGLContext = this.d;
+        if (eGLContext != null) {
+            if (po0Var != null) {
+                synchronized (po0Var.f) {
+                    if (po0Var.g == eGLContext) {
+                        po0Var.g = null;
                     }
                 }
             }
-            return i7 == i ? bArr : new Object[]{bArr, Integer.valueOf(i7), w06Var};
+            this.b.eglDestroyContext(this.c, this.d);
+            this.d = null;
         }
-        if (i2 <= 32768) {
-            short[] sArr = new short[i2];
-            Arrays.fill(sArr, (short) -1);
-            int i14 = 0;
-            for (int i15 = 0; i15 < i; i15++) {
-                int i16 = (i15 << 1) + i3;
-                int i17 = (i14 << 1) + i3;
-                Object obj4 = objArr[i16];
-                Objects.requireNonNull(obj4);
-                Object obj5 = objArr[i16 ^ 1];
-                Objects.requireNonNull(obj5);
-                int a2 = awg.a(obj4.hashCode());
-                while (true) {
-                    int i18 = a2 & i6;
-                    int i19 = sArr[i18] & 65535;
-                    if (i19 == 65535) {
-                        sArr[i18] = (short) i17;
-                        if (i14 < i15) {
-                            objArr[i17] = obj4;
-                            objArr[i17 ^ 1] = obj5;
-                        }
-                        i14++;
-                    } else {
-                        if (obj4.equals(objArr[i19])) {
-                            int i20 = i19 ^ 1;
-                            Object obj6 = objArr[i20];
-                            Objects.requireNonNull(obj6);
-                            w06Var = new w06(obj4, obj5, obj6);
-                            objArr[i20] = obj5;
-                            break;
-                        }
-                        a2 = i18 + 1;
-                    }
-                }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
+        if (po0Var != null) {
+            xq9 xq9Var = this.y;
+            ArrayList arrayList = po0Var.e;
+            arrayList.remove(xq9Var);
+            if (arrayList.isEmpty() && po0Var.d.isEmpty()) {
+                po0Var.n.a();
             }
-            return i14 == i ? sArr : new Object[]{sArr, Integer.valueOf(i14), w06Var};
         }
-        int[] iArr = new int[i2];
-        Arrays.fill(iArr, -1);
-        int i21 = 0;
-        int i22 = 0;
-        while (i21 < i) {
-            int i23 = (i21 << 1) + i3;
-            int i24 = (i22 << 1) + i3;
-            Object obj7 = objArr[i23];
-            Objects.requireNonNull(obj7);
-            Object obj8 = objArr[i23 ^ i5];
-            Objects.requireNonNull(obj8);
-            int a3 = awg.a(obj7.hashCode());
-            while (true) {
-                int i25 = a3 & i6;
-                int i26 = iArr[i25];
-                if (i26 == -1) {
-                    iArr[i25] = i24;
-                    if (i22 < i21) {
-                        objArr[i24] = obj7;
-                        objArr[i24 ^ 1] = obj8;
-                    }
-                    i22++;
-                    i4 = i5;
-                } else {
-                    i4 = i5;
-                    if (obj7.equals(objArr[i26])) {
-                        int i27 = i26 ^ 1;
-                        Object obj9 = objArr[i27];
-                        Objects.requireNonNull(obj9);
-                        w06Var = new w06(obj7, obj8, obj9);
-                        objArr[i27] = obj8;
-                        break;
-                    }
-                    a3 = i25 + 1;
-                    i5 = i4;
-                }
-            }
-            i21++;
-            i5 = i4;
-        }
-        int i28 = i5;
-        if (i22 == i) {
-            return iArr;
-        }
-        Integer valueOf = Integer.valueOf(i22);
-        Object[] objArr2 = new Object[3];
-        objArr2[0] = iArr;
-        objArr2[i28] = valueOf;
-        objArr2[2] = w06Var;
-        return objArr2;
     }
 
-    public static Object l(Object obj, Object[] objArr, int i, int i2, Object obj2) {
-        if (obj2 == null) {
-            return null;
+    @Override // jv3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        EGLContext eGLContext;
+        int i;
+        ar9 ar9Var = this.H;
+        Bitmap bitmap = ar9Var.h;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
-        if (i == 1) {
-            Object obj3 = objArr[i2];
-            Objects.requireNonNull(obj3);
-            if (!obj3.equals(obj2)) {
-                return null;
+        SurfaceTexture surfaceTexture = this.a;
+        po0 po0Var = this.w;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        int i2 = 0;
+        r6 = false;
+        r6 = false;
+        r6 = false;
+        r6 = false;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (z31.a) {
+                w50.x(this.b, new StringBuilder("eglGetDisplay failed "));
             }
-            Object obj4 = objArr[i2 ^ 1];
-            Objects.requireNonNull(obj4);
-            return obj4;
-        }
-        if (obj == null) {
-            return null;
-        }
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length - 1;
-            int a = awg.a(obj2.hashCode());
-            while (true) {
-                int i3 = a & length;
-                int i4 = bArr[i3] & 255;
-                if (i4 == 255) {
-                    return null;
-                }
-                if (obj2.equals(objArr[i4])) {
-                    return objArr[i4 ^ 1];
-                }
-                a = i3 + 1;
-            }
-        } else if (obj instanceof short[]) {
-            short[] sArr = (short[]) obj;
-            int length2 = sArr.length - 1;
-            int a2 = awg.a(obj2.hashCode());
-            while (true) {
-                int i5 = a2 & length2;
-                int i6 = sArr[i5] & 65535;
-                if (i6 == 65535) {
-                    return null;
-                }
-                if (obj2.equals(objArr[i6])) {
-                    return objArr[i6 ^ 1];
-                }
-                a2 = i5 + 1;
-            }
+            finish();
         } else {
-            int[] iArr = (int[]) obj;
-            int length3 = iArr.length - 1;
-            int a3 = awg.a(obj2.hashCode());
-            while (true) {
-                int i7 = a3 & length3;
-                int i8 = iArr[i7];
-                if (i8 == -1) {
-                    return null;
+            if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+                    if (iArr[0] > 0) {
+                        EGLConfig eGLConfig = eGLConfigArr[0];
+                        int[] iArr2 = {12440, 2, 12344};
+                        if (po0Var != null) {
+                            synchronized (po0Var.f) {
+                                eGLContext = po0Var.g;
+                                if (eGLContext == null) {
+                                    eGLContext = EGL10.EGL_NO_CONTEXT;
+                                }
+                            }
+                        } else {
+                            eGLContext = EGL10.EGL_NO_CONTEXT;
+                        }
+                        EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
+                        this.d = eglCreateContext;
+                        if (eglCreateContext == null) {
+                            if (z31.a) {
+                                w50.x(this.b, new StringBuilder("eglCreateContext failed "));
+                            }
+                            finish();
+                        } else {
+                            if (po0Var != null) {
+                                po0Var.a(eglCreateContext);
+                                po0Var.e.add(this.y);
+                            }
+                            if (surfaceTexture != null) {
+                                EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
+                                this.e = eglCreateWindowSurface;
+                                if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
+                                    if (z31.a) {
+                                        w50.x(this.b, new StringBuilder("createWindowSurface failed "));
+                                    }
+                                    finish();
+                                } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
+                                    GLES20.glEnable(3042);
+                                    GLES20.glDisable(3024);
+                                    GLES20.glDisable(2960);
+                                    GLES20.glDisable(2929);
+                                    cd8 cd8Var = ar9Var.c;
+                                    cd8Var.getClass();
+                                    Map map = hua.a;
+                                    HashMap hashMap = new HashMap();
+                                    for (Map.Entry entry : hua.a.entrySet()) {
+                                        Map map2 = (Map) entry.getValue();
+                                        String str = (String) map2.get("vertex");
+                                        String str2 = (String) map2.get("fragment");
+                                        String[] strArr = (String[]) map2.get("attributes");
+                                        String[] strArr2 = (String[]) map2.get("uniforms");
+                                        fua fuaVar = new fua();
+                                        fuaVar.b = new HashMap();
+                                        fuaVar.a = GLES20.glCreateProgram();
+                                        bh9 b = fua.b(35633, str);
+                                        int i3 = b.b;
+                                        if (b.c == 0) {
+                                            if (z31.a) {
+                                                lk4.d("Vertex shader compilation failed");
+                                            }
+                                            fua.c(i3, i2, fuaVar.a);
+                                        } else {
+                                            bh9 b2 = fua.b(35632, str2);
+                                            int i4 = b2.b;
+                                            if (b2.c == 0) {
+                                                if (z31.a) {
+                                                    lk4.d("Fragment shader compilation failed");
+                                                }
+                                                fua.c(i3, i4, fuaVar.a);
+                                            } else {
+                                                GLES20.glAttachShader(fuaVar.a, i3);
+                                                GLES20.glAttachShader(fuaVar.a, i4);
+                                                int i5 = i2;
+                                                while (true) {
+                                                    int length = strArr.length;
+                                                    i = fuaVar.a;
+                                                    if (i5 >= length) {
+                                                        break;
+                                                    }
+                                                    GLES20.glBindAttribLocation(i, i5, strArr[i5]);
+                                                    i5++;
+                                                }
+                                                GLES20.glLinkProgram(i);
+                                                int[] iArr3 = new int[1];
+                                                GLES20.glGetProgramiv(i, 35714, iArr3, i2);
+                                                if (iArr3[i2] == 0 && z31.a) {
+                                                    lk4.d(GLES20.glGetProgramInfoLog(i));
+                                                }
+                                                if (iArr3[i2] == 0) {
+                                                    fua.c(i3, i4, fuaVar.a);
+                                                } else {
+                                                    int length2 = strArr2.length;
+                                                    for (int i6 = i2; i6 < length2; i6++) {
+                                                        String str3 = strArr2[i6];
+                                                        fuaVar.b.put(str3, Integer.valueOf(GLES20.glGetUniformLocation(fuaVar.a, str3)));
+                                                    }
+                                                    if (i3 != 0) {
+                                                        GLES20.glDeleteShader(i3);
+                                                    }
+                                                    if (i4 != 0) {
+                                                        GLES20.glDeleteShader(i4);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        hashMap.put((String) entry.getKey(), fuaVar);
+                                        i2 = 0;
+                                    }
+                                    cd8Var.r = DesugarCollections.unmodifiableMap(hashMap);
+                                    w4b w4bVar = cd8Var.g;
+                                    if (ar9Var.h.getWidth() != w4bVar.a || ar9Var.h.getHeight() != w4bVar.b) {
+                                        Bitmap createBitmap = Bitmap.createBitmap((int) w4bVar.a, (int) w4bVar.b, Bitmap.Config.ARGB_8888);
+                                        new Canvas(createBitmap).drawBitmap(ar9Var.h, (Rect) null, new RectF(0.0f, 0.0f, w4bVar.a, w4bVar.b), (Paint) null);
+                                        ar9Var.h = createBitmap;
+                                        ar9Var.r = true;
+                                    }
+                                    if (ar9Var.n != null && (r5.getWidth() != w4bVar.a || ar9Var.n.getHeight() != w4bVar.b)) {
+                                        Bitmap createBitmap2 = Bitmap.createBitmap((int) w4bVar.a, (int) w4bVar.b, Bitmap.Config.ARGB_8888);
+                                        new Canvas(createBitmap2).drawBitmap(ar9Var.n, (Rect) null, new RectF(0.0f, 0.0f, w4bVar.a, w4bVar.b), (Paint) null);
+                                        ar9Var.n = createBitmap2;
+                                        ar9Var.r = true;
+                                    }
+                                    Bitmap bitmap2 = ar9Var.h;
+                                    Bitmap bitmap3 = ar9Var.n;
+                                    if (cd8Var.k == null) {
+                                        cd8Var.k = new epd(bitmap2);
+                                    }
+                                    if (cd8Var.D == null) {
+                                        cd8Var.D = new epd(bitmap3);
+                                    }
+                                    if (cd8Var.G && cd8Var.l == null) {
+                                        cd8Var.l = new epd(cd8Var.A);
+                                    }
+                                    g9h.a();
+                                    z = true;
+                                } else {
+                                    if (z31.a) {
+                                        w50.x(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                    }
+                                    finish();
+                                }
+                            } else {
+                                finish();
+                            }
+                        }
+                    } else {
+                        if (z31.a) {
+                            lk4.d("eglConfig not initialized");
+                        }
+                        finish();
+                    }
+                    z = false;
+                } else {
+                    if (z31.a) {
+                        w50.x(this.b, new StringBuilder("eglChooseConfig failed "));
+                    }
+                    finish();
                 }
-                if (obj2.equals(objArr[i8])) {
-                    return objArr[i8 ^ 1];
+            } else {
+                if (z31.a) {
+                    w50.x(this.b, new StringBuilder("eglInitialize failed "));
                 }
-                a3 = i7 + 1;
+                finish();
             }
         }
-    }
-
-    @Override // x06
-    public final f16 c() {
-        return new vq9(this, this.e, 0, this.f);
-    }
-
-    @Override // x06
-    public final f16 d() {
-        return new wq9(this, new xq9(0, this.f, this.e));
-    }
-
-    @Override // x06
-    public final o06 e() {
-        return new xq9(1, this.f, this.e);
-    }
-
-    @Override // x06
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // x06, java.util.Map
-    public final Object get(Object obj) {
-        Object l = l(this.d, this.e, this.f, 0, obj);
-        if (l == null) {
-            return null;
-        }
-        return l;
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return this.f;
+        this.f = z;
+        super.run();
     }
 }

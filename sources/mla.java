@@ -1,320 +1,248 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.Scroller;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.text.InputFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class mla extends View {
-    public float H;
-    public ArrayList I;
-    public ArrayList J;
-    public ArrayList K;
-    public GradientDrawable L;
-    public GestureDetector M;
-    public float N;
-    public int O;
-    public boolean P;
-    public ValueAnimator Q;
-    public int a;
-    public int b;
-    public int c;
-    public Scroller d;
-    public float e;
-    public float f;
-    public float h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public float y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mla extends d01 {
+    public final y98 k1;
+    public final EditTextBoldCursor l1;
+    public final TextView m1;
+    public final ip n1;
+    public final y71 o1;
+    public final ip p1;
+    public final dnd q1;
+    public final ImageView r1;
+    public final ImageView s1;
+    public final hl t1;
+    public final hl u1;
+    public final hl v1;
+    public final hl w1;
+    public hl x1;
+    public int y1;
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, TL_stories.StoryViews storyViews, boolean z) {
-        int i = storyViews == null ? 0 : storyViews.views_count;
-        if (i > 0) {
-            spannableStringBuilder.append("d");
-            spannableStringBuilder.setSpan(new hr2(R.drawable.msg_views, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-            spannableStringBuilder.append(" ").append((CharSequence) an.p0(i, 0));
-            if (storyViews == null || storyViews.reactions_count <= 0) {
-                return;
-            }
-            spannableStringBuilder.append((CharSequence) (z ? "\n" : "  "));
-            spannableStringBuilder.append("d");
-            spannableStringBuilder.setSpan(new hr2(R.drawable.mini_like_filled, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-            spannableStringBuilder.append(" ").append((CharSequence) an.p0(storyViews.reactions_count, 0));
+    public mla(Context context, bqd bqdVar, int i, hl hlVar, qt9 qt9Var) {
+        super(1, bqdVar, context, true);
+        this.a = i;
+        this.R0 = true;
+        this.y = true;
+        ft ftVar = wp7.w1(i).r4;
+        long max = Math.max(ftVar.q.f(), 10000000L);
+        il ilVar = il.b;
+        this.v1 = hl.j(max, ilVar);
+        this.w1 = hl.j(ftVar.r.f(), ilVar);
+        long f = ftVar.o.f();
+        il ilVar2 = il.a;
+        this.t1 = hl.h(f, ilVar2);
+        this.u1 = hl.h(ftVar.p.f(), ilVar2);
+        G(fqd.b5);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        LinearLayout j = dd9.j(context, 0);
+        linearLayout.addView(j, hyg.t(-1, 56, 55, 0, 0, 0, 0));
+        ip ipVar = new ip(context, false, false, false);
+        this.n1 = ipVar;
+        int i2 = fqd.A6;
+        hrd.U(ipVar, i2, null);
+        ipVar.setTextSize(an.M(20.0f));
+        ipVar.setGravity(8388627);
+        ipVar.setTypeface(an.o());
+        j.addView(ipVar, hyg.q(-1, -1, 1.0f, q28.D1, 22, 0, 22, 0));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout.addView(linearLayout2, hyg.l(1.0f, -1, -2));
+        y98 y98Var = new y98(context, null);
+        this.k1 = y98Var;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.l1 = editTextBoldCursor;
+        editTextBoldCursor.setCursorSize(an.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setImeOptions(268435462);
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(an.M(42.0f), an.M(16.0f), an.M(16.0f), an.M(16.0f));
+        hrd.X(editTextBoldCursor, i2, null);
+        editTextBoldCursor.requestFocus();
+        y98Var.setLeftPadding(an.M(28.0f));
+        y98Var.e(editTextBoldCursor);
+        y98Var.b(1.0f, hlVar != null && !hlVar.l() ? 1.0f : 0.0f, false);
+        y98Var.setForceUseCenter2(true);
+        editTextBoldCursor.setOnFocusChangeListener(new lv0(this, (byte) 18));
+        y98Var.addView(editTextBoldCursor, hyg.e(-1, -2, 48));
+        linearLayout2.addView(y98Var, hyg.k(18.0f, 0.0f, 18.0f, 0.0f, -1, 58));
+        ImageView imageView = new ImageView(context);
+        this.r1 = imageView;
+        imageView.setImageResource(R.drawable.star_small_inner);
+        y98Var.addView(imageView, hyg.d(22, 22.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.s1 = imageView2;
+        imageView2.setImageResource(R.drawable.mini_gram_72);
+        y98Var.addView(imageView2, hyg.d(22, 22.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        ip ipVar2 = new ip(context, false, false, false);
+        this.p1 = ipVar2;
+        int i3 = fqd.s6;
+        hrd.U(ipVar2, i3, null);
+        ipVar2.setTextSize(an.M(13.0f));
+        ipVar2.setGravity(5);
+        y98Var.addView(ipVar2, hyg.d(-2, -1.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.m1 = textView;
+        hrd.X(textView, i3, null);
+        textView.setTextSize(1, 13.0f);
+        linearLayout2.addView(textView, hyg.t(-1, -2, 55, 33, 4, 33, 0));
+        dnd dndVar = new dnd(context);
+        this.q1 = dndVar;
+        dndVar.c.setLayoutParams(hyg.d(20, 20.0f, (oo6.a0 ? 5 : 3) | 48, 22.0f, 22.0f, 22.0f, 0.0f));
+        dndVar.b(oo6.M0(2131745689, null), oo6.M0(2131745690, null), true, false);
+        dndVar.setOnClickListener(new py8(this, (byte) 29));
+        linearLayout2.addView(dndVar, hyg.t(-1, -2, 55, 0, 16, 0, 16));
+        LinearLayout linearLayout3 = new LinearLayout(context);
+        linearLayout3.setOrientation(1);
+        linearLayout.addView(linearLayout3, hyg.r(-1, -2, 80));
+        y71 g = uwb.g(24, bqdVar, context, true);
+        this.o1 = g;
+        g.setOnClickListener(new o59(this, qt9Var, (byte) 13));
+        g.i(oo6.M0(2131745713, null), false, true);
+        linearLayout3.addView(g, hyg.k(18.0f, 0.0f, 18.0f, 8.0f, -1, 48));
+        if (hlVar != null) {
+            A0(hl.j(hlVar.b, hlVar.a), !hlVar.l(), true, false);
+        } else {
+            A0(hl.j(0L, ilVar2), false, true, false);
         }
+        this.Q = linearLayout;
+        editTextBoldCursor.addTextChangedListener(new gs6(this, (byte) 17));
     }
 
-    public abstract void b(int i);
-
-    public final void c(int i, boolean z, boolean z2) {
-        if ((this.O != i || z2) && getMeasuredHeight() > 0) {
-            if (this.O != i) {
-                this.O = i;
-                b(i);
-            }
-            this.d.abortAnimation();
-            this.P = false;
-            ValueAnimator valueAnimator = this.Q;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.Q.cancel();
-                this.Q = null;
-            }
-            if (!z) {
-                this.e = (this.s / 2.0f) + ((-getMeasuredWidth()) / 2.0f) + ((r6 + this.n) * i);
-                invalidate();
-                return;
-            }
-            float f = (this.s / 2.0f) + ((-getMeasuredWidth()) / 2.0f) + ((r1 + this.n) * i);
-            float f2 = this.e;
-            if (f == f2) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.Q = ofFloat;
-            ofFloat.addUpdateListener(new ug0(this, (byte) 11));
-            this.Q.addListener(new e59((Object) this, (byte) 20));
-            this.Q.setInterpolator(d93.f);
-            this.Q.setDuration(200L);
-            this.Q.start();
-        }
-    }
-
-    public final void d() {
-        int measuredWidth = getMeasuredWidth();
-        int i = this.s;
-        this.f = (-(measuredWidth - i)) / 2.0f;
-        this.h = ((getMeasuredWidth() - this.s) / 2.0f) + (((this.I.size() * (i + this.n)) - this.n) - getMeasuredWidth());
-    }
-
-    public lla getCenteredImageReciever() {
-        ArrayList arrayList = this.K;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((lla) arrayList.get(i)).b == this.O) {
-                return (lla) arrayList.get(i);
-            }
-        }
-        return null;
-    }
-
-    public int getClosestPosition() {
-        return this.O;
-    }
-
-    public float getFinalHeight() {
-        return an.M(180.0f);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w = true;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.K;
-        super.onDetachedFromWindow();
-        this.w = false;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((lla) arrayList.get(i)).a.J();
-        }
-        arrayList.clear();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void A0(hl hlVar, boolean z, boolean z2, boolean z3) {
         int i;
-        float f;
-        float f2;
-        float f3;
-        ArrayList arrayList;
-        float f4;
-        float f5;
-        int i2;
-        float f6;
-        lla llaVar;
-        ArrayList arrayList2;
-        int i3;
-        GradientDrawable gradientDrawable = this.L;
-        ArrayList arrayList3 = this.K;
-        ArrayList arrayList4 = this.J;
-        super.onDraw(canvas);
-        if (this.d.computeScrollOffset()) {
-            this.e = r5.getCurrX();
-            invalidate();
-            this.P = true;
-        } else if (this.P && (i = this.O) >= 0) {
-            c(i, true, true);
+        il ilVar = il.b;
+        il ilVar2 = il.a;
+        hl hlVar2 = this.x1;
+        int i2 = this.y1;
+        this.y1 = 0;
+        if (hlVar != null) {
+            this.x1 = hlVar;
+        } else {
+            this.x1 = hl.j(0L, hlVar2.a);
+            this.y1 |= 1;
         }
-        float f7 = 2.0f;
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        arrayList3.clear();
-        int i4 = -1;
-        float f8 = 2.1474836E9f;
-        int i5 = -1;
-        int i6 = 0;
-        while (i6 < this.I.size()) {
-            float f9 = -this.e;
-            float f10 = f9 + ((this.n + r13) * i6);
-            float f11 = ((this.s / f7) + f10) - measuredWidth;
-            float abs = Math.abs(f11);
-            int i7 = this.s;
-            if (abs < i7) {
-                float abs2 = Math.abs(f11);
-                i7 = this.s;
-                f = 1.0f;
-                f2 = 1.0f - (abs2 / i7);
-                f3 = (0.2f * f2) + 1.0f;
+        long j = z0().b;
+        hl hlVar3 = this.x1;
+        if (j < hlVar3.b) {
+            this.y1 |= 4;
+        }
+        if (!hlVar3.l()) {
+            hl hlVar4 = this.x1;
+            if ((hlVar4.a == ilVar ? this.v1 : this.t1).b > hlVar4.b) {
+                this.y1 |= 2;
+            }
+        }
+        boolean z4 = z2 || hlVar2.a != this.x1.a;
+        boolean z5 = z2 || hlVar2.b != this.x1.b;
+        boolean z6 = z2 || i2 != this.y1;
+        if (z6) {
+            this.k1.a((this.y1 & (-9)) == 0 ? 0.0f : 1.0f);
+        }
+        if (z4) {
+            ImageView imageView = this.s1;
+            ip ipVar = this.n1;
+            EditTextBoldCursor editTextBoldCursor = this.l1;
+            i = 0;
+            il ilVar3 = this.x1.a;
+            if (ilVar3 == ilVar2) {
+                ipVar.c(oo6.M0(2131745684, null), z3, true);
+                editTextBoldCursor.setInputType(2);
+                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(z0().a()).length())});
+            } else if (ilVar3 == ilVar) {
+                ipVar.c(oo6.M0(2131745683, null), z3, true);
+                editTextBoldCursor.setInputType(8194);
+                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(z0().a()).length() + 3)});
+            }
+            this.q1.c.a(this.x1.a == ilVar, z3);
+            ImageView imageView2 = this.r1;
+            if (z3) {
+                imageView2.animate().alpha(this.x1.a == ilVar2 ? 1.0f : 0.0f).scaleX(this.x1.a == ilVar2 ? 1.0f : 0.0f).scaleY(this.x1.a == ilVar2 ? 1.0f : 0.0f).setDuration(180L).start();
+                imageView.animate().alpha(this.x1.a == ilVar ? 1.0f : 0.0f).scaleX(this.x1.a == ilVar ? 1.0f : 0.0f).scaleY(this.x1.a == ilVar ? 1.0f : 0.0f).setDuration(180L).start();
             } else {
-                f = 1.0f;
-                f2 = 0.0f;
-                f3 = 1.0f;
+                imageView2.setAlpha(this.x1.a == ilVar2 ? 1.0f : 0.0f);
+                imageView.setAlpha(this.x1.a == ilVar ? 1.0f : 0.0f);
             }
-            if (i5 == i4 || abs < f8) {
-                i5 = i6;
-                f8 = abs;
-            }
-            float d = f11 < 0.0f ? de9.d(f, f2, i7 * 0.1f, f10) : kl4.z(f, f2, i7 * 0.1f, f10);
-            if (d > getMeasuredWidth() || this.s + d < 0.0f) {
-                arrayList = arrayList4;
-                f4 = measuredWidth;
-                f5 = f8;
-                i2 = i5;
-                f6 = 2.0f;
+        } else {
+            i = 0;
+        }
+        if (z4 || z6) {
+            y98 y98Var = this.k1;
+            int i3 = this.y1;
+            if ((i3 & 4) != 0) {
+                Object[] objArr = new Object[1];
+                objArr[i] = z0().g();
+                y98Var.setText(oo6.a0(null, null, 2131745686, objArr));
             } else {
-                int i8 = 0;
-                while (true) {
-                    if (i8 >= arrayList4.size()) {
-                        llaVar = new lla(this);
-                        llaVar.a(i6);
-                        llaVar.b = i6;
-                        break;
-                    } else {
-                        if (((lla) arrayList4.get(i8)).b == i6) {
-                            llaVar = (lla) arrayList4.remove(i8);
-                            break;
-                        }
-                        i8++;
-                    }
-                }
-                float f12 = this.s;
-                float f13 = f12 * f3;
-                float f14 = this.r;
-                float f15 = f3 * f14;
-                f4 = measuredWidth;
-                float y = kl4.y(f13, f12, 2.0f, d);
-                float y2 = kl4.y(f15, f14, 2.0f, this.y);
-                if (this.H == 0.0f || i6 == (i3 = this.O)) {
-                    arrayList2 = arrayList3;
-                    arrayList = arrayList4;
-                    f5 = f8;
-                    i2 = i5;
-                    llaVar.a.h0(y, y2, f13, f15);
+                int i4 = i3 & 2;
+                hl hlVar5 = this.x1;
+                if (i4 != 0) {
+                    hl hlVar6 = hlVar5.a == ilVar ? this.v1 : this.t1;
+                    Object[] objArr2 = new Object[1];
+                    objArr2[i] = hlVar6.g();
+                    y98Var.setText(oo6.a0(null, null, 2131745685, objArr2));
                 } else {
-                    f5 = f8;
-                    i2 = i5;
-                    arrayList = arrayList4;
-                    arrayList2 = arrayList3;
-                    llaVar.a.h0(an.V1(getMeasuredWidth() * (i6 - i3), y, this.H), an.V1(this.a, y2, this.H), an.V1(this.b, f13, this.H), an.V1(this.c, f15, this.H));
+                    y98Var.setText(oo6.M0(hlVar5.a == ilVar2 ? 2131745688 : 2131745687, null));
                 }
-                if (this.H == 1.0f || i6 != this.O) {
-                    ImageReceiver imageReceiver = llaVar.a;
-                    imageReceiver.g(canvas);
-                    if (llaVar.c != null) {
-                        int A = (int) ayb.A(f2, 0.3f, 0.7f, 255.0f);
-                        gradientDrawable.setAlpha(A);
-                        gradientDrawable.setBounds((int) imageReceiver.O0, (int) (imageReceiver.w() - an.M(24.0f)), (int) imageReceiver.v(), ((int) imageReceiver.w()) + 2);
-                        gradientDrawable.draw(canvas);
-                        canvas.save();
-                        f6 = 2.0f;
-                        canvas.translate(imageReceiver.q() - (this.N / 2.0f), (imageReceiver.w() - an.M(8.0f)) - llaVar.c.getHeight());
-                        llaVar.d.setAlpha(A);
-                        llaVar.c.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        f6 = 2.0f;
-                    }
-                    arrayList3 = arrayList2;
-                } else {
-                    arrayList3 = arrayList2;
-                    f6 = 2.0f;
-                }
-                arrayList3.add(llaVar);
-            }
-            i6++;
-            f8 = f5;
-            f7 = f6;
-            measuredWidth = f4;
-            i5 = i2;
-            arrayList4 = arrayList;
-            i4 = -1;
-        }
-        ArrayList arrayList5 = arrayList4;
-        if (this.Q == null && this.O != i5) {
-            this.O = i5;
-            b(i5);
-        }
-        for (int i9 = 0; i9 < arrayList5.size(); i9++) {
-            ((lla) arrayList5.get(i9)).a.J();
-        }
-        arrayList5.clear();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList = this.K;
-        super.onMeasure(i, i2);
-        this.n = an.M(8.0f);
-        int M = (int) (an.M(180.0f) / 1.2f);
-        this.r = M;
-        int i3 = (int) ((M / 16.0f) * 9.0f);
-        this.s = i3;
-        float M2 = i3 - an.M(8.0f);
-        this.y = ((an.M(180.0f) - this.r) / 2.0f) + an.M(20.0f);
-        d();
-        if (this.x >= 0 && getMeasuredWidth() > 0) {
-            this.O = -1;
-            c(this.x, false, false);
-            this.x = -1;
-        }
-        if (this.N != M2) {
-            this.N = M2;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                ((lla) arrayList.get(i4)).a(((lla) arrayList.get(i4)).b);
             }
         }
+        if (z4 || z5 || z6) {
+            y71 y71Var = this.o1;
+            boolean z7 = (this.y1 != 0 || this.x1.b <= 0) ? i : 1;
+            if (y71Var.h0 != z7) {
+                y71Var.setEnabled(z7);
+                y71Var.setClickable(z7);
+                if (z3) {
+                    g09.t(y71Var.animate(), z7 != 0 ? 1.0f : 0.6f, 180L);
+                } else {
+                    y71Var.setAlpha(z7 != 0 ? 1.0f : 0.6f);
+                }
+            }
+        }
+        if (z4 || z5) {
+            ft ftVar = wp7.w1(this.a).r4;
+            hl hlVar7 = this.x1;
+            il ilVar4 = hlVar7.a;
+            if (ilVar4 == ilVar2) {
+                this.m1.setText(an.X2(oo6.G((int) hl.j((hlVar7.b * ftVar.m.f()) / 1000, hlVar7.a).a(), "ResellGiftInfo", new Object[i])));
+            } else if (ilVar4 == ilVar) {
+                this.m1.setText(an.X2(oo6.a0(null, null, 2131745693, hl.j((hlVar7.b * ftVar.n.f()) / 1000, hlVar7.a).b())));
+            }
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            il ilVar5 = this.x1.a;
+            int i5 = this.a;
+            double d = ilVar5 == ilVar ? wp7.w1(i5).r4.k.i : wp7.w1(i5).r4.I3.i * 1.0E-5d;
+            vk0.h();
+            sb.append(vk0.f("USD", 2, (long) (this.x1.c() * d * 100.0d), false));
+            this.p1.c(sb, z3, true);
+        }
+        if (z && z5) {
+            String b = this.x1.b();
+            this.l1.setText(b);
+            this.l1.setSelection(b.length());
+        }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        this.M.onTouchEvent(motionEvent);
-        if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && this.d.isFinished() && (i = this.O) >= 0) {
-            c(i, true, true);
-        }
-        return true;
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        super.show();
+        an.i3(new xia(this, (byte) 4), 50L);
     }
 
-    public void setProgressToOpen(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
+    public final hl z0() {
+        return this.x1.a == il.b ? this.w1 : this.u1;
     }
 }

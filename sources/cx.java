@@ -10,18 +10,18 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class cx extends View {
-    public final /* synthetic */ zu5 a;
+    public final /* synthetic */ xu5 a;
     public final /* synthetic */ bz b;
     public final /* synthetic */ dx c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx(dx dxVar, Activity activity, zu5 zu5Var, bz bzVar) {
+    public cx(dx dxVar, Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
         this.c = dxVar;
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
     }
 
@@ -49,12 +49,12 @@ public final class cx extends View {
         if (pageblockpreformatted != null) {
             CharSequence charSequence = dxVar.h;
             bz bzVar = this.b;
-            zu5 zu5Var = this.a;
+            xu5 xu5Var = this.a;
             if (charSequence == null) {
                 TL_iv.RichText richText = pageblockpreformatted.text;
                 int M = an.M(5000.0f);
                 HashSet hashSet = o.g1;
-                CharSequence z = o.z(zu5Var, bzVar.I, this, richText, richText, pageblockpreformatted, M);
+                CharSequence z = o.z(xu5Var, bzVar.I, this, richText, richText, pageblockpreformatted, M);
                 dxVar.h = z;
                 TL_iv.pageBlockPreformatted pageblockpreformatted2 = dxVar.f;
                 boolean z2 = pageblockpreformatted2.diff;
@@ -62,10 +62,10 @@ public final class cx extends View {
                 if (z2) {
                     dxVar.h = dxVar.a(z, str);
                 } else if (!TextUtils.isEmpty(str)) {
-                    dxVar.h = uo2.b(dxVar.h, dxVar.f.language);
+                    dxVar.h = to2.b(dxVar.h, dxVar.f.language);
                 }
             }
-            yx m = o.m(zu5Var, this, dxVar.h, null, an.M(5000.0f), 0, dxVar.f, bzVar);
+            yx m = o.m(xu5Var, this, dxVar.h, null, an.M(5000.0f), 0, dxVar.f, bzVar);
             dxVar.c = m;
             if (m != null) {
                 i3 = m.d.getHeight();

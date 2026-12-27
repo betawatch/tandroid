@@ -1,39 +1,35 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class gq5 {
-    public final z5e a;
-    public final boolean b;
-    public final boolean c;
-    public final m25 f;
-    public byte[] g;
-    public int h;
-    public int i;
-    public long j;
+    public final m4e a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
     public long l;
-    public long p;
-    public long q;
-    public boolean r;
-    public boolean s;
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public fq5 m = new fq5();
-    public fq5 n = new fq5();
-    public boolean k = false;
-    public boolean o = false;
+    public boolean m;
 
-    public gq5(z5e z5eVar, boolean z, boolean z2) {
-        this.a = z5eVar;
-        this.b = z;
-        this.c = z2;
-        byte[] bArr = new byte[128];
-        this.g = bArr;
-        this.f = new m25(bArr, 0, 0);
-        fq5 fq5Var = this.n;
-        fq5Var.b = false;
-        fq5Var.a = false;
+    public gq5(m4e m4eVar) {
+        this.a = m4eVar;
+    }
+
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                int i2 = (int) (j2 - j3);
+                this.a.a(j, this.m ? 1 : 0, i2, i, null);
+            }
+        }
     }
 }

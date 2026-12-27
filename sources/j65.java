@@ -1,37 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class j65 extends LinearLayout implements hrd {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ n65 b;
+public final class j65 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public float c;
+    public ValueAnimator d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j65(n65 n65Var, Context context, int i) {
-        super(context);
-        this.b = n65Var;
-        this.a = i;
+    public j65() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(an.M(1.33f));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() != 0 || tvg.a(this, motionEvent, this.a)) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.rewind();
+        float f5 = f3 * 4.0f;
+        float f6 = (f2 - f5) * f;
+        this.b.moveTo((27.0f - f4) * f, f6);
+        this.b.lineTo(27.0f * f, (f2 + f5) * f);
+        this.b.lineTo((27.0f + f4) * f, f6);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
         }
-        return false;
+        this.e = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, z ? 1.0f : 0.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new fh4((Object) this, (byte) 15));
+        this.d.setDuration(200L);
+        this.d.setInterpolator(c93.g);
+        this.d.start();
     }
 
-    @Override // hrd
-    public final void updateColors() {
-        this.b.a();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        float width = bounds.width() / 54.0f;
+        float f = this.c;
+        float V1 = an.V1(8.75f, 7.75f, f);
+        a(width, an.V1(15.5f, 18.5f, f), an.V1(-1.0f, 1.0f, f), V1, canvas);
+        a(width, an.V1(38.5f, 35.5f, f), an.V1(1.0f, -1.0f, f), V1, canvas);
+        canvas.restore();
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

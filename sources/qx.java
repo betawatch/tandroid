@@ -7,17 +7,17 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class qx extends HorizontalScrollView {
-    public final /* synthetic */ zu5 a;
+    public final /* synthetic */ xu5 a;
     public final /* synthetic */ rx b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx(rx rxVar, Activity activity, zu5 zu5Var) {
+    public qx(rx rxVar, Activity activity, xu5 xu5Var) {
         super(activity);
         this.b = rxVar;
-        this.a = zu5Var;
+        this.a = xu5Var;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
@@ -31,25 +31,25 @@ public final class qx extends HorizontalScrollView {
 
     @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        pmd pmdVar = this.b.e;
-        pmdVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pmdVar.getMeasuredHeight());
+        gld gldVar = this.b.e;
+        gldVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gldVar.getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        zu5 zu5Var = this.a;
-        if (zu5Var.d != null) {
-            zu5Var.d = null;
-            zu5Var.f = null;
+        xu5 xu5Var = this.a;
+        if (xu5Var.d != null) {
+            xu5Var.d = null;
+            xu5Var.f = null;
         }
         this.b.a();
-        qpd qpdVar = ((o) zu5Var).T0;
-        if (qpdVar == null || !qpdVar.w()) {
+        hod hodVar = ((o) xu5Var).T0;
+        if (hodVar == null || !hodVar.w()) {
             return;
         }
-        qpdVar.v();
+        hodVar.v();
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View

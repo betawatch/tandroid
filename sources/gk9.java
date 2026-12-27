@@ -1,158 +1,185 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gk9 extends FrameLayout {
-    public final tj9 a;
-    public final tj9 b;
-    public final e4a c;
-    public il8 d;
-    public fk9 e;
-    public int f;
+public final class gk9 extends FrameLayout implements ypd {
+    public final Paint a;
+    private Path b;
+    public final RectF c;
+    public final float d;
+    public final vg0 e;
+    public final ImageView f;
+    public final TextView h;
+    public final View n;
+    public float r;
+    public final Drawable s;
+    public int w;
+    public kl9 x;
 
-    public gk9(Activity activity) {
-        super(activity);
-        this.f = 0;
+    public gk9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = an.M(32.0f);
+        View view = new View(context);
+        this.n = view;
+        addView(view, hyg.c(-1.0f, -1));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        Drawable mutate = context.getDrawable(R.drawable.msg_reactions_filled).mutate();
+        this.s = mutate;
+        imageView.setImageDrawable(mutate);
+        addView(imageView, hyg.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        vg0 vg0Var = new vg0(context);
+        this.e = vg0Var;
+        addView(vg0Var, hyg.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setImportantForAccessibility(2);
+        textView.setTextColor(fqd.v0(null, fqd.h8, false));
+        textView.setTypeface(an.o());
+        addView(textView, hyg.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(1.0f));
         setWillNotDraw(false);
-        tj9 tj9Var = new tj9(activity);
-        this.a = tj9Var;
-        tj9 tj9Var2 = new tj9(activity);
-        this.b = tj9Var2;
-        tj9Var.f(R.raw.star_stroke, 37, 37, null);
-        tj9Var2.f(R.raw.star_fill, 37, 37, null);
-        tj9Var2.setAlpha(0.0f);
-        addView(tj9Var, tzg.c(37.0f, 37));
-        addView(tj9Var2, tzg.c(37.0f, 37));
-        e4a g0 = ord.g0(an.M(37.0f), 0, gr2.p(-1, 76));
-        this.c = g0;
-        g0.setCallback(this);
-        setClickable(true);
+        setOutlineProgress(this.r);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        fk9 fk9Var;
-        int action = motionEvent.getAction();
-        byte b = 0;
-        if (action == 0) {
-            fk9 fk9Var2 = this.e;
-            if (fk9Var2 != null) {
-                gk9[] gk9VarArr = (gk9[]) ((dr0) ((ui9) fk9Var2).b).d;
-                while (true) {
-                    if (b > this.f) {
-                        break;
-                    }
-                    gk9 gk9Var = gk9VarArr[b];
-                    tj9 tj9Var = gk9Var.a;
-                    tj9 tj9Var2 = gk9Var.b;
-                    tj9Var.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    tj9Var2.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    b++;
-                }
-                for (int i = r7 + 1; i < gk9VarArr.length; i++) {
-                    gk9 gk9Var2 = gk9VarArr[i];
-                    tj9 tj9Var3 = gk9Var2.a;
-                    tj9 tj9Var4 = gk9Var2.b;
-                    tj9Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    tj9Var4.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
-            }
-        } else if (action == 1) {
-            fk9 fk9Var3 = this.e;
-            if (fk9Var3 != null) {
-                gk9[] gk9VarArr2 = (gk9[]) ((dr0) ((ui9) fk9Var3).b).d;
-                for (int i2 = 0; i2 <= this.f; i2++) {
-                    gk9 gk9Var3 = gk9VarArr2[i2];
-                    tj9 tj9Var5 = gk9Var3.a;
-                    tj9 tj9Var6 = gk9Var3.b;
-                    tj9Var5.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    tj9Var6.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
-            }
-            if (this.d != null) {
-                int[] iArr = new int[2];
-                getLocationOnScreen(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                il8 il8Var = this.d;
-                float width = (getWidth() / 2.0f) + i3;
-                float height = (getHeight() / 2.0f) + i4;
-                int i5 = this.f + 1;
-                dr0 dr0Var = (dr0) il8Var.c;
-                Activity activity = (Activity) il8Var.b;
-                if (i5 >= 4) {
-                    tj9 tj9Var7 = new tj9(activity);
-                    int M = an.M(133.0f);
-                    tj9Var7.f(R.raw.rate, e38.Q1, e38.Q1, null);
-                    int[] iArr2 = new int[2];
-                    dr0Var.getLocationOnScreen(iArr2);
-                    int i6 = iArr2[0];
-                    int i7 = iArr2[1];
-                    dr0Var.addView(tj9Var7, tzg.c(133.0f, e38.Q1));
-                    float f = M / 2.0f;
-                    tj9Var7.setTranslationX((width - i6) - f);
-                    tj9Var7.setTranslationY((height - i7) - f);
-                    tj9Var7.setOnAnimationEndListener(new ek9(dr0Var, tj9Var7, b));
-                    tj9Var7.d();
-                }
-                iqe iqeVar = (iqe) dr0Var.e;
-                if (iqeVar != null) {
-                    iqeVar.b.P = i5;
-                }
-            }
-        } else if (action == 3 && (fk9Var = this.e) != null) {
-            for (gk9 gk9Var4 : (gk9[]) ((dr0) ((ui9) fk9Var).b).d) {
-                tj9 tj9Var8 = gk9Var4.a;
-                tj9 tj9Var9 = gk9Var4.b;
-                tj9Var8.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                tj9Var9.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-            }
+    public final void a(int i, TLRPC.ReactionCount reactionCount) {
+        int i2 = reactionCount.count;
+        this.w = i2;
+        this.h.setText(oo6.S(null, i2));
+        kl9 d = kl9.d(reactionCount.reaction);
+        this.x = d;
+        String str = d.f;
+        ImageView imageView = this.f;
+        vg0 vg0Var = this.e;
+        if (str == null) {
+            vg0Var.setAnimatedEmojiDrawable(new pn(0, i, this.x.g));
+            vg0Var.setVisibility(0);
+            imageView.setVisibility(8);
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        e4a e4aVar = this.c;
-        if (e4aVar != null) {
-            e4aVar.setState(getDrawableState());
+        ArrayList arrayList = c57.e0(i).h;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
+            if (tL_availableReaction.reaction.equals(this.x.f)) {
+                vg0Var.o(mz5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", aw3.f(tL_availableReaction.static_icon, fqd.U6, 1.0f, null), tL_availableReaction);
+                vg0Var.setVisibility(0);
+                imageView.setVisibility(8);
+                return;
+            }
         }
     }
 
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(fqd.nk));
+    }
+
     @Override // android.view.ViewGroup, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        e4a e4aVar = this.c;
-        if (e4aVar != null) {
-            e4aVar.jumpToCurrentState();
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, width, height);
+        float f = this.d;
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        super.dispatchDraw(canvas);
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        e4a e4aVar = this.c;
-        e4aVar.setBounds(0, 0, width, height);
-        e4aVar.draw(canvas);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        accessibilityNodeInfo.setClickable(true);
+        if (this.r > 0.5d) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+        kl9 kl9Var = this.x;
+        int i = this.w;
+        if (kl9Var != null) {
+            accessibilityNodeInfo.setText(oo6.G(i, "AccDescrNumberOfPeopleReactions", kl9Var));
+        } else {
+            accessibilityNodeInfo.setText(oo6.G(i, "ReactionsCount", new Object[0]));
+        }
     }
 
-    public void setAllStarsProvider(fk9 fk9Var) {
-        this.e = fk9Var;
+    public void setCounter(int i) {
+        this.w = i;
+        this.h.setText(oo6.S(null, i));
+        this.f.setVisibility(0);
+        this.e.setVisibility(8);
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    public void setOutlineProgress(float f) {
+        this.r = f;
+        int i = fqd.lk;
+        int v0 = fqd.v0(null, i, false);
+        int p = fr2.p(fqd.v0(null, i, false), 16);
+        int i2 = fqd.ok;
+        int f2 = fr2.f(f, fqd.v0(null, fqd.nk, false), fqd.v0(null, i2, false));
+        this.a.setColor(fr2.f(f, p, v0));
+        this.h.setTextColor(f2);
+        this.s.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.MULTIPLY));
+        float f3 = this.d;
+        View view = this.n;
+        if (f == 1.0f) {
+            int i3 = (int) f3;
+            int p2 = fr2.p(fqd.v0(null, i2, false), 76);
+            hrd.R(view, fqd.h0(i3, i3, i3, i3, 0, p2, p2), null, hrd.g(i2, 76), null);
+        } else if (f == 0.0f) {
+            int i4 = (int) f3;
+            int p3 = fr2.p(v0, 76);
+            hrd.R(view, fqd.h0(i4, i4, i4, i4, 0, p3, p3), null, hrd.g(i, 76), null);
+        }
+        invalidate();
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        TextView textView;
+        Drawable drawable;
+        Paint paint = this.a;
+        if (paint == null || (textView = this.h) == null || (drawable = this.s) == null) {
+            return;
+        }
+        try {
+            int v0 = fqd.v0(null, fqd.lk, false);
+            int p = fr2.p(v0, 16);
+            int f = fr2.f(this.r, fqd.v0(null, fqd.nk, false), fqd.v0(null, fqd.ok, false));
+            paint.setColor(fr2.f(this.r, p, v0));
+            if (textView.getCurrentTextColor() != f) {
+                textView.setTextColor(f);
+                drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
+            }
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 }

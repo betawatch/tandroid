@@ -1,33 +1,57 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class bn6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final m46 d = new m46(this, (byte) 12);
-    public final /* synthetic */ cn6 e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bn6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
 
-    public bn6(cn6 cn6Var) {
-        this.e = cn6Var;
+    public /* synthetic */ bn6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            an.h3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 3:
+                an.h3(new bn6(surface, surfaceTexture, (byte) 4));
+                break;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
         }
     }
 }

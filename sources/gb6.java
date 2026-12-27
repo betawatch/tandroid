@@ -1,46 +1,32 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gb6 extends rx1 {
-    public final /* synthetic */ rb6 je;
+public final class gb6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pb6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gb6(rb6 rb6Var) {
-        super(null);
-        this.je = rb6Var;
+    public /* synthetic */ gb6(pb6 pb6Var, byte b) {
+        this.a = b;
+        this.b = pb6Var;
     }
 
-    @Override // rx1, j22
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // rx1
-    public final boolean g8() {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        return an.X(this.je.getContext());
-    }
-
-    @Override // rx1, org.telegram.ui.ActionBar.e
-    public final krd getResourceProvider() {
-        return this.je.v1;
-    }
-
-    @Override // rx1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
-    }
-
-    @Override // rx1, j22
-    public final TLRPC.User j() {
-        return mfe.h(this.currentAccount).f();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pb6 pb6Var = this.b;
+        switch (b) {
+            case 0:
+                pb6Var.O1.setTranslationY(0.0f);
+                break;
+            default:
+                pb6Var.R1 = false;
+                pb6Var.O1.setTranslationY(0.0f);
+                pb6Var.e0();
+                break;
+        }
     }
 }

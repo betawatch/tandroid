@@ -1,209 +1,22 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hob implements Runnable {
-    public final /* synthetic */ iob a;
+public final class hob {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    public hob(iob iobVar) {
-        this.a = iobVar;
-    }
-
-    public final void a() {
-        iob iobVar = this.a;
-        if (iobVar.U) {
-            return;
-        }
-        iobVar.U = true;
-        iobVar.M.clear();
-        iobVar.N.clear();
-        iobVar.J.clear();
-        iobVar.I.clear();
-        iobVar.K.clear();
-        iobVar.L.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        int C1;
-        HashMap hashMap;
-        int C12;
-        int i3;
-        String str;
-        iob iobVar = this.a;
-        HashMap hashMap2 = iobVar.K;
-        HashMap hashMap3 = iobVar.L;
-        HashMap hashMap4 = iobVar.M;
-        ArrayList arrayList = iobVar.J;
-        bae baeVar = iobVar.e;
-        int i4 = iobVar.c;
-        if (TextUtils.isEmpty(iobVar.V)) {
-            return;
-        }
-        ao2 progressDrawable = baeVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        iobVar.U = false;
-        int i5 = iobVar.T + 1;
-        iobVar.T = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = q57.e0(i4).h0;
-        if (iobVar.V.length() <= 14) {
-            String str2 = iobVar.V;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
-                    }
-                } else {
-                    i3 = length;
-                }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
-                }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, iobVar.V);
-                iobVar.N.add(arrayList2);
-            }
-        } else {
-            i = i4;
-            i2 = 1;
-        }
-        if (hashMap5 != null && !hashMap5.isEmpty() && iobVar.V.length() > i2) {
-            String[] H0 = an.H0();
-            if (!Arrays.equals(baeVar.a.b(), H0)) {
-                q57.e0(i).P(H0, false);
-            }
-            baeVar.a.i(H0);
-            q57.e0(i).X(baeVar.a.b(), iobVar.V, false, new wg(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList u0 = q57.e0(i).u0(0);
-        int size2 = u0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i11);
-            int C13 = an.C1(tL_messages_stickerSet.set.title, iobVar.V);
-            if (C13 >= 0) {
-                if (C13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(C13 - 1) != ' ') {
-                    }
-                } else {
-                    hashMap = hashMap4;
-                }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(C13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (C12 = an.C1(str3, iobVar.V)) >= 0 && (C12 == 0 || tL_messages_stickerSet.set.short_name.charAt(C12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
-            }
-            i11++;
-            hashMap4 = hashMap;
-        }
-        HashMap hashMap6 = hashMap4;
-        ArrayList u02 = q57.e0(i).u0(3);
-        int size3 = u02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) u02.get(i12);
-            int C14 = an.C1(tL_messages_stickerSet2.set.title, iobVar.V);
-            if (C14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (C1 = an.C1(str4, iobVar.V)) >= 0 && (C1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(C1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (C14 == 0 || tL_messages_stickerSet2.set.title.charAt(C14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(C14));
-            }
-        }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            baeVar.b(true);
-        }
-        tad tadVar = new tad();
-        tadVar.q = iobVar.V;
-        iobVar.R = ConnectionsManager.getInstance(i).sendRequest(tadVar, new x3b(this, tadVar, (byte) 12));
-        if (p24.h(iobVar.V)) {
-            k8d k8dVar = new k8d();
-            k8dVar.emoticon = iobVar.V;
-            k8dVar.hash = 0L;
-            iobVar.S = ConnectionsManager.getInstance(i).sendRequest(k8dVar, new rw0((Object) this, (Object) k8dVar, (Object) arrayList2, (Object) longSparseArray, (byte) 26));
-        }
-        iobVar.f();
+    public static hob a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        hob hobVar = new hob();
+        hobVar.a = tL_storyAlbum.album_id;
+        hobVar.b = tL_storyAlbum.title;
+        hobVar.c = tL_storyAlbum.icon_photo;
+        hobVar.d = tL_storyAlbum.icon_video;
+        return hobVar;
     }
 }

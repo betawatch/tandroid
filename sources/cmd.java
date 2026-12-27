@@ -1,31 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class cmd extends gmd {
-    public int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class cmd {
+    public final hg4[] a;
+    public final boolean b;
+    public final char c;
 
-    @Override // gmd
-    public final int a(pmd pmdVar, imd imdVar, bmd bmdVar, int i, boolean z) {
-        return Math.max(0, this.a - bmdVar.a(imdVar, i));
+    /* JADX WARN: Multi-variable type inference failed */
+    public cmd(hg4[] hg4VarArr, boolean z, int i) {
+        this.a = hg4VarArr;
+        boolean z2 = false;
+        if (hg4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
 
-    @Override // gmd
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public static bmd b() {
+        bmd bmdVar = new bmd();
+        bmdVar.b = true;
+        bmdVar.d = (char) 0;
+        return bmdVar;
     }
 
-    @Override // gmd
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
-    }
-
-    @Override // gmd
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
-    }
+    public abstract void c(rb5 rb5Var, TaskCompletionSource taskCompletionSource);
 }

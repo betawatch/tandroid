@@ -1,31 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ml9 extends na {
-    public final jm9 c;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public ml9(int i, jm9 jm9Var) {
-        super(i, false);
-        this.c = jm9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ml9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e c;
+
+    public /* synthetic */ ml9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(fkb.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
+                break;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                break;
         }
-        if (obj != null && ml9.class == obj.getClass()) {
-            ml9 ml9Var = (ml9) obj;
-            int i = this.a;
-            int i2 = ml9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                jm9 jm9Var = this.c;
-                return jm9Var != null && jm9Var.equals(ml9Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+    }
+
+    public /* synthetic */ ml9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

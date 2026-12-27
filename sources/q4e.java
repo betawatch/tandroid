@@ -1,128 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class q4e {
-    public final Context a;
-    public final lt7 b;
-    public final sh8 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final o4e g;
-    public final pu d = new pu(0);
-    public boolean f = false;
+public class q4e {
+    public boolean A;
+    public up9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public up9 m;
+    public up9 n;
+    public up9 o;
+    public int p;
+    public up9 q;
+    public up9 r;
+    public int s;
+    public int t;
+    public int u;
+    public up9 v;
+    public p4e w;
+    public boolean x;
+    public up9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
 
-    public q4e(lt7 lt7Var, o4e o4eVar, sh8 sh8Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = lt7Var;
-        this.g = o4eVar;
-        this.c = sh8Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public q4e() {
+        uv4 uv4Var = r06.b;
+        up9 up9Var = up9.e;
+        this.m = up9Var;
+        this.n = up9Var;
+        this.o = up9Var;
+        this.p = 0;
+        this.q = up9Var;
+        this.r = up9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = up9Var;
+        this.w = p4e.d;
+        this.x = false;
+        this.y = up9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = up9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    public static boolean a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
+    public static up9 e(String[] strArr) {
+        p06 p = r06.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(ufe.Y(str));
         }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+        return p.g();
     }
 
-    public final void b(c2e c2eVar) {
-        synchronized (this.d) {
-            String str = c2eVar.c;
-            if (this.d.containsKey(str)) {
-                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-                if (taskCompletionSource != null) {
-                    taskCompletionSource.setResult(null);
-                }
-                if (arrayDeque.isEmpty()) {
-                    this.d.remove(str);
-                }
-            }
-        }
+    public void a(o4e o4eVar) {
+        this.H.put(o4eVar.a, o4eVar);
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
+    public r4e b() {
+        return new r4e(this);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d() {
-        c2e a;
-        while (true) {
-            synchronized (this) {
-                a = this.g.a();
-                if (a == null) {
-                    break;
-                }
-            }
-            sh8 sh8Var = this.c;
-            try {
-                String str = a.b;
-                String str2 = a.a;
-                int hashCode = str.hashCode();
-                if (hashCode != 83) {
-                    if (hashCode == 85 && str.equals("U")) {
-                        gr4 gr4Var = (gr4) ((hr4) sh8Var.b);
-                        String str3 = ((rc0) sh8.r(gr4Var.f())).a;
-                        ((FirebaseMessaging) sh8Var.d).a();
-                        sh8Var.V(str2, str3, (String) sh8.r(gr4Var.e()), "unsubscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
-                    }
-                } else {
-                    if (str.equals("S")) {
-                        gr4 gr4Var2 = (gr4) ((hr4) sh8Var.b);
-                        String str4 = ((rc0) sh8.r(gr4Var2.f())).a;
-                        ((FirebaseMessaging) sh8Var.d).a();
-                        sh8Var.V(str2, str4, (String) sh8.r(gr4Var2.e()), "subscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                    }
-                }
-                this.g.c(a);
-                b(a);
-            } catch (IOException e) {
-                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
-                    if (e.getMessage() != null) {
-                        throw e;
-                    }
-                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
-                    return false;
-                }
-                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
-                return false;
-            }
-        }
-        if (a()) {
-            Log.d("FirebaseMessaging", "topic sync succeeded");
-        }
-        return true;
+    public q4e c() {
+        this.H.clear();
+        return this;
     }
 
-    public final void e(long j) {
-        this.e.schedule(new s4e(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    public final void d(r4e r4eVar) {
+        this.a = r4eVar.a;
+        this.b = r4eVar.b;
+        this.c = r4eVar.c;
+        this.d = r4eVar.d;
+        this.e = r4eVar.e;
+        this.f = r4eVar.f;
+        this.g = r4eVar.g;
+        this.h = r4eVar.h;
+        this.i = r4eVar.i;
+        this.j = r4eVar.j;
+        this.k = r4eVar.k;
+        this.l = r4eVar.l;
+        this.n = r4eVar.n;
+        this.m = r4eVar.m;
+        this.o = r4eVar.o;
+        this.p = r4eVar.p;
+        this.q = r4eVar.q;
+        this.s = r4eVar.s;
+        this.r = r4eVar.r;
+        this.t = r4eVar.t;
+        this.u = r4eVar.u;
+        this.v = r4eVar.v;
+        this.w = r4eVar.w;
+        this.x = r4eVar.x;
+        this.y = r4eVar.y;
+        this.z = r4eVar.A;
+        this.A = r4eVar.B;
+        this.B = r4eVar.z;
+        this.C = r4eVar.C;
+        this.D = r4eVar.D;
+        this.E = r4eVar.E;
+        this.F = r4eVar.F;
+        this.G = r4eVar.G;
+        this.I = new HashSet(r4eVar.I);
+        this.H = new HashMap(r4eVar.H);
     }
 }

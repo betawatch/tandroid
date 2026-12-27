@@ -1,63 +1,146 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class g04 extends ShapeDrawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class g04 extends ActionMode.Callback2 {
+    public final /* synthetic */ byte a;
+    public final ActionMode.Callback b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public g04(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        ActionMode.Callback callback = this.b;
         switch (b) {
             case 0:
-                super.draw(canvas);
-                editTextBoldCursor.K0 = true;
-                break;
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((k04) this.c).onActionItemClicked(actionMode, menuItem);
             default:
-                if (!editTextBoldCursor.h1) {
-                    super.draw(canvas);
+                ((k04) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((k04) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((k04) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
+                break;
+            case 1:
+                ((k04) obj).onDestroyActionMode(actionMode);
+                break;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback2
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
                     break;
                 } else {
-                    editTextBoldCursor.K0 = true;
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
                     break;
                 }
-        }
-    }
-
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
             case 1:
-                return an.M(this.b.m0 + 20);
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
+                }
             default:
-                return super.getIntrinsicHeight();
+                tod todVar = (tod) this.c;
+                if (todVar.w()) {
+                    todVar.N();
+                    int[] k = todVar.k();
+                    int i2 = 1;
+                    if (todVar.W != null) {
+                        int i3 = -todVar.l();
+                        int[] A = todVar.A(todVar.u);
+                        i = A[0] + todVar.a;
+                        int M = ((i3 / 2) + ((A[1] + todVar.b) + k[1])) - an.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = todVar.F.getWidth();
+                    todVar.M();
+                    if (todVar.W != null) {
+                        width = todVar.A(todVar.v)[0] + todVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
             case 1:
-                return an.M(this.b.I0);
+                return ((ActionMode.Callback) ((k04) this.c).b).onPrepareActionMode(actionMode, menu);
             default:
-                return super.getIntrinsicWidth();
+                ((k04) callback).onPrepareActionMode(actionMode, menu);
+                return true;
         }
     }
 
-    public g04(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    public /* synthetic */ g04(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

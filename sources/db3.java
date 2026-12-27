@@ -1,135 +1,43 @@
 // default package
 
-import java.util.List;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class db3 extends awd {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final wa3 l;
-    public final l67 m;
-    public final f67 n;
+public final class db3 implements xd8 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    public db3(long j, long j2, long j3, int i, long j4, long j5, long j6, wa3 wa3Var, l67 l67Var, f67 f67Var) {
-        i4h.q(wa3Var.d == (f67Var != null));
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = wa3Var;
-        this.m = l67Var;
-        this.n = f67Var;
-    }
-
-    @Override // awd
-    public final int b(Object obj) {
-        int intValue;
-        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
-            return intValue;
+    @Override // xd8
+    public final Object X0(Uri uri, hc3 hc3Var) {
+        String readLine = new BufferedReader(new InputStreamReader(hc3Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (!matcher.matches()) {
+                throw wd8.b("Couldn't parse timestamp: " + readLine, null);
+            }
+            String group = matcher.group(1);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+            long time = simpleDateFormat.parse(group).getTime();
+            if (!"Z".equals(matcher.group(2))) {
+                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
+                long parseLong = Long.parseLong(matcher.group(5));
+                String group2 = matcher.group(7);
+                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
+            }
+            return Long.valueOf(time);
+        } catch (ParseException e) {
+            throw wd8.b(null, e);
         }
-        return -1;
-    }
-
-    @Override // awd
-    public final xvd f(int i, xvd xvdVar, boolean z) {
-        String str;
-        Integer num;
-        i4h.j(i, h());
-        wa3 wa3Var = this.l;
-        if (z) {
-            str = wa3Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
-        }
-        long d = wa3Var.d(i);
-        long X = ghe.X(wa3Var.b(i).b - wa3Var.b(0).b) - this.i;
-        ha haVar = ha.c;
-        xvdVar.h(str, num, 0, d, X, false);
-        return xvdVar;
-    }
-
-    @Override // awd
-    public final int h() {
-        return this.l.l.size();
-    }
-
-    @Override // awd
-    public final Object l(int i) {
-        i4h.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override // awd
-    public final zvd m(int i, zvd zvdVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        long j3;
-        gb3 b;
-        i4h.j(i, 1);
-        wa3 wa3Var = this.l;
-        boolean z3 = wa3Var.d;
-        long j4 = this.k;
-        if (z3 && wa3Var.e != -9223372036854775807L && wa3Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    zvdVar.b(zvd.p, this.m, wa3Var, this.e, this.f, this.g, true, (wa3Var.d || wa3Var.e == j2 || wa3Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return zvdVar;
-                }
-            }
-            long j6 = this.i + j4;
-            long d = wa3Var.d(0);
-            int i2 = 0;
-            while (i2 < wa3Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = wa3Var.d(i2);
-            }
-            mn8 b2 = wa3Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size) {
-                    j3 = j5;
-                    i3 = -1;
-                    break;
-                }
-                j3 = j5;
-                if (((ia) list.get(i3)).b == 2) {
-                    break;
-                }
-                i3++;
-                j5 = j3;
-            }
-            if (i3 != -1 && (b = ((gt9) ((ia) b2.c.get(i3)).c.get(0)).b()) != null && b.Z1(d) != j3) {
-                j4 = (b.f(b.C0(j6, d)) + j4) - j6;
-            }
-        } else {
-            z = true;
-            j2 = -9223372036854775807L;
-        }
-        z2 = false;
-        zvdVar.b(zvd.p, this.m, wa3Var, this.e, this.f, this.g, true, (wa3Var.d || wa3Var.e == j2 || wa3Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-        return zvdVar;
     }
 }

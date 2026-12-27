@@ -1,104 +1,102 @@
 // default package
 
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.URLConnection;
-import java.util.Map;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONObject;
+import android.content.Context;
+import android.opengl.GLES20;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lr9 extends b0c implements k15 {
-    public byte a;
-    public final /* synthetic */ mr9 b;
-    public final /* synthetic */ Map c;
-    public final /* synthetic */ hl1 d;
-    public final /* synthetic */ sc3 e;
+public final class lr9 extends xi0 {
+    public final yg0 h;
+    public final iud[] i;
+    public int j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lr9(mr9 mr9Var, Map map, hl1 hl1Var, sc3 sc3Var, p13 p13Var) {
-        super(2, p13Var);
-        this.b = mr9Var;
-        this.c = map;
-        this.d = hl1Var;
-        this.e = sc3Var;
-    }
-
-    @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        return new lr9(this.b, this.c, this.d, this.e, p13Var);
-    }
-
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        return ((lr9) create((k23) obj, (p13) obj2)).invokeSuspend(rde.a);
-    }
-
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        sc3 sc3Var = this.e;
-        l23 l23Var = l23.a;
+    public lr9(Context context, boolean z) {
+        super(2, z);
         try {
-        } catch (Exception e) {
-            String message = e.getMessage();
-            if (message == null) {
-                message = e.toString();
-            }
-            this.a = (byte) 3;
-            sc3Var.invoke(message, this);
-            if (rdeVar == l23Var) {
+            yg0 yg0Var = new yg0(context, R.raw.vertex_shader_transformation_es2, R.raw.fragment_shader_transformation_es2);
+            this.h = yg0Var;
+            float[] g = qkf.g();
+            yg0Var.h("uTexTransformationMatrix", g);
+            yg0Var.h("uTransformationMatrix", g);
+            yg0Var.h("uRgbMatrix", g);
+            yg0Var.f("aFramePosition", qkf.r());
+            this.i = new iud[2];
+        } catch (IOException | p95 e) {
+            throw lie.a(e, -9223372036854775807L);
+        }
+    }
+
+    @Override // xi0, m95
+    public final void c(g95 g95Var, n95 n95Var, long j) {
+        v2h.q(this.j < 2);
+        super.c(g95Var, n95Var, j);
+        int i = this.j;
+        this.j = i + 1;
+        ArrayDeque arrayDeque = this.a.b;
+        n95 n95Var2 = arrayDeque.isEmpty() ? null : (n95) arrayDeque.getLast();
+        n95Var2.getClass();
+        this.i[i] = new iud(n95Var2, j);
+    }
+
+    @Override // xi0, m95
+    public final void flush() {
+        this.j = 0;
+        super.flush();
+    }
+
+    @Override // xi0
+    public final void h(int i, long j) {
+        yg0 yg0Var = this.h;
+        try {
+            GLES20.glUseProgram(yg0Var.a);
+            qkf.d();
+            yg0Var.j(i, 0, "uTexSampler");
+            yg0Var.b();
+            GLES20.glDrawArrays(5, 0, 4);
+        } catch (p95 e) {
+            throw lie.a(e, -9223372036854775807L);
+        }
+    }
+
+    public final void j(long j) {
+        int i = this.j;
+        if (i >= 2) {
+            iud[] iudVarArr = this.i;
+            iud iudVar = iudVarArr[1];
+            if (j >= iudVar.b) {
+                iud iudVar2 = iudVarArr[0];
+                iudVarArr[0] = iudVar;
+                this.j = i - 1;
+                super.d(iudVar2.a);
             }
         }
-        if (b == 0) {
-            q5h.b(obj);
-            URLConnection openConnection = this.b.a().openConnection();
-            openConnection.getClass();
-            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
-            httpsURLConnection.setRequestMethod("GET");
-            httpsURLConnection.setRequestProperty("Accept", "application/json");
-            for (Map.Entry entry : this.c.entrySet()) {
-                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-            }
-            int responseCode = httpsURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                InputStream inputStream = httpsURLConnection.getInputStream();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                }
-                bufferedReader.close();
-                inputStream.close();
-                JSONObject jSONObject = new JSONObject(sb.toString());
-                hl1 hl1Var = this.d;
-                this.a = (byte) 1;
-                if (hl1Var.invoke(jSONObject, this) == l23Var) {
-                    return l23Var;
-                }
-            } else {
-                this.a = (byte) 2;
-                sc3Var.invoke("Bad response code: " + responseCode, this);
-                if (rdeVar == l23Var) {
-                    return l23Var;
-                }
-            }
-        } else if (b == 1 || b == 2) {
-            q5h.b(obj);
-        } else {
-            if (b != 3) {
-                dld.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            q5h.b(obj);
+    }
+
+    public final void k() {
+        for (int i = 0; i < this.j; i++) {
+            super.d(this.i[i].a);
         }
-        return rdeVar;
+        this.j = 0;
+    }
+
+    @Override // m95
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.h.c();
+            } catch (p95 e) {
+                throw new lie(e);
+            }
+        } catch (p95 e2) {
+            throw new lie(e2);
+        }
+    }
+
+    @Override // xi0, m95
+    public final void d(n95 n95Var) {
     }
 }

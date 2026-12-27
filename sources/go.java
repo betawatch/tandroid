@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class go {
     public View a;
@@ -23,7 +23,7 @@ public final class go {
     public go(float f, View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var = d93.f;
+        c93 c93Var = c93.f;
         this.a = view;
         this.d = f;
         this.c = f;
@@ -39,7 +39,7 @@ public final class go {
 
     public final float b() {
         if (this.i) {
-            return x0h.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            return lzg.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
         return 0.0f;
     }
@@ -47,7 +47,7 @@ public final class go {
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = x0h.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            float a = lzg.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;
@@ -102,21 +102,21 @@ public final class go {
     }
 
     /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public go(long j, long j2, d93 d93Var) {
+    public go(long j, long j2, c93 c93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.a = null;
         this.f = (int) j;
         this.g = j2;
-        this.h = d93Var;
+        this.h = c93Var;
         this.e = true;
     }
 
     public go(View view) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = d93.f;
+        this.h = c93.f;
         this.a = view;
         this.e = true;
     }
@@ -124,7 +124,7 @@ public final class go {
     public go(long j, View view, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var = d93.f;
+        c93 c93Var = c93.f;
         this.a = view;
         this.g = j;
         this.h = interpolator;
@@ -135,7 +135,7 @@ public final class go {
     public go(View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var = d93.f;
+        c93 c93Var = c93.f;
         this.a = view;
         this.f = (int) j;
         this.g = j2;
@@ -146,36 +146,36 @@ public final class go {
     public go(Runnable runnable) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = d93.f;
+        this.h = c93.f;
         this.b = runnable;
         this.e = true;
     }
 
-    public go(Runnable runnable, long j, d93 d93Var) {
+    public go(Runnable runnable, long j, c93 c93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.b = runnable;
         this.g = j;
-        this.h = d93Var;
+        this.h = c93Var;
         this.e = true;
     }
 
-    public go(Runnable runnable, long j, d93 d93Var, int i) {
+    public go(Runnable runnable, long j, c93 c93Var, int i) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.b = runnable;
         this.f = (short) 0;
         this.g = j;
-        this.h = d93Var;
+        this.h = c93Var;
         this.e = true;
     }
 
     public go(long j, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var = d93.f;
+        c93 c93Var = c93.f;
         this.a = null;
         this.g = j;
         this.h = interpolator;
@@ -183,16 +183,16 @@ public final class go {
     }
 
     /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public go(float f, Runnable runnable, long j, long j2, d93 d93Var) {
+    public go(float f, Runnable runnable, long j, long j2, c93 c93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.b = runnable;
         this.d = f;
         this.c = f;
         this.f = (int) j;
         this.g = j2;
-        this.h = d93Var;
+        this.h = c93Var;
         this.e = false;
     }
 }

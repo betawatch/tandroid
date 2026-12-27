@@ -1,215 +1,304 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import android.view.Surface;
+import java.io.Closeable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public class aqb {
-    public int A;
-    public boolean D;
-    public final boolean E;
-    public float G;
-    public p71 H;
-    public krd J;
-    public float K;
-    public boolean L;
-    public float M;
-    public boolean N;
-    public float O;
-    public float P;
-    public lpb Q;
-    public View R;
-    public int c;
-    public TL_stories.StoryItem d;
-    public boolean l;
-    public boolean m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public int q;
-    public boolean r;
-    public long s;
-    public float t;
-    public boolean v;
-    public boolean w;
-    public long x;
-    public int y;
-    public int z;
-    public boolean a = true;
-    public boolean b = true;
-    public float e = 1.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public float i = 0.0f;
-    public float j = 0.0f;
-    public boolean k = true;
-    public float u = 1.0f;
-    public float B = 1.0f;
-    public boolean C = false;
-    public final RectF F = new RectF();
-    public boolean I = false;
+public final class aqb implements us3 {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public float[] K;
+    public int L;
+    public int M;
+    public final MediaExtractor a;
+    public final MediaCodec b;
+    public final Closeable c;
+    public final kqb d;
+    public final AtomicBoolean e;
+    public final long f;
+    public final long h;
+    public final MediaCodec.BufferInfo n;
+    public int r;
+    public int s;
+    public long w;
+    public final long x;
+    public double y;
 
-    public aqb(krd krdVar, boolean z) {
-        this.E = z;
-        this.J = krdVar;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00d1 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public aqb(iqb iqbVar, long j, long j2, kqb kqbVar, AtomicBoolean atomicBoolean) {
+        Closeable closeable;
+        MediaFormat mediaFormat;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.a = mediaExtractor;
+        this.n = new MediaCodec.BufferInfo();
+        this.w = -1L;
+        this.K = new float[0];
+        this.d = kqbVar;
+        this.e = atomicBoolean;
+        long max = Math.max(0L, j);
+        this.x = max;
+        this.f = max * 1000;
+        this.h = j2 > j ? j2 * 1000 : Long.MAX_VALUE;
+        MediaCodec mediaCodec = null;
+        try {
+            closeable = iqbVar.o(mediaExtractor);
+            if (kqbVar != null && closeable != null) {
+                try {
+                    kqbVar.a.add(closeable);
+                    if (kqbVar.i) {
+                        ((jqb) closeable).close();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (mediaCodec != null) {
+                        try {
+                            mediaCodec.stop();
+                            mediaCodec.release();
+                        } catch (Throwable unused) {
+                        }
+                    }
+                    this.a.release();
+                    if (closeable != null) {
+                        throw th;
+                    }
+                    if (kqbVar != null) {
+                        kqbVar.a.remove(closeable);
+                    }
+                    try {
+                        ((jqb) closeable).close();
+                        throw th;
+                    } catch (Throwable unused2) {
+                        throw th;
+                    }
+                }
+            }
+            int i = 0;
+            while (true) {
+                if (i >= this.a.getTrackCount()) {
+                    mediaFormat = null;
+                    break;
+                }
+                mediaFormat = this.a.getTrackFormat(i);
+                String string = mediaFormat.getString("mime");
+                if (string != null && string.startsWith("audio/")) {
+                    this.a.selectTrack(i);
+                    break;
+                }
+                i++;
+            }
+            if (mediaFormat != null) {
+                long j3 = this.f;
+                if (j3 > 0) {
+                    this.a.seekTo(j3, 0);
+                }
+                MediaCodec createDecoderByType = MediaCodec.createDecoderByType(mediaFormat.getString("mime"));
+                try {
+                    createDecoderByType.configure(mediaFormat, (Surface) null, (MediaCrypto) null, 0);
+                    createDecoderByType.start();
+                    this.r = mediaFormat.containsKey("sample-rate") ? mediaFormat.getInteger("sample-rate") : 48000;
+                    this.s = mediaFormat.containsKey("channel-count") ? mediaFormat.getInteger("channel-count") : 1;
+                    mediaCodec = createDecoderByType;
+                } catch (Throwable th2) {
+                    th = th2;
+                    mediaCodec = createDecoderByType;
+                    if (mediaCodec != null) {
+                    }
+                    this.a.release();
+                    if (closeable != null) {
+                    }
+                }
+            }
+            this.c = closeable;
+            this.b = mediaCodec;
+            if (mediaCodec == null) {
+                this.I = true;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            closeable = null;
+        }
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        TLRPC.TL_recentStory tL_recentStory;
-        TLRPC.TL_recentStory tL_recentStory2;
-        TLRPC.User user;
-        TLRPC.TL_recentStory tL_recentStory3;
-        boolean z;
-        TLRPC.TL_recentStory tL_recentStory4;
-        this.R = view;
-        npb S1 = kq7.w1(mfe.w0).S1();
-        boolean z2 = false;
-        if (motionEvent.getAction() == 0) {
-            if (this.F.contains(motionEvent.getX(), motionEvent.getY())) {
-                long j = this.x;
-                int i = mfe.w0;
-                TLRPC.Chat chat = null;
-                if (j > 0) {
-                    user = kq7.w1(i).b2(Long.valueOf(this.x));
+    @Override // us3
+    public final int c(int i, int i2, float[] fArr) {
+        MediaCodec mediaCodec;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        double d;
+        double d2;
+        int dequeueInputBuffer;
+        int i7 = 0;
+        if (this.J || (mediaCodec = this.b) == null || i2 <= 0) {
+            return 0;
+        }
+        int i8 = this.L;
+        int i9 = this.M;
+        if (i8 < i9) {
+            i3 = Math.min(i2, i9 - i8);
+            System.arraycopy(this.K, this.L, fArr, i, i3);
+            int i10 = this.L + i3;
+            this.L = i10;
+            if (i10 >= this.M) {
+                this.M = 0;
+                this.L = 0;
+            }
+        } else {
+            i3 = 0;
+        }
+        while (i3 < i2 && !this.I) {
+            AtomicBoolean atomicBoolean = this.e;
+            if (atomicBoolean != null && atomicBoolean.get()) {
+                break;
+            }
+            boolean z = true;
+            if (this.H || (dequeueInputBuffer = mediaCodec.dequeueInputBuffer(5000L)) < 0) {
+                i4 = i3;
+            } else {
+                ByteBuffer inputBuffer = mediaCodec.getInputBuffer(dequeueInputBuffer);
+                MediaExtractor mediaExtractor = this.a;
+                int readSampleData = mediaExtractor.readSampleData(inputBuffer, i7);
+                if (readSampleData >= 0) {
+                    i4 = i3;
+                    long j = this.h;
+                    if (j == Long.MAX_VALUE || mediaExtractor.getSampleTime() <= j) {
+                        this.b.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, mediaExtractor.getSampleTime(), 0);
+                        mediaExtractor.advance();
+                    }
                 } else {
-                    chat = kq7.w1(i).O0(Long.valueOf(-this.x));
-                    user = null;
+                    i4 = i3;
                 }
-                if (c(chat, user)) {
-                    z = true;
-                } else if (this.r) {
-                    z = !S1.h.isEmpty();
-                } else {
-                    long j2 = this.x;
-                    int i2 = mfe.w0;
-                    if (j2 <= 0 ? kq7.w1(i2).S1().J(this.x) || (chat != null && !chat.stories_unavailable && (tL_recentStory3 = chat.stories_max_id) != null && tL_recentStory3.max_id > 0) : kq7.w1(i2).S1().J(this.x) || (user != null && !user.stories_unavailable && (tL_recentStory4 = user.stories_max_id) != null && tL_recentStory4.max_id > 0)) {
-                        z2 = true;
-                    }
-                    z = z2;
+                this.b.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
+                this.H = true;
+            }
+            MediaCodec.BufferInfo bufferInfo = this.n;
+            int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 5000L);
+            if (dequeueOutputBuffer == -2) {
+                MediaFormat outputFormat = mediaCodec.getOutputFormat();
+                if (outputFormat.containsKey("sample-rate")) {
+                    this.r = outputFormat.getInteger("sample-rate");
                 }
-                if (this.x != mfe.h(mfe.w0).n && z) {
-                    p71 p71Var = this.H;
-                    if (p71Var == null) {
-                        this.H = new p71(view, 1.5f, 5.0f);
-                    } else {
-                        p71Var.a = view;
-                    }
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    this.H.c(true);
-                    this.N = true;
-                    this.O = motionEvent.getX();
-                    this.P = motionEvent.getY();
-                    if (this.I) {
-                        lpb lpbVar = this.Q;
-                        if (lpbVar != null) {
-                            an.r(lpbVar);
+                if (outputFormat.containsKey("channel-count")) {
+                    this.s = outputFormat.getInteger("channel-count");
+                }
+            } else if (dequeueOutputBuffer >= 0) {
+                if ((bufferInfo.flags & 4) != 0) {
+                    this.I = true;
+                }
+                if (bufferInfo.size > 0) {
+                    long j2 = bufferInfo.presentationTimeUs;
+                    if (100000 + j2 >= this.f) {
+                        if (this.w < 0) {
+                            this.w = j2;
                         }
-                        lpb lpbVar2 = new lpb(this, view, (byte) 9);
-                        this.Q = lpbVar2;
-                        an.i3(lpbVar2, ViewConfiguration.getLongPressTimeout());
+                        ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(dequeueOutputBuffer);
+                        outputBuffer.position(bufferInfo.offset);
+                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                        ShortBuffer asShortBuffer = outputBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer();
+                        int max = Math.max(1, this.s);
+                        int remaining = asShortBuffer.remaining() / max;
+                        double d3 = this.r / 16000.0d;
+                        i5 = i4;
+                        while (true) {
+                            d = this.y;
+                            boolean z2 = z;
+                            double d4 = d3;
+                            d2 = remaining;
+                            if (d >= d2) {
+                                break;
+                            }
+                            int i11 = (int) d;
+                            int max2 = Math.max(i11 + 1, Math.min(remaining, (int) (d + d4)));
+                            int i12 = 0;
+                            for (int i13 = i11; i13 < max2; i13++) {
+                                for (int i14 = 0; i14 < max; i14++) {
+                                    i12 += asShortBuffer.get((i13 * max) + i14);
+                                }
+                            }
+                            float f = (i12 / ((max2 - i11) * max)) / 32768.0f;
+                            if (i5 < i2) {
+                                fArr[i + i5] = f;
+                                i5++;
+                            } else {
+                                int i15 = this.M;
+                                float[] fArr2 = this.K;
+                                if (i15 == fArr2.length) {
+                                    fArr2 = Arrays.copyOf(fArr2, Math.max(2048, fArr2.length << 1));
+                                    this.K = fArr2;
+                                }
+                                int i16 = this.M;
+                                this.M = i16 + 1;
+                                fArr2[i16] = f;
+                            }
+                            this.y += d4;
+                            z = z2;
+                            d3 = d4;
+                        }
+                        this.y = d - d2;
+                        i6 = 0;
+                        mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
+                        i3 = i5;
+                        i7 = i6;
                     }
                 }
-                return this.N;
+                i5 = i4;
+                i6 = 0;
+                mediaCodec.releaseOutputBuffer(dequeueOutputBuffer, false);
+                i3 = i5;
+                i7 = i6;
             }
+            i6 = 0;
+            i3 = i4;
+            i7 = i6;
         }
-        if (motionEvent.getAction() == 2 && this.N) {
-            if (Math.abs(this.O - motionEvent.getX()) > an.e || Math.abs(this.P - motionEvent.getY()) > an.e) {
-                p71 p71Var2 = this.H;
-                if (p71Var2 != null) {
-                    p71Var2.a = view;
-                    p71Var2.c(false);
-                }
-                lpb lpbVar3 = this.Q;
-                if (lpbVar3 != null) {
-                    an.r(lpbVar3);
-                }
-                view.getParent().requestDisallowInterceptTouchEvent(false);
-                this.N = false;
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            p71 p71Var3 = this.H;
-            if (p71Var3 != null) {
-                p71Var3.a = view;
-                p71Var3.c(false);
-            }
-            if (this.N && motionEvent.getAction() == 1 && !d(this.x)) {
-                kq7 w1 = kq7.w1(mfe.w0);
-                npb S12 = w1.S1();
-                if (this.r) {
-                    f(0L);
-                } else if (this.x != mfe.h(mfe.w0).e()) {
-                    boolean J = S12.J(this.x);
-                    long j3 = this.x;
-                    if (J) {
-                        f(j3);
-                    } else if (j3 > 0) {
-                        TLRPC.User b2 = w1.b2(Long.valueOf(j3));
-                        if (b2 != null && !b2.stories_unavailable && (tL_recentStory2 = b2.stories_max_id) != null && tL_recentStory2.max_id > 0) {
-                            new cqb().a(this.x, view, this);
-                        }
-                    } else {
-                        TLRPC.Chat O0 = w1.O0(Long.valueOf(-j3));
-                        if (O0 != null && !O0.stories_unavailable && (tL_recentStory = O0.stories_max_id) != null && tL_recentStory.max_id > 0) {
-                            new cqb().a(this.x, view, this);
-                        }
-                    }
-                }
-            }
-            ViewParent parent = view.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
-            }
-            this.N = false;
-            lpb lpbVar4 = this.Q;
-            if (lpbVar4 != null) {
-                an.r(lpbVar4);
-            }
-        }
-        return this.N;
+        return i3;
     }
 
-    public final float b() {
-        p71 p71Var = this.H;
-        if (p71Var == null) {
-            return 1.0f;
-        }
-        return p71Var.a(0.08f);
-    }
-
-    public boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        return false;
-    }
-
-    public boolean d(long j) {
-        return false;
-    }
-
-    public void f(long j) {
-        e R = LaunchActivity.R();
-        if (R == null || this.R == null) {
+    @Override // java.lang.AutoCloseable
+    public final synchronized void close() {
+        if (this.J) {
             return;
         }
-        R.getOrCreateStoryViewer().getClass();
-        ViewParent parent = this.R.getParent();
-        R.getOrCreateStoryViewer().H(R.getContext(), j, parent instanceof RecyclerView ? vpb.a((oo9) parent) : null);
-    }
-
-    public final void g() {
-        this.H = null;
-        this.N = false;
-    }
-
-    public void e() {
+        this.J = true;
+        try {
+            MediaCodec mediaCodec = this.b;
+            if (mediaCodec != null) {
+                mediaCodec.stop();
+                this.b.release();
+            }
+        } catch (Throwable unused) {
+        }
+        try {
+            this.a.release();
+        } catch (Throwable unused2) {
+        }
+        Closeable closeable = this.c;
+        if (closeable != null) {
+            kqb kqbVar = this.d;
+            if (kqbVar != null) {
+                kqbVar.a.remove(closeable);
+            }
+            try {
+                this.c.close();
+            } catch (Throwable unused3) {
+            }
+        }
     }
 }

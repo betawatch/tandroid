@@ -1,100 +1,130 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.LinearGradient;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gtd extends FrameLayout {
-    public LinearGradient a;
-    public int b;
-    public final Paint c;
-    public final Paint d;
-    public final gra e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ jud h;
+public final class gtd extends ImageView {
+    public static final k02 x = new k02(Float.class, "radius", 4);
+    public final Paint a;
+    public final Matrix b;
+    public RadialGradient c;
+    public boolean d;
+    public float e;
+    public float f;
+    public float h;
+    public ti9 n;
+    public ColorFilter r;
+    public final int[] s;
+    public final int[] w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gtd(jud judVar, Context context, boolean z) {
+    public gtd(Context context) {
         super(context);
-        this.h = judVar;
-        this.f = z;
-        Paint paint = new Paint(3);
-        this.c = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        Paint paint2 = new Paint(3);
-        this.d = paint2;
-        ColorMatrix colorMatrix = new ColorMatrix();
-        an.i(colorMatrix, 0.4f);
-        an.p2(colorMatrix, 0.65f);
-        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        this.e = new gra(judVar.a);
+        this.a = new Paint(1);
+        this.b = new Matrix();
+        this.s = new int[2];
+        this.w = new int[2];
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.f) {
-            RectF rectF = an.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
-            jud judVar = this.h;
-            ztd ztdVar = judVar.C0;
-            gra graVar = this.e;
-            ord.H1(this, ztdVar, graVar);
-            ztd ztdVar2 = judVar.C0;
-            float f = 1.0f;
-            if (ztdVar2 != null && (ztdVar2.getBackground() instanceof zu7) && judVar.q1 < 0.0f) {
-                f = 0.33f;
+    public static void a(Bitmap bitmap, View view, ti9 ti9Var) {
+        Drawable drawable = ti9Var.getDrawable();
+        if (drawable != null && ti9Var.isAttachedToWindow() && bitmap.isMutable()) {
+            int[] iArr = new int[2];
+            RectF rectF = new RectF(drawable.getBounds());
+            ti9Var.getImageMatrix().mapRect(rectF);
+            ti9Var.getLocationInWindow(iArr);
+            rectF.offset(ti9Var.getPaddingLeft() + iArr[0], ti9Var.getPaddingTop() + iArr[1]);
+            if (view != null) {
+                view.getLocationInWindow(iArr);
+                rectF.offset(-iArr[0], -iArr[1]);
             }
-            Paint paint = this.d;
-            graVar.a(paint, f);
-            canvas2.drawRect(rectF, paint);
-            if (judVar.R1) {
-                float f2 = judVar.s1;
-                if (f2 > 0.0f) {
-                    canvas2.drawColor(gr2.p(-16777216, (int) (f2 * 255.0f * judVar.t1)));
+            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
+            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
+            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
+            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
+            if (max >= min || max2 >= min2) {
+                return;
+            }
+            int i = min - max;
+            int[] iArr2 = new int[i];
+            for (int i2 = max2; i2 < min2; i2++) {
+                Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
+                bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
+            }
+        }
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        this.e = f;
+        this.f = f2;
+        this.d = z;
+        RadialGradient radialGradient = this.c;
+        Paint paint = this.a;
+        if (radialGradient == null) {
+            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = radialGradient2;
+            paint.setShader(radialGradient2);
+        }
+        paint.setXfermode(new PorterDuffXfermode(z ? PorterDuff.Mode.DST_OUT : PorterDuff.Mode.DST_IN));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (this.h >= 1.0f || this.d) {
+            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            ti9 ti9Var = this.n;
+            Drawable drawable = ti9Var != null ? ti9Var.getDrawable() : 0;
+            if (drawable != 0 && this.n.isAttachedToWindow()) {
+                this.n.getLocationInWindow(this.s);
+                getLocationInWindow(this.w);
+                ColorFilter colorFilter = drawable.getColorFilter();
+                canvas.save();
+                canvas.translate(this.n.getPaddingLeft() + (r4[0] - r3[0]), this.n.getPaddingTop() + (r4[1] - r3[1]));
+                canvas.concat(this.n.getImageMatrix());
+                drawable.setColorFilter(this.r);
+                drawable.draw(canvas);
+                drawable.setColorFilter(colorFilter);
+                canvas.restore();
+                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
+                    invalidate();
                 }
             }
-            canvas2.save();
-            LinearGradient linearGradient = this.a;
-            Paint paint2 = this.c;
-            if (linearGradient == null || this.b != getHeight()) {
-                int height = getHeight();
-                this.b = height;
-                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.a = linearGradient2;
-                paint2.setShader(linearGradient2);
+            float f = this.h;
+            if (f >= 1.0f) {
+                float f2 = f / 100.0f;
+                Matrix matrix = this.b;
+                matrix.setScale(f2, f2);
+                matrix.postTranslate(this.e, this.f);
+                this.c.setLocalMatrix(matrix);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
             }
-            canvas2.drawRect(rectF, paint2);
-            canvas2.restore();
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+            canvas.restoreToCount(saveLayer);
         }
-        super.dispatchDraw(canvas2);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getMeasuredWidth() > an.M(420.0f)) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(an.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
-            }
-        }
+    public void setRadius(float f) {
+        this.h = f;
+        invalidate();
     }
 }

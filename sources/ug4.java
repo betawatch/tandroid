@@ -2,78 +2,130 @@
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ug4 extends ej0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+public final class ug4 extends yae {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yae.h(new ug4());
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ug4(int i, krd krdVar, Context context) {
-        super(context, krdVar);
-        SparseIntArray sparseIntArray;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.f = i;
-        ArrayList arrayList2 = new ArrayList();
-        kq7 w1 = kq7.w1(mfe.w0);
-        if (i == 0) {
-            arrayList2.add(new sg4(R.drawable.msg_stories_order, 20, qo6.M0(2131746505, null), qo6.M0(2131746504, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_stealth, 15, qo6.M0(2131746499, null), qo6.M0(2131746498, null)));
-            arrayList2.add(new sg4(R.drawable.menu_quality_hd, 25, qo6.M0(2131746503, null), qo6.M0(2131746502, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_views, 16, qo6.M0(2131746497, null), qo6.M0(2131746496, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_timer, 17, qo6.M0(2131746509, null), qo6.M0(2131746508, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_save, 18, qo6.M0(2131746501, null), qo6.M0(2131746500, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_caption, 21, qo6.M0(2131746511, null), qo6.M0(2131746510, null)));
-            arrayList2.add(new sg4(R.drawable.msg_stories_link, 19, qo6.M0(2131746507, null), qo6.M0(2131746506, null)));
-        } else if (i == 1) {
-            sparseIntArray = w1.K0;
-            arrayList2.add(new sg4(R.drawable.menu_premium_location, 29, qo6.M0(2131746619, null), qo6.M0(2131746618, null)));
-            arrayList2.add(new sg4(R.drawable.menu_premium_clock, 30, qo6.M0(2131746617, null), qo6.M0(2131746616, null)));
-            arrayList2.add(new sg4(R.drawable.menu_quickreply, 31, qo6.M0(2131746615, null), qo6.M0(2131746614, null)));
-            arrayList2.add(new sg4(R.drawable.menu_feature_status, 32, qo6.M0(2131746623, null), qo6.M0(2131746622, null)));
-            arrayList2.add(new sg4(R.drawable.menu_premium_away, 33, qo6.M0(2131746630, null), qo6.M0(2131746629, null)));
-            arrayList2.add(new sg4(R.drawable.menu_premium_chatbot, 34, qo6.M0(2131746625, null), qo6.M0(2131746624, null)));
-            arrayList2.add(new sg4(R.drawable.menu_feature_intro, 36, qo6.M0(2131746621, null), qo6.M0(2131746620, null)));
-            arrayList2.add(new sg4(R.drawable.menu_premium_chatlink, 37, qo6.M0(2131746628, null), qo6.M0(2131746627, null)));
-            if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new c21(sparseIntArray, (byte) 5));
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        boolean z2;
+        TLRPC.Document document;
+        TLRPC.Photo photo;
+        boolean z3;
+        mz5 mz5Var;
+        int i;
+        yg4 yg4Var = (yg4) view;
+        yg4Var.Q = z;
+        Bitmap bitmap = null;
+        yg4Var.setHost(qceVar instanceof wg4 ? (wg4) qceVar : null);
+        yg4Var.setScrimHidden(false);
+        yg4Var.setAlpha(1.0f);
+        yg4Var.setCollapse(0.0f);
+        l08 l08Var = (l08) zaeVar.H;
+        xg4 xg4Var = (xg4) zaeVar.I;
+        ImageReceiver imageReceiver = yg4Var.b;
+        boolean z4 = yg4Var.M == l08Var;
+        yg4Var.M = l08Var;
+        yg4Var.N = xg4Var;
+        if (!z4) {
+            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = l08Var.b;
+            je0 je0Var = new je0((bqd) null);
+            je0Var.j(l08Var.a, l08Var.c, null, null);
+            TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
+            TLRPC.PhotoSize y = photo2 != null ? gk4.y(photo2.sizes, an.M(48.0f), true, null, true) : null;
+            if (y != null) {
+                TLRPC.PhotoSize y2 = gk4.y(tL_sponsoredMessage.photo.sizes, 40, false, null, false);
+                z2 = true;
+                imageReceiver.Y(mz5.i(y, tL_sponsoredMessage.photo), "48_48", (y2 == null || y2 == y) ? null : mz5.i(y2, tL_sponsoredMessage.photo), "48_48_b", je0Var, 0L, null, tL_sponsoredMessage, 0);
+            } else {
+                z2 = true;
+                imageReceiver.f0(je0Var);
             }
-            arrayList.add(new sg4(0));
-            arrayList.addAll(arrayList2);
-            arrayList.add(new sg4(2));
-            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-            this.e = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{ord.v0(null, ord.uk, false), ord.v0(null, ord.vk, false), ord.v0(null, ord.wk, false), ord.v0(null, ord.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
+            TLRPC.MessageMedia messageMedia = tL_sponsoredMessage.media;
+            ImageReceiver imageReceiver2 = yg4Var.c;
+            if (messageMedia != null) {
+                photo = messageMedia.photo;
+                document = messageMedia.document;
+            } else {
+                document = null;
+                photo = null;
+            }
+            ArrayList<TLRPC.PhotoSize> arrayList = photo != null ? photo.sizes : document != null ? document.thumbs : null;
+            TLRPC.PhotoSize y3 = arrayList != null ? gk4.y(arrayList, an.b1(false), false, null, false) : null;
+            if (y3 == null || (y3 instanceof TLRPC.TL_photoStrippedSize)) {
+                imageReceiver2.f0(null);
+                z3 = false;
+            } else {
+                int i2 = y3.w;
+                int i3 = y3.h;
+                if (document != null) {
+                    ArrayList<TLRPC.DocumentAttribute> arrayList2 = document.attributes;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.DocumentAttribute documentAttribute = arrayList2.get(i4);
+                        i4++;
+                        TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                        if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize)) {
+                            int i5 = documentAttribute2.w;
+                            if (i5 > 0 && (i = documentAttribute2.h) > 0) {
+                                i3 = i;
+                                i2 = i5;
+                            }
+                        }
+                    }
+                }
+                yg4Var.O = (i2 <= 0 || i3 <= 0) ? 1.5f : i2 / i3;
+                BitmapDrawable i6 = lz5.i(arrayList);
+                TLRPC.PhotoSize y4 = gk4.y(arrayList, 40, false, null, false);
+                mz5 i7 = photo != null ? mz5.i(y3, photo) : mz5.c(y3, document);
+                if (y4 == null || y4 == y3) {
+                    mz5Var = null;
+                } else {
+                    mz5Var = photo != null ? mz5.i(y4, photo) : mz5.c(y4, document);
+                }
+                imageReceiver2.Y(i7, null, mz5Var, "b", i6, 0L, null, tL_sponsoredMessage, 0);
+                z3 = z2;
+                bitmap = null;
+            }
+            yg4Var.P = z3;
+            yg4Var.U = bitmap;
         }
-        sparseIntArray = null;
-        if (sparseIntArray != null) {
-        }
-        arrayList.add(new sg4(0));
-        arrayList.addAll(arrayList2);
-        arrayList.add(new sg4(2));
-        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-        this.e = createBitmap2;
-        Canvas canvas2 = new Canvas(createBitmap2);
-        Paint paint2 = new Paint();
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{ord.v0(null, ord.uk, false), ord.v0(null, ord.vk, false), ord.v0(null, ord.wk, false), ord.v0(null, ord.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
+        yg4Var.e.setTypeface(xg4Var.d ? an.o() : Typeface.DEFAULT);
+        l08Var.getClass();
+        yg4Var.d0 = new CharSequence[0];
+        yg4Var.setContentDescription(xg4Var.c + ", " + l08Var.c + ", " + l08Var.d);
+        yg4Var.p();
+        yg4Var.requestLayout();
+        yg4Var.invalidate();
+    }
+
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.H == zaeVar2.H && Objects.equals(zaeVar.I, zaeVar2.I) && zaeVar.j == zaeVar2.j;
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new yg4(context, bqdVar);
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d;
     }
 }

@@ -1,34 +1,34 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k08 b;
+    public final /* synthetic */ g08 c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class uz7 extends c26 {
-    public static final Pattern e = Pattern.compile(" *$");
-
-    @Override // c26
-    public final ew6 b() {
-        this.d++;
-        ew6 ew6Var = (ew6) this.b.d;
-        if (ew6Var instanceof fod) {
-            fod fodVar = (fod) ew6Var;
-            if (fodVar.g.endsWith(" ")) {
-                String str = fodVar.g;
-                Matcher matcher = e.matcher(str);
-                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
-                if (end > 0) {
-                    fodVar.g = sw2.n(end, 0, str);
-                }
-                return end >= 2 ? new k94((byte) 1) : new k94((byte) 2);
-            }
-        }
-        return new k94((byte) 2);
+    public /* synthetic */ uz7(k08 k08Var, g08 g08Var, byte b) {
+        this.a = b;
+        this.b = k08Var;
+        this.c = g08Var;
     }
 
-    @Override // c26
-    public final char c() {
-        return '\n';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g08 g08Var = this.c;
+        k08 k08Var = this.b;
+        switch (b) {
+            case 0:
+                k08Var.z1(g08Var);
+                break;
+            default:
+                k08Var.getClass();
+                g08Var.K = null;
+                y0d y0dVar = new y0d();
+                y0dVar.max_position = g08Var.J;
+                k08Var.getConnectionsManager().sendRequest(y0dVar, new oz7(k08Var, (byte) 1));
+                break;
+        }
     }
 }

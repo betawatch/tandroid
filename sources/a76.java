@@ -1,90 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class a76 implements Animator.AnimatorListener {
-    public final /* synthetic */ int H;
-    public final /* synthetic */ pp9 I;
-    public final /* synthetic */ e76 J;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final pp9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+public final class a76 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a = true;
+    public final /* synthetic */ c76 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a76(e76 e76Var, pp9 pp9Var, int i, float f, float f2, float f3, float f4, int i2, pp9 pp9Var2) {
-        this.J = e76Var;
-        this.H = i2;
-        this.I = pp9Var2;
-        this.f = i;
-        this.e = pp9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new ug0(this, (byte) 6));
-        ofFloat.setTarget(pp9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
+    public a76(c76 c76Var) {
+        this.b = c76Var;
     }
 
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
-        }
-        this.x = true;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (this.w) {
-            return;
-        }
-        int i = this.H;
-        pp9 pp9Var = this.I;
-        e76 e76Var = this.J;
-        if (i <= 0) {
-            e76Var.y.a(e76Var.L, pp9Var);
-        } else {
-            e76Var.a.add(pp9Var.a);
-            this.n = true;
-            if (i > 0) {
-                e76Var.L.post(new z15(e76Var, this, i));
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        qo9 W;
+        if (this.a) {
+            c76 c76Var = this.b;
+            View m = c76Var.m(motionEvent);
+            z66 z66Var = c76Var.y;
+            if (m == null || (W = c76Var.L.W(m)) == null) {
+                return;
+            }
+            RecyclerView recyclerView = c76Var.L;
+            int f = z66Var.f(recyclerView, W);
+            WeakHashMap weakHashMap = dme.a;
+            if ((z66Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
+                int pointerId = motionEvent.getPointerId(0);
+                int i = c76Var.x;
+                if (pointerId == i) {
+                    int findPointerIndex = motionEvent.findPointerIndex(i);
+                    float x = motionEvent.getX(findPointerIndex);
+                    float y = motionEvent.getY(findPointerIndex);
+                    c76Var.d = x;
+                    c76Var.e = y;
+                    c76Var.r = 0.0f;
+                    c76Var.n = 0.0f;
+                    if (z66Var.l()) {
+                        c76Var.q(W, 2);
+                    }
+                }
             }
         }
-        View view = e76Var.Q;
-        View view2 = pp9Var.a;
-        if (view == view2 && view2 == view) {
-            e76Var.Q = null;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
     }
 }

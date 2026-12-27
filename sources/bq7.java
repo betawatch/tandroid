@@ -1,372 +1,215 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class bq7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final fv6 d = new fv6();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bq7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bq7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ bq7(ms7 ms7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = ms7Var;
+        this.c = j;
+        this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x017c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:38:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0152  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static bq7 b(int i, String str) {
-        int i2;
-        int i3;
-        int i4;
-        aq7 aq7Var;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        aq7 aq7Var2;
-        int[] iArr;
-        int indexOf;
-        int i9;
-        int indexOf2;
-        String str2 = str;
-        aq7 aq7Var3 = null;
-        if (str2 == null) {
-            return null;
-        }
-        int i10 = 0;
-        int i11 = 1;
-        if (!str2.startsWith("@") || (indexOf2 = str2.indexOf("^")) < 0) {
-            i2 = 0;
-        } else {
-            i2 = Utilities.z(str2.substring(1, indexOf2)).intValue();
-            str2 = str2.substring(indexOf2 + 1);
-        }
-        bq7 bq7Var = new bq7(i, i2);
-        String[] split = str2.split(";");
-        int i12 = 0;
-        while (i12 < split.length) {
-            String str3 = split[i12];
-            if (str3 == null || str3.isEmpty() || str3.charAt(i10) != '#') {
-                i3 = i10;
-                i4 = i11;
-            } else {
-                boolean z = (str3.length() <= i11 || str3.charAt(i11) != 'H') ? i10 : i11;
-                int i13 = z != 0 ? 2 : i11;
-                if (str3.length() <= i13 || str3.charAt(i13) != '[' || (indexOf = str3.indexOf(93)) <= i13) {
-                    i6 = i10;
-                    i7 = i6;
-                } else {
-                    String substring = str3.substring(i13 + 1, indexOf);
-                    if (substring.contains(",")) {
-                        String[] split2 = substring.split(",");
-                        i7 = Utilities.z(split2[i10]).intValue();
-                        i9 = Utilities.z(split2[i11]).intValue();
+    public final void run() {
+        int intValue;
+        Throwable th;
+        switch (this.a) {
+            case 0:
+                ms7 ms7Var = (ms7) this.f;
+                long j = this.c;
+                boolean z = this.b;
+                String str = (String) this.h;
+                long j2 = this.e;
+                int i = this.d;
+                String str2 = (String) this.n;
+                String str3 = (String) this.r;
+                String str4 = (String) this.s;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    if (j == 0) {
+                        try {
+                            SQLiteDatabase sQLiteDatabase = ms7Var.b;
+                            Locale locale = Locale.ENGLISH;
+                            SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("UPDATE dialogs SET " + str3 + " = ? WHERE did = ?");
+                            try {
+                                executeFast.bindInteger(1, Math.max(i, 0));
+                                executeFast.bindLong(2, j2);
+                                executeFast.step();
+                                executeFast.dispose();
+                                if (i == 0) {
+                                    SQLitePreparedStatement executeFast2 = ms7Var.b.executeFast("UPDATE " + str4 + " SET state = 0 WHERE dialog_id = ?");
+                                    try {
+                                        executeFast2.bindLong(1, j2);
+                                        executeFast2.step();
+                                        executeFast2.dispose();
+                                    } catch (SQLiteException e) {
+                                        e = e;
+                                        sQLitePreparedStatement = executeFast2;
+                                        e.printStackTrace();
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        return;
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        sQLitePreparedStatement = executeFast2;
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        throw th;
+                                    }
+                                }
+                            } catch (SQLiteException e2) {
+                                e = e2;
+                                sQLitePreparedStatement = executeFast;
+                            } catch (Throwable th3) {
+                                th = th3;
+                                sQLitePreparedStatement = executeFast;
+                            }
+                        } catch (SQLiteException e3) {
+                            e = e3;
+                        }
+                        return;
+                    }
+                    if (z) {
+                        try {
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = ms7Var.b;
+                                Locale locale2 = Locale.ENGLISH;
+                                SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT " + str + " FROM topics WHERE did = " + j2 + " AND topic_id = " + j, new Object[0]);
+                                intValue = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e4) {
+                                e = e4;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement == null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th;
+                        }
                     } else {
-                        i7 = Utilities.z(substring).intValue();
-                        i9 = i10;
+                        intValue = 0;
                     }
-                    int i14 = indexOf + 1;
-                    i6 = i9;
-                    i13 = i14;
+                    SQLiteDatabase sQLiteDatabase3 = ms7Var.b;
+                    Locale locale3 = Locale.ENGLISH;
+                    SQLitePreparedStatement executeFast3 = sQLiteDatabase3.executeFast("UPDATE topics SET " + str + " = ? WHERE did = ? AND topic_id = ?");
+                    try {
+                        executeFast3.bindInteger(1, Math.max(intValue + i, 0));
+                        executeFast3.bindLong(2, j2);
+                        executeFast3.bindLong(3, j);
+                        executeFast3.step();
+                        executeFast3.dispose();
+                        if (i != 0) {
+                            return;
+                        }
+                        SQLitePreparedStatement executeFast4 = ms7Var.b.executeFast("UPDATE " + str2 + " SET state = 0 WHERE dialog_id = ? AND topic_id = ? ");
+                        try {
+                            executeFast4.bindLong(1, j2);
+                            executeFast4.bindLong(2, j);
+                            executeFast4.step();
+                            executeFast4.dispose();
+                            return;
+                        } catch (SQLiteException e5) {
+                            e = e5;
+                            sQLitePreparedStatement = executeFast4;
+                            e.printStackTrace();
+                            if (sQLitePreparedStatement == null) {
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            sQLitePreparedStatement = executeFast4;
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e6) {
+                        e = e6;
+                        sQLitePreparedStatement = executeFast3;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        sQLitePreparedStatement = executeFast3;
+                    }
+                } catch (Throwable th7) {
+                    th = th7;
                 }
-                int indexOf3 = str3.indexOf(123);
-                if (indexOf3 < 0) {
-                    aq7Var = aq7Var3;
-                    i3 = i10;
-                    i5 = i11;
+            default:
+                tfb tfbVar = (tfb) this.f;
+                TLObject tLObject = (TLObject) this.h;
+                Runnable runnable = (Runnable) this.n;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.r;
+                boolean z2 = this.b;
+                long j3 = this.c;
+                int i2 = this.d;
+                hh7 hh7Var = (hh7) this.s;
+                long j4 = this.e;
+                if (tLObject instanceof TLRPC.Updates) {
+                    Utilities.d.b(new ydb(tfbVar, tLObject, (byte) 5));
+                    runnable.run();
+                    return;
                 } else {
-                    try {
-                        aq7Var2 = new aq7();
-                        i3 = i10;
-                    } catch (Exception e) {
-                        e = e;
-                        i3 = i10;
+                    if (tL_error == null || !il4.r(tL_error.text) || z2) {
+                        runnable.run();
+                        return;
                     }
-                    try {
-                        iArr = aq7Var2.h;
-                        i8 = i11;
-                    } catch (Exception e2) {
-                        e = e2;
-                        i8 = i11;
-                        boolean z2 = i8;
-                        mk4.g(e, z2);
-                        i4 = z2;
-                        aq7Var = null;
-                        i5 = i4;
-                        if (aq7Var != null) {
-                        }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        aq7Var3 = null;
-                    }
-                    try {
-                        int[] iArr2 = aq7Var2.g;
-                        aq7Var2.c = Utilities.z(str3.substring(i13, indexOf3)).intValue();
-                        aq7Var2.d = z;
-                        aq7Var2.e = i7;
-                        aq7Var2.f = i6;
-                        String[] split3 = str3.substring(indexOf3 + 1, str3.length() - 1).split("@");
-                        String[] split4 = split3[i3].split(",");
-                        int i15 = i3;
-                        while (i15 < 6) {
-                            int i16 = i15 + 1;
-                            iArr2[i15] = split4.length >= i16 ? Utilities.z(split4[i15]).intValue() : iArr2[i3];
-                            i15 = i16;
-                        }
-                        if (split3.length >= 2) {
-                            String[] split5 = split3[i8].split(",");
-                            int i17 = i3;
-                            while (i17 < 6) {
-                                int i18 = i17 + 1;
-                                iArr[i17] = split5.length >= i18 ? Utilities.z(split5[i17]).intValue() : iArr[i3];
-                                i17 = i18;
-                            }
-                        } else {
-                            for (int i19 = i3; i19 < 6; i19++) {
-                                iArr[i19] = iArr2[i19];
-                            }
-                        }
-                        aq7Var = aq7Var2;
-                        i5 = i8;
-                    } catch (Exception e3) {
-                        e = e3;
-                        boolean z22 = i8;
-                        mk4.g(e, z22);
-                        i4 = z22;
-                        aq7Var = null;
-                        i5 = i4;
-                        if (aq7Var != null) {
-                        }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        aq7Var3 = null;
-                    }
+                    t6d t6dVar = new t6d();
+                    t6dVar.peer = wp7.w1(tfbVar.a).n1(j3);
+                    t6dVar.id.add(Integer.valueOf(i2));
+                    ConnectionsManager.getInstance(tfbVar.a).sendRequest(t6dVar, new wv0((Object) tfbVar, (Object) hh7Var, j4, (Object) runnable, (byte) 6));
+                    return;
                 }
-                if (aq7Var != null) {
-                    aq7Var.b = (aq7Var.c >= 7 || i != 0) ? i3 : i5;
-                    if (!aq7Var.d) {
-                        bq7Var.c.add(aq7Var);
-                    }
-                    bq7Var.d.k(aq7Var.c, aq7Var);
-                }
-                i12++;
-                i11 = i5;
-                i10 = i3;
-                aq7Var3 = null;
-            }
-            aq7Var = null;
-            i5 = i4;
-            if (aq7Var != null) {
-            }
-            i12++;
-            i11 = i5;
-            i10 = i3;
-            aq7Var3 = null;
-        }
-        return bq7Var;
-    }
-
-    public static bq7 c(int i, mkc mkcVar) {
-        try {
-            bq7 bq7Var = new bq7(i, mkcVar.hash);
-            for (int i2 = 0; i2 < mkcVar.colors.size(); i2++) {
-                aq7 b = aq7.b(mkcVar.colors.get(i2));
-                if (b != null) {
-                    b.b = b.c < 7 && i == 0;
-                    if (!b.d) {
-                        bq7Var.c.add(b);
-                    }
-                    bq7Var.d.k(b.c, b);
-                }
-            }
-            return bq7Var;
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return null;
         }
     }
 
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return i3;
-            }
-            aq7 aq7Var = (aq7) arrayList.get(i2);
-            if (!aq7Var.d && i >= aq7Var.l(z)) {
-                i3++;
-            }
-            i2++;
-        }
-    }
-
-    public final aq7 d(int i) {
-        return (aq7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return i2;
-            }
-            aq7 aq7Var = (aq7) arrayList.get(i);
-            if (!aq7Var.d) {
-                i2 = Math.max(i2, aq7Var.l(z));
-            }
-            i++;
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return e;
-            }
-            aq7 aq7Var = (aq7) arrayList.get(i);
-            if (!aq7Var.d) {
-                e = Math.min(e, aq7Var.e);
-            }
-            i++;
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((aq7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((aq7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
-        }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    z = true;
-                    break;
-                }
-                Object obj = arrayList.get(i2);
-                i2++;
-                if (((aq7) obj).f > 0) {
-                    z = false;
-                    break;
-                }
-            }
-        }
-        return z || !(z3 || z2);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return sb.toString();
-            }
-            aq7 aq7Var = (aq7) arrayList.get(i2);
-            if (i2 > 0) {
-                sb.append(";");
-            }
-            int[] iArr = aq7Var.h;
-            int[] iArr2 = aq7Var.g;
-            sb.append("#");
-            if (aq7Var.d) {
-                sb.append("H");
-            }
-            if (aq7Var.e != 0 || aq7Var.f != 0) {
-                sb.append("[");
-                sb.append(aq7Var.e);
-                sb.append(",");
-                sb.append(aq7Var.f);
-                sb.append("]");
-            }
-            sb.append(aq7Var.c);
-            sb.append("{");
-            sb.append(iArr2[0]);
-            if (iArr2[1] != iArr2[0]) {
-                sb.append(",");
-                sb.append(iArr2[1]);
-                int i3 = iArr2[2];
-                int i4 = iArr2[0];
-                if (i3 != i4 || iArr2[3] != i4) {
-                    sb.append(",");
-                    sb.append(iArr2[2]);
-                    sb.append(",");
-                    sb.append(iArr2[3]);
-                    int i5 = iArr2[4];
-                    int i6 = iArr2[0];
-                    if (i5 != i6 || iArr2[5] != i6) {
-                        sb.append(",");
-                        sb.append(iArr2[4]);
-                        sb.append(",");
-                        sb.append(iArr2[5]);
-                    }
-                }
-            }
-            if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                sb.append("@");
-                sb.append(iArr[0]);
-                if (iArr[1] != iArr[0]) {
-                    sb.append(",");
-                    sb.append(iArr[1]);
-                    int i7 = iArr[2];
-                    int i8 = iArr[0];
-                    if (i7 != i8 || iArr[3] != i8) {
-                        sb.append(",");
-                        sb.append(iArr[2]);
-                        sb.append(",");
-                        sb.append(iArr[3]);
-                        int i9 = iArr[4];
-                        int i10 = iArr[0];
-                        if (i9 != i10 || iArr[5] != i10) {
-                            sb.append(",");
-                            sb.append(iArr[4]);
-                            sb.append(",");
-                            sb.append(iArr[5]);
-                        }
-                    }
-                }
-            }
-            sb.append("}");
-            i2++;
-        }
+    public /* synthetic */ bq7(tfb tfbVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, hh7 hh7Var, long j2) {
+        this.f = tfbVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = tL_error;
+        this.b = z;
+        this.c = j;
+        this.d = i;
+        this.s = hh7Var;
+        this.e = j2;
     }
 }

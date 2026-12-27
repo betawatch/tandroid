@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ttf extends dbf {
-    public final ajh b;
+public final class ttf implements Runnable {
+    public final azf a;
+    public final hxf b;
 
-    public ttf(ajh ajhVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = ajhVar;
+    public ttf(azf azfVar, hxf hxfVar) {
+        this.a = azfVar;
+        this.b = hxfVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            hxf hxfVar = this.b;
+            if (kuf.h.f(this.a, this, azf.h(hxfVar))) {
+                azf.j(this.a);
+            }
+        }
     }
 }

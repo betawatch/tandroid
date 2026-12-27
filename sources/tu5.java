@@ -1,64 +1,23 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class tu5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
-
-    public static void a() {
-        i13 i13Var = nz5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) i13Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            i13Var.c = null;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public abstract class tu5 extends ipb {
+    @Override // android.view.View
+    public final void invalidate() {
+        if (su5.c) {
+            su5.b.add(this);
+        } else {
+            super.invalidate();
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (su5.c) {
+            su5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
-        return b;
-    }
-
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(pxa.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        return b || e || g;
     }
 }

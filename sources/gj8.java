@@ -1,60 +1,62 @@
 // default package
 
-import org.telegram.ui.p;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gj8 extends d6 {
-    public final /* synthetic */ p a;
+public final class gj8 extends pn9 {
+    public final /* synthetic */ boolean i3;
+    public final /* synthetic */ qj8 j3;
 
-    public gj8(p pVar) {
-        this.a = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public gj8(qj8 qj8Var, Context context, bqd bqdVar, int i) {
+        super(context, bqdVar);
+        this.j3 = qj8Var;
+        this.i3 = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        p pVar = this.a;
-        if (i == -1) {
-            if (pVar.T0) {
+    @Override // pn9
+    public final Integer d1(int i) {
+        qj8 qj8Var = this.j3;
+        if ((i < qj8Var.f0 || i >= qj8Var.g0) && (i < qj8Var.h0 || i >= qj8Var.i0)) {
+            return super.d1(i);
+        }
+        return 0;
+    }
+
+    @Override // pn9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        qj8 qj8Var = this.j3;
+        wj8 wj8Var = qj8Var.I;
+        if (!qj8Var.K || wj8Var == null || qj8Var.J == null) {
+            return;
+        }
+        int save = canvas.save();
+        canvas.translate(wj8Var.getLeft() + qj8Var.J.getLeft(), qj8Var.J.getTop());
+        wj8Var.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        qj8 qj8Var = this.j3;
+        qj8Var.h();
+        if (qj8Var.O != null) {
+            if (qj8Var.N == null || !qj8Var.b()) {
                 return;
             }
-            pVar.finishFragment();
+            qj8Var.N.q(false);
             return;
         }
-        if (i != 1 || pVar.T0) {
+        xj8 xj8Var = qj8Var.t0;
+        kfb kfbVar = this.i3 ? xj8Var.c : xj8Var.b;
+        if (kfbVar == null || !qj8Var.b()) {
             return;
         }
-        if (pVar.y0 != 3) {
-            an.x1(pVar.getParentActivity().getCurrentFocus());
-        }
-        byte b = pVar.y0;
-        if (b == 0) {
-            pVar.R0(true);
-            pVar.N0();
-            return;
-        }
-        int i2 = 0;
-        if (b == 1) {
-            while (true) {
-                xj9[] xj9VarArr = pVar.h;
-                if (i2 >= xj9VarArr.length) {
-                    break;
-                }
-                if (xj9VarArr[i2].b.f) {
-                    pVar.K0 = pVar.I0.shipping_options.get(i2);
-                    break;
-                }
-                i2++;
-            }
-            pVar.q0();
-            return;
-        }
-        if (b == 2) {
-            pVar.L0();
-        } else if (b == 3) {
-            pVar.i0();
-        } else if (b == 6) {
-            pVar.O0(false);
-        }
+        kfbVar.a();
     }
 }

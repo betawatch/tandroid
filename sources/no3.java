@@ -1,43 +1,25 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class no3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oo3 b;
-    public final /* synthetic */ View c;
+public final class no3 extends wm3 {
+    public final /* synthetic */ yp3 S0;
 
-    public /* synthetic */ no3(oo3 oo3Var, View view, byte b) {
-        this.a = b;
-        this.b = oo3Var;
-        this.c = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public no3(yp3 yp3Var, Context context, yp3 yp3Var2, int i, int i2) {
+        super(context, yp3Var2, i, i2);
+        this.S0 = yp3Var;
     }
 
-    public final void a(boolean z) {
-        byte b = this.a;
-        View view = this.c;
-        oo3 oo3Var = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof wm3) {
-                    oo3Var.S0.I0.i((wm3) view, false);
-                    if (z) {
-                        an.i3(new wd((byte) 27), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (view instanceof wm3) {
-                    oo3Var.S0.I0.i((wm3) view, false);
-                    if (z) {
-                        an.i3(new wd((byte) 27), 500L);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        aVar = ((e) this.S0).actionBar;
+        return !aVar.D() && super.dispatchTouchEvent(motionEvent);
     }
 }

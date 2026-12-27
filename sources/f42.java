@@ -1,83 +1,42 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class f42 implements zp8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ t42 d;
+public final /* synthetic */ class f42 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g42 b;
 
-    public f42(t42 t42Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = t42Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public /* synthetic */ f42(g42 g42Var, byte b) {
+        this.a = b;
+        this.b = g42Var;
     }
 
-    @Override // zp8
-    public final void U(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        g42 g42Var = this.b;
+        switch (b) {
+            case 0:
+                g42Var.g(canvas, rectF);
+                break;
+            case 1:
+                pn9 pn9Var = (pn9) g42Var.y;
+                int width = pn9Var.getWidth();
+                int height = pn9Var.getHeight();
+                if ((pn9Var.getParent() instanceof ViewGroup) && ((ViewGroup) pn9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (pn9Var.getClipToPadding()) {
+                    canvas.clipRect(pn9Var.getPaddingLeft(), pn9Var.getPaddingTop(), width - pn9Var.getPaddingRight(), height - pn9Var.getPaddingBottom());
+                }
+                pn9Var.e(canvas, rectF);
+                break;
+            default:
+                g42Var.f(canvas, rectF);
+                break;
         }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((rx1) this.d.n1).C6(i, arrayList, z2);
-                return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            vpa vpaVar = new vpa();
-            arrayList.add(vpaVar);
-            x17 x17Var = (x17) obj;
-            String str = x17Var.h;
-            if (str != null) {
-                vpaVar.c = str;
-            } else {
-                vpaVar.l = x17Var;
-            }
-            vpaVar.e = x17Var.c;
-            vpaVar.k = x17Var.s;
-            CharSequence charSequence = x17Var.I;
-            vpaVar.d = charSequence != null ? charSequence.toString() : null;
-            vpaVar.i = x17Var.n;
-            vpaVar.j = x17Var.r;
-            vpaVar.h = x17Var.x;
-            TLRPC.BotInlineResult botInlineResult = x17Var.N;
-            if (botInlineResult != null && x17Var.H) {
-                vpaVar.m = botInlineResult;
-                vpaVar.n = x17Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
-        }
-    }
-
-    @Override // zp8
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // zp8
-    public final void Q() {
-    }
-
-    @Override // zp8
-    public final void u() {
-    }
-
-    @Override // zp8
-    public final void x(Editable editable) {
     }
 }

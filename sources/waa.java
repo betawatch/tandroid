@@ -1,38 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class waa {
-    public final long a;
-    public final long b;
-    public final long c;
+import org.telegram.ui.ActionBar.e;
 
-    public waa(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class waa implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aba b;
+
+    public /* synthetic */ waa(aba abaVar, byte b) {
+        this.a = b;
+        this.b = abaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        aba abaVar = this.b;
+        switch (b) {
+            case 0:
+                zaa zaaVar = (zaa) obj;
+                abaVar.L = null;
+                abaVar.I = zaaVar;
+                abaVar.H = zaaVar != null;
+                abaVar.a();
+                abaVar.invalidate();
+                vsb vsbVar = abaVar.b;
+                if (vsbVar != null) {
+                    vsbVar.run();
+                    break;
+                }
+                break;
+            default:
+                e eVar = (e) obj;
+                zaa zaaVar2 = abaVar.I;
+                if (zaaVar2 != null || eVar == null) {
+                    zaaVar2.c(eVar);
+                    break;
+                }
         }
-        if (obj == null || waa.class != obj.getClass()) {
-            return false;
-        }
-        waa waaVar = (waa) obj;
-        return this.a == waaVar.a && this.c == waaVar.c && this.b == waaVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

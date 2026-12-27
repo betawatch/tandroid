@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class iqf {
-    public static final ig4 a;
-    public static final ig4[] b;
+public final class iqf implements f68 {
+    public static final iqf a = new iqf();
 
     static {
-        ig4 ig4Var = new ig4("sms_code_autofill", 2L);
-        ig4 ig4Var2 = new ig4("sms_code_browser", 2L);
-        ig4 ig4Var3 = new ig4("sms_retrieve", 1L);
-        a = ig4Var3;
-        b = new ig4[]{ig4Var, ig4Var2, ig4Var3, new ig4("user_consent", 3L)};
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

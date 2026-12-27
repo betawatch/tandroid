@@ -1,40 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class tz6 extends Exception {
+    public final String a;
+    public final boolean b;
+    public final sz6 c;
+    public final String d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xz6 b;
-
-    public /* synthetic */ tz6(xz6 xz6Var, byte b) {
-        this.a = b;
-        this.b = xz6Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tz6(bx4 bx4Var, yz6 yz6Var, boolean z, int i) {
+        this(r3, yz6Var, r5, z, null, r10.toString());
+        String str = "Decoder init failed: [" + i + "], " + bx4Var;
+        String str2 = bx4Var.t;
+        StringBuilder l = w50.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
+        l.append(Math.abs(i));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xz6 xz6Var = this.b;
-        switch (b) {
-            case 0:
-                xz6Var.j0();
-                break;
-            default:
-                Activity parentActivity = xz6Var.getParentActivity();
-                Activity parentActivity2 = xz6Var.getParentActivity();
-                kv3 kv3Var = ova.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                break;
-        }
+    public tz6(String str, Throwable th, String str2, boolean z, sz6 sz6Var, String str3) {
+        super(str, th);
+        this.a = str2;
+        this.b = z;
+        this.c = sz6Var;
+        this.d = str3;
     }
 }

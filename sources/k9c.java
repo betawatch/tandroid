@@ -2,29 +2,35 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class k9c extends TLObject {
-    public int max_date;
-    public int min_date;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class k9c extends p8c {
+    public long channel_id;
+    public int pts;
+    public int pts_count;
+    public TLRPC.WebPage webpage;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "statsDateRangeDays";
+        return "updateChannelWebPage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.min_date = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.webpage = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1237848657);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(791390623);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.webpage.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

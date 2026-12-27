@@ -2,27 +2,27 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sv extends f31 {
+public final class sv extends e31 {
     public final /* synthetic */ byte d = 1;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public sv(bx1 bx1Var, vh7 vh7Var, wf2 wf2Var) {
-        this.g = bx1Var;
-        this.e = vh7Var;
-        this.f = wf2Var;
+    public sv(ax1 ax1Var, hh7 hh7Var, vf2 vf2Var) {
+        this.g = ax1Var;
+        this.e = hh7Var;
+        this.f = vf2Var;
     }
 
-    @Override // f31
+    @Override // e31
     public final void b() {
         switch (this.d) {
             case 0:
-                zu5 zu5Var = (zu5) this.e;
-                zu5Var.c.m(zu5Var.w, true);
-                View view = zu5Var.s;
+                xu5 xu5Var = (xu5) this.e;
+                xu5Var.c.m(xu5Var.w, true);
+                View view = xu5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -34,12 +34,12 @@ public final class sv extends f31 {
         }
     }
 
-    @Override // f31
+    @Override // e31
     public final void c(boolean z) {
         switch (this.d) {
             case 1:
                 if (!z) {
-                    an.i3(new vr1(((bx1) this.g).a, (byte) 9), 250L);
+                    an.i3(new ur1(((ax1) this.g).a, (byte) 9), 250L);
                     break;
                 }
                 break;
@@ -49,7 +49,7 @@ public final class sv extends f31 {
         }
     }
 
-    @Override // f31
+    @Override // e31
     public final void d() {
         byte b = this.d;
         Object obj = this.f;
@@ -57,39 +57,39 @@ public final class sv extends f31 {
         Object obj3 = this.g;
         switch (b) {
             case 0:
-                qj6 qj6Var = (qj6) obj3;
-                zu5 zu5Var = (zu5) obj2;
-                zu5Var.getClass();
-                mj6 mj6Var = zu5Var.c;
+                oj6 oj6Var = (oj6) obj3;
+                xu5 xu5Var = (xu5) obj2;
+                xu5Var.getClass();
+                kj6 kj6Var = xu5Var.c;
                 yx yxVar = (yx) obj;
-                zu5Var.s = yxVar != null ? yxVar.b : null;
-                mj6Var.m(zu5Var.w, true);
+                xu5Var.s = yxVar != null ? yxVar.b : null;
+                kj6Var.m(xu5Var.w, true);
                 if (yxVar != null) {
-                    zu5Var.w = mj6.j(yxVar.d, qj6Var.i, 0.0f);
-                    int v0 = ord.v0(null, ord.we, false);
-                    zu5Var.w.h(ord.q1(0.8f, v0), ord.q1(1.3f, v0), ord.q1(1.0f, v0), ord.q1(4.0f, v0));
-                    zu5Var.w.x.setStrokeWidth(an.O(1.25f));
-                    mj6Var.b(zu5Var.w, yxVar);
+                    xu5Var.w = kj6.j(yxVar.d, oj6Var.i, 0.0f);
+                    int v0 = fqd.v0(null, fqd.we, false);
+                    xu5Var.w.h(fqd.q1(0.8f, v0), fqd.q1(1.3f, v0), fqd.q1(1.0f, v0), fqd.q1(4.0f, v0));
+                    xu5Var.w.x.setStrokeWidth(an.O(1.25f));
+                    kj6Var.b(xu5Var.w, yxVar);
                 }
-                View view = zu5Var.s;
+                View view = xu5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
                 super.d();
                 break;
             default:
-                rx1 rx1Var = ((bx1) obj3).a;
-                rx1Var.Gc = ((vh7) obj2).i1();
-                rx1Var.Hc = 0;
-                rx1Var.Ic = null;
-                ((wf2) obj).invalidate();
+                qx1 qx1Var = ((ax1) obj3).a;
+                qx1Var.Gc = ((hh7) obj2).i1();
+                qx1Var.Hc = 0;
+                qx1Var.Ic = null;
+                ((vf2) obj).invalidate();
                 break;
         }
     }
 
-    public sv(zu5 zu5Var, yx yxVar, qj6 qj6Var) {
-        this.e = zu5Var;
+    public sv(xu5 xu5Var, yx yxVar, oj6 oj6Var) {
+        this.e = xu5Var;
         this.f = yxVar;
-        this.g = qj6Var;
+        this.g = oj6Var;
     }
 }

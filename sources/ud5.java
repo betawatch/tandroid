@@ -1,78 +1,36 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ud5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jhe b;
+    public final /* synthetic */ xfe b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ ud5(c cVar, jhe jheVar) {
-        this.a = (byte) 0;
-        this.b = jheVar;
+    public /* synthetic */ ud5(xfe xfeVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = xfeVar;
+        this.c = exc;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jhe jheVar = this.b;
+        Exception exc = this.c;
+        xfe xfeVar = this.b;
         switch (b) {
             case 0:
-                c.o("getSecretPhrase: password request closed without a result");
-                jheVar.a(null, "WALLET_SEND_CANCELLED");
+                xfeVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
                 break;
             case 1:
-                jheVar.a(null, "CANCELLED");
+                xfeVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
                 break;
             case 2:
-                jheVar.a(null, "EMPTY");
-                break;
-            case 3:
-                jheVar.a(Boolean.FALSE, null);
-                break;
-            case 4:
-                jheVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 5:
-                jheVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 6:
-                mk4.b("StarsController.buy onCanceled");
-                an.h3(new ud5(jheVar, (byte) 3));
-                break;
-            case 7:
-                jheVar.a(null, Boolean.FALSE);
-                break;
-            case 8:
-                jheVar.a(null, "Wallet engine is closed");
-                break;
-            case 9:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 10:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 11:
-                jheVar.a(null, "Recovery phrase is required");
-                break;
-            case 12:
-                jheVar.a(null, "Transaction hash is required");
-                break;
-            case 13:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 14:
-                jheVar.a(null, "NO_WALLET_ENGINE");
+                xfeVar.a(null, exc.getMessage());
                 break;
             default:
-                jheVar.a(null, "NO_WALLET_ENGINE");
+                xfeVar.a(null, exc.getMessage());
                 break;
         }
-    }
-
-    public /* synthetic */ ud5(jhe jheVar, byte b) {
-        this.a = b;
-        this.b = jheVar;
     }
 }

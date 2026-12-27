@@ -1,9 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum hyd extends u0e {
+public enum hyd extends izd {
     public hyd() {
-        super("RCDATAEndTagOpen", 11);
+        super("Comment", 46);
+    }
+
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        iwd iwdVar = swdVar.n;
+        char i = hn1Var.i();
+        if (i == 0) {
+            swdVar.m(this);
+            hn1Var.a();
+            iwdVar.e.append((char) 65533);
+        } else if (i == '-') {
+            swdVar.a(izd.o0);
+        } else {
+            if (i != 65535) {
+                iwdVar.e.append(hn1Var.g('-', 0));
+                return;
+            }
+            swdVar.l(this);
+            swdVar.i();
+            swdVar.c = izd.a;
+        }
     }
 }

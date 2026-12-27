@@ -1,40 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class pfh extends oqh {
-    private static final pfh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-    private int zzi;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayDeque;
 
-    static {
-        pfh pfhVar = new pfh();
-        zzb = pfhVar;
-        oqh.e(pfh.class, pfhVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pfh {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k57 b;
+
+    public /* synthetic */ pfh(k57 k57Var, byte b) {
+        this.a = b;
+        this.b = k57Var;
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final void a(ru9 ru9Var) {
+        byte b = this.a;
+        k57 k57Var = this.b;
+        gnf gnfVar = (gnf) ru9Var;
+        switch (b) {
+            case 0:
+                Status a = gnfVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    jr6 jr6Var = (jr6) k57Var.b;
+                    Log.w(jr6Var.a, jr6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
+                }
+                k57Var.l = null;
+                if (!((ArrayDeque) k57Var.h).isEmpty()) {
+                    mp9 mp9Var = (mp9) k57Var.i;
+                    t34 t34Var = (t34) k57Var.j;
+                    mp9Var.removeCallbacks(t34Var);
+                    mp9Var.postDelayed(t34Var, 500L);
+                    break;
+                }
+                break;
+            default:
+                Status a2 = gnfVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    jr6 jr6Var2 = (jr6) k57Var.b;
+                    Log.w(jr6Var2.a, jr6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+                }
+                k57Var.k = null;
+                if (!((ArrayDeque) k57Var.h).isEmpty()) {
+                    mp9 mp9Var2 = (mp9) k57Var.i;
+                    t34 t34Var2 = (t34) k57Var.j;
+                    mp9Var2.removeCallbacks(t34Var2);
+                    mp9Var2.postDelayed(t34Var2, 500L);
+                    break;
+                }
+                break;
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", yhg.s, "zzf", sr5.s, "zzg", ju7.s, "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new pfh();
-        }
-        if (i2 == 4) {
-            return new pkg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

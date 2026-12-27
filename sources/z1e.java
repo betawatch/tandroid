@@ -1,49 +1,161 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class z1e extends pja {
-    public boolean i2;
-    public final /* synthetic */ a2e j2;
+public final class z1e extends oa {
+    public final /* synthetic */ h2e d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z1e(a2e a2eVar, a2e a2eVar2, Activity activity) {
-        super(a2eVar2, activity, false, null, 3, null);
-        this.j2 = a2eVar;
-        this.i2 = true;
+    public z1e(h2e h2eVar) {
+        this.d = h2eVar;
     }
 
-    @Override // pja
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        int i = qo9Var.f;
+        return i == 0 || i == 3;
+    }
+
+    @Override // un9
+    public final int b() {
+        return this.d.b.size() + 1;
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
+        }
+        return ((a2e) this.d.b.get(i)).a;
+    }
+
+    @Override // un9
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x010b  */
+    @Override // un9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(qo9 qo9Var, int i) {
+        e2e e2eVar;
         int i2;
-        a2e a2eVar = this.j2;
-        i = ((e) a2eVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(mfe.h(i).i0)) {
-            q57 mediaDataController = a2eVar.getMediaDataController();
-            i2 = ((e) a2eVar).currentAccount;
-            TLRPC.TL_messages_stickerSet p0 = mediaDataController.p0(mfe.h(i2).i0);
-            if ((p0 == null ? 0L : p0.set.id) == q57.s0(document)) {
-                z = true;
+        boolean z;
+        int i3;
+        h2e h2eVar = this.d;
+        ArrayList arrayList = h2eVar.b;
+        long j = h2eVar.a;
+        int i4 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i4 != 0) {
+            boolean z2 = true;
+            if (i4 == 3) {
+                e2e e2eVar2 = (e2e) view;
+                e2eVar2.setCurrentDialogId(-j);
+                if (i == arrayList.size() - 1 && !h2eVar.R.Z0()) {
+                    z2 = false;
+                }
+                e2eVar2.e5 = z2;
+                e2eVar2.f5 = i;
+                return;
             }
+            return;
         }
-        a2eVar.o0(l, z);
+        TLRPC.TL_forumTopic tL_forumTopic = ((a2e) h2eVar.b.get(i)).c;
+        int i5 = i + 1;
+        TLRPC.TL_forumTopic tL_forumTopic2 = i5 < h2eVar.b.size() ? ((a2e) h2eVar.b.get(i5)).c : null;
+        e2e e2eVar3 = (e2e) view;
+        TLRPC.Message message = tL_forumTopic.topMessage;
+        TLRPC.TL_forumTopic tL_forumTopic3 = e2eVar3.Q;
+        int i6 = tL_forumTopic3 == null ? 0 : tL_forumTopic3.id;
+        int i7 = tL_forumTopic.id;
+        boolean z3 = i6 == i7 && e2eVar3.f5 == i && h2eVar.K;
+        if (message != null) {
+            i3 = ((e) h2eVar).currentAccount;
+            hh7 hh7Var = new hh7(i3, message, false, false);
+            if (!h2eVar.getMessagesController().F2(-j)) {
+                TLRPC.TL_forumTopic tL_forumTopic4 = tL_forumTopic2;
+                e2eVar = e2eVar3;
+                i2 = i7;
+                boolean z4 = z3;
+                e2eVar.d0(tL_forumTopic, -j, hh7Var, h2eVar.isInPreviewMode(), z4);
+                z = z4;
+                e2eVar.e5 = i != arrayList.size() - 1 || h2eVar.R.Z0();
+                boolean z5 = tL_forumTopic.pinned;
+                e2eVar.x2 = z5 && (tL_forumTopic4 == null || !tL_forumTopic4.pinned);
+                e2eVar.setPinForced(z5 && !tL_forumTopic.hidden);
+                e2eVar.f5 = i;
+                if (!h2eVar.getMessagesController().F2(-j)) {
+                    e2eVar.setTopicIcon(tL_forumTopic);
+                }
+                e2eVar.a0(h2eVar.e0.contains(Integer.valueOf(i2)), z);
+                e2eVar.setDialogSelected(h2eVar.U0 != ((long) i2));
+                e2eVar.Y(h2eVar.f0, true);
+            }
+            e2eVar3.t0 = true;
+            e2eVar3.x = true;
+            e2eVar3.Q = tL_forumTopic;
+            e2eVar3.L = (byte) 72;
+            e2eVar3.a0 = 42.0f;
+            e2eVar3.M = (byte) 72;
+            e2eVar3.N = (byte) 78;
+            long n = cm3.n(tL_forumTopic.from_id);
+            int i8 = message.date;
+            i2 = i7;
+            e2eVar3.b0(n, hh7Var, i8, false, false);
+            e2eVar3.v0 = true;
+            e2eVar3.w2 = i5 < b();
+            e2eVar = e2eVar3;
+        } else {
+            e2eVar = e2eVar3;
+            i2 = i7;
+        }
+        z = z3;
+        if (!h2eVar.getMessagesController().F2(-j)) {
+        }
+        e2eVar.a0(h2eVar.e0.contains(Integer.valueOf(i2)), z);
+        e2eVar.setDialogSelected(h2eVar.U0 != ((long) i2));
+        e2eVar.Y(h2eVar.f0, true);
     }
 
-    @Override // pja, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.f.q(null);
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        h2e h2eVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                y1e y1eVar = new y1e(this, h2eVar.getParentActivity());
+                h2eVar.I0 = y1eVar;
+                return new zm9(y1eVar);
+            }
+            ht4 ht4Var = new ht4(viewGroup.getContext(), null);
+            ht4Var.setViewType(24);
+            ht4Var.setIsSingleCell(true);
+            ht4Var.x = true;
+            return new zm9(ht4Var);
         }
+        e2e e2eVar = new e2e(h2eVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) h2eVar).currentAccount;
+            boolean x = nee.x(wp7.w1(i2).b2(Long.valueOf(-h2eVar.a)));
+            e2eVar.setForumIcon(ix4.d(fx4.k[0], ""));
+            e2eVar.setTitleOverride(oo6.M0(!x ? 2131753021 : 2131753023, null));
+            e2eVar.setCustomMessage(oo6.M0(!x ? 2131753022 : 2131753024, null));
+        }
+        z = ((e) h2eVar).inPreviewMode;
+        e2eVar.n0 = z;
+        e2eVar.setArchivedPullAnimation(h2eVar.x);
+        return new zm9(e2eVar);
     }
 }

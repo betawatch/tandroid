@@ -3,9 +3,9 @@
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vo extends fyf {
+public final class vo extends rwf {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -34,29 +34,29 @@ public final class vo extends fyf {
         }
         woVar.c = i2;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        du2.a(ofInt, true);
+        cu2.a(ofInt, true);
         ofInt.setDuration(woVar.c);
         ofInt.setInterpolator(woVar);
         this.b = z2;
         this.a = ofInt;
     }
 
-    @Override // fyf
+    @Override // rwf
     public final boolean a() {
         return this.b;
     }
 
-    @Override // fyf
+    @Override // rwf
     public final void b() {
         this.a.reverse();
     }
 
-    @Override // fyf
+    @Override // rwf
     public final void c() {
         this.a.start();
     }
 
-    @Override // fyf
+    @Override // rwf
     public final void d() {
         this.a.cancel();
     }

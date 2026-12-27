@@ -12,10 +12,10 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class pr0 extends e {
-    public cee a;
+    public qce a;
     public final ArrayList b;
     public final HashMap c;
 
@@ -29,21 +29,21 @@ public final class pr0 extends e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(qo6.M0(2131746429, null));
+        this.simpleActionBar.setTitle(oo6.M0(2131746429, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 9));
         FrameLayout frameLayout = new FrameLayout(context);
-        qsd.h(ord.U6, this.resourceProvider, frameLayout);
-        cee ceeVar = new cee(this, new d(this, (byte) 15), new tg0(this, (byte) 11), new lo0(this, (byte) 5));
-        this.a = ceeVar;
-        ceeVar.z1();
-        frameLayout.addView(this.a, tzg.e(-1, -1, e38.D1));
-        or0.c(getParentActivity(), this.currentAccount, new yi2(this, (byte) 6));
+        hrd.h(fqd.U6, this.resourceProvider, frameLayout);
+        qce qceVar = new qce(this, new d(this, (byte) 15), new tg0(this, (byte) 11), new lo0(this, (byte) 5));
+        this.a = qceVar;
+        qceVar.z1();
+        frameLayout.addView(this.a, hyg.e(-1, -1, q28.D1));
+        or0.c(getParentActivity(), this.currentAccount, new xi2(this, (byte) 6));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final oo9 getListViewForSimpleGlass() {
+    public final pn9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -52,7 +52,7 @@ public final class pr0 extends e {
         while (true) {
             ArrayList arrayList2 = this.b;
             if (i >= arrayList2.size()) {
-                arrayList.add(lce.E(qo6.M0(2131746427, null)));
+                arrayList.add(zae.E(oo6.M0(2131746427, null)));
                 return;
             }
             nr0 nr0Var = (nr0) arrayList2.get(i);
@@ -64,25 +64,25 @@ public final class pr0 extends e {
                 ye0 ye0Var = new ye0(24.0f, this.currentAccount, null);
                 ye0Var.e(nr0Var.a);
                 spannableStringBuilder.setSpan(ye0Var, 0, 1, 33);
-                spannableStringBuilder.append((CharSequence) zfe.r(nr0Var.a));
+                spannableStringBuilder.append((CharSequence) nee.r(nr0Var.a));
                 hashMap.put(nr0Var, spannableStringBuilder);
             }
-            lce i2 = lce.i(i, spannableStringBuilder);
+            zae i2 = zae.i(i, spannableStringBuilder);
             i2.N(!nr0Var.b);
             arrayList.add(i2);
             i++;
         }
     }
 
-    public final void i0(lce lceVar) {
+    public final void i0(zae zaeVar) {
         int i;
-        wde wdeVar;
-        if (lceVar.a != 4 || (i = lceVar.d) < 0) {
+        kce kceVar;
+        if (zaeVar.a != 4 || (i = zaeVar.d) < 0) {
             return;
         }
         ArrayList arrayList = this.b;
         if (i < arrayList.size()) {
-            nr0 nr0Var = (nr0) arrayList.get(lceVar.d);
+            nr0 nr0Var = (nr0) arrayList.get(zaeVar.d);
             nr0Var.b = !nr0Var.b;
             Activity parentActivity = getParentActivity();
             int i2 = this.currentAccount;
@@ -96,11 +96,11 @@ public final class pr0 extends e {
                 edit.putString(String.valueOf(j), "");
             }
             edit.apply();
-            cee ceeVar = this.a;
-            if (ceeVar == null || (wdeVar = ceeVar.j3) == null) {
+            qce qceVar = this.a;
+            if (qceVar == null || (kceVar = qceVar.j3) == null) {
                 return;
             }
-            wdeVar.O(true);
+            kceVar.O(true);
         }
     }
 

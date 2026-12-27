@@ -2,42 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xw6 implements eo9, ve {
-    public final /* synthetic */ jx6 a;
+public final class xw6 implements Runnable {
+    public final /* synthetic */ hx6 a;
 
-    public /* synthetic */ xw6(jx6 jx6Var) {
-        this.a = jx6Var;
+    public xw6(hx6 hx6Var) {
+        this.a = hx6Var;
     }
 
-    @Override // eo9
-    public final boolean e(int i, View view) {
-        jx6 jx6Var = this.a;
-        if ((i < jx6Var.H || i >= jx6Var.I) && (i < jx6Var.L || i >= jx6Var.M)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        hx6 hx6Var = this.a;
+        if (hx6Var.b == null) {
+            return;
         }
-        ((gx6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
+        for (int i = 0; i < hx6Var.b.getChildCount(); i++) {
+            View childAt = hx6Var.b.getChildAt(i);
+            if (childAt instanceof ex6) {
+                ex6 ex6Var = (ex6) childAt;
+                if (ex6Var.M) {
+                    ex6Var.b(ex6Var.n, ex6Var.r);
+                }
+            }
         }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        m4d m4dVar = new m4d();
-        jx6 jx6Var = this.a;
-        m4dVar.peer = jx6Var.getMessagesController().n1(-jx6Var.n);
-        long j = jx6Var.f;
-        if (j == jx6Var.getUserConfig().e()) {
-            m4dVar.admin_id = jx6Var.getMessagesController().u1(jx6Var.getUserConfig().f());
-        } else {
-            m4dVar.admin_id = jx6Var.getMessagesController().s1(j);
-        }
-        jx6Var.g0 = true;
-        jx6Var.getConnectionsManager().sendRequest(m4dVar, new uw6(jx6Var, (byte) 0));
+        an.i3(this, 500L);
     }
 }

@@ -1,44 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x71 implements ValueAnimator.AnimatorUpdateListener {
+public final class x71 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z71 b;
+    public final /* synthetic */ y71 b;
 
-    public /* synthetic */ x71(z71 z71Var, byte b) {
+    public /* synthetic */ x71(y71 y71Var, byte b) {
         this.a = b;
-        this.b = z71Var;
+        this.b = y71Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        z71 z71Var = this.b;
+        y71 y71Var = this.b;
         switch (b) {
             case 0:
-                z71Var.a0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                z71Var.invalidate();
-                break;
-            case 1:
-                z71Var.g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z71Var.invalidate();
-                break;
-            case 2:
-                z71Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z71Var.invalidate();
-                break;
-            case 3:
-                z71Var.getClass();
-                z71Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z71Var.invalidate();
+                y71Var.Q = false;
+                y71Var.e.t(null, false, true);
                 break;
             default:
-                z71Var.getClass();
-                z71Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z71Var.invalidate();
+                y71Var.a0 = 1.0f;
+                y71Var.invalidate();
                 break;
         }
     }

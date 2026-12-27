@@ -1,152 +1,214 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class u1f {
-    public static DecimalFormat a;
-    public static DecimalFormat b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class u1f extends on9 {
+    public pse H;
+    public final /* synthetic */ WallpapersListActivity I;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public static FrameLayout a(Context context, int i, String str, String str2, krd krdVar) {
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(i);
-        int i2 = ord.A6;
-        qsd.s(imageView, i2, krdVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, tzg.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, tzg.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        g19.w(textView, 1, 15.0f);
-        qsd.X(textView, i2, krdVar);
-        textView.setText(str);
-        TextView l = de9.l(linearLayout, textView, tzg.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        l.setTextSize(1, 14.0f);
-        qsd.X(l, ord.s6, krdVar);
-        l.setText(str2);
-        linearLayout.addView(l, tzg.o(-1, -2));
-        return frameLayout;
+    public u1f(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.I = wallpapersListActivity;
+        this.c = context;
     }
 
-    public static String b(double d) {
-        if (a == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
-            a = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return qo9Var.f != 2;
+    }
+
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = cz6.p(this.n, " ", str, new StringBuilder("#color"));
         }
-        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
-    }
-
-    public static SpannableStringBuilder c(long j) {
-        return j >= 1000000000 ? c.r("Grams", qo6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749149) : c.y(j, false);
-    }
-
-    public static String d(long j) {
-        if (b == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
-            b = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.DOWN);
+        pse pseVar = this.H;
+        if (pseVar != null) {
+            an.r(pseVar);
+            this.H = null;
         }
-        return b.format(BigDecimal.valueOf(j, 9));
-    }
-
-    public static String e(long j, boolean z) {
-        long abs = Math.abs(j);
-        String d = abs >= 10000000 ? d(abs) : c.u(abs, false);
-        return j < 0 ? w50.i("−", d) : (!z || j <= 0) ? d : w50.i("+", d);
-    }
-
-    public static SpannableStringBuilder f(String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
-        hr2 hr2Var = new hr2(z ? R.drawable.mini_gram_16 : R.drawable.wallet_gram_small, 2);
-        hr2Var.d = z;
-        hr2Var.c(an.M(16.0f));
-        spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static ImageView g(Context context, int i) {
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.filled_gram_earnings);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(ord.J(an.M(i), -11154873, -14175180));
-        return imageView;
-    }
-
-    public static LinearLayout h(int i, krd krdVar, Context context) {
-        LinearLayout j = de9.j(context, 1);
-        j.setPadding(an.M(8.0f), 0, an.M(8.0f), 0);
-        j.addView(new vye(e38.u1, context, false), tzg.t(e38.u1, e38.u1, 1, 0, 16, 0, 8));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        sw2.t(textView, 1, 24.0f);
-        g19.y(textView, ord.A6, krdVar, null, i);
-        j.addView(textView, tzg.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
-        return j;
-    }
-
-    public static void i(Context context, int i, krd krdVar, Runnable runnable) {
-        d01 h = de9.h(1, krdVar, context, false);
-        TL_wallet.walletStakingInfo d = df5.e(i).d();
-        LinearLayout h2 = h(2131742377, krdVar, context);
-        if (d != null) {
-            h2.addView(a(context, R.drawable.outline_gram_24, qo6.M0(2131742402, null), qo6.a0(null, null, 2131742401, b(d.apr)), krdVar), tzg.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
+            }
+            wallpapersListActivity.O.c();
+        } else {
+            wallpapersListActivity.O.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
+            } else {
+                pse pseVar2 = new pse(this, str, (byte) 24);
+                this.H = pseVar2;
+                an.i3(pseVar2, 500L);
+            }
         }
-        h2.addView(a(context, R.drawable.menu_feature_withdrawals, qo6.M0(2131742400, null), qo6.M0(2131742399, null), krdVar), tzg.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
-        z71 g = ayb.g(24, krdVar, context, true);
-        g.i(runnable != null ? qo6.M0(2131742403, null) : geb.k2(qo6.M0(2131743337, null)), false, true);
-        g.setOnClickListener(new mx9(h, runnable, (byte) 2));
-        h2.addView(g, tzg.t(-1, 48, 55, 8, 24, 8, 12));
-        h.Q = h2;
-        h.show();
+        f();
     }
 
-    public static SpannableStringBuilder j(int i, SpannableStringBuilder spannableStringBuilder, long j, boolean z, krd krdVar) {
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-        CharSequence s = c.F(i).s(Math.abs(j), z);
-        if (!TextUtils.isEmpty(s)) {
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) " ≈").append(s);
-            spannableStringBuilder2.setSpan(new zw4(ord.t6, krdVar), length, spannableStringBuilder2.length(), 33);
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
         }
-        return spannableStringBuilder2;
-    }
-
-    public static SpannableStringBuilder k(int i, String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
-        hr2 hr2Var = new hr2(2, new t1f(i, z));
-        hr2Var.d = false;
-        hr2Var.c(an.M(18.0f));
-        hr2Var.I = an.M(23.67f);
-        spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static long l(double d, long j) {
-        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
-            return 0L;
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        wp7 w1 = wp7.w1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject g2 = w1.g2(wp7.w1(i2).v3);
+        if (!(g2 instanceof TLRPC.User)) {
+            if (!z || this.x) {
+                return;
+            }
+            this.x = true;
+            f0d f0dVar = new f0d();
+            i7 = ((e) wallpapersListActivity).currentAccount;
+            f0dVar.username = wp7.w1(i7).v3;
+            i8 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i8).sendRequest(f0dVar, new sia(this, (byte) 26));
+            return;
         }
-        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
+        n5d n5dVar = new n5d();
+        n5dVar.query = w50.i("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        n5dVar.bot = wp7.w1(i3).u1((TLRPC.User) g2);
+        n5dVar.offset = str2;
+        n5dVar.peer = new TLRPC.TL_inputPeerEmpty();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(n5dVar, new f52(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
+    }
+
+    @Override // un9
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
+        }
+        return (int) Math.ceil(this.d.size() / this.I.R);
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            return i == 0 ? 2 : 1;
+        }
+        return 0;
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        int i2 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((kh5) view).setText(oo6.M0(2131745377, null));
+                return;
+            }
+            return;
+        }
+        u0f u0fVar = (u0f) view;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        int i3 = i * wallpapersListActivity.R;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.R);
+        byte b = wallpapersListActivity.R;
+        u0fVar.d(b, i3 == 0, i3 / b == ceil - 1);
+        for (int i4 = 0; i4 < wallpapersListActivity.R; i4++) {
+            int i5 = i3 + i4;
+            u0fVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, pn9, vqd] */
+    /* JADX WARN: Type inference failed for: r6v5, types: [kh5] */
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        p52 p52Var;
+        byte b = 2;
+        Context context = this.c;
+        if (i != 0) {
+            p52Var = null;
+            if (i == 1) {
+                ?? vqdVar = new vqd(context, 0 == true ? 1 : 0, (byte) 14);
+                vqdVar.setItemAnimator(null);
+                vqdVar.setLayoutAnimation(null);
+                yt ytVar = new yt((byte) 20);
+                vqdVar.setPadding(an.M(7.0f), 0, an.M(7.0f), 0);
+                vqdVar.setClipToPadding(false);
+                ytVar.i1(0);
+                vqdVar.setLayoutManager(ytVar);
+                vqdVar.setAdapter(new zc(this, (byte) 15));
+                vqdVar.setOnItemClickListener(new y9e(this, b));
+                p52Var = vqdVar;
+            } else if (i == 2) {
+                p52Var = new kh5(context, null);
+            }
+        } else {
+            p52Var = new p52(this, context, b);
+            p52Var.setTag(-33024);
+        }
+        if (i == 1) {
+            p52Var.setLayoutParams(new co9(-1, an.M(60.0f)));
+        } else {
+            p52Var.setLayoutParams(new co9(-1, -2));
+        }
+        return new zm9(p52Var);
     }
 }

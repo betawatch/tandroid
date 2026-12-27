@@ -1,96 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class b9b extends CharacterStyle {
-    public final Paint a;
-    private final Path b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class b9b implements z95, aa5 {
+    public final /* synthetic */ j9b a;
 
-    public b9b() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    @Override // aa5
+    public final int h() {
+        return this.a.U0();
     }
 
-    public static void a(Canvas canvas, Layout layout) {
-        CharSequence text;
-        Layout layout2 = layout;
-        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
+    @Override // z95
+    public final void r(int i) {
+        j9b j9bVar = this.a;
+        jx3 jx3Var = j9bVar.l2;
+        if (Build.VERSION.SDK_INT < 31 || jx3Var == null) {
             return;
         }
-        Spanned spanned = (Spanned) text;
-        b9b[] b9bVarArr = (b9b[]) spanned.getSpans(0, spanned.length(), b9b.class);
-        if (b9bVarArr == null || b9bVarArr.length == 0) {
-            return;
+        if (wzf.a(i, 4)) {
+            jx3Var.h(j9bVar.Y0.e());
         }
-        int i = 0;
-        while (i < b9bVarArr.length) {
-            b9b b9bVar = b9bVarArr[i];
-            int spanStart = spanned.getSpanStart(b9bVar);
-            int spanEnd = spanned.getSpanEnd(b9bVar);
-            int lineForOffset = layout2.getLineForOffset(spanStart);
-            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
-            int i2 = lineForOffset;
-            while (i2 <= lineForOffset2) {
-                float lineBottom = layout2.getLineBottom(i2) - an.M(1.0f);
-                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
-                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
-                b9bVar.getClass();
-                float M = an.M(1.33f);
-                float M2 = an.M(10.0f);
-                float M3 = an.M(2.0f);
-                Paint paint = b9bVar.a;
-                Spanned spanned2 = spanned;
-                b9b[] b9bVarArr2 = b9bVarArr;
-                int i3 = i;
-                paint.setColor(ord.v0(null, ord.xi, false));
-                paint.setStrokeWidth(M);
-                b9bVar.b.rewind();
-                b9bVar.b.moveTo(primaryHorizontal, lineBottom);
-                float f = primaryHorizontal;
-                while (f < primaryHorizontal2) {
-                    b9bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
-                    f += M2;
-                    b9bVar.b.quadTo(qz6.c(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
-                    spanStart = spanStart;
-                    spanEnd = spanEnd;
-                }
-                int i4 = spanStart;
-                int i5 = spanEnd;
-                if (f > primaryHorizontal2) {
-                    canvas.save();
-                    float f2 = M / 2.0f;
-                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
-                    canvas.drawPath(b9bVar.b, paint);
-                    canvas.restore();
-                } else {
-                    canvas.drawPath(b9bVar.b, paint);
-                }
-                i2++;
-                layout2 = layout;
-                spanned = spanned2;
-                b9bVarArr = b9bVarArr2;
-                i = i3;
-                spanStart = i4;
-                spanEnd = i5;
-            }
-            i++;
-            layout2 = layout;
-        }
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
+        jx3Var.e(j9bVar.q2, j9bVar.b.getWidth(), j9bVar.b.getHeight());
     }
 }

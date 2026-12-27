@@ -1,189 +1,123 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.View;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dt1 implements do9 {
-    public final /* synthetic */ rx1 a;
+public final class dt1 extends xn0 {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ qx1 w;
 
-    public dt1(rx1 rx1Var) {
-        this.a = rx1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dt1(qx1 qx1Var, bqd bqdVar, int i, byte b) {
+        super(i, bqdVar);
+        this.s = b;
+        this.w = qx1Var;
     }
 
-    @Override // do9
-    public final void d(float f, float f2, int i, View view) {
-        boolean z;
-        a aVar;
-        wf2 wf2Var;
-        vh7 messageObject;
-        vh7 messageObject2;
+    @Override // xn0, wn0
+    public final int D1() {
+        switch (this.s) {
+            case 2:
+                return e().D1();
+            default:
+                return super.D1();
+        }
+    }
+
+    @Override // xn0, wn0
+    public final int F0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            case 2:
+                return e().F0();
+            default:
+                return super.F0();
+        }
+    }
+
+    public final xn0 e() {
+        ox1 ox1Var;
+        boolean z = pwa.B0;
+        qx1 qx1Var = this.w;
+        return (z && (ox1Var = qx1Var.Na) != null && ox1Var.a()) ? qx1Var.x : qx1Var.y;
+    }
+
+    @Override // xn0, wn0
+    public final int l() {
+        int i;
         int i2;
-        krd krdVar;
-        rx1 rx1Var = this.a;
-        z = ((e) rx1Var).inPreviewMode;
-        if (z) {
-            return;
-        }
-        rx1Var.W4 = true;
-        boolean z2 = view instanceof zn1;
-        if (z2 && (messageObject2 = ((zn1) view).getMessageObject()) != null) {
-            TLRPC.MessageAction messageAction = messageObject2.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
-                TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                if (tL_messageActionWalletTonConnectRequest.expires <= rx1Var.getConnectionsManager().getCurrentTime() || messageObject2.Z3() || vh7.E0(messageObject2.k) != 777000) {
-                    return;
+        byte b = this.s;
+        qx1 qx1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) qx1Var).currentAccount;
+                if (!d0g.d(i, qx1Var.Na)) {
+                    return fqd.E(fr2.p(qx1Var.getThemedColor(fqd.De), q28.d4), qx1Var.Na);
                 }
-                Activity parentActivity = rx1Var.getParentActivity();
-                i2 = ((e) rx1Var).currentAccount;
-                long j = tL_messageActionWalletTonConnectRequest.session_id;
-                int i1 = messageObject2.i1();
-                krdVar = ((e) rx1Var).resourceProvider;
-                wg5.q(parentActivity, i2, j, i1, krdVar, null);
-                return;
-            }
-        }
-        boolean z3 = false;
-        if (z2) {
-            zn1 zn1Var = (zn1) view;
-            if (zn1Var.getMessageObject().l0) {
-                if (rx1Var.yb) {
-                    return;
+                ox1 ox1Var = qx1Var.Na;
+                if (ox1Var == null || ox1Var.a()) {
+                    a();
+                    return fqd.E(this.d, qx1Var.Na);
                 }
-                Bundle bundle = new Bundle();
-                int i3 = zn1Var.getMessageObject().k.date;
-                bundle.putLong("dialog_id", rx1Var.q6);
-                bundle.putLong("topic_id", rx1Var.c());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 0);
-                ib1 ib1Var = new ib1(0, i3, bundle);
-                ib1Var.R = rx1Var;
-                rx1Var.presentFragment(ib1Var);
-                return;
-            }
-            if (zn1Var.getMessageObject() != null && (zn1Var.getMessageObject().k.action instanceof TLRPC.TL_messageActionBoostApply)) {
-                rx1Var.getNotificationCenter().k(e38.t3, Long.valueOf(rx1Var.q6));
-                return;
-            }
-        }
-        if (z2) {
-            zn1 zn1Var2 = (zn1) view;
-            if (zn1Var2.getMessageObject() != null && (zn1Var2.getMessageObject().k.action instanceof TLRPC.TL_messageActionSetSameChatWallPaper)) {
-                an.i3(new bf(this, zn1Var2.getMessageObject().R1(), (byte) 17), 16L);
-                return;
-            }
-        }
-        aVar = ((e) rx1Var).actionBar;
-        if (aVar.D() || rx1Var.m8()) {
-            if (view instanceof wf2) {
-                fw1 fw1Var = rx1Var.D9;
-                wf2 wf2Var2 = (wf2) view;
-                if (fw1Var.y(wf2Var2.getMessageObject())) {
-                    return;
-                } else {
-                    z3 = !wf2Var2.O2(f);
+                a();
+                return fr2.p(this.d, q28.s3);
+            case 1:
+                return qx1Var.x.l();
+            case 2:
+                return e().l();
+            default:
+                i2 = ((e) qx1Var).currentAccount;
+                if (!d0g.d(i2, qx1Var.Na)) {
+                    return fr2.p(qx1Var.getThemedColor(fqd.X5), q28.d4);
                 }
-            }
-            rx1Var.cb(view, f, f2, z3);
-            return;
-        }
-        if (!(view instanceof wf2) || (messageObject = (wf2Var = (wf2) view).getMessageObject()) == null || messageObject.D != 27) {
-            rx1Var.f6(view, true, false, f, f2, true, false, false);
-            return;
-        }
-        messageObject.m6();
-        messageObject.M1 = true;
-        wf2Var.N1();
-        view.requestLayout();
-        if (i >= 0) {
-            rx1Var.H0.g(i);
+                ox1 ox1Var2 = qx1Var.Na;
+                if (ox1Var2 == null || ox1Var2.a()) {
+                    a();
+                    return this.d;
+                }
+                a();
+                return fr2.p(this.d, q28.s3);
         }
     }
 
-    @Override // do9
-    public final void q(View view, float f, float f2) {
-        vh7 messageObject;
-        boolean z;
-        TLRPC.ChatFull chatFull;
-        TLRPC.ChatFull chatFull2;
-        rx1 rx1Var = this.a;
-        if (rx1Var.getParentActivity() == null || rx1Var.B() || rx1Var.f8() || rx1Var.isInPreviewMode() || rx1Var.l8()) {
-            return;
-        }
-        if (view instanceof wf2) {
-            messageObject = ((wf2) view).getPrimaryMessageObject();
-        } else {
-            if (!(view instanceof zn1)) {
-                return;
-            }
-            messageObject = ((zn1) view).getMessageObject();
-            if (messageObject.l0) {
-                return;
-            }
-        }
-        vh7 vh7Var = messageObject;
-        if ((vh7Var.k instanceof TLRPC.TL_message_secret) || !vh7Var.z() || vh7Var.s3() || vh7Var.D == 27) {
-            return;
-        }
-        TLRPC.Chat chat = rx1Var.e;
-        if (chat == null || yg2.V(chat) || yg2.w(26, rx1Var.e)) {
-            fm9.b(false);
-            String T = rx1Var.getMediaDataController().T();
-            if (T.startsWith("animated_")) {
-                z = rx1Var.q6 >= 0;
-                if (!z && (chatFull2 = rx1Var.y8) != null) {
-                    z = yg2.w0(chatFull2, T);
+    @Override // xn0, wn0
+    public final int l0() {
+        ox1 ox1Var;
+        switch (this.s) {
+            case 0:
+                int l0 = super.l0();
+                if (l0 == 0 || (ox1Var = this.w.Na) == null || !ox1Var.a()) {
+                    return l0;
                 }
-                if (z) {
-                    rx1Var.Hb(view, vh7Var, null, null, f, f2, jm9.b(T), true, false, false, false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rx1Var.getMediaDataController().r.get(T);
-            if (tL_availableReaction == null || vh7Var.C4()) {
-                return;
-            }
-            z = rx1Var.q6 >= 0;
-            if (!z && (chatFull = rx1Var.y8) != null) {
-                z = yg2.w0(chatFull, tL_availableReaction.reaction);
-            }
-            if (z) {
-                rx1Var.Hb(view, vh7Var, null, null, f, f2, jm9.c(tL_availableReaction), true, false, false, false);
-            }
+                return 385875967;
+            case 1:
+                return 0;
+            case 2:
+                return e().l0();
+            default:
+                return super.l0();
         }
     }
 
-    @Override // do9
-    public final boolean u(View view) {
-        vh7 b;
-        a aVar;
-        TLRPC.ChatFull chatFull;
-        rx1 rx1Var = this.a;
-        if (!rx1Var.l8() && (!(view instanceof wf2) || !((wf2) view).d3())) {
-            String T = rx1Var.getMediaDataController().T();
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rx1Var.getMediaDataController().r.get(T);
-            if (tL_availableReaction != null || (T != null && T.startsWith("animated_"))) {
-                boolean z = rx1Var.q6 >= 0;
-                if (!z && (chatFull = rx1Var.y8) != null) {
-                    if (tL_availableReaction != null) {
-                        T = tL_availableReaction.reaction;
-                    }
-                    z = yg2.w0(chatFull, T);
-                }
-                if (z && (b = a4g.b(view)) != null && !b.l0 && !b.z4() && b.z() && !b.k3()) {
-                    aVar = ((e) rx1Var).actionBar;
-                    if (!aVar.D() && !rx1Var.B() && !rx1Var.f8() && !b.C4()) {
-                        return true;
-                    }
-                }
-            }
+    @Override // xn0, wn0
+    public final int o1() {
+        switch (this.s) {
+            case 2:
+                return e().o1();
+            default:
+                return super.o1();
         }
-        return false;
+    }
+
+    @Override // xn0, wn0
+    public final int y0() {
+        switch (this.s) {
+            case 2:
+                return e().y0();
+            default:
+                return super.y0();
+        }
     }
 }

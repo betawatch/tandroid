@@ -12,10 +12,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class es0 extends l41 {
-    public final krd a;
+public final class es0 extends k41 {
+    public final bqd a;
     public final cs0 b;
     public final ds0 c;
     public final TextView d;
@@ -23,12 +23,12 @@ public final class es0 extends l41 {
     public fs0 f;
     public int h;
 
-    public es0(Context context, krd krdVar) {
-        super(context, krdVar);
+    public es0(Context context, bqd bqdVar) {
+        super(context, bqdVar);
         this.h = 0;
-        this.a = krdVar;
+        this.a = bqdVar;
         cs0 cs0Var = new cs0(an.M(10.0f));
-        cs0Var.a.setColor(ord.u0(ord.oj, krdVar));
+        cs0Var.a.setColor(fqd.u0(fqd.oj, bqdVar));
         this.b = cs0Var;
         setBackground(cs0Var);
         ImageView imageView = new ImageView(context);
@@ -36,37 +36,37 @@ public final class es0 extends l41 {
         ds0 ds0Var = new ds0(context, imageView);
         this.c = ds0Var;
         imageView.setImageDrawable(ds0Var);
-        addView(imageView, tzg.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, hyg.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, hyg.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
-        int i = ord.qj;
-        qsd.X(textView, i, krdVar);
+        int i = fqd.qj;
+        hrd.X(textView, i, bqdVar);
         textView.setTypeface(an.o());
-        TextView l = de9.l(linearLayout, textView, tzg.t(-1, -2, 55, 0, 0, 0, 2), context);
+        TextView l = dd9.l(linearLayout, textView, hyg.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.e = l;
         l.setTextSize(1, 13.0f);
-        qsd.X(l, i, krdVar);
-        linearLayout.addView(l, tzg.t(-1, -2, 55, 0, 0, 0, 0));
+        hrd.X(l, i, bqdVar);
+        linearLayout.addView(l, hyg.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     private void setButton(int i) {
         if (this.h != i) {
             this.h = i;
             if (i == 0) {
-                setButton((k41) null);
+                setButton((j41) null);
                 return;
             }
-            krd krdVar = this.a;
+            bqd bqdVar = this.a;
             final byte b = 1;
             if (i == 1) {
-                o51 o51Var = new o51(krdVar, getContext(), true);
-                o51Var.e(qo6.M0(2131753029, null));
+                n51 n51Var = new n51(bqdVar, getContext(), true);
+                n51Var.e(oo6.M0(2131753029, null));
                 final byte b2 = 0;
-                o51Var.b = new Runnable(this) { // from class: bs0
+                n51Var.b = new Runnable(this) { // from class: bs0
                     public final /* synthetic */ es0 b;
 
                     {
@@ -80,7 +80,7 @@ public final class es0 extends l41 {
                         es0 es0Var = this.b;
                         switch (b3) {
                             case 0:
-                                q51 bulletin = es0Var.getBulletin();
+                                p51 bulletin = es0Var.getBulletin();
                                 if (bulletin != null) {
                                     bulletin.j = 2750;
                                     bulletin.i(true);
@@ -92,7 +92,7 @@ public final class es0 extends l41 {
                                 }
                                 break;
                             default:
-                                q51 bulletin2 = es0Var.getBulletin();
+                                p51 bulletin2 = es0Var.getBulletin();
                                 if (bulletin2 != null) {
                                     bulletin2.b();
                                 }
@@ -107,15 +107,15 @@ public final class es0 extends l41 {
                     }
                 };
                 if (getBulletin() != null) {
-                    o51Var.d = getBulletin();
+                    n51Var.d = getBulletin();
                 }
-                setButton(o51Var);
+                setButton(n51Var);
                 return;
             }
             if (i == 2) {
-                o51 o51Var2 = new o51(krdVar, getContext(), true);
-                o51Var2.e(qo6.M0(2131753028, null));
-                o51Var2.b = new Runnable(this) { // from class: bs0
+                n51 n51Var2 = new n51(bqdVar, getContext(), true);
+                n51Var2.e(oo6.M0(2131753028, null));
+                n51Var2.b = new Runnable(this) { // from class: bs0
                     public final /* synthetic */ es0 b;
 
                     {
@@ -129,7 +129,7 @@ public final class es0 extends l41 {
                         es0 es0Var = this.b;
                         switch (b3) {
                             case 0:
-                                q51 bulletin = es0Var.getBulletin();
+                                p51 bulletin = es0Var.getBulletin();
                                 if (bulletin != null) {
                                     bulletin.j = 2750;
                                     bulletin.i(true);
@@ -141,7 +141,7 @@ public final class es0 extends l41 {
                                 }
                                 break;
                             default:
-                                q51 bulletin2 = es0Var.getBulletin();
+                                p51 bulletin2 = es0Var.getBulletin();
                                 if (bulletin2 != null) {
                                     bulletin2.b();
                                 }
@@ -156,9 +156,9 @@ public final class es0 extends l41 {
                     }
                 };
                 if (getBulletin() != null) {
-                    o51Var2.d = getBulletin();
+                    n51Var2.d = getBulletin();
                 }
-                setButton(o51Var2);
+                setButton(n51Var2);
             }
         }
     }
@@ -171,9 +171,9 @@ public final class es0 extends l41 {
             ds0Var.h = false;
             goVar.getClass();
             goVar.f(true, 0.0f);
-            qj9 qj9Var = ds0Var.l;
-            if (qj9Var != null) {
-                qj9Var.y(true);
+            qi9 qi9Var = ds0Var.l;
+            if (qi9Var != null) {
+                qi9Var.y(true);
                 ds0Var.l = null;
             }
             go goVar2 = ds0Var.i;
@@ -195,7 +195,7 @@ public final class es0 extends l41 {
             }
             ds0Var.invalidateSelf();
             if (((Long) b.first).longValue() <= 0) {
-                textView.setText(qo6.M0(2131753026, null));
+                textView.setText(oo6.M0(2131753026, null));
             } else {
                 long longValue = ((Long) b.second).longValue();
                 Object obj = b.first;
@@ -209,25 +209,25 @@ public final class es0 extends l41 {
             return false;
         }
         if (fs0Var.i) {
-            q51 bulletin = getBulletin();
+            p51 bulletin = getBulletin();
             if (bulletin != null) {
                 bulletin.b();
             }
             return true;
         }
         if (fs0Var.h) {
-            textView.setText(qo6.M0(2131753027, null));
+            textView.setText(oo6.M0(2131753027, null));
             setButton(2);
             if (!ds0Var.h) {
                 ds0Var.h = true;
-                qj9 qj9Var2 = new qj9(R.raw.contact_check, an.M(40.0f), an.M(40.0f));
-                ds0Var.l = qj9Var2;
-                qj9Var2.N(ds0Var.a);
+                qi9 qi9Var2 = new qi9(R.raw.contact_check, an.M(40.0f), an.M(40.0f));
+                ds0Var.l = qi9Var2;
+                qi9Var2.N(ds0Var.a);
                 ds0Var.l.F(true);
                 ds0Var.l.start();
                 ds0Var.g = 1.0f;
             }
-            q51 bulletin2 = getBulletin();
+            p51 bulletin2 = getBulletin();
             if (bulletin2 != null) {
                 bulletin2.i(false);
                 bulletin2.j = 5000;
@@ -237,7 +237,7 @@ public final class es0 extends l41 {
         return false;
     }
 
-    @Override // l41, android.widget.FrameLayout, android.view.View
+    @Override // k41, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(68.0f), TLObject.FLAG_30));
     }
@@ -253,16 +253,16 @@ public final class es0 extends l41 {
         cs0Var.invalidateSelf();
     }
 
-    @Override // u41, hrd
+    @Override // t41, ypd
     public final void updateColors() {
         super.updateColors();
         cs0 cs0Var = this.b;
         if (cs0Var != null) {
             try {
-                cs0Var.a.setColor(ord.u0(ord.oj, this.a));
+                cs0Var.a.setColor(fqd.u0(fqd.oj, this.a));
                 cs0Var.invalidateSelf();
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
     }

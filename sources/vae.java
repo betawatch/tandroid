@@ -1,39 +1,53 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vae {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class vae extends ReplacementSpan {
+    public final n44 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vae(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? xr1.o(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    public vae(n44 n44Var) {
+        b3h.a(n44Var, "metadata cannot be null");
+        this.b = n44Var;
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        e44.a().getClass();
+        n44 n44Var = this.b;
+        e4f e4fVar = n44Var.b;
+        Typeface typeface = (Typeface) e4fVar.e;
+        Typeface typeface2 = paint.getTypeface();
+        paint.setTypeface(typeface);
+        canvas.drawText((char[]) e4fVar.c, n44Var.a << 1, 2, f, i4, paint);
+        paint.setTypeface(typeface2);
     }
 
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        n44 n44Var = this.b;
+        this.c = abs / (n44Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
+        bt7 b = n44Var.b();
+        int a = b.a(14);
+        if (a != 0) {
+            b.b.getShort(a + b.a);
         }
-        dld.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public vae(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+        short s = (short) ((n44Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s;
     }
 }

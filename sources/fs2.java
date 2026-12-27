@@ -1,38 +1,66 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fs2 implements ohe, phe, s78, rs7 {
-    public final /* synthetic */ is2 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fs2 extends ss8 {
+    public final /* synthetic */ hs2 a;
 
-    public /* synthetic */ fs2(is2 is2Var) {
-        this.a = is2Var;
+    public fs2(hs2 hs2Var) {
+        this.a = hs2Var;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
-        t26 f = w9fVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return w9f.b;
+    @Override // ss8, ys8
+    public final void F() {
+        this.a.x.getImageReceiver().u0(true, true);
     }
 
-    @Override // phe
-    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.l0(lceVar, view));
+    @Override // ss8, ys8
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        if (fileLocation != null) {
+            hs2 hs2Var = this.a;
+            TLRPC.Chat O0 = hs2Var.getMessagesController().O0(Long.valueOf(hs2Var.c));
+            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
+            }
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                hs2Var.x.getLocationInWindow(iArr);
+                zs8 zs8Var = new zs8();
+                zs8Var.b = iArr[0];
+                zs8Var.c = iArr[1];
+                vg0 vg0Var = hs2Var.x;
+                zs8Var.d = vg0Var;
+                ImageReceiver imageReceiver = vg0Var.getImageReceiver();
+                zs8Var.a = imageReceiver;
+                zs8Var.f = -hs2Var.c;
+                zs8Var.e = imageReceiver.o();
+                zs8Var.g = -1L;
+                zs8Var.h = hs2Var.x.getImageReceiver().y();
+                zs8Var.k = 1.0f;
+                zs8Var.p = true;
+                return zs8Var;
+            }
+        }
+        return null;
     }
 
-    @Override // ohe
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.k0((lce) obj);
+    @Override // ss8, ys8
+    public final void g(String str, String str2, boolean z) {
+        this.a.J.p(str, str2, z);
     }
 
-    @Override // rs7
-    public final void p(boolean z) {
-        is2 is2Var = this.a;
-        is2Var.finishFragment();
-        is2Var.getNotificationCenter().k(e38.L2, Long.valueOf(-is2Var.c), null, is2Var.M, Boolean.valueOf(z));
+    @Override // ss8, ys8
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // ss8, ys8
+    public final int x() {
+        return 1;
     }
 }

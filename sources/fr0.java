@@ -20,13 +20,13 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fr0 extends bd5 implements a38 {
+public final class fr0 extends ad5 implements m28 {
     public final long V;
     public final int W;
-    public opc X;
-    public uj1 Y;
+    public goc X;
+    public tj1 Y;
     public ScrollSlidingTextTabStrip Z;
     public final ArrayList a0;
     public final ArrayList b0;
@@ -49,7 +49,7 @@ public final class fr0 extends bd5 implements a38 {
     public int s0;
 
     public fr0(long j) {
-        int i = mfe.w0;
+        int i = aee.w0;
         this.W = i;
         this.a0 = new ArrayList();
         this.b0 = new ArrayList();
@@ -61,13 +61,13 @@ public final class fr0 extends bd5 implements a38 {
         this.p0 = (byte) 5;
         this.q0 = (byte) 5;
         this.V = j;
-        this.m0 = kq7.w1(i).O0(Long.valueOf(-j));
+        this.m0 = wp7.w1(i).O0(Long.valueOf(-j));
     }
 
     public final void M0(Context context, View view, int i) {
-        if (view instanceof y85) {
-            y85 y85Var = (y85) view;
-            TL_stories.Boost boost = y85Var.getBoost();
+        if (view instanceof x85) {
+            x85 x85Var = (x85) view;
+            TL_stories.Boost boost = x85Var.getBoost();
             boolean z = boost.giveaway;
             if (!z || boost.stars <= 0) {
                 boolean z2 = boost.gift;
@@ -75,7 +75,7 @@ public final class fr0 extends bd5 implements a38 {
                     TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = new TLRPC.TL_payments_checkedGiftCode();
                     tL_payments_checkedGiftCode.giveaway_msg_id = boost.giveaway_msg_id;
                     tL_payments_checkedGiftCode.to_id = boost.user_id;
-                    tL_payments_checkedGiftCode.from_id = kq7.w1(mfe.w0).C1(-this.m0.id);
+                    tL_payments_checkedGiftCode.from_id = wp7.w1(aee.w0).C1(-this.m0.id);
                     int i2 = boost.date;
                     tL_payments_checkedGiftCode.date = i2;
                     tL_payments_checkedGiftCode.via_giveaway = boost.giveaway;
@@ -88,28 +88,28 @@ public final class fr0 extends bd5 implements a38 {
                     } else {
                         tL_payments_checkedGiftCode.boost = boost;
                     }
-                    new q55(this, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
+                    new p55(this, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
                 } else if (z && boost.user_id == -1) {
-                    x41 x41Var = new x41(getParentActivity(), getResourceProvider());
-                    x41Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
-                    x41Var.b.setText(qo6.M0(2131753258, null));
-                    x41Var.b.setSingleLine(false);
-                    x41Var.b.setMaxLines(2);
-                    q51.g(this, x41Var, 2750).j();
+                    w41 w41Var = new w41(getParentActivity(), getResourceProvider());
+                    w41Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
+                    w41Var.b.setText(oo6.M0(2131753258, null));
+                    w41Var.b.setSingleLine(false);
+                    w41Var.b.setMaxLines(2);
+                    p51.g(this, w41Var, 2750).j();
                 } else if (!z2 && !z) {
-                    presentFragment(ProfileActivity.m3(y85Var.getDialogId()));
+                    presentFragment(ProfileActivity.m3(x85Var.getDialogId()));
                 }
             } else {
-                wib.q1(context, this.W, this.V, boost, getResourceProvider());
+                xhb.q1(context, this.W, this.V, boost, getResourceProvider());
             }
         }
-        boolean z3 = view instanceof hod;
+        boolean z3 = view instanceof ymd;
         long j = this.V;
         if (z3) {
             yp0.z0(this, this.resourceProvider, j, null);
         }
-        if (view instanceof b95) {
-            yp0.z0(this, this.resourceProvider, j, ((b95) view).getPrepaidGiveaway());
+        if (view instanceof a95) {
+            yp0.z0(this, this.resourceProvider, j, ((a95) view).getPrepaidGiveaway());
         }
         if (((er0) this.g0.get(i)).a == 9) {
             P0(Boolean.valueOf(this.h0 == 1));
@@ -117,22 +117,22 @@ public final class fr0 extends bd5 implements a38 {
     }
 
     public final void N0(CountDownLatch countDownLatch, wq0 wq0Var) {
-        ihd ihdVar = new ihd();
-        ihdVar.limit = this.q0;
-        ihdVar.offset = this.n0;
+        yfd yfdVar = new yfd();
+        yfdVar.limit = this.q0;
+        yfdVar.offset = this.n0;
         int i = this.W;
-        ihdVar.peer = kq7.w1(i).n1(this.V);
-        ConnectionsManager.getInstance(i).sendRequest(ihdVar, new aq0((Object) this, (Object) countDownLatch, (Object) wq0Var, (byte) 4), 2);
+        yfdVar.peer = wp7.w1(i).n1(this.V);
+        ConnectionsManager.getInstance(i).sendRequest(yfdVar, new aq0((Object) this, (Object) countDownLatch, (Object) wq0Var, (byte) 4), 2);
     }
 
     public final void O0(CountDownLatch countDownLatch, wq0 wq0Var) {
-        ihd ihdVar = new ihd();
-        ihdVar.limit = this.p0;
-        ihdVar.gifts = true;
-        ihdVar.offset = this.o0;
+        yfd yfdVar = new yfd();
+        yfdVar.limit = this.p0;
+        yfdVar.gifts = true;
+        yfdVar.offset = this.o0;
         int i = this.W;
-        ihdVar.peer = kq7.w1(i).n1(this.V);
-        ConnectionsManager.getInstance(i).sendRequest(ihdVar, new aq0((Object) this, (Object) countDownLatch, (Object) wq0Var, (byte) 5), 2);
+        yfdVar.peer = wp7.w1(i).n1(this.V);
+        ConnectionsManager.getInstance(i).sendRequest(yfdVar, new aq0((Object) this, (Object) countDownLatch, (Object) wq0Var, (byte) 5), 2);
     }
 
     public final void P0(Boolean bool) {
@@ -163,19 +163,19 @@ public final class fr0 extends bd5 implements a38 {
         if (this.i0.getParent() != null) {
             ((ViewGroup) this.i0.getParent()).removeView(this.i0);
         }
-        opc opcVar = this.X;
-        if (opcVar != null) {
-            this.i0.h(opcVar, false);
+        goc gocVar = this.X;
+        if (gocVar != null) {
+            this.i0.h(gocVar, false);
             if (z) {
                 this.i0.setAlpha(0.0f);
                 this.i0.animate().alpha(1.0f).start();
             }
         }
         TLRPC.Chat chat = this.m0;
-        String M0 = qo6.M0(yg2.V(chat) ? 2131753544 : 2131753542, null);
-        SpannableStringBuilder X2 = an.X2(qo6.M0(yg2.V(chat) ? 2131753543 : 2131753541, null));
+        String M0 = oo6.M0(xg2.V(chat) ? 2131753544 : 2131753542, null);
+        SpannableStringBuilder X2 = an.X2(oo6.M0(xg2.V(chat) ? 2131753543 : 2131753541, null));
         b6 b6Var = new b6(getParentActivity(), (byte) 3);
-        b6Var.addView(this.X != null ? this.i0 : new View(b6Var.getContext()), tzg.d(-1, this.X != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
+        b6Var.addView(this.X != null ? this.i0 : new View(b6Var.getContext()), hyg.d(-1, this.X != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
         r0(M0, X2, b6Var, new cr0(this, getParentActivity()));
     }
 
@@ -184,11 +184,11 @@ public final class fr0 extends bd5 implements a38 {
         this.g0.clear();
         this.g0.add(new er0(14, false));
         if (this.X != null) {
-            this.g0.add(new er0(16, qo6.M0(2131744348, null)));
+            this.g0.add(new er0(16, oo6.M0(2131744348, null)));
             this.g0.add(new er0(0, false));
             this.g0.add(new er0(2, false));
             if (this.X.prepaid_giveaways.size() > 0) {
-                this.g0.add(new er0(12, qo6.M0(2131753279, null)));
+                this.g0.add(new er0(12, oo6.M0(2131753279, null)));
                 int i = 0;
                 while (i < this.X.prepaid_giveaways.size()) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = this.X.prepaid_giveaways.get(i);
@@ -200,9 +200,9 @@ public final class fr0 extends bd5 implements a38 {
                     arrayList2.add(er0Var);
                     i++;
                 }
-                this.g0.add(new er0(6, qo6.M0(2131753241, null)));
+                this.g0.add(new er0(6, oo6.M0(2131753241, null)));
             }
-            this.g0.add(new er0(13, qo6.M0(2131753561, null)));
+            this.g0.add(new er0(13, oo6.M0(2131753561, null)));
             if (this.h0 == 0) {
                 if (this.a0.isEmpty()) {
                     this.g0.add(new er0(8, false));
@@ -220,7 +220,7 @@ public final class fr0 extends bd5 implements a38 {
                     } else {
                         arrayList3.add(new er0(7, false));
                     }
-                    this.g0.add(new er0(6, qo6.M0(yg2.V(this.m0) ? 2131753560 : 2131753559, null)));
+                    this.g0.add(new er0(6, oo6.M0(xg2.V(this.m0) ? 2131753560 : 2131753559, null)));
                 }
             } else if (this.b0.isEmpty()) {
                 this.g0.add(new er0(8, false));
@@ -238,14 +238,14 @@ public final class fr0 extends bd5 implements a38 {
                 } else {
                     arrayList4.add(new er0(7, false));
                 }
-                this.g0.add(new er0(6, qo6.M0(yg2.V(this.m0) ? 2131753560 : 2131753559, null)));
+                this.g0.add(new er0(6, oo6.M0(xg2.V(this.m0) ? 2131753560 : 2131753559, null)));
             }
-            this.g0.add(new er0(1, qo6.M0(2131748553, null)));
+            this.g0.add(new er0(1, oo6.M0(2131748553, null)));
             this.g0.add(new er0(3, this.X.boost_url));
-            if (kq7.w1(this.W).r4.f2.f && yg2.N(this.m0)) {
-                this.g0.add(new er0(6, qo6.M0(yg2.V(this.m0) ? 2131753224 : 2131753223, null)));
+            if (wp7.w1(this.W).r4.e2.f && xg2.N(this.m0)) {
+                this.g0.add(new er0(6, oo6.M0(xg2.V(this.m0) ? 2131753224 : 2131753223, null)));
                 this.g0.add(new er0(10, true));
-                this.g0.add(new er0(6, qo6.M0(yg2.V(this.m0) ? 2131753458 : 2131753457, null)));
+                this.g0.add(new er0(6, oo6.M0(xg2.V(this.m0) ? 2131753458 : 2131753457, null)));
             } else {
                 this.g0.add(new er0(6, ""));
             }
@@ -259,26 +259,26 @@ public final class fr0 extends bd5 implements a38 {
         }
     }
 
-    @Override // bd5, org.telegram.ui.ActionBar.e
+    @Override // ad5, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         View createView = super.createView(context);
         Q0(false);
-        lh3 lh3Var = new lh3();
-        lh3Var.m = false;
-        lh3Var.C = false;
-        this.c.setItemAnimator(lh3Var);
+        kh3 kh3Var = new kh3();
+        kh3Var.m = false;
+        kh3Var.C = false;
+        this.c.setItemAnimator(kh3Var);
         this.c.setOnItemClickListener(new k0(this, context, (byte) 2));
         Activity parentActivity = getParentActivity();
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         this.l0 = linearLayout;
         byte b = 1;
         linearLayout.setOrientation(1);
-        this.l0.addView(new ar0(parentActivity), tzg.t(100, 100, 17, 0, e38.E1, 0, 0));
-        ((ViewGroup) this.fragmentView).addView(this.l0, tzg.e(-1, -2, 17));
+        this.l0.addView(new ar0(parentActivity), hyg.t(100, 100, 17, 0, q28.E1, 0, 0));
+        ((ViewGroup) this.fragmentView).addView(this.l0, hyg.e(-1, -2, 17));
         this.l0.setAlpha(0.0f);
-        opc opcVar = this.X;
+        goc gocVar = this.X;
         LinearLayout linearLayout2 = this.l0;
-        if (opcVar == null) {
+        if (gocVar == null) {
             linearLayout2.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
             getMessagesController().I0().a(this.V, new xq0(this, b));
         } else {
@@ -289,13 +289,13 @@ public final class fr0 extends bd5 implements a38 {
         return createView;
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != e38.Y2) {
-            if (i == e38.v3) {
+        if (i != q28.Y2) {
+            if (i == q28.v3) {
                 if (this.V == ((Long) objArr[2]).longValue()) {
-                    this.X = (opc) objArr[0];
-                    this.Y = (uj1) objArr[1];
+                    this.X = (goc) objArr[0];
+                    this.Y = (tj1) objArr[1];
                     return;
                 }
                 return;
@@ -305,49 +305,49 @@ public final class fr0 extends bd5 implements a38 {
         TLRPC.Chat chat = (TLRPC.Chat) objArr[0];
         boolean booleanValue = ((Boolean) objArr[1]).booleanValue();
         List fragmentStack = getParentLayout().getFragmentStack();
-        e eVar = fragmentStack.size() >= 2 ? (e) xr1.n(2, fragmentStack) : null;
-        if (eVar instanceof cd2) {
+        e eVar = fragmentStack.size() >= 2 ? (e) wr1.n(2, fragmentStack) : null;
+        if (eVar instanceof bd2) {
             ((ActionBarLayout) getParentLayout()).c0(eVar, false);
         }
         List fragmentStack2 = getParentLayout().getFragmentStack();
-        e eVar2 = fragmentStack2.size() >= 2 ? (e) xr1.n(2, fragmentStack2) : null;
+        e eVar2 = fragmentStack2.size() >= 2 ? (e) wr1.n(2, fragmentStack2) : null;
         if (!booleanValue) {
             finishFragment();
-            if ((eVar2 instanceof ProfileActivity) || (eVar2 instanceof rx1)) {
+            if ((eVar2 instanceof ProfileActivity) || (eVar2 instanceof qx1)) {
                 tp0.f(eVar2, chat, false);
                 return;
             }
             return;
         }
-        e eVar3 = fragmentStack2.size() >= 3 ? (e) xr1.n(3, fragmentStack2) : null;
+        e eVar3 = fragmentStack2.size() >= 3 ? (e) wr1.n(3, fragmentStack2) : null;
         if (eVar2 instanceof ProfileActivity) {
             ((ActionBarLayout) getParentLayout()).c0(eVar2, false);
         }
         finishFragment();
-        if (eVar3 instanceof rx1) {
+        if (eVar3 instanceof qx1) {
             tp0.f(eVar3, chat, true);
         }
-        if (eVar2 instanceof rx1) {
+        if (eVar2 instanceof qx1) {
             tp0.f(eVar2, chat, true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, e38.Y2);
-        getNotificationCenter().b(this, e38.v3);
+        getNotificationCenter().b(this, q28.Y2);
+        getNotificationCenter().b(this, q28.v3);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, e38.Y2);
-        getNotificationCenter().n(this, e38.v3);
+        getNotificationCenter().n(this, q28.Y2);
+        getNotificationCenter().n(this, q28.v3);
         super.onFragmentDestroy();
     }
 
-    @Override // bd5
-    public final to9 s0() {
+    @Override // ad5
+    public final un9 s0() {
         return this.j0;
     }
 }

@@ -1,31 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eqa implements p41 {
-    public final /* synthetic */ q51 a;
-    public final /* synthetic */ gqa b;
-
-    public eqa(gqa gqaVar, q51 q51Var) {
-        this.b = gqaVar;
-        this.a = q51Var;
-    }
-
-    @Override // p41
-    public final void a() {
-        this.b.H.add(this.a);
-    }
-
-    @Override // p41
-    public final void b() {
-        this.b.H.remove(this.a);
-    }
-
-    @Override // p41
-    public final void c() {
-    }
-
-    @Override // p41
-    public final void d(q51 q51Var) {
-    }
+public final class eqa {
+    public float[] a;
+    public Bitmap g;
+    public ya5 h;
+    public Bitmap i;
+    public boolean j;
+    public int m;
+    public Bitmap n;
+    public Canvas o;
+    public final za5 b = new za5();
+    public final ab5 c = new ab5();
+    public final ab5 d = new ab5();
+    public final Paint e = new Paint(2);
+    public final Paint f = new Paint(5);
+    public float k = 1.0f;
+    public int l = -1;
 }

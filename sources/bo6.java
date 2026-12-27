@@ -1,48 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bo6 implements qua {
-    public final Bundle a;
+public final /* synthetic */ class bo6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a56 b;
+    public final /* synthetic */ ko6 c;
 
-    public bo6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public /* synthetic */ bo6(a56 a56Var, ko6 ko6Var, byte b) {
+        this.a = b;
+        this.b = a56Var;
+        this.c = ko6Var;
     }
 
-    @Override // qua
-    public final Object a(p13 p13Var) {
-        return rde.a;
-    }
-
-    @Override // qua
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ko6 ko6Var = this.c;
+        a56 a56Var = this.b;
+        switch (b) {
+            case 0:
+                a56Var.run();
+                ko6Var.a();
+                break;
+            default:
+                a56Var.run();
+                ko6Var.a();
+                break;
         }
-        return null;
-    }
-
-    @Override // qua
-    public final ry3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new ry3(srg.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), vy3.d));
-        }
-        return null;
-    }
-
-    @Override // qua
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
     }
 }

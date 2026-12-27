@@ -6,10 +6,12 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class j0d extends TLMethod {
-    public a4c chatlist;
+    private int flags;
+    public TLRPC.InputPeer id;
+    public boolean my_stories_from;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -18,12 +20,15 @@ public final class j0d extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatlists.hideChatlistUpdates";
+        return "contacts.unblock";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1726252795);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1252994264);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

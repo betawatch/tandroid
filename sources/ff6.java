@@ -1,32 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ff6 implements ke9 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile ke9 b;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-    public ff6(ke9 ke9Var) {
-        this.b = ke9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ff6 implements kd9 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((kd9) it.next()).get());
+        }
+        this.a = null;
     }
 
-    @Override // ke9
+    @Override // kd9
     public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.a;
-            if (obj == obj3) {
-                obj = this.b.get();
-                this.a = obj;
-                this.b = null;
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
             }
         }
-        return obj;
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

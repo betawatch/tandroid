@@ -1,47 +1,40 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uu7 extends ru7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class uu7 implements ws7 {
+    public final int a;
 
-    public uu7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public uu7(int i) {
+        this.a = i;
     }
 
-    @Override // ru7, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.g(this);
+    @Override // ws7
+    public final bx4 a() {
+        return null;
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        sae saeVar = new sae(Executors.callable(runnable, null));
-        return new su7(saeVar, this.b.schedule(saeVar, j, timeUnit));
+    @Override // ws7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tu7 tu7Var = new tu7(runnable);
-        return new su7(tu7Var, this.b.scheduleAtFixedRate(tu7Var, j, j2, timeUnit));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof uu7) && this.a == ((uu7) obj).a;
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tu7 tu7Var = new tu7(runnable);
-        return new su7(tu7Var, this.b.scheduleWithFixedDelay(tu7Var, j, j2, timeUnit));
+    public final int hashCode() {
+        return this.a;
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        sae saeVar = new sae(callable);
-        return new su7(saeVar, this.b.schedule(saeVar, j, timeUnit));
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
+    }
+
+    @Override // ws7
+    public final void b(d67 d67Var) {
     }
 }

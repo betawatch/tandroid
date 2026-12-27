@@ -1,38 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class lgh {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ohh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    po6.j(ayb.i(i2, "negative size: "));
-                    return;
+    public static String a(xsg xsgVar) {
+        StringBuilder sb = new StringBuilder(xsgVar.g());
+        for (int i = 0; i < xsgVar.g(); i++) {
+            byte c = xsgVar.c(i);
+            if (c == 34) {
+                sb.append("\\\"");
+            } else if (c == 39) {
+                sb.append("\\'");
+            } else if (c != 92) {
+                switch (c) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (c < 32 || c > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((c >>> 6) & 3) + 48));
+                            sb.append((char) (((c >>> 3) & 7) + 48));
+                            sb.append((char) ((c & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) c);
+                            break;
+                        }
+                        break;
                 }
-                a = ohh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            } else {
+                sb.append("\\\\");
             }
-            throw new IndexOutOfBoundsException(a);
         }
-    }
-
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ohh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return ohh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return ohh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        po6.j(ayb.i(i2, "negative size: "));
-        return null;
+        return sb.toString();
     }
 }

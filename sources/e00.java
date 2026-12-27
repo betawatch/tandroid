@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class e00 extends u8f {
+public final class e00 extends f7f {
     public final /* synthetic */ m00 g;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,22 +13,22 @@ public final class e00 extends u8f {
         this.g = m00Var;
     }
 
-    @Override // u8f
-    public final void b(h9f h9fVar) {
-        if ((h9fVar.a.c() & 8) != 0) {
+    @Override // f7f
+    public final void b(s7f s7fVar) {
+        if ((s7fVar.a.c() & 8) != 0) {
             m00 m00Var = this.g;
             m00Var.X = false;
             m00Var.b.removeCallbacks(m00Var.Y);
         }
-        super.b(h9fVar);
+        super.b(s7fVar);
     }
 
-    @Override // u8f
-    public final void c(h9f h9fVar) {
+    @Override // f7f
+    public final void c(s7f s7fVar) {
         m00 m00Var = this.g;
         c00 c00Var = m00Var.Y;
         j00 j00Var = m00Var.b;
-        if (Build.VERSION.SDK_INT < 30 || (h9fVar.a.c() & 8) == 0) {
+        if (Build.VERSION.SDK_INT < 30 || (s7fVar.a.c() & 8) == 0) {
             return;
         }
         m00Var.X = true;
@@ -36,14 +36,14 @@ public final class e00 extends u8f {
         j00Var.postDelayed(c00Var, 150L);
     }
 
-    @Override // u8f
-    public final x5b e(h9f h9fVar, x5b x5bVar) {
-        if ((h9fVar.a.c() & 8) != 0) {
+    @Override // f7f
+    public final y4b e(s7f s7fVar, y4b y4bVar) {
+        if ((s7fVar.a.c() & 8) != 0) {
             m00 m00Var = this.g;
             m00Var.X = false;
             m00Var.b.removeCallbacks(m00Var.Y);
         }
-        super.e(h9fVar, x5bVar);
-        return x5bVar;
+        super.e(s7fVar, y4bVar);
+        return y4bVar;
     }
 }

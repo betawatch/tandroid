@@ -1,57 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class z1f {
+    public final int a;
+    public final long b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class z1f extends FrameLayout implements hrd {
-    public final krd a;
-    public final vg0 b;
-    public final TextView c;
-    public final TextView d;
-
-    public z1f(Context context, krd krdVar) {
-        super(context);
-        this.a = krdVar;
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        vg0Var.setRoundRadius(an.M(10.0f));
-        addView(vg0Var, tzg.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = de9.l(linearLayout, textView, tzg.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, tzg.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+    public z1f(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.t6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        int i = ord.A6;
-        krd krdVar = this.a;
-        this.c.setTextColor(ord.u0(i, krdVar));
-        this.d.setTextColor(ord.u0(ord.t6, krdVar));
+    public static z1f a(og3 og3Var, td8 td8Var) {
+        og3Var.e(td8Var.a, 0, 8, false);
+        td8Var.N(0);
+        return new z1f(td8Var.m(), td8Var.r());
     }
 }

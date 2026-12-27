@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class g0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 s1 s1Var = (s1) obj;
-                ((v89) s1Var).i0.e.c.r = false;
+                ((w79) s1Var).i0.e.c.r = false;
                 FrameLayout frameLayout = s1Var.N;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(s1Var.O);
@@ -88,7 +88,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 }
                 break;
             case 4:
-                ((sz2) obj).run();
+                ((rz2) obj).run();
                 break;
             case 5:
                 kb kbVar = (kb) obj;
@@ -159,12 +159,12 @@ public final class g0 extends AnimatorListenerAdapter {
             case 12:
                 du duVar = (du) obj;
                 Button button = duVar.n;
-                id9 id9Var = duVar.f;
-                if (button == id9Var) {
+                ic9 ic9Var = duVar.f;
+                if (button == ic9Var) {
                     duVar.e.setVisibility(4);
                     break;
                 } else {
-                    id9Var.setVisibility(4);
+                    ic9Var.setVisibility(4);
                     break;
                 }
             case 13:
@@ -200,7 +200,7 @@ public final class g0 extends AnimatorListenerAdapter {
                     m00Var.H = (byte) 0;
                     an.h3(new f00(this, null == true ? 1 : 0));
                 }
-                e38.e().k(e38.m1, 512);
+                q28.e().k(q28.m1, 512);
                 break;
             case 17:
                 j00 j00Var = (j00) obj;
@@ -208,7 +208,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     j00Var.c = null;
                 }
-                e38.e().k(e38.m1, 512);
+                q28.e().k(q28.m1, 512);
                 break;
             case 18:
                 vg0 vg0Var = (vg0) obj;
@@ -287,7 +287,7 @@ public final class g0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((v89) ((s1) obj)).i0.e.c.r = true;
+                ((w79) ((s1) obj)).i0.e.c.r = true;
                 break;
             case 20:
                 ((ke0) obj).setVisibility(0);

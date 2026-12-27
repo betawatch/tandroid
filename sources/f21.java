@@ -1,25 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface f21 {
-    void a(String str);
+public final class f21 {
+    public final long a;
+    public int b;
+    public d21 c;
+    public d21 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    void b(float f);
+    public f21(long j) {
+        this.a = j;
+    }
 
-    void c(m21 m21Var);
-
-    void d(long j);
-
-    void e(w11 w11Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    qi i(j21 j21Var, i21 i21Var);
-
-    e21 j(Runnable runnable, long j);
+    public final boolean a() {
+        if (this.h == null) {
+            return false;
+        }
+        Iterator it = this.k.values().iterator();
+        while (it.hasNext()) {
+            if (((n21) it.next()).i == null) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

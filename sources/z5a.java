@@ -1,226 +1,110 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
 import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class z5a extends FrameLayout {
-    public float H;
-    public final Paint a;
-    public final m79 b;
-    public final RectF c;
-    public float d;
-    public float e;
-    public float f;
-    public final Paint h;
-    public float n;
-    public boolean r;
-    public float[] s;
-    private final Path w;
-    public final PathMeasure x;
-    private final Path y;
+public final class z5a extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final /* synthetic */ byte a;
+    public pn9 b;
+    public on9 c;
 
-    public z5a(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        m79 m79Var = new m79(this, (byte) 1);
-        this.b = m79Var;
-        this.c = new RectF();
-        this.f = 1.0f;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        this.w = new Path();
-        this.x = new PathMeasure();
-        this.y = new Path();
-        this.H = 1.0f;
-        a(paint, 0.2f);
-        a(m79Var, 1.0f);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(an.O(1.5f) + an.M(4.0f));
-        setWillNotDraw(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z5a(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(4.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    public final void b(Canvas canvas) {
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = (Math.min(getWidth(), getHeight()) / 2.0f) - this.e;
-        float M = an.M(20.0f) + min + an.M(2.0f);
-        float degrees = (float) Math.toDegrees(an.M(120.0f) / M);
-        float max = Math.max(0.0f, Math.min(1.0f, this.f)) * degrees;
-        if (max > 0.01f) {
-            float[] fArr = this.s;
-            m79 m79Var = this.b;
-            Paint paint = this.a;
-            Paint paint2 = this.h;
-            if (fArr == null) {
-                RectF rectF = this.c;
-                rectF.set(width - M, height - M, width + M, height + M);
-                int alpha = m79Var.getAlpha();
-                paint2.setColor(-16777216);
-                paint2.setAlpha(this.r ? 0 : Math.round(alpha * 0.06f));
-                float f = max / 2.0f;
-                float f2 = f + 90.0f;
-                float f3 = -max;
-                canvas.drawArc(rectF, f2, f3, false, paint2);
-                paint.setAlpha(Math.round(((this.r ? 0.3f : 0.25f) - (this.n * 0.1f)) * alpha));
-                canvas.drawArc(rectF, f2, f3, false, paint);
-                float f4 = this.d * degrees;
-                float f5 = (degrees / 2.0f) + 90.0f;
-                float min2 = Math.min(f2, f5);
-                float max2 = min2 - Math.max(90.0f - f, f5 - f4);
-                if (max2 > 0.01f) {
-                    canvas.drawArc(rectF, min2, -max2, false, m79Var);
-                    return;
-                }
-                return;
-            }
-            float M2 = an.M(2.0f) + an.M(20.0f);
-            float f6 = degrees / 2.0f;
-            float f7 = f6 + 90.0f;
-            float f8 = 90.0f - f6;
-            this.w.rewind();
-            int i = 0;
-            while (i <= 48) {
-                float f9 = width;
-                float c = qz6.c(f8 - f7, i, 48.0f, f7);
-                float f10 = height;
-                float f11 = min;
-                double radians = Math.toRadians(c);
-                int length = fArr.length;
-                float f12 = length * ((((c % 360.0f) + 360.0f) % 360.0f) / 360.0f);
-                int i2 = (int) f12;
-                int i3 = i2 % length;
-                int i4 = (i3 + 1) % length;
-                float f13 = fArr[i3];
-                float f14 = ((((fArr[i4] - f13) * (f12 - i2)) + f13) * f11) + M2;
-                float cos = (((float) Math.cos(radians)) * f14) + f9;
-                float sin = (((float) Math.sin(radians)) * f14) + f10;
-                Path path = this.w;
-                if (i == 0) {
-                    path.moveTo(cos, sin);
-                } else {
-                    path.lineTo(cos, sin);
-                }
-                i++;
-                height = f10;
-                min = f11;
-                width = f9;
-            }
-            Path path2 = this.w;
-            PathMeasure pathMeasure = this.x;
-            pathMeasure.setPath(path2, false);
-            float length2 = pathMeasure.getLength();
-            float f15 = (max * 0.5f) / degrees;
-            float f16 = 0.5f - f15;
-            float f17 = f15 + 0.5f;
-            int alpha2 = m79Var.getAlpha();
-            this.y.rewind();
-            float f18 = length2 * f16;
-            pathMeasure.getSegment(f18, length2 * f17, this.y, true);
-            paint2.setColor(-16777216);
-            paint2.setAlpha(this.r ? 0 : Math.round(alpha2 * 0.06f));
-            canvas.drawPath(this.y, paint2);
-            paint.setAlpha(Math.round(((this.r ? 0.3f : 0.25f) - (this.n * 0.1f)) * alpha2));
-            canvas.drawPath(this.y, paint);
-            float min3 = Math.min(f17, Math.max(f16, this.d));
-            if (min3 > f16) {
-                this.y.rewind();
-                pathMeasure.getSegment(f18, length2 * min3, this.y, true);
-                canvas.drawPath(this.y, m79Var);
-            }
+    public static String h0(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
         }
+        if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+        }
+        return (i / 1000) + " kbps";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.H;
-        if (f <= 0.004f) {
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(oo6.M0(2131745546, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new t39(this, (byte) 10));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                pn9 pn9Var = new pn9(context, null);
+                this.b = pn9Var;
+                pn9Var.z1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new vh6());
+                this.b.setVerticalScrollBarEnabled(false);
+                pn9 pn9Var2 = this.b;
+                i50 i50Var = new i50(context, (byte) 1);
+                this.c = i50Var;
+                pn9Var2.setAdapter(i50Var);
+                this.b.setOnItemClickListener(new if9(this, (byte) 5));
+                frameLayout.addView(this.b, hyg.c(-1.0f, -1));
+                break;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(oo6.M0(2131753872, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                pn9 pn9Var3 = new pn9(context, null);
+                this.b = pn9Var3;
+                pn9Var3.setSectionsDrawBackground(true);
+                this.b.z1();
+                this.b.setLayoutManager(new vh6());
+                this.b.setVerticalScrollBarEnabled(false);
+                pn9 pn9Var4 = this.b;
+                i50 i50Var2 = new i50(context, (byte) 0);
+                this.c = i50Var2;
+                pn9Var4.setAdapter(i50Var2);
+                this.b.setOnItemClickListener(new t(this, (byte) 6));
+                frameLayout2.addView(this.b, hyg.c(-1.0f, -1));
+                break;
         }
-        if (f >= 1.0f) {
-            b(canvas);
-            return;
-        }
-        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, getHeight() / 2.0f, getWidth(), getHeight(), Math.round(this.H * 255.0f));
-        b(canvas);
-        canvas.restoreToCount(saveLayerAlpha);
+        return this.fragmentView;
     }
 
-    public Paint getPaint() {
+    @Override // org.telegram.ui.ActionBar.e
+    public final pn9 getListViewForSimpleGlass() {
+        switch (this.a) {
+        }
         return this.b;
     }
 
-    public void setArcFade(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
+    public final void i0(int i, CharSequence[] charSequenceArr, ku9 ku9Var) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = oo6.M0(i, null);
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        alertDialog$Builder.e(charSequenceArr, new ij((Object) this, (Object) ku9Var, (byte) 10));
+        showDialog(dfVar);
     }
 
-    public void setArcInset(float f) {
-        this.e = f;
-        invalidate();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
     }
 
-    public void setArcReveal(float f) {
-        if (this.f == f) {
-            return;
-        }
-        this.f = f;
-        invalidate();
-    }
-
-    public void setDayTheme(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        invalidate();
-    }
-
-    public void setFlashK(float f) {
-        if (this.n == f) {
-            return;
-        }
-        this.n = f;
-        int f2 = gr2.f(f, -1, -16777216);
-        m79 m79Var = this.b;
-        m79Var.setColor(Color.argb(m79Var.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        Paint paint = this.a;
-        paint.setColor(Color.argb(paint.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.d == max) {
-            return;
-        }
-        this.d = max;
-        invalidate();
-    }
-
-    public void setShapeRadii(float[] fArr) {
-        this.s = fArr;
-        invalidate();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

@@ -1,62 +1,64 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wf2 b;
+public final class jf2 extends ImageReceiver {
+    public final /* synthetic */ byte Q1 = 0;
+    public final /* synthetic */ vf2 R1;
 
-    public /* synthetic */ jf2(wf2 wf2Var, byte b) {
-        this.a = b;
-        this.b = wf2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jf2(vf2 vf2Var) {
+        super(null);
+        this.R1 = vf2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean I2;
-        switch (this.a) {
+    @Override // org.telegram.messenger.ImageReceiver, xn
+    public final void invalidate() {
+        switch (this.Q1) {
             case 0:
-                pf2 pf2Var = this.b.rb;
-                if (pf2Var != null) {
-                    pf2Var.r();
+                super.invalidate();
+                vf2 vf2Var = this.R1;
+                if (vf2Var.F9 || vf2Var.f7 || vf2Var.o2() || vf2Var.n2()) {
+                    vf2Var.invalidate();
                     break;
                 }
                 break;
             default:
-                wf2 wf2Var = this.b;
-                jf2 jf2Var = wf2Var.Vb;
-                vh7 vh7Var = wf2Var.W5;
-                if (vh7Var != null && (I2 = wf2Var.I2(vh7Var)) != wf2Var.n3) {
-                    wf2Var.n3 = I2;
-                    if (I2) {
-                        vh7 vh7Var2 = wf2Var.W5;
-                        wf2Var.W5 = null;
-                        wf2Var.M3(vh7Var2, wf2Var.N, wf2Var.I, wf2Var.H, wf2Var.J);
-                    } else {
-                        an.i3(jf2Var, 1000L);
-                        wf2Var.Eb = true;
-                        int M = wf2Var.j7 - an.M(91.0f);
-                        wf2Var.k3 = new StaticLayout(TextUtils.ellipsize(qo6.M0(2131753919, null), ord.B2, M, TextUtils.TruncateAt.END), ord.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    }
-                }
-                if (!wf2Var.n3) {
-                    RectF rectF = wf2Var.i4;
-                    wf2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
-                    if (wf2Var.Eb) {
-                        an.i3(jf2Var, 1000L);
-                        break;
-                    }
-                } else {
-                    wf2Var.invalidate();
-                    wf2Var.Eb = false;
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver
+    public final void r0(int[] iArr) {
+        ix8 ix8Var;
+        switch (this.Q1) {
+            case 1:
+                super.r0(iArr);
+                vf2 vf2Var = this.R1;
+                int[] iArr2 = vf2Var.W0;
+                iArr2[0] = iArr[0];
+                iArr2[1] = iArr[1];
+                int M = an.M(6.0f);
+                iArr2[3] = M;
+                iArr2[2] = M;
+                bg2 bg2Var = vf2Var.A2;
+                if (bg2Var != null && (ix8Var = bg2Var.m) != null) {
+                    ix8Var.b.r0(iArr2);
                     break;
                 }
                 break;
+            default:
+                super.r0(iArr);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jf2(vf2 vf2Var, vf2 vf2Var2) {
+        super(vf2Var2);
+        this.R1 = vf2Var;
     }
 }

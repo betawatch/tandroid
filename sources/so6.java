@@ -1,49 +1,15 @@
 // default package
 
-import android.os.Build;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class so6 {
-    public static final so6 b = a(new Locale[0]);
-    public final uo6 a;
+public interface so6 {
+    String a();
 
-    public so6(uo6 uo6Var) {
-        this.a = uo6Var;
-    }
+    Object b();
 
-    public static so6 a(Locale... localeArr) {
-        return Build.VERSION.SDK_INT >= 24 ? new so6(new vo6(dk0.e(localeArr))) : new so6(new to6(localeArr));
-    }
+    Locale get(int i);
 
-    public static so6 b(String str) {
-        if (str == null || str.isEmpty()) {
-            return b;
-        }
-        String[] split = str.split(",", -1);
-        int length = split.length;
-        Locale[] localeArr = new Locale[length];
-        for (int i = 0; i < length; i++) {
-            String str2 = split[i];
-            int i2 = ro6.a;
-            localeArr[i] = Locale.forLanguageTag(str2);
-        }
-        return a(localeArr);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof so6) {
-            return this.a.equals(((so6) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
+    int size();
 }

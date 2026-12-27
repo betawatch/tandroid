@@ -1,14 +1,32 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class y0c {
-    public static final y0c a = new y0c();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class y0c extends x0c {
+    public boolean allow_custom;
+    private int flags;
 
-    public final a1c a(Looper looper, Handler.Callback callback) {
-        return new a1c(new Handler(looper, callback));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatReactionsAll";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.allow_custom = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1385335754);
+        int flag = TLObject.setFlag(this.flags, 1, this.allow_custom);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

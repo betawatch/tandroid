@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class wk0 {
-    public final w59 a;
+    public final x49 a;
     public final String b;
 
-    public /* synthetic */ wk0(sl2 sl2Var) {
-        this.a = (w59) sl2Var.b;
-        this.b = (String) sl2Var.c;
+    public /* synthetic */ wk0(rl2 rl2Var) {
+        this.a = (x49) rl2Var.b;
+        this.b = (String) rl2Var.c;
     }
 }

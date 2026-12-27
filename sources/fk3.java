@@ -1,34 +1,112 @@
 // default package
 
+import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fk3 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fk3 implements ScheduledExecutorService, AutoCloseable {
+    public final ExecutorService a;
+    public final ScheduledExecutorService b;
 
-    public /* synthetic */ fk3(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public fk3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+        this.a = executorService;
+        this.b = scheduledExecutorService;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                return ((gk3) obj3).a.submit(new uj3((Callable) obj2, (hk3) obj, (byte) 1));
-            default:
-                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
-        }
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.c(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return new ik3(new oq1((Object) this, (Object) runnable, j, (Object) timeUnit, (byte) 1));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new ik3(new ck3(this, runnable, j, j2, timeUnit, (byte) 0));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new ik3(new ck3(this, runnable, j, j2, timeUnit, (byte) 1));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        return new ik3(new oq1((Object) this, (Object) callable, j, (Object) timeUnit, (byte) 2));
     }
 }

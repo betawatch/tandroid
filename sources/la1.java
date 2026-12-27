@@ -1,62 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class la1 extends FrameLayout {
-    public final wk2 a;
-    public final FrameLayout b;
-    public final TextView c;
-    public boolean d;
-    public byte e;
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ ha1 h;
+public final class la1 extends ga1 {
+    public final ArrayList n;
+    public final /* synthetic */ ta1 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public la1(ha1 ha1Var, Context context, byte b) {
-        super(context);
-        this.f = b;
-        this.h = ha1Var;
-        wk2 wk2Var = new wk2(21, null, context);
-        this.a = wk2Var;
-        wk2Var.setDrawBackgroundAsArc(14);
-        wk2Var.b(ord.c7, ord.a7, ord.e7);
-        View view = new View(getContext());
-        view.setOnClickListener(new t91(this, (byte) 1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        qsd.X(textView, ord.h6, null);
-        if (qo6.a0) {
-            addView(wk2Var, tzg.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, tzg.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, tzg.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, tzg.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-            return;
-        }
-        addView(wk2Var, tzg.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, tzg.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, tzg.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, tzg.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    public la1(ta1 ta1Var) {
+        super(ta1Var, 2);
+        this.r = ta1Var;
+        this.n = new ArrayList();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            if (qo6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - an.M(48.0f), getMeasuredHeight() - 1, ord.h0);
-            } else {
-                canvas.drawLine(getMeasuredWidth() - an.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ord.h0);
+    @Override // ga1, fa1
+    public final void F() {
+        super.F();
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
             }
+            arrayList.add(new f17(0, ((ma1) arrayList2.get(i)).d.a.getPath(), 0, ((ma1) arrayList2.get(i)).d.d == 1, 0, 0));
+            i++;
         }
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        View view = qo9Var.a;
+        ka1 ka1Var = (ka1) view;
+        rwa rwaVar = (rwa) ka1Var.b.getChildAt(0);
+        ArrayList arrayList = this.e;
+        z91 z91Var = ((ma1) arrayList.get(i)).d;
+        boolean z = z91Var == view.getTag();
+        boolean z2 = i != arrayList.size() - 1;
+        view.setTag(z91Var);
+        File file = z91Var.a;
+        long lastModified = file.lastModified();
+        String M0 = z91Var.h == 5 ? oo6.M0(2131753894, null) : file.getName();
+        String s = oo6.s(lastModified / 1000, true);
+        String name = file.getName();
+        Pattern pattern = Utilities.a;
+        int lastIndexOf = name.lastIndexOf(46);
+        String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
+        rwaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+        if (!z) {
+            rwaVar.setPhoto(file.getPath());
+        }
+        rwaVar.getImageView().setRoundRadius(an.M(z91Var.h == 5 ? 20.0f : 4.0f));
+        ka1Var.d = z2;
+        ka1Var.c.setText(an.j0(z91Var.c, false, false));
+        ka1Var.a.a(this.r.h.j.contains(z91Var), z);
+    }
+
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        ka1 ka1Var = new ka1(this, viewGroup.getContext(), (byte) 0);
+        ka1Var.e = (byte) 2;
+        ka1Var.b.addView(new rwa(3, null, viewGroup.getContext()));
+        return new zm9(ka1Var);
     }
 }

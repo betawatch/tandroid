@@ -6,9 +6,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class m11 implements wme {
+public final class m11 implements hle {
     public int a;
     public boolean b;
     public Object c;
@@ -27,23 +27,23 @@ public final class m11 implements wme {
         }
     }
 
-    public final sqa a(usa usaVar) {
-        sqa sqaVar;
+    public final tpa a(vra vraVar) {
+        tpa tpaVar;
         synchronized (this.c) {
             int d = d();
-            sqaVar = new sqa(d, usaVar);
+            tpaVar = new tpa(d, vraVar);
             if (this.b) {
-                sqaVar.o();
+                tpaVar.o();
             } else {
-                ((pu) this.d).put(Integer.valueOf(d), sqaVar);
+                ((pu) this.d).put(Integer.valueOf(d), tpaVar);
             }
         }
-        return sqaVar;
+        return tpaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = xme.v0;
+        Object obj = ile.v0;
         if (i == 2) {
             Drawable[] drawableArr = PhotoViewer.i9;
             photoViewer.n();
@@ -52,14 +52,14 @@ public final class m11 implements wme {
                 photoViewer.l();
                 photoViewer.f8 = -1L;
             }
-            ht8 ht8Var = photoViewer.j0;
-            if (ht8Var == null || !ht8Var.y) {
-                rle rleVar = photoViewer.J2;
-                if (rleVar == null || !rleVar.c0()) {
+            hs8 hs8Var = photoViewer.j0;
+            if (hs8Var == null || !hs8Var.y) {
+                cke ckeVar = photoViewer.J2;
+                if (ckeVar == null || !ckeVar.c0()) {
                     z = false;
                 }
             } else {
-                z = ht8Var.K;
+                z = hs8Var.K;
             }
             this.b = z;
             if (z) {
@@ -72,16 +72,16 @@ public final class m11 implements wme {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        vp8 vp8Var = (vp8) this.c;
-        if (vp8Var != null) {
-            an.r(vp8Var);
-            ((vp8) this.c).run();
+        vo8 vo8Var = (vo8) this.c;
+        if (vo8Var != null) {
+            an.r(vo8Var);
+            ((vo8) this.c).run();
         }
         Drawable[] drawableArr = PhotoViewer.i9;
         photoViewer.n();
         int i2 = photoViewer.g2;
         if (i2 == 1 && photoViewer.D2 != null) {
-            Object obj = xme.v0;
+            Object obj = ile.v0;
             if (i == 2) {
                 photoViewer.l();
                 photoViewer.f8 = photoViewer.F8;
@@ -120,11 +120,11 @@ public final class m11 implements wme {
 
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        rle rleVar = photoViewer.J2;
-        if (rleVar == null) {
+        cke ckeVar = photoViewer.J2;
+        if (ckeVar == null) {
             return;
         }
-        if (rleVar.c0()) {
+        if (ckeVar.c0()) {
             photoViewer.K2 = false;
             photoViewer.J2.f0();
             photoViewer.i0.invalidate();
@@ -140,11 +140,11 @@ public final class m11 implements wme {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
         this.a = (int) (photoViewer.s8 * f);
         byte b = 2;
-        if (pxa.o() != 2) {
-            if (((vp8) this.c) == null) {
-                vp8 vp8Var = new vp8(this, b);
-                this.c = vp8Var;
-                an.i3(vp8Var, 100L);
+        if (pwa.o() != 2) {
+            if (((vo8) this.c) == null) {
+                vo8 vo8Var = new vo8(this, b);
+                this.c = vo8Var;
+                an.i3(vo8Var, 100L);
                 return;
             }
             return;
@@ -181,8 +181,8 @@ public final class m11 implements wme {
                 System.arraycopy(fArr, 0, fArr2, 0, 4);
                 byteBuffer.position(0);
                 for (int i3 = 0; i3 < 512; i3++) {
-                    int max = Math.max(0, Math.min(65535, Math.round(b7a.b(i3, fArr) * 2.0f * 65535.0f)));
-                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & e38.d4)).put((byte) 0).put((byte) -1);
+                    int max = Math.max(0, Math.min(65535, Math.round(b6a.b(i3, fArr) * 2.0f * 65535.0f)));
+                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & q28.d4)).put((byte) 0).put((byte) -1);
                 }
                 byteBuffer.position(0);
                 GLES20.glBindTexture(3553, this.a);

@@ -1,78 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class raf extends sv2 {
-    public final kj0 k;
-
-    public raf(kj0 kj0Var) {
-        this.k = kj0Var;
+public abstract class raf extends eaf {
+    @Override // eaf
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            Bundle bundle = (Bundle) jaf.a(parcel);
+            jaf.b(parcel);
+            e(bundle);
+            return true;
+        }
+        if (i == 3) {
+            Parcelable.Creator creator2 = Bundle.CREATOR;
+            Bundle bundle2 = (Bundle) jaf.a(parcel);
+            jaf.b(parcel);
+            c(bundle2);
+            return true;
+        }
+        if (i == 4) {
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            Bundle bundle3 = (Bundle) jaf.a(parcel);
+            jaf.b(parcel);
+            d(bundle3);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        Bundle bundle4 = (Bundle) jaf.a(parcel);
+        jaf.b(parcel);
+        b(bundle4);
+        return true;
     }
 
-    public void A(awd awdVar) {
-        n(new iv6(awdVar, (byte) 0));
-    }
+    public abstract void b(Bundle bundle);
 
-    public void B() {
-        y(null, this.k);
-    }
+    public abstract void c(Bundle bundle);
 
-    @Override // kj0
-    public boolean a(l67 l67Var) {
-        return this.k.a(l67Var);
-    }
+    public abstract void d(Bundle bundle);
 
-    @Override // kj0
-    public awd h() {
-        return this.k.h();
-    }
-
-    @Override // kj0
-    public final l67 i() {
-        return this.k.i();
-    }
-
-    @Override // kj0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // kj0
-    public final void m(w6e w6eVar) {
-        this.j = ghe.r(null);
-        B();
-    }
-
-    @Override // kj0
-    public void t(l67 l67Var) {
-        this.k.t(l67Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // sv2
-    public final xc7 u(Integer num, xc7 xc7Var) {
-        return z(xc7Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // sv2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // sv2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // sv2
-    public final void x(Integer num, kj0 kj0Var, awd awdVar) {
-        A(awdVar);
-    }
-
-    public xc7 z(xc7 xc7Var) {
-        return xc7Var;
-    }
+    public abstract void e(Bundle bundle);
 }

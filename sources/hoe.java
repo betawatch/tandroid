@@ -1,27 +1,24 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class hoe extends ViewOutlineProvider {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ float b;
+public final class hoe implements EglBase14.Context {
+    public final EGLContext a;
 
-    public hoe(int i, float f) {
-        this.a = i;
-        this.b = f;
+    public hoe(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        int height = view.getHeight() - i;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, height, f);
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

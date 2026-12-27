@@ -1,68 +1,39 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uwd {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
-
-    public uwd(String str) {
-        this.b = str;
+public enum uwd extends izd {
+    public uwd() {
+        super("RcdataLessthanSign", 10);
     }
 
-    public static void a(twd twdVar) {
-        if (twdVar != null) {
-            if (twdVar.b < 0) {
-                uwd uwdVar = twdVar.e;
-                int i = uwdVar.a;
-                uwdVar.a = i - 1;
-                twdVar.d = i;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        if (hn1Var.m('/')) {
+            swdVar.e();
+            swdVar.a(izd.w);
+            return;
+        }
+        if (hn1Var.o() && swdVar.o != null) {
+            String str = "</" + swdVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (hn1Var.p(lowerCase) <= -1 && hn1Var.p(upperCase) <= -1) {
+                nwd d = swdVar.d(false);
+                String str2 = swdVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                swdVar.i = d;
+                swdVar.k();
+                hn1Var.q();
+                swdVar.c = izd.a;
+                return;
             }
-            twdVar.b = System.currentTimeMillis();
         }
-    }
-
-    public static void b(uwd uwdVar) {
-        if (uwdVar != null) {
-            ArrayList arrayList = uwdVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - uwdVar.c;
-            StringBuilder sb = new StringBuilder(uwdVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((twd) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            mk4.b(sb.toString());
-        }
-    }
-
-    public static void c(uwd uwdVar, String str) {
-        if (uwdVar != null) {
-            uwdVar.d.add(new swd(uwdVar, str));
-        }
-    }
-
-    public static twd d(uwd uwdVar, String str) {
-        if (uwdVar == null) {
-            return null;
-        }
-        twd twdVar = new twd(uwdVar, str);
-        uwdVar.d.add(twdVar);
-        return twdVar;
+        swdVar.h("<");
+        swdVar.c = izd.c;
     }
 }

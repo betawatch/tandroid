@@ -15,14 +15,14 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rx extends FrameLayout implements omd, ppd {
-    public final zu5 a;
+public final class rx extends FrameLayout implements fld, god {
+    public final xu5 a;
     public final bz b;
     public final qx c;
     public yx d;
-    public final pmd e;
+    public final gld e;
     public int f;
     public int h;
     public int n;
@@ -30,33 +30,33 @@ public final class rx extends FrameLayout implements omd, ppd {
     public TL_iv.pageBlockTable s;
     public final px w;
 
-    public rx(Activity activity, zu5 zu5Var, bz bzVar) {
+    public rx(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
         this.w = new px(this, (byte) 0);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
-        qx qxVar = new qx(this, activity, zu5Var);
+        qx qxVar = new qx(this, activity, xu5Var);
         this.c = qxVar;
         qxVar.setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
         qxVar.setClipToPadding(false);
-        addView(qxVar, tzg.c(-2.0f, -1));
-        pmd pmdVar = new pmd(activity, this, ((o) zu5Var).T0);
-        this.e = pmdVar;
-        pmdVar.setOrientation(0);
-        pmdVar.setRowOrderPreserved(true);
-        qxVar.addView(pmdVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(qxVar, hyg.c(-2.0f, -1));
+        gld gldVar = new gld(activity, this, ((o) xu5Var).T0);
+        this.e = gldVar;
+        gldVar.setOrientation(0);
+        gldVar.setRowOrderPreserved(true);
+        qxVar.addView(gldVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
     public final void a() {
         int i = this.d == null ? 0 : 1;
-        pmd pmdVar = this.e;
-        int childCount = pmdVar.getChildCount();
+        gld gldVar = this.e;
+        int childCount = gldVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            imd e = pmdVar.e(i2);
-            hmd hmdVar = e.b;
-            if (hmdVar != null) {
-                hmdVar.l((an.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            zkd e = gldVar.e(i2);
+            ykd ykdVar = e.b;
+            if (ykdVar != null) {
+                ykdVar.l((an.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -65,8 +65,8 @@ public final class rx extends FrameLayout implements omd, ppd {
         }
     }
 
-    @Override // omd
-    public final hmd c(TL_iv.pageTableCell pagetablecell, int i) {
+    @Override // fld
+    public final ykd c(TL_iv.pageTableCell pagetablecell, int i) {
         if (pagetablecell == null) {
             return null;
         }
@@ -84,18 +84,18 @@ public final class rx extends FrameLayout implements omd, ppd {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.d;
         if (yxVar != null) {
             arrayList.add(yxVar);
         }
-        pmd pmdVar = this.e;
-        int childCount = pmdVar.getChildCount();
+        gld gldVar = this.e;
+        int childCount = gldVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            hmd hmdVar = pmdVar.e(i).b;
-            if (hmdVar != null) {
-                arrayList.add(hmdVar);
+            ykd ykdVar = gldVar.e(i).b;
+            if (ykdVar != null) {
+                arrayList.add(ykdVar);
             }
         }
     }
@@ -104,48 +104,48 @@ public final class rx extends FrameLayout implements omd, ppd {
         return o.y1;
     }
 
-    @Override // omd
+    @Override // fld
     public Paint getHeaderPaint() {
         return o.z1;
     }
 
-    @Override // omd
+    @Override // fld
     public Paint getLinePaint() {
         return o.x1;
     }
 
-    @Override // omd
+    @Override // fld
     public Paint getStripPaint() {
         return o.A1;
     }
 
-    @Override // android.view.View, xpd
+    @Override // android.view.View, ood
     public final void invalidate() {
         super.invalidate();
         this.e.invalidate();
     }
 
-    @Override // omd
-    public final void j(hmd hmdVar, int i) {
-        if (!(hmdVar instanceof yx)) {
+    @Override // fld
+    public final void j(ykd ykdVar, int i) {
+        if (!(ykdVar instanceof yx)) {
             return;
         }
-        zu5 zu5Var = this.a;
-        if (zu5Var.I.isEmpty() || zu5Var.J == null) {
+        xu5 xu5Var = this.a;
+        if (xu5Var.I.isEmpty() || xu5Var.J == null) {
             return;
         }
-        yx yxVar = (yx) hmdVar;
+        yx yxVar = (yx) ykdVar;
         String lowerCase = yxVar.d.getText().toString().toLowerCase();
         int i2 = 0;
         while (true) {
-            int indexOf = lowerCase.indexOf(zu5Var.J, i2);
+            int indexOf = lowerCase.indexOf(xu5Var.J, i2);
             if (indexOf < 0) {
                 return;
             }
-            int length = zu5Var.J.length() + indexOf;
+            int length = xu5Var.J.length() + indexOf;
             if (indexOf == 0 || an.M1(lowerCase.charAt(indexOf - 1))) {
                 HashMap hashMap = this.b.H;
-                String str = zu5Var.J + this.s + yxVar.r + indexOf;
+                String str = xu5Var.J + this.s + yxVar.r + indexOf;
                 StaticLayout staticLayout = yxVar.d;
                 hashMap.put(str, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
             }
@@ -160,12 +160,12 @@ public final class rx extends FrameLayout implements omd, ppd {
         if (yxVar != null) {
             yxVar.k(this);
         }
-        pmd pmdVar = this.e;
-        int childCount = pmdVar.getChildCount();
+        gld gldVar = this.e;
+        int childCount = gldVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            hmd hmdVar = pmdVar.e(i).b;
-            if (hmdVar != null) {
-                hmdVar.k(this);
+            ykd ykdVar = gldVar.e(i).b;
+            if (ykdVar != null) {
+                ykdVar.k(this);
             }
         }
     }
@@ -177,12 +177,12 @@ public final class rx extends FrameLayout implements omd, ppd {
         if (yxVar != null) {
             yxVar.h(this);
         }
-        pmd pmdVar = this.e;
-        int childCount = pmdVar.getChildCount();
+        gld gldVar = this.e;
+        int childCount = gldVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            hmd hmdVar = pmdVar.e(i).b;
-            if (hmdVar != null) {
-                hmdVar.h(this);
+            ykd ykdVar = gldVar.e(i).b;
+            if (ykdVar != null) {
+                ykdVar.h(this);
             }
         }
     }
@@ -193,22 +193,22 @@ public final class rx extends FrameLayout implements omd, ppd {
             return;
         }
         yx yxVar = this.d;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         if (yxVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            o.s(zu5Var, canvas, this, 0);
+            o.s(xu5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, zu5Var, this.s, getMeasuredHeight());
+        o.r(canvas, xu5Var, this.s, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -243,15 +243,15 @@ public final class rx extends FrameLayout implements omd, ppd {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            zu5 zu5Var = this.a;
+            xu5 xu5Var = this.a;
             if (i5 > 0) {
                 int M2 = an.M(i5 * 14);
                 this.f = M2;
-                M = g19.D(zu5Var, 18.0f, M2);
+                M = g09.D(xu5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.n = an.M(18.0f);
                 M = an.M(36.0f);
             }
@@ -273,7 +273,7 @@ public final class rx extends FrameLayout implements omd, ppd {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - rxVar.f, TLObject.FLAG_30);
             qx qxVar = rxVar.c;
             qxVar.measure(makeMeasureSpec, 0);
-            i3 = de9.v(8.0f, qxVar.getMeasuredHeight(), i4);
+            i3 = dd9.v(8.0f, qxVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = rxVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += an.M(8.0f);
@@ -290,14 +290,14 @@ public final class rx extends FrameLayout implements omd, ppd {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         rx rxVar;
         MotionEvent motionEvent2;
-        pmd pmdVar = this.e;
-        int childCount = pmdVar.getChildCount();
+        gld gldVar = this.e;
+        int childCount = gldVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            imd e = pmdVar.e(i);
-            hmd hmdVar = e.b;
-            if (hmdVar instanceof yx) {
-                yx yxVar = (yx) hmdVar;
+            zkd e = gldVar.e(i);
+            ykd ykdVar = e.b;
+            if (ykdVar instanceof yx) {
+                yx yxVar = (yx) ykdVar;
                 qx qxVar = this.c;
                 rx rxVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -322,25 +322,25 @@ public final class rx extends FrameLayout implements omd, ppd {
     public void setBlock(TL_iv.pageBlockTable pageblocktable) {
         int i;
         this.s = pageblocktable;
-        int i2 = ord.X5;
+        int i2 = fqd.X5;
         ((o) this.a).getClass();
-        an.y3(this.c, ord.v0(null, i2, false));
-        pmd pmdVar = this.e;
-        pmdVar.U.clear();
-        pmdVar.O.clear();
-        pmdVar.i();
-        pmdVar.setDrawLines(this.s.bordered);
-        pmdVar.setStriped(this.s.striped);
+        an.y3(this.c, fqd.v0(null, i2, false));
+        gld gldVar = this.e;
+        gldVar.U.clear();
+        gldVar.O.clear();
+        gldVar.i();
+        gldVar.setDrawLines(this.s.bordered);
+        gldVar.setStriped(this.s.striped);
         bz bzVar = this.b;
-        pmdVar.setRtl(bzVar != null && bzVar.K);
+        gldVar.setRtl(bzVar != null && bzVar.K);
         if (this.s.rows.isEmpty()) {
             i = 0;
         } else {
-            l6c l6cVar = this.s.rows.get(0);
-            int size = l6cVar.cells.size();
+            d5c d5cVar = this.s.rows.get(0);
+            int size = d5cVar.cells.size();
             i = 0;
             for (int i3 = 0; i3 < size; i3++) {
-                int i4 = l6cVar.cells.get(i3).colspan;
+                int i4 = d5cVar.cells.get(i3).colspan;
                 if (i4 == 0) {
                     i4 = 1;
                 }
@@ -349,11 +349,11 @@ public final class rx extends FrameLayout implements omd, ppd {
         }
         int size2 = this.s.rows.size();
         for (int i5 = 0; i5 < size2; i5++) {
-            l6c l6cVar2 = this.s.rows.get(i5);
-            int size3 = l6cVar2.cells.size();
+            d5c d5cVar2 = this.s.rows.get(i5);
+            int size3 = d5cVar2.cells.size();
             int i6 = 0;
             for (int i7 = 0; i7 < size3; i7++) {
-                TL_iv.pageTableCell pagetablecell = l6cVar2.cells.get(i7);
+                TL_iv.pageTableCell pagetablecell = d5cVar2.cells.get(i7);
                 int i8 = pagetablecell.colspan;
                 if (i8 == 0) {
                     i8 = 1;
@@ -363,14 +363,14 @@ public final class rx extends FrameLayout implements omd, ppd {
                     i9 = 1;
                 }
                 if (pagetablecell.text != null) {
-                    pmdVar.c(pagetablecell, i6, i5, i8);
+                    gldVar.c(pagetablecell, i6, i5, i8);
                 } else {
-                    pmdVar.b(i6, i5, i8, i9);
+                    gldVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        pmdVar.setColumnCount(i);
+        gldVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

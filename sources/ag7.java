@@ -1,9 +1,168 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface ag7 {
-    boolean C0(hf7 hf7Var);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.ViewGroup;
 
-    void e(hf7 hf7Var, boolean z);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ag7 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public vf2 m;
+
+    public final void a() {
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        int i = bounds.left;
+        float f = (i - centerX) * (i - centerX);
+        int i2 = bounds.top;
+        this.g = (float) Math.ceil(Math.sqrt(jl4.z(i2, centerY, i2 - centerY, f)));
+    }
+
+    public final float b() {
+        float f = this.d;
+        return (f <= 0.0f || f >= 1.0f) ? f : this.e ? c93.h.getInterpolation(f) : 1.0f - c93.h.getInterpolation(1.0f - f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
+    
+        if (r7 < 0.0f) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
+    
+        if (r7 < 0.0f) goto L22;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float f;
+        vf2 vf2Var;
+        Paint paint = this.a;
+        float f2 = this.d;
+        if (f2 == 1.0f) {
+            Rect bounds = getBounds();
+            Paint paint2 = this.b;
+            if (paint2 != null) {
+                paint = paint2;
+            }
+            canvas.drawRect(bounds, paint);
+        } else if (f2 != 0.0f) {
+            float interpolation = this.e ? c93.h.getInterpolation(f2) : 1.0f - c93.h.getInterpolation(1.0f - f2);
+            Rect bounds2 = getBounds();
+            float centerX = bounds2.centerX();
+            float centerY = bounds2.centerY();
+            float f3 = this.j;
+            if (f3 >= 0.0f) {
+                f = this.k;
+            }
+            f3 = this.h;
+            if (f3 >= 0.0f) {
+                f = this.i;
+            }
+            f = centerY;
+            f3 = centerX;
+            float f4 = 1.0f - interpolation;
+            float z = jl4.z(f3, centerX, f4, centerX);
+            float z2 = jl4.z(f, centerY, f4, centerY);
+            float f5 = this.g * interpolation;
+            Paint paint3 = this.b;
+            if (paint3 != null) {
+                paint = paint3;
+            }
+            canvas.drawCircle(z, z2, f5, paint);
+        }
+        if (!this.f) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        if (j > 20) {
+            j = 17;
+        }
+        this.c = elapsedRealtime;
+        boolean z3 = this.e;
+        float f6 = this.d;
+        if (z3) {
+            float f7 = (j / 240.0f) + f6;
+            this.d = f7;
+            if (f7 >= 1.0f) {
+                this.d = 1.0f;
+                this.h = -1.0f;
+                this.i = -1.0f;
+                this.j = -1.0f;
+                this.k = -1.0f;
+                this.f = false;
+            }
+            vf2Var = this.m;
+            if (vf2Var == null) {
+                vf2Var.invalidate();
+                if (vf2Var.getParent() != null) {
+                    ((ViewGroup) vf2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        float f8 = f6 - (j / 240.0f);
+        this.d = f8;
+        if (f8 <= 0.0f) {
+            this.d = 0.0f;
+            this.h = -1.0f;
+            this.i = -1.0f;
+            this.j = -1.0f;
+            this.k = -1.0f;
+            this.f = false;
+        }
+        vf2Var = this.m;
+        if (vf2Var == null) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
+    }
 }

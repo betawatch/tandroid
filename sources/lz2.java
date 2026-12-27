@@ -1,165 +1,119 @@
 // default package
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.io.Serializable;
-import java.util.ArrayList;
+import android.app.Activity;
 import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lz2 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lz2 implements Runnable {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
     public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Serializable h;
-    public final /* synthetic */ Serializable i;
-    public final /* synthetic */ Object j;
-    public final /* synthetic */ Object k;
-    public final /* synthetic */ Object l;
-    public final /* synthetic */ Cloneable m;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ lz2(b03 b03Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, i1d i1dVar, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
-        this.d = b03Var;
-        this.e = hashMap;
-        this.j = sparseArray;
-        this.k = zArr;
-        this.f = hashMap2;
-        this.l = i1dVar;
-        this.c = i;
-        this.g = hashMap3;
+    public /* synthetic */ lz2(yp3 yp3Var, boolean z, boolean z2, boolean z3, Activity activity) {
+        this.a = (byte) 1;
+        this.e = yp3Var;
         this.b = z;
-        this.h = hashMap4;
-        this.m = arrayList;
-        this.i = hashMap5;
+        this.c = z2;
+        this.d = z3;
+        this.f = activity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        String p;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
             case 0:
-                b03 b03Var = (b03) this.d;
-                HashMap hashMap = (HashMap) this.e;
-                SparseArray sparseArray = (SparseArray) this.j;
-                boolean[] zArr = (boolean[]) this.k;
-                HashMap hashMap2 = (HashMap) this.f;
-                i1d i1dVar = (i1d) this.l;
-                int i = this.c;
-                HashMap hashMap3 = (HashMap) this.g;
-                boolean z3 = this.b;
-                HashMap hashMap4 = (HashMap) this.h;
-                ArrayList arrayList = (ArrayList) this.m;
-                HashMap hashMap5 = (HashMap) this.i;
-                boolean z4 = true;
-                b03Var.q0++;
-                if (tL_error == null) {
-                    if (a41.a) {
-                        mk4.b("contacts imported");
-                    }
-                    TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
-                    if (tL_contacts_importedContacts.retry_contacts.isEmpty()) {
-                        z2 = true;
-                        z = false;
-                    } else {
-                        int i2 = 0;
-                        while (i2 < tL_contacts_importedContacts.retry_contacts.size()) {
-                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i2).longValue()));
-                            i2++;
-                            z4 = z4;
-                        }
-                        z2 = z4;
-                        z = false;
-                        z = false;
-                        zArr[0] = z2;
-                        if (a41.a) {
-                            mk4.b("result has retry contacts");
-                        }
-                    }
-                    for (int i3 = z ? 1 : 0; i3 < tL_contacts_importedContacts.popular_invites.size(); i3++) {
-                        y6c y6cVar = tL_contacts_importedContacts.popular_invites.get(i3);
-                        yz2 yz2Var = (yz2) hashMap2.get(sparseArray.get((int) y6cVar.client_id));
-                        if (yz2Var != null) {
-                            yz2Var.l = y6cVar.importers;
-                        }
-                    }
-                    boolean z5 = z2;
-                    b03Var.getMessagesStorage().r1(tL_contacts_importedContacts.users, null, z5, z5);
-                    ArrayList arrayList2 = new ArrayList();
-                    int i4 = z ? 1 : 0;
-                    while (i4 < tL_contacts_importedContacts.imported.size()) {
-                        TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
-                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i4).user_id;
-                        arrayList2.add(tL_contact);
-                        i4++;
-                        b03Var = b03Var;
-                    }
-                    an.h3(new rz2(b03Var, tL_contacts_importedContacts.users, 2, arrayList2, (byte) 0));
-                } else {
-                    boolean z6 = false;
-                    int i5 = 0;
-                    while (i5 < i1dVar.contacts.size()) {
-                        hashMap.remove(sparseArray.get((int) i1dVar.contacts.get(i5).client_id));
-                        i5++;
-                        z6 = z6;
-                    }
-                    z = z6;
-                    zArr[z ? 1 : 0] = true;
-                    if (a41.a) {
-                        de9.r(tL_error.text, new StringBuilder("import contacts error "));
-                    }
+                a03 a03Var = (a03) obj2;
+                HashMap hashMap = (HashMap) obj;
+                if (z31.a) {
+                    lk4.b("sync contacts by alert");
                 }
-                if (b03Var.q0 == i) {
-                    if (!hashMap.isEmpty()) {
-                        boolean z7 = z;
-                        b03Var.getMessagesStorage().e1(hashMap, z7, z7);
+                a03Var.F(hashMap, true, this.b, this.c, false, false, this.d);
+                break;
+            case 1:
+                yp3 yp3Var = (yp3) obj2;
+                Activity activity = (Activity) obj;
+                if (yp3Var.getParentActivity() != null) {
+                    byte b2 = 0;
+                    yp3Var.y2 = false;
+                    boolean z2 = this.c;
+                    boolean z3 = this.d;
+                    if (z || z2 || z3) {
+                        yp3Var.E0 = true;
+                        if (!z || !z38.A0(activity)) {
+                            if (!z2 || !yp3Var.Z1 || !yp3Var.getUserConfig().Y || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
+                                if (!z3 || !activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
+                                    yp3Var.J2(true);
+                                    break;
+                                } else if (activity instanceof mj0) {
+                                    df x = ((mj0) activity).x(R.raw.permission_request_folder, oo6.M0(2131746864, null));
+                                    yp3Var.Y1 = x;
+                                    yp3Var.showDialog(x);
+                                    break;
+                                }
+                            } else {
+                                df dfVar = dl.v(activity, new xm3(yp3Var, b2)).a;
+                                yp3Var.Y1 = dfVar;
+                                yp3Var.showDialog(dfVar);
+                                break;
+                            }
+                        } else {
+                            a2h.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new y92(new ow1(yp3Var, activity, (byte) 16), (byte) 3));
+                            break;
+                        }
                     }
-                    Utilities.d.b(new q37(b03Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
-                    break;
                 }
                 break;
             default:
-                LaunchActivity launchActivity = (LaunchActivity) this.d;
-                hc6 hc6Var = (hc6) this.e;
-                boolean z8 = this.b;
-                Long l = (Long) this.f;
-                f31 f31Var = (f31) this.g;
-                Long l2 = (Long) this.h;
-                Integer num = (Integer) this.i;
-                Integer num2 = (Integer) this.j;
-                byte[] bArr = (byte[]) this.k;
-                e eVar = (e) this.l;
-                int i6 = this.c;
-                Bundle bundle = (Bundle) this.m;
-                String str = LaunchActivity.I1;
-                an.h3(new gd6(launchActivity, hc6Var, tLObject, z8, l, f31Var, l2, num, num2, bArr, eVar, i6, bundle));
-                break;
+                c cVar = (c) obj2;
+                xfe xfeVar = (xfe) obj;
+                c.V("getSecretPhrase: ready!");
+                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
+                byte b3 = 2;
+                if (!cVar.c.f(tL_walletState.public_key)) {
+                    if (!tL_walletState.backup_enabled) {
+                        c.o("getSecretPhrase: no server backup!");
+                        xfeVar.a(null, "NO_LOCAL_BACKUP");
+                        break;
+                    } else {
+                        c.V("getSecretPhrase: exportSecretPhrase through password request");
+                        zg8.a(cVar.a, new vb((byte) 5), null, null, null, new kr0(cVar, xfeVar, b3), this.c, this.d, new w94((kb5) null, !z ? null : new td5(cVar, xfeVar)));
+                        break;
+                    }
+                } else {
+                    c.V("getSecretPhrase: device has secured phrase, requesting");
+                    ff5 ff5Var = cVar.c;
+                    byte[] bArr = tL_walletState.public_key;
+                    l82 l82Var = new l82(cVar, xfeVar, z, b3);
+                    if (bArr == null) {
+                        p = "";
+                    } else {
+                        ff5Var.getClass();
+                        p = ff5.p(bArr);
+                    }
+                    ff5.i.execute(new vi2(ff5Var, ff5Var.l(), p, true, (ege) l82Var));
+                    break;
+                }
         }
     }
 
-    public /* synthetic */ lz2(LaunchActivity launchActivity, hc6 hc6Var, boolean z, Long l, f31 f31Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.d = launchActivity;
-        this.e = hc6Var;
+    public /* synthetic */ lz2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
         this.b = z;
-        this.f = l;
-        this.g = f31Var;
-        this.h = l2;
-        this.i = num;
-        this.j = num2;
-        this.k = bArr;
-        this.l = eVar;
-        this.c = i;
-        this.m = bundle;
+        this.c = z2;
+        this.d = z3;
     }
 }

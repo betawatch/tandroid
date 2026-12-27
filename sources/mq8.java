@@ -1,111 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mq8 extends cb4 {
-    public final Paint n;
-    private Path r;
+public final class mq8 implements ao8 {
+    public final /* synthetic */ PhotoViewer a;
 
-    public mq8(nq8 nq8Var, Context context) {
-        super(nq8Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ mq8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // cb4
-    public final int a(float f, float f2) {
-        float M = an.M(1.0f);
-        float M2 = an.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float measuredHeight = getMeasuredHeight() - f4;
-        float f5 = (measuredHeight / 2.0f) + f3;
-        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
-            return 1;
-        }
-        float f6 = f3 + measuredWidth;
-        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
-            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
-        }
-        return 2;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public final void a() {
+        kqb kqbVar;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.s7 == null) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        eke ekeVar = photoViewer.o7;
+        boolean z = false;
+        boolean z2 = (ekeVar == null || (kqbVar = ekeVar.b) == null || kqbVar.f == null) ? false : true;
+        if (z2 && ekeVar.d) {
+            z = true;
         }
-        float M = an.M(2.0f);
-        float O = an.O(5.66f);
-        float M2 = M + O + an.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = an.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = an.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (an.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + an.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        photoViewer.s0.Q(q28.J1, z2);
+        photoViewer.t7.a(z, true);
+        photoViewer.s7.setSubtext(oo6.M0(z ? 2131743035 : 2131743036, null));
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = !z;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.Z0.isClickable() != z2) {
+            photoViewer.Z0.setClickable(z2);
+            photoViewer.Z0.setVisibility(0);
+            photoViewer.Z0.clearAnimation();
+            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(c93.f).setDuration(150L).withEndAction(new hj8((byte) 1, (Object) photoViewer, z2));
+        }
+    }
+
+    public final void c() {
+        PhotoViewer photoViewer = this.a;
+        cke ckeVar = photoViewer.J2;
+        if (ckeVar == null) {
+            return;
+        }
+        ckeVar.o0((long) (ckeVar.U() * photoViewer.G8));
+        photoViewer.J2.f0();
+        photoViewer.c8.setProgress(photoViewer.G8);
+        photoViewer.n();
+        vo8 vo8Var = new vo8(this, (byte) 6);
+        photoViewer.L2 = vo8Var;
+        an.i3(vo8Var, 860L);
     }
 }

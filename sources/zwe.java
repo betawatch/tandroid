@@ -1,32 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zwe extends cq3 {
-    public final ShapeDrawable K;
-    public final /* synthetic */ pxe L;
+public final class zwe {
+    public final axe a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile ywe e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zwe(pxe pxeVar, Context context) {
-        super(context);
-        this.L = pxeVar;
-        this.K = ord.Z(an.M(22.0f), pxeVar.getThemedColor(ord.X5));
-    }
-
-    @Override // cq3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.K;
-            shapeDrawable.getPaint().setColor(this.L.getThemedColor(ord.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public zwe(axe axeVar, Surface surface, int i) {
+        this.a = axeVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

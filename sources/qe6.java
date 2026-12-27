@@ -1,42 +1,56 @@
 // default package
 
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qe6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re6 b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qe6 implements lp7 {
+    public final /* synthetic */ fc6 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ TLRPC.ChatInvite d;
+    public final /* synthetic */ LaunchActivity e;
 
-    public /* synthetic */ qe6(re6 re6Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = re6Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
+    public qe6(LaunchActivity launchActivity, fc6 fc6Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
+        this.e = launchActivity;
+        this.a = fc6Var;
+        this.b = zArr;
+        this.c = bundle;
+        this.d = chatInvite;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                an.h3(new qe6(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                kq7 w1 = kq7.w1(i);
-                long j = this.d;
-                long j2 = -j;
-                wg2 i1 = w1.i1(j2, false, null);
-                TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(j2));
-                kq7.w1(i).n1(j);
-                lre.l(O0, null, false, Boolean.valueOf(i1 == null || !i1.b.rtmp_stream), this.b.h, this.e, k5Var);
-                break;
+    @Override // lp7
+    public final void a() {
+        LaunchActivity launchActivity = this.e;
+        if (!launchActivity.isFinishing()) {
+            dl.r0((e) w50.g(1, launchActivity.h0), null, oo6.M0(2131748717, null), null);
         }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // lp7
+    public final void b() {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+        if (this.b[0]) {
+            return;
+        }
+        qx1 qx1Var = new qx1(this.c);
+        TLRPC.ChatInvite chatInvite = this.d;
+        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
+            qx1Var.h6 = chatInvite;
+        }
+        ((ActionBarLayout) this.e.O()).S(qx1Var);
     }
 }

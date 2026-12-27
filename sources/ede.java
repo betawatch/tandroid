@@ -1,144 +1,126 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ede {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final ade f = new ade(this, 0);
+public abstract class ede {
+    public final Unsafe a;
 
-    public ede(int i) {
-        this.a = i;
-        if (this.c || this.d) {
-            return;
-        }
-        this.d = true;
-        at7.b0(i).a.b(new ade(this, (byte) 2));
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        e38.f(this.a).k(e38.g3, new Object[0]);
-        e();
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    public final void b(zcc zccVar) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            dde ddeVar = (dde) arrayList.get(i);
-            if (ddeVar != null && !ddeVar.a && ddeVar.b == zccVar.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (zccVar.unconfirmed) {
-            arrayList.add(new dde(this, zccVar));
-        }
-        e38.f(this.a).k(e38.g3, new Object[0]);
-        e();
-        d();
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    public final void c(adc adcVar) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                arrayList.add(new dde(this, adcVar));
-                e38.f(this.a).k(e38.g3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-            dde ddeVar = (dde) arrayList.get(i);
-            if (ddeVar != null && ddeVar.a && ddeVar.c == adcVar.bot_id) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
+        }
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            fde.i(th);
+            return false;
         }
     }
 
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        byte b = 1;
-        if (this.d) {
-            this.e = true;
-        } else {
-            this.g = true;
-            at7.b0(this.a).a.b(new ade(this, b));
-        }
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    public final void e() {
-        ade adeVar = this.f;
-        an.r(adeVar);
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j = Math.min(j, ((dde) obj).a());
-        }
-        if (j == Long.MAX_VALUE) {
-            return;
-        }
-        an.i3(adeVar, Math.max(0L, j * 1000));
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
     }
 
-    public final void f(boolean z, ArrayList arrayList, qhe qheVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        qhe[] qheVarArr = new qhe[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            qheVarArr[i] = new l62(zArr, i, z, (dde) arrayList2.get(i));
-        }
-        Utilities.B(new io7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) qheVar, (byte) 25), qheVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((dde) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((dde) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (hashSet.isEmpty()) {
-                return;
-            }
-            d();
-            e38.f(this.a).k(e38.g3, new Object[0]);
-            e();
-        }
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

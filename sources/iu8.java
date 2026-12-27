@@ -1,30 +1,85 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class iu8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ju8 b;
+public final class iu8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
 
-    public /* synthetic */ iu8(ju8 ju8Var, byte b) {
-        this.a = b;
-        this.b = ju8Var;
+    public iu8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ju8 ju8Var = this.b;
-        switch (b) {
-            case 0:
-                ju8Var.a.n.setVisibility(8);
-                break;
-            default:
-                ju8Var.a.h.setVisibility(8);
-                break;
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
+            }
         }
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new qk8(this, surfaceTexture, (byte) 15));
+            return false;
+        }
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
+            }
+        }
+    }
+
+    public void setFirstFrameCallback(Runnable runnable) {
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
+    }
+
+    @Override // android.view.TextureView
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

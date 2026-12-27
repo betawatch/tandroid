@@ -1,23 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class l64 extends x84 {
-    public final /* synthetic */ j94 L;
+public final class l64 implements View.OnFocusChangeListener {
+    public final /* synthetic */ i94 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l64(j94 j94Var, Context context) {
-        super(j94Var, context, 1);
-        this.L = j94Var;
+    public l64(i94 i94Var) {
+        this.a = i94Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.L.N.invalidate();
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        if (z) {
+            String[] H0 = an.H0();
+            i94 i94Var = this.a;
+            i94Var.a1 = H0;
+            c57.e0(i94Var.g1).P(i94Var.a1, false);
         }
     }
 }

@@ -1,122 +1,130 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class kqa extends llb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class kqa {
+    public static final jr6 b = new jr6("Session", null);
+    public final skf a;
 
-    public kqa(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(an.M(2.0f));
+    public kqa(Context context, String str, String str2) {
+        skf skfVar;
+        try {
+            skfVar = ghf.b(context).b0(str, str2, new hgf(this));
+        } catch (RemoteException | cu7 e) {
+            ghf.a.a(e, "Unable to call %s on %s.", "newSessionImpl", bif.class.getSimpleName());
+            skfVar = null;
         }
+        this.a = skfVar;
     }
 
-    @Override // llb
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // llb
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // llb
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = ord.b2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(e38.d4);
+    public final String a() {
+        t2h.e("Must be called from the main thread.");
+        skf skfVar = this.a;
+        if (skfVar != null) {
+            try {
+                fkf fkfVar = (fkf) skfVar;
+                Parcel T = fkfVar.T(fkfVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", skf.class.getSimpleName());
             }
-            float M = (an.M(5.0f) * i) + (an.M(5.0f) * this.d);
-            float f = 8.0f;
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, an.M(this.a ? 3.0f : 4.0f), M + an.M(4.0f), an.M(this.a ? 7.0f : 8.0f), paint2);
-            float M2 = an.M(this.a ? 11.0f : 12.0f);
-            float M3 = M + an.M(4.0f);
-            if (this.a) {
-                f = 7.0f;
-            }
-            canvas2.drawLine(M, M2, M3, an.M(f), paint2);
-            i++;
-            canvas = canvas2;
         }
-        if (!this.c) {
+        return null;
+    }
+
+    public final boolean b() {
+        t2h.e("Must be called from the main thread.");
+        skf skfVar = this.a;
+        if (skfVar != null) {
+            try {
+                fkf fkfVar = (fkf) skfVar;
+                Parcel T = fkfVar.T(fkfVar.R(), 5);
+                int i = sqf.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", skf.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        t2h.e("Must be called from the main thread.");
+        skf skfVar = this.a;
+        if (skfVar != null) {
+            try {
+                fkf fkfVar = (fkf) skfVar;
+                Parcel T = fkfVar.T(fkfVar.R(), 6);
+                int i = sqf.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", skf.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i) {
+        skf skfVar = this.a;
+        if (skfVar == null) {
             return;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.b;
-        this.b = currentTimeMillis;
-        if (j > 50) {
-            j = 50;
+        try {
+            fkf fkfVar = (fkf) skfVar;
+            Parcel R = fkfVar.R();
+            R.writeInt(i);
+            fkfVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", skf.class.getSimpleName());
         }
-        this.d = (j / 500.0f) + this.d;
-        while (true) {
-            float f2 = this.d;
-            if (f2 <= 1.0f) {
-                a();
-                return;
+    }
+
+    public final int e() {
+        t2h.e("Must be called from the main thread.");
+        skf skfVar = this.a;
+        if (skfVar != null) {
+            try {
+                fkf fkfVar = (fkf) skfVar;
+                Parcel T = fkfVar.T(fkfVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    fkf fkfVar2 = (fkf) skfVar;
+                    Parcel T2 = fkfVar2.T(fkfVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", skf.class.getSimpleName());
             }
-            this.d = f2 - 1.0f;
         }
-    }
-
-    @Override // llb
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
         return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final ax5 f() {
+        skf skfVar = this.a;
+        if (skfVar != null) {
+            try {
+                fkf fkfVar = (fkf) skfVar;
+                Parcel T = fkfVar.T(fkfVar.R(), 1);
+                ax5 T2 = h68.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", skf.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

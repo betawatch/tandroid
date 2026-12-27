@@ -1,44 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ls7 implements Runnable {
-    public final /* synthetic */ at7 a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.Reaction d;
-    public final /* synthetic */ short e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ nhe n;
+public final class ls7 {
+    public long a;
+    public long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ls7(at7 at7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nhe nheVar) {
-        this.a = at7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = nheVar;
+    public static ls7 a(long j, long j2) {
+        ls7 ls7Var = new ls7();
+        ls7Var.a = j;
+        ls7Var.b = j2;
+        return ls7Var;
     }
 
-    /*  JADX ERROR: Type inference failed
-        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
-        */
-    @Override // java.lang.Runnable
-    public final void run() {
-        /*
-            Method dump skipped, instructions count: 665
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: ls7.run():void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ls7.class == obj.getClass()) {
+            ls7 ls7Var = (ls7) obj;
+            if (this.a == ls7Var.a && this.b == ls7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

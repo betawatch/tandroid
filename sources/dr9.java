@@ -1,44 +1,11 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dr9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public interface dr9 {
+    void a(nj0 nj0Var);
 
-    public dr9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
-    }
-
-    public static RemoteInput[] a(dr9[] dr9VarArr) {
-        if (dr9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[dr9VarArr.length];
-        for (int i = 0; i < dr9VarArr.length; i++) {
-            dr9 dr9Var = dr9VarArr[i];
-            dr9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(dr9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(dr9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = dr9Var.c.iterator();
-                while (it.hasNext()) {
-                    z20.j(addExtras, (String) it.next());
-                }
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                te.C(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
-        }
-        return remoteInputArr;
-    }
+    nj0[] b(Handler handler, md4 md4Var, md4 md4Var2, md4 md4Var3, md4 md4Var4);
 }

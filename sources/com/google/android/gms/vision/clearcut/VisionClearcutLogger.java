@@ -4,32 +4,32 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
-    private final jn2 zza;
+    private final in2 zza;
     private boolean zzb = true;
 
     public VisionClearcutLogger(Context context) {
-        this.zza = new jn2(context);
+        this.zza = new in2(context);
     }
 
-    public final void zza(int i, tdg tdgVar) {
-        lwg lwgVar;
-        tdgVar.getClass();
+    public final void zza(int i, ecg ecgVar) {
+        wug wugVar;
+        ecgVar.getClass();
         try {
-            int h = tdgVar.h();
+            int h = ecgVar.h();
             byte[] bArr = new byte[h];
-            fvg fvgVar = new fvg(h, bArr);
-            z7h z7hVar = z7h.c;
-            z7hVar.getClass();
-            q8h a = z7hVar.a(tdgVar.getClass());
-            tgf tgfVar = fvgVar.a;
-            if (tgfVar == null) {
-                tgfVar = new tgf(fvgVar);
+            qtg qtgVar = new qtg(h, bArr);
+            k6h k6hVar = k6h.c;
+            k6hVar.getClass();
+            c7h a = k6hVar.a(ecgVar.getClass());
+            eff effVar = qtgVar.a;
+            if (effVar == null) {
+                effVar = new eff(qtgVar);
             }
-            a.e(tdgVar, tgfVar);
-            if (fvgVar.e() != 0) {
+            a.e(ecgVar, effVar);
+            if (qtgVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -42,40 +42,40 @@ public class VisionClearcutLogger {
             }
             try {
                 if (this.zzb) {
-                    jn2 jn2Var = this.zza;
-                    jn2Var.getClass();
-                    yg0 yg0Var = new yg0(jn2Var, bArr);
-                    ((nog) yg0Var.e).c = i;
+                    in2 in2Var = this.zza;
+                    in2Var.getClass();
+                    yg0 yg0Var = new yg0(in2Var, bArr);
+                    ((ymg) yg0Var.e).c = i;
                     yg0Var.d();
                     return;
                 }
-                sdg k = tdg.k();
+                dcg k = ecg.k();
                 try {
-                    lwg lwgVar2 = lwg.b;
-                    if (lwgVar2 == null) {
-                        synchronized (lwg.class) {
-                            lwgVar = lwg.b;
-                            if (lwgVar == null) {
-                                lwgVar = gyg.a();
-                                lwg.b = lwgVar;
+                    wug wugVar2 = wug.b;
+                    if (wugVar2 == null) {
+                        synchronized (wug.class) {
+                            wugVar = wug.b;
+                            if (wugVar == null) {
+                                wugVar = rwg.a();
+                                wug.b = wugVar;
                             }
                         }
-                        lwgVar2 = lwgVar;
+                        wugVar2 = wugVar;
                     }
-                    k.c(bArr, h, lwgVar2);
+                    k.c(bArr, h, wugVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    mzg.a(e, "Parsing error", new Object[0]);
+                    yxg.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                bcg.a.a(e2);
-                mzg.a(e2, "Failed to log", new Object[0]);
+                mag.a.a(e2);
+                yxg.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = tdg.class.getName();
+            String name = ecg.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

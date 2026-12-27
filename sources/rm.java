@@ -4,18 +4,18 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class rm extends ClickableSpan {
     public final /* synthetic */ int a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ krd c;
+    public final /* synthetic */ bqd c;
     public final /* synthetic */ Runnable d;
 
-    public rm(int i, int i2, krd krdVar, Runnable runnable) {
+    public rm(int i, int i2, bqd bqdVar, Runnable runnable) {
         this.a = i;
         this.b = i2;
-        this.c = krdVar;
+        this.c = bqdVar;
         this.d = runnable;
     }
 
@@ -34,7 +34,7 @@ public final class rm extends ClickableSpan {
         textPaint.setUnderlineText(i == 4);
         int i2 = this.b;
         if (i2 >= 0) {
-            textPaint.setColor(ord.u0(i2, this.c));
+            textPaint.setColor(fqd.u0(i2, this.c));
         }
         if (i == 2) {
             textPaint.setTypeface(an.o());

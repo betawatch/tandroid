@@ -8,9 +8,9 @@ import android.view.View;
 import android.webkit.PermissionRequest;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sx0 implements gy2 {
+public final /* synthetic */ class sx0 implements fy2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -23,7 +23,7 @@ public final /* synthetic */ class sx0 implements gy2 {
         this.d = obj3;
     }
 
-    @Override // gy2
+    @Override // fy2
     public final void accept(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -65,18 +65,18 @@ public final /* synthetic */ class sx0 implements gy2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                o29 o29Var = ((r29) obj4).e;
-                View pressedChildView = o29Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : o29Var.W(pressedChildView).b();
+                o19 o19Var = ((r19) obj4).e;
+                View pressedChildView = o19Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : o19Var.W(pressedChildView).b();
                 path.rewind();
-                Rect selectorRect = o29Var.getSelectorRect();
+                Rect selectorRect = o19Var.getSelectorRect();
                 RectF rectF = an.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b3 == 0) {
                     Arrays.fill(fArr, 0, 4, an.M(12.0f));
                 }
-                if (b3 == o29Var.getAdapter().b() - 1) {
+                if (b3 == o19Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, an.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

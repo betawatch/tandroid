@@ -1,61 +1,34 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class lh8 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ nh8 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lh8 extends c4 {
+    public static final Parcelable.Creator<lh8> CREATOR = new kff(4);
+    public String a;
+    public zf1 b;
+    public UserAddress c;
+    public si8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public lh8(nh8 nh8Var, int i) {
-        this.b = nh8Var;
-        this.a = i;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        nh8 nh8Var = this.b;
-        if (nh8Var.L || (length = editable.length()) < 1) {
-            return;
-        }
-        int i = this.a;
-        if (length > 1) {
-            String obj = editable.toString();
-            nh8Var.L = true;
-            for (int i2 = 0; i2 < Math.min(nh8Var.S - i, length); i2++) {
-                if (i2 == 0) {
-                    editable.replace(0, length, obj.substring(i2, i2 + 1));
-                } else {
-                    nh8Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
-                }
-            }
-            nh8Var.L = false;
-        }
-        if (i != nh8Var.S - 1) {
-            int i3 = i + 1;
-            EditTextBoldCursor editTextBoldCursor = nh8Var.d[i3];
-            editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            nh8Var.d[i3].requestFocus();
-        }
-        int i4 = nh8Var.S;
-        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-            code = nh8Var.getCode();
-            if (code.length() == nh8Var.S) {
-                nh8Var.h(null);
-            }
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 1, this.a);
+        s4h.k(parcel, 2, this.b, i);
+        s4h.k(parcel, 3, this.c, i);
+        s4h.k(parcel, 4, this.d, i);
+        s4h.l(parcel, 5, this.e);
+        s4h.b(parcel, 6, this.f);
+        s4h.l(parcel, 7, this.h);
+        s4h.b(parcel, 8, this.n);
+        s4h.s(parcel, r);
     }
 }

@@ -1,37 +1,43 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public interface sz9 {
-    void A0();
+public abstract class sz9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    void E0(rz9 rz9Var, View view);
-
-    void L(int i);
-
-    void O();
-
-    void V();
-
-    void X(ix9 ix9Var, boolean z);
-
-    void d0();
-
-    void f0(jn0 jn0Var);
-
-    void g0(int i);
-
-    void m0(tz9 tz9Var, View view);
-
-    boolean o(float f);
-
-    void onContentChanged();
-
-    void p0();
-
-    void q(p3a p3aVar, String str);
-
-    y66 z0(View view);
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (sz9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
+                    }
+                }
+            }
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
+                    }
+                }
+            }
+        }
+    }
 }

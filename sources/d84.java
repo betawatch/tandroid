@@ -1,50 +1,27 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d84 extends ib8 {
-    public final /* synthetic */ j94 c;
-
-    public d84(j94 j94Var) {
-        this.c = j94Var;
+public final class d84 extends qce {
+    public d84(Context context, int i, xfe xfeVar, cge cgeVar, bqd bqdVar) {
+        super(context, i, -1, false, xfeVar, cgeVar, null, bqdVar, -1, 0);
+        this.C2 = true;
+        setOverScrollMode(2);
     }
 
-    @Override // ib8
-    public final void a(poe poeVar, Object obj) {
-        poeVar.removeView((View) obj);
-    }
-
-    @Override // ib8
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override // ib8
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return qo6.M0(2131751119, null);
+    public final void U1(View view) {
+        if (view != null) {
+            float M = an.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
+            if (i != 0) {
+                an.K(this, new bs7((Object) this, (Object) view, i, (byte) 29));
+            }
         }
-        if (i == 1) {
-            return qo6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return qo6.M0(2131754751, null);
-    }
-
-    @Override // ib8
-    public final Object e(poe poeVar, int i) {
-        FrameLayout frameLayout = ((f94) this.c.e.get(i)).b;
-        poeVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override // ib8
-    public final boolean f(View view, Object obj) {
-        return view == obj;
     }
 }

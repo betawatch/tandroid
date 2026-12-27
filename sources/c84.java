@@ -1,34 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class c84 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+public final class c84 extends ia8 {
+    public final /* synthetic */ i94 c;
 
-    public c84(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public c84(i94 i94Var) {
+        this.c = i94Var;
     }
 
-    public c84(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override // ia8
+    public final void a(ane aneVar, Object obj) {
+        aneVar.removeView((View) obj);
+    }
+
+    @Override // ia8
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // ia8
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return oo6.M0(2131751119, null);
+        }
+        if (i == 1) {
+            return oo6.M0(2131754875, null);
+        }
+        if (i != 2) {
+            return null;
+        }
+        return oo6.M0(2131754751, null);
+    }
+
+    @Override // ia8
+    public final Object e(ane aneVar, int i) {
+        FrameLayout frameLayout = ((e94) this.c.e.get(i)).b;
+        aneVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // ia8
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

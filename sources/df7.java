@@ -1,425 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class df7 extends FrameLayout implements a38 {
-    public final Rect H;
-    private Path I;
-    public Paint J;
-    public Integer K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public final c57 O;
-    public z8b P;
-    public boolean Q;
-    public float R;
-    public boolean S;
-    public int T;
-    public ArrayList U;
-    public final af7 V;
-    public eo0 W;
-    public final krd a;
-    private final Path a0;
-    public final cf7 b;
-    public final RectF b0;
-    public final uj2 c;
-    public final xe7 d;
-    public final hb8 e;
-    public final ue7 f;
-    public final e h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public k0 x;
-    public bf7 y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class df7 implements b2b, nf7, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    public df7(Context context, long j, long j2, e eVar, krd krdVar) {
-        super(context);
-        this.H = new Rect();
-        this.L = false;
-        this.M = false;
-        this.N = false;
-        this.O = new c57(this, (byte) 4);
-        this.Q = false;
-        this.R = 0.0f;
-        this.S = false;
-        this.V = new af7(this);
-        this.a0 = new Path();
-        this.b0 = new RectF();
-        this.h = eVar;
-        this.a = krdVar;
-        setVisibility(8);
-        setWillNotDraw(false);
-        setClipToOutline(true);
-        this.w = (int) Math.min(an.M(126.0f), an.q.y * 0.22f);
-        cf7 cf7Var = new cf7(this, context, krdVar);
-        this.b = cf7Var;
-        uj2 uj2Var = new uj2((byte) 3, this, false);
-        this.c = uj2Var;
-        uj2Var.i1(1);
-        xe7 xe7Var = new xe7(this);
-        this.d = xe7Var;
-        xe7Var.O = new ye7(this);
-        lh3 lh3Var = new lh3();
-        lh3Var.c = (short) 150;
-        lh3Var.e = (short) 150;
-        lh3Var.f = (short) 150;
-        lh3Var.g = (short) 150;
-        lh3Var.d = (short) 150;
-        lh3Var.o = d93.f;
-        lh3Var.C = false;
-        cf7Var.setItemAnimator(lh3Var);
-        cf7Var.setClipToPadding(false);
-        cf7Var.setLayoutManager(uj2Var);
-        ue7 ue7Var = new ue7(context, j, j2, new ze7(this, eVar), krdVar, h());
-        this.f = ue7Var;
-        hb8 hb8Var = new hb8();
-        hb8Var.d = null;
-        hb8Var.f = false;
-        vh5 vh5Var = new vh5(hb8Var, (byte) 1);
-        hb8Var.c = ue7Var;
-        ue7Var.B(vh5Var);
-        this.e = hb8Var;
-        cf7Var.setAdapter(hb8Var);
-        cf7Var.setTranslationY(an.M(6.0f));
-        addView(cf7Var, tzg.c(-1.0f, -1));
-        setReversed(false);
-    }
-
-    public boolean a() {
-        return true;
-    }
-
-    public final void b() {
-        xe7 xe7Var;
-        ue7 ue7Var;
-        cf7 cf7Var = this.b;
-        if (cf7Var == null || this.c == null) {
-            return;
-        }
-        boolean g = g();
-        this.s = 0.0f;
-        hb8 hb8Var = this.e;
-        if (g) {
-            float min = Math.min(Math.max(0.0f, cf7Var.getTranslationY() + (hb8Var.f ? hb8Var.e.getTop() : getHeight())) + this.s, (1.0f - this.R) * getHeight());
-            this.n = 0.0f;
-            this.r = min;
-        } else {
-            this.n = Math.max(Math.max(0.0f, cf7Var.getTranslationY() + (hb8Var.f ? hb8Var.e.getBottom() : 0)) - this.s, this.R * getHeight());
-            this.r = getMeasuredHeight();
-        }
-        eo0 eo0Var = this.W;
-        if (eo0Var != null) {
-            eo0Var.setBounds(0, ((int) this.n) - an.M(5.0f), getMeasuredWidth(), an.M(5.0f) + ((int) this.r));
-            this.a0.rewind();
-            Rect rect = this.W.V.m;
-            RectF rectF = this.b0;
-            rectF.set(rect);
-            if (cf7Var == null || (xe7Var = this.d) == null || cf7Var.getLayoutManager() != xe7Var || (ue7Var = this.f) == null || ue7Var.V == null) {
-                this.a0.addRoundRect(rectF, an.M(22.0f), an.M(22.0f), Path.Direction.CW);
-            } else {
-                rectF.inset(an.M(2.0f), an.M(2.0f));
-                this.a0.addRoundRect(rectF, an.M(20.0f), an.M(20.0f), Path.Direction.CW);
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
             }
-            this.a0.close();
-            invalidate();
-        }
-    }
-
-    public final void c() {
-        int i;
-        xe7 xe7Var;
-        ue7 ue7Var;
-        cf7 cf7Var = this.b;
-        if (cf7Var == null || this.c == null) {
-            return;
-        }
-        boolean z = (cf7Var == null || (xe7Var = this.d) == null || cf7Var.getLayoutManager() != xe7Var || (ue7Var = this.f) == null || ue7Var.V == null) ? false : true;
-        if (this.W == null) {
-            cf7Var.setPadding(0, 0, 0, 0);
-            return;
-        }
-        float f = 5.0f;
-        int M = an.M(z ? 7.0f : 5.0f);
-        if (z) {
-            i = an.M(2.0f);
-            f = 7.0f;
-        } else {
-            i = 0;
-        }
-        cf7Var.setPadding(M, i, an.M(f), z ? an.M(2.0f) : 0);
-    }
-
-    public final float d() {
-        if (getVisibility() != 0 || g()) {
-            return 0.0f;
-        }
-        return getMeasuredHeight() - this.n;
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.r4) {
-            an.e0(this.b, new wo0((byte) 17));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float min;
-        eo0 eo0Var = this.W;
-        if (eo0Var != null) {
-            eo0Var.draw(canvas);
-            canvas.save();
-            canvas.clipPath(this.a0);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        boolean g = g();
-        ue7 ue7Var = this.f;
-        this.s = an.M((((ue7Var.N() || ue7Var.V != null) && (ue7Var.B0 || ue7Var.E0 != null) && ue7Var.I() == null && ue7Var.Y == null) ? 2 : 0) + 2);
-        canvas.save();
-        float M = an.M(6.0f);
-        float f = this.n;
-        hb8 hb8Var = this.e;
-        cf7 cf7Var = this.b;
-        Rect rect = this.H;
-        if (g) {
-            float min2 = Math.min(Math.max(0.0f, cf7Var.getTranslationY() + (hb8Var.f ? hb8Var.e.getTop() : getHeight())) + this.s, (1.0f - this.R) * getHeight());
-            this.n = 0.0f;
-            int measuredWidth = getMeasuredWidth();
-            this.r = min2;
-            rect.set(0, 0, measuredWidth, (int) min2);
-            min = Math.min(M, Math.abs(getMeasuredHeight() - this.r));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.top -= (int) min;
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
             }
-        } else {
-            if (cf7Var.getLayoutManager() == this.d) {
-                this.s += an.M(2.0f);
-                M += an.M(2.0f);
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
             }
-            float max = Math.max(0.0f, cf7Var.getTranslationY() + (hb8Var.f ? hb8Var.e.getBottom() : 0)) - this.s;
-            this.n = max;
-            float max2 = Math.max(max, this.R * getHeight());
-            this.n = max2;
-            int measuredWidth2 = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            this.r = measuredHeight;
-            rect.set(0, (int) max2, measuredWidth2, (int) measuredHeight);
-            min = Math.min(M, Math.abs(this.n));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.bottom += (int) min;
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
             }
         }
-        if (Math.abs(f - this.n) > 0.1f) {
-            i();
-        }
-        if (this.J == null) {
-            Paint paint = new Paint(1);
-            this.J = paint;
-            paint.setShadowLayer(an.M(4.0f), 0.0f, 0.0f, 503316480);
-        }
-        Paint paint2 = this.J;
-        Integer num = this.K;
-        paint2.setColor(num != null ? num.intValue() : ord.u0(ord.De, this.a));
-        f(canvas, rect, min);
-        canvas.clipRect(rect);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        return i2;
     }
 
-    public final float e() {
-        if (getVisibility() == 0 && g()) {
-            return this.r;
-        }
-        return 0.0f;
+    @Override // nf7
+    public final boolean g(xe7 xe7Var) {
+        return false;
     }
 
-    public void f(Canvas canvas, Rect rect, float f) {
-        RectF rectF = an.P;
-        rectF.set(rect);
-        canvas.drawRoundRect(rectF, f, f, this.J);
+    @Override // nf7
+    public final boolean i(xe7 xe7Var) {
+        return false;
     }
 
-    public final boolean g() {
-        ap9 layoutManager = this.b.getLayoutManager();
-        uj2 uj2Var = this.c;
-        return layoutManager == uj2Var && uj2Var.t;
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        (listAdapter instanceof HeaderViewListAdapter ? (qe7) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (qe7) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof dg1) ? 0 : 4);
     }
 
-    public ue7 getAdapter() {
-        return this.f;
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(te7 te7Var) {
     }
 
-    public xh6 getCurrentLayoutManager() {
-        ap9 layoutManager = this.b.getLayoutManager();
-        uj2 uj2Var = this.c;
-        return layoutManager == uj2Var ? uj2Var : this.d;
-    }
-
-    public cf7 getListView() {
-        return this.b;
-    }
-
-    public xh6 getNeededLayoutManager() {
-        ue7 ue7Var = this.f;
-        return ((ue7Var.N() || ue7Var.V != null) && (ue7Var.B0 || ue7Var.E0 != null)) ? this.d : this.c;
-    }
-
-    public boolean h() {
-        return this instanceof bm8;
-    }
-
-    public final void o(boolean z) {
-        if (z) {
-            boolean g = g();
-            if (!this.N) {
-                this.M = true;
-                cf7 cf7Var = this.b;
-                ap9 layoutManager = cf7Var.getLayoutManager();
-                uj2 uj2Var = this.c;
-                if (layoutManager == uj2Var) {
-                    uj2Var.g1(0, g ? -100000 : 100000);
-                }
-                if (getVisibility() == 8) {
-                    this.R = 1.0f;
-                    cf7Var.setTranslationY(g ? -(this.w + an.M(12.0f)) : cf7Var.computeVerticalScrollOffset() + this.w);
-                }
-            }
-            setVisibility(0);
-        } else {
-            this.M = false;
-        }
-        this.N = z;
-        c57 c57Var = this.O;
-        an.r(c57Var);
-        z8b z8bVar = this.P;
-        if (z8bVar != null) {
-            z8bVar.d();
-        }
-        e eVar = this.h;
-        an.i3(c57Var, (eVar == null || !eVar.getFragmentBeginToShow()) ? 100L : 0L);
-        if (z) {
-            m();
-        } else {
-            j();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        e38.e().b(this, e38.r4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        e38.e().n(this, e38.r4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        c();
-        super.onMeasure(i, i2);
-    }
-
-    public final void p(bf7 bf7Var) {
-        this.y = bf7Var;
-        cf7 listView = getListView();
-        k0 k0Var = new k0(this, bf7Var, (byte) 16);
-        this.x = k0Var;
-        listView.setOnItemClickListener(k0Var);
-        getListView().setOnTouchListener(new c7(this, (byte) 9));
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.L) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setBackgroundDrawable(eo0 eo0Var) {
-        this.W = eo0Var;
-        eo0Var.s(an.M(22.0f));
-        this.W.r(an.M(5.0f));
-        c();
-    }
-
-    public void setDialogId(long j) {
-        ue7 ue7Var = this.f;
-        if (ue7Var.n != j) {
-            ue7Var.n = j;
-        }
-    }
-
-    public void setIgnoreLayout(boolean z) {
-        this.L = z;
-    }
-
-    public void setOverrideColor(int i) {
-        this.K = Integer.valueOf(i);
-        invalidate();
-    }
-
-    public void setReversed(boolean z) {
-        if (z != g()) {
-            this.M = true;
-            this.c.j1(z);
-            ue7 ue7Var = this.f;
-            if (ue7Var.P0 != z) {
-                ue7Var.P0 = z;
-                int i = ue7Var.Q0;
-                if (i > 0) {
-                    ue7Var.g(0);
-                }
-                if (i > 1) {
-                    ue7Var.g(i - 1);
-                }
-            }
-        }
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void m() {
-    }
-
-    public void k(TLRPC.BotInlineResult botInlineResult) {
-    }
-
-    public void l(boolean z) {
-    }
-
-    public void n(boolean z) {
+    @Override // nf7
+    public final void k(Context context, te7 te7Var) {
     }
 }

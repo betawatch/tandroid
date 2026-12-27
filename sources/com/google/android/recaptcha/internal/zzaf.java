@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-final class zzaf extends b0c implements k15 {
+final class zzaf extends uyb implements j15 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -14,23 +14,23 @@ final class zzaf extends b0c implements k15 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, p13 p13Var) {
-        super(2, p13Var);
+    public zzaf(zzaj zzajVar, String str, zzhk zzhkVar, o13 o13Var) {
+        super(2, o13Var);
         this.zzb = zzajVar;
         this.zzc = str;
         this.zzd = zzhkVar;
     }
 
     @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, p13Var);
+    public final o13 create(Object obj, o13 o13Var) {
+        zzaf zzafVar = new zzaf(this.zzb, this.zzc, this.zzd, o13Var);
         zzafVar.zze = obj;
         return zzafVar;
     }
 
-    @Override // k15
+    @Override // j15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((k23) obj, (p13) obj2)).invokeSuspend(rde.a);
+        return ((zzaf) create((j23) obj, (o13) obj2)).invokeSuspend(fce.a);
     }
 
     @Override // hi0
@@ -38,9 +38,9 @@ final class zzaf extends b0c implements k15 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        q5h.b(obj);
+        c4h.b(obj);
         if (i == 0) {
-            k23 k23Var = (k23) this.zze;
+            j23 j23Var = (j23) this.zze;
             ArrayList arrayList = new ArrayList();
             zzaj zzajVar = this.zzb;
             String str = this.zzc;
@@ -55,18 +55,18 @@ final class zzaf extends b0c implements k15 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(i2g.b(k23Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(z0g.b(j23Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            z76[] z76VarArr = (z76[]) arrayList2.toArray(new z76[0]);
-            z76[] z76VarArr2 = (z76[]) Arrays.copyOf(z76VarArr, z76VarArr.length);
+            x76[] x76VarArr = (x76[]) arrayList2.toArray(new x76[0]);
+            x76[] x76VarArr2 = (x76[]) Arrays.copyOf(x76VarArr, x76VarArr.length);
             this.zza = 1;
-            Object c = j0g.c(z76VarArr2, this);
-            l23 l23Var = l23.a;
-            if (c == l23Var) {
-                return l23Var;
+            Object c = vyf.c(x76VarArr2, this);
+            k23 k23Var = k23.a;
+            if (c == k23Var) {
+                return k23Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new pv9(zzp);
+        return new qu9(zzp);
     }
 }

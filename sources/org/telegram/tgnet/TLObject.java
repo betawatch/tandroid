@@ -2,7 +2,7 @@ package org.telegram.tgnet;
 
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class TLObject {
     public static final int FLAG_0 = 1;
@@ -66,11 +66,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return e1g.a(i, i2);
+        return wzf.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return e1g.b(i, i2, z);
+        return wzf.b(i, i2, z);
     }
 
     public String getName() {

@@ -1,34 +1,27 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class zmc extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static zmc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        bnc bncVar;
-        if (i == -1071681560) {
-            bncVar = new bnc();
-        } else if (i == -130358751) {
-            anc ancVar = new anc();
-            ancVar.dialogs = new ArrayList<>();
-            ancVar.messages = new ArrayList<>();
-            ancVar.chats = new ArrayList<>();
-            ancVar.users = new ArrayList<>();
-            bncVar = ancVar;
-        } else if (i != 1153080793) {
-            bncVar = null;
-        } else {
-            cnc cncVar = new cnc();
-            cncVar.dialogs = new ArrayList<>();
-            cncVar.messages = new ArrayList<>();
-            cncVar.chats = new ArrayList<>();
-            cncVar.users = new ArrayList<>();
-            bncVar = cncVar;
-        }
-        return (zmc) TLObject.TLdeserialize("messages.SavedDialogs", bncVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zmc extends ymc {
+    public TLRPC.Updates updates;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.paymentResult";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.updates = TLRPC.Updates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1314881805);
+        this.updates.serializeToStream(outputSerializedData);
     }
 }

@@ -1,13 +1,36 @@
 // default package
 
-import java.io.Serializable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class yp9 implements Serializable {
-    public long a;
+public final class yp9 extends r06 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    /* JADX WARN: Multi-variable type inference failed */
+    public yp9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        v2h.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // m06
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

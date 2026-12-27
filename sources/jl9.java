@@ -1,58 +1,58 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jl9 extends zo9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vl9 b;
+public final class jl9 extends il9 {
+    public final /* synthetic */ ll9 g0;
 
-    public /* synthetic */ jl9(vl9 vl9Var, byte b) {
-        this.a = b;
-        this.b = vl9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jl9(ll9 ll9Var, il9 il9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(il9Var, ll9Var.l, ll9Var.w, reactionCount, z, ll9Var.y);
+        this.g0 = ll9Var;
     }
 
-    @Override // zo9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
-        byte b = this.a;
-        vl9 vl9Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, mp9Var);
-                if (!vl9Var.n()) {
-                    int U = RecyclerView.U(view);
-                    if (U == 0) {
-                        rect.left = an.M(6.0f);
-                    }
-                    rect.right = an.M(4.0f);
-                    if (U == vl9Var.e0.b() - 1) {
-                        if ((!vl9Var.b0.isEmpty() && !kq7.w1(vl9Var.N).T3()) || vl9Var.n()) {
-                            rect.right = an.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = an.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            default:
-                int U2 = RecyclerView.U(view);
-                if (U2 == 0) {
-                    rect.left = an.M(8.0f);
-                }
-                if (U2 == vl9Var.e0.b() - 1) {
-                    rect.right = an.M(8.0f);
-                    break;
-                }
-                break;
+    @Override // il9
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override // il9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // il9
+    public final hqa l() {
+        return this.g0.K;
+    }
+
+    @Override // il9
+    public final boolean m() {
+        return this.g0.x.a4();
+    }
+
+    @Override // il9
+    public final boolean n() {
+        ll9 ll9Var = this.g0;
+        int i1 = ll9Var.x.i1();
+        long g1 = ll9Var.x.g1();
+        gl9 gl9Var = gl9.B;
+        if (gl9Var == null) {
+            return false;
         }
+        int i = gl9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
+        }
+        long j = gl9Var.o;
+        return ((j != 0 && g1 == j) || i1 == gl9Var.n) && gl9Var.p.equals(this.r);
+    }
+
+    @Override // il9
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

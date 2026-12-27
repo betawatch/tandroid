@@ -1,35 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gi2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ pud b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ti2 e;
+public final /* synthetic */ class gi2 implements zsd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s42 b;
+    public final /* synthetic */ xj1 c;
 
-    public gi2(ti2 ti2Var, pud pudVar, float f, boolean z) {
-        this.e = ti2Var;
-        this.b = pudVar;
-        this.c = f;
-        this.d = z;
+    public /* synthetic */ gi2(s42 s42Var, xj1 xj1Var, byte b) {
+        this.a = b;
+        this.b = s42Var;
+        this.c = xj1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ti2 ti2Var = this.e;
-        ti2Var.K1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    @Override // zsd
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        xj1 xj1Var = this.c;
+        s42 s42Var = this.b;
+        switch (b) {
+            case 0:
+                s42Var.d();
+                xj1Var.a(wallPaper);
+                break;
+            default:
+                s42Var.d();
+                xj1Var.a(wallPaper);
+                break;
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || ti2Var.K1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
     }
 }

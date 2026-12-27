@@ -1,52 +1,52 @@
 // default package
 
-import android.graphics.Path;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class wpd extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+public final class wpd extends Drawable {
+    public final RectF a = new RectF();
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ float f;
 
-    private wpd() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    public wpd(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        ArrayList arrayList = d;
-        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, fqd.z);
     }
 
-    @Override // android.graphics.Path
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    public /* synthetic */ wpd(int i) {
-        this();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

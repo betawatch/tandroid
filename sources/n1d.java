@@ -5,32 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class n1d extends TLMethod {
-    private int flags;
-    public String referer;
-    public String username;
+    public int hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ijc) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new ijc(), inputSerializedData, i, z);
+        return (xic) TLObject.TLdeserialize("help.PassportConfig", i != -1600596305 ? i != -1078332329 ? null : new zic() : new yic(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.resolveUsername";
+        return "help.getPassportConfig";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1918565308);
-        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.username);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.referer);
-        }
+        outputSerializedData.writeInt32(-966677240);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

@@ -1,1006 +1,499 @@
 // default package
 
 import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class uk2 extends e {
-    public static final int Y = -2;
-    public static final int Z = -3;
-    public static final int a0 = -4;
-    public static final int b0 = -5;
-    public static final int c0 = -6;
-    public static final int d0 = -7;
-    public static final int e0 = -8;
-    public static final int f0 = -9;
-    public static final int g0 = -10;
-    public static final int h0 = -11;
-    public static final int i0 = -12;
-    public static final int j0 = -13;
-    public static final int k0 = -14;
-    public static final int l0 = -15;
-    public static final int m0 = -16;
-    public static final int n0 = -17;
-    public static final int o0 = -18;
-    public static final int p0 = -19;
-    public static final int q0 = -20;
-    public static final int r0 = -21;
-    public String H;
-    public int I;
-    public final nk2 J;
-    public zgc K;
-    public TL_account.TL_connectedBot L;
-    public boolean M;
-    public TL_account.TL_businessBotRights N;
-    public boolean O;
-    public boolean P;
-    public TLRPC.User Q;
-    public final LongSparseArray R;
-    public int S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public boolean W;
-    public boolean X;
-    public q4b a;
-    public tk2 b;
-    public cee c;
-    public oda d;
-    public FrameLayout e;
-    public EditTextBoldCursor f;
-    public View h;
-    public b6 n;
-    public TextView r;
-    public ImageView s;
-    public o71 w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class uk2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public dv6 g;
+    public dv6 h;
+    public boolean i;
 
-    public uk2() {
-        super(null);
-        this.I = 0;
-        this.J = new nk2(this, (byte) 4);
-        this.N = TL_account.TL_businessBotRights.makeDefault();
-        this.Q = null;
-        this.R = new LongSparseArray();
-        this.S = -4;
-        this.T = true;
-        this.U = false;
-        this.V = false;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getCount() {
+        if (this.i) {
+            return 1;
+        }
+        return this.a.size() + 1;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(qo6.M0(2131752726, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new sk2(this, (byte) 0));
-        this.a = this.simpleActionBar.D(1, qo6.M0(2131745508, null), null, null);
-        i0(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        new LinearLayout(getParentActivity()).setOrientation(0);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
-        this.f = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        qsd.D(this.f, ord.B6, null);
-        EditTextBoldCursor editTextBoldCursor2 = this.f;
-        int i = ord.A6;
-        qsd.X(editTextBoldCursor2, i, null);
-        this.f.setBackgroundDrawable(null);
-        this.f.setMaxLines(1);
-        this.f.setLines(1);
-        this.f.setPadding(0, 0, 0, 0);
-        this.f.setSingleLine(true);
-        byte b = 5;
-        byte b2 = 3;
-        this.f.setGravity((qo6.a0 ? 5 : 3) | 48);
-        this.f.setInputType(180224);
-        this.f.setImeOptions(6);
-        this.f.setHint(qo6.M0(2131752759, null));
-        qsd.v(this.f, i, null);
-        this.f.setCursorSize(an.M(19.0f));
-        this.f.setCursorWidth(1.5f);
-        this.f.setOnEditorActionListener(new t6(this, (byte) 9));
-        this.f.addTextChangedListener(new d7(this, (byte) 13));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.e = frameLayout2;
-        frameLayout2.addView(this.f, tzg.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
-        FrameLayout frameLayout3 = this.e;
-        int i2 = ord.X5;
-        qsd.h(i2, getResourceProvider(), frameLayout3);
-        View view = new View(context);
-        this.h = view;
-        qsd.h(ord.X6, getResourceProvider(), view);
-        FrameLayout frameLayout4 = this.e;
-        View view2 = this.h;
-        float f = 1.0f / an.p;
-        boolean z = qo6.a0;
-        frameLayout4.addView(view2, tzg.d(-1, f, 87, z ? 0 : 21, 0.0f, z ? 21 : 0, 0.0f));
-        b6 b6Var = new b6(context, (byte) 7);
-        this.n = b6Var;
-        qsd.h(i2, getResourceProvider(), b6Var);
-        TextView textView = new TextView(context);
-        this.r = textView;
-        textView.setText(qo6.M0(2131752754, null));
-        this.r.setTextSize(1, 14.0f);
-        TextView textView2 = this.r;
-        int i3 = ord.t6;
-        qsd.X(textView2, i3, getResourceProvider());
-        this.n.addView(this.r, tzg.e(-2, -2, 17));
-        this.s = new ImageView(context);
-        tk2 tk2Var = new tk2(getThemedColor(i3));
-        this.s.setScaleType(ImageView.ScaleType.CENTER);
-        this.s.setImageDrawable(tk2Var);
-        this.b = tk2Var;
-        this.n.addView(this.s, tzg.e(-2, -2, 17));
-        this.s.setAlpha(0.0f);
-        this.s.setTranslationY(an.M(8.0f));
-        oda odaVar = new oda(true);
-        this.d = odaVar;
-        odaVar.a = new g4a(this, (byte) 24);
-        o71 o71Var = new o71(this, new nk2(this, b2));
-        this.w = o71Var;
-        TL_account.TL_connectedBot tL_connectedBot = this.L;
-        o71Var.i(tL_connectedBot == null ? null : tL_connectedBot.recipients);
-        cee ceeVar = new cee(this, new hc2(this, b), new qk2(this, (byte) 3), null);
-        this.c = ceeVar;
-        ceeVar.z1();
-        this.c.setSectionsDrawBackground(true);
-        cee ceeVar2 = this.c;
-        ceeVar2.j3.r = false;
-        frameLayout.addView(ceeVar2, tzg.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final long getItemId(int i) {
+        return i;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final oo9 getListViewForSimpleGlass() {
-        return this.c;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final RemoteViews getLoadingView() {
+        return null;
     }
 
-    public final void h0(int i, boolean z, final Runnable runnable) {
-        final byte b = 1;
-        final byte b2 = 0;
-        if (!this.O && i == k0 && z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = qo6.M0(2131752730, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = M0;
-            dfVar.X = an.X2(qo6.a0(null, null, 2131752731, zfe.p(this.Q)));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            alertDialog$Builder.j(qo6.M0(2131754237, null), new ve(this) { // from class: rk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ve
-                public final void o(df dfVar2, int i2) {
-                    byte b3 = b2;
-                    Runnable runnable2 = runnable;
-                    uk2 uk2Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            uk2Var.O = true;
-                            runnable2.run();
-                            break;
-                        default:
-                            uk2Var.P = true;
-                            runnable2.run();
-                            break;
-                    }
-                }
-            });
-            alertDialog$Builder.c(-1);
-            alertDialog$Builder.o();
-            return;
-        }
-        if (this.P || !z || (i != n0 && i != o0 && i != p0 && i != q0)) {
-            runnable.run();
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        String M02 = qo6.M0(2131752730, null);
-        df dfVar2 = alertDialog$Builder2.a;
-        dfVar2.V = M02;
-        dfVar2.X = an.X2(qo6.a0(null, null, 2131752744, zfe.p(this.Q)));
-        alertDialog$Builder2.g(qo6.M0(2131752532, null), null);
-        alertDialog$Builder2.j(qo6.M0(2131754237, null), new ve(this) { // from class: rk2
-            public final /* synthetic */ uk2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // ve
-            public final void o(df dfVar22, int i2) {
-                byte b3 = b;
-                Runnable runnable2 = runnable;
-                uk2 uk2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        uk2Var.O = true;
-                        runnable2.run();
-                        break;
-                    default:
-                        uk2Var.P = true;
-                        runnable2.run();
-                        break;
-                }
-            }
-        });
-        alertDialog$Builder2.c(-1);
-        alertDialog$Builder2.o();
-    }
-
-    public final void i0(boolean z) {
-        if (this.a == null) {
-            return;
-        }
-        this.a.a(j0(), z);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final boolean j0() {
-        o71 o71Var;
-        if (this.X) {
-            TLRPC.User user = this.Q;
-            boolean z = user != null;
-            TL_account.TL_connectedBot tL_connectedBot = this.L;
-            if (z == (tL_connectedBot != null)) {
-                if ((user == null ? 0L : user.id) != (tL_connectedBot != null ? tL_connectedBot.bot_id : 0L) || (user != null && (!this.N.equals(tL_connectedBot.rights) || ((o71Var = this.w) != null && o71Var.g())))) {
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final /* synthetic */ void k0(TLObject tLObject) {
-        kq7.w1(this.currentAccount).f4((TLRPC.Updates) tLObject, false);
-    }
-
-    public final void l0(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
-        e T;
-        if (tL_error != null) {
-            this.a.b(false);
-            x51.e0(tL_error);
-            return;
-        }
-        if (tLObject instanceof TLRPC.TL_boolFalse) {
-            this.a.b(false);
-            ayb.v(null, 2131743328, x51.b0(this), null);
-            return;
-        }
-        if (tLObject instanceof TLRPC.Updates) {
-            Utilities.d.b(new ce2(this, tLObject, (byte) 18));
-        }
-        int i = iArr[0] + 1;
-        iArr[0] = i;
-        if (i == arrayList.size()) {
-            s61.a(this.currentAccount).b();
-            kq7 messagesController = getMessagesController();
-            messagesController.n1.clear();
-            messagesController.u1.clear();
-            finishFragment();
-            if (!z || user == null) {
-                if (user == null || (T = LaunchActivity.T()) == null) {
-                    return;
-                }
-                x51.b0(T).Q(R.raw.contact_check, 36, qo6.a0(null, null, 2131752727, zfe.r(user))).j();
-                return;
-            }
-            e T2 = LaunchActivity.T();
-            if (T2 != null) {
-                x51.b0(T2).Q(R.raw.contact_check, 36, qo6.a0(null, null, 2131752760, zfe.r(user))).j();
-            }
-        }
-    }
-
-    public final void m0(lce lceVar, final View view) {
-        if (!lceVar.g || this.w.h(lceVar)) {
-            return;
-        }
-        int i = lceVar.d;
-        final byte b = 1;
-        if (i == -1) {
-            o71 o71Var = this.w;
-            this.M = true;
-            o71Var.h = true;
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        final byte b2 = 0;
-        if (i == Y) {
-            o71 o71Var2 = this.w;
-            this.M = false;
-            o71Var2.h = false;
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == Z) {
-            this.Q = null;
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (lceVar.a == 13) {
-            TLRPC.User user = (TLRPC.User) this.R.get(lceVar.y);
-            if (user != null) {
-                if (user.bot_business) {
-                    this.Q = user;
-                    an.x1(this.f);
-                    this.c.j3.O(true);
-                    i0(true);
-                    return;
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                String M0 = qo6.M0(2131752752, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = an.X2(qo6.M0(2131752753, null));
-                alertDialog$Builder.j(qo6.M0(2131747396, null), null);
-                showDialog(dfVar);
-                return;
-            }
-            return;
-        }
-        if (i == a0) {
-            boolean z = !this.T;
-            this.T = z;
-            ((kod) view).setChecked(z);
-            this.c.j3.O(true);
-            return;
-        }
-        if (i == b0) {
-            int i2 = -this.S;
-            this.S = i2;
-            an.F3(i2, view, null);
-            return;
-        }
-        if (i == c0) {
-            TL_account.TL_businessBotRights tL_businessBotRights = this.N;
-            boolean z2 = !tL_businessBotRights.reply;
-            tL_businessBotRights.reply = z2;
-            ((al2) view).c(z2, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == d0) {
-            TL_account.TL_businessBotRights tL_businessBotRights2 = this.N;
-            boolean z3 = !tL_businessBotRights2.read_messages;
-            tL_businessBotRights2.read_messages = z3;
-            ((al2) view).c(z3, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == e0) {
-            TL_account.TL_businessBotRights tL_businessBotRights3 = this.N;
-            boolean z4 = !tL_businessBotRights3.delete_sent_messages;
-            tL_businessBotRights3.delete_sent_messages = z4;
-            ((al2) view).c(z4, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == f0) {
-            TL_account.TL_businessBotRights tL_businessBotRights4 = this.N;
-            boolean z5 = !tL_businessBotRights4.delete_received_messages;
-            tL_businessBotRights4.delete_received_messages = z5;
-            ((al2) view).c(z5, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == g0) {
-            boolean z6 = !this.U;
-            this.U = z6;
-            ((kod) view).setChecked(z6);
-            this.c.j3.O(true);
-            return;
-        }
-        if (i == h0) {
-            TL_account.TL_businessBotRights tL_businessBotRights5 = this.N;
-            boolean z7 = !tL_businessBotRights5.edit_name;
-            tL_businessBotRights5.edit_name = z7;
-            ((al2) view).c(z7, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == i0) {
-            TL_account.TL_businessBotRights tL_businessBotRights6 = this.N;
-            boolean z8 = !tL_businessBotRights6.edit_bio;
-            tL_businessBotRights6.edit_bio = z8;
-            ((al2) view).c(z8, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == j0) {
-            TL_account.TL_businessBotRights tL_businessBotRights7 = this.N;
-            boolean z9 = !tL_businessBotRights7.edit_profile_photo;
-            tL_businessBotRights7.edit_profile_photo = z9;
-            ((al2) view).c(z9, true);
-            this.c.j3.O(true);
-            i0(true);
-            return;
-        }
-        if (i == k0) {
-            final byte b3 = 5;
-            h0(i, !this.N.edit_username, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b4 = b3;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b4) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z10 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z10;
-                            ((al2) view2).c(z10, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        if (i == l0) {
-            boolean z10 = !this.V;
-            this.V = z10;
-            ((kod) view).setChecked(z10);
-            this.c.j3.O(true);
-            return;
-        }
-        if (i == m0) {
-            h0(i, !this.N.view_gifts, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b4 = b2;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b4) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z102 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z102;
-                            ((al2) view2).c(z102, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        if (i == n0) {
-            h0(i, !this.N.sell_gifts, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b4 = b;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b4) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z102 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z102;
-                            ((al2) view2).c(z102, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        if (i == o0) {
-            final byte b4 = 2;
-            h0(i, !this.N.change_gift_settings, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b42 = b4;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b42) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z102 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z102;
-                            ((al2) view2).c(z102, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        if (i == p0) {
-            final byte b5 = 3;
-            h0(i, !this.N.transfer_and_upgrade_gifts, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b42 = b5;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b42) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z102 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z102;
-                            ((al2) view2).c(z102, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-        } else if (i == q0) {
-            final byte b6 = 4;
-            h0(i, !this.N.transfer_stars, new Runnable(this) { // from class: mk2
-                public final /* synthetic */ uk2 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b42 = b6;
-                    View view2 = view;
-                    uk2 uk2Var = this.b;
-                    uk2Var.getClass();
-                    switch (b42) {
-                        case 0:
-                            TL_account.TL_businessBotRights tL_businessBotRights8 = uk2Var.N;
-                            boolean z102 = !tL_businessBotRights8.view_gifts;
-                            tL_businessBotRights8.view_gifts = z102;
-                            ((al2) view2).c(z102, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 1:
-                            TL_account.TL_businessBotRights tL_businessBotRights9 = uk2Var.N;
-                            boolean z11 = !tL_businessBotRights9.sell_gifts;
-                            tL_businessBotRights9.sell_gifts = z11;
-                            ((al2) view2).c(z11, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 2:
-                            TL_account.TL_businessBotRights tL_businessBotRights10 = uk2Var.N;
-                            boolean z12 = !tL_businessBotRights10.change_gift_settings;
-                            tL_businessBotRights10.change_gift_settings = z12;
-                            ((al2) view2).c(z12, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 3:
-                            TL_account.TL_businessBotRights tL_businessBotRights11 = uk2Var.N;
-                            boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
-                            tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
-                            ((al2) view2).c(z13, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        case 4:
-                            TL_account.TL_businessBotRights tL_businessBotRights12 = uk2Var.N;
-                            boolean z14 = !tL_businessBotRights12.transfer_stars;
-                            tL_businessBotRights12.transfer_stars = z14;
-                            ((al2) view2).c(z14, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                        default:
-                            TL_account.TL_businessBotRights tL_businessBotRights13 = uk2Var.N;
-                            boolean z15 = !tL_businessBotRights13.edit_username;
-                            tL_businessBotRights13.edit_username = z15;
-                            ((al2) view2).c(z15, true);
-                            uk2Var.c.j3.O(true);
-                            uk2Var.i0(true);
-                            break;
-                    }
-                }
-            });
-        } else if (i == r0) {
-            h0(i, !this.N.manage_stories, new nk2(this, b2));
-        }
-    }
-
-    public final void n0() {
+    /* JADX WARN: Can't wrap try/catch for region: R(9:117|(1:119)(2:128|(1:130)(9:131|(1:133)(1:135)|134|121|122|123|124|99|100))|120|121|122|123|124|99|100) */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x03dc, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:127:0x03dd, code lost:
+    
+        lk4.g(r0, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x028e, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_messageActionChannelMigrateFrom) == false) goto L110;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:194:0x0533  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x023f  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0556  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x05a5  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x05d2  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x05d4  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x05af  */
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final RemoteViews getViewAt(int i) {
+        TLRPC.Chat chat;
         TLRPC.User user;
-        TL_account.TL_connectedBot tL_connectedBot;
-        if (this.a.y.f) {
-            return;
+        TLRPC.FileLocation fileLocation;
+        String str;
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        boolean z;
+        Bitmap decodeFile;
+        hh7 hh7Var;
+        TLRPC.Dialog dialog;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.Chat O0;
+        TLRPC.User user2;
+        CharSequence charSequence;
+        SpannableStringBuilder valueOf;
+        char c;
+        char c2;
+        String charSequence2;
+        char c3;
+        char c4;
+        SpannableStringBuilder spannableStringBuilder;
+        CharSequence charSequence3;
+        CharSequence charSequence4;
+        je0 je0Var;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        ArrayList arrayList = this.a;
+        Context context = this.b;
+        k5 k5Var = this.d;
+        if (this.i) {
+            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
+            remoteViews.setTextViewText(R.id.widget_deleted_text, oo6.M0(2131742220, null));
+            return remoteViews;
         }
-        if (!j0()) {
-            finishFragment();
-            return;
+        if (i >= arrayList.size()) {
+            RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, oo6.M0(2131743706, null));
+            Bundle bundle = new Bundle();
+            bundle.putInt("appWidgetId", this.c);
+            bundle.putInt("appWidgetType", 0);
+            bundle.putInt("currentAccount", k5Var.a);
+            Intent intent = new Intent();
+            intent.putExtras(bundle);
+            remoteViews2.setOnClickFillInIntent(R.id.widget_edititem, intent);
+            return remoteViews2;
         }
-        if (this.w.k(this.c)) {
-            TLRPC.User user2 = this.Q;
-            boolean z = user2 != null && ((tL_connectedBot = this.L) == null || tL_connectedBot.bot_id != user2.id);
-            ArrayList arrayList = new ArrayList();
-            TL_account.TL_connectedBot tL_connectedBot2 = this.L;
-            if (tL_connectedBot2 != null && ((user = this.Q) == null || tL_connectedBot2.bot_id != user.id)) {
-                avc avcVar = new avc();
-                avcVar.deleted = true;
-                avcVar.bot = getMessagesController().s1(this.L.bot_id);
-                avcVar.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                arrayList.add(avcVar);
-            }
-            if (this.Q != null) {
-                avc avcVar2 = new avc();
-                avcVar2.deleted = false;
-                avcVar2.rights = this.N;
-                avcVar2.bot = getMessagesController().u1(this.Q);
-                avcVar2.recipients = this.w.b();
-                arrayList.add(avcVar2);
-                TL_account.TL_connectedBot tL_connectedBot3 = this.L;
-                if (tL_connectedBot3 != null) {
-                    tL_connectedBot3.bot_id = this.Q.id;
-                    tL_connectedBot3.recipients = this.w.c();
-                    this.L.rights = this.N;
+        Long l = (Long) arrayList.get(i);
+        CharSequence charSequence5 = "";
+        if (cm3.D(l.longValue())) {
+            user = wp7.w1(k5Var.a).b2(l);
+            if (user != null) {
+                str = nee.D(user) ? oo6.M0(2131745463, null) : nee.B(user) ? oo6.M0(2131745828, null) : nee.z(user) ? oo6.M0(2131748970, null) : a03.m(0, user.first_name, user.last_name);
+                if (nee.B(user) || nee.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                    chat = null;
+                    fileLocation = null;
+                } else {
+                    chat = null;
                 }
-            }
-            if (arrayList.isEmpty()) {
-                finishFragment();
-                return;
-            }
-            int[] iArr = {0};
-            for (int i = 0; i < arrayList.size(); i++) {
-                getConnectionsManager().sendRequest((TLMethod) arrayList.get(i), new ok2((Object) this, (Object) iArr, (Object) arrayList, z, (Object) user2, (byte) 0));
-            }
-        }
-    }
-
-    public final void o0() {
-        boolean z = this.x;
-        boolean e = this.d.e();
-        boolean z2 = true;
-        LongSparseArray longSparseArray = this.R;
-        if (z != (e || this.y || longSparseArray.size() > 0)) {
-            if (!this.d.e() && !this.y && longSparseArray.size() <= 0) {
-                z2 = false;
-            }
-            this.x = z2;
-            ViewPropertyAnimator duration = this.r.animate().alpha(z2 ? 0.0f : 1.0f).translationY(z2 ? -an.M(8.0f) : 0.0f).setDuration(320L);
-            d93 d93Var = d93.h;
-            duration.setInterpolator(d93Var).start();
-            this.s.animate().alpha(z2 ? 1.0f : 0.0f).translationY(z2 ? 0.0f : an.M(8.0f)).setDuration(320L).setInterpolator(d93Var).start();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        if (j0()) {
-            if (z) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qo6.M0(2131743284, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = qo6.M0(2131752729, null);
-                alertDialog$Builder.j(qo6.M0(2131754169, null), new qk2(this, (byte) 0));
-                alertDialog$Builder.g(qo6.M0(2131747145, null), new qk2(this, (byte) 1));
-                showDialog(dfVar);
-                return false;
+            } else {
+                chat = null;
+                fileLocation = null;
+                str = "";
             }
         } else {
-            if (this.Q != null || j0() || (this.d.d.isEmpty() && this.d.e.isEmpty())) {
-                return super.onBackPressed(z);
-            }
-            if (z) {
-                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = qo6.M0(2131752755, null);
-                df dfVar2 = alertDialog$Builder2.a;
-                dfVar2.V = M02;
-                dfVar2.X = qo6.M0(2131752756, null);
-                alertDialog$Builder2.j(qo6.M0(2131752757, null), new qk2(this, (byte) 2));
-                alertDialog$Builder2.g(qo6.M0(2131752532, null), null);
-                showDialog(dfVar2);
+            int i5 = k5Var.a;
+            int i6 = k5Var.a;
+            TLRPC.Chat O02 = wp7.w1(i5).O0(Long.valueOf(-l.longValue()));
+            if (O02 != null) {
+                if (xg2.p0(O02)) {
+                    String i7 = ix4.i(i6, O02, false);
+                    TLRPC.Chat O03 = wp7.w1(i6).O0(Long.valueOf(O02.linked_monoforum_id));
+                    if (O03 == null || (chatPhoto = O03.photo) == null || (fileLocation2 = chatPhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
+                        fileLocation2 = null;
+                    }
+                    fileLocation = fileLocation2;
+                    str = i7;
+                } else {
+                    str = O02.title;
+                    TLRPC.ChatPhoto chatPhoto2 = O02.photo;
+                    if (chatPhoto2 == null || (fileLocation = chatPhoto2.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                        chat = O02;
+                        user = null;
+                        fileLocation = null;
+                    }
+                }
+                chat = O02;
+                user = null;
+            } else {
+                chat = O02;
+                user = null;
+                fileLocation = null;
+                str = "";
             }
         }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        if (!this.W && !this.X) {
-            this.W = true;
-            s61.a(this.currentAccount).c(new yi2(this, (byte) 24));
+        RemoteViews remoteViews3 = new RemoteViews(context.getPackageName(), R.layout.shortcut_widget_item);
+        remoteViews3.setTextViewText(R.id.shortcut_widget_item_text, str);
+        if (fileLocation != null) {
+            try {
+                gk4.I(aee.w0);
+                decodeFile = BitmapFactory.decodeFile(gk4.M(fileLocation, null, true, true).toString());
+            } catch (Throwable th) {
+                th = th;
+                z = true;
+                lk4.g(th, z);
+                hh7Var = (hh7) this.h.f(l.longValue());
+                dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+                if (hh7Var != null) {
+                }
+                if (dialog != null) {
+                }
+                i3 = 0;
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+                Bundle bundle2 = new Bundle();
+                if (cm3.D(l.longValue())) {
+                }
+                bundle2.putInt("currentAccount", k5Var.a);
+                Intent intent2 = new Intent();
+                intent2.putExtras(bundle2);
+                remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent2);
+                remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+                return remoteViews3;
+            }
+        } else {
+            decodeFile = null;
         }
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
         try {
-            tk2 tk2Var = this.b;
-            if (tk2Var != null) {
-                tk2Var.b(getThemedColor(ord.t6));
-                ImageView imageView = this.s;
-                if (imageView != null) {
-                    imageView.invalidate();
+            int M = an.M(48.0f);
+            Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+            createBitmap.eraseColor(0);
+            Canvas canvas = new Canvas(createBitmap);
+            if (decodeFile == null) {
+                if (user != null) {
+                    je0Var = new je0(0, user);
+                    if (nee.B(user)) {
+                        je0Var.f(12);
+                    } else if (nee.D(user)) {
+                        je0Var.f(1);
+                    }
+                } else {
+                    je0Var = new je0((bqd) null);
+                    int i8 = k5Var.a;
+                    je0Var.p(chat);
+                }
+                je0Var.setBounds(0, 0, M, M);
+                je0Var.draw(canvas);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
+                if (this.e == null) {
+                    this.e = new Paint(1);
+                    this.f = new RectF();
+                }
+                float width = M / decodeFile.getWidth();
+                canvas.save();
+                canvas.scale(width, width);
+                this.e.setShader(bitmapShader);
+                this.f.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
+                canvas.drawRoundRect(this.f, decodeFile.getWidth(), decodeFile.getHeight(), this.e);
+                canvas.restore();
+            }
+            canvas.setBitmap(null);
+            remoteViews3.setImageViewBitmap(R.id.shortcut_widget_item_avatar, createBitmap);
+        } catch (Throwable th2) {
+            th = th2;
+            z = true;
+            lk4.g(th, z);
+            hh7Var = (hh7) this.h.f(l.longValue());
+            dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+            if (hh7Var != null) {
+            }
+            if (dialog != null) {
+            }
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+            Bundle bundle22 = new Bundle();
+            if (cm3.D(l.longValue())) {
+            }
+            bundle22.putInt("currentAccount", k5Var.a);
+            Intent intent22 = new Intent();
+            intent22.putExtras(bundle22);
+            remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent22);
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+            return remoteViews3;
+        }
+        hh7Var = (hh7) this.h.f(l.longValue());
+        dialog = (TLRPC.Dialog) this.g.f(l.longValue());
+        if (hh7Var != null) {
+            long d1 = hh7Var.d1();
+            if (cm3.D(d1)) {
+                user2 = wp7.w1(k5Var.a).b2(Long.valueOf(d1));
+                O0 = null;
+            } else {
+                O0 = wp7.w1(k5Var.a).O0(Long.valueOf(-d1));
+                user2 = null;
+            }
+            int color = context.getResources().getColor(R.color.widget_text);
+            if (hh7Var.k instanceof TLRPC.TL_messageService) {
+                if (xg2.T(chat)) {
+                    TLRPC.MessageAction messageAction = hh7Var.k.action;
+                    charSequence4 = charSequence5;
+                    if (!(messageAction instanceof TLRPC.TL_messageActionHistoryClear)) {
+                        charSequence4 = charSequence5;
+                    }
+                    color = context.getResources().getColor(R.color.widget_action_text);
+                    charSequence3 = charSequence4;
+                }
+                charSequence4 = hh7Var.v;
+                color = context.getResources().getColor(R.color.widget_action_text);
+                charSequence3 = charSequence4;
+            } else {
+                String str2 = "🎧 ";
+                if (chat == null || O0 != null || (xg2.T(chat) && !xg2.n0(chat))) {
+                    TLRPC.Message message = hh7Var.k;
+                    TLRPC.MessageMedia messageMedia = message.media;
+                    if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (messageMedia.photo instanceof TLRPC.TL_photoEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = oo6.M0(2131753900, null);
+                    } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (messageMedia.document instanceof TLRPC.TL_documentEmpty) && messageMedia.ttl_seconds != 0) {
+                        charSequence3 = oo6.M0(2131753885, null);
+                    } else if (hh7Var.z != null) {
+                        if (hh7.X4(message)) {
+                            str2 = "📹 ";
+                        } else if (hh7.d5(hh7Var.k)) {
+                            str2 = "🎤 ";
+                        } else if (!hh7Var.U3()) {
+                            str2 = hh7.d4(hh7Var.k) ? "🖼 " : "📎 ";
+                        }
+                        charSequence3 = str2 + ((Object) hh7Var.z);
+                    } else {
+                        if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
+                            charSequence = "📊 " + ((TLRPC.TL_messageMediaPoll) messageMedia).poll.question.text;
+                        } else if (messageMedia instanceof TLRPC.TL_messageMediaGame) {
+                            charSequence = "🎮 " + hh7Var.k.media.game.title;
+                        } else if (hh7Var.D == 14) {
+                            charSequence = cz6.o("🎧 ", hh7Var.A1(true), " - ", hh7Var.C1(true));
+                        } else {
+                            charSequence = hh7Var.v;
+                            an.z1(charSequence, hh7Var.b2, null);
+                        }
+                        CharSequence charSequence6 = charSequence;
+                        charSequence3 = charSequence6;
+                        if (hh7Var.k.media != null) {
+                            charSequence3 = charSequence6;
+                            if (!hh7Var.R3()) {
+                                color = context.getResources().getColor(R.color.widget_action_text);
+                                charSequence3 = charSequence6;
+                            }
+                        }
+                    }
+                } else {
+                    String M0 = hh7Var.a4() ? oo6.M0(2131750383, null) : user2 != null ? nee.k(user2, true).replace("\n", "") : "DELETED";
+                    CharSequence charSequence7 = hh7Var.z;
+                    try {
+                        if (charSequence7 != null) {
+                            String charSequence8 = charSequence7.toString();
+                            if (charSequence8.length() > 150) {
+                                charSequence8 = charSequence8.substring(0, q28.f2);
+                            }
+                            if (hh7.X4(hh7Var.k)) {
+                                str2 = "📹 ";
+                            } else if (hh7.d5(hh7Var.k)) {
+                                str2 = "🎤 ";
+                            } else if (!hh7Var.U3()) {
+                                str2 = hh7.d4(hh7Var.k) ? "🖼 " : "📎 ";
+                            }
+                            valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str2 + charSequence8.replace('\n', ' '), M0));
+                        } else if (hh7Var.k.media == null || hh7Var.R3()) {
+                            String str3 = hh7Var.k.message;
+                            if (str3 != null) {
+                                if (str3.length() > 150) {
+                                    c = 0;
+                                    str3 = str3.substring(0, q28.f2);
+                                } else {
+                                    c = 0;
+                                }
+                                Object[] objArr = new Object[2];
+                                objArr[c] = str3.replace('\n', ' ').trim();
+                                objArr[1] = M0;
+                                valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr));
+                            } else {
+                                valueOf = SpannableStringBuilder.valueOf("");
+                            }
+                        } else {
+                            color = context.getResources().getColor(R.color.widget_action_text);
+                            TLRPC.MessageMedia messageMedia2 = hh7Var.k.media;
+                            if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
+                                charSequence2 = cz6.n("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
+                            } else if (messageMedia2 instanceof TLRPC.TL_messageMediaGame) {
+                                charSequence2 = cz6.n("🎮 \u2068", messageMedia2.game.title, "\u2069");
+                            } else {
+                                if (hh7Var.D == 14) {
+                                    c2 = 1;
+                                    charSequence2 = w50.j("🎧 \u2068", hh7Var.A1(true), " - ", hh7Var.C1(true), "\u2069");
+                                } else {
+                                    c2 = 1;
+                                    charSequence2 = hh7Var.v.toString();
+                                }
+                                c3 = ' ';
+                                c4 = '\n';
+                                String replace = charSequence2.replace(c4, c3);
+                                Object[] objArr2 = new Object[2];
+                                objArr2[0] = replace;
+                                objArr2[c2] = M0;
+                                SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
+                                valueOf2.setSpan(new yw4(fqd.i9, null), M0.length() + 2, valueOf2.length(), 33);
+                                spannableStringBuilder = valueOf2;
+                                spannableStringBuilder.setSpan(new yw4(fqd.e9, null), 0, M0.length() + 1, 33);
+                                charSequence3 = spannableStringBuilder;
+                            }
+                            c3 = ' ';
+                            c4 = '\n';
+                            c2 = 1;
+                            String replace2 = charSequence2.replace(c4, c3);
+                            Object[] objArr22 = new Object[2];
+                            objArr22[0] = replace2;
+                            objArr22[c2] = M0;
+                            SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
+                            valueOf22.setSpan(new yw4(fqd.i9, null), M0.length() + 2, valueOf22.length(), 33);
+                            spannableStringBuilder = valueOf22;
+                            spannableStringBuilder.setSpan(new yw4(fqd.e9, null), 0, M0.length() + 1, 33);
+                            charSequence3 = spannableStringBuilder;
+                        }
+                        spannableStringBuilder.setSpan(new yw4(fqd.e9, null), 0, M0.length() + 1, 33);
+                        charSequence3 = spannableStringBuilder;
+                    } catch (Exception e) {
+                        lk4.g(e, true);
+                        charSequence3 = spannableStringBuilder;
+                    }
+                    spannableStringBuilder = valueOf;
                 }
             }
-        } catch (Exception e) {
-            mk4.g(e, true);
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, oo6.e1(hh7Var.k.date));
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, charSequence3.toString());
+            remoteViews3.setTextColor(R.id.shortcut_widget_item_message, color);
+        } else {
+            if (dialog == null || (i2 = dialog.last_message_date) == 0) {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, "");
+            } else {
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, oo6.e1(i2));
+            }
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, "");
         }
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e2) {
-            mk4.g(e2, true);
+        if (dialog != null || (i4 = dialog.unread_count) <= 0) {
+            i3 = 0;
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 8);
+        } else {
+            i3 = 0;
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_badge, String.format("%d", Integer.valueOf(i4)));
+            remoteViews3.setViewVisibility(R.id.shortcut_widget_item_badge, 0);
+            if (wp7.w1(k5Var.a).t2(dialog.id, 0L, null)) {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_muted_background);
+            } else {
+                remoteViews3.setInt(R.id.shortcut_widget_item_badge, "setBackgroundResource", R.drawable.widget_badge_background);
+            }
+        }
+        Bundle bundle222 = new Bundle();
+        if (cm3.D(l.longValue())) {
+            bundle222.putLong("userId", l.longValue());
+        } else {
+            bundle222.putLong("chatId", -l.longValue());
+        }
+        bundle222.putInt("currentAccount", k5Var.a);
+        Intent intent222 = new Intent();
+        intent222.putExtras(bundle222);
+        remoteViews3.setOnClickFillInIntent(R.id.shortcut_widget_item, intent222);
+        remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
+        return remoteViews3;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        dv6 dv6Var = this.h;
+        dv6Var.b();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (aee.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                dv6 dv6Var2 = new dv6();
+                ms7 b0 = ms7.b0(i);
+                int i2 = this.c;
+                dv6 dv6Var3 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                b0.a.b(new vr7(b0, i2, arrayList, 0, dv6Var3, dv6Var2, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    b0.p(e, true);
+                }
+                wp7.w1(i).q4(arrayList2, true);
+                wp7.w1(i).j4(arrayList3, true);
+                dv6Var.b();
+                int m = dv6Var2.m();
+                for (int i3 = 0; i3 < m; i3++) {
+                    dv6Var.k(dv6Var2.j(i3), new hh7(k5Var.a, (TLRPC.Message) dv6Var2.n(i3), (dv6) null, (dv6) null, false, true));
+                }
+            }
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // android.widget.RemoteViewsService.RemoteViewsFactory
+    public final void onDestroy() {
     }
 }

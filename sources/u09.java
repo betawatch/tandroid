@@ -1,93 +1,100 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class u09 extends b0c implements k15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ k15 d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class u09 extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ ScrollView b;
+    public final /* synthetic */ Drawable c;
+    public final /* synthetic */ w09 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u09(k15 k15Var, p13 p13Var, byte b) {
-        super(2, p13Var);
-        this.a = b;
-        this.d = k15Var;
+    public u09(w09 w09Var, Context context, ScrollView scrollView, Drawable drawable) {
+        super(context);
+        this.d = w09Var;
+        this.b = scrollView;
+        this.c = drawable;
+        this.a = new Path();
     }
 
-    @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        byte b = this.a;
-        k15 k15Var = this.d;
-        switch (b) {
-            case 0:
-                u09 u09Var = new u09(k15Var, p13Var, (byte) 0);
-                u09Var.c = obj;
-                return u09Var;
-            default:
-                u09 u09Var2 = new u09(k15Var, p13Var, (byte) 1);
-                u09Var2.c = obj;
-                return u09Var2;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        w09 w09Var = this.d;
+        w09Var.t0.setBounds(0, wr1.h(2.0f, w09Var.F1 + w09Var.u0, 1), getMeasuredWidth(), getMeasuredHeight());
+        w09Var.t0.draw(canvas);
+        super.dispatchDraw(canvas);
+        n40 n40Var = w09Var.G1;
+        if (n40Var == null || n40Var.getVisibility() != 0 || w09Var.G1.getAlpha() == 0.0f) {
+            return;
         }
+        int bottom = w09Var.G1.getBottom();
+        int measuredWidth = getMeasuredWidth();
+        int bottom2 = w09Var.G1.getBottom();
+        Drawable drawable = this.c;
+        drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
+        drawable.setAlpha((int) (w09Var.G1.getAlpha() * 255.0f));
+        drawable.draw(canvas);
     }
 
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        mx7 mx7Var = (mx7) obj;
-        p13 p13Var = (p13) obj2;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            w09 w09Var = this.d;
+            if (y < an.M(2.0f) + (w09Var.F1 - w09Var.u0)) {
+                w09Var.dismiss();
+            }
         }
-        return ((u09) create(mx7Var, p13Var)).invokeSuspend(rdeVar);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        k15 k15Var = this.d;
-        l23 l23Var = l23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    q5h.b(obj);
-                    mx7 mx7Var = (mx7) this.c;
-                    this.b = true;
-                    obj = k15Var.invoke(mx7Var, this);
-                    if (obj == l23Var) {
-                        return l23Var;
-                    }
-                } else {
-                    if (!z) {
-                        dld.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    q5h.b(obj);
-                }
-                mx7 mx7Var2 = (mx7) obj;
-                mx7Var2.getClass();
-                ((AtomicBoolean) mx7Var2.b.a).set(true);
-                return mx7Var2;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    q5h.b(obj);
-                    mx7 mx7Var3 = new mx7(new LinkedHashMap(((mx7) this.c).a()), false);
-                    this.c = mx7Var3;
-                    this.b = true;
-                    return k15Var.invoke(mx7Var3, this) == l23Var ? l23Var : mx7Var3;
-                }
-                if (!z2) {
-                    dld.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                mx7 mx7Var4 = (mx7) this.c;
-                q5h.b(obj);
-                return mx7Var4;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.b) {
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        this.a.rewind();
+        RectF rectF = an.P;
+        rectF.set(getPaddingLeft(), an.M(18.0f) + this.d.F1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, an.M(18.0f), an.M(18.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        w09 w09Var = this.d;
+        w09Var.E1 = 0;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_31);
+        ScrollView scrollView = this.b;
+        scrollView.measure(i, makeMeasureSpec);
+        w09Var.E1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + w09Var.u0;
+        super.onMeasure(i, i2);
+        w09Var.z0();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.a0(f);
     }
 }

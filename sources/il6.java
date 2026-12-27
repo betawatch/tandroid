@@ -1,206 +1,54 @@
 // default package
 
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.Build;
-import android.os.SystemClock;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class il6 {
-    public static int a = 198684;
-    public static int b = 204383;
-    public static int c = 262143;
-    public static int d = 10;
-    public static int e = 10;
-    public static int f = 10;
-    public static int g = 0;
-    public static boolean h = false;
-    public static int i = 0;
-    public static boolean j = false;
-    public static volatile int k = -1;
-    public static volatile long l;
-    public static volatile boolean m;
-    public static HashSet n;
+public final class il6 extends na {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public static void a(qhe qheVar) {
-        HashSet hashSet = n;
-        if (hashSet == null) {
-            hashSet = new HashSet();
-            n = hashSet;
-        }
-        hashSet.add(qheVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public il6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public static int b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
-            m = true;
-            l = elapsedRealtime;
-            Utilities.e.b(new xt3((byte) 21));
-        }
-        return k;
+    public static il6 b(int i, String str) {
+        return new il6(4, 0, i, 0, str);
     }
 
-    public static int c() {
-        if (!j) {
-            g();
-        }
-        return g;
+    public static il6 c(int i, int i2, String str) {
+        return new il6(3, i, i2, 0, str);
     }
 
-    public static int d(boolean z) {
-        if (!j) {
-            g();
-        }
-        if (!z) {
-            if (g > 0) {
-                int b2 = b();
-                int i2 = g;
-                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
-                    if (!h) {
-                        h = true;
-                        j(true);
-                    }
-                    return 0;
-                }
-            }
-            if (h) {
-                h = false;
-                j(false);
-            }
-        }
-        return i;
-    }
-
-    public static boolean e(int i2) {
-        if (i2 == 64 && an.S1()) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (Build.VERSION.SDK_INT < 31) {
-            i2 &= -257;
+        if (!(obj instanceof il6)) {
+            return false;
         }
-        int d2 = d(false);
-        if ((i2 & 16388) > 0) {
-            i2 = (i2 & (-16389)) | (mfe.n() ? 4 : TLObject.FLAG_14);
+        il6 il6Var = (il6) obj;
+        int i = il6Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-        if ((i2 & 8200) > 0) {
-            i2 = (i2 & (-8201)) | (mfe.n() ? 8 : TLObject.FLAG_13);
+        if (i2 == 3 && il6Var.d != this.d) {
+            return false;
         }
-        if ((i2 & 4112) > 0) {
-            i2 = (i2 & (-4113)) | (mfe.n() ? 16 : TLObject.FLAG_12);
+        if (i2 == 5 && il6Var.f != this.f) {
+            return false;
         }
-        return (d2 & i2) > 0;
-    }
-
-    public static boolean f() {
-        d(false);
-        return h;
-    }
-
-    public static void g() {
-        int i2 = c;
-        int i3 = f;
-        if (pxa.o() == 0) {
-            i2 = a;
-            i3 = d;
-        } else if (pxa.o() == 1) {
-            i2 = b;
-            i3 = e;
+        if ((i2 == 3 || i2 == 4) && il6Var.e != this.e) {
+            return false;
         }
-        SharedPreferences g1 = kq7.g1();
-        if (!g1.contains("lite_mode6")) {
-            if (g1.contains("lite_mode5")) {
-                i2 = g1.getInt("lite_mode5", i2) & (-262145);
-                g1.edit().putInt("lite_mode6", i2).apply();
-            } else if (g1.contains("lite_mode4")) {
-                i2 = g1.getInt("lite_mode4", i2);
-                g1.edit().putInt("lite_mode5", i2).apply();
-            } else if (g1.contains("lite_mode3")) {
-                i2 = g1.getInt("lite_mode3", i2) | 131072;
-                g1.edit().putInt("lite_mode5", i2).apply();
-            } else if (g1.contains("lite_mode2")) {
-                i2 = g1.getInt("lite_mode2", i2) | 65536;
-                g1.edit().putInt("lite_mode3", i2).apply();
-            } else if (g1.contains("lite_mode")) {
-                i2 = g1.getInt("lite_mode", i2);
-                if (i2 == 4095) {
-                    i2 = c;
-                }
-            } else {
-                if (g1.contains("light_mode")) {
-                    i2 = (g1.getInt("light_mode", pxa.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
-                }
-                if (g1.contains("loopStickers")) {
-                    i2 = g1.getBoolean("loopStickers", true) ? i2 | 2 : i2 & (-3);
-                }
-                if (g1.contains("autoplay_video")) {
-                    i2 = (g1.getBoolean("autoplay_video", true) || g1.getBoolean("autoplay_video_liteforce", false)) ? i2 | 1024 : i2 & (-1025);
-                }
-                if (g1.contains("autoplay_gif")) {
-                    i2 = g1.getBoolean("autoplay_gif", true) ? i2 | 2048 : i2 & (-2049);
-                }
-                if (g1.contains("chatBlur")) {
-                    i2 = g1.getBoolean("chatBlur", true) ? i2 | 256 : i2 & (-257);
-                }
-            }
-        }
-        int i4 = i;
-        int i5 = g1.getInt("lite_mode6", i2);
-        i = i5;
-        if (j) {
-            i(i4, i5);
-        }
-        g = g1.getInt("lite_mode_battery_level", i3);
-        j = true;
-    }
-
-    public static void h(Intent intent) {
-        if (intent != null) {
-            int intExtra = intent.getIntExtra("level", -1);
-            int intExtra2 = intent.getIntExtra("scale", -1);
-            if (intExtra < 0 || intExtra2 <= 0) {
-                return;
-            }
-            int b2 = x0h.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
-            l = SystemClock.elapsedRealtime();
-            if (k != b2) {
-                k = b2;
-                an.h3(new xt3((byte) 22));
-            }
-        }
-    }
-
-    public static void i(int i2, int i3) {
-        int i4 = (~i2) & i3;
-        if ((i4 & 28700) > 0) {
-            pn.s();
-        }
-        if ((i4 & 32) > 0) {
-            int[] iArr = j0c.t;
-            j0c.z = e(32);
-            ord.t1(true);
-        }
-        if (e1g.a(i4, 256) || e1g.a(i4, 262144)) {
-            ea5.f();
-        }
-    }
-
-    public static void j(boolean z) {
-        if (z) {
-            i(d(true), 0);
-        } else {
-            i(0, d(true));
-        }
-        if (n != null) {
-            an.h3(new js3((byte) 3, z));
-        }
-    }
-
-    public static void k() {
-        kq7.g1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(il6Var.c, this.c);
     }
 }

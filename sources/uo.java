@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.util.StateSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class uo extends Drawable.ConstantState {
     public boolean A;
@@ -20,8 +20,8 @@ public final class uo extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public fv6 I;
-    public o7b J;
+    public dv6 I;
+    public p6b J;
     public final xo a;
     public Resources b;
     public int c;
@@ -60,7 +60,7 @@ public final class uo extends Drawable.ConstantState {
         int i = uoVar != null ? uoVar.c : 0;
         int i2 = xo.N;
         i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
-        i = i == 0 ? e38.p2 : i;
+        i = i == 0 ? q28.p2 : i;
         this.c = i;
         if (uoVar != null) {
             this.d = uoVar.d;
@@ -131,8 +131,8 @@ public final class uo extends Drawable.ConstantState {
             this.J = uoVar.J;
         } else {
             this.H = new int[this.g.length][];
-            this.I = new fv6();
-            this.J = new o7b();
+            this.I = new dv6();
+            this.J = new p6b();
         }
     }
 
@@ -261,11 +261,11 @@ public final class uo extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        o7b o7bVar = this.J;
+        p6b p6bVar = this.J;
         int i2 = 0;
-        o7bVar.getClass();
-        int b = i46.b(o7bVar.c, i, o7bVar.a);
-        if (b >= 0 && (r3 = o7bVar.b[b]) != kpf.a) {
+        p6bVar.getClass();
+        int b = g46.b(p6bVar.c, i, p6bVar.a);
+        if (b >= 0 && (r3 = p6bVar.b[b]) != ynf.a) {
             i2 = r3;
         }
         return i2.intValue();

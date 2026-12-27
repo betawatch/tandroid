@@ -1,37 +1,76 @@
 // default package
 
-import android.graphics.Point;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class std extends k0g {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a38 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class std extends b86 {
+    public static final /* synthetic */ long h = cz.a.objectFieldOffset(std.class.getDeclaredField("_state$volatile"));
+    private volatile /* synthetic */ int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public tv3 f;
 
-    public /* synthetic */ std(a38 a38Var, byte b) {
-        this.a = b;
-        this.b = a38Var;
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
-    @Override // k0g
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((yqe) this.b).w.invalidate();
-                break;
+    @Override // b86
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // b86
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = cz.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
+                    return;
+                }
+                n(intVolatile);
+                throw null;
+            }
+            std stdVar = this;
+            if (unsafe.compareAndSwapInt(stdVar, h, intVolatile, 2)) {
+                stdVar.e.interrupt();
+                unsafe.putIntVolatile(stdVar, j, 3);
+                return;
+            }
+            this = stdVar;
         }
     }
 
-    @Override // k0g
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = an.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((jud) this.b).C0.invalidate();
-                    break;
+    public final void m() {
+        std stdVar;
+        while (true) {
+            Unsafe unsafe = cz.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == 0) {
+                stdVar = this;
+                if (unsafe.compareAndSwapInt(stdVar, j, intVolatile, 1)) {
+                    tv3 tv3Var = stdVar.f;
+                    if (tv3Var != null) {
+                        tv3Var.dispose();
+                        return;
+                    }
+                    return;
                 }
-                break;
+            } else {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                stdVar = this;
+            }
+            this = stdVar;
         }
     }
 }

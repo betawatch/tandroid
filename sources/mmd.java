@@ -1,41 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class mmd {
-    public static final mmd e = new mmd(false, new jmd(TLObject.FLAG_31, -2147483647), pmd.a0, 0.0f);
-    public final boolean a;
-    public final jmd b;
-    public final bmd c;
-    public final float d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class mmd extends c4 {
+    public static final Parcelable.Creator<mmd> CREATOR = new mbf((byte) 0);
+    public final int a;
+    public List b;
 
-    public mmd(boolean z, jmd jmdVar, bmd bmdVar, float f) {
-        this.a = z;
-        this.b = jmdVar;
-        this.c = bmdVar;
-        this.d = f;
+    public mmd(int i, List list) {
+        this.a = i;
+        this.b = list;
     }
 
-    public final bmd a(boolean z) {
-        bmd bmdVar = pmd.a0;
-        bmd bmdVar2 = this.c;
-        return bmdVar2 != bmdVar ? bmdVar2 : this.d == 0.0f ? z ? pmd.b0 : pmd.c0 : pmd.d0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || mmd.class != obj.getClass()) {
-            return false;
-        }
-        mmd mmdVar = (mmd) obj;
-        return this.c.equals(mmdVar.c) && this.b.equals(mmdVar.b);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.p(parcel, 2, this.b);
+        s4h.s(parcel, r);
     }
 }

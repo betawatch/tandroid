@@ -1,52 +1,110 @@
 // default package
 
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class qe7 implements Runnable {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ fv6 e;
-    public final /* synthetic */ kq7 f;
-    public final /* synthetic */ ue7 h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class qe7 extends BaseAdapter {
+    public final te7 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    public qe7(ue7 ue7Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, fv6 fv6Var, kq7 kq7Var) {
-        this.h = ue7Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = fv6Var;
-        this.f = kq7Var;
+    public qe7(te7 te7Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = te7Var;
+        this.f = i;
+        a();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ue7 ue7Var = this.h;
-        if (ue7Var.I != this) {
-            return;
+    public final void a() {
+        te7 te7Var = this.a;
+        xe7 xe7Var = te7Var.v;
+        if (xe7Var != null) {
+            te7Var.i();
+            ArrayList arrayList = te7Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((xe7) arrayList.get(i)) == xe7Var) {
+                    this.b = i;
+                    return;
+                }
+            }
         }
-        wyc wycVar = new wyc();
-        wycVar.channel = kq7.k1(this.a);
-        wycVar.limit = 20;
-        wycVar.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
+        this.b = -1;
+    }
+
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final xe7 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        te7 te7Var = this.a;
+        if (z) {
+            te7Var.i();
+            l = te7Var.j;
+        } else {
+            l = te7Var.l();
         }
-        wycVar.filter = tL_channelParticipantsMentions;
-        int i2 = ue7Var.m0 + 1;
-        ue7Var.m0 = i2;
-        ue7Var.n0 = ConnectionsManager.getInstance(ue7Var.f).sendRequest(wycVar, new vw0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (xe7) l.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        te7 te7Var = this.a;
+        if (z) {
+            te7Var.i();
+            l = te7Var.j;
+        } else {
+            l = te7Var.l();
+        }
+        return this.b < 0 ? l.size() : l.size() - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
+        }
+        int i2 = getItem(i).b;
+        int i3 = i - 1;
+        int i4 = i3 >= 0 ? getItem(i3).b : i2;
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i2 != i4) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        pf7 pf7Var = (pf7) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        pf7Var.a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

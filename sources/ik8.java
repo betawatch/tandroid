@@ -1,62 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ik8 extends oo9 {
-    public final /* synthetic */ boolean i3;
-    public final /* synthetic */ rk8 j3;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ik8 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ik8(rk8 rk8Var, Context context, krd krdVar, int i) {
-        super(context, krdVar);
-        this.j3 = rk8Var;
-        this.i3 = i;
+    public /* synthetic */ ik8(long j, String str, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = str;
     }
 
-    @Override // oo9
-    public final Integer d1(int i) {
-        rk8 rk8Var = this.j3;
-        if ((i < rk8Var.f0 || i >= rk8Var.g0) && (i < rk8Var.h0 || i >= rk8Var.i0)) {
-            return super.d1(i);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
+            case 0:
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
+            default:
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
-        return 0;
-    }
-
-    @Override // oo9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        rk8 rk8Var = this.j3;
-        xk8 xk8Var = rk8Var.I;
-        if (!rk8Var.K || xk8Var == null || rk8Var.J == null) {
-            return;
-        }
-        int save = canvas.save();
-        canvas.translate(xk8Var.getLeft() + rk8Var.J.getLeft(), rk8Var.J.getTop());
-        xk8Var.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        rk8 rk8Var = this.j3;
-        rk8Var.h();
-        if (rk8Var.O != null) {
-            if (rk8Var.N == null || !rk8Var.b()) {
-                return;
-            }
-            rk8Var.N.q(false);
-            return;
-        }
-        yk8 yk8Var = rk8Var.t0;
-        jgb jgbVar = this.i3 ? yk8Var.c : yk8Var.b;
-        if (jgbVar == null || !rk8Var.b()) {
-            return;
-        }
-        jgbVar.a();
     }
 }

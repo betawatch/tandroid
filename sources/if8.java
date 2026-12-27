@@ -1,41 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class if8 implements Runnable {
+public final /* synthetic */ class if8 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vf8 b;
+    public final /* synthetic */ rg8 b;
 
-    public /* synthetic */ if8(vf8 vf8Var, byte b) {
+    public /* synthetic */ if8(rg8 rg8Var, byte b) {
         this.a = b;
-        this.b = vf8Var;
+        this.b = rg8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        vf8 vf8Var = this.b;
+        byte b2 = 2;
+        byte b3 = 3;
+        rg8 rg8Var = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = vf8Var.r;
-                if (!vf8Var.T && vf8Var.isAttachedToWindow() && vf8Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    an.J3(editTextBoldCursor);
+                if (rg8Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        z23 z23Var = new z23(null, false);
+                        z23Var.r = new rt6(rg8Var, view, (byte) 19);
+                        rg8Var.presentFragment(z23Var);
+                    }
+                    break;
+                }
+                break;
+            case 1:
+                if (rg8Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg8Var.getParentActivity());
+                        String M0 = oo6.M0(2131747031, null);
+                        df dfVar = alertDialog$Builder.a;
+                        dfVar.V = M0;
+                        alertDialog$Builder.e(new CharSequence[]{oo6.M0(2131747073, null), oo6.M0(2131747134, null)}, new h50(rg8Var, b3));
+                        alertDialog$Builder.j(oo6.M0(2131752532, null), null);
+                        rg8Var.showDialog(dfVar);
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                if (rg8Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        z23 z23Var2 = new z23(null, false);
+                        z23Var2.r = new kf8(rg8Var, b2);
+                        rg8Var.presentFragment(z23Var2);
+                    }
                     break;
                 }
                 break;
             default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(vf8Var.e0, 0.0f);
-                vf8Var.W = ofFloat;
-                ofFloat.addUpdateListener(new jf8(vf8Var, (byte) 0));
-                ofFloat.addListener(new j58(vf8Var, (byte) 4));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(d93.h);
-                ofFloat.start();
+                if (rg8Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        z23 z23Var3 = new z23(null, false);
+                        z23Var3.r = new kf8(rg8Var, b3);
+                        rg8Var.presentFragment(z23Var3);
+                    }
+                    break;
+                }
                 break;
         }
+        return true;
     }
 }

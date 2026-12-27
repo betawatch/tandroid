@@ -1,82 +1,46 @@
 // default package
 
-import android.view.Window;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import android.content.ComponentName;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bf6 {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+public enum bf6 {
+    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754190, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754186, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754192, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754188, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754187, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754189, true);
 
-    public bf6(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
+
+    bf6(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                break;
-            default:
-                b(false);
-                this.c = true;
-                break;
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName != null) {
+            return componentName;
         }
-    }
-
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.I1;
-                        int i2 = launchActivity.H1 + (z ? 1 : -1);
-                        launchActivity.H1 = i2;
-                        af6 af6Var = launchActivity.y0;
-                        if (af6Var != null) {
-                            af6Var.setVisibility(i2 <= 0 ? 0 : 8);
-                        }
-                        launchActivity.getWindow();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    die dieVar = (die) obj;
-                    if (z) {
-                        i = dieVar.b + 1;
-                        dieVar.b = i;
-                    } else {
-                        i = dieVar.b - 1;
-                        dieVar.b = i;
-                    }
-                    boolean z2 = i > 0;
-                    if (dieVar.a != z2) {
-                        dieVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((xxe) dieVar.c).b).get();
-                        if (window != null) {
-                            window.getDecorView().setVisibility(z2 ? 8 : 0);
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    public bf6(die dieVar) {
-        this.d = dieVar;
+        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
+        this.f = componentName2;
+        return componentName2;
     }
 }

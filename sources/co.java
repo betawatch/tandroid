@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.AnimatedFileDrawableStream;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class co implements Runnable {
     public final /* synthetic */ byte a;
@@ -60,22 +60,22 @@ public final /* synthetic */ class co implements Runnable {
                     return;
                 }
                 foVar3.k0 = System.currentTimeMillis();
-                if (qj9.V0 == null) {
-                    qj9.k();
+                if (qi9.V0 == null) {
+                    qi9.k();
                 }
                 foVar3.E0 = true;
                 foVar3.e = null;
                 bn0.A++;
-                kv3 kv3Var = qj9.V0;
+                jv3 jv3Var = qi9.V0;
                 co coVar = new co(foVar3, (byte) 9);
                 foVar3.F0 = coVar;
-                kv3Var.postRunnable(coVar);
+                jv3Var.postRunnable(coVar);
                 return;
             case 6:
                 fo foVar4 = this.b;
                 foVar4.k();
                 if (foVar4.w0 != null && foVar4.R) {
-                    hk4.I(foVar4.N).c0(foVar4.w0.c, false, false);
+                    gk4.I(foVar4.N).c0(foVar4.w0.c, false, false);
                 }
                 int i = foVar4.S;
                 if (i <= 0) {
@@ -161,7 +161,7 @@ public final /* synthetic */ class co implements Runnable {
                 }
                 try {
                 } catch (Throwable th) {
-                    mk4.g(th, true);
+                    lk4.g(th, true);
                 }
                 if (foVar5.B0 != null) {
                     if (foVar5.w == null) {
@@ -226,7 +226,7 @@ public final /* synthetic */ class co implements Runnable {
                                 foVar5.w = (bo) foVar5.h.remove(0);
                             }
                         } catch (Throwable th2) {
-                            mk4.g(th2, true);
+                            lk4.g(th2, true);
                         }
                     }
                 }
@@ -272,14 +272,14 @@ public final /* synthetic */ class co implements Runnable {
                 return;
             case 8:
                 fo foVar6 = this.b;
-                bq9 bq9Var = foVar6.u0;
-                Iterator it2 = bq9Var.iterator();
+                cp9 cp9Var = foVar6.u0;
+                Iterator it2 = cp9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
                 WeakReference weakReference = foVar6.t0;
                 View view = weakReference != null ? (View) weakReference.get() : null;
-                if ((bq9Var.isEmpty() || foVar6.V) && view != null) {
+                if ((cp9Var.isEmpty() || foVar6.V) && view != null) {
                     view.invalidate();
                     return;
                 }
@@ -289,7 +289,7 @@ public final /* synthetic */ class co implements Runnable {
                 try {
                     foVar7.B0.c();
                 } catch (Throwable th3) {
-                    mk4.g(th3, true);
+                    lk4.g(th3, true);
                 }
                 an.h3(new co(foVar7, b));
                 return;

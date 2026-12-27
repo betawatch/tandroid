@@ -1,20 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum nyd extends u0e {
+public enum nyd extends izd {
     public nyd() {
-        super("ScriptDataEndTagOpen", 17);
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            eydVar.d(false);
-            eydVar.c = u0e.L;
-        } else {
-            eydVar.h("</");
-            eydVar.c = u0e.f;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        jwd jwdVar = swdVar.m;
+        boolean o = hn1Var.o();
+        oyd oydVar = izd.t0;
+        if (o) {
+            jwdVar.s();
+            swdVar.c = oydVar;
+            return;
+        }
+        char d = hn1Var.d();
+        if (d == 0) {
+            swdVar.m(this);
+            jwdVar.s();
+            jwdVar.e.append((char) 65533);
+            swdVar.c = oydVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                swdVar.l(this);
+                jwdVar.s();
+                swdVar.j();
+                swdVar.c = izd.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            jwdVar.s();
+            jwdVar.e.append(d);
+            swdVar.c = oydVar;
         }
     }
 }

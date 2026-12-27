@@ -5,13 +5,13 @@ import android.os.Build;
 import android.os.SystemClock;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class f70 {
     public boolean A;
     public long B;
-    public final kb5 a;
-    public final y0c b;
+    public final jb5 a;
+    public final rzb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -37,9 +37,9 @@ public final class f70 {
     public long y;
     public long z;
 
-    public f70(kb5 kb5Var, y0c y0cVar, AudioTrack audioTrack, int i, int i2, int i3) {
-        this.a = kb5Var;
-        this.b = y0cVar;
+    public f70(jb5 jb5Var, rzb rzbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        this.a = jb5Var;
+        this.b = rzbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -48,12 +48,12 @@ public final class f70 {
         this.c = new long[10];
         this.z = -9223372036854775807L;
         this.y = -9223372036854775807L;
-        this.h = new t60(audioTrack, kb5Var);
+        this.h = new t60(audioTrack, jb5Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean P = ghe.P(i);
+        boolean P = ufe.P(i);
         this.g = P;
-        this.f = P ? ghe.e0(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.f = P ? ufe.e0(sampleRate, i3 / i2) : -9223372036854775807L;
         this.q = 0L;
         this.r = 0L;
         this.A = false;
@@ -102,8 +102,8 @@ public final class f70 {
     public final long b(long j) {
         int i = this.t;
         int i2 = this.e;
-        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? ghe.e0(i2, c()) : ghe.e0(i2, a()) : ghe.F(j + this.k, this.i)) - this.n);
-        return this.u != -9223372036854775807L ? Math.min(ghe.e0(i2, this.x), max) : max;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? ufe.e0(i2, c()) : ufe.e0(i2, a()) : ufe.F(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(ufe.e0(i2, this.x), max) : max;
     }
 
     public final long c() {
@@ -111,7 +111,7 @@ public final class f70 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + ghe.s(this.e, ghe.F(ghe.X(SystemClock.elapsedRealtime()) - this.u, this.i));
+        return this.w + ufe.s(this.e, ufe.F(ufe.X(SystemClock.elapsedRealtime()) - this.u, this.i));
     }
 
     public final void d(long j) {
@@ -119,14 +119,14 @@ public final class f70 {
         if (j2 == -9223372036854775807L || j < j2) {
             return;
         }
-        long J = ghe.J(j - j2, this.i);
+        long J = ufe.J(j - j2, this.i);
         this.b.getClass();
-        long currentTimeMillis = System.currentTimeMillis() - ghe.n0(J);
+        long currentTimeMillis = System.currentTimeMillis() - ufe.n0(J);
         this.j = -9223372036854775807L;
-        el6 el6Var = ((c70) this.a.a).i;
-        el6Var.getClass();
-        if (Thread.currentThread() == el6Var.b) {
-            el6Var.e(-1, new y60((byte) 0, currentTimeMillis));
+        cl6 cl6Var = ((c70) this.a.a).i;
+        cl6Var.getClass();
+        if (Thread.currentThread() == cl6Var.b) {
+            cl6Var.e(-1, new y60((byte) 0, currentTimeMillis));
         }
     }
 

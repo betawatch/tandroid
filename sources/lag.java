@@ -1,31 +1,56 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lag implements IInterface {
-    public final IBinder a;
+public abstract class lag implements Cloneable {
+    public final jcg a;
+    public jcg b;
 
-    public lag(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public lag(jcg jcgVar) {
+        this.a = jcgVar;
+        if (jcgVar.m()) {
+            no6.j("Default instance must be immutable.");
+            throw null;
         }
+        this.b = (jcg) jcgVar.d(4);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final jcg a() {
+        boolean m = this.b.m();
+        jcg jcgVar = this.b;
+        if (m) {
+            jcgVar.getClass();
+            okg.c.a(jcgVar.getClass()).zzf(jcgVar);
+            jcgVar.j();
+            jcgVar = this.b;
+        }
+        jcgVar.getClass();
+        if (jcg.c(jcgVar, true)) {
+            return jcgVar;
+        }
+        throw new aog();
+    }
+
+    public final void b() {
+        if (this.b.m()) {
+            return;
+        }
+        jcg jcgVar = (jcg) this.a.d(4);
+        okg.c.a(jcgVar.getClass()).zzg(jcgVar, this.b);
+        this.b = jcgVar;
+    }
+
+    public final Object clone() {
+        lag lagVar = (lag) this.a.d(5);
+        boolean m = this.b.m();
+        jcg jcgVar = this.b;
+        if (m) {
+            jcgVar.getClass();
+            okg.c.a(jcgVar.getClass()).zzf(jcgVar);
+            jcgVar.j();
+            jcgVar = this.b;
+        }
+        lagVar.b = jcgVar;
+        return lagVar;
     }
 }

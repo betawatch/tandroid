@@ -1,67 +1,61 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.view.View;
+import android.widget.Toast;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class zsa {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final uc7 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zsa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jta b;
 
-    static {
-        String str = ghe.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+    public /* synthetic */ zsa(jta jtaVar, byte b) {
+        this.a = b;
+        this.b = jtaVar;
     }
 
-    public zsa(int i2, String str, uc7 uc7Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = uc7Var;
-        this.d = bundle;
-        this.e = token;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof zsa) {
-            zsa zsaVar = (zsa) obj;
-            if (this.a == zsaVar.a && TextUtils.equals(this.b, zsaVar.b) && this.c == zsaVar.c && Objects.equals(this.e, zsaVar.e)) {
-                return true;
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jta jtaVar = this.b;
+        switch (b) {
+            case 0:
+                f31.u(jtaVar.getParentActivity(), jtaVar.getMessagesController().r4.E2.f);
+                jtaVar.getMessagesController().C4(0L, "PREMIUM_GRACE");
+                break;
+            case 1:
+                jtaVar.getClass();
+                jtaVar.presentFragment(new x8(3));
+                break;
+            case 2:
+                jtaVar.getMessagesController().C4(0L, "VALIDATE_PHONE_NUMBER");
+                break;
+            case 3:
+                jtaVar.getClass();
+                jtaVar.presentFragment(new mae(8, null));
+                break;
+            case 4:
+                jtaVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
+                break;
+            case 5:
+                jtaVar.l0();
+                break;
+            default:
+                int i = jtaVar.U + 1;
+                jtaVar.U = i;
+                if (i >= 2) {
+                    jtaVar.presentFragment(new ge3());
+                    break;
+                } else {
+                    boolean z = z31.a;
+                    try {
+                        Toast.makeText(jtaVar.getParentActivity(), oo6.M0(2131751548, null), 0).show();
+                        break;
+                    } catch (Exception e) {
+                        lk4.g(e, true);
+                        return;
+                    }
+                }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

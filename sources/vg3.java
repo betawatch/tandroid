@@ -1,68 +1,67 @@
 // default package
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vg3 implements mpe {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+public final class vg3 implements ot5 {
+    public final /* synthetic */ yg3 a;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= 7) {
-                i2 = -1;
-                break;
-            } else if (d[i2] == i) {
-                break;
-            } else {
-                i2++;
+    public vg3(yg3 yg3Var) {
+        this.a = yg3Var;
+    }
+
+    @Override // ot5
+    public final void a() {
+        this.a.e.remove(this);
+    }
+
+    @Override // ot5
+    public final boolean b(Uri uri, re reVar, boolean z) {
+        yg3 yg3Var = this.a;
+        HashMap hashMap = yg3Var.d;
+        if (yg3Var.M == null) {
+            us5 us5Var = yg3Var.y;
+            boolean z2 = us5Var != null && us5Var.k;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            xg3 xg3Var = (xg3) hashMap.get(uri);
+            xg3Var.getClass();
+            qt5 qt5Var = xg3Var.a;
+            int size = qt5Var.b.size();
+            xce it = d16.q(qt5Var.b.values()).iterator();
+            int i = 0;
+            while (it.hasNext()) {
+                if (yg3Var.e(elapsedRealtime, (Uri) it.next())) {
+                    i++;
+                }
+            }
+            int size2 = yg3Var.H.size();
+            uv4 listIterator = yg3Var.H.listIterator(0);
+            int i2 = 0;
+            while (listIterator.hasNext()) {
+                qt5 qt5Var2 = (qt5) listIterator.next();
+                if (z2 ? yg3Var.e(elapsedRealtime, qt5Var2.b()) : yg3Var.f(qt5Var2, elapsedRealtime)) {
+                    i2++;
+                }
+            }
+            fn6 fn6Var = new fn6(z2, size, i, size2, i2);
+            yg3Var.c.getClass();
+            gn6 d = jgg.d(fn6Var, reVar);
+            if (d != null) {
+                long j = d.b;
+                if (z2 && d.a == 1) {
+                    us5 us5Var2 = yg3Var.y;
+                    us5Var2.getClass();
+                    return us5Var2.a(j);
+                }
+                xg3 xg3Var2 = (xg3) hashMap.get(uri);
+                if (xg3Var2 != null) {
+                    return xg3Var2.a(j, uri, null);
+                }
             }
         }
-        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-    }
-
-    @Override // mpe
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // mpe
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override // mpe
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
-    }
-
-    public final cx4 e(cx4 cx4Var) {
-        if (!this.a || !((ceh) this.c).t(cx4Var)) {
-            return cx4Var;
-        }
-        bx4 a = cx4Var.a();
-        String str = cx4Var.l;
-        a.s = vt7.n("application/x-media3-cues");
-        a.T = ((ceh) this.c).V0(cx4Var);
-        StringBuilder sb = new StringBuilder();
-        sb.append(cx4Var.t);
-        sb.append(str != null ? " ".concat(str) : "");
-        a.k = sb.toString();
-        a.x = Long.MAX_VALUE;
-        return new cx4(a);
+        return false;
     }
 }

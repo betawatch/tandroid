@@ -1,67 +1,25 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class pxg {
-    public static int a(int i, int i2) {
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == ((long) i3)) {
-            return i3;
+    public static final void a(b23 b23Var) {
+        x76 x76Var = (x76) b23Var.get(vt7.b);
+        if (x76Var != null && !x76Var.isActive()) {
+            throw x76Var.getCancellationException();
         }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
     }
 
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+    public static final x76 b(b23 b23Var) {
+        x76 x76Var = (x76) b23Var.get(vt7.b);
+        if (x76Var != null) {
+            return x76Var;
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (u36.a[roundingMode.ordinal()]) {
-            case 1:
-                v0h.b(i4 == 0);
-                return i3;
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                ye5.i();
-                return 0;
-        }
-        return i3 + i5;
+        we5.j(b23Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final tv3 c(x76 x76Var, boolean z, b86 b86Var) {
+        return x76Var instanceof l86 ? ((l86) x76Var).z(z, b86Var) : x76Var.invokeOnCompletion(b86Var.k(), z, new a86(1, b86Var, b86.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

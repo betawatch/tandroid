@@ -4,23 +4,31 @@ import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public abstract class rlc extends TLObject {
     /* JADX WARN: Multi-variable type inference failed */
     public static rlc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        slc slcVar;
-        if (i == 410107472) {
-            slc slcVar2 = new slc();
-            slcVar2.users = new ArrayList<>();
-            slcVar = slcVar2;
-        } else if (i != 572915951) {
-            slcVar = null;
+        tlc tlcVar;
+        if (i == -1071681560) {
+            tlcVar = new tlc();
+        } else if (i == -130358751) {
+            slc slcVar = new slc();
+            slcVar.dialogs = new ArrayList<>();
+            slcVar.messages = new ArrayList<>();
+            slcVar.chats = new ArrayList<>();
+            slcVar.users = new ArrayList<>();
+            tlcVar = slcVar;
+        } else if (i != 1153080793) {
+            tlcVar = null;
         } else {
-            tlc tlcVar = new tlc();
-            tlcVar.users = new ArrayList<>();
-            slcVar = tlcVar;
+            ulc ulcVar = new ulc();
+            ulcVar.dialogs = new ArrayList<>();
+            ulcVar.messages = new ArrayList<>();
+            ulcVar.chats = new ArrayList<>();
+            ulcVar.users = new ArrayList<>();
+            tlcVar = ulcVar;
         }
-        return (rlc) TLObject.TLdeserialize("messages.ExportedChatInvite", slcVar, inputSerializedData, i, z);
+        return (rlc) TLObject.TLdeserialize("messages.SavedDialogs", tlcVar, inputSerializedData, i, z);
     }
 }

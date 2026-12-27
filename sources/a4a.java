@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c4a b;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public /* synthetic */ a4a(c4a c4aVar, byte b) {
-        this.a = b;
-        this.b = c4aVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class a4a {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        lk4.d(c() + str + ": " + th);
+        lk4.g(th, true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c4a c4aVar = this.b;
-        switch (b) {
-            case 0:
-                c4aVar.g(false);
-                break;
-            default:
-                e38.f(c4aVar.c).k(e38.n5, new Object[0]);
-                break;
-        }
+    public final void b(String str) {
+        lk4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d0 extends no9 {
+public final class d0 extends on9 {
     public Context c;
     public ArrayList d;
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
         return true;
     }
 
-    @Override // to9
+    @Override // un9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty()) {
@@ -25,35 +25,35 @@ public final class d0 extends no9 {
         return arrayList.size() + 1;
     }
 
-    @Override // to9
+    @Override // un9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        if (pp9Var.f == 0) {
-            ssd ssdVar = (ssd) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = ssdVar.e == ord.ye ? 0 : ssdVar.c();
-            ood oodVar = (ood) pp9Var.a;
-            oodVar.a.setText(j9h.c(ssdVar.e));
-            oodVar.b = c;
-            oodVar.setWillNotDraw(c == 0);
-            oodVar.invalidate();
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        if (qo9Var.f == 0) {
+            jrd jrdVar = (jrd) ((ArrayList) this.d.get(i - 1)).get(0);
+            int c = jrdVar.e == fqd.ye ? 0 : jrdVar.c();
+            fnd fndVar = (fnd) qo9Var.a;
+            fndVar.a.setText(v7h.c(jrdVar.e));
+            fndVar.b = c;
+            fndVar.setWillNotDraw(c == 0);
+            fndVar.invalidate();
         }
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View oodVar;
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        View fndVar;
         Context context = this.c;
         if (i != 0) {
-            oodVar = new View(context);
-            oodVar.setLayoutParams(new bp9(-1, an.M(56.0f)));
+            fndVar = new View(context);
+            fndVar.setLayoutParams(new co9(-1, an.M(56.0f)));
         } else {
-            oodVar = new ood(context);
-            oodVar.setLayoutParams(new bp9(-1, -2));
+            fndVar = new fnd(context);
+            fndVar.setLayoutParams(new co9(-1, -2));
         }
-        return new yn9(oodVar);
+        return new zm9(fndVar);
     }
 }

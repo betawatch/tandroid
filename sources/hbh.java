@@ -1,83 +1,60 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class hbh {
-    public static volatile File a;
-
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, str);
-    }
-
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            mk4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = g19.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = t2f.a;
-        Point point = an.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
-        }
-        File a2 = a(str);
-        File parentFile = a2.getParentFile();
-        StringBuilder l = w50.l(str, ".");
-        l.append(Thread.currentThread().getId());
-        l.append(".tmp");
-        File file = new File(parentFile, l.toString());
-        try {
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            try {
-                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = jbh.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                i3 = iArr[i2];
+                if ((i3 & i5) != i6 || !tgh.a(obj, objArr[i2]) || (objArr2 != null && !tgh.a(obj2, objArr2[i2]))) {
+                    int i8 = i3 & i;
+                    if (i8 == 0) {
+                        break;
                     }
-                } else {
-                    fileOutputStream.close();
+                    i7 = i2;
+                    b = i8;
                 }
-            } finally {
             }
-        } finally {
-            try {
-            } finally {
+            int i9 = i3 & i;
+            if (i7 == -1) {
+                d(i4, i9, obj3);
+                return i2;
             }
+            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
+            return i2;
+        }
+        return -1;
+    }
+
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
+    }
+
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+        }
+        no6.j(uwb.i(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
     }
 }

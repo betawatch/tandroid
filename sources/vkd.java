@@ -1,44 +1,29 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vkd extends TLMethod {
-    public byte[] body;
-    public byte[] challenge_answer;
-    public boolean error;
-    private int flags;
-    public long session_id;
-    public String trace_id;
+public final class vkd extends ArrayList {
+    public final Class a;
+    public final Class b;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public vkd(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "wallet.tonConnectSubmitConnectResult";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1027602567);
-        int flag = TLObject.setFlag(this.flags, 1, this.error);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.trace_id != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeByteArray(this.challenge_answer);
-        outputSerializedData.writeByteArray(this.body);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.trace_id);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final sg8 c() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance((Class<?>) this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance((Class<?>) this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
+        return new sg8(objArr, objArr2);
     }
 }

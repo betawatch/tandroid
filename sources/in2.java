@@ -1,24 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class in2 extends c4 {
-    public static final Parcelable.Creator<in2> CREATOR = new a61((byte) 9);
-    public final boolean a;
+public final class in2 {
+    public static final zp j = new zp("ClearcutLogger.API", new d46(10), new xp());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final mhg f;
+    public final zi4 g;
+    public final m9h h;
+    public final shh i;
 
-    public in2(boolean z) {
-        this.a = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        g6h.s(parcel, r);
+    public in2(Context context) {
+        zi4 zi4Var = new zi4(context, j, null, new yn2((byte) 14));
+        m9h m9hVar = m9h.c;
+        shh shhVar = new shh(context);
+        this.e = -1;
+        mhg mhgVar = mhg.b;
+        this.f = mhgVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = zi4Var;
+        this.h = m9hVar;
+        this.f = mhgVar;
+        this.i = shhVar;
     }
 }

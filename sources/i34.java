@@ -1,15 +1,17 @@
 // default package
 
+import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class i34 extends FrameLayout {
-    public int a;
+public final class i34 extends FrameLayout {
+    public vg0 a;
+    public int b;
 
-    public abstract void a(int i);
-
-    public abstract float b();
-
-    public abstract void c();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) Math.max(an.M(170.0f), (an.q.y * 0.34999996f) - an.M(142.0f)), TLObject.FLAG_30));
+    }
 }

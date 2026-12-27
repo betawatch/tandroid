@@ -6,30 +6,42 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class q5d extends TLMethod {
-    public byte[] data;
-    public int msg_id;
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
     public TLRPC.InputPeer peer;
-    public qgc query_type;
+    public TLRPC.Reaction reaction;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (zkc) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", -1783156701 != i ? null : new zkc(), inputSerializedData, i, z);
+        return TLRPC.TL_messages_messageReactionsList.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getBotWidgetQueryAnswer";
+        return "messages.getMessageReactionsList";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1549075833);
+        outputSerializedData.writeInt32(1176190792);
+        int flag = TLObject.setFlag(this.flags, 1, this.reaction != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.offset != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reaction.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

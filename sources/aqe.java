@@ -1,63 +1,36 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class aqe implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ bqe c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class aqe implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dqe b;
 
-    public aqe(bqe bqeVar, boolean z) {
-        this.c = bqeVar;
-        this.b = z;
+    public /* synthetic */ aqe(dqe dqeVar, byte b) {
+        this.a = b;
+        this.b = dqeVar;
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        xpe xpeVar;
-        if (this.a != null && (xpeVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(xpeVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!g19.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    xpe xpeVar2 = this.c.r;
-                    if (z) {
-                        xpeVar2.b(surfaceTexture, true);
-                    } else {
-                        xpeVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    xpe xpeVar3 = this.c.r;
-                    if (z2) {
-                        xpeVar3.c(xpeVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        xpeVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
-                }
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dqe dqeVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = dqeVar.d;
+                layoutParams.x = (int) floatValue;
+                an.S3(dqeVar.c, dqeVar.a, layoutParams);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = dqeVar.d;
+                layoutParams2.y = (int) floatValue2;
+                an.S3(dqeVar.c, dqeVar.a, layoutParams2);
+                break;
         }
     }
 }

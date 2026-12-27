@@ -1,11 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class mz9 implements jw9 {
-    public final /* synthetic */ uz9 a;
+import android.content.Context;
+import android.view.View;
 
-    public mz9(uz9 uz9Var) {
-        this.a = uz9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class mz9 extends yae {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yae.h(new mz9());
+    }
+
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ((nz9) view).h((jn0) zaeVar.H, (ay9) zaeVar.I);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new nz9(context, bqdVar);
+    }
+
+    @Override // yae
+    public final boolean f() {
+        return false;
     }
 }

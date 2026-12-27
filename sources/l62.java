@@ -1,197 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l62 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class l62 extends ilb {
+    public final /* synthetic */ byte O = 1;
+    public final /* synthetic */ Object P;
 
-    public /* synthetic */ l62(apb apbVar, boolean z, int i, List list) {
-        this.a = (byte) 2;
-        this.d = apbVar;
-        this.b = z;
-        this.c = i;
-        this.e = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l62(h2e h2eVar, Context context, ht4 ht4Var) {
+        super(context, ht4Var, 0, null);
+        this.P = h2eVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        k5 accountInstance;
-        byte b = this.a;
-        boolean z = this.b;
-        int i = this.c;
-        final byte b2 = 0;
-        char c = 1;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ((z62) obj3).i0.o((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
-                break;
-            case 1:
-                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
-                Long l = (Long) obj;
-                fn8 fn8Var = ((cm8) obj3).a;
-                TLRPC.User user = fn8Var.H2.getAdapter().A0;
-                long j = user != null ? user.id : 0L;
-                HashMap hashMap = new HashMap();
-                hashMap.put("id", botInlineResult.id);
-                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
-                hashMap.put("bot", String.valueOf(j));
-                TLRPC.User user2 = fn8Var.H2.getAdapter().A0;
-                hashMap.put("bot_name", user2 != null ? user2.username : "");
-                e eVar = fn8Var.n0.f;
-                accountInstance = fn8Var.getAccountInstance();
-                long j2 = j;
-                wpa.R(this.c, fn8Var.f1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, fn8Var.s1.a, eVar, this.b);
-                fn8Var.F1.setFieldText("");
-                fn8Var.U(l.longValue() <= 0);
-                q57.e0(fn8Var.g2).x0(j2, false);
-                break;
+    @Override // ilb
+    public final void e(boolean z, boolean z2) {
+        switch (this.O) {
             case 2:
-                apb apbVar = (apb) obj3;
-                List list = (List) obj2;
-                cpb cpbVar = apbVar.q;
-                TLObject g2 = kq7.w1(apbVar.c).g2(apbVar.D);
-                apbVar.G = false;
-                if (g2 == null) {
-                    apbVar.J = 0;
-                    apbVar.H = "";
-                    an.r(cpbVar);
-                    an.h3(cpbVar);
+                super.e(z, z2);
+                h2e h2eVar = (h2e) this.P;
+                l0e l0eVar = h2eVar.n;
+                if (!z2) {
+                    ((TextView) l0eVar.d).animate().cancel();
+                    ((TextView) h2eVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    apbVar.q(i, list, z);
+                    ((TextView) l0eVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
             default:
-                final dde ddeVar = (dde) obj2;
-                final f91 f91Var = new f91(obj3, i, obj, (byte) 8);
-                if (!z) {
-                    ede edeVar = ddeVar.i;
-                    if (!ddeVar.a) {
-                        ptc ptcVar = new ptc();
-                        ptcVar.hash = ddeVar.b;
-                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(edeVar.a);
-                        final char c2 = c == true ? 1 : 0;
-                        connectionsManager.sendRequest(ptcVar, new RequestDelegate() { // from class: bde
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (c2) {
-                                    case 0:
-                                        dde ddeVar2 = ddeVar;
-                                        ddeVar2.getClass();
-                                        an.h3(new cde(ddeVar2, tLObject, f91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        dde ddeVar3 = ddeVar;
-                                        ddeVar3.getClass();
-                                        an.h3(new cde(ddeVar3, f91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        dde ddeVar4 = ddeVar;
-                                        ddeVar4.getClass();
-                                        an.h3(new cde(ddeVar4, f91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        avc avcVar = new avc();
-                        avcVar.deleted = true;
-                        avcVar.bot = kq7.w1(edeVar.a).s1(ddeVar.c);
-                        avcVar.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                        ConnectionsManager.getInstance(edeVar.a).sendRequest(avcVar, new RequestDelegate() { // from class: bde
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b2) {
-                                    case 0:
-                                        dde ddeVar2 = ddeVar;
-                                        ddeVar2.getClass();
-                                        an.h3(new cde(ddeVar2, tLObject, f91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        dde ddeVar3 = ddeVar;
-                                        ddeVar3.getClass();
-                                        an.h3(new cde(ddeVar3, f91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        dde ddeVar4 = ddeVar;
-                                        ddeVar4.getClass();
-                                        an.h3(new cde(ddeVar4, f91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    }
-                } else {
-                    ede edeVar2 = ddeVar.i;
-                    if (!ddeVar.a) {
-                        hrc hrcVar = new hrc();
-                        hrcVar.hash = ddeVar.b;
-                        hrcVar.confirmed = true;
-                        final byte b3 = 2;
-                        ConnectionsManager.getInstance(edeVar2.a).sendRequest(hrcVar, new RequestDelegate() { // from class: bde
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b3) {
-                                    case 0:
-                                        dde ddeVar2 = ddeVar;
-                                        ddeVar2.getClass();
-                                        an.h3(new cde(ddeVar2, tLObject, f91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        dde ddeVar3 = ddeVar;
-                                        ddeVar3.getClass();
-                                        an.h3(new cde(ddeVar3, f91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        dde ddeVar4 = ddeVar;
-                                        ddeVar4.getClass();
-                                        an.h3(new cde(ddeVar4, f91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        lrc lrcVar = new lrc();
-                        lrcVar.bot_id = kq7.w1(edeVar2.a).s1(ddeVar.c);
-                        ConnectionsManager.getInstance(edeVar2.a).sendRequestTyped(lrcVar, new en7(ddeVar, f91Var, (byte) 19));
-                        break;
-                    }
-                }
+                super.e(z, z2);
+                break;
         }
     }
 
-    public /* synthetic */ l62(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override // android.view.View
+    public final float getTranslationY() {
+        switch (this.O) {
+            case 0:
+                return super.getTranslationY() - ((y62) this.P).e0;
+            default:
+                return super.getTranslationY();
+        }
     }
 
-    public /* synthetic */ l62(boolean[] zArr, int i, boolean z, dde ddeVar) {
-        this.a = (byte) 3;
-        this.d = zArr;
-        this.c = i;
-        this.b = z;
-        this.e = ddeVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.O) {
+            case 1:
+                ela elaVar = ((ala) this.P).d;
+                super.onMeasure(i, g09.g(elaVar.e, elaVar.n - elaVar.r.getPaddingTop(), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.O) {
+            case 0:
+                super.setTranslationY(f + ((y62) this.P).e0);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l62(int i, ta3 ta3Var, ala alaVar, Context context) {
+        super(context, null, i, ta3Var);
+        this.P = alaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l62(y62 y62Var, Context context, ht4 ht4Var, bqd bqdVar) {
+        super(context, ht4Var, 1, bqdVar);
+        this.P = y62Var;
     }
 }

@@ -1,70 +1,147 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class ex9 implements TextWatcher {
-    public final /* synthetic */ ix9 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ex9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public ex9(ix9 ix9Var) {
-        this.a = ix9Var;
+    public ex9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(fqd.I.o());
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        ix9 ix9Var = this.a;
-        if (ix9Var.m2 || ix9Var.i2 == null) {
-            return;
+    public final void a(boolean z) {
+        this.n = z;
+        this.b.setShadowLayer(an.M(12.0f), 0.0f, an.M(4.0f), fqd.q1(z ? 0.3f : 0.1f, -16777216));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float radius;
+        if (this.h && this.n != fqd.I.o()) {
+            a(!this.n);
         }
-        if (!ix9Var.u2 || editable.length() <= 0) {
-            editable2 = editable;
-        } else {
-            editable2 = editable;
-            r3a.o(editable2, 0, editable.length(), 1, true, ix9Var.B2);
-        }
-        if (ix9Var.r2 || ix9Var.n2 || ix9Var.o2) {
-            ix9Var.i2.z1(editable2);
-            return;
-        }
-        ix9Var.m2 = true;
-        boolean z = false;
-        for (int length = editable2.length() - 1; length >= 0; length--) {
-            if (editable2.charAt(length) == '\n') {
-                editable2.delete(length, length + 1);
-                z = true;
-            }
-        }
-        ix9Var.m2 = false;
-        hx9 hx9Var = ix9Var.i2;
+        boolean z = this.f;
+        Drawable drawable = this.a;
         if (z) {
-            hx9Var.I1(ix9Var);
-        } else {
-            hx9Var.z1(editable2);
+            Outline outline = this.e;
+            this.c.reset();
+            Rect bounds = getBounds();
+            RectF rectF = this.d;
+            rectF.set(bounds);
+            if (Build.VERSION.SDK_INT >= 24) {
+                try {
+                    drawable.getOutline(outline);
+                    radius = outline.getRadius();
+                } catch (Throwable unused) {
+                }
+                Path path = this.c;
+                if (radius <= 0.0f) {
+                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
+                } else {
+                    path.addRect(rectF, Path.Direction.CW);
+                }
+                this.f = false;
+            }
+            radius = -1.0f;
+            Path path2 = this.c;
+            if (radius <= 0.0f) {
+            }
+            this.f = false;
         }
+        canvas.drawPath(this.c, this.b);
+        drawable.draw(canvas);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        hx9 hx9Var;
-        ix9 ix9Var = this.a;
-        if (ix9Var.m2 || (hx9Var = ix9Var.i2) == null) {
-            return;
-        }
-        hx9Var.v(i2, i3);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ix9 ix9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            ix9Var.C2 = SystemClock.uptimeMillis();
-        }
-        ix9Var.z2 = true;
-        ix9Var.O();
-        ix9Var.setLongClickable(ix9Var.length() == 0);
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.a.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

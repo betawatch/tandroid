@@ -1,17 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ci3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class ci3 extends ic4 {
+    public static final ci3 d;
+    public i23 c;
 
-    public ci3(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    static {
+        int i = emd.c;
+        int i2 = emd.d;
+        long j = emd.e;
+        String str = emd.a;
+        ci3 ci3Var = new ci3();
+        ci3Var.c = new i23(i, j, str, i2);
+        d = ci3Var;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override // e23
+    public final void d(b23 b23Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override // e23
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

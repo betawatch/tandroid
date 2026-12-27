@@ -1,54 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class pdg extends hzg {
-    private static final pdg zzf;
-    private static volatile x7h zzg;
-    private int zzc;
-    private long zzd;
-    private long zze;
+import java.util.ListIterator;
 
-    static {
-        pdg pdgVar = new pdg();
-        zzf = pdgVar;
-        hzg.g(pdg.class, pdgVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class pdg extends xce implements ListIterator {
+    public final int b;
+    public int c;
+    public final beg d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pdg(beg begVar, int i) {
+        super((byte) 12);
+        int size = begVar.size();
+        uch.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = begVar;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x7h] */
-    @Override // hzg
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
-            case 1:
-                return new pdg();
-            case 2:
-                return new vcg(zzf);
-            case 3:
-                return new m8h(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                x7h x7hVar2 = zzg;
-                if (x7hVar2 != null) {
-                    return x7hVar2;
-                }
-                synchronized (pdg.class) {
-                    x7h x7hVar3 = zzg;
-                    x7hVar = x7hVar3;
-                    if (x7hVar3 == null) {
-                        ?? czgVar = new czg();
-                        zzg = czgVar;
-                        x7hVar = czgVar;
-                    }
-                }
-                return x7hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                yaf.a();
-            case 7:
-                return null;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            we5.n();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            we5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

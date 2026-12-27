@@ -1,35 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class que extends AnimatorListenerAdapter {
-    public final /* synthetic */ wf2 a;
-    public final /* synthetic */ xg7 b;
-    public final /* synthetic */ rue c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class que implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y71 b;
+    public final /* synthetic */ d01 c;
+    public final /* synthetic */ bqd d;
 
-    public que(rue rueVar, wf2 wf2Var, xg7 xg7Var) {
-        this.c = rueVar;
-        this.a = wf2Var;
-        this.b = xg7Var;
+    public /* synthetic */ que(y71 y71Var, d01 d01Var, bqd bqdVar, byte b) {
+        this.a = b;
+        this.b = y71Var;
+        this.c = d01Var;
+        this.d = bqdVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        xg7 xg7Var = this.b;
-        ArrayList arrayList = xg7Var.a;
-        rue rueVar = this.c;
-        arrayList.remove(rueVar);
-        xg7Var.a();
-        xg7Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = rueVar.g;
-        if (recordCircle != null) {
-            recordCircle.R = false;
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        bqd bqdVar = this.d;
+        d01 d01Var = this.c;
+        y71 y71Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                y71Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new w51(d01Var.H, bqdVar).f0(str, false);
+                    break;
+                } else {
+                    d01Var.dismiss();
+                    break;
+                }
+            default:
+                y71Var.setLoading(false);
+                if (str == null) {
+                    d01Var.dismiss();
+                    break;
+                } else {
+                    new w51(d01Var.H, bqdVar).f0(str, false);
+                    break;
+                }
         }
     }
 }

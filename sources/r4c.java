@@ -2,25 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class r4c extends q4c {
-    public String shortcut;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class r4c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public byte[] option;
+    public String text;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputQuickReplyShortcut";
+        return "messageReportOption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
+        this.option = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(609840449);
-        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(2030298073);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeByteArray(this.option);
     }
 }

@@ -3,12 +3,12 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class jc0 {
     public final String a;
     public final Integer b;
-    public final ea4 c;
+    public final da4 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -17,10 +17,10 @@ public final class jc0 {
     public final byte[] i;
     public final byte[] j;
 
-    public jc0(String str, Integer num, ea4 ea4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public jc0(String str, Integer num, da4 da4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = ea4Var;
+        this.c = da4Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -47,7 +47,7 @@ public final class jc0 {
         ic0 ic0Var = new ic0();
         String str = this.a;
         if (str == null) {
-            yaf.i("Null transportName");
+            j9f.i("Null transportName");
             return null;
         }
         ic0Var.a = str;
@@ -56,12 +56,12 @@ public final class jc0 {
         ic0Var.b = this.h;
         ic0Var.i = this.i;
         ic0Var.j = this.j;
-        ea4 ea4Var = this.c;
-        if (ea4Var == null) {
-            yaf.i("Null encodedPayload");
+        da4 da4Var = this.c;
+        if (da4Var == null) {
+            j9f.i("Null encodedPayload");
             return null;
         }
-        ic0Var.e = ea4Var;
+        ic0Var.e = da4Var;
         ic0Var.f = Long.valueOf(this.d);
         ic0Var.g = Long.valueOf(this.e);
         ic0Var.h = new HashMap(this.f);

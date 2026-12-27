@@ -1,21 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class xta {
-    public final x50 a;
-    public final a30 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+import org.telegram.tgnet.TLRPC;
 
-    public xta(long j, x50 x50Var, a30 a30Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = x50Var;
-        this.b = a30Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xta implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pw0 b;
+    public final /* synthetic */ TLRPC.Document c;
+
+    public /* synthetic */ xta(pw0 pw0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = pw0Var;
+        this.c = document;
+    }
+
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        pw0 pw0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                pw0Var.a(str, document);
+                break;
+            default:
+                pw0Var.a(str, document);
+                break;
+        }
     }
 }

@@ -1,57 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class kcb implements m41 {
-    public final int[] a = new int[2];
-    public final /* synthetic */ uz0 b;
-    public final /* synthetic */ geb c;
+public final class kcb {
+    public final il a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final hl c;
 
-    public kcb(geb gebVar, uz0 uz0Var) {
-        this.c = gebVar;
-        this.b = uz0Var;
-    }
-
-    @Override // m41
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // m41
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // m41
-    public final int e(int i) {
-        uz0 uz0Var = this.b;
-        int[] iArr = this.a;
-        uz0Var.getLocationInWindow(iArr);
-        int height = (uz0Var.getHeight() + iArr[1]) - uz0Var.getPaddingBottom();
-        qcb qcbVar = this.c.S1;
-        qcbVar.getLocationInWindow(iArr);
-        return an.M(4.0f) + (height - ((int) (qcbVar.b() + iArr[1])));
-    }
-
-    @Override // m41
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // m41
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // m41
-    public final void b(float f) {
-    }
-
-    @Override // m41
-    public final void c(q51 q51Var) {
-    }
-
-    @Override // m41
-    public final void g(q51 q51Var) {
+    public kcb(il ilVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = ilVar;
+        this.b = tL_payments_paymentFormStarGift;
+        tfb[][] tfbVarArr = tfb.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<n4c> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                n4c n4cVar = arrayList.get(i);
+                i++;
+                j += n4cVar.amount;
+            }
+        } else {
+            j = 0;
+        }
+        il ilVar2 = il.a;
+        if (ilVar == ilVar2) {
+            this.c = hl.h(j, ilVar2);
+            return;
+        }
+        il ilVar3 = il.b;
+        if (ilVar == ilVar3) {
+            this.c = hl.j(j, ilVar3);
+        } else {
+            this.c = hl.j(0L, ilVar2);
+        }
     }
 }

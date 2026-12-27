@@ -1,105 +1,82 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ng5 implements jhe {
+public final /* synthetic */ class ng5 implements ege {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
 
-    public /* synthetic */ ng5(wg5 wg5Var, dg5 dg5Var, arc arcVar, TL_wallet.tonConnectRequest tonconnectrequest, String str, byte[] bArr, long j, int i) {
-        this.d = wg5Var;
-        this.e = dg5Var;
-        this.f = arcVar;
-        this.g = tonconnectrequest;
-        this.h = str;
-        this.i = bArr;
-        this.c = j;
-        this.b = i;
+    public /* synthetic */ ng5(ug5 ug5Var, rg5 rg5Var, de5 de5Var, boolean z, qe5 qe5Var) {
+        this.c = ug5Var;
+        this.d = rg5Var;
+        this.e = de5Var;
+        this.b = z;
+        this.f = qe5Var;
     }
 
-    @Override // jhe
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        byte b2 = 0;
+        switch (b) {
             case 0:
-                wg5 wg5Var = (wg5) this.d;
-                dg5 dg5Var = (dg5) this.e;
-                arc arcVar = (arc) this.f;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) this.g;
-                String str = (String) this.h;
-                byte[] bArr = (byte[]) this.i;
-                long j = this.c;
-                int i = this.b;
-                re5 re5Var = (re5) obj;
-                String str2 = (String) obj2;
-                wg5Var.getClass();
-                if (re5Var != null && str2 == null) {
-                    re5 b = re5Var.b();
-                    Utilities.e.b(new uu0(wg5Var, arcVar, tonconnectrequest, b, str, bArr, new vi2(b, dg5Var, (byte) 25), j, i));
+                ug5 ug5Var = (ug5) obj5;
+                rg5 rg5Var = (rg5) obj4;
+                de5 de5Var = (de5) obj3;
+                qe5 qe5Var = (qe5) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (!ug5Var.i(rg5Var) && ug5Var.A(rg5Var)) {
+                    ejd ejdVar = new ejd();
+                    ejdVar.session_id = rg5Var.a.id;
+                    ejdVar.msg_id = rg5Var.b;
+                    ejdVar.app_request_id = rg5Var.d;
+                    boolean z = this.b;
+                    ejdVar.declined = z;
+                    ejdVar.challenge_answer = bArr;
+                    ug5Var.f.sendRequestTyped(ejdVar, new oc(b2), new mg5(ug5Var, bArr, rg5Var, de5Var, z, qe5Var));
                     break;
                 } else {
-                    wg5Var.h = false;
-                    if (str2 == null) {
-                        str2 = "Recovery phrase is unavailable";
+                    if (bArr != null) {
+                        Arrays.fill(bArr, (byte) 0);
                     }
-                    dg5Var.a(null, str2);
+                    de5Var.a("Request expired or wallet changed");
                     break;
                 }
             default:
-                geb gebVar = (geb) this.d;
-                jbb jbbVar = (jbb) this.e;
-                c cVar = (c) this.f;
-                int i2 = this.b;
-                long j2 = this.c;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.g;
-                kt2 kt2Var = (kt2) this.h;
-                mn7 mn7Var = (mn7) this.i;
-                qoc qocVar = (qoc) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (qocVar != null) {
-                    if (cVar.C() >= qocVar.amount) {
-                        cVar.j(kq7.w1(i2).b2(Long.valueOf(j2)), cVar.g(tL_starGiftUnique), qocVar, new pu9(gebVar, jbbVar, (byte) 16), new aj1(gebVar, kt2Var, tL_starGiftUnique, mn7Var, i2, j2));
-                        break;
-                    } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gebVar.K0, gebVar.getContext());
-                        alertDialog$Builder.a.V = qo6.M0(2131742508, null);
-                        alertDialog$Builder.a.X = qo6.V(null, null, 2131742507, c.t(qocVar.amount, false));
-                        alertDialog$Builder.g(qo6.M0(2131742506, null), null);
-                        alertDialog$Builder.j(qo6.M0(2131742350, null), new qi(gebVar, i2, (byte) 22));
-                        alertDialog$Builder.o();
-                        jbbVar.run();
-                        break;
-                    }
+                hdb hdbVar = (hdb) obj5;
+                e31 e31Var = (e31) obj4;
+                Runnable runnable = (Runnable) obj3;
+                df dfVar = (df) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    e31Var.c(false);
+                    dfVar.dismiss();
+                    runnable.run();
+                    break;
                 } else {
-                    gebVar.U0().g0(tL_error, false);
-                    jbbVar.run();
+                    aee h = aee.h(hdbVar.a);
+                    h.y = null;
+                    h.u(false);
+                    hdbVar.Z1(this.b, e31Var, runnable);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ ng5(geb gebVar, jbb jbbVar, c cVar, int i, long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, kt2 kt2Var, mn7 mn7Var) {
-        this.d = gebVar;
-        this.e = jbbVar;
-        this.f = cVar;
-        this.b = i;
-        this.c = j;
-        this.g = tL_starGiftUnique;
-        this.h = kt2Var;
-        this.i = mn7Var;
+    public /* synthetic */ ng5(hdb hdbVar, boolean z, e31 e31Var, Runnable runnable, df dfVar) {
+        this.c = hdbVar;
+        this.b = z;
+        this.d = e31Var;
+        this.e = runnable;
+        this.f = dfVar;
     }
 }

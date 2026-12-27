@@ -16,20 +16,20 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yr0 extends View implements hrd {
-    public final e4a H;
+public final class yr0 extends View implements ypd {
+    public final f3a H;
     public boolean I;
     public int J;
-    public qj9 K;
+    public qi9 K;
     public int L;
     public int M;
     public final RectF a;
     public final Paint b;
     public final TextPaint c;
     public final vr0 d;
-    public final qj9 e;
+    public final qi9 e;
     public boolean f;
     public float h;
     public String n;
@@ -47,9 +47,9 @@ public final class yr0 extends View implements hrd {
         this.c = textPaint;
         vr0 vr0Var = new vr0(this);
         this.d = vr0Var;
-        qj9 qj9Var = new qj9(R.raw.bot_webview_sheet_to_cross, an.M(20.0f), an.M(20.0f));
-        this.e = qj9Var;
-        this.n = qo6.M0(2131752834, null);
+        qi9 qi9Var = new qi9(R.raw.bot_webview_sheet_to_cross, an.M(20.0f), an.M(20.0f));
+        this.e = qi9Var;
+        this.n = oo6.M0(2131752834, null);
         this.I = true;
         updateColors();
         vr0Var.n = true;
@@ -60,21 +60,21 @@ public final class yr0 extends View implements hrd {
         vr0Var.a.setStrokeCap(Paint.Cap.ROUND);
         vr0Var.l = true;
         int M = an.M(16.0f);
-        int v0 = ord.v0(null, ord.zi, false);
+        int v0 = fqd.v0(null, fqd.zi, false);
         this.J = v0;
-        e4a h0 = ord.h0(M, M, M, M, 0, v0, v0);
+        f3a h0 = fqd.h0(M, M, M, M, 0, v0, v0);
         this.H = h0;
         h0.setCallback(this);
-        qj9Var.setCallback(this);
-        qj9Var.N(this);
-        setContentDescription(qo6.M0(2131754913, "AccDescrBotMenu"));
+        qi9Var.setCallback(this);
+        qi9Var.N(this);
+        setContentDescription(oo6.M0(2131754913, "AccDescrBotMenu"));
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.Of));
-        hashSet.add(Integer.valueOf(ord.Qf));
-        hashSet.add(Integer.valueOf(ord.zi));
+        hashSet.add(Integer.valueOf(fqd.Of));
+        hashSet.add(Integer.valueOf(fqd.Qf));
+        hashSet.add(Integer.valueOf(fqd.zi));
     }
 
     @Override // android.view.View
@@ -108,32 +108,32 @@ public final class yr0 extends View implements hrd {
                 }
                 z = false;
             }
-            float interpolation = d93.f.getInterpolation(this.h);
+            float interpolation = c93.f.getInterpolation(this.h);
             if (z && interpolation > 0.0f) {
                 this.c.setAlpha((int) (255.0f * interpolation));
             }
             if (this.I) {
-                this.a.set(0.0f, 0.0f, ayb.f(this.s, an.M(4.0f), interpolation, an.M(40.0f)), getMeasuredHeight());
+                this.a.set(0.0f, 0.0f, uwb.f(this.s, an.M(4.0f), interpolation, an.M(40.0f)), getMeasuredHeight());
                 canvas.drawRoundRect(this.a, an.M(16.0f), an.M(16.0f), this.b);
-                int v0 = ord.v0(null, ord.zi, false);
+                int v0 = fqd.v0(null, fqd.zi, false);
                 if (v0 != this.J) {
-                    e4a e4aVar = this.H;
+                    f3a f3aVar = this.H;
                     this.J = v0;
-                    ord.G1(e4aVar, v0, true);
+                    fqd.G1(f3aVar, v0, true);
                 }
-                e4a e4aVar2 = this.H;
+                f3a f3aVar2 = this.H;
                 RectF rectF = this.a;
-                e4aVar2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                f3aVar2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 this.H.draw(canvas);
             }
             if (this.x) {
                 canvas.save();
                 canvas.translate(an.M(9.5f), an.M(6.0f));
-                qj9 qj9Var = this.e;
-                qj9Var.setBounds(0, 0, qj9Var.b, qj9Var.c);
-                qj9Var.draw(canvas);
+                qi9 qi9Var = this.e;
+                qi9Var.setBounds(0, 0, qi9Var.b, qi9Var.c);
+                qi9Var.draw(canvas);
                 canvas.restore();
-                if (qj9Var.m0) {
+                if (qi9Var.m0) {
                     invalidate();
                 }
             } else {
@@ -174,13 +174,13 @@ public final class yr0 extends View implements hrd {
             textPaint.setTextSize(M);
             this.M = size;
             int i3 = (int) (an.q.x * 0.6f);
-            StaticLayout c = xjb.c(p24.m(this.n, textPaint.getFontMetricsInt(), false, null, 0), textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
+            StaticLayout c = yib.c(o24.m(this.n, textPaint.getFontMetricsInt(), false, null, 0), textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
             this.r = c;
             this.s = c.getLineCount() > 0 ? this.r.getLineWidth(0) : 0.0f;
         }
         int M2 = an.M(40.0f);
         if (this.f) {
-            M2 = de9.v(4.0f, (int) this.s, M2);
+            M2 = dd9.v(4.0f, (int) this.s, M2);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
     }
@@ -199,11 +199,11 @@ public final class yr0 extends View implements hrd {
             return;
         }
         if (this.y != z) {
-            qj9 qj9Var = this.e;
-            qj9Var.stop();
-            qj9Var.h = true;
-            qj9Var.L(z ? qj9Var.e[0] : 1);
-            qj9Var.start();
+            qi9 qi9Var = this.e;
+            qi9Var.stop();
+            qi9Var.h = true;
+            qi9Var.L(z ? qi9Var.e[0] : 1);
+            qi9Var.start();
             this.y = z;
         }
     }
@@ -213,20 +213,20 @@ public final class yr0 extends View implements hrd {
         invalidate();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         TextPaint textPaint = this.c;
         try {
-            this.b.setColor(ord.v0(null, ord.Of, false));
-            int v0 = ord.v0(null, ord.Qf, false);
+            this.b.setColor(fqd.v0(null, fqd.Of, false));
+            int v0 = fqd.v0(null, fqd.Qf, false);
             vr0 vr0Var = this.d;
             vr0Var.k = v0;
             vr0Var.j = v0;
-            qj9 qj9Var = this.e;
-            if (qj9Var != null && (qj9Var != this.K || v0 != this.L)) {
-                this.K = qj9Var;
+            qi9 qi9Var = this.e;
+            if (qi9Var != null && (qi9Var != this.K || v0 != this.L)) {
+                this.K = qi9Var;
                 this.L = v0;
-                qj9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+                qi9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
             }
             int alpha = textPaint.getAlpha();
             textPaint.setColor(v0);
@@ -235,7 +235,7 @@ public final class yr0 extends View implements hrd {
             }
             invalidate();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 

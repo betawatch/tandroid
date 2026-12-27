@@ -1,46 +1,49 @@
 // default package
 
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dq1 implements View.OnClickListener {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dq1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y66 b;
+    public final /* synthetic */ qx1 b;
 
-    public /* synthetic */ dq1(y66 y66Var, wd wdVar) {
-        this.a = (byte) 1;
-        this.b = y66Var;
+    public /* synthetic */ dq1(qx1 qx1Var, byte b) {
+        this.a = b;
+        this.b = qx1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        hh7 hh7Var;
+        hh7 hh7Var2;
         byte b = this.a;
-        y66 y66Var = this.b;
+        qx1 qx1Var = this.b;
         switch (b) {
             case 0:
-                y66Var.s();
-                break;
+                return qx1Var.X9();
             case 1:
-                if (y66Var.Q) {
-                    y66Var.v();
-                    break;
+                qx1 qx1Var2 = this.b;
+                byte b2 = qx1Var2.wc;
+                if (b2 == 1 && (hh7Var2 = qx1Var2.M5) != null) {
+                    qx1Var2.l(hh7Var2.i1(), 0, true, 0, true, 0);
+                    return true;
                 }
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                y66Var.s();
-                break;
+                if (qx1Var2.C5 == null || b2 != 2 || (hh7Var = qx1Var2.K5) == null) {
+                    return false;
+                }
+                qx1Var2.l(hh7Var.i1(), 0, true, 0, true, 0);
+                return true;
             default:
-                y66Var.s();
-                break;
+                hh7 hh7Var3 = qx1Var.A5;
+                if (hh7Var3 == null) {
+                    return false;
+                }
+                if (!an.g(hh7Var3.T0)) {
+                    return true;
+                }
+                new w51(i41.a(qx1Var.getParentActivity()), qx1Var.Na).k(false).j();
+                return true;
         }
-    }
-
-    public /* synthetic */ dq1(y66 y66Var, byte b) {
-        this.a = b;
-        this.b = y66Var;
     }
 }

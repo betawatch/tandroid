@@ -1,53 +1,15 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class x31 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class x31 {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            y2b.g(30);
-            y2b.g(31);
-            y2b.g(33);
-            y2b.g(1000000);
-        }
-    }
-
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    public x31(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

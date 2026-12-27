@@ -1,30 +1,16 @@
 // default package
 
-import java.util.Arrays;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class n2h {
-    public final d2h a;
-    public final Integer b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class n2h {
+    public static gu8 a;
 
-    public /* synthetic */ n2h(x5b x5bVar) {
-        this.a = (d2h) x5bVar.b;
-        this.b = (Integer) x5bVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof n2h)) {
-            return false;
-        }
-        n2h n2hVar = (n2h) obj;
-        return a3h.a(this.a, n2hVar.a) && a3h.a(this.b, n2hVar.b) && a3h.a(null, null) && a3h.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    public static boolean a(Context context) {
+        return Build.VERSION.SDK_INT >= 26 && context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") && ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) == 0;
     }
 }

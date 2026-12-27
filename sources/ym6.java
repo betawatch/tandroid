@@ -1,331 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.MediaStreamTrack;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class ym6 implements a38 {
-    public static ym6 Q;
-    public int H;
-    public volatile boolean I;
-    public volatile boolean J;
-    public boolean L;
-    public Runnable M;
-    public Runnable N;
-    public ArrayList O;
-    public ArrayList P;
-    public final TL_stories.StoryItem a;
-    public final long b;
-    public final int c;
-    public final Context d;
-    public final int e;
-    public final TLRPC.InputGroupCall f;
-    public final boolean h;
-    public boolean n;
-    public TLRPC.GroupCall s;
-    public boolean x;
-    public TLRPC.GroupCallParticipant y;
-    public boolean r = false;
-    public boolean w = false;
-    public float K = 1.0f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ym6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an6 b;
 
-    public ym6(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.d = context;
-        this.e = i;
-        this.f = inputGroupCall;
-        this.a = storyItem;
-        this.b = j;
-        this.c = i2;
-        this.h = z;
-        this.n = z2;
-        mk4.b("[LivePlayer] setup to call " + inputGroupCall.id);
-        e38.f(i).a(this, e38.y2);
+    public /* synthetic */ ym6(an6 an6Var, byte b) {
+        this.a = b;
+        this.b = an6Var;
     }
 
-    public static ym6 g(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        ym6 x7aVar;
-        if (!z || z2) {
-            x7aVar = new x7a(context, i, storyItem, j, i2, z, inputGroupCall, z2, z3);
-        } else {
-            x7aVar = new e8a(context, i, storyItem, j, i2, true, inputGroupCall, false);
-            e8a.c0.add(x7aVar);
-            AudioManager audioManager = (AudioManager) context.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
-        }
-        x7aVar.n();
-        return x7aVar;
-    }
-
-    public final void A() {
-        this.M = null;
-        if (this.w) {
-            return;
-        }
-        z(a.o());
-        nfd nfdVar = new nfd();
-        nfdVar.call = this.f;
-        int i = this.H;
-        nfdVar.sources.add(Integer.valueOf(i));
-        ConnectionsManager.getInstance(this.e).sendRequest(nfdVar, new xm6(this, i, (byte) 0));
-    }
-
-    public final void B() {
-        this.N = null;
-        if (this.w) {
-            return;
-        }
-        agd agdVar = new agd();
-        agdVar.call = this.f;
-        ConnectionsManager.getInstance(this.e).sendRequest(agdVar, new vm6(this, (byte) 1));
-    }
-
-    public final void C(boolean z) {
-        if (this.w || this.r == z) {
-            return;
-        }
-        if (this.n && z) {
-            return;
-        }
-        this.r = z;
-        e38.f(this.e).k(e38.H2, Long.valueOf(j()));
-    }
-
-    public final void E(boolean z) {
-        if (this.w) {
-            z = false;
-        }
-        if (this.L != z) {
-            this.L = z;
-            Runnable runnable = this.M;
-            if (!z) {
-                if (runnable != null) {
-                    an.r(runnable);
-                    this.M = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        hu8 hu8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        an6 an6Var = this.b;
+        switch (b) {
+            case 0:
+                hu8 hu8Var2 = an6Var.a;
+                if (hu8Var2 != null) {
+                    hu8Var2.e();
+                    break;
                 }
-                Runnable runnable2 = this.N;
-                if (runnable2 != null) {
-                    an.r(runnable2);
-                    this.N = null;
-                    return;
+                break;
+            default:
+                gvb gvbVar = an6Var.c;
+                if (gvbVar != null && an6Var.L() && (hu8Var = an6Var.a) != null && hu8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    gvbVar.S();
+                    break;
                 }
-                return;
-            }
-            if (runnable != null) {
-                an.r(runnable);
-            }
-            wm6 wm6Var = new wm6(this, (byte) 1);
-            this.M = wm6Var;
-            an.i3(wm6Var, 4000L);
-            Runnable runnable3 = this.N;
-            if (runnable3 != null) {
-                an.r(runnable3);
-            }
-            wm6 wm6Var2 = new wm6(this, (byte) 2);
-            this.N = wm6Var2;
-            an.i3(wm6Var2, o() ? 5000 : 20000);
+                break;
         }
-    }
-
-    public final void F(float f) {
-        hv8 hv8Var;
-        float l = Utilities.l(f);
-        cn6 cn6Var = cn6.H;
-        if (cn6Var != null && cn6Var.b == this && (hv8Var = cn6Var.a) != null && hv8Var.f() && cn6Var.a.c != 0) {
-            cn6 cn6Var2 = cn6.H;
-            l = (cn6Var2 == null || !cn6Var2.y) ? 1.0f : 0.0f;
-        }
-        mk4.b("setVolume(" + l + ")");
-        if (Math.abs(l - this.K) >= 0.01f) {
-            this.K = l;
-            if (this.w) {
-                return;
-            }
-            a();
-        }
-    }
-
-    public final void G() {
-        jfc jfcVar = new jfc();
-        int i = this.e;
-        jfcVar.peer = kq7.w1(i).C1(this.b);
-        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
-        jfcVar.story = tL_storyItemDeleted;
-        tL_storyItemDeleted.id = this.c;
-        kq7.w1(i).S1().b0(jfcVar);
-        h();
-    }
-
-    public abstract void a();
-
-    public boolean b() {
-        return false;
-    }
-
-    public boolean c() {
-        return true;
-    }
-
-    public abstract void d();
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.y2) {
-            long longValue = ((Long) objArr[0]).longValue();
-            TLRPC.GroupCall groupCall = (TLRPC.GroupCall) objArr[1];
-            if (this.b == longValue) {
-                fxd.a(this.s, groupCall);
-                this.s = groupCall;
-                e38.f(this.e).k(e38.H2, Long.valueOf(groupCall.id));
-            }
-        }
-    }
-
-    public final boolean e() {
-        if (this.s == null || o()) {
-            return false;
-        }
-        return !this.s.messages_enabled;
-    }
-
-    public final void h() {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        E(false);
-        int i = this.e;
-        e38.f(i).n(this, e38.y2);
-        mk4.b("[LivePlayer] destroyed");
-        if (this.x) {
-            lgd lgdVar = new lgd();
-            lgdVar.call = this.f;
-            lgdVar.source = this.H;
-            ConnectionsManager.getInstance(i).sendRequest(lgdVar, new vm6(this, (byte) 3));
-        }
-        t();
-        if (Q == this) {
-            Q = null;
-            e38.f(i).k(e38.H2, Long.valueOf(j()));
-        }
-    }
-
-    public final boolean i(TLRPC.InputGroupCall inputGroupCall) {
-        TLRPC.InputGroupCall inputGroupCall2 = this.f;
-        return inputGroupCall2 == inputGroupCall || inputGroupCall2.id == inputGroupCall.id;
-    }
-
-    public final long j() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null) {
-            return groupCall.id;
-        }
-        TLRPC.InputGroupCall inputGroupCall = this.f;
-        if (inputGroupCall != null) {
-            return inputGroupCall.id;
-        }
-        return 0L;
-    }
-
-    public final int k() {
-        TLRPC.GroupCall groupCall = this.s;
-        return (groupCall == null || (groupCall.flags & 16) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : groupCall.stream_dc_id;
-    }
-
-    public final TLRPC.Peer l() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return null;
-        }
-        return groupCall.default_send_as;
-    }
-
-    public final long m() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return 0L;
-        }
-        return groupCall.send_paid_messages_stars;
-    }
-
-    public void n() {
-        if (this.w) {
-            return;
-        }
-        int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
-        s(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": " + nextInt + ", \"ssrc-groups\": []}");
-    }
-
-    public final boolean o() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null && groupCall.creator) {
-            return true;
-        }
-        long j = this.b;
-        int i = this.e;
-        return j >= 0 ? mfe.h(i).e() == j : yg2.w(14, kq7.w1(i).O0(Long.valueOf(-j)));
-    }
-
-    public final boolean p() {
-        return !this.w && this.r;
-    }
-
-    public boolean q() {
-        return false;
-    }
-
-    public boolean r() {
-        return false;
-    }
-
-    public final void s(int i, String str) {
-        this.H = i;
-        this.I = true;
-        jgd jgdVar = new jgd();
-        boolean z = !this.n;
-        jgdVar.muted = z;
-        jgdVar.video_stopped = z;
-        jgdVar.call = this.f;
-        l2c l2cVar = new l2c();
-        jgdVar.params = l2cVar;
-        l2cVar.data = str;
-        TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
-        jgdVar.join_as = tL_inputPeerUser;
-        tL_inputPeerUser.user_id = mfe.h(k5.a(this.e).a).e();
-        ConnectionsManager.getInstance(this.e).sendRequest(jgdVar, new xm6(this, i, (byte) 1));
-    }
-
-    public abstract void t();
-
-    public abstract void x();
-
-    public abstract void y(l2c l2cVar, boolean z);
-
-    public abstract void z(boolean z);
-
-    public void H() {
-    }
-
-    public void f() {
-    }
-
-    public void u() {
-    }
-
-    public void v() {
-    }
-
-    public void D(boolean z) {
-    }
-
-    public void w(TLRPC.TL_error tL_error) {
     }
 }

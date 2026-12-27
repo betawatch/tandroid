@@ -1,60 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ni7 extends ye2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ ri7 Y;
+public final class ni7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ni7(ri7 ri7Var, cw cwVar, krd krdVar) {
-        super(null, cwVar, krdVar);
-        this.Y = ri7Var;
-        this.W = -1;
+    public ni7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // ye2, lh3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
+    public final CharSequence a(Context context, bqd bqdVar) {
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && an.p == this.d) {
+            if (this.b != fqd.u0(i, bqdVar)) {
+                Drawable drawable = this.c;
+                int u0 = fqd.u0(i, bqdVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
         }
-        mi7 mi7Var = new mi7(this, (byte) 0);
-        this.X = mi7Var;
-        an.h3(mi7Var);
-        ri7 ri7Var = this.Y;
-        if (ri7Var.c0) {
-            ri7Var.c0 = false;
-            an.h3(new mi7(this, (byte) 1));
+        if (context == null) {
+            return null;
         }
-    }
-
-    @Override // ye2
-    public final void W() {
-        xi7 xi7Var = this.Y.g0;
-        an.r(xi7Var.H);
-        xi7Var.H.run();
-        if (this.W == -1) {
-            this.W = e38.f(xi7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override // ye2, lh3, yo9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
-        }
-        mi7 mi7Var = new mi7(this, (byte) 2);
-        this.X = mi7Var;
-        an.h3(mi7Var);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+        this.d = an.p;
+        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+        this.c = mutate;
+        int u02 = fqd.u0(i, bqdVar);
+        this.b = u02;
+        mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+        int i2 = this.g;
+        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : an.M(i2);
+        int i3 = this.h;
+        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : an.M(i3);
+        int M = an.M(this.i);
+        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
+        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new sl3(an.M(2.0f)), 1, 2, 33);
+        this.a = spannableStringBuilder2;
+        return spannableStringBuilder2;
     }
 }

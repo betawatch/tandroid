@@ -36,7 +36,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
     public static final /* synthetic */ int f0 = 0;
@@ -58,7 +58,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
     public final Matrix W;
     public final RadioButton a;
     public Drawable a0;
-    public nrd b;
+    public eqd b;
     public int b0;
     public final RectF c;
     public long c0;
@@ -93,12 +93,12 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         RadioButton radioButton = new RadioButton(context);
         this.a = radioButton;
         radioButton.setSize(an.M(20.0f));
-        addView(radioButton, tzg.d(22, 22.0f, 51, 27.0f, 75.0f, 0.0f, 0.0f));
+        addView(radioButton, hyg.d(22, 22.0f, 51, 27.0f, 75.0f, 0.0f, 0.0f));
     }
 
     public final void a() {
-        nrd nrdVar = this.b;
-        int i = (nrdVar.W && nrdVar.c0 == ord.n) ? -1 : nrdVar.U;
+        eqd eqdVar = this.b;
+        int i = (eqdVar.W && eqdVar.c0 == fqd.n) ? -1 : eqdVar.U;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         this.h.setColorFilter(new PorterDuffColorFilter(i, mode));
         this.n.setColorFilter(new PorterDuffColorFilter(this.b.n(), mode));
@@ -114,15 +114,15 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         }
         this.U = null;
         this.S = null;
-        nrd nrdVar2 = this.b;
-        if (nrdVar2.Q != 0) {
-            if (nrdVar2.R != 0) {
+        eqd eqdVar2 = this.b;
+        if (eqdVar2.Q != 0) {
+            if (eqdVar2.R != 0) {
                 int m2 = this.b.m();
-                nrd nrdVar3 = this.b;
-                zu7 zu7Var = new zu7(false, m2, nrdVar3.Q, nrdVar3.R, nrdVar3.S);
-                zu7Var.U = an.M(6.0f);
-                zu7Var.i();
-                this.S = zu7Var;
+                eqd eqdVar3 = this.b;
+                lu7 lu7Var = new lu7(false, m2, eqdVar3.Q, eqdVar3.R, eqdVar3.S);
+                lu7Var.U = an.M(6.0f);
+                lu7Var.i();
+                this.S = lu7Var;
                 dArr = an.e3(Color.red(this.b.m()), Color.green(this.b.m()), Color.blue(this.b.m()));
             } else {
                 GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{this.b.m(), this.b.Q});
@@ -130,11 +130,11 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                 this.S = gradientDrawable;
                 dArr = an.e3(Color.red(this.b.m()), Color.green(this.b.m()), Color.blue(this.b.m()));
             }
-        } else if (nrdVar2.T > 0 || nrdVar2.c != null) {
+        } else if (eqdVar2.T > 0 || eqdVar2.c != null) {
             float M = an.M(76.0f);
             float M2 = an.M(97.0f);
-            nrd nrdVar4 = this.b;
-            Bitmap h1 = an.h1(M, M2, nrdVar4.c, nrdVar4.b, nrdVar4.T);
+            eqd eqdVar4 = this.b;
+            Bitmap h1 = an.h1(M, M2, eqdVar4.c, eqdVar4.b, eqdVar4.T);
             if (h1 != null) {
                 this.S = new BitmapDrawable(h1);
                 Shader.TileMode tileMode = Shader.TileMode.CLAMP;
@@ -144,7 +144,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                 int[] q = an.q(this.S);
                 dArr = an.e3(Color.red(q[0]), Color.green(q[0]), Color.blue(q[0]));
             }
-        } else if (nrdVar2.m() != 0) {
+        } else if (eqdVar2.m() != 0) {
             dArr = an.e3(Color.red(this.b.m()), Color.green(this.b.m()), Color.blue(this.b.m()));
         }
         if (dArr == null || dArr[1] > 0.10000000149011612d || dArr[2] < 0.9599999785423279d) {
@@ -153,7 +153,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
             this.V = true;
         }
         if (this.b.m() == 0 && this.b.X && this.S == null) {
-            zu7 P = ord.P(100, e38.d3);
+            lu7 P = fqd.P(100, q28.d3);
             this.S = P;
             P.U = an.M(6.0f);
             P.i();
@@ -174,8 +174,8 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         int intValue;
         String[] split;
         HashMap hashMap = this.e0.l3;
-        nrd nrdVar = this.b;
-        if (nrdVar == null || nrdVar.b == null) {
+        eqd eqdVar = this.b;
+        if (eqdVar == null || eqdVar.b == null) {
             return false;
         }
         boolean z = true;
@@ -205,7 +205,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                                 String substring = str.substring(4);
                                 Uri parse = Uri.parse(substring);
                                 this.b.e = parse.getQueryParameter("slug");
-                                this.b.c = l2f.d(substring).getAbsolutePath();
+                                this.b.c = w0f.d(substring).getAbsolutePath();
                                 String queryParameter = parse.getQueryParameter("mode");
                                 if (queryParameter != null && (split = queryParameter.toLowerCase().split(" ")) != null && split.length > 0) {
                                     int i7 = 0;
@@ -248,9 +248,9 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                                     if (!TextUtils.isEmpty(queryParameter4)) {
                                         this.b.H = Utilities.z(queryParameter4).intValue();
                                     }
-                                    nrd nrdVar2 = this.b;
-                                    if (nrdVar2.H == 0) {
-                                        nrdVar2.H = 50;
+                                    eqd eqdVar2 = this.b;
+                                    if (eqdVar2.H == 0) {
+                                        eqdVar2.H = 50;
                                     }
                                 }
                             } else {
@@ -260,7 +260,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                                     break;
                                 }
                                 int indexOf = str.indexOf(61);
-                                if (indexOf != -1 && ((d = j9h.d(str.substring(0, indexOf))) == ord.la || d == ord.lb || d == ord.ye || d == ord.ze || d == ord.Ae || d == ord.Be)) {
+                                if (indexOf != -1 && ((d = v7h.d(str.substring(0, indexOf))) == fqd.la || d == fqd.lb || d == fqd.ye || d == fqd.ze || d == fqd.Ae || d == fqd.Be)) {
                                     String substring2 = str.substring(indexOf + 1);
                                     if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
                                         intValue = Utilities.z(substring2).intValue();
@@ -271,17 +271,17 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                                             intValue = Utilities.z(substring2).intValue();
                                         }
                                     }
-                                    if (d == ord.la) {
+                                    if (d == fqd.la) {
                                         this.b.U = intValue;
-                                    } else if (d == ord.lb) {
+                                    } else if (d == fqd.lb) {
                                         this.b.V = intValue;
-                                    } else if (d == ord.ye) {
+                                    } else if (d == fqd.ye) {
                                         this.b.P = intValue;
-                                    } else if (d == ord.ze) {
+                                    } else if (d == fqd.ze) {
                                         this.b.Q = intValue;
-                                    } else if (d == ord.Ae) {
+                                    } else if (d == fqd.Ae) {
                                         this.b.R = intValue;
-                                    } else if (d == ord.Be) {
+                                    } else if (d == fqd.Be) {
                                         this.b.S = intValue;
                                     }
                                 }
@@ -303,24 +303,24 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
             }
             fileInputStream.close();
         } catch (Throwable th) {
-            mk4.g(th, true);
+            lk4.g(th, true);
         }
-        nrd nrdVar3 = this.b;
-        if (nrdVar3.c == null || nrdVar3.f || new File(this.b.c).exists()) {
+        eqd eqdVar3 = this.b;
+        if (eqdVar3.c == null || eqdVar3.f || new File(this.b.c).exists()) {
             this.b.X = true;
             return true;
         }
         if (hashMap.containsKey(this.b)) {
             return false;
         }
-        nrd nrdVar4 = this.b;
-        hashMap.put(nrdVar4, nrdVar4.e);
-        btc btcVar = new btc();
+        eqd eqdVar4 = this.b;
+        hashMap.put(eqdVar4, eqdVar4.e);
+        trc trcVar = new trc();
         TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-        nrd nrdVar5 = this.b;
-        tL_inputWallPaperSlug.slug = nrdVar5.e;
-        btcVar.wallpaper = tL_inputWallPaperSlug;
-        ConnectionsManager.getInstance(nrdVar5.I).sendRequest(btcVar, new RequestDelegate() { // from class: org.telegram.ui.Cells.c
+        eqd eqdVar5 = this.b;
+        tL_inputWallPaperSlug.slug = eqdVar5.e;
+        trcVar.wallpaper = tL_inputWallPaperSlug;
+        ConnectionsManager.getInstance(eqdVar5.I).sendRequest(trcVar, new RequestDelegate() { // from class: org.telegram.ui.Cells.c
             @Override // org.telegram.tgnet.RequestDelegate
             public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
                 int i8 = ThemesHorizontalListCell$InnerThemeView.f0;
@@ -336,12 +336,12 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                             return;
                         }
                         TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject2;
-                        String t = hk4.t(null, wallPaper.document);
+                        String t = gk4.t(null, wallPaper.document);
                         if (hashMap2.containsKey(t)) {
                             return;
                         }
                         hashMap2.put(t, themesHorizontalListCell$InnerThemeView2.b);
-                        hk4.I(themesHorizontalListCell$InnerThemeView2.b.I).a0(wallPaper.document, wallPaper, 1, 1);
+                        gk4.I(themesHorizontalListCell$InnerThemeView2.b.I).a0(wallPaper.document, wallPaper, 1, 1);
                     }
                 });
             }
@@ -357,7 +357,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         this.M = this.H;
         this.N = this.I;
         int i3 = 0;
-        mrd i4 = this.b.i(false);
+        dqd i4 = this.b.i(false);
         if (i4 != null) {
             i3 = i4.c;
             i2 = i4.e;
@@ -372,12 +372,12 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
             i = 0;
             i2 = 0;
         }
-        nrd nrdVar = this.b;
-        this.x = ord.y(nrdVar, i3, (nrdVar.W && nrdVar.c0 == ord.n) ? -1 : nrdVar.U);
-        nrd nrdVar2 = this.b;
-        this.y = ord.y(nrdVar2, i2, nrdVar2.n());
-        nrd nrdVar3 = this.b;
-        this.H = ord.y(nrdVar3, i, nrdVar3.m());
+        eqd eqdVar = this.b;
+        this.x = fqd.y(eqdVar, i3, (eqdVar.W && eqdVar.c0 == fqd.n) ? -1 : eqdVar.U);
+        eqd eqdVar2 = this.b;
+        this.y = fqd.y(eqdVar2, i2, eqdVar2.n());
+        eqd eqdVar3 = this.b;
+        this.H = fqd.y(eqdVar3, i, eqdVar3.m());
         this.I = this.y;
         this.J = this.b.c0;
         ObjectAnimator objectAnimator = this.P;
@@ -403,12 +403,12 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         TLRPC.TL_theme tL_theme;
         super.onAttachedToWindow();
         f fVar = this.e0;
-        this.a.a(this.b == (fVar.q3 == 1 ? ord.J : ord.B0()), false);
-        nrd nrdVar = this.b;
-        if (nrdVar == null || (tL_theme = nrdVar.J) == null || nrdVar.Y) {
+        this.a.a(this.b == (fVar.q3 == 1 ? fqd.J : fqd.B0()), false);
+        eqd eqdVar = this.b;
+        if (eqdVar == null || (tL_theme = eqdVar.J) == null || eqdVar.Y) {
             return;
         }
-        if (fVar.k3.containsKey(hk4.t(null, tL_theme.document)) || fVar.l3.containsKey(this.b)) {
+        if (fVar.k3.containsKey(gk4.t(null, tL_theme.document)) || fVar.l3.containsKey(this.b)) {
             return;
         }
         this.b.Y = true;
@@ -448,13 +448,13 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         TextPaint textPaint = this.f;
         String charSequence = TextUtils.ellipsize(l, textPaint, measuredWidth, truncateAt).toString();
         int ceil = (int) Math.ceil(textPaint.measureText(charSequence));
-        textPaint.setColor(ord.v0(null, ord.A6, false));
+        textPaint.setColor(fqd.v0(null, fqd.A6, false));
         canvas.drawText(charSequence, ((an.M(76.0f) - ceil) / 2) + M, an.M(131.0f), textPaint);
-        nrd nrdVar = this.b;
-        TLRPC.TL_theme tL_theme = nrdVar.J;
+        eqd eqdVar = this.b;
+        TLRPC.TL_theme tL_theme = eqdVar.J;
         Paint paint = this.d;
         RadioButton radioButton = this.a;
-        if (tL_theme == null || (tL_theme.document != null && nrdVar.Y)) {
+        if (tL_theme == null || (tL_theme.document != null && eqdVar.Y)) {
             paint.setColor(b(this.M, this.H));
             boolean z = this.O;
             Drawable drawable = this.n;
@@ -497,17 +497,17 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                 this.S.draw(canvas);
             }
             radioButton.b(1728053247, -1);
-            nrd nrdVar2 = this.b;
-            if (nrdVar2.b0 != 0) {
-                if ("Day".equals(nrdVar2.a) || "Arctic Blue".equals(this.b.a)) {
+            eqd eqdVar2 = this.b;
+            if (eqdVar2.b0 != 0) {
+                if ("Day".equals(eqdVar2.a) || "Arctic Blue".equals(this.b.a)) {
                     radioButton.b(-5000269, b(this.N, this.I));
-                    ord.V1.setColor(733001146);
-                    canvas.drawRoundRect(rectF, an.M(f), an.M(f), ord.V1);
+                    fqd.V1.setColor(733001146);
+                    canvas.drawRoundRect(rectF, an.M(f), an.M(f), fqd.V1);
                 }
             } else if (this.V) {
-                radioButton.b(-5000269, nrdVar2.n());
-                ord.V1.setColor(733001146);
-                canvas.drawRoundRect(rectF, an.M(f), an.M(f), ord.V1);
+                radioButton.b(-5000269, eqdVar2.n());
+                fqd.V1.setColor(733001146);
+                canvas.drawRoundRect(rectF, an.M(f), an.M(f), fqd.V1);
             }
             drawable2.setBounds(an.M(f) + M, an.M(22.0f), an.M(49.0f) + M, an.M(36.0f));
             drawable2.draw(canvas);
@@ -524,19 +524,19 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
             f = 6.0f;
             f2 = 1.0f;
         }
-        nrd nrdVar3 = this.b;
-        TLRPC.TL_theme tL_theme2 = nrdVar3.J;
+        eqd eqdVar3 = this.b;
+        TLRPC.TL_theme tL_theme2 = eqdVar3.J;
         if (tL_theme2 != null) {
             if (tL_theme2.document == null) {
                 radioButton.setAlpha(0.0f);
-                ord.V1.setColor(733001146);
-                canvas.drawRoundRect(rectF, an.M(f), an.M(f), ord.V1);
+                fqd.V1.setColor(733001146);
+                canvas.drawRoundRect(rectF, an.M(f), an.M(f), fqd.V1);
                 if (this.a0 != null) {
-                    int v0 = ord.v0(null, ord.y6, false);
+                    int v0 = fqd.v0(null, fqd.y6, false);
                     if (this.b0 != v0) {
                         Drawable drawable5 = this.a0;
                         this.b0 = v0;
-                        ord.B1(v0, drawable5);
+                        fqd.B1(v0, drawable5);
                     }
                     int centerX = (int) (rectF.centerX() - (this.a0.getIntrinsicWidth() / 2));
                     int centerY = (int) (rectF.centerY() - (this.a0.getIntrinsicHeight() / 2));
@@ -556,15 +556,15 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
             return;
         }
         radioButton.setAlpha(f2 - this.w);
-        paint.setColor(ord.v0(null, ord.U6, false));
+        paint.setColor(fqd.v0(null, fqd.U6, false));
         paint.setAlpha((int) (this.w * 255.0f));
         canvas.drawRoundRect(rectF, an.M(f), an.M(f), paint);
         if (this.a0 != null) {
-            int v02 = ord.v0(null, ord.y6, false);
+            int v02 = fqd.v0(null, fqd.y6, false);
             if (this.b0 != v02) {
                 Drawable drawable7 = this.a0;
                 this.b0 = v02;
-                ord.B1(v02, drawable7);
+                fqd.B1(v02, drawable7);
             }
             int centerX2 = (int) (rectF.centerX() - (this.a0.getIntrinsicWidth() / 2));
             int centerY2 = (int) (rectF.centerY() - (this.a0.getIntrinsicHeight() / 2));
@@ -599,7 +599,7 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         accessibilityNodeInfo.setCheckable(true);
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, qo6.M0(2131754834, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, oo6.M0(2131754834, null)));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -609,8 +609,8 @@ class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        nrd nrdVar;
-        if (this.e != null && (nrdVar = this.b) != null && (nrdVar.J == null || nrdVar.Y)) {
+        eqd eqdVar;
+        if (this.e != null && (eqdVar = this.b) != null && (eqdVar.J == null || eqdVar.Y)) {
             f fVar = this.e0;
             if (fVar.q3 == 0) {
                 int action = motionEvent.getAction();

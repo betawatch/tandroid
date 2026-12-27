@@ -1,132 +1,176 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class q32 extends b14 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final /* synthetic */ t42 k0;
+public final class q32 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public boolean c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q32(t42 t42Var, Context context, c42 c42Var, krd krdVar) {
-        super(context, c42Var, null, 1, true, krdVar);
-        this.k0 = t42Var;
+    public /* synthetic */ q32(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.d = callback;
     }
 
-    @Override // b14
-    public final void c() {
-        this.k0.P1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            o04 editText = this.k0.Q1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new em(this, editText, (byte) 8));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(d93.f);
-            ofFloat.start();
-            this.g0 = false;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        byte b = this.a;
+        boolean z2 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                s42 s42Var = (s42) callback;
+                bqd bqdVar = s42Var.a;
+                ip ipVar = s42Var.E0;
+                p32 p32Var = s42Var.Q1;
+                ip ipVar2 = s42Var.D0;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    g42 g42Var = s42Var.K1;
+                    if (g42Var != null) {
+                        g42Var.N(g42Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    o24.l(editable, p32Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                s42Var.P0 = codePointCount;
+                s42Var.y0.a(codePointCount > 0, true);
+                int i2 = s42Var.O0;
+                if (i2 <= 0 || (i = i2 - s42Var.P0) > 100) {
+                    ipVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new k01(this, (byte) 16));
+                    ipVar.setAlpha(0.0f);
+                    z = true;
+                } else {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    ipVar2.c(oo6.E(j, ','), ipVar2.getVisibility() == 0, true);
+                    if (ipVar2.getVisibility() != 0) {
+                        ipVar2.setVisibility(0);
+                        ipVar2.setAlpha(0.0f);
+                        ipVar2.setScaleX(0.5f);
+                        ipVar2.setScaleY(0.5f);
+                    }
+                    ipVar2.animate().setListener(null).cancel();
+                    ipVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        hrd.U(ipVar2, fqd.j7, bqdVar);
+                        z = false;
+                    } else {
+                        hrd.U(ipVar2, fqd.s6, bqdVar);
+                        z = true;
+                    }
+                    ipVar.c(oo6.E(j, ','), false, true);
+                    ipVar.setAlpha(1.0f);
+                }
+                if (s42Var.g2 != z) {
+                    s42Var.g2 = z;
+                    s42Var.U1.invalidate();
+                }
+                if (!s42Var.k1) {
+                    if (p32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(p32Var.getText().toString().trim())) {
+                        z2 = true;
+                    }
+                    s42Var.Z0(z2);
+                }
+                s42Var.N(true);
+                return;
+            default:
+                mze mzeVar = (mze) callback;
+                if (!this.b) {
+                    mzeVar.f(editable);
+                    return;
+                }
+                this.b = false;
+                this.c = true;
+                try {
+                    editable.append('.');
+                    this.c = false;
+                    mzeVar.c.setSelection(editable.length());
+                    return;
+                } catch (Throwable th) {
+                    this.c = false;
+                    throw th;
+                }
         }
-        super.dispatchDraw(canvas);
     }
 
-    @Override // b14
-    public final void f() {
-        super/*m00*/.dismiss();
-    }
-
-    @Override // b14
-    public final void g() {
-        super.g();
-        j94 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.k0.W.e);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                mze mzeVar = (mze) this.d;
+                ize izeVar = mzeVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && izeVar.getLayout() != null) {
+                    mzeVar.R = izeVar.getLayout().getLineLeft(0) - izeVar.getScrollX();
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // b14
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.k0.n1;
-        if (eVar instanceof rx1) {
-            rx1.M6(menu, ((rx1) eVar).h, true, true, true, true);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                s42 s42Var = (s42) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (s42Var.J4 == null) {
+                    s42Var.T();
+                }
+                if (s42Var.J4.getAdapter() != null) {
+                    s42Var.J4.setReversed(false);
+                    s42Var.J4.getAdapter().U(charSequence, s42Var.Q1.getEditText().getSelectionStart(), null, false, false);
+                    s42Var.l1();
+                    break;
+                }
+                break;
+            default:
+                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
+                mze mzeVar = (mze) callback;
+                if (!mzeVar.V && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        gxe gxeVar = mzeVar.d;
+                        boolean z = i3 > 0 && i3 >= i2;
+                        if (gxeVar.y && gxeVar.r && gxeVar.H == -1) {
+                            ti9 ti9Var = gxeVar.h;
+                            if (ti9Var == null) {
+                                gxeVar.h0 = uwb.y(gxeVar.h0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                                break;
+                            } else if (!ti9Var.b()) {
+                                gxeVar.h.setProgress(0.0f);
+                                gxeVar.h.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        t42 t42Var = this.k0;
-        q32 q32Var = t42Var.Q1;
-        if (!t42Var.D2) {
-            if (motionEvent.getX() <= q32Var.getEditText().getLeft() || motionEvent.getX() >= q32Var.getEditText().getRight() || motionEvent.getY() <= q32Var.getEditText().getTop() || motionEvent.getY() >= q32Var.getEditText().getBottom()) {
-                t42Var.A0(q32Var.getEditText(), false);
-            } else {
-                t42Var.A0(q32Var.getEditText(), true);
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.k0.l1();
-    }
-
-    @Override // b14
-    public final void r() {
-        this.k0.i1();
-    }
-
-    @Override // b14
-    public final void t(int i, int i2) {
-        t42 t42Var = this.k0;
-        n32 n32Var = t42Var.P1;
-        boolean z = false;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
-        } else {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        }
-        if (!t42Var.k1) {
-            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
-                z = true;
-            }
-            t42Var.Z0(z);
-        }
-        t42Var.d3 = n32Var.getTop() + t42Var.r3.a + t42Var.c3;
-        n32Var.invalidate();
-        t42Var.l1();
-    }
-
-    @Override // b14
-    public final void x() {
-        this.k0.t3 = true;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

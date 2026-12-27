@@ -1,144 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ow9 {
-    public final ix9 a;
-    public final krd b;
-    public final nw9 c;
-    public boolean d;
+public final /* synthetic */ class ow9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fx9 b;
 
-    public ow9(Context context, krd krdVar, nw9 nw9Var) {
-        this.b = krdVar;
-        this.c = nw9Var;
-        ix9 ix9Var = new ix9(context, krdVar);
-        this.a = ix9Var;
-        ix9Var.setPadding(an.M(2.0f), an.M(4.0f), an.M(2.0f), an.M(2.0f));
-        ix9Var.setAllowNewlines(false);
-        ix9Var.setInputType(147457);
-        ix9Var.setGravity(8388659);
-        ix9Var.setTextSize(1, Math.max(8, pxa.S0 - 2));
-        ix9Var.setHint(qo6.M0(2131754447, null));
-        byte b = 26;
-        ix9Var.setListener(new us4(this, nw9Var, false, b));
-        ix9Var.setDelegate(new il8(this, nw9Var, b));
-        a();
+    public /* synthetic */ ow9(fx9 fx9Var, byte b) {
+        this.a = b;
+        this.b = fx9Var;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            k6c k6cVar = pageBlock.caption;
-            if (k6cVar == null) {
-                k6cVar = new k6c();
-                pageBlock.caption = k6cVar;
-            }
-            if (k6cVar.text == null) {
-                k6cVar.text = new TL_iv.textEmpty();
-            }
-            k6c k6cVar2 = pageBlock.caption;
-            if (k6cVar2.credit == null) {
-                k6cVar2.credit = new TL_iv.textEmpty();
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fx9 fx9Var = this.b;
+        switch (b) {
+            case 0:
+                fx9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fx9Var.I0();
+                fx9Var.T.setTranslationX(an.Y1(fx9Var.M, fx9Var.K[0] - fx9Var.L[0], 0));
+                fx9Var.T.setTranslationY(an.Y1(fx9Var.M, fx9Var.K[1] - fx9Var.L[1], 0));
+                fx9Var.S.invalidate();
+                break;
+            default:
+                fx9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fx9Var.k0();
+                break;
         }
-    }
-
-    public final void a() {
-        ix9 ix9Var = this.a;
-        ix9Var.updateColors();
-        int i = ord.A6;
-        krd krdVar = this.b;
-        ord.u0(i, krdVar);
-        qsd.Y(ix9Var, qsd.K(0.5f, i), krdVar);
-        msd K = qsd.K(0.35f, i);
-        qsd.n(ix9Var, 1, K.a, -1, 2, K.d, krdVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        jn0 c1 = this.c.c1();
-        if (c1 == null || (pageBlock = c1.b) == null) {
-            return;
-        }
-        d(pageBlock);
-        TL_iv.RichText richText = c1.b.caption.text;
-        String l = r3a.l(richText);
-        ix9 ix9Var = this.a;
-        if (String.valueOf(ix9Var.getText()).equals(l)) {
-            return;
-        }
-        ix9Var.setTextSilently(r3a.r(richText, null, true));
-        ix9Var.f();
-    }
-
-    public final void c(Canvas canvas) {
-        nw9 nw9Var = this.c;
-        qpd F0 = nw9Var.F0();
-        if (F0 != null) {
-            if (this.a.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r4.getPaddingLeft() + r4.getLeft(), r4.getPaddingTop() + r4.getTop());
-                F0.Y(canvas, nw9Var.Y0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        ix9 ix9Var = this.a;
-        Layout layout = ix9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new mw9(this, layout, ix9Var.getPaddingLeft() + ix9Var.getLeft(), ix9Var.getPaddingTop() + ix9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        ix9 ix9Var = this.a;
-        Layout layout = ix9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (ix9Var.getPaddingLeft() + ix9Var.getLeft());
-        int paddingTop = i2 - (ix9Var.getPaddingTop() + ix9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = an.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - an.M(16.0f));
-        ix9 ix9Var = this.a;
-        ix9Var.layout(M, i4, max, ix9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (an.M(16.0f) << 1)), TLObject.FLAG_30);
-        ix9 ix9Var = this.a;
-        ix9Var.measure(makeMeasureSpec, 0);
-        return ix9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        jn0 c1 = this.c.c1();
-        if (c1 == null || (pageBlock = c1.b) == null) {
-            return;
-        }
-        d(pageBlock);
-        c1.b.caption.text = r3a.f(this.a.getText());
     }
 }

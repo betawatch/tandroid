@@ -1,60 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class am2 {
-    public final LinkedHashMap a;
+public abstract class am2 extends g2 {
+    public static final /* synthetic */ yo4 e;
 
-    public am2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new LinkedHashMap(0, 0.75f, true);
-                break;
-            default:
-                this.a = new LinkedHashMap();
-                break;
-        }
+    static {
+        bg4 bg4Var = new bg4(am2.class, "ChunkOffsetBox.java");
+        e = bg4Var.e(bg4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    public final void a(zl2 zl2Var) {
-        long[] jArr = zl2Var.e;
-        if (jArr.length > 0) {
-            Long valueOf = Long.valueOf(jArr[0]);
-            LinkedHashMap linkedHashMap = this.a;
-            if (linkedHashMap.containsKey(valueOf)) {
-                return;
-            }
-            linkedHashMap.put(Long.valueOf(zl2Var.e[0]), zl2Var);
-        }
-    }
-
-    public final zl2 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        for (zl2 zl2Var : this.a.values()) {
-            arrayList.add(zl2Var.b);
-            arrayList2.add(zl2Var.c);
-            arrayList3.add(zl2Var.d);
-            arrayList4.add(zl2Var.e);
-        }
-        int[][] iArr = (int[][]) arrayList.toArray(new int[arrayList.size()][]);
-        long j = 0;
-        for (int[] iArr2 : iArr) {
-            j += iArr2.length;
-        }
-        int i = (int) j;
-        i4h.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
-        int[] iArr3 = new int[i];
-        int i2 = 0;
-        for (int[] iArr4 : iArr) {
-            System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
-            i2 += iArr4.length;
-        }
-        return new zl2(iArr3, q0h.a((long[][]) arrayList2.toArray(new long[arrayList2.size()][])), q0h.a((long[][]) arrayList3.toArray(new long[arrayList3.size()][])), q0h.a((long[][]) arrayList4.toArray(new long[arrayList4.size()][])));
+    public final String toString() {
+        e4f b = bg4.b(e, this, this);
+        ms9.a().getClass();
+        ms9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        xib xibVar = (xib) this;
+        wr1.q(bg4.b(xib.h, xibVar, xibVar));
+        return uwb.j(sb, xibVar.f.length, "]");
     }
 }

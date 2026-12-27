@@ -9,12 +9,12 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class xt0 extends wn9 {
+public abstract class xt0 extends xm9 {
     public final Context c;
-    public zob e;
-    public iv2 f;
+    public aob e;
+    public hv2 f;
     public boolean n;
     public final /* synthetic */ yt0 r;
     public final ArrayList d = new ArrayList();
@@ -26,30 +26,30 @@ public abstract class xt0 extends wn9 {
         M();
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
         return false;
     }
 
-    @Override // wn9
+    @Override // xm9
     public final String F(int i) {
-        vh7 vh7Var;
+        hh7 hh7Var;
         TL_stories.StoryItem storyItem;
-        zob zobVar = this.e;
-        if (zobVar == null || i < 0 || i >= zobVar.i.size() || (vh7Var = (vh7) this.e.i.get(i)) == null || (storyItem = vh7Var.l) == null) {
+        aob aobVar = this.e;
+        if (aobVar == null || i < 0 || i >= aobVar.i.size() || (hh7Var = (hh7) this.e.i.get(i)) == null || (storyItem = hh7Var.l) == null) {
             return null;
         }
-        return qo6.e0(storyItem.date, true);
+        return oo6.e0(storyItem.date, true);
     }
 
-    @Override // wn9
-    public final void G(oo9 oo9Var, float f, int[] iArr) {
-        int measuredHeight = oo9Var.getChildAt(0).getMeasuredHeight();
+    @Override // xm9
+    public final void G(pn9 pn9Var, float f, int[] iArr) {
+        int measuredHeight = pn9Var.getChildAt(0).getMeasuredHeight();
         yt0 yt0Var = this.r;
         int i = measuredHeight + yt0Var.f.b;
         int i2 = yt0Var.b;
         int ceil = (int) (Math.ceil(b() / i2) * i);
-        int measuredHeight2 = oo9Var.getMeasuredHeight() - oo9Var.getPaddingTop();
+        int measuredHeight2 = pn9Var.getMeasuredHeight() - pn9Var.getPaddingTop();
         if (i == 0) {
             iArr[1] = 0;
             iArr[0] = 0;
@@ -62,8 +62,8 @@ public abstract class xt0 extends wn9 {
 
     public final boolean L(int i) {
         TLRPC.User b2;
-        tya tyaVar = this.r.J;
-        return this.e != null && (b2 = kq7.w1(tyaVar.b).b2(Long.valueOf(tyaVar.d))) != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit;
+        uxa uxaVar = this.r.J;
+        return this.e != null && (b2 = wp7.w1(uxaVar.b).b2(Long.valueOf(uxaVar.d))) != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit;
     }
 
     public final void M() {
@@ -76,11 +76,11 @@ public abstract class xt0 extends wn9 {
                     yt0Var.y = max == 1;
                 } else if (yt0Var.y || yt0Var.b == 1) {
                     yt0Var.y = false;
-                    yt0Var.b = Utilities.j(pxa.q1, 6, 2);
+                    yt0Var.b = Utilities.j(pwa.q1, 6, 2);
                 }
-                xh5 xh5Var = yt0Var.h;
-                if (xh5Var != null) {
-                    xh5Var.c();
+                vh5 vh5Var = yt0Var.h;
+                if (vh5Var != null) {
+                    vh5Var.c();
                 }
                 yt0Var.d.x1(yt0Var.b);
                 yt0Var.H = true;
@@ -88,7 +88,7 @@ public abstract class xt0 extends wn9 {
         }
     }
 
-    @Override // to9
+    @Override // un9
     public final int b() {
         if (this.e == null) {
             return 0;
@@ -96,31 +96,31 @@ public abstract class xt0 extends wn9 {
         return this.e.i.size() + this.d.size();
     }
 
-    @Override // to9
+    @Override // un9
     public final int d(int i) {
         return 19;
     }
 
-    @Override // to9
+    @Override // un9
     public final int e() {
         return b();
     }
 
-    @Override // to9
+    @Override // un9
     public void f() {
-        zob zobVar = this.e;
-        boolean B = g19.B(zobVar);
+        aob aobVar = this.e;
+        boolean B = g09.B(aobVar);
         yt0 yt0Var = this.r;
         if (B) {
             ArrayList arrayList = this.d;
             arrayList.clear();
-            ArrayList E = kq7.w1(this.e.c).S1().E(yt0Var.J.d);
+            ArrayList E = wp7.w1(this.e.c).S1().E(yt0Var.J.d);
             if (E != null) {
                 for (int i = 0; i < E.size(); i++) {
-                    mpb mpbVar = (mpb) E.get(i);
-                    urb urbVar = mpbVar.c;
-                    if (urbVar != null && !urbVar.g && TextUtils.equals(urbVar.K0, zobVar.E)) {
-                        arrayList.add(mpbVar);
+                    mob mobVar = (mob) E.get(i);
+                    vqb vqbVar = mobVar.c;
+                    if (vqbVar != null && !vqbVar.g && TextUtils.equals(vqbVar.K0, aobVar.E)) {
+                        arrayList.add(mobVar);
                     }
                 }
             }
@@ -131,74 +131,74 @@ public abstract class xt0 extends wn9 {
         yt0Var.c();
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
         if (this.e != null) {
-            View view = pp9Var.a;
-            if (view instanceof v1b) {
-                v1b v1bVar = (v1b) view;
-                v1bVar.h0 = true;
+            View view = qo9Var.a;
+            if (view instanceof w0b) {
+                w0b w0bVar = (w0b) view;
+                w0bVar.h0 = true;
                 ArrayList arrayList = this.d;
                 yt0 yt0Var = this.r;
                 if (i < 0 || i >= arrayList.size()) {
                     int size = i - arrayList.size();
                     if (size < 0 || size >= this.e.i.size()) {
-                        v1bVar.j0 = false;
-                        v1bVar.k(yt0Var.b, null, false);
-                        v1bVar.h0 = true;
+                        w0bVar.j0 = false;
+                        w0bVar.k(yt0Var.b, null, false);
+                        w0bVar.h0 = true;
                         return;
                     }
-                    vh7 vh7Var = (vh7) this.e.i.get(size);
-                    v1bVar.j0 = vh7Var != null && this.e.m(vh7Var.i1());
-                    v1bVar.setReorder(true);
-                    v1bVar.k(yt0Var.b, vh7Var, false);
-                    tya tyaVar = yt0Var.J;
-                    if (!tyaVar.L.r1 || vh7Var == null) {
-                        v1bVar.j(false, false);
+                    hh7 hh7Var = (hh7) this.e.i.get(size);
+                    w0bVar.j0 = hh7Var != null && this.e.m(hh7Var.i1());
+                    w0bVar.setReorder(true);
+                    w0bVar.k(yt0Var.b, hh7Var, false);
+                    uxa uxaVar = yt0Var.J;
+                    if (!uxaVar.L.r1 || hh7Var == null) {
+                        w0bVar.j(false, false);
                         return;
                     } else {
-                        v1bVar.j(tyaVar.c(vh7Var), true);
+                        w0bVar.j(uxaVar.c(hh7Var), true);
                         return;
                     }
                 }
-                mpb mpbVar = (mpb) arrayList.get(i);
-                v1bVar.j0 = false;
-                vh7 vh7Var2 = mpbVar.O;
-                if (vh7Var2 == null) {
+                mob mobVar = (mob) arrayList.get(i);
+                w0bVar.j0 = false;
+                hh7 hh7Var2 = mobVar.O;
+                if (hh7Var2 == null) {
                     TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = mpbVar.a;
+                    long j = mobVar.a;
                     int i2 = (int) (j ^ (j >>> 32));
                     tL_storyItem.messageId = i2;
                     tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = mpbVar.f;
+                    tL_storyItem.attachPath = mobVar.f;
                     wt0 wt0Var = new wt0(this.e.c, tL_storyItem);
-                    mpbVar.O = wt0Var;
-                    wt0Var.m = mpbVar;
-                    vh7Var2 = wt0Var;
+                    mobVar.O = wt0Var;
+                    wt0Var.m = mobVar;
+                    hh7Var2 = wt0Var;
                 }
-                v1bVar.k(yt0Var.b, vh7Var2, false);
-                v1bVar.h0 = true;
-                v1bVar.setReorder(false);
-                v1bVar.j(false, false);
+                w0bVar.k(yt0Var.b, hh7Var2, false);
+                w0bVar.h0 = true;
+                w0bVar.setReorder(false);
+                w0bVar.j(false, false);
             }
         }
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        tya tyaVar = this.r.J;
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        uxa uxaVar = this.r.J;
         if (this.f == null) {
-            this.f = new iv2(viewGroup.getContext(), tyaVar.c);
+            this.f = new hv2(viewGroup.getContext(), uxaVar.c);
         }
-        v1b v1bVar = new v1b(this.c, this.f, tyaVar.b);
-        v1bVar.setSpaced(true);
-        v1bVar.A0 = true;
-        v1bVar.setGradientView(null);
-        v1bVar.h0 = true;
-        return new yn9(v1bVar);
+        w0b w0bVar = new w0b(this.c, this.f, uxaVar.b);
+        w0bVar.setSpaced(true);
+        w0bVar.A0 = true;
+        w0bVar.setGradientView(null);
+        w0bVar.h0 = true;
+        return new zm9(w0bVar);
     }
 
-    @Override // wn9
+    @Override // xm9
     public final void I() {
     }
 }

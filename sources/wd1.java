@@ -1,275 +1,192 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.R;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.util.StateSet;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wd1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class wd1 {
+    public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
+    public y13 a;
+    public final ArrayList b = new ArrayList();
+    public int c;
+    public boolean d;
+    public final f3a e;
+    public final View f;
+    public final Paint g;
+    public Runnable h;
+    public boolean i;
+    public Runnable j;
+    public final o1 k;
+    public boolean l;
+    public final CornerPathEffect m;
+    public boolean n;
+    public final Paint o;
 
-    public wd1(boolean z) {
-        this.a = (byte) 2;
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        paint2.setStrokeWidth(an.M(1.0f));
-        if (z) {
-            paint.setColor(-14865331);
-            paint2.setColor(-15854042);
-        } else {
-            paint.setColor(-2172970);
-            paint2.setColor(-3752002);
-        }
+    public wd1(View view) {
+        Paint paint = new Paint(1);
+        this.g = paint;
+        this.k = new o1(this, (byte) 13);
+        float M = an.M(12.0f);
+        this.f = view;
+        CornerPathEffect cornerPathEffect = new CornerPathEffect(M);
+        this.m = cornerPathEffect;
+        paint.setPathEffect(cornerPathEffect);
+        Paint paint2 = new Paint(1);
+        this.o = paint2;
+        paint2.setFilterBitmap(true);
+        paint2.setPathEffect(new CornerPathEffect(an.M(12.0f)));
+        paint2.setColor(-1);
+        Paint paint3 = new Paint(1);
+        paint3.setFilterBitmap(true);
+        paint3.setColor(-1);
+        f3a f3aVar = new f3a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{fqd.v0(null, fqd.c6, false) & 436207615}), null, new vd1(this, paint3, (byte) 0));
+        this.e = f3aVar;
+        f3aVar.setCallback(view);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2 = canvas;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                xd1 xd1Var = (xd1) obj2;
-                if (xd1Var.c <= 1) {
-                    xd1Var.c(canvas2, (Paint) obj);
-                    break;
+    public final void a(RectF rectF) {
+        int i = this.c + 1;
+        this.c = i;
+        ArrayList arrayList = this.b;
+        if (i > arrayList.size()) {
+            arrayList.add(new RectF());
+        }
+        ((RectF) arrayList.get(this.c - 1)).set(rectF);
+    }
+
+    public final boolean b(MotionEvent motionEvent) {
+        Runnable runnable;
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        View view = this.f;
+        o1 o1Var = this.k;
+        f3a f3aVar = this.e;
+        if (action == 0) {
+            for (int i = 0; i < this.c; i++) {
+                float f = x;
+                float f2 = y;
+                if (((RectF) this.b.get(i)).contains(f, f2)) {
+                    this.d = true;
+                    if (f3aVar != null) {
+                        f3aVar.setHotspot(f, f2);
+                        f3aVar.setState(p);
+                    }
+                    an.r(o1Var);
+                    if (this.l) {
+                        an.i3(o1Var, ViewConfiguration.getLongPressTimeout());
+                    }
+                    view.invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.d) {
+                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
+                    runnable.run();
+                }
+                view.playSoundEffect(0);
+                if (f3aVar != null) {
+                    f3aVar.setState(StateSet.NOTHING);
+                }
+                this.d = false;
+                view.invalidate();
+            }
+            an.r(o1Var);
+        } else if (motionEvent.getAction() == 2 && this.d && f3aVar != null) {
+            f3aVar.setHotspot(x, y);
+        }
+        return this.d;
+    }
+
+    public final void c(Canvas canvas, Paint paint) {
+        int i = this.c;
+        CornerPathEffect cornerPathEffect = this.m;
+        f3a f3aVar = this.e;
+        int i2 = 0;
+        ArrayList arrayList = this.b;
+        if (i <= 1) {
+            if (i == 1) {
+                if (f3aVar != null) {
+                    f3aVar.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
+                }
+                if (!this.n) {
+                    paint.setPathEffect(cornerPathEffect);
+                    canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
+                    return;
                 } else {
-                    xd1Var.c(canvas2, xd1Var.o);
+                    paint.setPathEffect(null);
+                    float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
+                    canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
+                    return;
+                }
+            }
+            return;
+        }
+        if (!this.i) {
+            y13 y13Var = this.a;
+            if (y13Var == null) {
+                this.a = new y13(2);
+            } else {
+                y13Var.rewind();
+            }
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                int i7 = this.c;
+                if (i2 >= i7) {
                     break;
                 }
-            case 1:
-                Paint paint = (Paint) obj;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                if (chatActivityEnterView.Y0 != null) {
-                    paint.setAlpha(Math.round(chatActivityEnterView.u4 * 102.0f));
-                    float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.Y0.getY() - chatActivityEnterView.getHeight()) + ord.c3.getIntrinsicHeight();
-                    p02 p02Var = chatActivityEnterView.I0;
-                    canvas.drawRect(0.0f, 0.0f, width, y + (p02Var == null ? 0.0f : p02Var.getOffsetY()), paint);
-                    break;
-                }
-                break;
-            case 2:
-                Paint paint2 = (Paint) obj2;
-                canvas2.drawRect(getBounds(), (Paint) obj);
-                int M = an.M(9.0f);
-                int width2 = getBounds().width() / M;
-                int height = getBounds().height() / M;
-                int i = getBounds().left;
-                int i2 = getBounds().top;
-                int i3 = 0;
-                while (i3 < width2) {
-                    int i4 = i3 + 1;
-                    float f = (M * i4) + i;
-                    canvas2.drawLine(f, i2, f, getBounds().height() + i2, paint2);
-                    canvas2 = canvas;
-                    i3 = i4;
-                }
-                int i5 = 0;
-                while (i5 < height) {
-                    i5++;
-                    float f2 = (M * i5) + i2;
-                    canvas.drawLine(i, f2, getBounds().width() + i, f2, paint2);
-                }
-                break;
-            case 3:
-                eod eodVar = (eod) obj;
-                eodVar.c(getBounds().centerX() - (eodVar.c / 2.0f), getBounds().centerY(), 1.0f, ord.u0(ord.A6, (krd) obj2), canvas2);
-                break;
-            case 4:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.g(canvas2);
-                Drawable drawable = (Drawable) obj2;
-                int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-                int x = (int) xr1.x(imageReceiver.Q0, intrinsicWidth, 2.0f, imageReceiver.O0);
-                int interpolation = (int) ((((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0) - ((1.0f - d93.k.getInterpolation(imageReceiver.l1)) * an.M(16.0f)));
-                drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.l1 * 5.0f) * 255.0f));
-                drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
-                drawable.draw(canvas2);
-                break;
-            default:
-                ale aleVar = (ale) obj2;
-                yke ykeVar = aleVar.W;
-                int[] iArr = aleVar.e0;
-                int[] iArr2 = aleVar.d0;
-                if (ykeVar != null) {
-                    aleVar.getLocationInWindow(iArr2);
-                    ((View) obj).getLocationInWindow(iArr);
-                    canvas2.save();
-                    canvas2.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                    Paint paint3 = aleVar.i0;
-                    RectF rectF = aleVar.h0;
-                    RectF rectF2 = aleVar.g0;
-                    Bitmap bitmap = aleVar.f0;
-                    if (bitmap != null) {
-                        float min = Math.min(1.0f, (AnimationUtils.currentAnimationTimeMillis() - aleVar.j0) / 220.0f);
-                        if (min >= 1.0f) {
-                            aleVar.f0 = null;
-                            bitmap.recycle();
-                            z = false;
-                        } else {
-                            float f3 = 1.0f - min;
-                            float f4 = 1.0f - (f3 * f3);
-                            float f5 = 1.0f - (0.15f * f4);
-                            float width3 = (rectF2.width() / 2.0f) * f5;
-                            float height2 = (rectF2.height() / 2.0f) * f5;
-                            rectF.set(rectF2.centerX() - width3, rectF2.centerY() - height2, rectF2.centerX() + width3, rectF2.centerY() + height2);
-                            paint3.setAlpha((int) ((1.0f - f4) * 255.0f));
-                            canvas2.drawBitmap(bitmap, (Rect) null, rectF, paint3);
-                            z = true;
-                        }
-                    }
-                    boolean z2 = ykeVar.a(canvas2) || z;
-                    canvas2.restore();
-                    if (!z2) {
-                        aleVar.post(new g8e(aleVar, (byte) 15));
-                        break;
-                    } else {
-                        invalidateSelf();
-                        break;
+                int i8 = i2 + 1;
+                if (i8 < i7) {
+                    float f = ((RectF) arrayList.get(i2)).right;
+                    float f2 = ((RectF) arrayList.get(i8)).right;
+                    if (Math.abs(f - f2) < an.M(4.0f)) {
+                        RectF rectF = (RectF) arrayList.get(i8);
+                        RectF rectF2 = (RectF) arrayList.get(i2);
+                        float max = Math.max(f, f2);
+                        rectF2.right = max;
+                        rectF.right = max;
                     }
                 }
-                break;
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
+                    i3 = (int) ((RectF) arrayList.get(i2)).bottom;
+                }
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
+                    i4 = (int) ((RectF) arrayList.get(i2)).right;
+                }
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
+                    i5 = (int) ((RectF) arrayList.get(i2)).left;
+                }
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
+                    i6 = (int) ((RectF) arrayList.get(i2)).top;
+                }
+                this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
+                if (f3aVar != null) {
+                    f3aVar.setBounds(i5, i6, i4, i3);
+                }
+                i2 = i8;
+            }
+            this.a.a();
+            this.i = true;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 4:
-                return (int) (((ImageReceiver) this.b).getAlpha() * 255.0f);
-            default:
-                return super.getAlpha();
+        paint.setPathEffect(cornerPathEffect);
+        y13 y13Var2 = this.a;
+        if (y13Var2 != null) {
+            canvas.drawPath(y13Var2, paint);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 3:
-                return -2;
-            case 2:
-            case 4:
-                return 0;
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 4:
-                ((ImageReceiver) this.b).h0(an.M(2.0f) + rect.left, an.M(2.0f) + rect.top, g19.C(2.0f, rect.left, rect.right - an.M(2.0f)), g19.C(2.0f, rect.top, rect.bottom - an.M(2.0f)));
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 4:
-                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    public /* synthetic */ wd1(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public /* synthetic */ wd1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public wd1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 1;
-        this.c = chatActivityEnterView;
-        Paint paint = new Paint();
-        this.b = paint;
-        paint.setColor(0);
     }
 }

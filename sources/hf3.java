@@ -2,22 +2,24 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hf3 {
-    public final long a;
-    public final long b;
-    public final Comparable c;
+    public long a;
+    public final b50 b;
+    public final ll1 c;
+    public final /* synthetic */ if3 d;
 
-    public hf3(long j, long j2, String str) {
+    public hf3(if3 if3Var, b50 b50Var, ll1 ll1Var, long j) {
+        this.d = if3Var;
+        this.b = b50Var;
         this.a = j;
-        this.b = j2;
-        this.c = str;
+        this.c = ll1Var;
     }
 
-    public hf3(ByteBuffer byteBuffer, long j, long j2) {
-        this.c = byteBuffer;
+    public final void a(long j, ByteBuffer byteBuffer) {
+        v2h.f(j >= this.a);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
         this.a = j;
-        this.b = j2;
     }
 }

@@ -1,43 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ase implements RequestDelegate {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ase implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ fse b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ase(Object obj, Object obj2, byte b) {
+    public /* synthetic */ ase(fse fseVar, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = fseVar;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        int i = this.c;
+        fse fseVar = this.b;
         switch (b) {
             case 0:
-                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((nfd) obj, tLObject, tL_error);
+                an.h3(new ase(fseVar, i, (byte) 2));
                 break;
             case 1:
-                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                an.h3(new ase(fseVar, i, (byte) 3));
                 break;
             case 2:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
-                break;
-            case 3:
-                an.h3(new ose((r2f) obj2, tLObject, (q2f) obj, tL_error, (byte) 9));
+                fseVar.c(i);
                 break;
             default:
-                an.h3(new lse((e3f) obj2, (int[]) obj, (byte) 26));
+                fseVar.a(i);
                 break;
         }
     }

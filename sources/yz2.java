@@ -1,27 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class yz2 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public TLRPC.User m;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class yz2 extends ContentObserver {
+    public final wd a;
+    public final /* synthetic */ a03 b;
 
-    public static String a(String str, String str2) {
-        return !TextUtils.isEmpty(str) ? str.substring(0, 1) : !TextUtils.isEmpty(str2) ? str2.substring(0, 1) : "#";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yz2(a03 a03Var) {
+        super(null);
+        this.b = a03Var;
+        this.a = new wd((byte) 25);
+    }
+
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        return false;
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.c(this.a, 500L);
+        }
     }
 }

@@ -1,112 +1,176 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import android.content.SharedPreferences;
+import android.os.Looper;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nfh implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class nfh {
+    public static final jr6 i = new jr6("FeatureUsageAnalytics", null);
+    public static final String j = "21.4.0";
+    public static nfh k;
+    public final mgg a;
+    public final SharedPreferences b;
+    public final String c;
+    public long h;
+    public final HashSet f = new HashSet();
+    public final HashSet g = new HashSet();
+    public final mp9 e = new mp9(Looper.getMainLooper(), (byte) 3);
+    public final xmf d = new xmf(this, (byte) 4);
 
-    public /* synthetic */ nfh(lqh lqhVar, f4g f4gVar, long j) {
-        jhh jhhVar = jhh.b;
-        this.c = lqhVar;
-        this.d = f4gVar;
-        this.b = j;
+    public nfh(SharedPreferences sharedPreferences, mgg mggVar, String str) {
+        this.b = sharedPreferences;
+        this.a = mggVar;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
+    public static void a(pbh pbhVar) {
+        nfh nfhVar;
+        if (!mgg.j || (nfhVar = k) == null) {
+            return;
+        }
+        SharedPreferences sharedPreferences = nfhVar.b;
+        String num = Integer.toString(pbhVar.a);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        String i2 = w50.i("feature_usage_timestamp_reported_feature_", num);
+        if (!sharedPreferences.contains(i2)) {
+            i2 = w50.i("feature_usage_timestamp_detected_feature_", num);
+        }
+        edit.putLong(i2, System.currentTimeMillis()).apply();
+        nfhVar.f.add(pbhVar);
+        nfhVar.e.post(nfhVar.d);
+    }
+
+    public static pbh b(String str) {
+        switch (Integer.parseInt(str)) {
             case 0:
-                tfh tfhVar = (tfh) obj2;
-                y0g y0gVar = (y0g) obj;
-                HashMap hashMap = tfhVar.j;
-                y4h y4hVar = y4h.f;
-                if (!hashMap.containsKey(y4hVar)) {
-                    wt2 wt2Var = new wt2((byte) 2);
-                    ljf ljfVar = new ljf();
-                    if (!wt2Var.isEmpty()) {
-                        lf8.d();
-                        throw null;
-                    }
-                    ljfVar.c = wt2Var;
-                    hashMap.put(y4hVar, ljfVar);
-                }
-                ljf ljfVar2 = (ljf) hashMap.get(y4hVar);
-                Long valueOf = Long.valueOf(j);
-                wt2 wt2Var2 = ljfVar2.c;
-                Collection collection = (Collection) wt2Var2.get(y0gVar);
-                if (collection == null) {
-                    ArrayList arrayList = new ArrayList(3);
-                    if (!arrayList.add(valueOf)) {
-                        bt7.j("New Collection violated the Collection spec");
-                        return;
-                    } else {
-                        ljfVar2.d++;
-                        wt2Var2.put(y0gVar, arrayList);
-                    }
-                } else if (collection.add(valueOf)) {
-                    ljfVar2.d++;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (tfhVar.c(y4hVar, elapsedRealtime)) {
-                    tfhVar.i.put(y4hVar, Long.valueOf(elapsedRealtime));
-                    kuf.a(1, new mof(tfhVar, (byte) 5));
-                    return;
-                }
-                return;
+                return pbh.b;
+            case 1:
+                return pbh.c;
+            case 2:
+                return pbh.d;
+            case 3:
+                return pbh.e;
+            case 4:
+                return pbh.f;
+            case 5:
+                return pbh.h;
+            case 6:
+                return pbh.n;
+            case 7:
+                return pbh.r;
+            case 8:
+                return pbh.s;
+            case 9:
+                return pbh.w;
+            case 10:
+                return pbh.x;
+            case 11:
+                return pbh.y;
+            case 12:
+                return pbh.H;
+            case 13:
+                return pbh.I;
+            case 14:
+                return pbh.J;
+            case 15:
+                return pbh.K;
+            case 16:
+                return pbh.L;
+            case 17:
+                return pbh.M;
+            case 18:
+                return pbh.N;
+            case 19:
+                return pbh.O;
+            case 20:
+                return pbh.P;
+            case 21:
+                return pbh.Q;
+            case 22:
+                return pbh.R;
+            case 23:
+                return pbh.S;
+            case 24:
+                return pbh.T;
+            case 25:
+                return pbh.U;
+            case 26:
+                return pbh.V;
+            case 27:
+                return pbh.W;
+            case 28:
+                return pbh.X;
+            case 29:
+                return pbh.Y;
+            case q28.S /* 30 */:
+                return pbh.Z;
+            case 31:
+                return pbh.a0;
+            case 32:
+                return pbh.b0;
+            case 33:
+                return pbh.c0;
+            case 34:
+                return pbh.d0;
+            case 35:
+                return pbh.e0;
+            case 36:
+                return pbh.f0;
+            case 37:
+                return pbh.g0;
+            case 38:
+                return pbh.h0;
+            case 39:
+                return pbh.i0;
+            case 40:
+                return pbh.j0;
+            case 41:
+                return pbh.k0;
+            case 42:
+                return pbh.l0;
+            case 43:
+                return pbh.m0;
+            case 44:
+                return pbh.n0;
+            case 45:
+                return pbh.o0;
+            case 46:
+                return pbh.p0;
+            case 47:
+                return pbh.q0;
+            case 48:
+                return pbh.r0;
+            case 49:
+                return pbh.s0;
+            case 50:
+                return pbh.t0;
+            case q28.n0 /* 51 */:
+                return pbh.u0;
+            case q28.o0 /* 52 */:
+                return pbh.v0;
+            case q28.p0 /* 53 */:
+                return pbh.w0;
+            case q28.q0 /* 54 */:
+                return pbh.x0;
+            case q28.r0 /* 55 */:
+                return pbh.y0;
             default:
-                lqh lqhVar = (lqh) obj2;
-                jhh jhhVar = jhh.R1;
-                f4g f4gVar = (f4g) obj;
-                HashMap hashMap2 = lqhVar.j;
-                if (!hashMap2.containsKey(jhhVar)) {
-                    wt2 wt2Var3 = new wt2((byte) 1);
-                    oth othVar = new oth();
-                    if (!wt2Var3.isEmpty()) {
-                        lf8.d();
-                        throw null;
-                    }
-                    othVar.c = wt2Var3;
-                    hashMap2.put(jhhVar, othVar);
-                }
-                oth othVar2 = (oth) hashMap2.get(jhhVar);
-                Long valueOf2 = Long.valueOf(j);
-                wt2 wt2Var4 = othVar2.c;
-                Collection collection2 = (Collection) wt2Var4.get(f4gVar);
-                if (collection2 == null) {
-                    ArrayList arrayList2 = new ArrayList(3);
-                    if (!arrayList2.add(valueOf2)) {
-                        bt7.j("New Collection violated the Collection spec");
-                        return;
-                    }
-                    wt2Var4.put(f4gVar, arrayList2);
-                } else {
-                    collection2.add(valueOf2);
-                }
-                long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                if (lqhVar.d(jhhVar, elapsedRealtime2)) {
-                    lqhVar.i.put(jhhVar, Long.valueOf(elapsedRealtime2));
-                    kuf.a(1, new mof(lqhVar));
-                    return;
-                }
-                return;
+                return null;
         }
     }
 
-    public /* synthetic */ nfh(tfh tfhVar, y0g y0gVar, long j) {
-        this.c = tfhVar;
-        this.d = y0gVar;
-        this.b = j;
+    public final void c(HashSet hashSet) {
+        if (hashSet.isEmpty()) {
+            return;
+        }
+        SharedPreferences.Editor edit = this.b.edit();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            edit.remove((String) it.next());
+        }
+        edit.apply();
     }
 }

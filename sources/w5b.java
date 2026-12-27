@@ -1,45 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class w5b {
-    public static final w5b c = new w5b(-1, -1);
-    public final int a;
-    public final int b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 
-    static {
-        new w5b(0, 0);
-        String str = ghe.a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public class w5b extends wh6 {
+    public final c93 r;
+    public int s;
+    public float t;
+
+    public w5b(Context context) {
+        super(context);
+        this.r = c93.f;
+        this.t = 1.0f;
     }
 
-    public w5b(int i, int i2) {
-        i4h.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // wh6, mo9
+    public final void g(View view, lo9 lo9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            lo9Var.b(-j, -k, m, this.r);
         }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof w5b) {
-            w5b w5bVar = (w5b) obj;
-            if (this.a == w5bVar.a && this.b == w5bVar.b) {
-                return true;
-            }
-        }
-        return false;
+        an.i3(new i07((Object) this, (byte) 28), Math.max(0, m));
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
+    @Override // wh6
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
     }
 
-    public final String toString() {
-        return this.a + "x" + this.b;
+    @Override // wh6
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override // wh6
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), q28.f2) * this.t);
+    }
+
+    @Override // wh6
+    public final void q(lo9 lo9Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            lo9Var.d = this.a;
+            h();
+            return;
+        }
+        mo9.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        lo9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

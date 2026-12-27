@@ -1,80 +1,19 @@
 // default package
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class p5h {
-    public static void a(int i, int i2, Intent intent, Executor executor, a73 a73Var, CancellationSignal cancellationSignal) {
-        u45 u45Var;
-        String string;
-        Bundle bundle;
-        boolean z = j73.c;
-        if (i != z) {
-            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
-            return;
+public final class p5h implements f68 {
+    public static final p5h a = new p5h();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i3 = j73.d;
-        if (i2 != -1) {
-            r45 q45Var = new q45(uog.a(i2), (byte) 2);
-            if (i2 == 0) {
-                q45Var = new o45("activity is cancelled by the user.");
-            }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (w73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new s73(a73Var, q45Var, (byte) 2));
-            return;
-        }
-        if (intent == null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (w73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new c63(a73Var, (byte) 10));
-            return;
-        }
-        int i4 = Build.VERSION.SDK_INT;
-        r45 r45Var = null;
-        if (i4 >= 34) {
-            u45Var = u4.e(intent);
-        } else {
-            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
-            u45Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new u45(oog.a(string, bundle));
-        }
-        if (u45Var != null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (w73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new wg9(a73Var, u45Var, (byte) 27));
-            return;
-        }
-        if (i4 >= 34) {
-            r45Var = u4.d(intent);
-        } else {
-            int i5 = r45.a;
-            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
-            if (bundleExtra2 != null) {
-                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
-                if (string2 == null) {
-                    po6.j("Bundle was missing exception type.");
-                    return;
-                }
-                r45Var = zlg.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
-            }
-        }
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (w73.a(cancellationSignal)) {
-            return;
-        }
-        executor.execute(new s73(a73Var, r45Var, (byte) 1));
+        throw null;
     }
 }

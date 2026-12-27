@@ -1,139 +1,50 @@
 // default package
 
-import android.view.View;
+import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ba2 implements k84 {
-    public final /* synthetic */ qhe a;
-    public final /* synthetic */ z61 b;
+public final class ba2 implements o62 {
+    public final /* synthetic */ ege a;
+    public final /* synthetic */ y61 b;
+    public final /* synthetic */ e c;
 
-    public ba2(qhe qheVar, z61 z61Var) {
-        this.a = qheVar;
-        this.b = z61Var;
+    public ba2(y61 y61Var, ege egeVar, e eVar) {
+        this.a = egeVar;
+        this.b = y61Var;
+        this.c = eVar;
     }
 
-    @Override // k84
-    public final boolean A() {
-        return false;
+    @Override // o62
+    public final void D() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 
-    @Override // k84
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // k84
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // k84
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // k84
-    public final int f() {
-        return 0;
-    }
-
-    @Override // k84
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // k84
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // k84
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // k84
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // k84
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new fy8(null, document));
+    @Override // o62
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new yw8((String) arrayList.get(0)));
+        }
         this.b.V(true);
     }
 
-    @Override // k84
-    public final void x(View view, TLRPC.Document document, String str, Object obj, rh7 rh7Var, boolean z, int i) {
-        this.a.a(new fy8(obj, document));
+    @Override // o62
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new zw8((woa) arrayList.get(0)));
+        }
         this.b.V(true);
     }
 
-    @Override // k84
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // k84
-    public final void n() {
-    }
-
-    @Override // k84
-    public final void p() {
-    }
-
-    @Override // k84
-    public final void t() {
-    }
-
-    @Override // k84
-    public final void v() {
-    }
-
-    @Override // k84
-    public final void g(nae naeVar) {
-    }
-
-    @Override // k84
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // k84
-    public final void j(int i) {
-    }
-
-    @Override // k84
-    public final void m(String str) {
-    }
-
-    @Override // k84
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // k84
-    public final void r(int i) {
-    }
-
-    @Override // k84
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // k84
-    public final void y(long j) {
-    }
-
-    @Override // k84
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // k84
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // k84
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    @Override // o62
+    public final void Y() {
     }
 }

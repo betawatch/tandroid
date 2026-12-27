@@ -1,72 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fsh implements msh {
-    public final bph a;
-    public final wsh b;
+public final class fsh extends c4 {
+    public static final Parcelable.Creator<fsh> CREATOR = new kff((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    public fsh(wsh wshVar, hqh hqhVar, bph bphVar) {
-        this.b = wshVar;
-        this.a = bphVar;
+    public fsh(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // msh
-    public final void a(Object obj) {
-        this.b.getClass();
-        vsh vshVar = ((oqh) obj).zzc;
-        if (vshVar.d) {
-            vshVar.d = false;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // msh
-    public final void b(Object obj, fqh fqhVar) {
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override // msh
-    public final boolean c(oqh oqhVar, oqh oqhVar2) {
-        this.b.getClass();
-        return oqhVar.zzc.equals(oqhVar2.zzc);
-    }
-
-    @Override // msh
-    public final void d(Object obj, Object obj2) {
-        nsh.o(this.b, obj, obj2);
-    }
-
-    @Override // msh
-    public final int e(oqh oqhVar) {
-        this.b.getClass();
-        vsh vshVar = oqhVar.zzc;
-        int i = vshVar.c;
-        if (i != -1) {
-            return i;
+        if (!(obj instanceof fsh)) {
+            return false;
         }
-        vshVar.c = 0;
-        return 0;
+        fsh fshVar = (fsh) obj;
+        return this.a == fshVar.a && this.b == fshVar.b && this.c == fshVar.c;
     }
 
-    @Override // msh
-    public final int f(oqh oqhVar) {
-        this.b.getClass();
-        oqhVar.zzc.getClass();
-        return 506991;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
     }
 
-    @Override // msh
-    public final boolean g(Object obj) {
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override // msh
-    public final oqh zzc() {
-        bph bphVar = this.a;
-        return bphVar instanceof oqh ? (oqh) ((oqh) bphVar).h(4, null) : ((nqh) ((oqh) bphVar).h(5, null)).b();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        s4h.s(parcel, r);
     }
 }

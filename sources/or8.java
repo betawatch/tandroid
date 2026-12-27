@@ -1,36 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class or8 implements wa5, fo0 {
-    public final to0 a;
-    public final /* synthetic */ PhotoViewer b;
+public final class or8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public or8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new to0(photoViewer.f0, photoViewer.i0, 0, false);
+    public /* synthetic */ or8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
-    @Override // fo0
-    public final eo0 b() {
-        eo0 eo0Var = new eo0(this, this, this);
-        this.b.d0.add(eo0Var);
-        return eo0Var;
-    }
-
-    @Override // wa5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
-    }
-
-    @Override // fo0
-    public final void c(eo0 eo0Var) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                photoViewer.E3 = false;
+                photoViewer.l4.run();
+                an.i3(new qk8(this, view, (byte) 9), 100L);
+                break;
+            default:
+                photoViewer.E3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                ts8 ts8Var = photoViewer.I2;
+                if (ts8Var != null) {
+                    ts8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.G2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    break;
+                }
+                break;
+        }
     }
 }

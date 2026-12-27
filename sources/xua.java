@@ -1,33 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xua implements qhe {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xua implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pw0 b;
-    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ bwa b;
 
-    public /* synthetic */ xua(pw0 pw0Var, TLRPC.Document document, byte b) {
+    public /* synthetic */ xua(bwa bwaVar, byte b) {
         this.a = b;
-        this.b = pw0Var;
-        this.c = document;
+        this.b = bwaVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.Document document = this.c;
-        pw0 pw0Var = this.b;
-        String str = (String) obj;
+        bwa bwaVar = this.b;
         switch (b) {
             case 0:
-                pw0Var.a(str, document);
+                bwaVar.u2 = true;
+                hz4 hz4Var = bwaVar.s2;
+                hz4Var.r.setText("");
+                an.J3(hz4Var.r);
                 break;
             default:
-                pw0Var.a(str, document);
-                break;
+                i07 i07Var = new i07((byte) 22);
+                if (!bwaVar.d) {
+                    i07Var.run();
+                    break;
+                } else {
+                    hz4 hz4Var2 = bwaVar.s2;
+                    if (hz4Var2 != null) {
+                        an.x1(hz4Var2.r);
+                    }
+                    an.i3(i07Var, 300L);
+                    break;
+                }
         }
     }
 }

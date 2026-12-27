@@ -1,136 +1,41 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fke {
-    public static final short h;
-    public final boolean a;
-    public final ExecutorService b;
-    public final Future c;
-    public final dke d;
-    public final Object e = new Object();
-    public final ArrayDeque f = new ArrayDeque();
-    public boolean g;
+public final /* synthetic */ class fke implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [int, short] */
-    static {
-        h = (int) (ghe.S() ? 5000L : 500L);
+    public /* synthetic */ fke(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public fke(ExecutorService executorService, boolean z, dke dkeVar) {
-        this.b = executorService;
-        this.c = executorService.submit(new bke());
-        this.a = z;
-        this.d = dkeVar;
-    }
-
-    public final void a() {
-        synchronized (this.e) {
-            this.g = true;
-            this.f.clear();
-        }
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        boolean z = false;
-        this.b.submit(new jbe((Object) this, z, (Object) new eh1(this, countDownLatch, (byte) 6), (byte) 2));
-        countDownLatch.await();
-    }
-
-    public final void b(Exception exc) {
-        synchronized (this.e) {
-            if (this.g) {
-                return;
-            }
-            this.g = true;
-            this.d.c(ake.a(exc, -9223372036854775807L));
-        }
-    }
-
-    public final void c(eke ekeVar) {
-        if (d()) {
-            try {
-                ekeVar.run();
-                return;
-            } catch (Exception e) {
-                b(e);
-                return;
-            }
-        }
-        try {
-            this.b.submit(new mge(this, ekeVar, (byte) 12)).get(h, TimeUnit.MILLISECONDS);
-        } catch (RuntimeException | ExecutionException | TimeoutException e2) {
-            b(e2);
-        }
-    }
-
-    public final boolean d() {
-        try {
-            return Thread.currentThread() == ((Thread) this.c.get((long) h, TimeUnit.MILLISECONDS));
-        } catch (InterruptedException e) {
-            throw e;
-        } catch (Exception e2) {
-            b(e2);
-            return false;
-        }
-    }
-
-    public final void e(eke ekeVar) {
-        i4h.q(!d());
-        synchronized (this.e) {
-            this.g = true;
-            this.f.clear();
-        }
-        this.b.submit(new jbe((Object) this, false, (Object) ekeVar, (byte) 2));
-        if (this.a) {
-            this.b.shutdown();
-            if (this.b.awaitTermination(h, TimeUnit.MILLISECONDS)) {
-                return;
-            }
-            this.d.c(new ake("Release timed out. OpenGL resources may not be cleaned up properly."));
-        }
-    }
-
-    public final void f(eke ekeVar, boolean z) {
-        synchronized (this.e) {
-            if (this.g && z) {
-                return;
-            }
-            try {
-                this.b.submit(new jbe((Object) this, z, (Object) ekeVar, (byte) 2));
-                e = null;
-            } catch (RejectedExecutionException e) {
-                e = e;
-            }
-            if (e != null) {
-                b(e);
-            }
-        }
-    }
-
-    public final void g(eke ekeVar) {
-        synchronized (this.e) {
-            if (this.g) {
-                return;
-            }
-            this.f.add(ekeVar);
-            f(new cke(), true);
-        }
-    }
-
-    public final void h() {
-        try {
-            i4h.q(d());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            b(e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$new$13();
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$start$1();
+                break;
+            case 2:
+                videoPlayerHolderBase.lambda$new$14();
+                break;
+            case 3:
+                videoPlayerHolderBase.lambda$play$6();
+                break;
+            case 4:
+                videoPlayerHolderBase.lambda$pause$4();
+                break;
+            default:
+                videoPlayerHolderBase.lambda$loopBack$9();
+                break;
         }
     }
 }

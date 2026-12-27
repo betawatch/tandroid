@@ -1,52 +1,36 @@
 // default package
 
-import android.media.LoudnessCodecController;
-import android.media.MediaCodec;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lv6 {
-    public final HashSet a = new HashSet();
-    public LoudnessCodecController b;
+public final class lv6 extends c4 {
+    public static final Parcelable.Creator<lv6> CREATOR = new wrg((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
+    public int f;
 
-    public final void a(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
-            i4h.q(this.a.add(mediaCodec));
-        }
-    }
-
-    public final void b() {
-        this.a.clear();
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-        }
-    }
-
-    public final void c(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController;
-        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
-            return;
-        }
-        loudnessCodecController.removeMediaCodec(mediaCodec);
-    }
-
-    public final void d(int i) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-            this.b = null;
-        }
-        LoudnessCodecController create = LoudnessCodecController.create(i, cv3.a, new kv6());
-        this.b = create;
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            if (!create.addMediaCodec((MediaCodec) it.next())) {
-                it.remove();
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        int i2 = this.a;
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        s4h.l(parcel, 3, this.b);
+        double d = this.c;
+        s4h.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        s4h.l(parcel, 5, this.d);
+        long j = this.e;
+        s4h.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        s4h.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        s4h.s(parcel, r);
     }
 }

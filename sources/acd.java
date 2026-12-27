@@ -6,41 +6,31 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class acd extends TLMethod {
-    public int flags;
-    public int msg_id;
+    private int flags;
+    public String link;
     public TLRPC.InputPeer peer;
-    public boolean reject;
-    public String reject_comment;
-    public int schedule_date;
+    public boolean revoked;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        return tmc.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.toggleSuggestedPostApproval";
+        return "payments.editConnectedStarRefBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2130229924);
-        int flag = TLObject.setFlag(this.flags, 2, this.reject);
+        outputSerializedData.writeInt32(-453204829);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.reject_comment != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.schedule_date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.reject_comment);
-        }
+        outputSerializedData.writeString(this.link);
     }
 }

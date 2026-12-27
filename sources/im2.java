@@ -1,44 +1,50 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.animation.Animator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class im2 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class im2 implements Animator.AnimatorListener {
+    public final /* synthetic */ jm2 a;
+    public final /* synthetic */ lm2 b;
 
-    public /* synthetic */ im2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public im2(lm2 lm2Var, jm2 jm2Var) {
+        this.b = lm2Var;
+        this.a = jm2Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mm2 mm2Var = (mm2) obj2;
-                km2 km2Var = (km2) obj;
-                mm2.b(floatValue, km2Var);
-                mm2Var.a(floatValue, km2Var, false);
-                mm2Var.invalidateSelf();
-                break;
-            case 1:
-                enb enbVar = (enb) obj2;
-                enbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                enbVar.invalidate();
-                ((tca) obj).invalidate();
-                break;
-            default:
-                ((fpe) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        lm2 lm2Var = this.b;
+        jm2 jm2Var = this.a;
+        lm2Var.a(1.0f, jm2Var, true);
+        jm2Var.k = jm2Var.e;
+        jm2Var.l = jm2Var.f;
+        jm2Var.m = jm2Var.g;
+        jm2Var.a((jm2Var.j + 1) % jm2Var.i.length);
+        if (!lm2Var.f) {
+            lm2Var.e += 1.0f;
+            return;
         }
+        lm2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (jm2Var.n) {
+            jm2Var.n = false;
+        }
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

@@ -1,122 +1,66 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class g8h extends c4 {
-    public static final Parcelable.Creator<g8h> CREATOR = new vbh((byte) 0);
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final byte n;
-    public final byte r;
-    public final byte s;
-    public final byte w;
-    public final String x;
-
-    public g8h(int i, String str, String str2, String str3, String str4, String str5, String str6, byte b, byte b2, byte b3, byte b4, String str7) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.h = str6;
-        this.n = b;
-        this.r = b2;
-        this.s = b3;
-        this.w = b4;
-        this.x = str7;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class g8h {
+    public static Bitmap a(hoh hohVar, int i, int i2) {
+        int ceil = (int) Math.ceil(an.p * 1.9f);
+        int b = b(hohVar) << 1;
+        float max = Math.max(1.0f, an.p * 2.5f);
+        float f = 1.9f * an.p;
+        float f2 = i;
+        int ceil2 = (int) Math.ceil(f2 / max);
+        int i3 = ceil2 + 1;
+        float[] fArr = new float[i3];
+        int i4 = 0;
+        while (i4 < i3) {
+            int i5 = ((i2 ^ 40503) * 668265263) + (374761393 * i4);
+            int i6 = (i5 ^ (i5 >>> 13)) * 1274126177;
+            int i7 = i4;
+            fArr[i7] = (float) (((((i6 ^ (i6 >>> 16)) >>> 8) / 1.6777216E7d) - 0.5d) * 2.0d * f);
+            i4 = i7 + 1;
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(i, b, Bitmap.Config.ALPHA_8);
+        Canvas canvas = new Canvas(createBitmap);
+        float f3 = ceil;
+        float f4 = b - ceil;
+        float max2 = Math.max(1.0f, 2.5f * an.p);
+        Path path = new Path();
+        for (int i8 = 0; i8 < i3; i8++) {
+            float min = Math.min(i8 * max2, f2);
+            float f5 = fArr[i8] + f3;
+            if (i8 == 0) {
+                path.moveTo(min, f5);
+            } else {
+                path.lineTo(min, f5);
+            }
+        }
+        while (ceil2 >= 0) {
+            path.lineTo(Math.min(ceil2 * max2, f2), fArr[ceil2] + f4);
+            ceil2--;
+        }
+        path.close();
+        Paint paint = new Paint(1);
+        paint.setColor(-16777216);
+        canvas.drawPath(path, paint);
+        return createBitmap;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || g8h.class != obj.getClass()) {
-            return false;
-        }
-        g8h g8hVar = (g8h) obj;
-        if (this.a != g8hVar.a || this.n != g8hVar.n || this.r != g8hVar.r || this.s != g8hVar.s || this.w != g8hVar.w || !this.b.equals(g8hVar.b)) {
-            return false;
-        }
-        String str = g8hVar.c;
-        String str2 = this.c;
-        if (str2 == null ? str != null : !str2.equals(str)) {
-            return false;
-        }
-        if (!this.d.equals(g8hVar.d) || !this.e.equals(g8hVar.e) || !this.f.equals(g8hVar.f)) {
-            return false;
-        }
-        String str3 = g8hVar.h;
-        String str4 = this.h;
-        if (str4 == null ? str3 != null : !str4.equals(str3)) {
-            return false;
-        }
-        String str5 = g8hVar.x;
-        String str6 = this.x;
-        return str6 != null ? str6.equals(str5) : str5 == null;
+    public static int b(hoh hohVar) {
+        hohVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * an.p)) + (((int) Math.ceil(1.9f * an.p)) << 1);
     }
 
-    public final int hashCode() {
-        int k = sw2.k((this.a + 31) * 31, 31, this.b);
-        String str = this.c;
-        int k2 = sw2.k(sw2.k(sw2.k((k + (str != null ? str.hashCode() : 0)) * 31, 31, this.d), 31, this.e), 31, this.f);
-        String str2 = this.h;
-        int hashCode = (((((((((k2 + (str2 != null ? str2.hashCode() : 0)) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
-        String str3 = this.x;
-        return hashCode + (str3 != null ? str3.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AncsNotificationParcelable{, id=");
-        sb.append(this.a);
-        sb.append(", appId='");
-        sb.append(this.b);
-        sb.append("', dateTime='");
-        sb.append(this.c);
-        sb.append("', eventId=");
-        sb.append((int) this.n);
-        sb.append(", eventFlags=");
-        sw2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
-        sb.append((int) this.w);
-        sb.append(", packageName='");
-        sb.append(this.x);
-        sb.append("'}");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        String str = this.b;
-        g6h.l(parcel, 3, str);
-        g6h.l(parcel, 4, this.c);
-        g6h.l(parcel, 5, this.d);
-        g6h.l(parcel, 6, this.e);
-        g6h.l(parcel, 7, this.f);
-        String str2 = this.h;
-        if (str2 != null) {
-            str = str2;
-        }
-        g6h.l(parcel, 8, str);
-        g6h.q(parcel, 9, 4);
-        parcel.writeInt(this.n);
-        g6h.q(parcel, 10, 4);
-        parcel.writeInt(this.r);
-        g6h.q(parcel, 11, 4);
-        parcel.writeInt(this.s);
-        g6h.q(parcel, 12, 4);
-        parcel.writeInt(this.w);
-        g6h.l(parcel, 13, this.x);
-        g6h.s(parcel, r);
+    public static void c(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

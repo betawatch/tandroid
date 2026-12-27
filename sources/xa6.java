@@ -1,31 +1,45 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa6 implements m8, mhe {
-    public final /* synthetic */ rb6 a;
+public final /* synthetic */ class xa6 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ d5b c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ xa6(rb6 rb6Var) {
-        this.a = rb6Var;
+    public /* synthetic */ xa6(d5b d5bVar, Object obj, int i, byte b) {
+        this.a = b;
+        this.c = d5bVar;
+        this.d = obj;
+        this.b = i;
     }
 
-    @Override // mhe
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        hb6 Y = this.a.Y(obj, document, true);
-        if (bool.booleanValue()) {
-            Y.setScale(1.5f);
-        }
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        rb6 rb6Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (rb6Var = this.a).w1) != null && o8Var.isShowing()) {
-            rb6Var.w1.d(true);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.d;
+        d5b d5bVar = this.c;
+        switch (b) {
+            case 0:
+                pb6 pb6Var = (pb6) d5bVar;
+                if (pb6Var.F1 == ((db6) obj)) {
+                    pb6Var.F1 = null;
+                }
+                pb6Var.l0(false);
+                pb6Var.z0(i);
+                break;
+            default:
+                sc8 sc8Var = (sc8) d5bVar;
+                sc8Var.U1 = null;
+                if (((boolean[]) obj)[0]) {
+                    sc8Var.s0(false);
+                }
+                sc8Var.L0(i);
+                break;
         }
     }
 }

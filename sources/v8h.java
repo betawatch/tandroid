@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class v8h implements t68 {
-    public static final v8h a = new v8h();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class v8h {
+    public static final Object a(gba gbaVar, gba gbaVar2, j15 j15Var) {
+        Object iu2Var;
+        Object C;
+        try {
+            oae.a(2, j15Var);
+            iu2Var = j15Var.invoke(gbaVar2, gbaVar);
+        } catch (Throwable th) {
+            iu2Var = new iu2(th, false);
         }
-        throw null;
+        k23 k23Var = k23.a;
+        if (iu2Var == k23Var || (C = gbaVar.C(iu2Var)) == blf.b) {
+            return k23Var;
+        }
+        if (C instanceof iu2) {
+            throw ((iu2) C).a;
+        }
+        return blf.a(C);
     }
 }

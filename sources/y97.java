@@ -1,23 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.media.session.MediaSession;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface y97 {
-    void a(int i, vra vraVar);
-
-    void b(int i);
-
-    void c(int i, int i2, int i3);
-
-    void d(int i, rf6 rf6Var);
-
-    void e();
-
-    void f(int i, vw8 vw8Var);
-
-    void h(int i, usa usaVar);
-
-    void i(int i, gx8 gx8Var, vw8 vw8Var, boolean z, boolean z2);
-
-    void j(int i, rsa rsaVar, boolean z, boolean z2, int i2);
+public final class y97 extends w97 {
+    @Override // s97
+    public final MediaSession a(Context context, String str) {
+        return sx1.e(context, str);
+    }
 }

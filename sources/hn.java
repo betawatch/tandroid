@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hn implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final /* synthetic */ class hn implements Runnable {
         switch (b) {
             case 0:
                 int i = lnVar.e;
-                at7 b0 = at7.b0(i);
+                ms7 b0 = ms7.b0(i);
                 SQLiteDatabase sQLiteDatabase = b0.b;
                 if (sQLiteDatabase != null) {
                     try {
@@ -61,7 +61,7 @@ public final /* synthetic */ class hn implements Runnable {
                                     hashSet.remove(Long.valueOf(TLdeserialize.id));
                                 }
                             } catch (Exception e) {
-                                mk4.g(e, true);
+                                lk4.g(e, true);
                             }
                             if (byteBufferValue != null) {
                                 byteBufferValue.reuse();
@@ -71,12 +71,12 @@ public final /* synthetic */ class hn implements Runnable {
                             lnVar.d(arrayList2);
                             if (!hashSet.isEmpty()) {
                                 ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                                u5d u5dVar = new u5d();
-                                u5dVar.document_id = arrayList3;
-                                ConnectionsManager.getInstance(i).sendRequest(u5dVar, new jn(lnVar, arrayList3, objArr2 == true ? 1 : 0));
+                                m4d m4dVar = new m4d();
+                                m4dVar.document_id = arrayList3;
+                                ConnectionsManager.getInstance(i).sendRequest(m4dVar, new jn(lnVar, arrayList3, objArr2 == true ? 1 : 0));
                             }
                         } else {
-                            e38.f(i).d(new in(lnVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                            q28.f(i).d(new in(lnVar, arrayList2, hashSet, objArr == true ? 1 : 0));
                         }
                         queryFinalized.dispose();
                         break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class hn implements Runnable {
                 break;
             default:
                 try {
-                    SQLitePreparedStatement executeFast = at7.b0(lnVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = ms7.b0(lnVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         if (arrayList.get(i2) instanceof TLRPC.Document) {
                             TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
@@ -120,7 +120,7 @@ public final /* synthetic */ class hn implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (SQLiteException e5) {
-                    mk4.g(e5, true);
+                    lk4.g(e5, true);
                 }
         }
     }

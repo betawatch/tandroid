@@ -1,23 +1,30 @@
 // default package
 
-import java.util.UUID;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface zx3 {
-    UUID a();
+public final /* synthetic */ class zx3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ by3 b;
+    public final /* synthetic */ cy3 c;
 
-    boolean b();
+    public /* synthetic */ zx3(by3 by3Var, cy3 cy3Var, byte b) {
+        this.a = b;
+        this.b = by3Var;
+        this.c = cy3Var;
+    }
 
-    void c(cy3 cy3Var);
-
-    void d(cy3 cy3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    yx3 g();
-
-    p05 h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cy3 cy3Var = this.c;
+        by3 by3Var = this.b;
+        switch (b) {
+            case 0:
+                cy3Var.J(by3Var.a, by3Var.b);
+                break;
+            default:
+                cy3Var.z(by3Var.a, by3Var.b);
+                break;
+        }
+    }
 }

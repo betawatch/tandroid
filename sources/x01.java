@@ -30,7 +30,7 @@ import java.util.Iterator;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class x01 extends View {
     public float H;
@@ -66,11 +66,11 @@ public final class x01 extends View {
     public final RectF h0;
     public final RectF i0;
     private final Path j0;
-    public eod k0;
+    public vmd k0;
     public boolean l0;
-    public e4a m0;
+    public f3a m0;
     public final int n;
-    public t63 n0;
+    public s63 n0;
     public final int r;
     public int s;
     public final t01 w;
@@ -79,7 +79,7 @@ public final class x01 extends View {
 
     public x01(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.f = new go(this, 0L, 350L, d93.h);
+        this.f = new go(this, 0L, 350L, c93.h);
         this.U = new RectF();
         this.V = new ArrayList();
         this.e0 = new int[2];
@@ -95,9 +95,9 @@ public final class x01 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         t01 t01Var = new t01(this, this);
         this.w = t01Var;
-        sne.l(this, t01Var);
+        dme.l(this, t01Var);
         setImportantForAccessibility(2);
-        kne.i(this, new tg0(this, (byte) 18));
+        vle.i(this, new tg0(this, (byte) 18));
     }
 
     public static void g(ViewGroup viewGroup, float f, final x0 x0Var) {
@@ -177,7 +177,7 @@ public final class x01 extends View {
         this.d0 = ofFloat;
         ofFloat.addUpdateListener(new q01(this, (byte) 0));
         this.d0.addListener(new k01(this, (byte) 1));
-        this.d0.setInterpolator(d93.h);
+        this.d0.setInterpolator(c93.h);
         this.d0.setDuration(320L);
         this.d0.start();
     }
@@ -256,7 +256,7 @@ public final class x01 extends View {
         RectF rectF;
         ArrayList arrayList;
         float f;
-        e4a h0;
+        f3a h0;
         int i;
         float f2;
         int i2;
@@ -291,7 +291,7 @@ public final class x01 extends View {
                 this.j0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.j0);
-                float d2 = de9.d(1.0f, this.e, an.M(50.0f), rectF3.top);
+                float d2 = dd9.d(1.0f, this.e, an.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, d2, rectF3.right, an.M(50.0f) + d2);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -335,7 +335,7 @@ public final class x01 extends View {
             canvas2.drawRect(0.0f, 0.0f, width, height, this.S);
         }
         Canvas canvas3 = canvas;
-        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, e38.d4, 31);
+        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, q28.d4, 31);
         float M = an.M(55.0f) + an.M(40.0f) + an.m;
         float M2 = an.M(68.0f);
         int min = (int) Math.min(an.M(340.0f), 0.95f * width);
@@ -458,7 +458,7 @@ public final class x01 extends View {
         int i9 = i4;
         canvas3.save();
         if (this.n0 == null) {
-            this.n0 = new t63((byte) 13);
+            this.n0 = new s63((byte) 13);
         }
         RectF rectF6 = an.P;
         rectF6.set(0.0f, 0.0f, width, f22);
@@ -466,16 +466,16 @@ public final class x01 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.k0 == null) {
-            this.k0 = new eod(qo6.M0(2131753054, null), 14.0f, an.o());
+            this.k0 = new vmd(oo6.M0(2131753054, null), 14.0f, an.o());
         }
-        if (this.m0 == null || this.l0 != ord.I.o()) {
-            boolean o = ord.I.o();
+        if (this.m0 == null || this.l0 != fqd.I.o()) {
+            boolean o = fqd.I.o();
             this.l0 = o;
             if (o) {
-                h0 = ord.h0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                h0 = fqd.h0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.m0 = h0;
             } else {
-                h0 = ord.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                h0 = fqd.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.m0 = h0;
             }
             h0.setCallback(this);
@@ -548,15 +548,15 @@ public final class x01 extends View {
             }
             w01Var = null;
             this.x = w01Var;
-            e4a e4aVar = this.m0;
-            boolean z3 = e4aVar != null && e4aVar.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+            f3a f3aVar = this.m0;
+            boolean z3 = f3aVar != null && f3aVar.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
             this.O = z3;
             if (z3) {
                 this.x = null;
             }
-            e4a e4aVar2 = this.m0;
-            if (e4aVar2 != null) {
-                e4aVar2.setHotspot(motionEvent.getX(), motionEvent.getY());
+            f3a f3aVar2 = this.m0;
+            if (f3aVar2 != null) {
+                f3aVar2.setHotspot(motionEvent.getX(), motionEvent.getY());
                 this.m0.setState(this.O ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
             }
             this.K = false;
@@ -571,10 +571,10 @@ public final class x01 extends View {
                 boolean contains = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - an.M(24.0f)));
                 this.y = contains;
                 if (contains) {
-                    e4a e4aVar3 = this.x.d.l;
+                    f3a f3aVar3 = this.x.d.l;
                     float x2 = motionEvent.getX();
                     RectF rectF = this.g0;
-                    e4aVar3.setHotspot((int) (x2 - rectF.left), (int) (motionEvent.getY() - rectF.centerY()));
+                    f3aVar3.setHotspot((int) (x2 - rectF.left), (int) (motionEvent.getY() - rectF.centerY()));
                 }
                 this.x.k.c(!this.y);
                 this.x.d.l.setState(this.y ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
@@ -595,10 +595,10 @@ public final class x01 extends View {
             w01 w01Var3 = this.x;
             if (w01Var3 != null) {
                 if (w01Var3.k.i) {
-                    if (!this.L && !this.K && w0h.a(this.I, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > an.e) {
+                    if (!this.L && !this.K && izg.a(this.I, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > an.e) {
                         this.L = true;
                     }
-                    if (!this.K && !this.L && w0h.a(motionEvent.getX(), this.H, motionEvent.getX(), motionEvent.getY()) > an.e) {
+                    if (!this.K && !this.L && izg.a(motionEvent.getX(), this.H, motionEvent.getX(), motionEvent.getY()) > an.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -617,10 +617,10 @@ public final class x01 extends View {
                         }
                     }
                 } else {
-                    if (!this.y && !this.L && !this.K && w0h.a(this.I, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > an.e) {
+                    if (!this.y && !this.L && !this.K && izg.a(this.I, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > an.e) {
                         this.L = true;
                     }
-                    if (!this.y && !this.K && !this.L && w0h.a(motionEvent.getX(), this.H, motionEvent.getX(), motionEvent.getY()) > an.e) {
+                    if (!this.y && !this.K && !this.L && izg.a(motionEvent.getX(), this.H, motionEvent.getX(), motionEvent.getY()) > an.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -654,9 +654,9 @@ public final class x01 extends View {
                 }
                 invalidate();
             }
-            e4a e4aVar4 = this.m0;
-            if (e4aVar4 != null && this.O) {
-                boolean z4 = this.x == null && e4aVar4.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+            f3a f3aVar4 = this.m0;
+            if (f3aVar4 != null && this.O) {
+                boolean z4 = this.x == null && f3aVar4.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
                 this.O = z4;
                 if (!z4) {
                     this.m0.setState(new int[0]);
@@ -683,11 +683,11 @@ public final class x01 extends View {
                 this.M = null;
             }
             this.O = false;
-            e4a e4aVar5 = this.m0;
-            if (e4aVar5 == null) {
+            f3a f3aVar5 = this.m0;
+            if (f3aVar5 == null) {
                 return true;
             }
-            e4aVar5.setState(new int[0]);
+            f3aVar5.setState(new int[0]);
             return true;
         }
         w01 w01Var6 = this.x;
@@ -731,14 +731,14 @@ public final class x01 extends View {
                             p01 p01Var = this.a;
                             o01 o01Var = w01Var8.c;
                             final byte b2 = z ? (byte) 1 : (byte) 0;
-                            p01Var.g(o01Var, new qhe(this) { // from class: r01
+                            p01Var.g(o01Var, new ege(this) { // from class: r01
                                 public final /* synthetic */ x01 b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // qhe
+                                @Override // ege
                                 public final void a(Object obj) {
                                     byte b3 = b2;
                                     w01 w01Var9 = w01Var8;
@@ -795,14 +795,14 @@ public final class x01 extends View {
                 }
             } else {
                 final w01 w01Var9 = this.x;
-                this.a.g(w01Var9.c, new qhe(this) { // from class: r01
+                this.a.g(w01Var9.c, new ege(this) { // from class: r01
                     public final /* synthetic */ x01 b;
 
                     {
                         this.b = this;
                     }
 
-                    @Override // qhe
+                    @Override // ege
                     public final void a(Object obj) {
                         byte b3 = b;
                         w01 w01Var92 = w01Var9;
@@ -858,7 +858,7 @@ public final class x01 extends View {
                 r8 = obj;
             } else {
                 r8 = obj;
-                if (w0h.a(this.I, this.H, motionEvent.getX(), motionEvent.getY()) <= an.e) {
+                if (izg.a(this.I, this.H, motionEvent.getX(), motionEvent.getY()) <= an.e) {
                     r8 = obj;
                     if (!this.K) {
                         r8 = obj;
@@ -881,11 +881,11 @@ public final class x01 extends View {
             this.M = r8;
         }
         this.O = false;
-        e4a e4aVar6 = this.m0;
-        if (e4aVar6 == null) {
+        f3a f3aVar6 = this.m0;
+        if (f3aVar6 == null) {
             return z;
         }
-        e4aVar6.setState(new int[0]);
+        f3aVar6.setState(new int[0]);
         return z;
     }
 
@@ -947,7 +947,7 @@ public final class x01 extends View {
         this.R = bitmapShader;
         paint.setShader(bitmapShader);
         ColorMatrix colorMatrix = new ColorMatrix();
-        an.i(colorMatrix, ord.I.o() ? 0.08f : 0.25f);
+        an.i(colorMatrix, fqd.I.o() ? 0.08f : 0.25f);
         this.S.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         this.T = new Matrix();
         ArrayList arrayList = this.V;
@@ -1008,7 +1008,7 @@ public final class x01 extends View {
         this.a0 = ofFloat;
         ofFloat.addUpdateListener(new q01(this, (byte) 1));
         this.a0.setDuration(250L);
-        this.a0.setInterpolator(d93.h);
+        this.a0.setInterpolator(c93.h);
         this.a0.start();
     }
 

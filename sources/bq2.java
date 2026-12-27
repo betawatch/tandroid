@@ -1,195 +1,96 @@
 // default package
 
-import java.util.AbstractCollection;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Set;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class bq2 extends hq2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, w05 w05Var) {
-        iterable.getClass();
-        sb.append(charSequence2);
-        int i = 0;
-        for (Object obj : iterable) {
-            i++;
-            if (i > 1) {
-                sb.append(charSequence);
-            }
-            xwb.a(sb, obj, w05Var);
-        }
-        sb.append(charSequence3);
+public abstract class bq2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, w05 w05Var, int i) {
-        if ((i & 1) != 0) {
-            str = ", ";
+    public static List b(Object... objArr) {
+        if (objArr.length <= 0) {
+            return r94.a;
         }
-        String str4 = str;
-        String str5 = (i & 2) != 0 ? "" : str2;
-        String str6 = (i & 4) != 0 ? "" : str3;
-        if ((i & 32) != 0) {
-            w05Var = null;
-        }
-        iterable.getClass();
-        StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", w05Var);
-        return sb.toString();
+        List asList = Arrays.asList(objArr);
+        asList.getClass();
+        return asList;
     }
 
-    public static List g(Iterable iterable, int i) {
-        Object next;
-        iterable.getClass();
-        if (i < 0) {
-            oga.p(kl4.p(i, "Requested element count ", " is less than zero."));
-            return null;
-        }
-        s94 s94Var = s94.a;
-        if (i == 0) {
-            return s94Var;
-        }
-        if (iterable instanceof Collection) {
-            if (i >= ((Collection) iterable).size()) {
-                return k(iterable);
-            }
-            if (i == 1) {
-                if (iterable instanceof List) {
-                    List list = (List) iterable;
-                    if (list.isEmpty()) {
-                        throw new NoSuchElementException("List is empty.");
-                    }
-                    next = list.get(0);
-                } else {
-                    Iterator it = iterable.iterator();
-                    if (!it.hasNext()) {
-                        throw new NoSuchElementException("Collection is empty.");
-                    }
-                    next = it.next();
-                }
-                return cq2.a(next);
-            }
-        }
-        ArrayList arrayList = new ArrayList(i);
-        Iterator it2 = iterable.iterator();
-        int i2 = 0;
-        while (it2.hasNext()) {
-            arrayList.add(it2.next());
-            i2++;
-            if (i2 == i) {
-                break;
-            }
-        }
-        int size = arrayList.size();
-        return size != 0 ? size != 1 ? arrayList : cq2.a(arrayList.get(0)) : s94Var;
-    }
-
-    public static byte[] h(ArrayList arrayList) {
-        byte[] bArr = new byte[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            bArr[i] = ((Number) obj).byteValue();
-            i++;
-        }
-        return bArr;
-    }
-
-    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
-        iterable.getClass();
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            abstractCollection.add(it.next());
-        }
-    }
-
-    public static int[] j(ArrayList arrayList) {
-        int[] iArr = new int[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            iArr[i] = ((Number) obj).intValue();
-            i++;
-        }
-        return iArr;
-    }
-
-    public static List k(Iterable iterable) {
-        ArrayList arrayList;
-        iterable.getClass();
-        boolean z = iterable instanceof Collection;
-        s94 s94Var = s94.a;
-        if (!z) {
-            if (z) {
-                arrayList = new ArrayList((Collection) iterable);
-            } else {
-                arrayList = new ArrayList();
-                i(iterable, arrayList);
-            }
-            int size = arrayList.size();
-            return size != 0 ? size != 1 ? arrayList : cq2.a(arrayList.get(0)) : s94Var;
-        }
-        Collection collection = (Collection) iterable;
-        int size2 = collection.size();
-        if (size2 == 0) {
-            return s94Var;
-        }
-        if (size2 != 1) {
-            return new ArrayList(collection);
-        }
-        return cq2.a(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-    }
-
-    public static long[] l(Collection collection) {
-        collection.getClass();
-        long[] jArr = new long[collection.size()];
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            jArr[i] = ((Number) it.next()).longValue();
-            i++;
-        }
-        return jArr;
-    }
-
-    public static Set m(Iterable iterable) {
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(ny6.b(collection.size()));
-                    i(iterable, linkedHashSet);
-                    return linkedHashSet;
-                }
-                Set singleton = Collections.singleton(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-                singleton.getClass();
-                return singleton;
-            }
+    public static v7g c() {
+        String str;
+        ClassLoader classLoader = bq2.class.getClassLoader();
+        if (v7g.class.equals(v7g.class)) {
+            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
         } else {
-            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-            i(iterable, linkedHashSet2);
-            int size2 = linkedHashSet2.size();
-            if (size2 != 0) {
-                if (size2 != 1) {
-                    return linkedHashSet2;
+            if (!v7g.class.getPackage().equals(bq2.class.getPackage())) {
+                no6.j(v7g.class.getName());
+                return null;
+            }
+            str = v7g.class.getPackage().getName() + ".BlazeGenerated" + v7g.class.getSimpleName() + "Loader";
+        }
+        try {
+            try {
+                try {
+                    rw2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
                 }
-                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
-                singleton2.getClass();
-                return singleton2;
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new bq2[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Logger.getLogger(k6g.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(v7g.class.getSimpleName()), (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (v7g) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (v7g) v7g.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    pfa.r(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    pfa.r(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    pfa.r(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
             }
         }
-        return v94.a;
     }
 }

@@ -2,52 +2,119 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.graphics.Matrix;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w61 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final go c;
-    public final /* synthetic */ a71 d;
+public final class w61 extends ImageView {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w61(a71 a71Var, Context context) {
+    public w61(a14 a14Var, Context context) {
         super(context);
-        this.d = a71Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new go(220L, this, d93.h);
+        this.a = (byte) 1;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        a71 a71Var = this.d;
-        float f = this.c.f(false, a71Var.n.getWidth()) / 2.0f;
-        int scaleX = (int) (width - (a71Var.n.getScaleX() * f));
-        int scaleY = (int) (((1.0f - a71Var.n.getScaleY()) * a71Var.n.getHeight()) + a71Var.n.getY());
-        int scaleX2 = (int) ((a71Var.n.getScaleX() * f) + width);
-        int y = (int) (a71Var.n.getY() + a71Var.n.getHeight());
-        Rect rect = this.b;
-        rect.set(scaleX, scaleY, scaleX2, y);
-        a71Var.r.setBounds(rect);
-        a71Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a71 a71Var = this.d;
-        a71Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, an.M(36.0f) + a71Var.n.getMeasuredHeight()), TLObject.FLAG_30));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean hasOverlappingRendering() {
+        switch (this.a) {
+            case 3:
+                return isEnabled();
+            default:
+                return super.hasOverlappingRendering();
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 4:
+                super.onDraw(canvas);
+                invalidate();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 6:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+            case 5:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w61(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

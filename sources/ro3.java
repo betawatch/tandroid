@@ -1,195 +1,99 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ro3 extends w3a {
-    public boolean W;
-    public yp3 a0;
-    public final /* synthetic */ sp3 b0;
-    public final /* synthetic */ Context c0;
-    public final /* synthetic */ zp3 d0;
+public final class ro3 extends pia {
+    public final /* synthetic */ gia[] i2;
+    public final /* synthetic */ yp3 j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ro3(zp3 zp3Var, Context context, sp3 sp3Var, Context context2) {
-        super(context);
-        this.d0 = zp3Var;
-        this.b0 = sp3Var;
-        this.c0 = context2;
-        this.e = 0.0f;
-        this.n = new pp((int[]) null);
-        this.Q = true;
+    public ro3(yp3 yp3Var, yp3 yp3Var2, Activity activity, Integer num, bqd bqdVar, gia[] giaVarArr) {
+        super(yp3Var2, activity, true, num, 0, bqdVar);
+        this.j2 = yp3Var;
+        this.i2 = giaVarArr;
     }
 
-    @Override // w3a
-    public final void d(boolean z) {
-        yp3 yp3Var = this.a0;
-        yp3Var.c.G = true;
-        yp3Var.d.N(this.a0.a, c());
-        yp3 yp3Var2 = this.a0;
-        yp3Var2.d.K = false;
-        yp3Var2.K.K = false;
-        zp3 zp3Var = this.d0;
-        zp3Var.c5(false, true);
-        this.a0.a.setClipChildren(true);
-        this.a0.a.invalidate();
-        this.a0.d.f();
-        this.a0.K.f();
-        this.a0.a.K1(null, 0.0f, z);
-        zp3Var.H = false;
-        this.b0.requestLayout();
-        if (!c()) {
-            zp3Var.U = true;
-            if (zp3Var.R != 0.0f) {
-                zp3Var.V = true;
-            }
-            View view = zp3Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-        gp3 gp3Var = zp3Var.G0;
-        if (gp3Var != null) {
-            gp3Var.S();
-        }
-        zp3Var.A5(false, true);
-        zp3Var.g3();
-        zp3Var.y5();
-    }
-
-    @Override // w3a
-    public final void e(boolean z) {
-        ea5 ea5Var;
+    @Override // pia
+    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         int i;
-        zp3 zp3Var = this.d0;
-        zp3Var.H = true;
-        zp3Var.I = z;
-        this.b0.requestLayout();
-        yp3 yp3Var = zp3Var.i0[0];
-        this.a0 = yp3Var;
-        if (yp3Var.J == null) {
-            yp3Var.J = new po3(this.c0, null);
-            ea5Var = ((e) zp3Var).glassEngine;
-            ea5Var.b(this.a0.J);
-            this.a0.J.setLayoutManager(new qo3(this, this.a0));
-            yp3 yp3Var2 = this.a0;
-            int i2 = this.a0.s;
-            int i3 = zp3Var.b3;
-            boolean z2 = zp3Var.q2;
-            ArrayList arrayList = zp3Var.N2;
-            i = ((e) zp3Var).currentAccount;
-            yp3Var2.K = new kq3(zp3Var, this.c0, i2, i3, z2, arrayList, i, zp3Var.K);
-            yp3 yp3Var3 = this.a0;
-            kq3 kq3Var = yp3Var3.K;
-            kq3Var.W = true;
-            yp3Var3.J.setAdapter(kq3Var);
-            yp3 yp3Var4 = this.a0;
-            yp3Var4.addView(yp3Var4.J);
+        if (tL_starGiftUnique == null) {
+            return true;
         }
-        if (!z) {
-            zp3Var.U = false;
-            pp9 O = this.a0.a.O((zp3Var.F3() && this.a0.s == 0) ? 1 : 0, false);
-            zp3Var.e5((O == null || O.a.getTop() < this.a0.a.getPaddingTop()) ? -zp3Var.x3() : 0.0f);
-        }
-        this.a0.a.I0();
-        yp3 yp3Var5 = this.a0;
-        kq3 kq3Var2 = yp3Var5.K;
-        kq3Var2.h = yp3Var5.s;
-        kq3Var2.f();
-        yp3 yp3Var6 = this.a0;
-        yp3Var6.d.N(yp3Var6.a, false);
-        yp3 yp3Var7 = this.a0;
-        yp3Var7.d.K = true;
-        yp3Var7.K.K = true;
-        yp3Var7.c.H = false;
-        zp3Var.c5(true, true);
-        zp3Var.I3(this.W);
-        this.a0.d.f();
-        this.a0.K.f();
-        float f = zp3Var.R;
-        if (z) {
-            f = -f;
-        }
-        yp3 yp3Var8 = this.a0;
-        yp3Var8.a.K1(yp3Var8.J, f, false);
-        this.a0.a.setClipChildren(false);
-        this.a0.a.I0();
-        zp3Var.g3();
-        zp3Var.y5();
+        i = ((e) this.j2).currentAccount;
+        return tfb.v(i, false).k(tL_starGiftUnique.id) == null || wp7.g1().getInt("statusgiftpage", 0) >= 2;
     }
 
-    @Override // w3a
-    public final boolean getOccupyStatusbar() {
-        a aVar;
-        a aVar2;
-        zp3 zp3Var = this.d0;
-        aVar = ((e) zp3Var).actionBar;
-        if (aVar == null) {
-            return false;
-        }
-        aVar2 = ((e) zp3Var).actionBar;
-        return aVar2.getOccupyStatusBar();
-    }
-
-    @Override // w3a
-    public final void setOpenProgress(float f) {
-        a aVar;
-        a aVar2;
-        vp3 vp3Var;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        a aVar6;
-        boolean z = f > 0.0f;
-        if (this.W != z) {
-            this.W = z;
-        }
-        zp3 zp3Var = this.d0;
-        View view = zp3Var.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-        aVar = ((e) zp3Var).actionBar;
-        if (aVar.getTitleTextView() != null) {
-            aVar4 = ((e) zp3Var).actionBar;
-            aVar4.getTitleTextView().setAlpha(1.0f - f);
-            aVar5 = ((e) zp3Var).actionBar;
-            if (aVar5.getTitleTextView().getAlpha() > 0.0f) {
-                aVar6 = ((e) zp3Var).actionBar;
-                aVar6.getTitleTextView().setVisibility(0);
+    @Override // pia
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        int i3;
+        bqd bqdVar;
+        TLRPC.EmojiStatus emojiStatus;
+        gia[] giaVarArr = this.i2;
+        yp3 yp3Var = this.j2;
+        if (l == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else if (tL_starGiftUnique != null) {
+            i = ((e) yp3Var).currentAccount;
+            TL_stars.SavedStarGift k = tfb.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && wp7.g1().getInt("statusgiftpage", 0) < 2) {
+                wp7.g1().edit().putInt("statusgiftpage", wp7.g1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) yp3Var).currentAccount;
+                i3 = ((e) yp3Var).currentAccount;
+                long e = aee.h(i3).e();
+                bqdVar = ((e) yp3Var).resourceProvider;
+                hdb hdbVar = new hdb(context, i2, e, bqdVar, null);
+                hdbVar.n2(k, null);
+                hdbVar.t2();
+                hdbVar.show();
+                gia giaVar = giaVarArr[0];
+                if (giaVar != null) {
+                    yp3Var.Q0 = null;
+                    giaVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
+            emojiStatus = tL_inputEmojiStatusCollectible;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible.flags |= 1;
+                tL_inputEmojiStatusCollectible.until = num.intValue();
+                emojiStatus = tL_inputEmojiStatusCollectible;
+            }
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            emojiStatus = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                emojiStatus = tL_emojiStatus;
             }
         }
-        aVar2 = ((e) zp3Var).actionBar;
-        if (aVar2.getBackButton() != null) {
-            aVar3 = ((e) zp3Var).actionBar;
-            aVar3.getBackButton().setAlpha(f != 1.0f ? 1.0f : 0.0f);
+        yp3Var.getMessagesController().C5(emojiStatus, tL_starGiftUnique);
+        if (l != null) {
+            yo yoVar = yp3Var.J3;
+            kl9 kl9Var = new kl9();
+            long longValue = l.longValue();
+            kl9Var.g = longValue;
+            kl9Var.h = longValue;
+            yoVar.a(kl9Var);
         }
-        if (zp3Var.b3 != 0 || zp3Var.d3 != 0) {
-            Paint paint = zp3Var.k1;
-            int i = ord.X5;
-            paint.setColor(gr2.f(f, zp3Var.getThemedColor(i), zp3Var.getThemedColor(i)));
-        }
-        yp3 yp3Var = this.a0;
-        if (yp3Var != null) {
-            yp3Var.a.setOpenRightFragmentProgress(f);
-        }
-        zp3Var.f3();
-        zp3Var.k3();
-        zp3Var.X2();
-        zp3Var.h3();
-        yp3 yp3Var2 = zp3Var.i0[0];
-        if (yp3Var2 != null && (vp3Var = yp3Var2.a) != null) {
-            vp3Var.requestLayout();
-        }
-        View view2 = zp3Var.fragmentView;
-        if (view2 != null) {
-            view2.invalidate();
+        gia giaVar2 = giaVarArr[0];
+        if (giaVar2 != null) {
+            yp3Var.Q0 = null;
+            giaVar2.dismiss();
         }
     }
 }

@@ -7,25 +7,25 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vp0 extends fpe {
+public final class vp0 extends qne {
     private final Path c0;
     public final Paint d0;
     public boolean e0;
     public boolean f0;
     public final boolean g0;
-    public final /* synthetic */ yka h0;
-    public final /* synthetic */ krd i0;
+    public final /* synthetic */ yja h0;
+    public final /* synthetic */ bqd i0;
     public final /* synthetic */ vq0 j0;
     public final /* synthetic */ yp0 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vp0(yp0 yp0Var, Context context, yka ykaVar, krd krdVar, vq0 vq0Var) {
+    public vp0(yp0 yp0Var, Context context, yja yjaVar, bqd bqdVar, vq0 vq0Var) {
         super(context, null);
         this.k0 = yp0Var;
-        this.h0 = ykaVar;
-        this.i0 = krdVar;
+        this.h0 = yjaVar;
+        this.i0 = bqdVar;
         this.j0 = vq0Var;
         this.c0 = new Path();
         this.d0 = new Paint(1);
@@ -37,7 +37,7 @@ public final class vp0 extends fpe {
         float f;
         yp0 yp0Var = this.k0;
         vp0 vp0Var = yp0Var.k1;
-        int u0 = ord.u0(ord.b5, this.i0);
+        int u0 = fqd.u0(fqd.b5, this.i0);
         Paint paint = this.d0;
         paint.setColor(u0);
         if (!this.e0) {
@@ -50,8 +50,8 @@ public final class vp0 extends fpe {
         int i = -an.M(16.0f);
         vq0 vq0Var = this.j0;
         int M = an.M(10.0f) + Math.max(i, vq0Var.m2 - (vq0Var.n1.getVisibility() == 0 ? an.M(16.0f) + an.m : 0));
-        yka ykaVar = this.h0;
-        int max = Math.max(0, ykaVar.n2 - (ykaVar.g2.c == 1.0f ? an.m : 0));
+        yja yjaVar = this.h0;
+        int max = Math.max(0, yjaVar.n2 - (yjaVar.g2.c == 1.0f ? an.m : 0));
         float abs = Math.abs(M - max);
         if (vp0Var.getCurrentPosition() == 0) {
             float positionAnimated = vp0Var.getPositionAnimated() * abs;
@@ -73,12 +73,12 @@ public final class vp0 extends fpe {
         canvas.restore();
     }
 
-    @Override // fpe
+    @Override // qne
     public final boolean f(MotionEvent motionEvent) {
         return this.k0.k1.getCurrentPosition() == 1;
     }
 
-    @Override // fpe
+    @Override // qne
     public final float getAvailableTranslationX() {
         return (this.g0 || this.k0.m1) ? getMeasuredWidth() : super.getAvailableTranslationX();
     }
@@ -96,13 +96,13 @@ public final class vp0 extends fpe {
         }
     }
 
-    @Override // fpe
+    @Override // qne
     public final void t() {
         this.e0 = false;
         this.k0.k1.invalidate();
     }
 
-    @Override // fpe
+    @Override // qne
     public final void v(boolean z) {
         yp0 yp0Var = this.k0;
         vp0 vp0Var = yp0Var.k1;

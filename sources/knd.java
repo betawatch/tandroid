@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class knd {
-    public cr9 a;
-    public boolean b;
-    public ig4[] c;
-    public char d;
-
-    public final jef a() {
-        g4h.a("execute parameter required", this.a != null);
-        return new jef(this, this.c, this.b, this.d);
-    }
+public abstract class knd {
+    public static final g61 a = new g61((vt7) null, false);
+    public static final g61 b = new g61((vt7) null, true);
+    public static final g61 c = new g61(vt7.c, false);
 }

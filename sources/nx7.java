@@ -1,38 +1,20 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class nx7 {
+    public final r06 a;
+    public final int[] b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nx7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ox7 b;
-
-    public /* synthetic */ nx7(ox7 ox7Var, byte b) {
-        this.a = b;
-        this.b = ox7Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ox7 ox7Var = this.b;
+    public nx7(up9 up9Var, int[] iArr, byte b) {
         switch (b) {
-            case 0:
-                ox7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+            case 1:
+                this.a = r06.q(up9Var);
+                this.b = iArr;
                 break;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ox7Var.n = floatValue;
-                View view = ox7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - ox7Var.n);
-                view.setScaleY(1.0f - ox7Var.n);
-                ox7Var.c.setColorFilter(new PorterDuffColorFilter(gr2.f(ox7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                ox7Var.a.invalidate();
+                this.a = r06.q(up9Var);
+                this.b = iArr;
                 break;
         }
     }

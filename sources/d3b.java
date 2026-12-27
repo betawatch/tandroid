@@ -1,641 +1,743 @@
 // default package
 
-import android.app.NotificationManager;
 import android.content.Context;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Build;
 import android.os.SystemClock;
+import android.telephony.SubscriptionManager;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import androidx.appcompat.widget.ActionMenuView;
-import androidx.appcompat.widget.Toolbar;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.Objects;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.locks.ReentrantLock;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.SmsReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class d3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class d3b extends ii0 {
+    public static final d3b[] a0 = new d3b[4];
+    public static volatile long b0;
+    public static boolean c0;
+    public boolean H;
+    public int I;
+    public k47 J;
+    public long K;
+    public ege L;
+    public boolean M;
+    public volatile long N;
+    public volatile int O;
+    public volatile String P;
+    public int Q;
+    public final f3b R;
+    public String S;
+    public int T;
+    public String U;
+    public boolean V;
+    public y2b W;
+    public String X;
+    public TL_account.inputSimInfo Y;
+    public TL_account.inputSimStatus Z;
+    public volatile boolean a;
+    public boolean b;
+    public volatile TL_account.simBindState c;
+    public int d;
+    public long e;
+    public final ArrayList f;
+    public int h;
+    public String n;
+    public int r;
+    public int s;
+    public int w;
+    public boolean x;
+    public boolean y;
 
-    public d3b(ief iefVar) {
-        this.a = (byte) 24;
-        Objects.requireNonNull(iefVar);
-        this.b = iefVar;
+    /* JADX WARN: Removed duplicated region for block: B:11:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0095 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x00d5  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public d3b(int i) {
+        super(i);
+        SerializedData serializedData;
+        TL_account.simBindState TLdeserialize;
+        String string;
+        this.d = -1;
+        this.f = new ArrayList();
+        this.O = -1;
+        this.Q = -1;
+        this.R = new f3b(i);
+        SharedPreferences z = z();
+        this.a = z.getBoolean("simb_frozen", false);
+        SerializedData serializedData2 = null;
+        String string2 = z.getString("simb_state", null);
+        if (string2 != null) {
+            try {
+                serializedData = new SerializedData(Base64.decode(string2, 0));
+                try {
+                    TLdeserialize = TL_account.simBindState.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                    serializedData.cleanup();
+                } catch (Throwable th) {
+                    th = th;
+                    try {
+                        lk4.g(th, true);
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                        TLdeserialize = null;
+                        this.c = TLdeserialize;
+                        this.d = z.getInt("simb_anchor", -1);
+                        this.e = z.getLong("simb_seq", 0L);
+                        this.h = z.getInt("simb_last_report", 0);
+                        this.r = z.getInt("simb_next_check_done", 0);
+                        this.S = z.getString("simb_outcome", null);
+                        this.T = z.getInt("simb_state_time", 0);
+                        this.U = z.getString("simb_corr", null);
+                        string = z.getString("simb_outbox", null);
+                        if (string != null) {
+                        }
+                        if (this.a) {
+                        }
+                    } finally {
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                serializedData = null;
+            }
+            this.c = TLdeserialize;
+            this.d = z.getInt("simb_anchor", -1);
+            this.e = z.getLong("simb_seq", 0L);
+            this.h = z.getInt("simb_last_report", 0);
+            this.r = z.getInt("simb_next_check_done", 0);
+            this.S = z.getString("simb_outcome", null);
+            this.T = z.getInt("simb_state_time", 0);
+            this.U = z.getString("simb_corr", null);
+            string = z.getString("simb_outbox", null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData3 = new SerializedData(Base64.decode(string, 0));
+                    try {
+                        int readInt32 = serializedData3.readInt32(true);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            this.f.add(TL_account.inputSimStatus.TLdeserialize(serializedData3, serializedData3.readInt32(true), true));
+                        }
+                        serializedData3.cleanup();
+                    } catch (Throwable th3) {
+                        th = th3;
+                        serializedData2 = serializedData3;
+                        try {
+                            lk4.g(th, true);
+                            this.f.clear();
+                            if (this.a) {
+                            }
+                        } finally {
+                            if (serializedData != null) {
+                                serializedData.cleanup();
+                            }
+                        }
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                }
+            }
+            if (this.a) {
+                return;
+            }
+            ConnectionsManager.native_setSimBindFrozen(this.currentAccount, true);
+            return;
+        }
+        TLdeserialize = null;
+        this.c = TLdeserialize;
+        this.d = z.getInt("simb_anchor", -1);
+        this.e = z.getLong("simb_seq", 0L);
+        this.h = z.getInt("simb_last_report", 0);
+        this.r = z.getInt("simb_next_check_done", 0);
+        this.S = z.getString("simb_outcome", null);
+        this.T = z.getInt("simb_state_time", 0);
+        this.U = z.getString("simb_corr", null);
+        string = z.getString("simb_outbox", null);
+        if (string != null) {
+        }
+        if (this.a) {
+        }
     }
 
-    private final void a() {
-        ive iveVar = (ive) this.b;
-        synchronized (iveVar.a) {
-            if (iveVar.b()) {
-                Log.e("WakeLock", String.valueOf(iveVar.j).concat(" ** IS FORCE-RELEASED ON TIMEOUT **"));
-                iveVar.d();
-                if (iveVar.b()) {
-                    iveVar.c = 1;
-                    iveVar.e();
+    public static String C(TL_account.inputSimStatus inputsimstatus) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(inputsimstatus.status);
+        sb.append(':');
+        sb.append(inputsimstatus.matched_subscription_id);
+        sb.append(':');
+        sb.append(inputsimstatus.ambiguous);
+        sb.append(':');
+        sb.append(inputsimstatus.active_subscription_count);
+        ArrayList<TL_account.inputSimSlot> arrayList = inputsimstatus.slots;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                TL_account.inputSimSlot inputsimslot = arrayList.get(i);
+                i++;
+                TL_account.inputSimSlot inputsimslot2 = inputsimslot;
+                sb.append('/');
+                sb.append(inputsimslot2.slot_index);
+                sb.append(',');
+                sb.append(inputsimslot2.subscription_id);
+                sb.append(',');
+                sb.append(inputsimslot2.number_readable);
+                sb.append(',');
+                sb.append(inputsimslot2.number_matches);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static String f(TL_account.inputSimStatus inputsimstatus) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(inputsimstatus.status);
+        sb.append(" seq=");
+        sb.append(inputsimstatus.seq);
+        sb.append(" matched=");
+        sb.append(inputsimstatus.matched_subscription_id);
+        sb.append(" ambiguous=");
+        sb.append(inputsimstatus.ambiguous);
+        sb.append(" count=");
+        sb.append(inputsimstatus.active_subscription_count);
+        ArrayList<TL_account.inputSimSlot> arrayList = inputsimstatus.slots;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                TL_account.inputSimSlot inputsimslot = arrayList.get(i);
+                i++;
+                TL_account.inputSimSlot inputsimslot2 = inputsimslot;
+                sb.append(" [slot ");
+                sb.append(inputsimslot2.slot_index);
+                sb.append(" sub=");
+                sb.append(inputsimslot2.subscription_id);
+                sb.append(" readable=");
+                sb.append(inputsimslot2.number_readable);
+                sb.append(" matches=");
+                sb.append(inputsimslot2.number_matches);
+                sb.append(" mcc=");
+                sb.append(inputsimslot2.home_mcc_mnc);
+                sb.append(']');
+            }
+        }
+        if (inputsimstatus.env != null) {
+            sb.append(" env wifi=");
+            sb.append(inputsimstatus.env.wifi);
+            sb.append(" cell=");
+            sb.append(inputsimstatus.env.cellular);
+            sb.append(" vpn=");
+            sb.append(inputsimstatus.env.vpn);
+            sb.append(" airplane=");
+            sb.append(inputsimstatus.env.airplane);
+        }
+        return sb.toString();
+    }
+
+    public static String g(TL_account.simBindState simbindstate) {
+        if (simbindstate == null) {
+            return "null";
+        }
+        return "bound=" + simbindstate.bound + " primary=" + simbindstate.primary + " weak=" + simbindstate.weak + " required=" + simbindstate.required + " restricted=" + simbindstate.restricted + " limited=" + simbindstate.limited + " until=" + simbindstate.until_date + " prompt=" + simbindstate.prompt + " next_check=" + simbindstate.next_check + " last_seq=" + simbindstate.last_seq;
+    }
+
+    public static d3b n(int i) {
+        d3b d3bVar;
+        d3b[] d3bVarArr = a0;
+        d3b d3bVar2 = d3bVarArr[i];
+        if (d3bVar2 != null) {
+            return d3bVar2;
+        }
+        synchronized (d3b.class) {
+            d3bVar = d3bVarArr[i];
+            if (d3bVar == null) {
+                d3bVar = new d3b(i);
+                d3bVarArr[i] = d3bVar;
+            }
+        }
+        return d3bVar;
+    }
+
+    public static boolean o(int i) {
+        return n(i).a;
+    }
+
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:18:0x0048 -> B:15:0x004b). Please report as a decompilation issue!!! */
+    public static void t() {
+        if (c0) {
+            return;
+        }
+        c0 = true;
+        Context context = a.b;
+        if (g3b.d(context)) {
+            try {
+                te.w(context, new st((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
+            } catch (Throwable th) {
+                lk4.g(th, true);
+            }
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                if (subscriptionManager != null) {
+                    c3b c3bVar = new c3b();
+                    c3bVar.a = true;
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), c3bVar);
+                    } else {
+                        subscriptionManager.addOnSubscriptionsChangedListener(c3bVar);
+                    }
                 }
+            } catch (Throwable th2) {
+                lk4.g(th2, true);
             }
         }
     }
 
-    /* JADX WARN: Type inference failed for: r0v21, types: [n82] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        frb frbVar;
-        lpb lpbVar;
-        e9 e9Var;
-        de8 de8Var;
-        qt8 qt8Var;
+    public final void A(sdc sdcVar) {
+        if (sdcVar.state == null) {
+            return;
+        }
+        Utilities.d.b(new oma((Object) this, (Object) sdcVar, (byte) 16));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0040  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int B() {
         int i;
-        grb grbVar = null;
-        char c = 1;
-        final byte b = 0;
-        switch (this.a) {
-            case 0:
-                ShutterButton shutterButton = (ShutterButton) this.b;
-                e3b e3bVar = shutterButton.e;
-                if (e3bVar != null) {
-                    final o82 o82Var = (o82) e3bVar;
-                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o82Var.e;
-                    t42 t42Var = chatAttachAlertPhotoLayout.d;
-                    z82 z82Var = chatAttachAlertPhotoLayout.j0;
-                    byte b2 = t42Var.c2;
-                    e eVar = t42Var.n1;
-                    if ((b2 == 2 || (eVar instanceof rx1)) && !chatAttachAlertPhotoLayout.H0 && !t42Var.Z0 && chatAttachAlertPhotoLayout.h0 != null && !t42Var.K0) {
-                        if (eVar == null) {
-                            eVar = LaunchActivity.R();
-                        }
-                        if (eVar != null && eVar.getParentActivity() != null) {
-                            if (!chatAttachAlertPhotoLayout.L0) {
-                                ayb.v(null, 2131749197, new x51(chatAttachAlertPhotoLayout.h0, o82Var.c), null);
-                            } else {
-                                if (chatAttachAlertPhotoLayout.getContext().checkSelfPermission("android.permission.RECORD_AUDIO") == 0) {
-                                    for (int i2 = 0; i2 < 2; i2++) {
-                                        chatAttachAlertPhotoLayout.k0[i2].animate().alpha(0.0f).translationX(an.M(30.0f)).setDuration(150L).setInterpolator(d93.f).start();
-                                    }
-                                    ViewPropertyAnimator duration = chatAttachAlertPhotoLayout.G0.animate().alpha(0.0f).translationX(-an.M(30.0f)).setDuration(150L);
-                                    d93 d93Var = d93.f;
-                                    duration.setInterpolator(d93Var).start();
-                                    chatAttachAlertPhotoLayout.F0.animate().alpha(0.0f).setDuration(150L).setInterpolator(d93Var).start();
-                                    e eVar2 = t42Var.n1;
-                                    o82Var.a = an.t0((eVar2 instanceof rx1) && ((rx1) eVar2).B());
-                                    an.W3(z82Var, true);
-                                    z82Var.setText(an.h0(0, true, false));
-                                    chatAttachAlertPhotoLayout.v0 = 0;
-                                    chatAttachAlertPhotoLayout.w0 = new Runnable() { // from class: n82
-                                        @Override // java.lang.Runnable
-                                        public final void run() {
-                                            byte b3 = b;
-                                            o82 o82Var2 = o82Var;
-                                            switch (b3) {
-                                                case 0:
-                                                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = o82Var2.e;
-                                                    if (chatAttachAlertPhotoLayout2.w0 != null) {
-                                                        int i3 = chatAttachAlertPhotoLayout2.v0 + 1;
-                                                        chatAttachAlertPhotoLayout2.v0 = i3;
-                                                        chatAttachAlertPhotoLayout2.j0.setText(an.h0(i3, true, false));
-                                                        an.i3(chatAttachAlertPhotoLayout2.w0, 1000L);
-                                                        break;
-                                                    }
-                                                    break;
-                                                default:
-                                                    an.i3(o82Var2.e.w0, 1000L);
-                                                    break;
-                                            }
-                                        }
-                                    };
-                                    an.h2(eVar.getParentActivity());
-                                    CameraController cameraController = CameraController.getInstance();
-                                    Object cameraSessionObject = chatAttachAlertPhotoLayout.h0.getCameraSessionObject();
-                                    File file = o82Var.a;
-                                    boolean z = t42Var.c2 != 0;
-                                    ue1 ue1Var = new ue1((Object) o82Var, (byte) 18);
-                                    final char c2 = c == true ? 1 : 0;
-                                    cameraController.recordVideo(cameraSessionObject, file, z, ue1Var, new Runnable() { // from class: n82
-                                        @Override // java.lang.Runnable
-                                        public final void run() {
-                                            byte b3 = c2;
-                                            o82 o82Var2 = o82Var;
-                                            switch (b3) {
-                                                case 0:
-                                                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = o82Var2.e;
-                                                    if (chatAttachAlertPhotoLayout2.w0 != null) {
-                                                        int i3 = chatAttachAlertPhotoLayout2.v0 + 1;
-                                                        chatAttachAlertPhotoLayout2.v0 = i3;
-                                                        chatAttachAlertPhotoLayout2.j0.setText(an.h0(i3, true, false));
-                                                        an.i3(chatAttachAlertPhotoLayout2.w0, 1000L);
-                                                        break;
-                                                    }
-                                                    break;
-                                                default:
-                                                    an.i3(o82Var2.e.w0, 1000L);
-                                                    break;
-                                            }
-                                        }
-                                    }, chatAttachAlertPhotoLayout.h0);
-                                    chatAttachAlertPhotoLayout.z0.a(f3b.b);
-                                    chatAttachAlertPhotoLayout.h0.runHaptic();
-                                    return;
-                                }
-                                chatAttachAlertPhotoLayout.l1 = true;
-                                eVar.getParentActivity().requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 21);
-                            }
+        TL_account.simBindState simbindstate = this.c;
+        if (simbindstate != null && simbindstate.prompt != null && !this.a && getMessagesController().r4.B.f) {
+            n7c n7cVar = simbindstate.prompt;
+            if (n7cVar == n7c.b) {
+                if (!i3b.b(a.b)) {
+                    i = 0;
+                    if (g3b.e(a.b).b == 1) {
+                        int f = getMessagesController().r4.E.f();
+                        if ((this.M && i == 1) || getConnectionsManager().getCurrentTime() - z().getInt("simb_prompted", 0) >= f) {
+                            return i;
                         }
                     }
-                    shutterButton.w = false;
-                    return;
                 }
+            } else if (n7cVar == n7c.a && !s()) {
+                i = 1;
+                if (g3b.e(a.b).b == 1) {
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final void D() {
+        String encodeToString;
+        SharedPreferences.Editor edit = z().edit();
+        edit.putBoolean("simb_frozen", this.a);
+        TL_account.simBindState simbindstate = this.c;
+        if (simbindstate == null) {
+            encodeToString = null;
+        } else {
+            SerializedData serializedData = new SerializedData(simbindstate.getObjectSize());
+            simbindstate.serializeToStream(serializedData);
+            encodeToString = Base64.encodeToString(serializedData.toByteArray(), 2);
+            serializedData.cleanup();
+        }
+        edit.putString("simb_state", encodeToString);
+        edit.putInt("simb_anchor", this.d);
+        edit.putInt("simb_last_report", this.h);
+        edit.putInt("simb_next_check_done", this.r);
+        edit.putString("simb_outcome", this.S);
+        edit.putInt("simb_state_time", this.T);
+        edit.putString("simb_corr", this.U);
+        if (this.f.isEmpty()) {
+            edit.remove("simb_outbox");
+        } else {
+            SerializedData serializedData2 = new SerializedData();
+            serializedData2.writeInt32(this.f.size());
+            ArrayList arrayList = this.f;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((TL_account.inputSimStatus) obj).serializeToStream(serializedData2);
+            }
+            edit.putString("simb_outbox", Base64.encodeToString(serializedData2.toByteArray(), 2));
+            serializedData2.cleanup();
+        }
+        edit.apply();
+    }
+
+    public final void E(long j, String str, boolean z) {
+        if (this.J != null) {
+            Utilities.d.a(this.J);
+        }
+        this.J = new k47((Object) this, (Object) str, z, (byte) 26);
+        Utilities.d.c(this.J, j);
+    }
+
+    public final void F(boolean z) {
+        if (this.a != z) {
+            this.a = z;
+            ConnectionsManager.native_setSimBindFrozen(this.currentAccount, z);
+            D();
+            an.h3(new y2b(this, (byte) 4));
+            if (z) {
                 return;
-            case 1:
-                neb nebVar = (neb) this.b;
-                try {
-                    meb mebVar = nebVar.a;
-                    if (mebVar != null) {
-                        mebVar.g();
-                        nebVar.invalidate();
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            case 2:
-                ((elb) this.b).e0.animate().alpha(1.0f).setDuration(230L);
-                return;
-            case 3:
-                long currentTimeMillis = System.currentTimeMillis();
-                ilb ilbVar = (ilb) this.b;
-                int[][] iArr = ilbVar.f;
-                int[][] iArr2 = ilbVar.e;
-                long[][] jArr = ilbVar.d;
-                long[][] jArr2 = ilbVar.c;
-                RandomAccessFile randomAccessFile = ilbVar.r;
-                l06 l06Var = ilbVar.s;
-                if (Math.abs(currentTimeMillis - ilbVar.b) < 2000) {
-                    return;
-                }
-                ilbVar.b = currentTimeMillis;
-                try {
-                    l06Var.b();
-                    int i3 = 0;
-                    while (true) {
-                        int i4 = 7;
-                        if (i3 >= 3) {
-                            int[][] iArr3 = iArr;
-                            for (int i5 = 0; i5 < 3; i5++) {
-                                l06Var.write(ilbVar.k(jArr2[i5][7]), 0, 8);
-                                l06Var.write(ilbVar.k(jArr[i5][7]), 0, 8);
-                                l06Var.write(ilbVar.j(iArr2[i5][7]), 0, 4);
-                                l06Var.write(ilbVar.j(iArr3[i5][7]), 0, 4);
-                            }
-                            randomAccessFile.seek(0L);
-                            randomAccessFile.write(l06Var.a, 0, l06Var.b);
-                            randomAccessFile.getFD().sync();
-                            return;
-                        }
-                        int i6 = 0;
-                        while (i6 < i4) {
-                            int[][] iArr4 = iArr;
-                            l06Var.write(ilbVar.k(jArr2[i3][i6]), 0, 8);
-                            l06Var.write(ilbVar.k(jArr[i3][i6]), 0, 8);
-                            l06Var.write(ilbVar.j(iArr2[i3][i6]), 0, 4);
-                            l06Var.write(ilbVar.j(iArr4[i3][i6]), 0, 4);
-                            i6++;
-                            i4 = i4;
-                            iArr = iArr4;
-                        }
-                        l06Var.write(ilbVar.j(ilbVar.n[i3]), 0, 4);
-                        l06Var.write(ilbVar.k(ilbVar.h[i3]), 0, 8);
-                        i3++;
-                        iArr = iArr;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-            case 4:
-                hmb hmbVar = (hmb) this.b;
-                View view = hmbVar.s;
-                if (view == null) {
-                    hmbVar.c.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(150L).start();
-                    return;
-                }
-                if (view.getVisibility() != 0) {
-                    view.setVisibility(0);
-                    view.setAlpha(0.0f);
-                }
-                view.animate().setListener(null).cancel();
-                view.animate().alpha(1.0f).setDuration(150L).start();
-                return;
-            case 5:
-                ((uvb) this.b).P0 = false;
-                return;
-            case 6:
-                iqb iqbVar = (iqb) this.b;
-                iqbVar.b = false;
-                iqbVar.invalidate();
-                return;
-            case 7:
-                jrb jrbVar = (jrb) this.b;
-                TreeMap treeMap = jrbVar.t;
-                if (jrbVar.i || (frbVar = jrbVar.y) == null || jrbVar.m < 0) {
-                    return;
-                }
-                int b3 = jrb.b(frbVar.get());
-                boolean z2 = jrbVar.n;
-                int i7 = jrbVar.m;
-                if (!z2 ? i7 < b3 || i7 > Math.max(0, jrbVar.d) + b3 : i7 != b3) {
-                    an.i3(this, 100L);
-                    return;
-                }
-                mk4.b("Dictation: captions: chunk " + jrbVar.m + " dropped, the video is in " + b3);
-                AtomicBoolean atomicBoolean = jrbVar.o;
-                if (atomicBoolean != null) {
-                    atomicBoolean.set(true);
-                    jrbVar.o = null;
-                    return;
-                }
-                if (jrbVar.n || (lpbVar = jrbVar.I) == null) {
-                    an.i3(this, 100L);
-                    return;
-                }
-                lpbVar.run();
-                jrbVar.I = null;
-                arb arbVar = (arb) treeMap.get(Integer.valueOf(jrbVar.m));
-                if (arbVar != null && !arbVar.c) {
-                    treeMap.remove(Integer.valueOf(jrbVar.m));
-                }
-                jrbVar.m = -1;
-                jrbVar.A = false;
-                jrbVar.q();
-                jrbVar.o();
-                return;
-            case 8:
-                ((ThemeEditorView) this.b).a = false;
-                try {
-                    ord.k();
-                    ord.n();
-                    ord.p();
-                    ord.j(false, false);
-                    qsd.b0(null, true);
-                    LaunchActivity launchActivity = LaunchActivity.N1;
-                    if (launchActivity != null) {
-                        launchActivity.c0();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-            case 9:
-                dwd dwdVar = (dwd) this.b;
-                View view2 = dwdVar.a;
-                if (dwdVar.j) {
-                    float e3 = dwdVar.e();
-                    if (!dwdVar.d || e3 == 0.0f) {
-                        dwdVar.j = false;
-                        return;
-                    }
-                    float min = Math.min(r4 - dwdVar.k, 32L) / 1000.0f;
-                    dwdVar.k = SystemClock.uptimeMillis();
-                    float f = dwdVar.f;
-                    float i8 = Utilities.i(xr1.f(e3, 1.0f, min, f), 0.0f, 1.0f - dwdVar.e);
-                    dwdVar.f = i8;
-                    float f2 = i8 - f;
-                    if (f2 != 0.0f) {
-                        dwdVar.q = f;
-                        ryb rybVar = dwdVar.b;
-                        float f3 = (-f2) * dwdVar.c.c * dwdVar.i;
-                        switch (rybVar.a) {
-                            case 7:
-                                owd owdVar = (owd) rybVar.b;
-                                float f4 = owdVar.k1;
-                                dwd dwdVar2 = owdVar.z1;
-                                owdVar.b(f4, f3 / dwdVar2.a(), true);
-                                owdVar.j();
-                                if (dwdVar2.d && owdVar.q(owdVar.l1)) {
-                                    dwdVar2.d(owdVar.D1, true);
-                                }
-                                owdVar.y();
-                                break;
-                            default:
-                                xme xmeVar = (xme) rybVar.b;
-                                xmeVar.b(xmeVar.y);
-                                xmeVar.f();
-                                xmeVar.O.d(xmeVar.e(), true);
-                                xmeVar.m();
-                                break;
-                        }
-                        dwdVar.q = Float.NaN;
-                    }
-                    if (dwdVar.f == f) {
-                        dwdVar.j = false;
-                        return;
-                    } else {
-                        view2.invalidate();
-                        view2.postOnAnimation(this);
-                        return;
-                    }
-                }
-                return;
-            case 10:
-                d1e d1eVar = (d1e) this.b;
-                d1eVar.J.setVisibility(0);
-                d1eVar.J.setAlpha(0.0f);
-                d1eVar.J.animate().alpha(1.0f).start();
-                return;
-            case 11:
-                ActionMenuView actionMenuView = ((Toolbar) this.b).a;
-                if (actionMenuView == null || (e9Var = actionMenuView.N) == null) {
-                    return;
-                }
-                e9Var.l();
-                return;
-            case 12:
-                gge ggeVar = (gge) this.b;
-                String str = ggeVar.h2;
-                if (str != null) {
-                    if (ggeVar.p2 >= 0) {
-                        ConnectionsManager.getInstance(ggeVar.a).cancelRequest(ggeVar.p2, true);
-                        ggeVar.p2 = -1;
-                    }
-                    o1d o1dVar = new o1d();
-                    o1dVar.q = str;
-                    ggeVar.p2 = ConnectionsManager.getInstance(ggeVar.a).sendRequest(o1dVar, new sja(ggeVar, (byte) 22));
-                    return;
-                }
-                return;
-            case 13:
-                tle tleVar = (tle) this.b;
-                if (tleVar.d && (de8Var = tleVar.f) != null && de8Var.isAttachedToWindow()) {
-                    tleVar.k();
-                    PhotoViewer photoViewer = tleVar.a.a;
-                    rle rleVar = photoViewer.J2;
-                    long S = rleVar != null ? rleVar.S() : 0L;
-                    jrb jrbVar2 = tleVar.b;
-                    if (jrbVar2 != null) {
-                        jrbVar2.m(S);
-                    }
-                    if (tleVar.g != null) {
-                        int i9 = 0;
-                        while (true) {
-                            if (i9 < tleVar.g.size()) {
-                                grb grbVar2 = (grb) tleVar.g.get(i9);
-                                if (S < grbVar2.a || S >= grbVar2.b) {
-                                    i9++;
-                                } else {
-                                    grbVar = grbVar2;
-                                }
-                            }
-                        }
-                    }
-                    boolean z3 = (grbVar == null || TextUtils.isEmpty(grbVar.c)) ? false : true;
-                    if (z3) {
-                        if (grbVar != tleVar.h || !TextUtils.equals(grbVar.c, tleVar.f.getText())) {
-                            tleVar.h = grbVar;
-                            tleVar.f.setText(grbVar.c);
-                        }
-                        tleVar.f.setSpokenWords(grbVar.d);
-                        tleVar.f.B(S);
-                    }
-                    if (z3 != tleVar.i) {
-                        tleVar.i = z3;
-                        tleVar.f.animate().cancel();
-                        tleVar.f.animate().alpha(z3 ? 1.0f : 0.0f).setDuration(z3 ? 120L : 180L).start();
-                    }
-                    float height = (photoViewer.i0.getHeight() - photoViewer.w2.bottom) - an.M(8.0f);
-                    eu8 eu8Var = photoViewer.l3;
-                    if (eu8Var != null && eu8Var.getVisibility() == 0) {
-                        height = an.V1(height, Math.min(height, photoViewer.l3.getY()), Utilities.i(photoViewer.l3.getAlpha(), 1.0f, 0.0f));
-                    }
-                    ct8 ct8Var = photoViewer.X1;
-                    if (ct8Var != null && photoViewer.d2 != null && ct8Var.getVisibility() == 0 && (qt8Var = photoViewer.U1) != null && qt8Var.getVisibility() == 0) {
-                        height = an.V1(height, Math.min(height, photoViewer.U1.getTranslationY() + ((photoViewer.X1.getY() + photoViewer.d2.getTop()) - photoViewer.X1.getScrollY())), Utilities.i(photoViewer.X1.getAlpha(), 1.0f, 0.0f));
-                    }
-                    for (int i10 = 0; i10 < photoViewer.i0.getChildCount(); i10++) {
-                        View childAt = photoViewer.i0.getChildAt(i10);
-                        if (childAt instanceof ViewGroup) {
-                            ViewGroup viewGroup = (ViewGroup) childAt;
-                            if (viewGroup.getChildCount() > 0) {
-                                View childAt2 = viewGroup.getChildAt(0);
-                                if ((childAt2 instanceof u41) && !((u41) childAt2).top && childAt2.getVisibility() == 0 && childAt2.getHeight() > 0) {
-                                    float y = childAt2.getY() + childAt.getY();
-                                    if (y < photoViewer.i0.getHeight()) {
-                                        height = Math.min(height, y);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    float M = (height - an.M(8.0f)) - photoViewer.i0.getHeight();
-                    if (tleVar.f.getTranslationY() != M) {
-                        tleVar.f.setTranslationY(M);
-                    }
-                    tleVar.f.postOnAnimation(this);
-                    return;
-                }
-                return;
-            case 14:
-                poe poeVar = (poe) this.b;
-                poeVar.setScrollState(0);
-                poeVar.s();
-                return;
-            case 15:
-                epe epeVar = (epe) this.b;
-                if (epeVar.N) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    if (elapsedRealtime > 17) {
-                        elapsedRealtime = 17;
-                    }
-                    float f5 = (elapsedRealtime / 200.0f) + epeVar.j0;
-                    epeVar.j0 = f5;
-                    epeVar.setAnimationIdicatorProgress(epeVar.e0.getInterpolation(f5));
-                    float f6 = epeVar.j0;
-                    if (f6 > 1.0f) {
-                        epeVar.j0 = 1.0f;
-                        f6 = 1.0f;
-                    }
-                    if (f6 < 1.0f) {
-                        an.h3(epeVar.m0);
-                        return;
-                    }
-                    epeVar.N = false;
-                    epeVar.setEnabled(true);
-                    dpe dpeVar = epeVar.H;
-                    if (dpeVar != null) {
-                        dpeVar.a(1.0f);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 16:
-                tre treVar = (tre) this.b;
-                oc1 oc1Var = treVar.b;
-                if (oc1Var != null) {
-                    oc1Var.b();
-                }
-                long c3 = ic1.c();
-                boolean a = oc1.a(VoIPService.getSharedInstance());
-                if (c3 != treVar.c || a != treVar.d) {
-                    treVar.c = c3;
-                    treVar.d = a;
-                    hv8 hv8Var = treVar.a;
-                    if (hv8Var != null) {
-                        hv8Var.e();
-                    }
-                }
-                an.i3(this, 500L);
-                return;
-            case 17:
-                pxe pxeVar = (pxe) this.b;
-                if (pxeVar.a == null || pxeVar.e == null) {
-                    return;
-                }
-                pxeVar.p1();
-                if (pxeVar.s) {
-                    pxeVar.a.postOnAnimation(this);
-                    return;
-                }
-                return;
-            case 18:
-                vxe vxeVar = (vxe) this.b;
-                fye fyeVar = vxeVar.K;
-                if (vxeVar.e0) {
-                    long nanoTime = System.nanoTime();
-                    if (fyeVar.a) {
-                        if (fyeVar.j == 0) {
-                            fyeVar.j = nanoTime;
-                        } else {
-                            float min2 = Math.min(0.1f, Math.max(0.0f, (nanoTime - r11) * 1.0E-9f));
-                            fyeVar.j = nanoTime;
-                            if (fyeVar.i - fyeVar.h >= 1000000000) {
-                                float exp = 1.0f - ((float) Math.exp((-min2) / 1.0f));
-                                float f7 = fyeVar.d;
-                                fyeVar.d = kl4.z(fyeVar.b, f7, exp, f7);
-                                float f8 = fyeVar.e;
-                                fyeVar.e = kl4.z(fyeVar.c, f8, exp, f8);
-                            }
-                        }
-                    }
-                    vxeVar.O = fyeVar.a ? ayb.z(fyeVar.b, fyeVar.d, 15.0f, -15.0f) : 0.0f;
-                    float c4 = vxe.c((fyeVar.a ? ayb.z(fyeVar.c, fyeVar.e, 15.0f, -15.0f) : 0.0f) * 1.5f, -15.0f, 15.0f);
-                    float f9 = vxeVar.P;
-                    float z4 = kl4.z(vxeVar.O, f9, 1.0f, f9);
-                    vxeVar.P = z4;
-                    float f10 = vxeVar.Q;
-                    float z5 = kl4.z(c4, f10, 1.0f, f10);
-                    vxeVar.Q = z5;
-                    float f11 = vxeVar.i0;
-                    vxeVar.b((z4 * f11) + vxeVar.R + vxeVar.h0, (z5 * f11) + vxeVar.S);
-                    vxeVar.postOnAnimation(this);
-                    return;
-                }
-                return;
-            case 19:
-                r6f r6fVar = (r6f) this.b;
-                vh7 vh7Var = r6fVar.n;
-                if (vh7Var == null || r6fVar.getParentActivity() == null || r6fVar.s == null) {
-                    return;
-                }
-                i = ((e) r6fVar).currentAccount;
-                kq7.w1(i).W4(6, 0, vh7.E0(vh7Var.k), 0L, null);
-                an.i3(r6fVar.s, 25000L);
-                return;
-            case 20:
-                if (v7f.h.remove(this)) {
-                    an.r(this);
-                    ((ro1) this.b).run();
-                    return;
-                }
-                return;
-            case 21:
-                jdf jdfVar = (jdf) this.b;
-                xb5 xb5Var = jdfVar.d;
-                Context context = jdfVar.c;
-                xb5Var.getClass();
-                if (rc5.a.getAndSet(true)) {
-                    return;
-                }
-                try {
-                    NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
-                    if (notificationManager != null) {
-                        notificationManager.cancel(10436);
-                        return;
-                    }
-                    return;
-                } catch (SecurityException e4) {
-                    Log.d("GooglePlayServicesUtil", "Suppressing Security Exception %s in cancelAvailabilityErrorNotifications.", e4);
-                    return;
-                }
-            case 22:
-                ((udf) this.b).a();
-                return;
-            case 23:
-                sb5 sb5Var = ((udf) ((c89) this.b).b).b;
-                sb5Var.d(sb5Var.getClass().getName().concat(" disconnecting because it was signed out."));
-                return;
-            case 24:
-                ((ief) this.b).k.b(new nx2(4, null, null));
-                return;
-            case 25:
-                return;
-            case 26:
-                mff mffVar = (mff) this.b;
-                ReentrantLock reentrantLock = mffVar.o;
-                reentrantLock.lock();
-                try {
-                    mffVar.j();
-                    return;
-                } finally {
-                    reentrantLock.unlock();
-                }
-            case 27:
-                a();
-                return;
-            case 28:
-                if (((TaskCompletionSource) this.b).trySetException(new IOException("TIMEOUT"))) {
-                    Log.w("Rpc", "No response");
-                    return;
-                }
-                return;
-            default:
-                vlf vlfVar = (vlf) this.b;
-                synchronized (vlf.i) {
-                    if (vlfVar.d()) {
-                        vlfVar.f(15);
-                        return;
-                    }
-                    return;
-                }
+            }
+            v("unfrozen");
+            an.h3(new y2b(this, (byte) 3));
         }
     }
 
-    public /* synthetic */ d3b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final String a() {
+        TLRPC.User f = getUserConfig().f();
+        if (f != null) {
+            return f.phone;
+        }
+        return null;
     }
 
-    public d3b(fff fffVar, re reVar) {
-        this.a = (byte) 25;
-        this.b = reVar;
+    public final void b(TLRPC.Updates updates, String str) {
+        ArrayList z0 = wp7.z0(updates, sdc.class);
+        if (!z0.isEmpty()) {
+            c(((sdc) w50.g(1, z0)).state, str);
+        }
+        getMessagesController().f4(updates, false);
+    }
+
+    public final void c(TL_account.simBindState simbindstate, String str) {
+        n7c n7cVar;
+        int i;
+        n7c n7cVar2 = n7c.c;
+        StringBuilder p = g09.p("state from ", str, ": ");
+        p.append(g(simbindstate));
+        v(p.toString());
+        TL_account.simBindState simbindstate2 = this.c;
+        this.c = simbindstate;
+        this.T = (int) (System.currentTimeMillis() / 1000);
+        if (simbindstate.bound && simbindstate.primary) {
+            an.h3(new i07((byte) 26));
+        }
+        if ((simbindstate2 != null && simbindstate2.primary && !simbindstate.primary) || !simbindstate.bound) {
+            this.d = -1;
+            this.f.clear();
+        }
+        if (simbindstate.bound && simbindstate.primary && this.d <= 0 && (i = this.Q) > 0) {
+            this.d = i;
+        }
+        this.Q = -1;
+        D();
+        an.h3(new y2b(this, (byte) 4));
+        if (simbindstate.restricted != this.a) {
+            F(simbindstate.restricted);
+        }
+        if (this.U != null && !this.a && !p() && (n7cVar = simbindstate.prompt) != n7c.a && n7cVar != n7c.b) {
+            h("recovery", this.V ? "cleared_tap" : "cleared_auto", this.U);
+            this.U = null;
+            D();
+        }
+        boolean z = simbindstate2 != null && simbindstate2.prompt == n7cVar2;
+        if (simbindstate.prompt == n7cVar2 && !z && r() && e()) {
+            E(0L, "resume", false);
+        }
+        y();
+    }
+
+    public final long d(String str, boolean z) {
+        if (r()) {
+            boolean z2 = "recovery".equals(str) || "permission_result".equals(str);
+            if (z2 || e()) {
+                h3b d = i3b.d(this.d, a.b, a());
+                if (d.b) {
+                    v("check (" + str + "): transitional SIM state");
+                    int i = this.I;
+                    this.I = i + 1;
+                    if (i < 6) {
+                        E(10000L, str, z);
+                        return 0L;
+                    }
+                } else {
+                    this.I = 0;
+                    String C = C(d.a);
+                    int currentTime = getConnectionsManager().getCurrentTime();
+                    if (z || !C.equals(this.n) || currentTime - this.h >= 180) {
+                        TL_account.inputSimStatus inputsimstatus = d.a;
+                        inputsimstatus.trigger = str;
+                        inputsimstatus.seq = w();
+                        inputsimstatus.check_date = (int) (System.currentTimeMillis() / 1000);
+                        inputsimstatus.fresh = true;
+                        this.n = C;
+                        StringBuilder p = g09.p("check (", str, "): ");
+                        p.append(f(inputsimstatus));
+                        v(p.toString());
+                        k(inputsimstatus, C);
+                        D();
+                        if (z2) {
+                            this.w = 0;
+                        }
+                        m();
+                        return inputsimstatus.seq;
+                    }
+                }
+            }
+        }
+        return 0L;
+    }
+
+    public final boolean e() {
+        TL_account.simBindState simbindstate = this.c;
+        if (getMessagesController().r4.B.f) {
+            return true;
+        }
+        return simbindstate != null && simbindstate.required;
+    }
+
+    public final void h(String str, String str2, String str3) {
+        f3b f3bVar = this.R;
+        if (f3bVar.f()) {
+            TL_account.inputSimBindDiagnosticEvent j = j(str);
+            j.ui_event = str2;
+            j.correlation_id = str3;
+            f3bVar.a(j);
+        }
+    }
+
+    public final void i(String str, String str2) {
+        if (this.R.f()) {
+            TL_account.inputSimBindDiagnosticEvent j = j("bind");
+            j.correlation_id = str2;
+            j.code_entry = str;
+            if (!"none".equals(str)) {
+                if (SmsReceiver.d) {
+                    j.retriever_result = SmsReceiver.b;
+                    j.retriever_error = SmsReceiver.c;
+                } else {
+                    j.retriever_result = "not_started";
+                }
+            }
+            this.R.a(j);
+        }
+    }
+
+    public final TL_account.inputSimBindDiagnosticEvent j(String str) {
+        String str2;
+        int i;
+        String str3;
+        NetworkCapabilities networkCapabilities;
+        Context context = a.b;
+        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = new TL_account.inputSimBindDiagnosticEvent();
+        inputsimbinddiagnosticevent.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
+        inputsimbinddiagnosticevent.trigger = str;
+        String str4 = "other";
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            Network activeNetwork = connectivityManager != null ? connectivityManager.getActiveNetwork() : null;
+            networkCapabilities = activeNetwork != null ? connectivityManager.getNetworkCapabilities(activeNetwork) : null;
+        } catch (Throwable unused) {
+        }
+        if (networkCapabilities == null) {
+            str2 = "offline";
+        } else if (networkCapabilities.hasTransport(1) || networkCapabilities.hasTransport(3)) {
+            str2 = "wifi";
+        } else {
+            if (networkCapabilities.hasTransport(0)) {
+                str2 = "cellular";
+            }
+            str2 = "other";
+        }
+        inputsimbinddiagnosticevent.network = str2;
+        inputsimbinddiagnosticevent.client_date = (int) (System.currentTimeMillis() / 1000);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        jd8 e = g3b.e(context);
+        int[] iArr = new int[1];
+        inputsimbinddiagnosticevent.subscriptions = g3b.f(context, iArr);
+        inputsimbinddiagnosticevent.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
+        inputsimbinddiagnosticevent.active_subscription_count = iArr[0];
+        inputsimbinddiagnosticevent.flags |= 10;
+        TL_account.simBindState simbindstate = this.c;
+        if (simbindstate != null && simbindstate.bound && simbindstate.primary) {
+            byte b = e.b;
+            if (b != 1) {
+                if (b == 2) {
+                    str4 = "no_subscription";
+                }
+            } else if (((int[]) e.c).length != 0) {
+                int i2 = this.d;
+                str4 = i2 <= 0 ? "bound_missing" : e.b(i2) ? "bound_ready" : "different_subscription";
+            } else if (Build.VERSION.SDK_INT < 29 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") != 0) {
+                str4 = "permission_missing";
+            }
+            inputsimbinddiagnosticevent.reason = str4;
+            int i3 = this.d;
+            inputsimbinddiagnosticevent.sim_changed = i3 > 0 && ((int[]) e.c).length > 0 && !e.b(i3);
+        }
+        byte b2 = e.b;
+        inputsimbinddiagnosticevent.sim_present = b2 == 1;
+        if (b2 == 1) {
+            TL_account.inputSimInfo inputsiminfo = new TL_account.inputSimInfo();
+            int i4 = this.d;
+            int i5 = (i4 <= 0 || !e.b(i4)) ? -1 : this.d;
+            if (i5 < 0) {
+                int[] iArr2 = (int[]) e.c;
+                if (iArr2.length == 1) {
+                    i5 = iArr2[0];
+                }
+            }
+            if (i5 > 0) {
+                inputsiminfo.subscription_id = i5;
+                inputsiminfo.flags |= 1;
+            } else if (((int[]) e.c).length > 1) {
+                inputsiminfo.ambiguous = true;
+            }
+            if (i5 > 0) {
+                int i6 = 0;
+                while (true) {
+                    int[] iArr3 = (int[]) e.c;
+                    if (i6 >= iArr3.length) {
+                        str3 = null;
+                        break;
+                    }
+                    if (iArr3[i6] == i5) {
+                        str3 = ((String[]) e.d)[i6];
+                        break;
+                    }
+                    i6++;
+                }
+            } else {
+                str3 = (String) e.e;
+            }
+            inputsiminfo.carrier = str3;
+            inputsimbinddiagnosticevent.sim = ((inputsiminfo.flags & 1) == 0 && !inputsiminfo.ambiguous && TextUtils.isEmpty(str3)) ? null : inputsiminfo;
+        }
+        int i7 = this.d;
+        if (i7 > 0) {
+            inputsimbinddiagnosticevent.local_bound_subscription_id = i7;
+            inputsimbinddiagnosticevent.flags |= 64;
+        }
+        if (simbindstate != null && (i = this.T) > 0) {
+            inputsimbinddiagnosticevent.cached_state_age_seconds = Math.max(0, Math.min(31536000, inputsimbinddiagnosticevent.client_date - i));
+            inputsimbinddiagnosticevent.flags |= 512;
+        }
+        inputsimbinddiagnosticevent.last_server_outcome = this.S;
+        return inputsimbinddiagnosticevent;
+    }
+
+    public final void k(TL_account.inputSimStatus inputsimstatus, String str) {
+        ArrayList arrayList = this.f;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (str.equals(C((TL_account.inputSimStatus) arrayList.get(size)))) {
+                arrayList.remove(size);
+            }
+        }
+        arrayList.add(inputsimstatus);
+        while (arrayList.size() > 8) {
+            arrayList.remove(0);
+        }
+    }
+
+    public final void l(int i, ege egeVar) {
+        this.V = false;
+        if (i != 0) {
+            h("recovery", "stuck", this.U);
+        }
+        an.h3(new cz1(egeVar, i, (byte) 5));
+    }
+
+    public final void m() {
+        int currentTime;
+        if (this.y) {
+            return;
+        }
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || (currentTime = getConnectionsManager().getCurrentTime()) < this.s || currentTime < this.w) {
+            return;
+        }
+        this.y = true;
+        TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) arrayList.get(0);
+        esc escVar = new esc();
+        escVar.status = inputsimstatus;
+        getConnectionsManager().sendRequest(escVar, new tn7(this, inputsimstatus, (byte) 29), 2);
+    }
+
+    public final boolean p() {
+        TL_account.simBindState simbindstate = this.c;
+        return (simbindstate == null || !simbindstate.limited || this.a) ? false : true;
+    }
+
+    public final boolean q(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return false;
+        }
+        for (String str2 : getMessagesController().r4.D.f) {
+            if (!str2.isEmpty() && str.startsWith(str2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean r() {
+        TL_account.simBindState simbindstate = this.c;
+        return simbindstate != null && simbindstate.bound && simbindstate.primary;
+    }
+
+    public final boolean s() {
+        TL_account.simBindState simbindstate = this.c;
+        return (simbindstate == null || !simbindstate.bound || simbindstate.primary) ? false : true;
+    }
+
+    public final void u(y2b y2bVar) {
+        Utilities.d.b(new oma((Object) this, (Object) y2bVar, (byte) 20));
+    }
+
+    public final void v(String str) {
+        if (z31.a) {
+            lk4.b("simbind" + this.currentAccount + ": " + str);
+        }
+    }
+
+    public final synchronized long w() {
+        long currentTimeMillis;
+        long j = this.e;
+        currentTimeMillis = j > 0 ? j + 1 : System.currentTimeMillis();
+        TL_account.simBindState simbindstate = this.c;
+        if (simbindstate != null) {
+            long j2 = simbindstate.last_seq;
+            if (j2 > 0 && j2 + 1 > currentTimeMillis) {
+                currentTimeMillis = j2 + 1;
+            }
+        }
+        this.e = currentTimeMillis;
+        z().edit().putLong("simb_seq", this.e).commit();
+        return currentTimeMillis;
+    }
+
+    public final void x() {
+        Utilities.d.b(new y2b(this, (byte) 11));
+    }
+
+    public final void y() {
+        if (p() || B() >= 0) {
+            an.h3(new y2b(this, (byte) 5));
+        }
+    }
+
+    public final SharedPreferences z() {
+        return wp7.w1(this.currentAccount).d4;
     }
 }

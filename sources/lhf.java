@@ -1,46 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class lhf {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public final class lhf {
+    public static final lhf a;
+    public static final /* synthetic */ lhf[] b;
 
     static {
-        b = !(Build.VERSION.SDK_INT >= 24);
+        lhf lhfVar = new lhf("DEFAULT", 0);
+        a = lhfVar;
+        b = new lhf[]{lhfVar, new lhf("SIGNED", 1), new lhf("FIXED", 2)};
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
-        }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (lhf.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
+    public static lhf[] values() {
+        return (lhf[]) b.clone();
     }
 }

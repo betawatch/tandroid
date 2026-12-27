@@ -1,30 +1,23 @@
 // default package
 
-import android.os.Trace;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class r07 implements ome {
-    public final /* synthetic */ c07 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ u07 c;
+public final class r07 implements Runnable {
+    public final /* synthetic */ MediaController a;
 
-    public r07(u07 u07Var, c07 c07Var, int i, long j) {
-        this.c = u07Var;
-        this.a = c07Var;
-        this.b = i;
+    public r07(MediaController mediaController) {
+        this.a = mediaController;
     }
 
-    @Override // ome
-    public final void a(long j) {
-        this.c.S0(this.a, this.b, j);
-    }
-
-    @Override // ome
-    public final void b() {
-        Trace.beginSection("dropVideoBuffer");
-        this.a.i(this.b);
-        Trace.endSection();
-        this.c.Y0(0, 1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        MediaController mediaController = this.a;
+        hh7 hh7Var = mediaController.y0;
+        if (hh7Var == null) {
+            return;
+        }
+        gk4.I(hh7Var.K1).e0(mediaController.y0.I0(), true, false);
     }
 }

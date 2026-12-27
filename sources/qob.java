@@ -1,189 +1,94 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qob implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ npb b;
+public final class qob extends View {
+    public final String a;
+    public final String b;
+    public final qi9 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public /* synthetic */ qob(npb npbVar, byte b) {
-        this.a = b;
-        this.b = npbVar;
+    public qob(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        qi9 qi9Var = new qi9(i, an.M(36.0f), an.M(36.0f), true, null);
+        this.c = qi9Var;
+        qi9Var.G(1);
+        qi9Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(an.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final npb npbVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: sob
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        npb npbVar2 = npbVar;
-                        switch (b4) {
-                            case 0:
-                                HashSet hashSet = npbVar2.L;
-                                int i = npbVar2.a;
-                                if (tLObject2 instanceof bjc) {
-                                    bjc bjcVar = (bjc) tLObject2;
-                                    kq7.w1(i).q4(bjcVar.users, false);
-                                    kq7.w1(i).j4(bjcVar.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<t6c> arrayList = bjcVar.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        t6c t6cVar = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(dm3.n(t6cVar.peer_id)));
-                                    }
-                                    npbVar2.N = Math.max(hashSet.size(), bjcVar.count);
-                                    npbVar2.O = true;
-                                } else if (tLObject2 instanceof cjc) {
-                                    cjc cjcVar = (cjc) tLObject2;
-                                    kq7.w1(i).q4(cjcVar.users, false);
-                                    kq7.w1(i).j4(cjcVar.chats, false);
-                                    ArrayList<t6c> arrayList2 = cjcVar.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        t6c t6cVar2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(dm3.n(t6cVar2.peer_id)));
-                                    }
-                                    npbVar2.N = cjcVar.count;
-                                    npbVar2.O = hashSet.size() >= npbVar2.N;
-                                }
-                                e38.f(i).k(e38.d3, new Object[0]);
-                                npbVar2.P = false;
-                                npbVar2.Q = System.currentTimeMillis();
-                                break;
-                            default:
-                                int i4 = npbVar2.a;
-                                ArrayList arrayList3 = npbVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof hlc) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((hlc) tLObject2).chats;
-                                    kq7.w1(i4).j4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(kq7.p1(chat));
-                                    }
-                                }
-                                npbVar2.U = false;
-                                npbVar2.V = true;
-                                e38.f(i4).k(e38.f3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                an.h3(new Runnable() { // from class: sob
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        npb npbVar2 = npbVar;
-                        switch (b4) {
-                            case 0:
-                                HashSet hashSet = npbVar2.L;
-                                int i = npbVar2.a;
-                                if (tLObject2 instanceof bjc) {
-                                    bjc bjcVar = (bjc) tLObject2;
-                                    kq7.w1(i).q4(bjcVar.users, false);
-                                    kq7.w1(i).j4(bjcVar.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<t6c> arrayList = bjcVar.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        t6c t6cVar = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(dm3.n(t6cVar.peer_id)));
-                                    }
-                                    npbVar2.N = Math.max(hashSet.size(), bjcVar.count);
-                                    npbVar2.O = true;
-                                } else if (tLObject2 instanceof cjc) {
-                                    cjc cjcVar = (cjc) tLObject2;
-                                    kq7.w1(i).q4(cjcVar.users, false);
-                                    kq7.w1(i).j4(cjcVar.chats, false);
-                                    ArrayList<t6c> arrayList2 = cjcVar.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        t6c t6cVar2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(dm3.n(t6cVar2.peer_id)));
-                                    }
-                                    npbVar2.N = cjcVar.count;
-                                    npbVar2.O = hashSet.size() >= npbVar2.N;
-                                }
-                                e38.f(i).k(e38.d3, new Object[0]);
-                                npbVar2.P = false;
-                                npbVar2.Q = System.currentTimeMillis();
-                                break;
-                            default:
-                                int i4 = npbVar2.a;
-                                ArrayList arrayList3 = npbVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof hlc) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((hlc) tLObject2).chats;
-                                    kq7.w1(i4).j4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(kq7.p1(chat));
-                                    }
-                                }
-                                npbVar2.U = false;
-                                npbVar2.V = true;
-                                e38.f(i4).k(e38.f3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                npbVar.getClass();
-                an.h3(new pob(npbVar, b3));
-                break;
-            case 3:
-                npbVar.getClass();
-                if (tL_error == null) {
-                    an.h3(new pob(npbVar, b3));
-                    break;
-                }
-                break;
-            case 4:
-                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                if (updates != null) {
-                    kq7.w1(npbVar.a).e4(updates.updates, updates.users, updates.chats, false, updates.date);
-                    an.h3(new pob(npbVar, b2));
-                    break;
-                }
-                break;
-            default:
-                an.h3(new kta((Object) npbVar, (Object) tLObject, (Object) tL_error, (byte) 29));
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int M = an.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((an.M(8.0f) * this.n) + an.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        qi9 qi9Var = this.c;
+        qi9Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        qi9Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * an.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, an.O(12.0f), an.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
+        canvas.drawText(this.a, an.O(80.0f), (getMeasuredHeight() / 2.0f) - an.O(4.0f), this.e);
+        canvas.drawText(this.b, an.O(80.0f), an.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = an.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = an.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

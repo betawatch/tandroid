@@ -16,10 +16,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dx extends FrameLayout implements ppd, ay {
-    public final zu5 a;
+public final class dx extends FrameLayout implements god, ay {
+    public final xu5 a;
     public final bz b;
     public yx c;
     public final bx d;
@@ -30,16 +30,16 @@ public final class dx extends FrameLayout implements ppd, ay {
     public int r;
     public final Paint s;
 
-    public dx(Activity activity, zu5 zu5Var, bz bzVar) {
+    public dx(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
         this.s = new Paint();
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
-        bx bxVar = new bx(this, activity, zu5Var);
+        bx bxVar = new bx(this, activity, xu5Var);
         this.d = bxVar;
         bxVar.setPadding(0, an.M(8.0f), 0, an.M(8.0f));
-        addView(bxVar, tzg.c(-2.0f, -1));
-        cx cxVar = new cx(this, activity, zu5Var, bzVar);
+        addView(bxVar, hyg.c(-2.0f, -1));
+        cx cxVar = new cx(this, activity, xu5Var, bzVar);
         this.e = cxVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
         int M = an.M(16.0f);
@@ -48,9 +48,9 @@ public final class dx extends FrameLayout implements ppd, ay {
         int M2 = an.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        e38.i(cxVar);
+        q28.i(cxVar);
         bxVar.addView(cxVar, layoutParams);
-        bxVar.setOnScrollChangeListener(new ax(zu5Var, (byte) 0));
+        bxVar.setOnScrollChangeListener(new ax(xu5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -61,13 +61,13 @@ public final class dx extends FrameLayout implements ppd, ay {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = uy6.e(i, spannableString);
+            int e = gy6.e(i, spannableString);
             if (e == 1) {
-                spannableString.setSpan(new no2(19), i, i + 1, 33);
+                spannableString.setSpan(new mo2(19), i, i + 1, 33);
             } else if (e == 2) {
-                spannableString.setSpan(new no2(20), i, i + 1, 33);
+                spannableString.setSpan(new mo2(20), i, i + 1, 33);
             } else if (e == 3 && indexOf > i) {
-                spannableString.setSpan(new no2(6), i, indexOf, 33);
+                spannableString.setSpan(new mo2(6), i, indexOf, 33);
             }
             i = indexOf + 1;
         }
@@ -76,12 +76,12 @@ public final class dx extends FrameLayout implements ppd, ay {
     public final SpannableString a(CharSequence charSequence, String str) {
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = uy6.a;
+        Pattern pattern = gy6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = uy6.e(i, spannableString);
+                int e = gy6.e(i, spannableString);
                 int i3 = i;
                 while (i3 < i2) {
                     cArr[i3] = (e == 3 || i3 == i) ? ' ' : spannableString.charAt(i3);
@@ -94,12 +94,12 @@ public final class dx extends FrameLayout implements ppd, ay {
             }
         }
         String str2 = new String(cArr);
-        aj2 aj2Var = new aj2(this, spannableString, (byte) 29);
-        x39 x39Var = uo2.a;
+        zi2 zi2Var = new zi2(this, spannableString, (byte) 29);
+        x29 x29Var = to2.a;
         if (str2.length() == spannableString.length()) {
-            String b = x39.b(str);
+            String b = x29.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
-                uo2.a.e(str2, b, new eb2((Object) spannableString, (Object) aj2Var, (byte) 7));
+                to2.a.e(str2, b, new db2((Object) spannableString, (Object) zi2Var, (byte) 7));
             }
         }
         return spannableString;
@@ -113,7 +113,7 @@ public final class dx extends FrameLayout implements ppd, ay {
         }
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -126,7 +126,7 @@ public final class dx extends FrameLayout implements ppd, ay {
         if (this.c == null) {
             return -1;
         }
-        return g19.i(this.a, 18.0f, this.c.m() + an.M(16.0f));
+        return g09.i(this.a, 18.0f, this.c.m() + an.M(16.0f));
     }
 
     @Override // ay
@@ -134,7 +134,7 @@ public final class dx extends FrameLayout implements ppd, ay {
         if (this.c == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, this.c.n() + an.M(16.0f));
+        return g09.D(this.a, 18.0f, this.c.n() + an.M(16.0f));
     }
 
     @Override // ay
@@ -142,14 +142,14 @@ public final class dx extends FrameLayout implements ppd, ay {
         if (this.c == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, this.c.o() + an.M(16.0f));
+        return g09.D(this.a, 18.0f, this.c.o() + an.M(16.0f));
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
-    @Override // android.view.View, xpd
+    @Override // android.view.View, ood
     public final void invalidate() {
         this.e.invalidate();
         super.invalidate();
@@ -191,7 +191,7 @@ public final class dx extends FrameLayout implements ppd, ay {
             int lineCount = staticLayout.getLineCount();
             int i = 0;
             while (i < lineCount) {
-                int e = uy6.e(staticLayout.getLineStart(i), text);
+                int e = gy6.e(staticLayout.getLineStart(i), text);
                 Paint paint = this.s;
                 if (e == 1) {
                     paint.setColor(640993113);

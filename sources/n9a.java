@@ -1,24 +1,22 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
+import android.graphics.Bitmap;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n9a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final /* synthetic */ RtpReceiver a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public interface n9a {
+    Surface a();
 
-    public /* synthetic */ n9a(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
+    se3 b();
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        this.a.lambda$dispose$2(j);
-    }
+    int d();
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        this.a.lambda$SetObserver$3(j);
-    }
+    int e(Bitmap bitmap, ay2 ay2Var);
+
+    void f();
+
+    boolean g();
+
+    boolean h(long j);
 }

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum ezd extends u0e {
+public enum ezd extends izd {
     public ezd() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+        super("ScriptData", 5);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        u0e.a(eydVar, in1Var, u0e.O, u0e.V);
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        izd.d(swdVar, hn1Var, this, izd.J);
     }
 }

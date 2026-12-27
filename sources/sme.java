@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class sme extends x63 {
-    public final te8 b;
-    public final te8 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    public sme(z5e z5eVar) {
-        super(z5eVar);
-        this.b = new te8(rnf.a);
-        this.c = new te8(4);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class sme extends ViewOutlineProvider {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ float b;
+
+    public sme(int i, float f) {
+        this.a = i;
+        this.b = f;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int i = this.a;
+        int height = view.getHeight() - i;
+        float f = this.b;
+        int i2 = this.a;
+        outline.setRoundRect(i2, i2, width - i, height, f);
     }
 }

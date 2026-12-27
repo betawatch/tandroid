@@ -1,60 +1,63 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class mw9 implements aqd {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ow9 d;
+public final /* synthetic */ class mw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fx9 b;
 
-    public mw9(ow9 ow9Var, Layout layout, int i, int i2) {
-        this.d = ow9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ mw9(fx9 fx9Var, byte b) {
+        this.a = b;
+        this.b = fx9Var;
     }
 
-    @Override // aqd
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // aqd
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // aqd
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // aqd
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // aqd
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        k6c k6cVar;
-        TL_iv.RichText richText;
-        jn0 c1 = this.d.c.c1();
-        return (c1 == null || (pageBlock = c1.b) == null || (k6cVar = pageBlock.caption) == null || (richText = k6cVar.text) == null) ? "" : r3a.r(richText, null, true);
-    }
-
-    @Override // aqd
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // aqd
-    public final int getY() {
-        return this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fx9 fx9Var = this.b;
+        switch (b) {
+            case 0:
+                fx9Var.O0();
+                break;
+            case 1:
+                if (fx9Var.O0 != 0) {
+                    fx9Var.e0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (fx9Var.O0 != 1) {
+                    fx9Var.l0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 3:
+                if (fx9Var.O0 != 2) {
+                    fx9Var.z0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 4:
+                fx9Var.v0();
+                break;
+            case 5:
+                fx9Var.E0(2147483646, 0, true);
+                hj7 hj7Var = fx9Var.S0;
+                if (hj7Var != null) {
+                    hj7Var.f(false);
+                    fx9Var.S0 = null;
+                    break;
+                }
+                break;
+            default:
+                fx9Var.E0(0, 0, false);
+                hj7 hj7Var2 = fx9Var.S0;
+                if (hj7Var2 != null) {
+                    hj7Var2.f(true);
+                    fx9Var.S0 = null;
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -4,30 +4,30 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class njd extends TLMethod {
-    public int limit;
-    public TLRPC.InputWebFileLocation location;
-    public int offset;
+    public long amount;
+    private int flags;
+    public boolean withdraw_all;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_upload_webFile.TLdeserialize(inputSerializedData, i, z);
+        return (qpc) TLObject.TLdeserialize("walletStakingPrepared", 1050820527 != i ? null : new qpc(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.getWebFile";
+        return "wallet.unstake";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(619086221);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-194034900);
+        int flag = TLObject.setFlag(this.flags, 1, this.withdraw_all);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

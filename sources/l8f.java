@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class l8f {
-    public final l7f a;
-    public final float[] b;
-    public final float[] c;
-    public final double d;
-    public final double e;
-    public final boolean f;
-    public final float[] g;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class l8f extends k8f {
+    @Override // k8f, z9h
+    public final boolean b() {
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
+    }
 
-    public l8f(l7f l7fVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
-        this.a = l7fVar;
-        this.b = fArr;
-        this.c = fArr2;
-        this.d = d;
-        this.e = d2;
-        this.f = z;
-        this.g = fArr3;
+    @Override // k8f, z9h
+    public final boolean c() {
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
+    }
+
+    @Override // k8f, z9h
+    public final void f() {
+        this.a.setSystemBarsBehavior(2);
     }
 }

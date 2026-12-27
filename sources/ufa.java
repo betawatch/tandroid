@@ -1,126 +1,85 @@
 // default package
 
-import android.view.WindowManager;
-import java.util.Arrays;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashMap;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ufa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SecretMediaViewer b;
+public abstract class ufa extends View.AccessibilityDelegate {
+    public static final String c = "android.widget.SeekBar";
+    public final HashMap a = new HashMap(4);
+    public final ke b = new ke(this, 17);
 
-    public /* synthetic */ ufa(SecretMediaViewer secretMediaViewer, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
+    public boolean a() {
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Locale locale;
-        String format;
-        byte b = this.a;
-        byte b2 = 4;
-        SecretMediaViewer secretMediaViewer = this.b;
-        switch (b) {
-            case 0:
-                secretMediaViewer.M0 = null;
-                secretMediaViewer.o0 = (byte) 0;
-                secretMediaViewer.e.setLayerType(0, null);
-                secretMediaViewer.e.setVisibility(4);
-                secretMediaViewer.s = false;
-                secretMediaViewer.P = null;
-                secretMediaViewer.O = false;
-                secretMediaViewer.j();
-                an.i3(new ufa(secretMediaViewer, b2), 50L);
-                break;
-            case 1:
-                pga pgaVar = secretMediaViewer.e;
-                if (pgaVar != null) {
-                    pgaVar.setLayerType(0, null);
-                    secretMediaViewer.e.setVisibility(4);
-                    secretMediaViewer.o0 = (byte) 0;
-                    secretMediaViewer.s = false;
-                    secretMediaViewer.P = null;
-                    secretMediaViewer.O = false;
-                    secretMediaViewer.j();
-                    an.i3(new ufa(secretMediaViewer, b2), 50L);
-                    secretMediaViewer.e.setScaleX(1.0f);
-                    secretMediaViewer.e.setScaleY(1.0f);
-                    break;
-                }
-                break;
-            case 2:
-                us8 us8Var = secretMediaViewer.H;
-                if (us8Var != null) {
-                    long S = us8Var.S();
-                    long U = secretMediaViewer.H.U();
-                    if (U == -9223372036854775807L) {
-                        S = 0;
-                        U = 0;
-                    }
-                    if (U > 0) {
-                        ame ameVar = secretMediaViewer.S;
-                        if (!ameVar.f) {
-                            ameVar.h(false, S / U);
-                            secretMediaViewer.T.invalidate();
-                        }
-                    }
-                    int[] iArr = secretMediaViewer.l1;
-                    Arrays.fill(iArr, 0);
-                    int[] iArr2 = secretMediaViewer.m1;
-                    Arrays.fill(iArr2, 0);
-                    us8 us8Var2 = secretMediaViewer.H;
-                    if (us8Var2 != null) {
-                        long max = Math.max(0L, us8Var2.S()) / 1000;
-                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
-                        iArr[0] = (int) (max / 60);
-                        iArr[1] = (int) (max % 60);
-                        iArr2[0] = (int) (max2 / 60);
-                        iArr2[1] = (int) (max2 % 60);
-                    }
-                    int i = iArr[0];
-                    if (i >= 60) {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
-                    } else {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
-                    }
-                    int i2 = iArr2[0];
-                    String format2 = i2 >= 60 ? String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1])) : String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
-                    secretMediaViewer.U.l(format + " / " + format2, false);
-                    if (secretMediaViewer.H.c0()) {
-                        an.i3(secretMediaViewer.k1, 17L);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                secretMediaViewer.n(false, true);
-                break;
-            default:
-                qz5 qz5Var = secretMediaViewer.k0;
-                if (qz5Var != null) {
-                    qz5Var.a();
-                    secretMediaViewer.k0 = null;
-                }
-                secretMediaViewer.h.f0(null);
-                try {
-                    if (secretMediaViewer.d.getParent() != null) {
-                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
-                    }
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-                secretMediaViewer.l0 = false;
-                break;
+    public boolean b() {
+        return true;
+    }
+
+    public abstract void c(boolean z);
+
+    public CharSequence d() {
+        return null;
+    }
+
+    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        accessibilityNodeInfo.setClassName(c);
+        CharSequence d = d();
+        if (!TextUtils.isEmpty(d)) {
+            accessibilityNodeInfo.setText(d);
+        }
+        if (a()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        }
+        if (b()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
         }
     }
 
-    public /* synthetic */ ufa(SecretMediaViewer secretMediaViewer, zt8 zt8Var, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
+    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
+        e(null, accessibilityNodeInfo);
+    }
+
+    public boolean g(View view, int i, Bundle bundle) {
+        if (i != 4096 && i != 8192) {
+            return false;
+        }
+        c(i == 8192);
+        if (view != null) {
+            WeakHashMap weakHashMap = dme.a;
+            if (view.isAttachedToWindow()) {
+                HashMap hashMap = this.a;
+                Runnable runnable = (Runnable) hashMap.get(view);
+                if (runnable == null) {
+                    runnable = new wz9(this, view, (byte) 25);
+                    hashMap.put(view, runnable);
+                    view.addOnAttachStateChangeListener(this.b);
+                } else {
+                    view.removeCallbacks(runnable);
+                }
+                view.postDelayed(runnable, 400L);
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        e(view, accessibilityNodeInfo);
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (super.performAccessibilityAction(view, i, bundle)) {
+            return true;
+        }
+        return g(view, i, bundle);
     }
 }

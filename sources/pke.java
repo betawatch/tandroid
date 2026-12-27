@@ -1,72 +1,88 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pke {
-    public final Context a;
-    public boolean b;
-    public mke c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+public final class pke implements dje {
+    public final eje a;
+    public final Object b = new Object();
+    public final tjd c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final /* synthetic */ qke h;
 
-    public pke(Context context) {
-        this.a = context;
+    public pke(qke qkeVar, Context context, cje cjeVar, kq2 kq2Var, nch nchVar, List list, tjd tjdVar, long j, boolean z) {
+        this.h = qkeVar;
+        this.c = tjdVar;
+        this.d = z;
+        this.e = j;
+        eje a = cjeVar.a(context, kq2Var, this, bv3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(nchVar);
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
+    @Override // dje
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (pe4 e) {
+            this.c.accept(e);
         }
-        this.g = 0.0f;
-        y2b.x(this.e, 0.0f);
     }
 
     public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
-                }
-                this.g = f;
-                y2b.x(this.e, f);
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 <= 0 || (i = this.f) >= -1) {
+                z = false;
+            } else {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
             }
         }
-        f = 0.0f;
         if (z) {
+            this.a.k(-3L);
         }
-        this.g = f;
-        y2b.x(this.e, f);
+    }
+
+    @Override // dje
+    public final void c(lie lieVar) {
+        this.c.accept(pe4.e(lieVar));
+    }
+
+    @Override // dje
+    public final void i(int i, int i2) {
+        ryb rybVar;
+        try {
+            rybVar = this.h.f.a(i, i2);
+        } catch (pe4 e) {
+            this.c.accept(e);
+            rybVar = null;
+        }
+        this.a.p(rybVar);
+    }
+
+    @Override // dje
+    public final void j(long j, boolean z) {
+        if (this.d) {
+            return;
+        }
+        synchronized (this.b) {
+            this.g++;
+        }
+        b();
+    }
+
+    @Override // dje
+    public final void l(float f) {
     }
 }

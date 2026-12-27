@@ -1,16 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class nzf extends enf implements y4g {
-    public static y4g asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class nzf implements f68 {
+    public static final nzf a = new nzf();
+
+    static {
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof y4g ? (y4g) queryLocalInterface : new gtf(iBinder);
+        throw null;
     }
 }

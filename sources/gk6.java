@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gk6 extends yq6 {
-    public final byte d;
+public abstract class gk6 {
+    public static final fk6 a;
+    public static final fk6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gk6(int i) {
-        this.d = i;
+    static {
+        cd9 cd9Var = cd9.c;
+        fk6 fk6Var = null;
+        try {
+            fk6Var = (fk6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = fk6Var;
+        b = new fk6();
     }
 }

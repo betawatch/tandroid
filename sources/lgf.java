@@ -1,40 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class lgf {
-    public static final ek0 a = new ek0("GoogleSignInCommon", new String[0]);
+public final class lgf extends c4 {
+    public static final Parcelable.Creator<lgf> CREATOR = new kff(12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public lgf(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public static void b(Context context) {
-        mgf.e1(context).n1();
-        Set set = ac5.a;
-        synchronized (set) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof lgf) {
+            lgf lgfVar = (lgf) obj;
+            if (this.a == lgfVar.a && this.b == lgfVar.b && this.c == lgfVar.c && this.d == lgfVar.d) {
+                return true;
+            }
         }
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((ac5) it.next()).b();
-        }
-        bc5.a();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder p = rw2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        s4h.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        s4h.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        s4h.s(parcel, r);
     }
 }

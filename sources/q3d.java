@@ -6,24 +6,28 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class q3d extends TLMethod {
+    public int msg_id;
     public TLRPC.InputPeer peer;
+    public TLRPC.TL_textWithEntities text;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (jlc) TLObject.TLdeserialize("messages.checkedHistoryImportPeer", -1571952873 != i ? null : new jlc(), inputSerializedData, i, z);
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.checkHistoryImportPeer";
+        return "messages.editFactCheck";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1573261059);
+        outputSerializedData.writeInt32(92925557);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

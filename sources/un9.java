@@ -1,53 +1,143 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.Context;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class un9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ oo9 e;
+public abstract class un9 {
+    public final vn9 a = new vn9();
+    public boolean b = false;
 
-    public un9(oo9 oo9Var, View view, Path path, RectF rectF) {
-        this.e = oo9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public void B(wn9 wn9Var) {
+        this.a.registerObserver(wn9Var);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int u0 = ord.u0(ord.X5, this.e.r2);
-        Paint paint = this.a;
-        paint.setColor(gr2.p(u0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    public final void C(boolean z) {
+        if (this.a.a()) {
+            ujd.b("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
+        } else {
+            this.b = z;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final qo9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = b4e.a;
+            Trace.beginSection("RV CreateView");
+            qo9 x = x(viewGroup, i);
+            if (x.a.getParent() != null) {
+                throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
+            }
+            x.f = i;
+            Trace.endSection();
+            return x;
+        } catch (Throwable th) {
+            int i3 = b4e.a;
+            Trace.endSection();
+            throw th;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public int b() {
+        return 14;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public long c(int i) {
+        return -1L;
+    }
+
+    public int d(int i) {
+        return 0;
+    }
+
+    public int e() {
+        return b();
+    }
+
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void m(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void w(qo9 qo9Var, int i, List list) {
+        t(qo9Var, i);
+    }
+
+    public qo9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        wr0 wr0Var = new wr0(context);
+        wr0Var.setOrientation(0);
+        wr0Var.setPadding(an.M(16.0f), an.M(8.0f), an.M(16.0f), an.M(8.0f));
+        ac acVar = new ac(context, (byte) 13);
+        wr0Var.b = acVar;
+        q28.i(acVar);
+        acVar.setTextSize(1, 16.0f);
+        int i2 = fqd.A6;
+        hrd.X(acVar, i2, null);
+        acVar.setTag(Integer.valueOf(i2));
+        acVar.setMaxLines(2);
+        acVar.setEllipsize(TextUtils.TruncateAt.END);
+        wr0Var.addView(acVar, hyg.q(-1, -2, 1.0f, 16, 0, 0, an.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        wr0Var.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = fqd.s6;
+        hrd.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        wr0Var.addView(textView, hyg.p(-2, -2, 0.0f, 16));
+        wr0Var.setLayoutParams(new co9(-1, -2));
+        return new zm9(wr0Var);
+    }
+
+    public void A(qo9 qo9Var) {
+    }
+
+    public void y(qo9 qo9Var) {
+    }
+
+    public void z(qo9 qo9Var) {
+    }
+
+    public void t(qo9 qo9Var, int i) {
     }
 }

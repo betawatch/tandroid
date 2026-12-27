@@ -3,29 +3,47 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class x8c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public byte[] option;
-    public String text;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class x8c extends p8c {
+    public byte[] data;
+    private int flags;
+    public long query_id;
+    public ifc query_type;
+    public long user_id;
+    public TL_wallet.card wallet_card;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "sponsoredMessageReportOption";
+        return "updateBotProfileWidgetQuery";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.option = inputSerializedData.readByteArray(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.query_type = ifc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1124938064);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-1444874970);
+        int flag = TLObject.setFlag(this.flags, 1, this.wallet_card != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallet_card.serializeToStream(outputSerializedData);
+        }
     }
 }

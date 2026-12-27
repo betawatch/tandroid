@@ -1,96 +1,61 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ly5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public final class ly5 {
+    public final String a;
+    public final float b;
+    public final int c;
+    public final String d;
 
-    public ly5(URL url) {
-        this.a = url;
+    public ly5(float f, int i, String str, String str2) {
+        int i2 = jmg.a;
+        this.a = str == null ? "" : str;
+        this.b = f;
+        this.c = i;
+        this.d = str2;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            po6.o("Content-Length exceeds max size of 1048576");
-            return null;
+        if (!(obj instanceof ly5)) {
+            return false;
         }
-        InputStream inputStream = openConnection.getInputStream();
-        try {
-            f81 f81Var = new f81(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = f81Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = s2g.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (f81Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = s2g.a(arrayDeque, 2147483639);
-                }
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                po6.o("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                yz.b(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
-        }
+        ly5 ly5Var = (ly5) obj;
+        return m1h.a(this.a, ly5Var.a) && Float.compare(this.b, ly5Var.b) == 0 && this.c == ly5Var.c && m1h.a(this.d, ly5Var.d);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        ymf ymfVar = new ymf(ly5.class.getSimpleName(), (byte) 6);
+        ymf ymfVar2 = new ymf((byte) 3);
+        ((ymf) ymfVar.d).d = ymfVar2;
+        ymfVar.d = ymfVar2;
+        ymfVar2.c = this.a;
+        ymfVar2.b = "text";
+        String valueOf = String.valueOf(this.b);
+        qlf qlfVar = new qlf((byte) 3);
+        ((ymf) ymfVar.d).d = qlfVar;
+        ymfVar.d = qlfVar;
+        qlfVar.c = valueOf;
+        qlfVar.b = "confidence";
+        String valueOf2 = String.valueOf(this.c);
+        qlf qlfVar2 = new qlf((byte) 3);
+        ((ymf) ymfVar.d).d = qlfVar2;
+        qlfVar2.c = valueOf2;
+        qlfVar2.b = "index";
+        ymf ymfVar3 = new ymf((byte) 3);
+        qlfVar2.d = ymfVar3;
+        ymfVar.d = ymfVar3;
+        ymfVar3.c = this.d;
+        ymfVar3.b = "mid";
+        return ymfVar.toString();
     }
 }

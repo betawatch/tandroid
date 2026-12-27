@@ -1,45 +1,78 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jhb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ d01[] c;
+public final class jhb extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ jhb(d01[] d01VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = d01VarArr;
-        this.b = editTextBoldCursor;
+    static {
+        yae.h(new jhb());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d01[] d01VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                d01VarArr[0].s0(true);
-                editTextBoldCursor.requestFocus();
-                an.h3(new k(editTextBoldCursor, (byte) 6));
-                break;
-            case 1:
-                an.x1(editTextBoldCursor);
-                d01VarArr[0].dismiss();
-                break;
-            default:
-                an.x1(editTextBoldCursor);
-                d01VarArr[0].dismiss();
-                break;
+    public static zae i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        zae M = zae.M(jhb.class);
+        M.d = i;
+        M.A = i2;
+        long j = tL_starsTopupOption.stars;
+        M.C = j;
+        M.m = oo6.H(' ', "StarsCount", (int) j);
+        M.n = tL_starsTopupOption.loadingStorePrice ? null : vk0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
+        M.H = tL_starsTopupOption;
+        return M;
+    }
+
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        khb khbVar = (khb) view;
+        int i = zaeVar.A;
+        CharSequence charSequence = zaeVar.m;
+        CharSequence charSequence2 = zaeVar.n;
+        ip ipVar = khbVar.e;
+        TextView textView = khbVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        khbVar.n = i;
+        if (!equals) {
+            khbVar.r.f(true, i);
         }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (khbVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                khbVar.f = spannableString;
+                spannableString.setSpan(new xn6(an.M(55.0f), ipVar), 0, khbVar.f.length(), 33);
+            }
+            charSequence2 = khbVar.f;
+        }
+        ipVar.setText(charSequence2);
+        float f = oo6.a0 ? -1.0f : 1.0f;
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * an.M(2.66f)).setDuration(320L).setInterpolator(c93.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * an.M(2.66f));
+        }
+        khbVar.h = z;
+        khbVar.invalidate();
     }
 
-    public /* synthetic */ jhb(EditTextBoldCursor editTextBoldCursor, d01[] d01VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = d01VarArr;
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.A == zaeVar2.A && zaeVar.d == zaeVar2.d && TextUtils.equals(zaeVar.n, zaeVar2.n);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new khb(context, bqdVar);
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d;
     }
 }

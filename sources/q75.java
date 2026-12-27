@@ -1,50 +1,54 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q75 implements Runnable {
+public final /* synthetic */ class q75 implements ege {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b85 b;
+    public final /* synthetic */ a85 b;
 
-    public /* synthetic */ q75(b85 b85Var, byte b) {
+    public /* synthetic */ q75(a85 a85Var, byte b) {
         this.a = b;
-        this.b = b85Var;
+        this.b = a85Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ege
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
         byte b = this.a;
-        b85 b85Var = this.b;
+        a85 a85Var = this.b;
         switch (b) {
             case 0:
-                String str = b85Var.j2;
-                if (!TextUtils.isEmpty(str)) {
-                    o1d o1dVar = new o1d();
-                    o1dVar.q = str;
-                    o1dVar.limit = 50;
-                    b85Var.k2 = ConnectionsManager.getInstance(b85Var.a).sendRequest(o1dVar, new l34(b85Var, str, (byte) 9));
-                    break;
-                }
+                ((Boolean) obj).getClass();
+                a85Var.dismiss();
                 break;
             case 1:
-                b85Var.dismiss();
-                break;
-            case 2:
-                b85Var.h2.O(false);
+                ArrayList arrayList = a85Var.g2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
                 break;
             default:
-                e eVar = b85Var.q1;
-                if (eVar != null) {
-                    ti0 ti0Var = new ti0();
-                    ti0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), ti0Var);
-                    break;
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                ltc ltcVar = new ltc();
+                ltcVar.birthday = tL_birthday2;
+                TLRPC.UserFull c2 = wp7.w1(a85Var.a).c2(aee.h(a85Var.a).e());
+                if (c2 != null) {
+                    tL_birthday = c2.birthday;
+                    c2.flags2 |= 32;
+                    c2.birthday = tL_birthday2;
+                } else {
+                    tL_birthday = null;
                 }
+                ConnectionsManager.getInstance(a85Var.a).sendRequest(ltcVar, new aq0((Object) a85Var, (Object) c2, (Object) tL_birthday, (byte) 27), 1024);
+                wp7.w1(a85Var.a).n2();
+                wp7.w1(a85Var.a).C4(0L, "BIRTHDAY_SETUP");
+                q28.f(a85Var.a).k(q28.u1, new Object[0]);
+                a85Var.h2.O(true);
                 break;
         }
     }

@@ -1,352 +1,711 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Point;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.OverScroller;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class nt8 extends NestedScrollView {
-    public final Paint c0;
-    public final z8b d0;
-    public boolean e0;
-    public float f0;
-    public float g0;
-    public float h0;
-    public final Method i0;
-    public final OverScroller j0;
-    public boolean k0;
-    public int l0;
-    public int m0;
-    public float n0;
-    public boolean o0;
-    public int p0;
-    public final qt8 q0;
-    public final FrameLayout r0;
+public final class nt8 extends o8b {
+    public float[] M1;
+    public float[] N1;
+    public float O1;
+    public boolean P1;
+    public int Q1;
+    public RectF R1;
+    public TextPaint S1;
+    public float T1;
+    public float U1;
+    public String[] V1;
+    public pt8 W1;
+    public float X1;
+    public int Y1;
+    public int Z1;
+    public int a2;
 
-    public nt8(Context context, qt8 qt8Var, FrameLayout frameLayout) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c0 = paint;
-        this.n0 = 1.0f;
-        this.p0 = -1;
-        this.q0 = qt8Var;
-        this.r0 = frameLayout;
-        setClipChildren(false);
-        setOverScrollMode(2);
-        paint.setColor(-16777216);
-        setFadingEdgeLength(an.M(12.0f));
-        setVerticalFadingEdgeEnabled(true);
-        setWillNotDraw(false);
-        z8b z8bVar = new z8b((Object) qt8Var, (kt4) z8b.p, 0.0f);
-        this.d0 = z8bVar;
-        z8bVar.m.b(100.0f);
-        z8bVar.f(1.0f);
-        z8bVar.b(new y30(this, (byte) 11));
-        z8bVar.a(new yy0(this, (byte) 8));
-        z8bVar.m.a(1.0f);
-        try {
-            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
-            this.i0 = declaredMethod;
-            declaredMethod.setAccessible(true);
-        } catch (Exception e) {
-            this.i0 = null;
-            mk4.g(e, true);
+    @Override // gi0
+    public final void A(boolean z, boolean z2, boolean z3) {
+        super.A(z, z2, z3);
+        nn1 nn1Var = this.l0;
+        if (nn1Var == null || ((n8b) nn1Var).b == null) {
+            return;
         }
-        try {
-            Field declaredField = NestedScrollView.class.getDeclaredField("d");
-            declaredField.setAccessible(true);
-            this.j0 = (OverScroller) declaredField.get(this);
-        } catch (Exception e2) {
-            this.j0 = null;
-            mk4.g(e2, true);
-        }
+        tn1 tn1Var = this.k0;
+        N(tn1Var.k, tn1Var.l, z2);
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean A(int i, int i2) {
-        if (i2 == 0) {
-            this.d0.d();
-            this.e0 = true;
-            this.f0 = this.q0.getTranslationY();
-            F();
+    @Override // gi0
+    public final void C(int i, int i2) {
+        ArrayList arrayList;
+        RectF rectF = this.R1;
+        if (this.l0 == null || this.P1) {
+            return;
         }
-        return true;
+        RectF rectF2 = this.L0;
+        float degrees = (float) (Math.toDegrees(Math.atan2((rectF2.centerY() + an.M(16.0f)) - i2, rectF2.centerX() - i)) - 90.0d);
+        float f = 0.0f;
+        if (degrees < 0.0f) {
+            degrees = (float) (degrees + 360.0d);
+        }
+        float f2 = degrees / 360.0f;
+        float f3 = 0.0f;
+        int i3 = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i3 >= arrayList.size()) {
+                i3 = -1;
+                f3 = 0.0f;
+                break;
+            }
+            if (((ot8) arrayList.get(i3)).n || ((ot8) arrayList.get(i3)).o != 0.0f) {
+                if (f2 > f3) {
+                    float f4 = this.N1[i3] + f3;
+                    if (f2 < f4) {
+                        f = f4;
+                        break;
+                    }
+                }
+                f3 += this.N1[i3];
+            }
+            i3++;
+        }
+        if (this.Q1 != i3 && i3 >= 0) {
+            this.Q1 = i3;
+            invalidate();
+            this.W1.setVisibility(0);
+            lh6 lh6Var = (lh6) arrayList.get(i3);
+            pt8 pt8Var = this.W1;
+            String str = lh6Var.a.d;
+            int i4 = (int) this.M1[this.Q1];
+            int i5 = lh6Var.m;
+            pt8Var.Q.setText(str);
+            TextView textView = pt8Var.R;
+            textView.setText(Integer.toString(i4));
+            textView.setTextColor(i5);
+            this.W1.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_31));
+            double width = rectF.width() / 2.0f;
+            int min = (int) Math.min(rectF.centerX() + (Math.cos(Math.toRadians((f * 360.0f) - 90.0f)) * width), rectF.centerX() + (Math.cos(Math.toRadians((f3 * 360.0f) - 90.0f)) * width));
+            int i6 = min >= 0 ? min : 0;
+            if (this.W1.getMeasuredWidth() + i6 > getMeasuredWidth() - an.M(16.0f)) {
+                i6 -= (this.W1.getMeasuredWidth() + i6) - (getMeasuredWidth() - an.M(16.0f));
+            }
+            int min2 = ((int) Math.min(rectF.centerY(), (int) Math.min((Math.sin(Math.toRadians(r7)) * width) + rectF.centerY(), (Math.sin(Math.toRadians(r13)) * width) + rectF.centerY()))) - an.M(50.0f);
+            this.W1.setTranslationX(i6);
+            this.W1.setTranslationY(min2);
+            an.c4(this);
+        }
+        x((this.K0 * this.k0.k) - gi0.o1);
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final void C(int i) {
-        OverScroller overScroller;
-        if (this.e0 && i == 0) {
-            this.e0 = false;
-            if (this.f0 != 0.0f && (overScroller = this.j0) != null && overScroller.isFinished()) {
-                float f = this.h0;
-                z8b z8bVar = this.d0;
-                if (!z8bVar.f) {
-                    z8bVar.a = f;
-                    z8bVar.h();
+    @Override // gi0
+    public final boolean D(nn1 nn1Var) {
+        n8b n8bVar = (n8b) nn1Var;
+        boolean D = super.D(n8bVar);
+        if (n8bVar != null) {
+            this.M1 = new float[n8bVar.d.size()];
+            this.N1 = new float[n8bVar.d.size()];
+            A(false, true, false);
+        }
+        return D;
+    }
+
+    @Override // gi0
+    public final void J(nn1 nn1Var, long j) {
+        int length = nn1Var.a.length;
+        long j2 = j - (j % 86400000);
+        int i = 0;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (j2 >= nn1Var.a[i2]) {
+                i = i2;
+            }
+        }
+        float length2 = nn1Var.b.length < 2 ? 0.5f : 1.0f / nn1Var.a.length;
+        tn1 tn1Var = this.k0;
+        if (i == 0) {
+            tn1Var.k = 0.0f;
+            tn1Var.l = length2;
+            return;
+        }
+        if (i >= nn1Var.a.length - 1) {
+            tn1Var.k = 1.0f - length2;
+            tn1Var.l = 1.0f;
+            return;
+        }
+        float f = i * length2;
+        tn1Var.k = f;
+        float f2 = f + length2;
+        tn1Var.l = f2;
+        if (f2 > 1.0f) {
+            tn1Var.l = 1.0f;
+        }
+        A(true, true, false);
+    }
+
+    @Override // o8b
+    /* renamed from: L */
+    public final p8b h(mn1 mn1Var) {
+        return new ot8(mn1Var);
+    }
+
+    public final void N(float f, float f2, boolean z) {
+        if (this.M1 != null) {
+            int length = ((n8b) this.l0).b.length;
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = -1;
+            int i3 = -1;
+            for (int i4 = 0; i4 < length; i4++) {
+                float f3 = ((n8b) this.l0).b[i4];
+                if (f3 >= f && i3 == -1) {
+                    i3 = i4;
+                }
+                if (f3 <= f2) {
+                    i2 = i4;
                 }
             }
-            E();
-        }
-    }
-
-    public boolean D() {
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
-    
-        if (r4 > 2) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
-    
-        r10 = r10 - r2.getMeasuredHeight();
-        r9 = r1.getPaddingBottom();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x005c, code lost:
-    
-        r1 = java.lang.Math.min(r5, r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        if (r1 <= 1) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0062, code lost:
-    
-        r4 = r1 - 1;
-        r5 = r9.getLineStart(r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x006c, code lost:
-    
-        if (r5 >= r9.getLineEnd(r4)) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0076, code lost:
-    
-        if (java.lang.Character.isWhitespace(r3.charAt(r5)) == false) goto L43;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0078, code lost:
-    
-        r5 = r5 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x007e, code lost:
-    
-        r10 = r10 - (r2.getPaint().getFontMetricsInt(null) * r1);
-        r9 = an.M(8.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x007b, code lost:
-    
-        r1 = r1 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x004f, code lost:
-    
-        if (r4 <= 5) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0093  */
-    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void H(int i, int i2) {
-        int i3;
-        int fontMetricsInt;
-        int M;
-        if (i != 0 && i2 != 0) {
-            qt8 qt8Var = this.q0;
-            TextView currentView = qt8Var.getCurrentView();
-            CharSequence text = currentView.getText();
-            int hashCode = text.hashCode();
-            Point point = an.q;
-            boolean z = point.x > point.y;
-            if (this.l0 != hashCode || this.k0 != z || this.m0 != i2) {
-                this.l0 = hashCode;
-                this.k0 = z;
-                this.m0 = i2;
-                currentView.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-                Layout layout = currentView.getLayout();
-                int lineCount = layout.getLineCount();
-                int i4 = z ? 2 : 5;
-                i3 = fontMetricsInt - M;
-                if (i3 < 0) {
-                    if (this.o0) {
-                        this.p0 = i3;
-                        return;
-                    } else {
-                        ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin = i3;
-                        this.p0 = -1;
-                        return;
+            if (i2 < i3) {
+                i3 = i2;
+            }
+            if (!z && this.a2 == i2 && this.Z1 == i3) {
+                return;
+            }
+            this.a2 = i2;
+            this.Z1 = i3;
+            this.P1 = true;
+            this.O1 = 0.0f;
+            for (int i5 = 0; i5 < size; i5++) {
+                this.M1[i5] = 0.0f;
+            }
+            while (i3 <= i2) {
+                for (int i6 = 0; i6 < size; i6++) {
+                    float[] fArr = this.M1;
+                    fArr[i6] = fArr[i6] + ((mn1) ((n8b) this.l0).d.get(i6)).a[i3];
+                    this.O1 += ((mn1) ((n8b) this.l0).d.get(i6)).a[i3];
+                    if (this.P1 && ((ot8) arrayList.get(i6)).n && ((mn1) ((n8b) this.l0).d.get(i6)).a[i3] > 0) {
+                        this.P1 = false;
                     }
+                }
+                i3++;
+            }
+            if (z) {
+                while (i < size) {
+                    if (this.O1 == 0.0f) {
+                        ((ot8) arrayList.get(i)).r = 0.0f;
+                    } else {
+                        ((ot8) arrayList.get(i)).r = this.M1[i] / this.O1;
+                    }
+                    i++;
                 }
                 return;
             }
-        }
-        i3 = -1;
-        if (i3 < 0) {
-        }
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void computeScroll() {
-        OverScroller overScroller;
-        super.computeScroll();
-        if (!this.e0 && this.f0 != 0.0f && (overScroller = this.j0) != null && overScroller.isFinished()) {
-            z8b z8bVar = this.d0;
-            if (!z8bVar.f) {
-                z8bVar.a = 0.0f;
-                z8bVar.h();
-            }
-        }
-        G();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        int scrollY = getScrollY();
-        int save = canvas.save();
-        int i = height + scrollY;
-        canvas.clipRect(0, scrollY, width, i);
-        int i2 = (int) (this.n0 * 127.0f);
-        Paint paint = this.c0;
-        paint.setAlpha(i2);
-        canvas.drawRect(0.0f, this.q0.getTranslationY() + this.r0.getTop(), width, i, paint);
-        super.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr[1] = 0;
-        if (this.e0) {
-            float f = this.f0;
-            if ((f > 0.0f && i2 > 0) || (f < 0.0f && i2 < 0)) {
-                float f2 = i2;
-                float f3 = f - f2;
-                if (f > 0.0f) {
-                    if (f3 < 0.0f) {
-                        this.f0 = 0.0f;
-                        iArr[1] = (int) (f2 + f3 + 0.0f);
-                    } else {
-                        this.f0 = f3;
-                        iArr[1] = i2;
-                    }
-                } else if (f3 > 0.0f) {
-                    this.f0 = 0.0f;
-                    iArr[1] = (int) (f2 + f3 + 0.0f);
-                } else {
-                    this.f0 = f3;
-                    iArr[1] = i2;
+            while (i < size) {
+                ot8 ot8Var = (ot8) arrayList.get(i);
+                ValueAnimator valueAnimator = ot8Var.s;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
                 }
-                G();
-                this.q0.setTranslationY(this.f0);
-                return true;
+                float f4 = this.O1;
+                ValueAnimator e = gi0.e(ot8Var.r, f4 == 0.0f ? 0.0f : this.M1[i] / f4, new em(this, ot8Var, (byte) 22));
+                ot8Var.s = e;
+                e.start();
+                i++;
             }
         }
-        return false;
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+    @Override // gi0, sn1
+    public final void a(float f, float f2, boolean z) {
+        if (this.l0 == null) {
+            return;
+        }
+        if (z) {
+            N(f, f2, false);
+        } else {
+            H();
+            invalidate();
+        }
+    }
+
+    @Override // gi0
+    public final lf6 g() {
+        pt8 pt8Var = new pt8(getContext(), null);
+        LinearLayout linearLayout = new LinearLayout(pt8Var.getContext());
+        linearLayout.setPadding(an.M(4.0f), an.M(2.0f), an.M(4.0f), an.M(2.0f));
+        TextView textView = new TextView(pt8Var.getContext());
+        pt8Var.Q = textView;
+        linearLayout.addView(textView);
+        textView.getLayoutParams().width = an.M(96.0f);
+        TextView textView2 = new TextView(pt8Var.getContext());
+        pt8Var.R = textView2;
+        linearLayout.addView(textView2);
+        pt8Var.addView(linearLayout);
+        textView2.setTypeface(Typeface.create("sans-serif-medium", 0));
+        pt8Var.setPadding(an.M(12.0f), an.M(12.0f), an.M(12.0f), an.M(12.0f));
+        pt8Var.f.setVisibility(8);
+        pt8Var.J = false;
+        this.W1 = pt8Var;
+        return pt8Var;
+    }
+
+    @Override // o8b, gi0
+    public final lh6 h(mn1 mn1Var) {
+        return new ot8(mn1Var);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:54:0x01af  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x01db  */
+    @Override // o8b, gi0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(Canvas canvas) {
+        int i;
+        eg4 eg4Var;
         float f;
-        if (i4 != 0) {
-            int round = Math.round((1.0f - Math.abs((-this.f0) / (this.r0.getTop() - (a.getCurrentActionBarHeight() + (D() ? an.m : 0))))) * i4);
-            if (round != 0) {
-                boolean z = this.e0;
-                qt8 qt8Var = this.q0;
-                if (z) {
-                    float f2 = this.f0 - round;
-                    this.f0 = f2;
-                    qt8Var.setTranslationY(f2);
-                } else {
-                    z8b z8bVar = this.d0;
-                    if (!z8bVar.f) {
-                        OverScroller overScroller = this.j0;
-                        float currVelocity = overScroller != null ? overScroller.getCurrVelocity() : Float.NaN;
-                        if (Float.isNaN(currVelocity)) {
-                            f = 0.0f;
-                        } else {
-                            Point point = an.q;
-                            float min = Math.min(point.x > point.y ? 3000.0f : 5000.0f, currVelocity);
-                            round = (int) ((round * min) / currVelocity);
-                            f = min * (-this.g0);
+        float f2;
+        RectF rectF;
+        float f3;
+        float f4;
+        TextPaint textPaint;
+        float f5;
+        TextPaint textPaint2;
+        float f6;
+        int i2;
+        float f7;
+        byte b;
+        int i3;
+        float f8;
+        TextPaint textPaint3 = this.S1;
+        RectF rectF2 = this.R1;
+        if (this.l0 != null) {
+            if (canvas != null) {
+                canvas.save();
+            }
+            byte b2 = 1;
+            if (this.C0 == 1) {
+                float f9 = this.D0.f;
+                i = (int) (f9 * f9 * 255.0f);
+            } else {
+                i = q28.d4;
+            }
+            boolean z = this.P1;
+            float f10 = this.X1;
+            float f11 = 0.0f;
+            if (z) {
+                if (f10 != 0.0f) {
+                    float f12 = f10 - 0.12f;
+                    this.X1 = f12;
+                    if (f12 < 0.0f) {
+                        this.X1 = 0.0f;
+                    }
+                    invalidate();
+                }
+            } else if (f10 != 1.0f) {
+                float f13 = f10 + 0.12f;
+                this.X1 = f13;
+                if (f13 > 1.0f) {
+                    this.X1 = 1.0f;
+                }
+                invalidate();
+            }
+            float f14 = this.X1;
+            int i4 = (int) (i * f14);
+            float f15 = (f14 * 0.6f) + 0.4f;
+            RectF rectF3 = this.L0;
+            if (canvas != null) {
+                canvas.scale(f15, f15, rectF3.centerX(), rectF3.centerY());
+            }
+            float height = (int) ((rectF3.width() > rectF3.height() ? rectF3.height() : rectF3.width()) * 0.45f);
+            rectF2.set(rectF3.centerX() - height, (rectF3.centerY() + an.M(16.0f)) - height, rectF3.centerX() + height, rectF3.centerY() + an.M(16.0f) + height);
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            float f16 = 0.0f;
+            for (int i5 = 0; i5 < size; i5++) {
+                f16 = (((ot8) arrayList.get(i5)).r * ((ot8) arrayList.get(i5)).o) + f16;
+            }
+            if (f16 == 0.0f) {
+                if (canvas != null) {
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            float f17 = -90.0f;
+            int i6 = 0;
+            while (true) {
+                eg4Var = gi0.G1;
+                f = 2.0f;
+                f2 = f11;
+                if (i6 >= size) {
+                    break;
+                }
+                if (((ot8) arrayList.get(i6)).o > f2 || ((ot8) arrayList.get(i6)).n) {
+                    ((ot8) arrayList.get(i6)).c.setAlpha(i4);
+                    float f18 = (((ot8) arrayList.get(i6)).r / f16) * ((ot8) arrayList.get(i6)).o;
+                    this.N1[i6] = f18;
+                    if (f18 != f2) {
+                        if (canvas != null) {
+                            canvas.save();
                         }
-                        if (round != 0) {
-                            float f3 = this.f0 - round;
-                            this.f0 = f3;
-                            qt8Var.setTranslationY(f3);
+                        i2 = i4;
+                        double B = w50.B(f18, 2.0f, 360.0f, f17);
+                        if (((ot8) arrayList.get(i6)).q > f2) {
+                            float interpolation = eg4Var.getInterpolation(((ot8) arrayList.get(i6)).q);
+                            if (canvas != null) {
+                                b = b2;
+                                double d = interpolation;
+                                f7 = f17;
+                                canvas.translate((float) (Math.cos(Math.toRadians(B)) * an.M(8.0f) * d), (float) (Math.sin(Math.toRadians(B)) * an.M(8.0f) * d));
+                                ((ot8) arrayList.get(i6)).c.setStyle(Paint.Style.FILL_AND_STROKE);
+                                ((ot8) arrayList.get(i6)).c.setStrokeWidth(1.0f);
+                                ((ot8) arrayList.get(i6)).c.setAntiAlias(!gi0.E1);
+                                if (canvas == null) {
+                                    b2 = b;
+                                    if (this.C0 != b2) {
+                                        Paint paint = ((ot8) arrayList.get(i6)).c;
+                                        i3 = i6;
+                                        f8 = f7;
+                                        canvas.drawArc(rectF2, f8, f18 * 360.0f, true, paint);
+                                        ((ot8) arrayList.get(i3)).c.setStyle(Paint.Style.STROKE);
+                                        canvas.restore();
+                                    } else {
+                                        i3 = i6;
+                                        f8 = f7;
+                                    }
+                                } else {
+                                    i3 = i6;
+                                    f8 = f7;
+                                    b2 = b;
+                                }
+                                ((ot8) arrayList.get(i3)).c.setAlpha(q28.d4);
+                                f17 = (f18 * 360.0f) + f8;
+                                i6 = i3 + 1;
+                                i4 = i2;
+                                f11 = f2;
+                            }
                         }
-                        if (!z8bVar.f) {
-                            z8bVar.a = f;
-                            z8bVar.h();
+                        f7 = f17;
+                        b = b2;
+                        ((ot8) arrayList.get(i6)).c.setStyle(Paint.Style.FILL_AND_STROKE);
+                        ((ot8) arrayList.get(i6)).c.setStrokeWidth(1.0f);
+                        ((ot8) arrayList.get(i6)).c.setAntiAlias(!gi0.E1);
+                        if (canvas == null) {
                         }
+                        ((ot8) arrayList.get(i3)).c.setAlpha(q28.d4);
+                        f17 = (f18 * 360.0f) + f8;
+                        i6 = i3 + 1;
+                        i4 = i2;
+                        f11 = f2;
                     }
                 }
+                i3 = i6;
+                i2 = i4;
+                i6 = i3 + 1;
+                i4 = i2;
+                f11 = f2;
             }
-            G();
+            float f19 = 360.0f;
+            int i7 = i4;
+            if (canvas != null) {
+                float f20 = -90.0f;
+                int i8 = 0;
+                while (i8 < size) {
+                    if (((ot8) arrayList.get(i8)).o > f2 || ((ot8) arrayList.get(i8)).n) {
+                        float f21 = (((ot8) arrayList.get(i8)).r * ((ot8) arrayList.get(i8)).o) / f16;
+                        canvas.save();
+                        double B2 = w50.B(f21, f, f19, f20);
+                        if (((ot8) arrayList.get(i8)).q > f2) {
+                            f4 = f;
+                            textPaint = textPaint3;
+                            double interpolation2 = eg4Var.getInterpolation(((ot8) arrayList.get(i8)).q);
+                            rectF = rectF2;
+                            f3 = f20;
+                            canvas.translate((float) (Math.cos(Math.toRadians(B2)) * an.M(8.0f) * interpolation2), (float) (Math.sin(Math.toRadians(B2)) * an.M(8.0f) * interpolation2));
+                        } else {
+                            rectF = rectF2;
+                            f3 = f20;
+                            f4 = f;
+                            textPaint = textPaint3;
+                        }
+                        int i9 = (int) (100.0f * f21);
+                        if (f21 < 0.02f || i9 <= 0 || i9 > 100) {
+                            f5 = f21;
+                            textPaint2 = textPaint;
+                        } else {
+                            float sqrt = (float) (Math.sqrt(1.0f - f21) * rectF.width() * 0.42f);
+                            textPaint2 = textPaint;
+                            textPaint2.setTextSize((this.U1 * f21) + this.T1);
+                            textPaint2.setAlpha((int) (i7 * ((ot8) arrayList.get(i8)).o));
+                            f5 = f21;
+                            double d2 = sqrt;
+                            canvas.drawText(this.V1[i9], (float) ((Math.cos(Math.toRadians(B2)) * d2) + rectF.centerX()), ((float) ((Math.sin(Math.toRadians(B2)) * d2) + rectF.centerY())) - ((textPaint2.ascent() + textPaint2.descent()) / f4), textPaint2);
+                        }
+                        canvas.restore();
+                        ((ot8) arrayList.get(i8)).c.setAlpha(q28.d4);
+                        f19 = 360.0f;
+                        f6 = (f5 * 360.0f) + f3;
+                    } else {
+                        rectF = rectF2;
+                        f6 = f20;
+                        f4 = f;
+                        textPaint2 = textPaint3;
+                    }
+                    i8++;
+                    f20 = f6;
+                    textPaint3 = textPaint2;
+                    f = f4;
+                    rectF2 = rectF;
+                }
+                canvas.restore();
+            }
         }
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getBottomFadingEdgeStrength() {
-        return 1.0f;
-    }
-
-    public int getPendingMarginTopDiff() {
-        int i = this.p0;
-        if (i >= 0) {
-            return i - ((ViewGroup.MarginLayoutParams) this.r0.getLayoutParams()).topMargin;
+    @Override // o8b, gi0
+    public final void n(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        nt8 nt8Var = this;
+        nn1 nn1Var = nt8Var.l0;
+        if (nn1Var != null) {
+            int length = ((n8b) nn1Var).b.length;
+            ArrayList arrayList = nt8Var.d;
+            int size = arrayList.size();
+            int i2 = 0;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                ((lh6) arrayList.get(i3)).j = 0;
+            }
+            float length2 = (1.0f / ((n8b) nt8Var.l0).b.length) * nt8Var.G0;
+            int i4 = 0;
+            while (i4 < length) {
+                float z = jl4.z(nt8Var.G0, length2, ((n8b) nt8Var.l0).b[i4], length2 / 2.0f);
+                int i5 = 1;
+                int i6 = i2;
+                int i7 = i6;
+                boolean z2 = true;
+                float f4 = 0.0f;
+                while (i6 < size) {
+                    lh6 lh6Var = (lh6) arrayList.get(i6);
+                    boolean z3 = lh6Var.n;
+                    if (z3 || lh6Var.o != 0.0f) {
+                        i = i4;
+                        float f5 = lh6Var.a.a[i] * lh6Var.o;
+                        f4 += f5;
+                        if (f5 > 0.0f) {
+                            i7++;
+                            if (z3) {
+                                z2 = false;
+                            }
+                        }
+                    } else {
+                        i = i4;
+                    }
+                    i6++;
+                    i4 = i;
+                }
+                int i8 = i4;
+                float f6 = 0.0f;
+                int i9 = 0;
+                while (i9 < size) {
+                    lh6 lh6Var2 = (lh6) arrayList.get(i9);
+                    if (lh6Var2.n || lh6Var2.o != 0.0f) {
+                        long[] jArr = lh6Var2.a.a;
+                        if (i7 == i5) {
+                            if (jArr[i8] != 0) {
+                                f3 = lh6Var2.o;
+                                int i10 = nt8Var.F0;
+                                float f7 = f3 * i10;
+                                float[] fArr = lh6Var2.k;
+                                int i11 = lh6Var2.j;
+                                int i12 = i11 + 1;
+                                lh6Var2.j = i12;
+                                fArr[i11] = z;
+                                int i13 = i11 + 2;
+                                lh6Var2.j = i13;
+                                fArr[i12] = (i10 - f7) - f6;
+                                int i14 = i11 + 3;
+                                lh6Var2.j = i14;
+                                fArr[i13] = z;
+                                lh6Var2.j = i11 + 4;
+                                fArr[i14] = i10 - f6;
+                                f6 += f7;
+                            }
+                            f3 = 0.0f;
+                            int i102 = nt8Var.F0;
+                            float f72 = f3 * i102;
+                            float[] fArr2 = lh6Var2.k;
+                            int i112 = lh6Var2.j;
+                            int i122 = i112 + 1;
+                            lh6Var2.j = i122;
+                            fArr2[i112] = z;
+                            int i132 = i112 + 2;
+                            lh6Var2.j = i132;
+                            fArr2[i122] = (i102 - f72) - f6;
+                            int i142 = i112 + 3;
+                            lh6Var2.j = i142;
+                            fArr2[i132] = z;
+                            lh6Var2.j = i112 + 4;
+                            fArr2[i142] = i102 - f6;
+                            f6 += f72;
+                        } else {
+                            if (f4 != 0.0f) {
+                                if (z2) {
+                                    f2 = lh6Var2.o;
+                                    f = (jArr[i8] / f4) * f2;
+                                } else {
+                                    f = jArr[i8] / f4;
+                                    f2 = lh6Var2.o;
+                                }
+                                f3 = f * f2;
+                                int i1022 = nt8Var.F0;
+                                float f722 = f3 * i1022;
+                                float[] fArr22 = lh6Var2.k;
+                                int i1122 = lh6Var2.j;
+                                int i1222 = i1122 + 1;
+                                lh6Var2.j = i1222;
+                                fArr22[i1122] = z;
+                                int i1322 = i1122 + 2;
+                                lh6Var2.j = i1322;
+                                fArr22[i1222] = (i1022 - f722) - f6;
+                                int i1422 = i1122 + 3;
+                                lh6Var2.j = i1422;
+                                fArr22[i1322] = z;
+                                lh6Var2.j = i1122 + 4;
+                                fArr22[i1422] = i1022 - f6;
+                                f6 += f722;
+                            }
+                            f3 = 0.0f;
+                            int i10222 = nt8Var.F0;
+                            float f7222 = f3 * i10222;
+                            float[] fArr222 = lh6Var2.k;
+                            int i11222 = lh6Var2.j;
+                            int i12222 = i11222 + 1;
+                            lh6Var2.j = i12222;
+                            fArr222[i11222] = z;
+                            int i13222 = i11222 + 2;
+                            lh6Var2.j = i13222;
+                            fArr222[i12222] = (i10222 - f7222) - f6;
+                            int i14222 = i11222 + 3;
+                            lh6Var2.j = i14222;
+                            fArr222[i13222] = z;
+                            lh6Var2.j = i11222 + 4;
+                            fArr222[i14222] = i10222 - f6;
+                            f6 += f7222;
+                        }
+                    }
+                    i9++;
+                    i5 = 1;
+                    nt8Var = this;
+                }
+                i4 = i8 + 1;
+                nt8Var = this;
+                i2 = 0;
+            }
+            for (int i15 = 0; i15 < size; i15++) {
+                lh6 lh6Var3 = (lh6) arrayList.get(i15);
+                Paint paint = lh6Var3.c;
+                Paint paint2 = lh6Var3.c;
+                paint.setStrokeWidth(length2);
+                paint2.setAlpha(q28.d4);
+                paint2.setAntiAlias(false);
+                canvas.drawLines(lh6Var3.k, 0, lh6Var3.j, paint2);
+            }
         }
-        return 0;
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public float getTopFadingEdgeStrength() {
-        return 1.0f;
+    @Override // o8b, gi0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.l0 != null) {
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (i == this.Q1) {
+                    if (((ot8) arrayList.get(i)).q < 1.0f) {
+                        ((ot8) arrayList.get(i)).q += 0.1f;
+                        if (((ot8) arrayList.get(i)).q > 1.0f) {
+                            ((ot8) arrayList.get(i)).q = 1.0f;
+                        }
+                        invalidate();
+                    }
+                } else if (((ot8) arrayList.get(i)).q > 0.0f) {
+                    ((ot8) arrayList.get(i)).q -= 0.1f;
+                    if (((ot8) arrayList.get(i)).q < 0.0f) {
+                        ((ot8) arrayList.get(i)).q = 0.0f;
+                    }
+                    invalidate();
+                }
+                i++;
+            }
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final void i(int i) {
-        super.i(i);
-        this.g0 = Math.signum(i);
-        this.h0 = 0.0f;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    @Override // gi0, android.view.View
     public final void onMeasure(int i, int i2) {
-        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
         super.onMeasure(i, i2);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            if (motionEvent.getY() < this.q0.getTranslationY() + (this.r0.getTop() - getScrollY())) {
-                return false;
-            }
+        if (getMeasuredWidth() != this.Y1) {
+            this.Y1 = getMeasuredWidth();
+            RectF rectF = this.L0;
+            int height = (int) ((rectF.width() > rectF.height() ? rectF.height() : rectF.width()) * 0.45f);
+            this.T1 = height / 13;
+            this.U1 = height / 7;
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    public void E() {
+    @Override // o8b, gi0
+    public final void q(v5e v5eVar) {
+        k(null);
+        float f = 0.0f;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.N1;
+            if (i >= fArr.length) {
+                return;
+            }
+            f += fArr[i];
+            v5eVar.k[i] = (360.0f * f) - 180.0f;
+            i++;
+        }
     }
 
-    public void F() {
+    @Override // gi0
+    public final void y() {
+        this.Q1 = -1;
+        this.W1.setVisibility(8);
+        invalidate();
     }
 
-    public void G() {
+    @Override // gi0
+    public final void i(Canvas canvas) {
+    }
+
+    @Override // gi0
+    public final void j(Canvas canvas) {
+    }
+
+    @Override // gi0
+    public final void o(Canvas canvas) {
+    }
+
+    @Override // gi0
+    public final void l(Canvas canvas, qn1 qn1Var) {
+    }
+
+    @Override // gi0
+    public final void p(Canvas canvas, qn1 qn1Var) {
     }
 }

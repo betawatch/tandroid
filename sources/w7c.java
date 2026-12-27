@@ -1,12 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class w7c extends TLObject {
-    public static w7c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (w7c) TLObject.TLdeserialize("SecurePasswordKdfAlgo", i != -2042159726 ? i != -1141711456 ? i != 4883767 ? null : new z7c() : new x7c() : new y7c(), inputSerializedData, i, z);
+public final class w7c extends r7c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starGiftAttributeRarityUncommon";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-607231095);
     }
 }

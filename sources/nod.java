@@ -1,80 +1,52 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Path;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class nod extends FrameLayout {
-    public static Paint d;
-    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
-    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
-    public final TextView a;
-    public boolean b;
+public class nod extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
     public int c;
 
-    public nod(Context context, krd krdVar) {
-        super(context);
-        if (d == null) {
-            d = new Paint(1);
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qsd.X(textView, ord.A6, krdVar);
-        g19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((qo6.a0 ? 5 : 3) | 16);
-        addView(textView, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    private nod() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        setEnabled(z);
-        TextView textView = this.a;
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        ArrayList arrayList = d;
+        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
         if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            setAlpha(z ? 1.0f : 0.5f);
-        } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(this, (Property<nod, Float>) property, z ? 1.0f : 0.5f));
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
         }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
     }
 
-    public final void b(int i, String str, boolean z) {
-        this.a.setText(str);
-        this.b = z;
-        this.c = i;
-        setWillNotDraw(!z && i == 0);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.b) {
-            canvas2 = canvas;
-            canvas2.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
-        } else {
-            canvas2 = canvas;
-        }
-        int i = this.c;
-        if (i != 0) {
-            d.setColor(i);
-            canvas2.drawCircle(qo6.a0 ? an.M(33.0f) : getMeasuredWidth() - an.M(33.0f), getMeasuredHeight() / 2, an.M(10.0f), d);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
+    public /* synthetic */ nod(int i) {
+        this();
     }
 }

@@ -1,9 +1,10 @@
 // default package
 
+import android.os.Binder;
 import android.os.IInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface ex5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+public abstract class ex5 extends Binder implements fx5, IInterface {
+    public static final /* synthetic */ int a = 0;
 }

@@ -1,80 +1,62 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class fgf extends jee implements ListIterator {
-    public final int b;
-    public int c;
-    public final igf d;
+public final class fgf {
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final l93 c = new l93(this, (byte) 2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fgf(igf igfVar, int i) {
-        super((byte) 2);
-        int size = igfVar.size();
-        if (i < 0 || i > size) {
-            bv3.d(jch.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = igfVar;
+    public fgf(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ye5.p();
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query == null) {
+                return hashMap;
+            }
+            while (query.moveToNext()) {
+                try {
+                    hashMap.put(query.getString(0), query.getString(1));
+                } finally {
+                    query.close();
+                }
+            }
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
             return null;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ye5.p();
-            return null;
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

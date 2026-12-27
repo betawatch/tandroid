@@ -1,22 +1,35 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class yh8 extends TwoStepVerificationActivity {
-    public final /* synthetic */ x94 g0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class yh8 implements pi8 {
+    public final /* synthetic */ p a;
 
-    public yh8(x94 x94Var) {
-        this.g0 = x94Var;
+    public yh8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        x94 x94Var = this.g0;
-        if ((((lb5) x94Var.d) != null || ((ud5) x94Var.e) != null) && !x94Var.c) {
-            x94Var.f();
-        }
-        super.onFragmentDestroy();
+    @Override // pi8
+    public final void c(zdd zddVar) {
+        p pVar = this.a;
+        pVar.M0 = zddVar;
+        pVar.P0(zddVar.info);
+    }
+
+    @Override // pi8
+    public final boolean d(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, k5c k5cVar) {
+        return false;
+    }
+
+    @Override // pi8
+    public final void b() {
+    }
+
+    @Override // pi8
+    public final void a(TL_account.Password password) {
     }
 }

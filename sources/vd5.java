@@ -1,35 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class vd5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jhe b;
-    public final /* synthetic */ Exception c;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ xfe d;
+    public final /* synthetic */ tg5 e;
 
-    public /* synthetic */ vd5(jhe jheVar, Exception exc, byte b) {
+    public /* synthetic */ vd5(c cVar, boolean[] zArr, xfe xfeVar, tg5 tg5Var, byte b) {
         this.a = b;
-        this.b = jheVar;
-        this.c = exc;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = xfeVar;
+        this.e = tg5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Exception exc = this.c;
-        jhe jheVar = this.b;
+        tg5 tg5Var = this.e;
+        final xfe xfeVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                jheVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
-                break;
-            case 1:
-                jheVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
-                break;
-            case 2:
-                jheVar.a(null, exc.getMessage());
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 != null) {
+                        walletEngine2.previewTonConnect(tg5Var, new xfe() { // from class: ae5
+                            @Override // xfe
+                            public final void a(Object obj, Object obj2) {
+                                byte b3 = b2;
+                                xfe xfeVar2 = xfeVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b3) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            xfeVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            xfeVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        xfeVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
                 break;
             default:
-                jheVar.a(null, exc.getMessage());
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 != null) {
+                        final byte b3 = 1;
+                        walletEngine22.previewTonConnect(tg5Var, new xfe() { // from class: ae5
+                            @Override // xfe
+                            public final void a(Object obj, Object obj2) {
+                                byte b32 = b3;
+                                xfe xfeVar2 = xfeVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b32) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            xfeVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            xfeVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        xfeVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
                 break;
         }
     }

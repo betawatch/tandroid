@@ -1,16 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class sa3 extends df {
-    @Override // df
-    public final int f(int i) {
-        if (i == ord.b5) {
-            return -14277082;
+import android.util.SparseIntArray;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class sa3 extends ta3 {
+    public final /* synthetic */ byte g;
+
+    public sa3() {
+        this.g = (byte) 0;
+        this.b.put(fqd.X5, -14537933);
+        this.b.put(fqd.b5, -14537933);
+        this.b.put(fqd.U6, -13616313);
+        this.b.put(fqd.Y6, -14142917);
+        this.b.put(fqd.Z6, -8090220);
+        this.b.put(fqd.Li, -14142917);
+        this.b.put(fqd.A8, -13616313);
+        this.b.put(fqd.B8, -14733761);
+        this.b.put(fqd.z8, -1);
+        this.b.put(fqd.y8, -1);
+        this.b.put(fqd.oj, -231982259);
+        this.b.put(fqd.p6, -11683585);
+        this.b.put(fqd.o6, -10637330);
+        this.b.put(fqd.Q6, -12692893);
+        this.b.put(fqd.c7, -15033089);
+    }
+
+    @Override // ta3
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(fqd.X6, 352321535);
+                break;
+            case 2:
+                sparseIntArray.append(fqd.b5, -14671840);
+                break;
+            case 3:
+                int i = fqd.U6;
+                int i2 = fqd.b5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(fqd.X6, -15264235);
+                sparseIntArray.put(fqd.Ie, fqd.q1(0.45f, -1));
+                sparseIntArray.put(fqd.c5, 352321535);
+                sparseIntArray.put(fqd.tf, h(i2));
+                break;
         }
-        if (i == ord.d5 || i == ord.B5 || i == ord.u5) {
-            return -1;
-        }
-        return ord.u0(i, this.S0);
+    }
+
+    public /* synthetic */ sa3(byte b) {
+        this.g = b;
     }
 }

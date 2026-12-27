@@ -1,35 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class n1f extends AnimatorListenerAdapter {
-    public final /* synthetic */ t42 a;
-    public final /* synthetic */ vye b;
-    public final /* synthetic */ o1f c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class n1f implements k1f {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public n1f(o1f o1fVar, t42 t42Var, vye vyeVar) {
-        this.c = o1fVar;
-        this.a = t42Var;
-        this.b = vyeVar;
+    public n1f(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
+    @Override // k1f
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        atd atdVar = new atd(new s1f(file, file, ""), bitmap, false);
+        atdVar.p1(0L);
+        this.a.presentFragment(atdVar, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            an.x1(this.b);
-        }
+    @Override // k1f
+    public final void a() {
     }
 }

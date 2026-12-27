@@ -7,30 +7,31 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class clc extends TLObject {
-    public int count;
-    public ArrayList<TLRPC.TL_chatInviteImporter> importers;
-    public ArrayList<TLRPC.User> users;
+    public ArrayList<s4c> missing_invitees = new ArrayList<>();
+    public TLRPC.Updates updates;
+
+    public static clc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (clc) TLObject.TLdeserialize("messages.invitedUsers", 2136862630 != i ? null : new clc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.chatInviteImporters";
+        return "messages.invitedUsers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.importers = Vector.deserialize(inputSerializedData, new fjc((byte) 10), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.updates = TLRPC.Updates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.missing_invitees = Vector.deserialize(inputSerializedData, new xhc((byte) 13), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2118733814);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.importers);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(2136862630);
+        this.updates.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.missing_invitees);
     }
 }

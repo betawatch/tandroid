@@ -2,33 +2,39 @@
 
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ql1 implements nbe {
+public final /* synthetic */ class ql1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jm1 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ im1 b;
+    public final /* synthetic */ fkb c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ ql1(jm1 jm1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ ql1(im1 im1Var, fkb fkbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = jm1Var;
-        this.c = twoStepVerificationActivity;
+        this.b = im1Var;
+        this.c = fkbVar;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override // nbe
-    public final void e(d4c d4cVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        jm1 jm1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        fkb fkbVar = this.c;
+        im1 im1Var = this.b;
         switch (b) {
             case 0:
-                jm1Var.G(false, d4cVar, twoStepVerificationActivity);
+                im1Var.D0.setLoading(false);
+                fkbVar.presentFragment(twoStepVerificationActivity);
                 break;
             case 1:
-                jm1Var.G(true, d4cVar, twoStepVerificationActivity);
+                im1Var.J0.setLoading(false);
+                fkbVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                jm1Var.G(true, d4cVar, twoStepVerificationActivity);
+                im1Var.J0.setLoading(false);
+                fkbVar.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }

@@ -1,15 +1,18 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class f5a {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ CountDownLatch b;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final byte d;
 
-    public f5a(boolean[] zArr, CountDownLatch countDownLatch) {
-        this.a = zArr;
-        this.b = countDownLatch;
+    /* JADX WARN: Multi-variable type inference failed */
+    public f5a(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

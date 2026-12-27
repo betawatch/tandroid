@@ -14,7 +14,7 @@ import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qi0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class qi0 implements Runnable {
                         break;
                     }
                 } else {
-                    new w19(eVar, 11, false).show();
+                    new w09(eVar, 11, false).show();
                     break;
                 }
                 break;
@@ -49,7 +49,7 @@ public final /* synthetic */ class qi0 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 break;
             case 3:
-                eVar.presentFragment(new pxe());
+                eVar.presentFragment(new bwe());
                 break;
             case 4:
                 ti0 ti0Var = new ti0();
@@ -128,7 +128,7 @@ public final /* synthetic */ class qi0 implements Runnable {
             case 20:
             case 25:
             default:
-                ayb.s(0, eVar);
+                uwb.s(0, eVar);
                 break;
             case 21:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -144,7 +144,7 @@ public final /* synthetic */ class qi0 implements Runnable {
                 break;
             case 26:
             case 27:
-                ayb.s(3, eVar);
+                uwb.s(3, eVar);
                 break;
             case 28:
                 eVar.presentFragment(new NotificationsSettingsActivity());

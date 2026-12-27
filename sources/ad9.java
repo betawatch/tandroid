@@ -1,33 +1,24 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ad9 {
+    public static final ad9 a;
+    public static final /* synthetic */ ad9[] b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ad9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TL_wallet.card c;
-
-    public /* synthetic */ ad9(e eVar, TL_wallet.card cardVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+    static {
+        ad9 ad9Var = new ad9("DEFAULT", 0);
+        a = ad9Var;
+        b = new ad9[]{ad9Var, new ad9("SIGNED", 1), new ad9("FIXED", 2)};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new c1f(eVar.getCurrentAccount(), cardVar.address));
-                break;
-            default:
-                eVar.presentFragment(new c1f(eVar.getCurrentAccount(), cardVar.address));
-                break;
-        }
+    public static ad9 valueOf(String str) {
+        return (ad9) Enum.valueOf(ad9.class, str);
+    }
+
+    public static ad9[] values() {
+        return (ad9[]) b.clone();
     }
 }

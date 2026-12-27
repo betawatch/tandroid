@@ -1,22 +1,17 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class kpa implements RequestDelegate {
-    public final /* synthetic */ y8d a;
-    public final /* synthetic */ npa b;
+public final class kpa implements cv4 {
+    public final t49 a;
 
-    public kpa(npa npaVar, y8d y8dVar) {
-        this.b = npaVar;
-        this.a = y8dVar;
+    public kpa(t49 t49Var) {
+        this.a = t49Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        an.h3(new l69((Object) this, (Object) tLObject, (Object) this.a, (Object) tL_error, (byte) 17));
+    @Override // cv4
+    public final Object c(Object obj, o13 o13Var) {
+        Object a = this.a.e.a(o13Var, obj);
+        return a == k23.a ? a : fce.a;
     }
 }

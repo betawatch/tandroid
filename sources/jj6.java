@@ -1,36 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jj6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kj6 b;
+    public final /* synthetic */ oj6 c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jj6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+    public /* synthetic */ jj6(kj6 kj6Var, oj6 oj6Var, byte b) {
+        this.a = b;
+        this.b = kj6Var;
+        this.c = oj6Var;
+    }
 
-    public final void a() {
-        if (this.i) {
-            String a = qb4.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? qb4.a(sb.toString()) : null;
-            String str = this.e;
-            ij6 ij6Var = new ij6();
-            ij6Var.g = str;
-            ij6Var.h = a;
-            ij6Var.i = a2;
-            this.c.add(ij6Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oj6 oj6Var = this.c;
+        kj6 kj6Var = this.b;
+        switch (b) {
+            case 0:
+                kj6Var.l(oj6Var, false);
+                break;
+            default:
+                kj6Var.l(oj6Var, false);
+                break;
         }
     }
 }

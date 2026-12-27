@@ -1,22 +1,46 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ns9 extends FrameLayout {
-    public View a;
-    public TextView b;
+public abstract class ns9 {
+    public static final long[] a;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(80.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 != 0) {
+                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+                }
+                int i = available / 8;
+                long[] jArr = new long[i];
+                SerializedData serializedData = new SerializedData(bufferedInputStream);
+                for (int i2 = 0; i2 < i; i2++) {
+                    jArr[i2] = serializedData.readInt64(true);
+                }
+                bufferedInputStream.close();
+                a = jArr;
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            mvd.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (z31.a) {
+                lk4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
+        }
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gag implements t68 {
-    public static final gag a = new gag();
-    public static final cj4 b = new cj4("inferenceCommonLogEvent", w50.o(ayb.p(kkf.class, new djf(1))));
-    public static final cj4 c = new cj4("options", w50.o(ayb.p(kkf.class, new djf(2))));
-    public static final cj4 d = new cj4("identifyLanguageResult", w50.o(ayb.p(kkf.class, new djf(3))));
-    public static final cj4 e = new cj4("identifyPossibleLanguagesResult", w50.o(ayb.p(kkf.class, new djf(4))));
+public final class gag extends hdh {
+    public final /* synthetic */ byte a;
 
-    @Override // ha4
-    public final void a(Object obj, Object obj2) {
-        b0h b0hVar = (b0h) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, b0hVar.a);
-        u68Var.a(c, b0hVar.b);
-        u68Var.a(d, b0hVar.c);
-        u68Var.a(e, null);
+    @Override // hdh
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                break;
+            default:
+                exc.printStackTrace();
+                break;
+        }
     }
 }

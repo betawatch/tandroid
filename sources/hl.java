@@ -5,7 +5,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class hl {
     public final il a;
@@ -45,10 +45,10 @@ public final class hl {
     public static hl k(double d, il ilVar) {
         il ilVar2 = il.b;
         if (ilVar == ilVar2) {
-            return new hl((long) ((d / kq7.w1(mfe.w0).r4.k.i) * 1.0E9d), ilVar2).o(2);
+            return new hl((long) ((d / wp7.w1(aee.w0).r4.k.i) * 1.0E9d), ilVar2).o(2);
         }
         il ilVar3 = il.a;
-        return ilVar == ilVar3 ? new hl((long) (((d * 100000.0d) / kq7.w1(mfe.w0).r4.I3.i) * 1.0E9d), ilVar3).o(0) : h(0L, ilVar);
+        return ilVar == ilVar3 ? new hl((long) (((d * 100000.0d) / wp7.w1(aee.w0).r4.H3.i) * 1.0E9d), ilVar3).o(0) : h(0L, ilVar);
     }
 
     public static hl m(TL_stars.StarsAmount starsAmount) {
@@ -80,7 +80,7 @@ public final class hl {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(qo6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(oo6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -114,10 +114,10 @@ public final class hl {
     public final double f() {
         il ilVar = this.a;
         if (ilVar == il.a) {
-            return ((c() / 1000.0d) * kq7.w1(mfe.w0).r4.I3.i) / 100.0d;
+            return ((c() / 1000.0d) * wp7.w1(aee.w0).r4.H3.i) / 100.0d;
         }
         if (ilVar == il.b) {
-            return c() * kq7.w1(mfe.w0).r4.k.i;
+            return c() * wp7.w1(aee.w0).r4.k.i;
         }
         return 0.0d;
     }
@@ -127,10 +127,10 @@ public final class hl {
         il ilVar = this.a;
         if (j == 0) {
             int ordinal = ilVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? qo6.H(' ', "TonCount", (int) a()) : "" : qo6.H(' ', "StarsCount", (int) a());
+            return ordinal != 0 ? ordinal == 1 ? oo6.H(' ', "TonCount", (int) a()) : "" : oo6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = ilVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : qo6.a0(null, null, 2131743497, b()) : qo6.a0(null, null, 2131744566, b());
+        return ordinal2 != 0 ? ordinal2 != 1 ? "" : oo6.a0(null, null, 2131743497, b()) : oo6.a0(null, null, 2131744566, b());
     }
 
     public final boolean l() {

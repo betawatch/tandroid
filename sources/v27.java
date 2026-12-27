@@ -1,73 +1,48 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q57 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ c57 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ int n;
 
-    public /* synthetic */ v27(q57 q57Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = q57Var;
-        this.c = str;
-        this.d = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ v27(c57 c57Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = c57Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.f1(this.c, this.d, false);
-                return;
-            default:
-                q57 q57Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = q57Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        mk4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        q57Var.v1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } finally {
-                    }
-                }
-                q57Var.v1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
+        long j = this.b;
+        boolean B = cm3.B(j);
+        boolean z = this.c;
+        int i = this.d;
+        byte b = this.e;
+        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
+        c57 c57Var = this.a;
+        long j2 = this.h;
+        if (z2 || (this.f == 1 && !B)) {
+            c57Var.g0(b, this.n, j, j2, false);
         }
+        if (z2) {
+            return;
+        }
+        if (!z) {
+            c57Var.M1(b, i, j, j2);
+        }
+        c57Var.getNotificationCenter().k(q28.Y, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

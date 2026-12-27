@@ -1,62 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d14 extends FrameLayout {
-    public final EditTextBoldCursor a;
+public final /* synthetic */ class d14 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public d14(Context context) {
-        super(context);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.a = editTextBoldCursor;
-        qsd.X(editTextBoldCursor, ord.A6, null);
-        qsd.D(editTextBoldCursor, ord.B6, null);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
-        editTextBoldCursor.setGravity((qo6.a0 ? 5 : 3) | 16);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
-        addView(editTextBoldCursor, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public /* synthetic */ d14(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a(String str) {
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        editTextBoldCursor.setText("");
-        editTextBoldCursor.setHint(str);
-        setWillNotDraw(true);
-    }
-
-    public String getText() {
-        return this.a.getText().toString();
-    }
-
-    public EditTextBoldCursor getTextView() {
-        return this.a;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(50.0f));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - an.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                i14 i14Var = (i14) ((ea7) obj).c;
+                if (i == 0) {
+                    i14Var.e.remove(i2 - i14Var.n);
+                    i14Var.m0();
+                    h14 h14Var = i14Var.f;
+                    if (h14Var != null) {
+                        h14Var.a();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ((NotificationsSettingsActivity) obj).K0(i2, i);
+                break;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = wp7.g1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                f0 f0Var = themeActivity.a;
+                if (f0Var != null) {
+                    f0Var.g(i2);
+                    break;
+                }
+                break;
+        }
     }
 }

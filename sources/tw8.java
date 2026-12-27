@@ -1,192 +1,202 @@
 // default package
 
-import android.content.Context;
-import android.util.Pair;
-import android.util.SparseArray;
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class tw8 implements ske {
-    public static final oc B = new oc(2);
-    public int A;
-    public final Context a;
-    public final ax7 b;
-    public final SparseArray c;
-    public final boolean d;
-    public final vj3 e;
-    public final ow8 f;
-    public final y0c g;
-    public final CopyOnWriteArraySet h;
-    public final long i;
-    public final lke j;
-    public hs k = new hs();
-    public cx4 l;
-    public final ceh m;
-    public final tq9 n;
-    public a1c o;
-    public tke p;
-    public zje q;
-    public long r;
-    public int s;
-    public Pair t;
-    public int u;
-    public byte v;
-    public long w;
-    public long x;
-    public boolean y;
-    public int z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class tw8 extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, ypd {
+    public final int[] H;
+    public final Rect I;
+    public ViewTreeObserver J;
+    public int K;
+    public final bp0 L;
+    public final bp0 M;
+    public final e10 a;
+    public final dd b;
+    public final uw8 c;
+    public final qx1 d;
+    public final FrameLayout.LayoutParams e;
+    public final j4b f;
+    public vw8 h;
+    public vf2 n;
+    public int r;
+    public aq1 s;
+    public final b6 w;
+    public final b6 x;
+    public final int y;
 
-    public tw8(dt3 dt3Var) {
-        this.a = (Context) dt3Var.d;
-        ax7 ax7Var = (ax7) dt3Var.f;
-        ax7Var.getClass();
-        this.b = ax7Var;
-        this.c = new SparseArray();
-        vv4 vv4Var = t06.b;
-        this.n = tq9.e;
-        this.m = ceh.e;
-        this.d = dt3Var.a;
-        y0c y0cVar = (y0c) dt3Var.g;
-        this.g = y0cVar;
-        long j = dt3Var.c;
-        this.i = j != -9223372036854775807L ? -j : -9223372036854775807L;
-        lke lkeVar = (lke) dt3Var.h;
-        this.j = lkeVar;
-        this.e = new vj3((kke) dt3Var.e, lkeVar, y0cVar);
-        this.f = new ow8(this);
-        this.h = new CopyOnWriteArraySet();
-        this.l = new cx4(new bx4());
-        this.r = -9223372036854775807L;
-        this.w = -9223372036854775807L;
-        this.x = -9223372036854775807L;
-        this.z = -1;
-        this.v = (byte) 0;
+    public tw8(qx1 qx1Var, bqd bqdVar, Activity activity) {
+        super(activity);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(0, -2);
+        this.e = layoutParams;
+        this.H = new int[2];
+        this.I = new Rect();
+        byte b = 12;
+        yb8 yb8Var = new yb8(this, b);
+        c93 c93Var = c93.h;
+        this.L = new bp0(0, yb8Var, c93Var, 380L, false);
+        this.M = new bp0(0, new yb8(this, b), c93Var, 380L, false);
+        this.d = qx1Var;
+        this.y = qx1Var.getMessagesController().r4.Z.f();
+        e10 e10Var = new e10(this, activity, bqdVar, (byte) 1);
+        this.a = e10Var;
+        e10Var.setAllowTextEntitiesIntersection(true);
+        hrd.X(e10Var, fqd.A6, bqdVar);
+        hrd.G(e10Var, fqd.Rc, bqdVar);
+        hrd.D(e10Var, fqd.B6, bqdVar);
+        e10Var.setHint(oo6.M0(2131746747, null));
+        e10Var.setTextSize(1, 15.0f);
+        e10Var.setMaxLines(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        e10Var.setBackground(null);
+        e10Var.setImeOptions(268435462);
+        e10Var.setInputType(e10Var.getInputType() | TLObject.FLAG_14);
+        e10Var.addTextChangedListener(new gs6(this, (byte) 10));
+        dd ddVar = new dd(activity);
+        this.b = ddVar;
+        int i = fqd.Ei;
+        f3a d0 = fqd.d0(fqd.u0(i, bqdVar), 1, -1);
+        drd M = hrd.M(i);
+        ddVar.setBackground(d0);
+        hrd.j(ddVar, d0, null, M, bqdVar);
+        y4h.a(ddVar);
+        uw8 uw8Var = new uw8(getContext(), 36);
+        this.c = uw8Var;
+        f3a d02 = fqd.d0(fqd.u0(i, bqdVar), 1, -1);
+        drd M2 = hrd.M(i);
+        uw8Var.setBackground(d02);
+        hrd.j(uw8Var, d02, null, M2, bqdVar);
+        uw8Var.setOnClickListener(new h46(this, qx1Var, (byte) 26));
+        y4h.a(uw8Var);
+        j4b j4bVar = new j4b(getContext());
+        this.f = j4bVar;
+        j4bVar.setTextSize(13);
+        j4bVar.setGravity(17);
+        j4bVar.setTranslationY(an.M(44.0f));
+        j4bVar.setVisibility(8);
+        b6 b6Var = new b6(activity, (byte) 29);
+        this.x = b6Var;
+        addView(b6Var, layoutParams);
+        b6 b6Var2 = new b6(activity, (byte) 28);
+        this.w = b6Var2;
+        b6Var.addView(b6Var2, hyg.c(-2.0f, -1));
+        b6Var2.addView(j4bVar, hyg.e(54, 24, 53));
+        b6Var2.addView(ddVar, hyg.e(44, 44, 51));
+        b6Var2.addView(uw8Var, hyg.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
+        b6Var2.addView(e10Var, hyg.d(-1, -2.0f, q28.D1, 39.0f, 0.0f, 47.0f, 0.0f));
+        e10Var.setPadding(an.M(5.0f), an.M(11.0f), an.M(5.0f), an.M(11.0f));
     }
 
-    @Override // ske
-    public final void a(long j) {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            ((qw8) it.next()).getClass();
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(fqd.u6));
+        hashSet.add(Integer.valueOf(fqd.j7));
+    }
+
+    public vw8 getAttachedMedia() {
+        return this.h;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ViewTreeObserver viewTreeObserver = getViewTreeObserver();
+        this.J = viewTreeObserver;
+        viewTreeObserver.addOnPreDrawListener(this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        ViewTreeObserver viewTreeObserver = this.J;
+        if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
+            this.J.removeOnPreDrawListener(this);
         }
+        this.J = null;
+        super.onDetachedFromWindow();
     }
 
-    public final void b(boolean z) {
-        hs hsVar;
-        if (this.v == 1) {
-            this.u++;
-            this.e.o(z);
-            while (true) {
-                int u = this.k.u();
-                hsVar = this.k;
-                if (u <= 1) {
-                    break;
-                } else {
-                    hsVar.m();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        bg2 bg2Var;
+        sw8 sw8Var;
+        vf2 vf2Var = this.n;
+        if (vf2Var != null) {
+            int i1 = vf2Var.getMessageObject().i1();
+            if (this.n.isAttachedToWindow() && this.r == i1 && (bg2Var = this.n.A2) != null && (sw8Var = bg2Var.l) != null && bg2Var.s) {
+                Rect bounds = sw8Var.getBounds();
+                Rect rect = this.I;
+                rect.set(bounds);
+                vf2 vf2Var2 = this.n;
+                int[] iArr = this.H;
+                vf2Var2.getLocationInWindow(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                getLocationInWindow(iArr);
+                rect.offset(i - iArr[0], i2 - iArr[1]);
+                int width = rect.width();
+                FrameLayout.LayoutParams layoutParams = this.e;
+                int i3 = layoutParams.width;
+                b6 b6Var = this.x;
+                if (i3 != width) {
+                    layoutParams.width = width;
+                    b6Var.setLayoutParams(layoutParams);
                 }
+                b6Var.setTranslationX(rect.left);
+                b6Var.setTranslationY(an.M(0.66f) + rect.top);
+                return true;
             }
-            if (hsVar.u() == 1) {
-                sw8 sw8Var = (sw8) this.k.m();
-                sw8Var.getClass();
-                this.r = sw8Var.a;
-                this.s = sw8Var.b;
-                e();
+            aq1 aq1Var = this.s;
+            if (aq1Var != null) {
+                aq1Var.run();
+                this.s = null;
             }
-            this.w = -9223372036854775807L;
-            if (z) {
-                this.x = -9223372036854775807L;
-                this.y = false;
-            }
-            a1c a1cVar = this.o;
-            a1cVar.getClass();
-            a1cVar.f(new vp8(this, (byte) 18));
+        }
+        return true;
+    }
+
+    public void setAnimatedVisibility(float f) {
+        this.w.setAlpha(f);
+    }
+
+    public void setCellToWatch(vf2 vf2Var) {
+        this.n = vf2Var;
+        this.r = vf2Var.getMessageObject().i1();
+    }
+
+    public void setColor(int i) {
+        if (this.K != i) {
+            this.K = i;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+            dd ddVar = this.b;
+            ((Drawable) ddVar.b).setColorFilter(porterDuffColorFilter);
+            ((Drawable) ddVar.d).setColorFilter(porterDuffColorFilter);
+            this.c.a.setColorFilter(porterDuffColorFilter);
+            e10 e10Var = this.a;
+            e10Var.setCursorColor(i);
+            e10Var.setHandlesColor(i);
+            e10Var.setHintTextColor(i);
         }
     }
 
-    @Override // ske
-    public final void c(ake akeVar) {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            qw8 qw8Var = (qw8) it.next();
-            qw8Var.i.execute(new m98((Object) qw8Var, (Object) qw8Var.h, (Object) akeVar, (byte) 19));
-        }
-    }
-
-    public final void d(Surface surface, int i, int i2) {
-        tke tkeVar = this.p;
-        if (tkeVar == null) {
-            return;
-        }
-        vj3 vj3Var = this.e;
-        if (surface != null) {
-            tkeVar.p(new yzb(surface, i, i2, 0, false));
-            vj3Var.f(surface, new w5b(i, i2));
-        } else {
-            tkeVar.p(null);
-            vj3Var.m();
-        }
-    }
-
-    public final void e() {
-        cx4 cx4Var = this.l;
-        long j = this.r;
-        int i = this.s;
-        vv4 vv4Var = t06.b;
-        this.e.v(i, j, cx4Var, tq9.e);
-    }
-
-    @Override // ske
-    public final void i(int i, int i2) {
-        bx4 a = this.l.a();
-        a.z = i;
-        a.A = i2;
-        this.l = new cx4(a);
-        e();
-    }
-
-    @Override // ske
-    public final void j(long j, boolean z) {
-        if (this.u <= 0) {
-            Iterator it = this.h.iterator();
-            while (it.hasNext()) {
-                qw8 qw8Var = (qw8) it.next();
-                qw8Var.i.execute(new pw8(qw8Var.h, (byte) 0));
-            }
-            if (z) {
-                zje zjeVar = this.q;
-                if (zjeVar != null) {
-                    zjeVar.a(j, -9223372036854775807L, this.l, null);
-                    return;
-                }
+    @Override // ypd
+    public final void updateColors() {
+        qx1 qx1Var;
+        try {
+            j4b j4bVar = this.f;
+            if (j4bVar == null || (qx1Var = this.d) == null) {
                 return;
             }
-            this.w = j;
-            sw8 sw8Var = (sw8) this.k.n(j);
-            if (sw8Var != null) {
-                this.r = sw8Var.a;
-                this.s = sw8Var.b;
-                e();
-            }
-            ow8 ow8Var = this.f;
-            vj3 vj3Var = this.e;
-            vj3Var.g(j, ow8Var);
-            long j2 = this.x;
-            if (j2 == -9223372036854775807L || j < j2) {
-                return;
-            }
-            vj3Var.b();
-            this.y = true;
+            j4bVar.setTextColor(fr2.f(this.M.e, fqd.u0(fqd.u6, qx1Var.getResourceProvider()), fqd.u0(fqd.j7, qx1Var.getResourceProvider())));
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
-    }
-
-    @Override // ske
-    public final void l(float f) {
-        bx4 a = this.l.a();
-        a.a(f);
-        this.l = new cx4(a);
-        e();
     }
 }

@@ -1,69 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xl2 {
-    public final ArrayList a;
+public abstract class xl2 implements nn6 {
+    public final long a = in6.h.getAndIncrement();
+    public final jc3 b;
+    public final byte c;
+    public final bx4 d;
+    public final int e;
+    public final Object f;
+    public final long h;
+    public final long n;
+    public final kkb r;
 
-    public xl2(JSONArray jSONArray) {
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new u59(optJSONObject));
-                }
-            }
-        }
-        this.a = arrayList;
-    }
-
-    public final wl2 a(int i) {
-        return (wl2) this.a.get(i);
-    }
-
-    public final ArrayList b(int i, int i2, int i3, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.a;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        int size = arrayList3.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList3.get(i4);
-            i4++;
-            int[] iArr = (int[]) obj;
-            if (!z || iArr[2] != 0) {
-                if (i3 != 0) {
-                    if (iArr[2] <= i3) {
-                        arrayList.add(iArr);
-                        arrayList2.remove(iArr);
-                    }
-                } else if (iArr[0] == i) {
-                    if (i2 != 0 && iArr[1] != i2) {
-                    }
-                    arrayList.add(iArr);
-                    arrayList2.remove(iArr);
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public xl2(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public xl2(wl2 wl2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(wl2Var);
-    }
-
-    public xl2() {
-        this.a = new ArrayList();
+    /* JADX WARN: Multi-variable type inference failed */
+    public xl2(dc3 dc3Var, jc3 jc3Var, int i, bx4 bx4Var, int i2, Object obj, long j, long j2, String str) {
+        this.r = new kkb(dc3Var);
+        this.b = jc3Var;
+        this.c = i;
+        this.d = bx4Var;
+        this.e = i2;
+        this.f = obj;
+        this.h = j;
+        this.n = j2;
     }
 }

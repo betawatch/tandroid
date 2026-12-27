@@ -1,48 +1,29 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ewe implements qhe {
+public final /* synthetic */ class ewe implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z71 b;
-    public final /* synthetic */ d01 c;
-    public final /* synthetic */ krd d;
+    public final /* synthetic */ hwe b;
 
-    public /* synthetic */ ewe(z71 z71Var, d01 d01Var, krd krdVar, byte b) {
+    public /* synthetic */ ewe(hwe hweVar, byte b) {
         this.a = b;
-        this.b = z71Var;
-        this.c = d01Var;
-        this.d = krdVar;
+        this.b = hweVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        krd krdVar = this.d;
-        d01 d01Var = this.c;
-        z71 z71Var = this.b;
-        String str = (String) obj;
+        hwe hweVar = this.b;
         switch (b) {
             case 0:
-                z71Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new x51(d01Var.H, krdVar).f0(str, false);
-                    break;
-                } else {
-                    d01Var.dismiss();
-                    break;
-                }
+                hweVar.performClick();
+                break;
             default:
-                z71Var.setLoading(false);
-                if (str == null) {
-                    d01Var.dismiss();
-                    break;
-                } else {
-                    new x51(d01Var.H, krdVar).f0(str, false);
-                    break;
-                }
+                hweVar.h.invalidate();
+                hweVar.n.invalidate();
+                hweVar.e.invalidate();
+                break;
         }
     }
 }

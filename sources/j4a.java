@@ -1,100 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j4a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n4a b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class j4a extends llb {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+    public /* synthetic */ j4a(n4a n4aVar, byte b) {
+        this.a = b;
+        this.b = n4aVar;
+    }
 
-    public j4a(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n4a n4aVar = this.b;
+        switch (b) {
+            case 0:
+                if (n4aVar.W0) {
+                    try {
+                        if (n4aVar.Z == null) {
+                            n4aVar.Z = new hh6();
+                        }
+                        if (n4aVar.p && n4aVar.Y == null) {
+                            n4aVar.Y = new y4a();
+                        }
+                        if (n4aVar.a0 == null) {
+                            n4aVar.a0 = new k6a();
+                            break;
+                        }
+                    } catch (RuntimeException e) {
+                        n4aVar.z(e);
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                n4aVar.j();
+                break;
+            case 2:
+                n4aVar.L1 = 0L;
+                n4aVar.I();
+                break;
+            case 3:
+                n4aVar.j2 = false;
+                if (n4aVar.W0) {
+                    if (n4aVar.N0 && n4aVar.z0 != 0) {
+                        n4aVar.j();
+                        break;
+                    } else if (n4aVar.d0 != 0) {
+                        n4aVar.g();
+                        n4aVar.s();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                n4aVar.I();
+                break;
+            default:
+                if (n4aVar.z0 != 0) {
+                    n4aVar.y0 = true;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // llb
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // llb
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // llb
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = ord.a2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        canvas.drawCircle(an.M(6.0f), an.M(this.a ? 8.0f : 9.0f), an.M(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f = this.d;
-            int i = this.e;
-            float f2 = ((i * j) / 400.0f) + f;
-            this.d = f2;
-            if (i > 0 && f2 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f2 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
-        }
-    }
-
-    @Override // llb
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(10.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(12.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -30,20 +30,20 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rv0 extends e implements a38 {
-    public final gm1 H;
-    public final gm1 I;
-    public final gm1 J;
-    public final gm1 K;
-    public final gm1 L;
-    public final gm1 M;
+public final class rv0 extends e implements m28 {
+    public final fm1 H;
+    public final fm1 I;
+    public final fm1 J;
+    public final fm1 K;
+    public final fm1 L;
+    public final fm1 M;
     public final SpannableStringBuilder N;
-    public vib O;
+    public whb O;
     public FrameLayout P;
     public FrameLayout Q;
-    public fpe R;
+    public qne R;
     public boolean S;
     public int T;
     public t1 U;
@@ -58,51 +58,51 @@ public final class rv0 extends e implements a38 {
     public boolean b0;
     public final boolean c;
     public long c0;
-    public wb2 d;
+    public vb2 d;
     public ad d0;
-    public cee e;
+    public qce e;
     public xb e0;
-    public k3b f;
-    public z71 f0;
-    public final hr2[] g0;
-    public u79 h;
+    public l2b f;
+    public y71 f0;
+    public final gr2[] g0;
+    public v69 h;
     public t1 h0;
     public RelativeSizeSpan i0;
     public ip j0;
     public ip k0;
-    public z71 l0;
+    public y71 l0;
     public double m0;
     public int n;
-    public q51 n0;
+    public p51 n0;
     public SpannableStringBuilder o0;
     public SpannableStringBuilder p0;
     public SpannableStringBuilder q0;
     public View r;
     public boolean r0;
     public bp0 s;
-    public rkb s0;
-    public rkb t0;
+    public sjb s0;
+    public sjb t0;
     public DecimalFormat u0;
     public SpannableStringBuilder v0;
     public TLRPC.TL_payments_starsRevenueStats w;
     public final ev0 w0;
     public TLRPC.TL_starsRevenueStatus x;
     public final int x0;
-    public rkb y;
+    public sjb y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public rv0(int i, long j) {
         super(null);
         this.n = -1;
-        this.H = gm1.a("XTR", qo6.M0(2131752904, null));
-        this.I = gm1.a("XTR", qo6.M0(2131752902, null));
-        this.J = gm1.a("XTR", qo6.M0(2131752901, null));
-        this.K = gm1.a("TON", qo6.M0(2131752979, null));
-        this.L = gm1.a("TON", qo6.M0(2131752978, null));
-        this.M = gm1.a("TON", qo6.M0(2131752977, null));
+        this.H = fm1.a("XTR", oo6.M0(2131752904, null));
+        this.I = fm1.a("XTR", oo6.M0(2131752902, null));
+        this.J = fm1.a("XTR", oo6.M0(2131752901, null));
+        this.K = fm1.a("TON", oo6.M0(2131752979, null));
+        this.L = fm1.a("TON", oo6.M0(2131752978, null));
+        this.M = fm1.a("TON", oo6.M0(2131752977, null));
         this.a0 = false;
         this.b0 = true;
-        this.g0 = new hr2[1];
+        this.g0 = new gr2[1];
         this.w0 = new ev0(this, (byte) 0);
         this.x0 = -1;
         this.a = i;
@@ -119,7 +119,7 @@ public final class rv0 extends e implements a38 {
             Long l = (Long) g.d.get(Long.valueOf(j));
             g.j(j, l == null || System.currentTimeMillis() - l.longValue() > 30000);
         }
-        this.N = an.I2(an.S2(z ? qo6.H(',', "SelfStarsWithdrawInfo", (int) getMessagesController().r4.H2.f()) : qo6.M0(2131752900, null), -1, 0, new ev0(this, (byte) 2), null), true);
+        this.N = an.I2(an.S2(z ? oo6.H(',', "SelfStarsWithdrawInfo", (int) getMessagesController().r4.G2.f()) : oo6.M0(2131752900, null), -1, 0, new ev0(this, (byte) 2), null), true);
     }
 
     public static String F0(int i) {
@@ -133,11 +133,11 @@ public final class rv0 extends e implements a38 {
             return i4 == 0 ? String.format(Locale.ENGLISH, "%02d:%02d", Integer.valueOf(i6), Integer.valueOf(i7)) : String.format(Locale.ENGLISH, "%02d:%02d:%02d", Integer.valueOf(i4), Integer.valueOf(i6), Integer.valueOf(i7));
         }
         Locale locale = Locale.ENGLISH;
-        return qo6.a0(null, null, 2131746887, String.format(locale, "%02d", Integer.valueOf(i2)), String.format(locale, "%02d", Integer.valueOf(i4)), String.format(locale, "%02d", Integer.valueOf(i6)));
+        return oo6.a0(null, null, 2131746887, String.format(locale, "%02d", Integer.valueOf(i2)), String.format(locale, "%02d", Integer.valueOf(i4)), String.format(locale, "%02d", Integer.valueOf(i6)));
     }
 
     public final void A0() {
-        showDialog(jm1.J(this.resourceProvider, getParentActivity(), true));
+        showDialog(im1.J(this.resourceProvider, getParentActivity(), true));
     }
 
     public final void B0(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j, TLObject tLObject) {
@@ -146,12 +146,12 @@ public final class rv0 extends e implements a38 {
             twoStepVerificationActivity.B0();
             twoStepVerificationActivity.finishFragment();
             if (tLObject instanceof TL_stats.TL_broadcastRevenueWithdrawalUrl) {
-                g31.w(getParentActivity(), ((TL_stats.TL_broadcastRevenueWithdrawalUrl) tLObject).url, false);
+                f31.w(getParentActivity(), ((TL_stats.TL_broadcastRevenueWithdrawalUrl) tLObject).url, false);
                 return;
             } else {
-                if (tLObject instanceof cpc) {
+                if (tLObject instanceof unc) {
                     this.b0 = true;
-                    g31.w(getParentActivity(), ((cpc) tLObject).url, false);
+                    f31.w(getParentActivity(), ((unc) tLObject).url, false);
                     return;
                 }
                 return;
@@ -159,21 +159,21 @@ public final class rv0 extends e implements a38 {
         }
         if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
             if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new psc(), new ml7((byte) 1, j, this, twoStepVerificationActivity, z), 8);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new hrc(), new xk7((byte) 1, j, this, twoStepVerificationActivity, z), 8);
                 return;
             }
             if (twoStepVerificationActivity != null) {
                 twoStepVerificationActivity.B0();
                 twoStepVerificationActivity.finishFragment();
             }
-            x51.e0(tL_error);
+            w51.e0(tL_error);
             return;
         }
         if (twoStepVerificationActivity != null) {
             twoStepVerificationActivity.B0();
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M0 = qo6.M0(2131751220, null);
+        String M0 = oo6.M0(2131751220, null);
         df dfVar = alertDialog$Builder.a;
         dfVar.V = M0;
         LinearLayout linearLayout = new LinearLayout(activity);
@@ -181,62 +181,62 @@ public final class rv0 extends e implements a38 {
         linearLayout.setOrientation(1);
         alertDialog$Builder.n(linearLayout);
         TextView textView = new TextView(activity);
-        int i2 = ord.d5;
-        qsd.X(textView, i2, null);
+        int i2 = fqd.d5;
+        hrd.X(textView, i2, null);
         textView.setTextSize(1, 16.0f);
-        textView.setGravity((qo6.a0 ? 5 : 3) | 48);
-        textView.setText(an.X2(qo6.M0(2131742210, null)));
-        linearLayout.addView(textView, tzg.o(-1, -2));
+        textView.setGravity((oo6.a0 ? 5 : 3) | 48);
+        textView.setText(an.X2(oo6.M0(2131742210, null)));
+        linearLayout.addView(textView, hyg.o(-1, -2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);
-        linearLayout.addView(linearLayout2, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(linearLayout2, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
         ImageView imageView = new ImageView(activity);
         imageView.setImageResource(R.drawable.list_circle);
-        imageView.setPadding(qo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), qo6.a0 ? 0 : an.M(11.0f), 0);
+        imageView.setPadding(oo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), oo6.a0 ? 0 : an.M(11.0f), 0);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        qsd.s(imageView, i2, null, mode);
+        hrd.s(imageView, i2, null, mode);
         TextView textView2 = new TextView(activity);
-        qsd.X(textView2, i2, null);
+        hrd.X(textView2, i2, null);
         textView2.setTextSize(1, 16.0f);
-        textView2.setGravity((qo6.a0 ? 5 : 3) | 48);
-        textView2.setText(an.X2(qo6.M0(2131751223, null)));
-        if (qo6.a0) {
-            linearLayout2.addView(textView2, tzg.o(-1, -2));
-            linearLayout2.addView(imageView, tzg.r(-2, -2, 5));
+        textView2.setGravity((oo6.a0 ? 5 : 3) | 48);
+        textView2.setText(an.X2(oo6.M0(2131751223, null)));
+        if (oo6.a0) {
+            linearLayout2.addView(textView2, hyg.o(-1, -2));
+            linearLayout2.addView(imageView, hyg.r(-2, -2, 5));
         } else {
-            linearLayout2.addView(imageView, tzg.o(-2, -2));
-            linearLayout2.addView(textView2, tzg.o(-1, -2));
+            linearLayout2.addView(imageView, hyg.o(-2, -2));
+            linearLayout2.addView(textView2, hyg.o(-1, -2));
         }
-        LinearLayout m = kl4.m(activity, 0);
-        linearLayout.addView(m, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+        LinearLayout m = jl4.m(activity, 0);
+        linearLayout.addView(m, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
         ImageView imageView2 = new ImageView(activity);
         imageView2.setImageResource(R.drawable.list_circle);
-        imageView2.setPadding(qo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), qo6.a0 ? 0 : an.M(11.0f), 0);
-        qsd.s(imageView2, i2, null, mode);
+        imageView2.setPadding(oo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), oo6.a0 ? 0 : an.M(11.0f), 0);
+        hrd.s(imageView2, i2, null, mode);
         TextView textView3 = new TextView(activity);
-        qsd.X(textView3, i2, null);
+        hrd.X(textView3, i2, null);
         textView3.setTextSize(1, 16.0f);
-        textView3.setGravity((qo6.a0 ? 5 : 3) | 48);
-        textView3.setText(an.X2(qo6.M0(2131751222, null)));
-        if (qo6.a0) {
-            m.addView(textView3, tzg.o(-1, -2));
+        textView3.setGravity((oo6.a0 ? 5 : 3) | 48);
+        textView3.setText(an.X2(oo6.M0(2131751222, null)));
+        if (oo6.a0) {
+            m.addView(textView3, hyg.o(-1, -2));
             i = 5;
-            m.addView(imageView2, tzg.r(-2, -2, 5));
+            m.addView(imageView2, hyg.r(-2, -2, 5));
         } else {
             i = 5;
-            m.addView(imageView2, tzg.o(-2, -2));
-            m.addView(textView3, tzg.o(-1, -2));
+            m.addView(imageView2, hyg.o(-2, -2));
+            m.addView(textView3, hyg.o(-1, -2));
         }
         if ("PASSWORD_MISSING".equals(tL_error.text)) {
-            alertDialog$Builder.j(qo6.M0(2131751214, null), new fv0(this));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+            alertDialog$Builder.j(oo6.M0(2131751214, null), new fv0(this));
+            alertDialog$Builder.g(oo6.M0(2131752532, null), null);
         } else {
             TextView textView4 = new TextView(activity);
-            qsd.X(textView4, i2, null);
+            hrd.X(textView4, i2, null);
             textView4.setTextSize(1, 16.0f);
-            de9.p(textView4, (qo6.a0 ? i : 3) | 48, null, 2131751221);
-            linearLayout.addView(textView4, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-            alertDialog$Builder.g(qo6.M0(2131747396, null), null);
+            dd9.p(textView4, (oo6.a0 ? i : 3) | 48, null, 2131751221);
+            linearLayout.addView(textView4, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            alertDialog$Builder.g(oo6.M0(2131747396, null), null);
         }
         if (twoStepVerificationActivity != null) {
             twoStepVerificationActivity.showDialog(dfVar);
@@ -246,15 +246,15 @@ public final class rv0 extends e implements a38 {
     }
 
     public final void C0() {
-        q51.e();
+        p51.e();
         TLRPC.TL_payments_starsRevenueStats h = bw0.g(this.currentAccount).h(this.b, false);
         long j = h == null ? 0L : h.status.available_balance.amount;
-        if (j < getMessagesController().r4.H2.f()) {
+        if (j < getMessagesController().r4.G2.f()) {
             this.b0 = true;
             this.c0 = j;
         } else {
             this.b0 = false;
-            j = getMessagesController().r4.H2.f();
+            j = getMessagesController().r4.G2.f();
             this.c0 = j;
         }
         this.a0 = true;
@@ -267,20 +267,20 @@ public final class rv0 extends e implements a38 {
         ev0Var.run();
     }
 
-    public final void D0(lce lceVar) {
-        boolean J = lceVar.J(pib.class);
-        Object obj = lceVar.H;
+    public final void D0(zae zaeVar) {
+        boolean J = zaeVar.J(qhb.class);
+        Object obj = zaeVar.H;
         if (J) {
             Activity parentActivity = getParentActivity();
             int i = this.currentAccount;
-            krd resourceProvider = getResourceProvider();
-            wib.t1(parentActivity, true, this.b, i, (TL_stars.StarsTransaction) obj, resourceProvider);
+            bqd resourceProvider = getResourceProvider();
+            xhb.t1(parentActivity, true, this.b, i, (TL_stars.StarsTransaction) obj, resourceProvider);
             return;
         }
         if (obj instanceof TL_stats.BroadcastRevenueTransaction) {
-            jm1.N(getParentActivity(), this.currentAccount, (TL_stats.BroadcastRevenueTransaction) lceVar.H, this.b, this.resourceProvider);
-        } else if (lceVar.d == 2) {
-            presentFragment(new lj1(this.b));
+            im1.N(getParentActivity(), this.currentAccount, (TL_stats.BroadcastRevenueTransaction) zaeVar.H, this.b, this.resourceProvider);
+        } else if (zaeVar.d == 2) {
+            presentFragment(new kj1(this.b));
         }
     }
 
@@ -289,7 +289,7 @@ public final class rv0 extends e implements a38 {
             return;
         }
         long j = (long) (this.m0 * starsAmount.amount * 100.0d);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wib.j1(false, TextUtils.concat("XTR ", wib.P0(starsAmount, 0.8f, ' ')), 1.0f, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xhb.j1(false, TextUtils.concat("XTR ", xhb.P0(starsAmount, 0.8f, ' ')), 1.0f, null));
         int indexOf = TextUtils.indexOf(spannableStringBuilder, ".");
         if (indexOf >= 0) {
             spannableStringBuilder.setSpan(this.W, indexOf, spannableStringBuilder.length(), 33);
@@ -331,11 +331,11 @@ public final class rv0 extends e implements a38 {
         int currentTime = getConnectionsManager().getCurrentTime();
         byte b = 1;
         if (this.T > currentTime) {
-            this.n0 = x51.b0(this).Q(R.raw.timer_3, 36, an.X2(qo6.a0(null, null, 2131752895, F0(this.T - currentTime)))).j();
+            this.n0 = w51.b0(this).Q(R.raw.timer_3, 36, an.X2(oo6.a0(null, null, 2131752895, F0(this.T - currentTime)))).j();
             return;
         }
-        if (this.c0 < getMessagesController().r4.H2.f()) {
-            x51.b0(this).M(getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate(), an.S2(qo6.G((int) getMessagesController().r4.H2.f(), "BotStarsWithdrawMinLimit", new Object[0]), -1, 0, new ev0(this, b), null)).j();
+        if (this.c0 < getMessagesController().r4.G2.f()) {
+            w51.b0(this).M(getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate(), an.S2(oo6.G((int) getMessagesController().r4.G2.f(), "BotStarsWithdrawMinLimit", new Object[0]), -1, 0, new ev0(this, b), null)).j();
             return;
         }
         long j = this.c0;
@@ -351,95 +351,95 @@ public final class rv0 extends e implements a38 {
     /* JADX WARN: Type inference failed for: r1v131, types: [android.widget.FrameLayout] */
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
-        k3b k3bVar;
+        l2b l2bVar;
         byte b = 1;
         if (this.a || !this.c) {
-            k3b k3bVar2 = new k3b(context);
-            this.f = k3bVar2;
-            k3bVar2.setCommonInsetsManagedExternally(true);
-            this.f.setGeometry(new kb5(this));
-            k3b k3bVar3 = this.f;
-            k3bVar3.getClass();
-            this.h = new u79((byte) 9, context, k3bVar3);
-            k3bVar = this.f;
+            l2b l2bVar2 = new l2b(context);
+            this.f = l2bVar2;
+            l2bVar2.setCommonInsetsManagedExternally(true);
+            this.f.setGeometry(new jb5(this));
+            l2b l2bVar3 = this.f;
+            l2bVar3.getClass();
+            this.h = new v69((byte) 9, context, l2bVar3);
+            l2bVar = this.f;
         } else {
             this.f = null;
             this.h = null;
-            k3bVar = new FrameLayout(context);
+            l2bVar = new FrameLayout(context);
         }
-        FrameLayout frameLayout = k3bVar;
-        frameLayout.setBackgroundColor(getThemedColor(ord.U6));
+        FrameLayout frameLayout = l2bVar;
+        frameLayout.setBackgroundColor(getThemedColor(fqd.U6));
         boolean z = false;
         boolean z2 = false;
         boolean z3 = false;
         boolean z4 = false;
         boolean z5 = false;
-        this.d = new wb2(context, null, false, getResourceProvider());
+        this.d = new vb2(context, null, false, getResourceProvider());
         TLRPC.User b2 = getMessagesController().b2(Long.valueOf(this.b));
         this.d.k(b2, true);
-        this.simpleActionBar.setTitle(zfe.r(b2));
+        this.simpleActionBar.setTitle(nee.r(b2));
         boolean z6 = this.a;
-        n4b n4bVar = this.simpleActionBar;
+        o3b o3bVar = this.simpleActionBar;
         if (z6) {
-            n4bVar.setSubtitle(qo6.M0(2131752891, null));
+            o3bVar.setSubtitle(oo6.M0(2131752891, null));
         } else {
-            n4bVar.setSubtitle(qo6.M0(2131752892, null));
+            o3bVar.setSubtitle(oo6.M0(2131752892, null));
         }
         this.simpleActionBar.setBackButtonDrawable(new yf0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 11));
         this.simpleActionBar.setBackground(null);
-        vib vibVar = (this.a || this.f == null) ? null : new vib(context, this.currentAccount, false, this.b, getClassGuid(), getResourceProvider(), this.f);
-        this.O = vibVar;
+        whb whbVar = (this.a || this.f == null) ? null : new whb(context, this.currentAccount, false, this.b, getClassGuid(), getResourceProvider(), this.f);
+        this.O = whbVar;
         if (this.a) {
             FrameLayout frameLayout2 = new FrameLayout(context);
             this.P = frameLayout2;
             frameLayout2.setClipChildren(false);
             this.P.setClipToPadding(false);
-            ro9 ro9Var = new ro9(context, this.resourceProvider, this.f);
-            this.R = ro9Var;
-            ro9Var.setAdapter(new pv0(this, context, ro9Var));
+            sn9 sn9Var = new sn9(context, this.resourceProvider, this.f);
+            this.R = sn9Var;
+            sn9Var.setAdapter(new pv0(this, context, sn9Var));
             FrameLayout frameLayout3 = new FrameLayout(context);
             this.Q = frameLayout3;
             frameLayout3.setPadding(an.M(4.0f), an.M(4.0f), an.M(4.0f), an.M(4.0f));
-            this.Q.addView(ro9Var.k(-2, true), tzg.e(-1, 48, 48));
-            this.P.addView(ro9Var, tzg.c(-1.0f, -1));
-        } else if (vibVar != null) {
-            this.R = vibVar.getViewPager();
+            this.Q.addView(sn9Var.k(-2, true), hyg.e(-1, 48, 48));
+            this.P.addView(sn9Var, hyg.c(-1.0f, -1));
+        } else if (whbVar != null) {
+            this.R = whbVar.getViewPager();
             this.Q = this.O.getTabsContainer();
         }
         t1 t1Var = new t1(b, context, z);
         this.U = t1Var;
         t1Var.setOrientation(1);
         t1 t1Var2 = this.U;
-        int i = ord.X5;
-        qsd.h(i, getResourceProvider(), t1Var2);
+        int i = fqd.X5;
+        hrd.h(i, getResourceProvider(), t1Var2);
         this.U.setPadding(0, 0, 0, an.M(17.0f));
         ip ipVar = new ip(context, false, true, true);
         this.X = ipVar;
         ipVar.setTypeface(an.o());
         ip ipVar2 = this.X;
-        int i2 = ord.A6;
-        qsd.U(ipVar2, i2, getResourceProvider());
+        int i2 = fqd.A6;
+        hrd.U(ipVar2, i2, getResourceProvider());
         this.X.setTextSize(an.M(32.0f));
         this.X.setGravity(17);
         this.W = new RelativeSizeSpan(0.6770833f);
-        this.U.addView(this.X, tzg.t(-1, 38, 49, 22, 15, 22, 0));
+        this.U.addView(this.X, hyg.t(-1, 38, 49, 22, 15, 22, 0));
         ip ipVar3 = new ip(context, true, true, true);
         this.Y = ipVar3;
         ipVar3.setGravity(17);
         ip ipVar4 = this.Y;
-        int i3 = ord.s6;
-        qsd.U(ipVar4, i3, getResourceProvider());
+        int i3 = fqd.s6;
+        hrd.U(ipVar4, i3, getResourceProvider());
         this.Y.setTextSize(an.M(14.0f));
-        this.U.addView(this.Y, tzg.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        this.U.addView(this.Y, hyg.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
         ov0 ov0Var = new ov0(z5 ? 1 : 0, context, this);
         this.Z = ov0Var;
-        ov0Var.setText(qo6.M0(2131752896, null));
+        ov0Var.setText(oo6.M0(2131752896, null));
         this.Z.setLeftPadding(an.M(36.0f));
         ad adVar = new ad(context, b);
         this.d0 = adVar;
         adVar.setFocusable(false);
-        qsd.X(this.d0, i2, getResourceProvider());
+        hrd.X(this.d0, i2, getResourceProvider());
         this.d0.setCursorSize(an.M(20.0f));
         this.d0.setCursorWidth(1.5f);
         this.d0.setBackground(null);
@@ -449,10 +449,10 @@ public final class rv0 extends e implements a38 {
         this.d0.setPadding(an.M(6.0f), M, M, M);
         this.d0.setInputType(2);
         this.d0.setTypeface(Typeface.DEFAULT);
-        qsd.C(this.d0, ord.fg, getResourceProvider());
-        qsd.y(this.d0, ord.gg, getResourceProvider());
+        hrd.C(this.d0, fqd.fg, getResourceProvider());
+        hrd.y(this.d0, fqd.gg, getResourceProvider());
         byte b3 = 3;
-        this.d0.setGravity(qo6.a0 ? 5 : 3);
+        this.d0.setGravity(oo6.a0 ? 5 : 3);
         this.d0.setOnFocusChangeListener(new lv0(this, z4 ? 1 : 0));
         this.d0.addTextChangedListener(new d7(this, b3));
         LinearLayout linearLayout = new LinearLayout(context);
@@ -460,12 +460,12 @@ public final class rv0 extends e implements a38 {
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(R.drawable.star_small_inner);
-        linearLayout.addView(imageView, tzg.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout.addView(this.d0, tzg.p(-1, -2, 1.0f, e38.D1));
+        linearLayout.addView(imageView, hyg.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
+        linearLayout.addView(this.d0, hyg.p(-1, -2, 1.0f, q28.D1));
         this.Z.e(this.d0);
-        this.Z.addView(linearLayout, tzg.e(-1, -2, 48));
+        this.Z.addView(linearLayout, hyg.e(-1, -2, 48));
         this.d0.setOnEditorActionListener(new t6(this, b3));
-        this.U.addView(this.Z, tzg.t(-1, -2, 1, 18, 14, 18, 2));
+        this.U.addView(this.Z, hyg.t(-1, -2, 1, 18, 14, 18, 2));
         this.Z.setVisibility(8);
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.V = linearLayout2;
@@ -473,8 +473,8 @@ public final class rv0 extends e implements a38 {
         xb xbVar = new xb(context, true, getResourceProvider(), b3);
         xbVar.setRoundRadius(24);
         this.e0 = xbVar;
-        xbVar.setEnabled(kq7.w1(this.currentAccount).r4.k3.f);
-        this.e0.i(qo6.M0(2131752912, null), false, true);
+        xbVar.setEnabled(wp7.w1(this.currentAccount).r4.j3.f);
+        this.e0.i(oo6.M0(2131752912, null), false, true);
         xb xbVar2 = this.e0;
         final boolean z7 = z3 ? 1 : 0;
         xbVar2.setOnClickListener(new View.OnClickListener(this) { // from class: nv0
@@ -498,43 +498,43 @@ public final class rv0 extends e implements a38 {
                 }
             }
         });
-        z71 z71Var = new z71(getResourceProvider(), context, true);
-        z71Var.setRoundRadius(24);
-        this.f0 = z71Var;
-        z71Var.setEnabled(true);
-        this.f0.i(qo6.M0(2131748008, null), false, true);
+        y71 y71Var = new y71(getResourceProvider(), context, true);
+        y71Var.setRoundRadius(24);
+        this.f0 = y71Var;
+        y71Var.setEnabled(true);
+        this.f0.i(oo6.M0(2131748008, null), false, true);
         this.f0.setOnClickListener(new s(this, context, (byte) 24));
-        this.V.addView(this.e0, tzg.p(-1, 48, 1.0f, e38.D1));
+        this.V.addView(this.e0, hyg.p(-1, 48, 1.0f, q28.D1));
         if (!this.c) {
-            this.V.addView(new Space(context), tzg.p(8, 48, 0.0f, e38.D1));
-            this.V.addView(this.f0, tzg.p(-1, 48, 1.0f, e38.D1));
+            this.V.addView(new Space(context), hyg.p(8, 48, 0.0f, q28.D1));
+            this.V.addView(this.f0, hyg.p(-1, 48, 1.0f, q28.D1));
         }
-        this.U.addView(this.V, tzg.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        this.U.addView(this.V, hyg.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
         t1 t1Var3 = new t1((byte) 2, context, z2 ? 1 : 0);
         this.h0 = t1Var3;
         t1Var3.setOrientation(1);
-        qsd.h(i, this.resourceProvider, this.h0);
+        hrd.h(i, this.resourceProvider, this.h0);
         this.h0.setPadding(0, 0, 0, an.M(17.0f));
         ip ipVar5 = new ip(context, false, true, true);
         this.j0 = ipVar5;
         ipVar5.setTypeface(an.o());
-        qsd.U(this.j0, i2, this.resourceProvider);
+        hrd.U(this.j0, i2, this.resourceProvider);
         this.j0.setTextSize(an.M(32.0f));
         this.j0.setGravity(17);
         this.i0 = new RelativeSizeSpan(0.6770833f);
-        this.h0.addView(this.j0, tzg.t(-1, 38, 49, 22, 15, 22, 0));
+        this.h0.addView(this.j0, hyg.t(-1, 38, 49, 22, 15, 22, 0));
         ip ipVar6 = new ip(context, true, true, true);
         this.k0 = ipVar6;
         ipVar6.setGravity(17);
-        qsd.U(this.k0, i3, this.resourceProvider);
+        hrd.U(this.k0, i3, this.resourceProvider);
         this.k0.setTextSize(an.M(14.0f));
-        this.h0.addView(this.k0, tzg.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
-        z71 z71Var2 = new z71(this.resourceProvider, context, true);
-        z71Var2.setRoundRadius(24);
-        this.l0 = z71Var2;
-        z71Var2.setEnabled(kq7.w1(this.currentAccount).r4.k3.f);
+        this.h0.addView(this.k0, hyg.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        y71 y71Var2 = new y71(this.resourceProvider, context, true);
+        y71Var2.setRoundRadius(24);
+        this.l0 = y71Var2;
+        y71Var2.setEnabled(wp7.w1(this.currentAccount).r4.j3.f);
         final byte b4 = 1;
-        this.l0.i(qo6.M0(this.c ? 2131748009 : 2131747985, null), false, true);
+        this.l0.i(oo6.M0(this.c ? 2131748009 : 2131747985, null), false, true);
         this.l0.setVisibility(8);
         this.l0.setOnClickListener(new View.OnClickListener(this) { // from class: nv0
             public final /* synthetic */ rv0 b;
@@ -557,73 +557,73 @@ public final class rv0 extends e implements a38 {
                 }
             }
         });
-        this.h0.addView(this.l0, tzg.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
-        cee ceeVar = new cee(this, new iv0(this, (byte) 1), new fv0(this), new lo0(this, (byte) 7));
-        this.e = ceeVar;
-        ceeVar.z1();
-        cee ceeVar2 = this.e;
-        ceeVar2.j3.r = false;
-        ceeVar2.setCaptureSectionsDecoratorAllowed(true);
+        this.h0.addView(this.l0, hyg.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        qce qceVar = new qce(this, new iv0(this, (byte) 1), new fv0(this), new lo0(this, (byte) 7));
+        this.e = qceVar;
+        qceVar.z1();
+        qce qceVar2 = this.e;
+        qceVar2.j3.r = false;
+        qceVar2.setCaptureSectionsDecoratorAllowed(true);
         this.e.setClipToPadding(false);
         this.e.setOverScrollMode(0);
-        k3b k3bVar4 = this.f;
-        cee ceeVar3 = this.e;
-        if (k3bVar4 != null) {
+        l2b l2bVar4 = this.f;
+        qce qceVar3 = this.e;
+        if (l2bVar4 != null) {
             getParentActivity();
-            uj2 uj2Var = new uj2((Object) k3bVar4, (byte) 5);
-            ceeVar3.i3 = uj2Var;
-            ceeVar3.setLayoutManager(uj2Var);
+            tj2 tj2Var = new tj2((Object) l2bVar4, (byte) 5);
+            qceVar3.i3 = tj2Var;
+            qceVar3.setLayoutManager(tj2Var);
             this.f.v(this.e, new fv0(this));
             this.f.y(this.a ? this.P : this.O, this.R, new fv0(this));
             FrameLayout frameLayout4 = this.Q;
             this.f.z(frameLayout4);
-            frameLayout4.setLayoutParams(tzg.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+            frameLayout4.setLayoutParams(hyg.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         } else {
-            frameLayout.addView(ceeVar3, tzg.c(-1.0f, -1));
+            frameLayout.addView(qceVar3, hyg.c(-1.0f, -1));
         }
         this.fragmentView = frameLayout;
         getBaseSimpleGlass().j(frameLayout, this.e, this.simpleActionBar, this.resourceProvider);
         this.simpleActionBar.setBackground(null);
         this.r = new View(getParentActivity());
-        frameLayout.addView(this.r, frameLayout.indexOfChild(this.f != null ? this.Q : this.simpleActionBar), tzg.e(-1, 0, 48));
+        frameLayout.addView(this.r, frameLayout.indexOfChild(this.f != null ? this.Q : this.simpleActionBar), hyg.e(-1, 0, 48));
         this.r.setBackground(getBaseSimpleGlass().b(this.r));
-        bp0 bp0Var = new bp0(0, new fv0(this), d93.h, 380L, false);
+        bp0 bp0Var = new bp0(0, new fv0(this), c93.h, 380L, false);
         this.s = bp0Var;
-        k3b k3bVar5 = this.f;
-        bp0Var.a(k3bVar5 != null && k3bVar5.i0, false);
+        l2b l2bVar5 = this.f;
+        bp0Var.a(l2bVar5 != null && l2bVar5.i0, false);
         if (this.f != null) {
             getBaseSimpleGlass().o = this.f;
-            vib vibVar2 = this.O;
-            ea5 ea5Var = this.glassEngine;
-            if (vibVar2 != null) {
-                vibVar2.setGlassEngine(ea5Var);
+            whb whbVar2 = this.O;
+            da5 da5Var = this.glassEngine;
+            if (whbVar2 != null) {
+                whbVar2.setGlassEngine(da5Var);
             } else {
-                ea5Var.c(this.R);
+                da5Var.c(this.R);
             }
             getBaseSimpleGlass().p = new vi0(this, new ff(frameLayout, (byte) 1), (byte) 2);
             View view = this.Q;
             eo0 c = getBaseSimpleGlass().c.c(view, null, false);
-            c.q(r1g.m(this.resourceProvider));
+            c.q(d0g.m(this.resourceProvider));
             c.r(an.M(9.66f));
             c.s(an.M(18.0f));
             view.setBackground(c);
         }
         an.F2(this.d.e);
-        frameLayout.addView(this.d.e, tzg.e(42, 42, 53));
+        frameLayout.addView(this.d.e, hyg.e(42, 42, 53));
         u0();
         return this.fragmentView;
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.I3 && ((Long) objArr[0]).longValue() == this.b) {
+        if (i == q28.I3 && ((Long) objArr[0]).longValue() == this.b) {
             v0();
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean isLightStatusBar() {
-        return an.B(ord.v0(null, ord.X5, false)) > 0.721f;
+        return an.B(fqd.v0(null, fqd.X5, false)) > 0.721f;
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -633,8 +633,8 @@ public final class rv0 extends e implements a38 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        fpe fpeVar = this.R;
-        if (fpeVar == null || !fpeVar.canScrollHorizontally(-1)) {
+        qne qneVar = this.R;
+        if (qneVar == null || !qneVar.canScrollHorizontally(-1)) {
             return super.isSwipeBackEnabled(motionEvent);
         }
         return false;
@@ -642,7 +642,7 @@ public final class rv0 extends e implements a38 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        e38.f(this.currentAccount).b(this, e38.I3);
+        q28.f(this.currentAccount).b(this, q28.I3);
         v0();
         return super.onFragmentCreate();
     }
@@ -650,7 +650,7 @@ public final class rv0 extends e implements a38 {
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         this.S = true;
-        e38.f(this.currentAccount).n(this, e38.I3);
+        q28.f(this.currentAccount).n(this, q28.I3);
         super.onFragmentDestroy();
     }
 
@@ -663,28 +663,28 @@ public final class rv0 extends e implements a38 {
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
-            wb2 wb2Var = this.d;
-            if (wb2Var != null) {
-                wb2Var.i(ord.v0(null, ord.xj, false), ord.v0(null, ord.yj, false));
+            vb2 vb2Var = this.d;
+            if (vb2Var != null) {
+                vb2Var.i(fqd.v0(null, fqd.xj, false), fqd.v0(null, fqd.yj, false));
             }
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
     public final void u0() {
         if (this.e != null) {
             an.A3(this.d.e, 0, ((a.getCurrentActionBarHeight() - an.M(42.0f)) / 2) + this.mSystemInsets.b, an.M(6.0f), 0);
-            cee ceeVar = this.e;
-            t26 t26Var = this.mSystemInsets;
-            wi0.i(ceeVar, t26Var.b, t26Var.d, a.getCurrentActionBarHeight(), 0);
+            qce qceVar = this.e;
+            r26 r26Var = this.mSystemInsets;
+            wi0.i(qceVar, r26Var.b, r26Var.d, a.getCurrentActionBarHeight(), 0);
             if (this.f != null) {
                 ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.e.getLayoutParams();
                 this.f.A(-marginLayoutParams.topMargin, -marginLayoutParams.bottomMargin);
-                k3b k3bVar = this.f;
-                k3bVar.C();
-                k3bVar.requestLayout();
-                k3bVar.invalidate();
+                l2b l2bVar = this.f;
+                l2bVar.C();
+                l2bVar.requestLayout();
+                l2bVar.invalidate();
             }
             if (this.r != null) {
                 int currentActionBarHeight = a.getCurrentActionBarHeight() + this.mSystemInsets.b + (this.f != null ? an.M(44.0f) : 0);
@@ -704,7 +704,7 @@ public final class rv0 extends e implements a38 {
     }
 
     public final void v0() {
-        on1 on1Var;
+        nn1 nn1Var;
         ArrayList arrayList;
         TLRPC.TL_payments_starsRevenueStats h = bw0.g(this.currentAccount).h(this.b, false);
         if (h == this.w) {
@@ -716,21 +716,21 @@ public final class rv0 extends e implements a38 {
         this.x = h == null ? null : h.status;
         if (h != null) {
             this.m0 = h.usd_rate;
-            rkb o0 = elb.o0(h.revenue_graph, qo6.M0(2131752906, null), 2, false);
+            sjb o0 = fkb.o0(h.revenue_graph, oo6.M0(2131752906, null), 2, false);
             this.y = o0;
-            if (o0 != null && (on1Var = o0.d) != null && (arrayList = on1Var.d) != null && !arrayList.isEmpty() && this.y.d.d.get(0) != null) {
-                rkb rkbVar = this.y;
-                rkbVar.h = true;
-                ((nn1) rkbVar.d.d.get(0)).g = ord.hk;
+            if (o0 != null && (nn1Var = o0.d) != null && (arrayList = nn1Var.d) != null && !arrayList.isEmpty() && this.y.d.d.get(0) != null) {
+                sjb sjbVar = this.y;
+                sjbVar.h = true;
+                ((mn1) sjbVar.d.d.get(0)).g = fqd.hk;
                 this.y.d.h = (float) ((1.0d / this.m0) / 100.0d);
             }
             TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = h.status;
             E0(tL_starsRevenueStatus.available_balance, tL_starsRevenueStatus.next_withdrawal_at);
-            cee ceeVar = this.e;
-            if (ceeVar != null) {
-                k3b k3bVar = this.f;
-                boolean z = k3bVar != null && k3bVar.i0;
-                ceeVar.j3.O(k3bVar == null);
+            qce qceVar = this.e;
+            if (qceVar != null) {
+                l2b l2bVar = this.f;
+                boolean z = l2bVar != null && l2bVar.i0;
+                qceVar.j3.O(l2bVar == null);
                 if (z) {
                     this.f.a();
                 }
@@ -747,54 +747,54 @@ public final class rv0 extends e implements a38 {
         bw0 g = bw0.g(this.currentAccount);
         boolean z = this.a;
         if (!z) {
-            arrayList.add(lce.h(2, this.x0, this.y));
-            arrayList.add(lce.D(-1, null));
-            arrayList.add(lce.b(qo6.M0(2131752905, null)));
+            arrayList.add(zae.h(2, this.x0, this.y));
+            arrayList.add(zae.D(-1, null));
+            arrayList.add(zae.b(oo6.M0(2131752905, null)));
             TLRPC.TL_payments_starsRevenueStats h = g.h(this.b, false);
             if (h != null && (tL_starsRevenueStatus2 = h.status) != null) {
-                gm1 gm1Var = this.H;
-                gm1Var.a = false;
-                gm1Var.g = true;
+                fm1 fm1Var = this.H;
+                fm1Var.a = false;
+                fm1Var.g = true;
                 TL_stars.StarsAmount starsAmount = tL_starsRevenueStatus2.available_balance;
-                gm1Var.i = starsAmount;
-                gm1Var.h = "XTR";
-                gm1Var.f = "USD";
+                fm1Var.i = starsAmount;
+                fm1Var.h = "XTR";
+                fm1Var.f = "USD";
                 double d = starsAmount.amount;
                 double d2 = this.m0;
-                gm1Var.j = (long) (d * d2 * 100.0d);
-                gm1 gm1Var2 = this.I;
-                gm1Var2.a = false;
-                gm1Var2.g = true;
-                gm1Var2.i = tL_starsRevenueStatus2.current_balance;
-                gm1Var2.h = "XTR";
-                gm1Var2.j = (long) (r5.amount * d2 * 100.0d);
-                gm1Var2.f = "USD";
-                gm1 gm1Var3 = this.J;
-                gm1Var3.a = false;
-                gm1Var3.g = true;
-                gm1Var3.i = tL_starsRevenueStatus2.overall_revenue;
-                gm1Var3.h = "XTR";
-                gm1Var3.j = (long) (r5.amount * d2 * 100.0d);
-                gm1Var3.f = "USD";
+                fm1Var.j = (long) (d * d2 * 100.0d);
+                fm1 fm1Var2 = this.I;
+                fm1Var2.a = false;
+                fm1Var2.g = true;
+                fm1Var2.i = tL_starsRevenueStatus2.current_balance;
+                fm1Var2.h = "XTR";
+                fm1Var2.j = (long) (r5.amount * d2 * 100.0d);
+                fm1Var2.f = "USD";
+                fm1 fm1Var3 = this.J;
+                fm1Var3.a = false;
+                fm1Var3.g = true;
+                fm1Var3.i = tL_starsRevenueStatus2.overall_revenue;
+                fm1Var3.h = "XTR";
+                fm1Var3.j = (long) (r5.amount * d2 * 100.0d);
+                fm1Var3.f = "USD";
                 E0(starsAmount, tL_starsRevenueStatus2.next_withdrawal_at);
                 this.V.setVisibility(h.status.withdrawal_enabled ? 0 : 8);
             }
-            arrayList.add(lce.w(this.H));
-            arrayList.add(lce.w(this.I));
-            arrayList.add(lce.w(this.J));
-            arrayList.add(lce.D(-2, qo6.M0(this.c ? 2131745201 : 2131752903, null)));
-            arrayList.add(lce.b(qo6.M0(2131752915, null)));
-            arrayList.add(lce.j(1, this.U));
-            arrayList.add(lce.D(-3, this.N));
+            arrayList.add(zae.w(this.H));
+            arrayList.add(zae.w(this.I));
+            arrayList.add(zae.w(this.J));
+            arrayList.add(zae.D(-2, oo6.M0(this.c ? 2131745201 : 2131752903, null)));
+            arrayList.add(zae.b(oo6.M0(2131752915, null)));
+            arrayList.add(zae.j(1, this.U));
+            arrayList.add(zae.D(-3, this.N));
             if (this.c) {
                 return;
             }
-            if (getMessagesController().r4.T2.f) {
-                arrayList.add(bc.i(2, ord.u0(ord.dk, this.resourceProvider), cd2.j0(qo6.M0(2131753100, null)), qo6.M0(2131753101, null)));
-                arrayList.add(lce.D(-4, null));
+            if (getMessagesController().r4.S2.f) {
+                arrayList.add(bc.i(2, fqd.u0(fqd.dk, this.resourceProvider), bd2.j0(oo6.M0(2131753100, null)), oo6.M0(2131753101, null)));
+                arrayList.add(zae.D(-4, null));
             }
             this.n = arrayList.size();
-            arrayList.add(lce.n(this.h, -2));
+            arrayList.add(zae.n(this.h, -2));
             return;
         }
         if (z) {
@@ -803,25 +803,25 @@ public final class rv0 extends e implements a38 {
             if (!this.c) {
                 SpannableStringBuilder spannableStringBuilder = this.o0;
                 if (spannableStringBuilder == null) {
-                    spannableStringBuilder = an.I2(an.S2(qo6.a0(null, null, 2131752991, 50), -1, 3, new ev0(this, b), this.resourceProvider), true);
+                    spannableStringBuilder = an.I2(an.S2(oo6.a0(null, null, 2131752991, 50), -1, 3, new ev0(this, b), this.resourceProvider), true);
                     this.o0 = spannableStringBuilder;
                 }
-                arrayList.add(lce.g(spannableStringBuilder));
+                arrayList.add(zae.g(spannableStringBuilder));
             }
-            rkb rkbVar = this.s0;
-            if (rkbVar == null && j != null) {
-                rkbVar = elb.o0(j.top_hours_graph, qo6.M0(2131752993, null), 0, false);
-                this.s0 = rkbVar;
-                if (rkbVar != null) {
-                    rkbVar.n = true;
+            sjb sjbVar = this.s0;
+            if (sjbVar == null && j != null) {
+                sjbVar = fkb.o0(j.top_hours_graph, oo6.M0(2131752993, null), 0, false);
+                this.s0 = sjbVar;
+                if (sjbVar != null) {
+                    sjbVar.n = true;
                 }
             }
-            if (rkbVar != null && !rkbVar.l) {
-                arrayList.add(lce.h(5, this.x0, rkbVar));
-                arrayList.add(lce.D(-1, null));
+            if (sjbVar != null && !sjbVar.l) {
+                arrayList.add(zae.h(5, this.x0, sjbVar));
+                arrayList.add(zae.D(-1, null));
             }
-            rkb rkbVar2 = this.t0;
-            if (rkbVar2 != null || j == null) {
+            sjb sjbVar2 = this.t0;
+            if (sjbVar2 != null || j == null) {
                 i = 2;
             } else {
                 TL_stats.StatsGraph statsGraph = j.revenue_graph;
@@ -829,21 +829,21 @@ public final class rv0 extends e implements a38 {
                     statsGraph.rate = (float) (1.0E7d / j.usd_rate);
                 }
                 i = 2;
-                rkbVar2 = elb.o0(statsGraph, qo6.M0(2131752992, null), 2, false);
-                this.t0 = rkbVar2;
+                sjbVar2 = fkb.o0(statsGraph, oo6.M0(2131752992, null), 2, false);
+                this.t0 = sjbVar2;
             }
-            if (rkbVar2 != null && !rkbVar2.l) {
-                arrayList.add(lce.h(i, this.x0, rkbVar2));
-                arrayList.add(lce.D(-2, null));
+            if (sjbVar2 != null && !sjbVar2.l) {
+                arrayList.add(zae.h(i, this.x0, sjbVar2));
+                arrayList.add(zae.D(-2, null));
             }
             if (!this.r0 && j != null && (tL_starsRevenueStatus = j.status) != null) {
                 double d3 = j.usd_rate;
-                gm1 gm1Var4 = this.K;
+                fm1 fm1Var4 = this.K;
                 long j2 = tL_starsRevenueStatus.available_balance.amount;
-                gm1Var4.d = j2;
+                fm1Var4.d = j2;
                 double d4 = j2 / 1.0E9d;
                 long j3 = (long) (d4 * d3 * 100.0d);
-                gm1Var4.e = j3;
+                fm1Var4.e = j3;
                 if (this.u0 == null) {
                     DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
                     decimalFormatSymbols.setDecimalSeparator('.');
@@ -861,7 +861,7 @@ public final class rv0 extends e implements a38 {
                     i2 = 6;
                 }
                 decimalFormat2.setMaximumFractionDigits(i2);
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(jm1.L("TON " + this.u0.format(d4), this.j0.getPaint(), 0.9f, 0.0f, true));
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(im1.L("TON " + this.u0.format(d4), this.j0.getPaint(), 0.9f, 0.0f, true));
                 int indexOf = TextUtils.indexOf(spannableStringBuilder2, ".");
                 if (indexOf >= 0) {
                     spannableStringBuilder2.setSpan(this.i0, indexOf, spannableStringBuilder2.length(), 33);
@@ -869,82 +869,82 @@ public final class rv0 extends e implements a38 {
                 this.j0.setText(spannableStringBuilder2);
                 this.k0.setText("≈" + vk0.h().e(j3, "USD"));
                 this.K.f = "USD";
-                gm1 gm1Var5 = this.L;
+                fm1 fm1Var5 = this.L;
                 TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus3 = j.status;
                 long j4 = tL_starsRevenueStatus3.current_balance.amount;
-                gm1Var5.d = j4;
-                gm1Var5.e = (long) ((j4 / 1.0E9d) * d3 * 100.0d);
-                gm1Var5.f = "USD";
-                gm1 gm1Var6 = this.M;
-                gm1Var6.a = true;
+                fm1Var5.d = j4;
+                fm1Var5.e = (long) ((j4 / 1.0E9d) * d3 * 100.0d);
+                fm1Var5.f = "USD";
+                fm1 fm1Var6 = this.M;
+                fm1Var6.a = true;
                 long j5 = tL_starsRevenueStatus3.overall_revenue.amount;
-                gm1Var6.d = j5;
-                gm1Var6.e = (long) ((j5 / 1.0E9d) * d3 * 100.0d);
-                gm1Var6.f = "USD";
+                fm1Var6.d = j5;
+                fm1Var6.e = (long) ((j5 / 1.0E9d) * d3 * 100.0d);
+                fm1Var6.f = "USD";
                 this.r0 = true;
                 this.l0.setVisibility((tL_starsRevenueStatus3.available_balance.amount <= 0 || !tL_starsRevenueStatus3.withdrawal_enabled) ? 8 : 0);
             }
             if (this.r0) {
-                arrayList.add(lce.b(qo6.M0(2131752980, null)));
-                arrayList.add(lce.w(this.K));
-                arrayList.add(lce.w(this.L));
-                arrayList.add(lce.w(this.M));
+                arrayList.add(zae.b(oo6.M0(2131752980, null)));
+                arrayList.add(zae.w(this.K));
+                arrayList.add(zae.w(this.L));
+                arrayList.add(zae.w(this.M));
                 SpannableStringBuilder spannableStringBuilder3 = this.p0;
                 if (spannableStringBuilder3 == null) {
-                    spannableStringBuilder3 = an.I2(an.S2(qo6.M0(2131752976, null), -1, 3, new ev0(this, (byte) 4), this.resourceProvider), true);
+                    spannableStringBuilder3 = an.I2(an.S2(oo6.M0(2131752976, null), -1, 3, new ev0(this, (byte) 4), this.resourceProvider), true);
                     this.p0 = spannableStringBuilder3;
                 }
-                arrayList.add(lce.D(-4, spannableStringBuilder3));
+                arrayList.add(zae.D(-4, spannableStringBuilder3));
             }
-            arrayList.add(lce.b(qo6.M0(2131752997, null)));
-            arrayList.add(lce.k(this.h0));
+            arrayList.add(zae.b(oo6.M0(2131752997, null)));
+            arrayList.add(zae.k(this.h0));
             SpannableStringBuilder spannableStringBuilder4 = this.q0;
             if (spannableStringBuilder4 == null) {
-                spannableStringBuilder4 = an.I2(an.S2(qo6.M0(kq7.w1(this.currentAccount).r4.k3.f ? 2131752996 : 2131752994, null), -1, 3, new ev0(this, (byte) 5), null), true);
+                spannableStringBuilder4 = an.I2(an.S2(oo6.M0(wp7.w1(this.currentAccount).r4.j3.f ? 2131752996 : 2131752994, null), -1, 3, new ev0(this, (byte) 5), null), true);
                 this.q0 = spannableStringBuilder4;
             }
-            arrayList.add(lce.D(-5, spannableStringBuilder4));
+            arrayList.add(zae.D(-5, spannableStringBuilder4));
             this.n = arrayList.size();
-            arrayList.add(lce.n(this.h, -2));
+            arrayList.add(zae.n(this.h, -2));
         }
     }
 
-    public final void x0(boolean z, long j, b4c b4cVar, TwoStepVerificationActivity twoStepVerificationActivity) {
-        led ledVar;
+    public final void x0(boolean z, long j, u2c u2cVar, TwoStepVerificationActivity twoStepVerificationActivity) {
+        bdd bddVar;
         Activity parentActivity = getParentActivity();
-        TLRPC.User f = mfe.h(this.currentAccount).f();
+        TLRPC.User f = aee.h(this.currentAccount).f();
         if (parentActivity == null || f == null) {
             return;
         }
         long j2 = this.b;
         if (z) {
-            ledVar = new led();
-            ledVar.ton = false;
-            ledVar.peer = kq7.w1(this.currentAccount).n1(j2);
-            if (b4cVar == null) {
-                b4cVar = new c4c();
+            bddVar = new bdd();
+            bddVar.ton = false;
+            bddVar.peer = wp7.w1(this.currentAccount).n1(j2);
+            if (u2cVar == null) {
+                u2cVar = new v2c();
             }
-            ledVar.password = b4cVar;
-            ledVar.flags |= 2;
-            ledVar.amount = j;
+            bddVar.password = u2cVar;
+            bddVar.flags |= 2;
+            bddVar.amount = j;
         } else {
-            ledVar = new led();
-            ledVar.ton = true;
-            ledVar.peer = kq7.w1(this.currentAccount).n1(j2);
-            if (b4cVar == null) {
-                b4cVar = new c4c();
+            bddVar = new bdd();
+            bddVar.ton = true;
+            bddVar.peer = wp7.w1(this.currentAccount).n1(j2);
+            if (u2cVar == null) {
+                u2cVar = new v2c();
             }
-            ledVar.password = b4cVar;
+            bddVar.password = u2cVar;
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(ledVar, new jv0(this, twoStepVerificationActivity, parentActivity, z, j));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(bddVar, new jv0(this, twoStepVerificationActivity, parentActivity, z, j));
     }
 
     public final void y0(View view) {
         if (!view.isEnabled() || this.l0.U) {
             return;
         }
-        if (this.c && nd5.c(this.currentAccount)) {
-            nd5.g(this, this.K.d, new iv0(this, (byte) 0));
+        if (this.c && md5.c(this.currentAccount)) {
+            md5.g(this, this.K.d, new iv0(this, (byte) 0));
             return;
         }
         TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
@@ -957,14 +957,14 @@ public final class rv0 extends e implements a38 {
 
     public final void z0(Context context, View view) {
         if (view.isEnabled()) {
-            z71 z71Var = this.f0;
-            if (z71Var.U) {
+            y71 y71Var = this.f0;
+            if (y71Var.U) {
                 return;
             }
-            z71Var.setLoading(true);
-            jed jedVar = new jed();
-            jedVar.peer = kq7.w1(this.currentAccount).n1(this.b);
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(jedVar, new jn(this, context, (byte) 5));
+            y71Var.setLoading(true);
+            zcd zcdVar = new zcd();
+            zcdVar.peer = wp7.w1(this.currentAccount).n1(this.b);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(zcdVar, new jn(this, context, (byte) 5));
         }
     }
 }

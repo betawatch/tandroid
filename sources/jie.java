@@ -3,255 +3,283 @@
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jie extends Drawable implements xn, o00, a38 {
-    public final dd5 a;
-    public final byte b;
-    public float c;
-    public final boolean d;
-    public ImageReceiver e;
-    public final HashSet f;
-    public final pn h;
-    public final iie n;
-    public final ImageReceiver r;
-    public final int s;
-    public boolean w;
-    public final TLRPC.TL_videoSizeStickerMarkup x;
+public final class jie extends Drawable {
+    public static final int[] r = {10, 7, 26, 16, 10, 25};
+    public final Paint a;
+    public final TextPaint b;
+    private Path c;
+    public boolean d;
+    public final boolean e;
+    private Path f;
+    public int g;
+    public float h;
+    public float i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public long m;
+    public iie n;
+    public long o;
+    public String p;
+    public float q;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jie(TLRPC.VideoSize videoSize, boolean z, int i) {
-        dd5 dd5Var = new dd5();
-        this.a = dd5Var;
-        this.f = new HashSet();
-        this.r = new ImageReceiver(null);
-        this.s = mfe.w0;
-        this.b = i;
+    public jie(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.c = new Path();
+        this.q = 1.0f;
+        this.e = z;
+        paint.setColor(-1);
+        textPaint.setColor(-1);
+        textPaint.setTextSize(an.M(12.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        this.c.reset();
+        int i = 0;
+        while (true) {
+            Path path = this.c;
+            if (i >= 3) {
+                path.close();
+                return;
+            }
+            int[] iArr = r;
+            int i2 = i << 1;
+            if (i == 0) {
+                path.moveTo(an.M(iArr[i2]), an.M(iArr[i2 + 1]));
+            } else {
+                path.lineTo(an.M(iArr[i2]), an.M(iArr[i2 + 1]));
+            }
+            i++;
+        }
+    }
+
+    public final void a() {
+        iie iieVar = this.n;
+        if (iieVar != null) {
+            iieVar.invalidate();
+        } else {
+            invalidateSelf();
+        }
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = this.d;
+        if (z2 == z && this.h >= 1.0f && this.k) {
+            return;
+        }
+        if (z2 != z) {
+            this.o = 0L;
+            this.p = null;
+        }
         this.d = z;
-        dd5Var.d(gr2.p(videoSize.background_colors.get(0).intValue(), e38.d4), videoSize.background_colors.size() > 1 ? gr2.p(videoSize.background_colors.get(1).intValue(), e38.d4) : 0, videoSize.background_colors.size() > 2 ? gr2.p(videoSize.background_colors.get(2).intValue(), e38.d4) : 0, videoSize.background_colors.size() > 3 ? gr2.p(videoSize.background_colors.get(3).intValue(), e38.d4) : 0);
-        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
-            pn pnVar = new pn((i == 1 && z) ? 7 : i == 2 ? 15 : 8, mfe.w0, ((TLRPC.TL_videoSizeEmojiMarkup) videoSize).emoji_id);
-            this.h = pnVar;
-            pnVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
-            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
-            iie iieVar = new iie(this);
-            this.n = iieVar;
-            iieVar.N0 = true;
-            if (i == 1) {
-                iieVar.M(2);
-            }
-            d();
+        this.j = true;
+        this.h = 0.0f;
+        invalidateSelf();
+    }
+
+    public final void c(boolean z) {
+        if (this.k != z) {
+            this.k = z;
+            this.p = null;
+            this.o = 0L;
+            this.h = 0.0f;
         }
     }
 
-    @Override // o00
-    public final void b(ImageReceiver imageReceiver) {
-        HashSet hashSet = this.f;
-        hashSet.remove(imageReceiver);
-        if (hashSet.isEmpty()) {
-            pn pnVar = this.h;
-            if (pnVar != null) {
-                pnVar.n(this);
-            }
-            iie iieVar = this.n;
-            if (iieVar != null) {
-                iieVar.J();
-            }
-            ImageReceiver imageReceiver2 = this.r;
-            if (imageReceiver2 != null) {
-                imageReceiver2.J();
-            }
-        }
-        if (this.x != null) {
-            e38.f(this.s).n(this, e38.D0);
-        }
-    }
-
-    @Override // o00
-    public final void c(ImageReceiver imageReceiver) {
-        if (imageReceiver != null) {
-            this.c = imageReceiver.a1[0];
-            HashSet hashSet = this.f;
-            if (hashSet.isEmpty()) {
-                pn pnVar = this.h;
-                if (pnVar != null) {
-                    pnVar.a(this);
-                }
-                iie iieVar = this.n;
-                if (iieVar != null) {
-                    iieVar.H();
-                }
-                ImageReceiver imageReceiver2 = this.r;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.H();
-                }
-            }
-            hashSet.add(imageReceiver);
-            if (this.x != null) {
-                e38.f(this.s).b(this, e38.D0);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        TLRPC.Document document;
-        String str;
-        String str2;
-        String str3;
-        q57 e0 = q57.e0(this.s);
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = this.x;
-        TLRPC.TL_messages_stickerSet o0 = e0.o0(tL_videoSizeStickerMarkup.stickerset, false);
-        if (o0 != null) {
-            this.w = true;
-            for (int i = 0; i < o0.documents.size(); i++) {
-                if (o0.documents.get(i).id == tL_videoSizeStickerMarkup.sticker_id) {
-                    TLRPC.Document document2 = o0.documents.get(i);
-                    boolean z = this.d;
-                    byte b = this.b;
-                    if (z && b == 1) {
-                        str3 = "50_50";
-                    } else {
-                        if (b != 2) {
-                            document = null;
-                            str = null;
-                            str2 = "50_50_firstframe";
-                            this.n.X(oz5.b(document2), str2, oz5.b(document), str, null, null, bw3.f(document2, ord.g6, 0.2f, null), 0L, "tgs", document2, 0);
-                            if (b != 3) {
-                                this.r.Y(oz5.b(document2), "100_100", null, null, null, 0L, "tgs", document2, 0);
-                                return;
-                            }
-                            return;
-                        }
-                        str3 = "100_100";
-                    }
-                    str2 = str3;
-                    str = "50_50_firstframe";
-                    document = document2;
-                    this.n.X(oz5.b(document2), str2, oz5.b(document), str, null, null, bw3.f(document2, ord.g6, 0.2f, null), 0L, "tgs", document2, 0);
-                    if (b != 3) {
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != e38.D0 || this.w) {
-            return;
-        }
-        d();
+    public final void d(boolean z) {
+        this.l = z;
+        a();
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        float f = getBounds().left;
-        float f2 = getBounds().top;
-        float f3 = getBounds().right;
-        float f4 = getBounds().bottom;
-        dd5 dd5Var = this.a;
-        dd5Var.b(f, f2, f3, f4);
-        Paint paint = dd5Var.c;
-        if (this.e != null) {
-            this.c = r1.a1[0];
-        }
-        float f5 = this.c;
-        if (f5 == 0.0f) {
-            canvas.drawRect(getBounds(), paint);
-        } else {
-            canvas.drawRoundRect(dd5Var.h, f5, f5, paint);
-        }
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
-        pn pnVar = this.h;
-        if (pnVar != null) {
-            gn gnVar = pnVar.k;
-            if (gnVar != null) {
-                gnVar.p0((int) ((width << 1) * 0.13f));
+        Rect bounds = getBounds();
+        int width = ((bounds.width() - an.M(32.0f)) / 2) + bounds.left;
+        int height = ((bounds.height() - an.M(32.0f)) / 2) + bounds.top;
+        int f = this.d ? dd9.f(16.0f, bounds.width() / 4, width) : dd9.v(16.0f, bounds.width() / 4, width);
+        canvas.save();
+        if (this.e) {
+            Path path = this.f;
+            if (path == null) {
+                path = new Path();
+                this.f = path;
             }
-            pnVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
-            pnVar.draw(canvas);
+            int i = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
+            if (this.g != i) {
+                path.reset();
+                RectF rectF = an.P;
+                rectF.set(bounds);
+                this.f.addOval(rectF, Path.Direction.CCW);
+                this.g = i;
+            }
+            canvas.clipPath(this.f);
+        } else {
+            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
         }
-        iie iieVar = this.n;
-        if (iieVar != null) {
-            float f6 = width << 1;
-            iieVar.p0((int) (0.13f * f6));
-            iieVar.h0(centerX - width, centerY - width, f6, f6);
-            iieVar.g(canvas);
+        boolean z = this.k;
+        TextPaint textPaint = this.b;
+        Paint paint = this.a;
+        if (z) {
+            float f2 = this.h;
+            if (f2 <= 0.7f) {
+                paint.setAlpha((int) (Math.min(1.0f, f2 / 0.3f) * 80.0f));
+                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
+            } else {
+                paint.setAlpha((int) ((1.0f - ((f2 - 0.7f) / 0.3f)) * 80.0f));
+                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
+            }
+        } else {
+            paint.setAlpha((int) (this.i * 80.0f));
+            textPaint.setAlpha((int) (this.i * 255.0f));
+        }
+        canvas.drawCircle(((Math.max(bounds.width(), bounds.height()) / 4) * (this.d ? -1 : 1)) + f, an.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
+        canvas.restore();
+        String str = this.p;
+        if (str != null) {
+            canvas.drawText(str, (an.M(32.0f) * (this.d ? -1 : 1)) + f, an.M(15.0f) + an.M(32.0f) + height, textPaint);
+        }
+        canvas.save();
+        float f3 = this.q;
+        float f4 = f;
+        float f5 = height;
+        canvas.scale(f3, f3, f4, (an.M(32.0f) / 2.0f) + f5);
+        if (this.d) {
+            canvas.rotate(180.0f, f4, (an.M(32.0f) / 2) + height);
+        }
+        canvas.translate(f4, f5);
+        float f6 = this.h;
+        if (f6 <= 0.6f) {
+            int min = f6 < 0.4f ? Math.min(q28.d4, (int) ((f6 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f6 - 0.4f) / 0.2f)) * 255.0f);
+            if (!this.k) {
+                min = (int) (min * this.i);
+            }
+            paint.setAlpha(min);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(an.M(18.0f), 0.0f);
+        float f7 = this.h;
+        if (f7 >= 0.2f && f7 <= 0.8f) {
+            float f8 = f7 - 0.2f;
+            int min2 = f8 < 0.4f ? Math.min(q28.d4, (int) ((f8 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f8 - 0.4f) / 0.2f)) * 255.0f);
+            if (!this.k) {
+                min2 = (int) (min2 * this.i);
+            }
+            paint.setAlpha(min2);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(an.M(18.0f), 0.0f);
+        float f9 = this.h;
+        if (f9 >= 0.4f && f9 <= 1.0f) {
+            float f10 = f9 - 0.4f;
+            int min3 = f10 < 0.4f ? Math.min(q28.d4, (int) ((f10 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f10 - 0.4f) / 0.2f)) * 255.0f);
+            if (!this.k) {
+                min3 = (int) (min3 * this.i);
+            }
+            paint.setAlpha(min3);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.restore();
+        if (this.j) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.m;
+            if (j > 17) {
+                j = 17;
+            }
+            this.m = currentTimeMillis;
+            float f11 = this.h;
+            if (f11 < 1.0f) {
+                float f12 = (j / 800.0f) + f11;
+                this.h = f12;
+                if (this.k) {
+                    if (f12 >= 1.0f) {
+                        this.h = 0.0f;
+                        this.j = false;
+                        this.o = 0L;
+                        this.p = null;
+                    }
+                } else if (f12 >= 1.0f) {
+                    if (this.l) {
+                        this.h = 0.0f;
+                    } else {
+                        this.h = 1.0f;
+                    }
+                }
+                a();
+            }
+            if (this.k) {
+                return;
+            }
+            boolean z2 = this.l;
+            float f13 = this.i;
+            if (z2) {
+                if (f13 != 1.0f) {
+                    this.i = f13 + 0.10666667f;
+                    a();
+                }
+            } else if (f13 != 0.0f) {
+                this.i = f13 - 0.10666667f;
+                a();
+            }
+            float f14 = this.i;
+            if (f14 < 0.0f) {
+                this.i = 0.0f;
+            } else if (f14 > 1.0f) {
+                this.i = 1.0f;
+            }
         }
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
-        if (this == obj) {
-            return true;
+    public final void e(long j) {
+        this.o = j;
+        if (j >= 1000) {
+            this.p = oo6.G((int) (j / 1000), "Seconds", new Object[0]);
+        } else {
+            this.p = null;
         }
-        if (obj == null || jie.class != obj.getClass()) {
-            return false;
-        }
-        jie jieVar = (jie) obj;
-        pn pnVar = jieVar.h;
-        if (this.b != jieVar.b) {
-            return false;
-        }
-        dd5 dd5Var = this.a;
-        int i = dd5Var.d;
-        dd5 dd5Var2 = jieVar.a;
-        if (i != dd5Var2.d || dd5Var.e != dd5Var2.e || dd5Var.f != dd5Var2.f || dd5Var.g != dd5Var2.g) {
-            return false;
-        }
-        pn pnVar2 = this.h;
-        if (pnVar2 != null && pnVar != null) {
-            return pnVar2.h() == pnVar.h();
-        }
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
-        return tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = jieVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return an.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return an.M(32.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // xn
-    public final void invalidate() {
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((ImageReceiver) it.next()).invalidate();
-        }
+        return -2;
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.a.c.setAlpha(i);
-        pn pnVar = this.h;
-        if (pnVar != null) {
-            pnVar.setAlpha(i);
-        }
-    }
-
-    @Override // o00
-    public final void a(tj9 tj9Var) {
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

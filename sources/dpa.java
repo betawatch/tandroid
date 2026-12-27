@@ -1,39 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wpa b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ a5d e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class dpa extends go9 {
+    public final /* synthetic */ e02 a;
 
-    public /* synthetic */ dpa(wpa wpaVar, TLRPC.TL_error tL_error, e eVar, a5d a5dVar, byte b) {
-        this.a = b;
-        this.b = wpaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = a5dVar;
+    public dpa(e02 e02Var) {
+        this.a = e02Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a5d a5dVar = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        wpa wpaVar = this.b;
-        switch (b) {
-            case 0:
-                dl.c0(wpaVar.currentAccount, tL_error, eVar, a5dVar, new Object[0]);
-                break;
-            default:
-                dl.c0(wpaVar.currentAccount, tL_error, eVar, a5dVar, new Object[0]);
-                break;
+    @Override // go9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        e02 e02Var = this.a;
+        View view = e02Var.v;
+        boolean z = e02Var.x.H0() != 0;
+        Boolean bool = e02Var.y;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            e02Var.y = Boolean.valueOf(z);
         }
     }
 }

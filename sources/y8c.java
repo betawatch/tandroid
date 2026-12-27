@@ -2,34 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class y8c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public TL_stars.StarGift gift;
-    public TL_stars.StarGiftAuctionState state;
-    public TL_stars.TL_StarGiftAuctionUserState user_state;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class y8c extends p8c {
+    public String payload;
+    public int qts;
+    public long user_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "starGiftActiveAuctionState";
+        return "updateBotPurchasedPaidMedia";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.state = TL_stars.StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.payload = inputSerializedData.readString(z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-753154979);
-        this.gift.serializeToStream(outputSerializedData);
-        this.state.serializeToStream(outputSerializedData);
-        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(675009298);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.payload);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

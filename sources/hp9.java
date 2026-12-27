@@ -1,33 +1,16 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hp9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+public final class hp9 extends c4 {
+    public static final Parcelable.Creator<hp9> CREATOR = new aa7((byte) 15);
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((gp9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
-    }
-
-    public final gp9 b(int i) {
-        SparseArray sparseArray = this.a;
-        gp9 gp9Var = (gp9) sparseArray.get(i);
-        if (gp9Var != null) {
-            return gp9Var;
-        }
-        gp9 gp9Var2 = new gp9();
-        sparseArray.put(i, gp9Var2);
-        return gp9Var2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        s4h.s(parcel, s4h.r(parcel, 20293));
     }
 }

@@ -1,146 +1,137 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class yw8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
-    public final int b;
-    public final l67 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class yw8 extends vw8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    static {
-        String str = ghe.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
-
-    public yw8(Object obj, int i, l67 l67Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        i4h.f(i >= 0);
-        i4h.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = l67Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
-    }
-
-    public final boolean a(yw8 yw8Var) {
-        return this.b == yw8Var.b && this.e == yw8Var.e && this.f == yw8Var.f && this.g == yw8Var.g && this.h == yw8Var.h && this.i == yw8Var.i && Objects.equals(this.c, yw8Var.c);
-    }
-
-    public final yw8 b(boolean z, boolean z2) {
-        long j2;
-        long j3;
-        int i;
-        int i2;
-        if (z && z2) {
-            return this;
+    public yw8(String str) {
+        long j;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
         }
-        int i3 = z2 ? this.b : 0;
-        l67 l67Var = z ? this.c : null;
-        int i4 = z2 ? this.e : 0;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i = this.h;
-            i2 = this.i;
-            j3 = j5;
-            j2 = j4;
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        String str2 = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str2;
+        int p1 = an.p1(name, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
         } else {
-            j2 = 0;
-            j3 = 0;
-            i = -1;
-            i2 = -1;
+            this.h = null;
         }
-        return new yw8(this.a, i3, l67Var, this.d, i4, j2, j3, i, i2);
+        if (TextUtils.isEmpty(str2)) {
+            this.n = null;
+            return;
+        }
+        TextPaint textPaint = new TextPaint(1);
+        dd9.o(textPaint, an.M(13.0f));
+        textPaint.setColor(fqd.v0(null, fqd.kj, false));
+        this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, an.M(34.0f), TextUtils.TruncateAt.END), textPaint, an.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
     }
 
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        l67 l67Var = this.c;
-        if (l67Var != null) {
-            bundle.putBundle(k, l67Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yw8.class == obj.getClass()) {
-            yw8 yw8Var = (yw8) obj;
-            if (a(yw8Var) && Objects.equals(this.a, yw8Var.a) && Objects.equals(this.d, yw8Var.d)) {
-                return true;
+    public static xw8 d(View view, String str, String str2, TLRPC.Document document, hh7 hh7Var) {
+        xw8 xw8Var = new xw8();
+        xw8Var.a.setColor(fqd.v0(null, fqd.A6, false));
+        xw8Var.b.setColor(fqd.v0(null, fqd.s6, false));
+        xw8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        xw8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(an.M(21.0f));
+        xw8Var.c.f(fqd.Te, fqd.Ue, fqd.fd, fqd.gd);
+        if (hh7.V3(document)) {
+            if (hh7.i3(document)) {
+                TLRPC.PhotoSize y = gk4.y(document.thumbs, an.M(22.0f), true, null, false);
+                xw8Var.c.i(gk4.y(document.thumbs, an.M(44.0f), true, y, true), y, document, hh7Var);
+            } else {
+                String u0 = hh7.u0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(u0);
+                RadialProgress2 radialProgress22 = xw8Var.c;
+                if (isEmpty) {
+                    radialProgress22.h(null, null, null);
+                } else {
+                    radialProgress22.g(u0);
+                }
             }
+            xw8Var.c.setIcon(0, false, false);
+        } else {
+            xw8Var.c.setIcon(5, false, false);
         }
-        return false;
+        if (str == null) {
+            str = "";
+        }
+        xw8Var.e = str;
+        xw8Var.f = str2;
+        xw8Var.m = -1;
+        xw8Var.g = null;
+        xw8Var.h = null;
+        xw8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new ww8(xw8Var));
+        return xw8Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    @Override // vw8
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - an.M(34.0f)) / 2.0f, an.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
+        }
     }
 
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
+    public yw8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String w = MediaController.w(uri);
+        this.d = w;
+        String[] split = w.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int p1 = an.p1(w, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
         }
-        StringBuilder l2 = w50.l(str, ", contentPos=");
-        l2.append(this.g);
-        l2.append(", adGroup=");
-        l2.append(i);
-        l2.append(", ad=");
-        l2.append(this.i);
-        return l2.toString();
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            dd9.o(textPaint, an.M(13.0f));
+            textPaint.setColor(fqd.v0(null, fqd.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, an.M(34.0f), TextUtils.TruncateAt.END), textPaint, an.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

@@ -1,106 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class lv7 implements aha {
-    public final long a;
-    public final mv7[] b;
-    public final int c;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public lv7(long j, mv7[] mv7VarArr, int i) {
-        this.a = j;
-        this.b = mv7VarArr;
-        this.c = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class lv7 extends Drawable {
+    public kv7 a;
+    public final Paint b;
+    public int c;
+    public int d;
+    public final long e;
+    public int f;
+
+    public lv7() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = q28.d4;
+        this.d = q28.d4;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(an.M(1.0f));
+        this.e = System.currentTimeMillis();
     }
 
-    @Override // aha
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // aha
-    public final boolean d() {
-        return false;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0061  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00ae  */
-    @Override // aha
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zga e(long j) {
-        long j2;
-        long j3;
-        long j4;
-        long j5;
-        int i;
-        int b;
-        mv7[] mv7VarArr = this.b;
-        int length = mv7VarArr.length;
-        cha chaVar = cha.c;
-        if (length == 0) {
-            return new zga(chaVar, chaVar);
+    public final void a(int i) {
+        if (i != this.f) {
+            int alpha = Color.alpha(i);
+            this.d = alpha;
+            this.b.setColor(fr2.p(i, (int) ((alpha / 255.0f) * this.c)));
         }
-        int i2 = this.c;
-        if (i2 != -1) {
-            a6e a6eVar = mv7VarArr[i2].b;
-            int a = a6eVar.a(j);
-            if (a == -1) {
-                a = a6eVar.b(j);
-            }
-            long[] jArr = a6eVar.c;
-            long[] jArr2 = a6eVar.f;
-            if (a == -1) {
-                return new zga(chaVar, chaVar);
-            }
-            j3 = jArr2[a];
-            j2 = jArr[a];
-            if (j3 < j && a < a6eVar.b - 1 && (b = a6eVar.b(j)) != -1 && b != a) {
-                j5 = jArr2[b];
-                j4 = jArr[b];
-                long j6 = j2;
-                for (i = 0; i < mv7VarArr.length; i++) {
-                    if (i != i2) {
-                        a6e a6eVar2 = mv7VarArr[i].b;
-                        long[] jArr3 = a6eVar2.c;
-                        int a2 = a6eVar2.a(j3);
-                        if (a2 == -1) {
-                            a2 = a6eVar2.b(j3);
-                        }
-                        if (a2 != -1) {
-                            j6 = Math.min(jArr3[a2], j6);
-                        }
-                        if (j5 != -9223372036854775807L) {
-                            int a3 = a6eVar2.a(j5);
-                            if (a3 == -1) {
-                                a3 = a6eVar2.b(j5);
-                            }
-                            if (a3 != -1) {
-                                j4 = Math.min(jArr3[a3], j4);
-                            }
-                        }
-                    }
-                }
-                cha chaVar2 = new cha(j3, j6);
-                return j5 != -9223372036854775807L ? new zga(chaVar2, chaVar2) : new zga(chaVar2, new cha(j5, j4));
-            }
-        } else {
-            j2 = Long.MAX_VALUE;
-            j3 = j;
-        }
-        j4 = -1;
-        j5 = -9223372036854775807L;
-        long j62 = j2;
-        while (i < mv7VarArr.length) {
-        }
-        cha chaVar22 = new cha(j3, j62);
-        return j5 != -9223372036854775807L ? new zga(chaVar22, chaVar22) : new zga(chaVar22, new cha(j5, j4));
+        this.f = i;
     }
 
-    @Override // aha
-    public final long h() {
-        return this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int min = Math.min(bounds.width(), bounds.height());
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float M = (min >> 1) - an.M(0.5f);
+        Paint paint = this.b;
+        canvas.drawCircle(centerX, centerY, M, paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        canvas.save();
+        long j = this.e;
+        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - an.M(3.0f), paint);
+        canvas.restore();
+        canvas.save();
+        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), an.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        kv7 kv7Var = this.a;
+        if (kv7Var != null) {
+            return kv7Var;
+        }
+        kv7 kv7Var2 = new kv7();
+        this.a = kv7Var2;
+        return kv7Var2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            this.b.setAlpha((int) ((this.d / 255.0f) * i));
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

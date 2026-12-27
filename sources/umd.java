@@ -1,88 +1,92 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.ArrayDeque;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class umd extends FrameLayout {
-    public final wmd a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class umd extends jv2 {
+    public s4e d;
+    public kw7 e;
+    public i05 f;
+    public final g95 h;
 
-    public umd(wmd wmdVar, View view, boolean z) {
-        super(wmdVar.getContext());
-        this.a = wmdVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
-        }
-        addView(view, tzg.c(-1.0f, -1));
+    public umd(g95 g95Var, qie qieVar) {
+        super(qieVar);
+        this.h = g95Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        wmd wmdVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = an.M(10.0f);
-            float[] fArr = wmdVar.c;
-            float f = wmdVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = wmdVar.b;
-            path.rewind();
-            RectF rectF = an.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = wmdVar.b;
-            path2.addRoundRect(rectF, wmdVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = wmdVar.b;
-                canvas2.drawPath(path4, wmdVar.d);
-            }
-            path3 = wmdVar.b;
-            canvas2.drawPath(path3, wmdVar.e);
-        } else {
-            if (this.b) {
-                float f5 = wmdVar.h;
-                float f6 = wmdVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, wmdVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = wmdVar.h;
-            float f8 = wmdVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, wmdVar.e);
-        }
-        super.onDraw(canvas2);
+    @Override // k95
+    public final void C() {
+        this.d.getClass();
+        qie qieVar = (qie) this.a;
+        s4e s4eVar = this.d;
+        Objects.requireNonNull(s4eVar);
+        qieVar.f(new lj3(s4eVar, (byte) 2), true);
     }
 
-    public void setFilled(boolean z) {
-        this.b = z;
+    @Override // jv2, k95
+    public final void M(n95 n95Var) {
+        ((qie) this.a).f(new dh1(this, n95Var, (byte) 5), true);
+    }
+
+    @Override // jv2
+    public final synchronized void e() {
+        s4e s4eVar = this.d;
+        s4eVar.getClass();
+        s4eVar.M0();
+        super.e();
+    }
+
+    @Override // jv2
+    public final int g() {
+        int size;
+        s4e s4eVar = this.d;
+        s4eVar.getClass();
+        synchronized (s4eVar) {
+            size = ((ArrayDeque) s4eVar.f).size();
+        }
+        return size;
+    }
+
+    @Override // jv2
+    public final void j(final int i, final long j) {
+        final i05 i05Var = this.f;
+        i05Var.getClass();
+        this.e.getClass();
+        ((qie) this.a).f(new pie() { // from class: tmd
+            @Override // pie
+            public final void run() {
+                umd umdVar = umd.this;
+                int i2 = i;
+                i05 i05Var2 = i05Var;
+                long j2 = j;
+                bx4 bx4Var = i05Var2.a;
+                n95 n95Var = new n95(i2, -1, bx4Var.A, bx4Var.B);
+                s4e s4eVar = umdVar.d;
+                s4eVar.getClass();
+                s4eVar.s(n95Var, j2);
+                int i3 = i05Var2.a.A;
+                LinkedHashMap linkedHashMap = ie3.a;
+                synchronized (ie3.class) {
+                }
+            }
+        }, true);
+    }
+
+    @Override // jv2
+    public final void n(i05 i05Var, boolean z) {
+        this.f = i05Var;
+    }
+
+    @Override // jv2
+    public final void p(kw7 kw7Var) {
+        this.e = kw7Var;
+    }
+
+    @Override // jv2
+    public final void q(gi3 gi3Var) {
+        this.d = new s4e(this.h, gi3Var, (qie) this.a);
     }
 }

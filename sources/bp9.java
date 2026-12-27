@@ -1,58 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class bp9 extends ViewGroup.MarginLayoutParams {
-    public pp9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+public final class bp9 implements Iterator {
+    public int a;
+    public Object b;
+    public final /* synthetic */ cp9 c;
 
-    public bp9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public bp9(cp9 cp9Var) {
+        this.c = cp9Var;
+        this.a = cp9Var.b.size();
     }
 
-    public final int a() {
-        pp9 pp9Var = this.a;
-        if (pp9Var == null) {
-            return -1;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                cp9 cp9Var = this.c;
+                if (cp9Var.a) {
+                    ArrayList arrayList2 = cp9Var.b;
+                    ArrayList arrayList3 = cp9Var.d;
+                    ArrayList arrayList4 = cp9Var.c;
+                    if (!cp9Var.e) {
+                        throw new IllegalStateException();
+                    }
+                    cp9Var.e = false;
+                    if (!arrayList4.isEmpty()) {
+                        arrayList2.removeAll(arrayList4);
+                        arrayList4.clear();
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        arrayList2.addAll(arrayList3);
+                        arrayList3.clear();
+                    }
+                }
+            }
         }
-        return pp9Var.c();
+        if (this.b != null) {
+            return true;
+        }
+        Semaphore semaphore = this.c.f;
+        if (semaphore != null) {
+            semaphore.release();
+        }
+        return false;
     }
 
-    public bp9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public bp9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public bp9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public bp9(bp9 bp9Var) {
-        super((ViewGroup.LayoutParams) bp9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        we5.n();
+        return null;
     }
 }

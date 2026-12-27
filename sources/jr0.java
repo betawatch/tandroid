@@ -12,15 +12,15 @@ import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class jr0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final krd c;
-    public final gra d;
-    public final eod e;
-    public final eod f;
+    public final bqd c;
+    public final hqa d;
+    public final vmd e;
+    public final vmd f;
     public final Drawable g;
     public final Drawable h;
     public int i;
@@ -28,24 +28,24 @@ public final class jr0 extends Drawable {
     public final Paint k;
     public int l;
 
-    public jr0(Context context, int i, krd krdVar, gra graVar) {
+    public jr0(Context context, int i, bqd bqdVar, hqa hqaVar) {
         Paint paint = new Paint(1);
         this.k = paint;
         this.b = i;
-        this.c = krdVar;
-        this.d = graVar;
-        eod eodVar = new eod(qo6.M0(2131753023, null), 14.0f, an.o());
-        this.e = eodVar;
+        this.c = bqdVar;
+        this.d = hqaVar;
+        vmd vmdVar = new vmd(oo6.M0(2131753023, null), 14.0f, an.o());
+        this.e = vmdVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        eodVar.a();
-        eod eodVar2 = new eod("", 13.0f, null);
-        this.f = eodVar2;
-        eodVar2.l(4);
-        eodVar2.a();
+        vmdVar.a();
+        vmd vmdVar2 = new vmd("", 13.0f, null);
+        this.f = vmdVar2;
+        vmdVar2.l(4);
+        vmdVar2.a();
         this.g = context.getResources().getDrawable(R.drawable.filled_topic_new_24).mutate();
         Drawable e = w50.e(context, R.drawable.arrow_more);
         this.h = e;
-        e.setAlpha(e38.i2);
+        e.setAlpha(q28.i2);
         paint.setColor(-16777216);
         paint.setAlpha(30);
     }
@@ -54,10 +54,10 @@ public final class jr0 extends Drawable {
     public final void draw(Canvas canvas) {
         int i;
         int i2;
-        krd krdVar = this.c;
-        if (ord.h1(krdVar)) {
-            int u0 = ord.u0(ord.za, krdVar);
-            i = ord.u0(ord.Aa, krdVar);
+        bqd bqdVar = this.c;
+        if (fqd.h1(bqdVar)) {
+            int u0 = fqd.u0(fqd.za, bqdVar);
+            i = fqd.u0(fqd.Aa, bqdVar);
             i2 = u0;
         } else {
             i = -1;
@@ -88,14 +88,14 @@ public final class jr0 extends Drawable {
         canvas.translate(0.0f, an.M(70.0f));
         canvas.translate(0.0f, an.M(14.0f));
         float centerX2 = rectF.centerX();
-        eod eodVar = this.e;
-        this.e.c(centerX2 - (eodVar.j() / 2.0f), eodVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, eodVar.h());
+        vmd vmdVar = this.e;
+        this.e.c(centerX2 - (vmdVar.j() / 2.0f), vmdVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, vmdVar.h());
         canvas.translate(0.0f, an.M(4.0f));
         float centerX3 = rectF.centerX();
-        eod eodVar2 = this.f;
-        this.f.c(centerX3 - (eodVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, eodVar2.h());
+        vmd vmdVar2 = this.f;
+        this.f.c(centerX3 - (vmdVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, vmdVar2.h());
         canvas.translate(0.0f, an.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - an.M(10.0f)), 0, (int) (rectF.centerX() + an.M(10.0f)), an.M(20.0f));
         drawable.draw(canvas);

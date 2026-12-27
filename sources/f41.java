@@ -1,51 +1,114 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q51 b;
+public final class f41 extends FrameLayout {
+    public final /* synthetic */ p51 H;
+    public final t41 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final /* synthetic */ FrameLayout y;
 
-    public /* synthetic */ f41(q51 q51Var, byte b) {
-        this.a = b;
-        this.b = q51Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f41(p51 p51Var, t41 t41Var, FrameLayout frameLayout) {
+        super(t41Var.getContext());
+        this.H = p51Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = t41Var;
+        GestureDetector gestureDetector = new GestureDetector(t41Var.getContext(), new e51(this, t41Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(t41Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q51 q51Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = q51Var.h;
-                u41 u41Var = q51Var.e;
-                m41 m41Var = q51Var.q;
-                if (m41Var != null && !u41Var.top) {
-                    m41Var.b(0.0f);
-                    q51Var.q.c(q51Var);
-                }
-                u41Var.transitionRunningExit = false;
-                u41Var.onExitTransitionEnd();
-                u41Var.onHide();
-                frameLayout.removeView(q51Var.f);
-                frameLayout.removeOnLayoutChangeListener(q51Var.c);
-                u41Var.onDetach();
-                Runnable runnable = q51Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                FrameLayout frameLayout2 = q51Var.h;
-                frameLayout2.removeView(q51Var.f);
-                frameLayout2.removeOnLayoutChangeListener(q51Var.c);
-                break;
-            default:
-                q51Var.b();
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = this.e;
+        t41 t41Var = this.a;
+        if (!z) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            Rect rect = this.b;
+            t41Var.getHitRect(rect);
+            if (!rect.contains((int) x, (int) y)) {
+                return false;
+            }
         }
+        this.c.onTouchEvent(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        FrameLayout frameLayout = this.y;
+        p51 p51Var = this.H;
+        byte b = 1;
+        if (actionMasked == 0) {
+            if (!this.e && !this.s) {
+                t41Var.animate().cancel();
+                this.n = 0.0f;
+                this.h = 0.0f;
+                this.r = false;
+                this.f = t41Var.getTranslationX();
+                System.currentTimeMillis();
+                p51 p51Var2 = t41Var.bulletin;
+                this.d = p51Var2 == null || p51Var2.n;
+                this.e = true;
+                p51Var.i(false);
+                if (frameLayout.getParent() != null) {
+                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (t41Var.onClickListener != null) {
+                    t41Var.setPressed(true);
+                    return true;
+                }
+            }
+        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
+            if (!this.s) {
+                if (Math.abs(this.f) > t41Var.getWidth() / 3.0f) {
+                    float signum = Math.signum(this.f) * t41Var.getWidth();
+                    float f = this.f;
+                    t41Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(an.G).withEndAction(new gv(this, signum, b)).start();
+                    this.e = false;
+                    p51Var.i(true);
+                    if (frameLayout.getParent() != null) {
+                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                    if (t41Var.onClickListener != null) {
+                        t41Var.setPressed(false);
+                    }
+                } else {
+                    t41Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
+                }
+            }
+            if (actionMasked == 1 && t41Var.isPressed() && (onClickListener = t41Var.onClickListener) != null && !this.r) {
+                onClickListener.onClick(t41Var);
+            }
+            this.e = false;
+            p51Var.i(true);
+            if (frameLayout.getParent() != null) {
+            }
+            if (t41Var.onClickListener != null) {
+            }
+        }
+        return true;
     }
 }

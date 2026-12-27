@@ -1,62 +1,44 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nbh extends AbstractList implements y2h, RandomAccess {
-    public final j2h a;
-
-    public nbh(j2h j2hVar) {
-        this.a = j2hVar;
+public abstract class nbh {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = obh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    no6.j(uwb.i(i2, "negative size: "));
+                    return;
+                }
+                a = obh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // y2h
-    public final Object e(int i) {
-        return this.a.b.get(i);
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            av3.f(d(i, i2, "index"));
+        }
     }
 
-    @Override // y2h
-    public final void f(mug mugVar) {
-        throw new UnsupportedOperationException();
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : obh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        dof dofVar = new dof((byte) 3);
-        dofVar.b = this.a.iterator();
-        return dofVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        bbg bbgVar = new bbg((byte) 1);
-        bbgVar.b = this.a.listIterator(i);
-        return bbgVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // y2h
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // y2h
-    public final y2h zze() {
-        return this;
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return obh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return obh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        no6.j(uwb.i(i2, "negative size: "));
+        return null;
     }
 }

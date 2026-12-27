@@ -1,108 +1,45 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class a29 {
-    public static a29 j;
-    public final z19 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public y19 f;
-    public y19 g;
-    public final y19 h;
-    public int i;
+public final class a29 extends on9 {
+    public final /* synthetic */ q09 c;
 
-    public a29() {
-        z19 z19Var = new z19(ord.uk, ord.vk, ord.wk, ord.xk, null);
-        this.a = z19Var;
-        z19 z19Var2 = new z19(ord.Ok, ord.Pk, -1, -1, null);
-        this.b = z19Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), z19Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), z19Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), z19Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        z19Var.a();
-        b();
+    public a29(q09 q09Var) {
+        this.c = q09Var;
     }
 
-    public static y19 c(Drawable drawable, z19 z19Var) {
-        if (drawable == null) {
-            return null;
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return false;
+    }
+
+    @Override // un9
+    public final int b() {
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        ArrayList arrayList = this.c.i3;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        z19Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        z19Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, z19Var.f);
-        z19Var.f.setXfermode(null);
-        int[] iArr = z19Var.l;
-        y19 y19Var = new y19(a.b.getResources(), createBitmap);
-        y19Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        y19Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return y19Var;
+        c29 c29Var = (c29) qo9Var.a;
+        c29Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
+        c29Var.s = true;
+        c29Var.a(!r2.n3, false, false);
     }
 
-    public static a29 d() {
-        a29 a29Var = j;
-        if (a29Var != null) {
-            return a29Var;
-        }
-        a29 a29Var2 = new a29();
-        j = a29Var2;
-        return a29Var2;
-    }
-
-    public final y19 a(y19 y19Var) {
-        z19 z19Var = this.a;
-        int[] iArr = z19Var.l;
-        int i = iArr[0];
-        int[] iArr2 = y19Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? y19Var : c(y19Var.b, z19Var);
-    }
-
-    public final void b() {
-        int i = ord.t9;
-        if (ord.v0(null, i, false) != this.i) {
-            this.i = ord.v0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (!kq7.w1(mfe.w0).T3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(ord.v0(null, ord.xi, false));
-        return this.c;
-    }
-
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        c29 c29Var = new c29(this.c, viewGroup.getContext());
+        c29Var.setLayoutParams(new co9(-1, -2));
+        return new zm9(c29Var);
     }
 }

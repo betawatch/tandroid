@@ -1,350 +1,338 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.Components.NumberTextView;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.ui.t;
+import org.telegram.ui.u;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v48 implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class v48 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c58 b;
-    public final /* synthetic */ LongSparseIntArray c;
-    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ v48(c58 c58Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+    public /* synthetic */ v48(Object obj, byte b) {
         this.a = b;
-        this.b = c58Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:103:0x01ff A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x0217  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x021e  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x0228 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x024f  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x02ca  */
-    /* JADX WARN: Removed duplicated region for block: B:164:0x0238  */
-    /* JADX WARN: Removed duplicated region for block: B:169:0x0246  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x01f7  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01df  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        boolean z22;
-        ArrayList arrayList;
-        fv6 fv6Var;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        fv6 fv6Var2;
-        ArrayList arrayList4;
-        Integer num;
-        Integer num2;
-        int i2;
-        long j2;
-        int i3;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        ArrayList arrayList5 = this.d;
-        LongSparseIntArray longSparseIntArray = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 14:
+                ((PhotoViewer) ((ag8) obj).c).E2 = null;
+                break;
+            case 24:
+                ((sy8) obj).p1 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        a aVar;
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                c58 c58Var = this.b;
-                fv6 fv6Var3 = c58Var.c;
-                ArrayList arrayList6 = c58Var.b;
-                fv6 fv6Var4 = c58Var.r;
-                ArrayList arrayList7 = c58Var.a;
-                fv6 fv6Var5 = c58Var.f;
-                int i4 = c58Var.M;
-                c58Var.getAccountInstance().d();
-                int i5 = 0;
-                while (i5 < longSparseIntArray.size()) {
-                    long keyAt = longSparseIntArray.keyAt(i5);
-                    Integer num3 = (Integer) fv6Var5.f(keyAt);
-                    int i6 = longSparseIntArray.get(keyAt);
-                    if (dm3.y(keyAt)) {
-                        TLRPC.Chat O0 = c58Var.getMessagesController().O0(Long.valueOf(-keyAt));
-                        int i7 = (O0 == null || O0.min || yg2.r0(O0) || yg2.Y(O0)) ? 0 : i6;
-                        if (O0 != null) {
-                            z = O0.forum;
-                            i = i7;
-                            if (z) {
-                                int o = c58Var.o(keyAt, 0L);
-                                if (o == -1) {
-                                    j = 0;
-                                    z2 = c58Var.x(keyAt, null, false, false);
-                                } else {
-                                    j = 0;
-                                    if (o == 2) {
-                                        z2 = false;
-                                    }
-                                }
-                                if (c58Var.O && !z2 && (num = (Integer) fv6Var4.f(keyAt)) != null && num.intValue() != 0) {
-                                    i = num.intValue();
-                                    z2 = true;
-                                }
-                                if (i == 0) {
-                                    c58Var.e.l(keyAt);
-                                }
-                                if (i < 0) {
-                                    if (num3 != null) {
-                                        i = num3.intValue() + i;
-                                    }
-                                    arrayList = arrayList6;
-                                    fv6Var = fv6Var4;
-                                    arrayList2 = arrayList7;
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    fv6Var4 = fv6Var;
-                                }
-                                if ((!z2 || i == 0) && num3 != null) {
-                                    z22 = c58Var.getMessagesController().z2(keyAt);
-                                    int i8 = c58Var.M;
-                                    if (z22) {
-                                        c58Var.M = i8 - (num3.intValue() > 0 ? 1 : 0);
-                                    } else {
-                                        c58Var.M = i8 - num3.intValue();
-                                    }
-                                }
-                                if (i == 0) {
-                                    fv6Var5.l(keyAt);
-                                    fv6Var4.l(keyAt);
-                                    int i9 = 0;
-                                    while (i9 < arrayList7.size()) {
-                                        vh7 vh7Var = (vh7) arrayList7.get(i9);
-                                        TLRPC.Message message = vh7Var.k;
-                                        if (message.from_scheduled || vh7.E0(message) != keyAt || vh7Var.J) {
-                                            arrayList3 = arrayList6;
-                                            fv6Var2 = fv6Var4;
-                                            arrayList4 = arrayList7;
-                                        } else {
-                                            if (c58.y(vh7Var)) {
-                                                c58Var.N--;
-                                            }
-                                            arrayList7.remove(i9);
-                                            i9--;
-                                            arrayList6.remove(vh7Var);
-                                            arrayList3 = arrayList6;
-                                            fv6Var2 = fv6Var4;
-                                            long j3 = vh7Var.k.peer_id.channel_id;
-                                            long j4 = j3 != j ? -j3 : j;
-                                            SparseArray sparseArray = (SparseArray) fv6Var3.f(j4);
-                                            arrayList4 = arrayList7;
-                                            if (sparseArray != null) {
-                                                sparseArray.remove(vh7Var.i1());
-                                                if (sparseArray.size() == 0) {
-                                                    fv6Var3.l(j4);
-                                                }
-                                            }
-                                            arrayList5.add(vh7Var);
-                                        }
-                                        i9++;
-                                        arrayList7 = arrayList4;
-                                        arrayList6 = arrayList3;
-                                        fv6Var4 = fv6Var2;
-                                    }
-                                    arrayList = arrayList6;
-                                    fv6Var = fv6Var4;
-                                    arrayList2 = arrayList7;
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    fv6Var4 = fv6Var;
-                                } else {
-                                    arrayList = arrayList6;
-                                    fv6Var = fv6Var4;
-                                    arrayList2 = arrayList7;
-                                    if (z2) {
-                                        if (!c58Var.getMessagesController().r2(keyAt)) {
-                                            boolean z23 = c58Var.getMessagesController().z2(keyAt);
-                                            int i10 = c58Var.M;
-                                            if (z23) {
-                                                c58Var.M = i10 + (i > 0 ? 1 : 0);
-                                            } else {
-                                                c58Var.M = i10 + i;
-                                            }
-                                        }
-                                        fv6Var5.k(keyAt, Integer.valueOf(i));
-                                    }
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    fv6Var4 = fv6Var;
-                                }
-                            } else {
-                                j = 0;
-                            }
-                            z2 = true;
-                            if (c58Var.O) {
-                                i = num.intValue();
-                                z2 = true;
-                            }
-                            if (i == 0) {
-                            }
-                            if (i < 0) {
-                            }
-                            if (!z2) {
-                            }
-                            z22 = c58Var.getMessagesController().z2(keyAt);
-                            int i82 = c58Var.M;
-                            if (z22) {
-                            }
-                            if (i == 0) {
-                            }
-                        } else {
-                            i = i7;
-                        }
-                    } else {
-                        i = i6;
-                    }
-                    z = false;
-                    if (z) {
-                    }
-                    z2 = true;
-                    if (c58Var.O) {
-                    }
-                    if (i == 0) {
-                    }
-                    if (i < 0) {
-                    }
-                    if (!z2) {
-                    }
-                    z22 = c58Var.getMessagesController().z2(keyAt);
-                    int i822 = c58Var.M;
-                    if (z22) {
-                    }
-                    if (i == 0) {
-                    }
-                }
-                ArrayList arrayList8 = arrayList6;
-                if (!arrayList5.isEmpty()) {
-                    an.h3(new s48(c58Var, arrayList5, (byte) 3));
-                }
-                if (i4 != c58Var.M) {
-                    if (c58Var.O) {
-                        c58Var.Q(c58Var.P > c58Var.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList8.clear();
-                        c58Var.Z(c58Var.O);
-                    }
-                    an.h3(new w48(c58Var, fv6Var5.m(), (byte) 2));
-                }
-                c58Var.O = false;
-                if (c58Var.V) {
-                    c58Var.S(c58Var.t());
+                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
+                if (animator.equals(notificationsCustomSettingsActivity.e)) {
+                    notificationsCustomSettingsActivity.e = null;
                     break;
                 }
                 break;
+            case 1:
+                NumberTextView numberTextView = (NumberTextView) obj;
+                numberTextView.d = null;
+                numberTextView.b.clear();
+                break;
+            case 2:
+                db8 db8Var = (db8) obj;
+                if (animator == db8Var.r) {
+                    db8Var.f = db8Var.h;
+                    db8Var.h = -1;
+                    db8Var.r = null;
+                    break;
+                }
+                break;
+            case 3:
+                super.onAnimationEnd(animator);
+                qc8 qc8Var = (qc8) obj;
+                ImageView imageView = qc8Var.c;
+                qc8Var.c = qc8Var.d;
+                qc8Var.d = imageView;
+                imageView.bringToFront();
+                qc8Var.d.setVisibility(8);
+                qc8Var.h = null;
+                break;
+            case 4:
+                ve8 ve8Var = (ve8) obj;
+                ve8Var.W = null;
+                ve8Var.r.setText("");
+                qe8 qe8Var = ve8Var.s;
+                int i = qe8.n;
+                qe8Var.b(false);
+                ve8Var.setVisibility(8);
+                ve8Var.e0 = 0.0f;
+                ve8Var.h(0.0f);
+                ve8Var.setAlpha(0.0f);
+                ve8Var.j();
+                break;
+            case 5:
+                AnimatorSet animatorSet = (AnimatorSet) obj;
+                if (animatorSet != null) {
+                    animatorSet.start();
+                    break;
+                }
+                break;
+            case 6:
+                qe8 qe8Var2 = (qe8) ((yh0) obj).c;
+                AnimatorSet animatorSet2 = (AnimatorSet) qe8Var2.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qe8Var2.e = null;
+                    break;
+                }
+                break;
+            case 7:
+                xj8 xj8Var = (xj8) obj;
+                dk1 dk1Var = xj8Var.b0;
+                if (dk1Var != null) {
+                    if (dk1Var.getParent() != null) {
+                        ((ViewGroup) xj8Var.b0.getParent()).removeView(xj8Var.b0);
+                    }
+                    xj8Var.b0 = null;
+                }
+                xj8Var.d0 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 8:
+                yk8 yk8Var = (yk8) obj;
+                fm8 fm8Var = yk8Var.E9;
+                fm8Var.invalidate();
+                yk8Var.setAnimatedTop(0);
+                fm8Var.z2 = true;
+                View view = yk8Var.y2;
+                if (view != null && view.getVisibility() == 0) {
+                    yk8Var.y2.setTranslationY(((1.0f - yk8Var.getTopViewEnterProgress()) * yk8Var.y2.getLayoutParams().height) + yk8Var.L2);
+                }
+                fm8Var.I1 = null;
+                break;
+            case 9:
+                TextView[] textViewArr = ((cm8) obj).c;
+                textViewArr[1].setVisibility(8);
+                textViewArr[0].setAlpha(1.0f);
+                textViewArr[0].setTranslationY(0.0f);
+                break;
+            case 10:
+                un8 un8Var = (un8) obj;
+                if (animator.equals(un8Var.n)) {
+                    un8Var.n = null;
+                    break;
+                }
+                break;
+            case 11:
+                do8 do8Var = (do8) ((mj7) obj).b;
+                if (animator.equals(do8Var.d)) {
+                    do8Var.d = null;
+                    break;
+                }
+                break;
+            case 12:
+                an.i3(((do8) obj).e, 1000L);
+                break;
+            case 13:
+                hp8 hp8Var = (hp8) obj;
+                jp8 jp8Var = hp8Var.h0;
+                jp8Var.r = null;
+                boolean z = jp8Var.x;
+                ip8[] ip8VarArr = jp8Var.n;
+                if (z) {
+                    ip8VarArr[1].setVisibility(8);
+                } else {
+                    ip8 ip8Var = ip8VarArr[0];
+                    ip8VarArr[0] = ip8VarArr[1];
+                    ip8VarArr[1] = ip8Var;
+                    ip8Var.setVisibility(8);
+                    jp8Var.e = jp8Var.n[0].e == jp8Var.h.getFirstTabId();
+                    jp8Var.h.j(1.0f, jp8Var.n[0].e);
+                }
+                jp8Var.s = false;
+                hp8Var.c0 = false;
+                hp8Var.b0 = false;
+                aVar = ((e) jp8Var).actionBar;
+                aVar.setEnabled(true);
+                jp8Var.h.setEnabled(true);
+                break;
+            case 14:
+                PhotoViewer photoViewer = (PhotoViewer) ((ag8) obj).c;
+                if (photoViewer.E2 != null) {
+                    vo8 vo8Var = new vo8(this, (byte) 5);
+                    photoViewer.L2 = vo8Var;
+                    an.i3(vo8Var, 860L);
+                    break;
+                }
+                break;
+            case 15:
+                t tVar = (t) obj;
+                PhotoViewer photoViewer2 = tVar.b;
+                t83 t83Var = photoViewer2.G1.b;
+                t83Var.q();
+                CropAreaView cropAreaView = t83Var.a;
+                cropAreaView.setDimVisibility(true);
+                cropAreaView.f(true, true);
+                cropAreaView.invalidate();
+                photoViewer2.G1.b.N = true;
+                photoViewer2.r6 = null;
+                photoViewer2.w4 = tVar.a;
+                photoViewer2.d0().P.b(photoViewer2.w4 != 0);
+                ia6 ia6Var = photoViewer2.O1;
+                if (ia6Var != null) {
+                    ia6Var.b(photoViewer2.w4 != 3);
+                }
+                if (photoViewer2.w4 != 3) {
+                    photoViewer2.b6 = 0.0f;
+                }
+                photoViewer2.q6 = -1;
+                photoViewer2.g6 = 1.0f;
+                photoViewer2.c6 = 1.0f;
+                photoViewer2.e6 = 0.0f;
+                photoViewer2.f6 = 0.0f;
+                photoViewer2.J2(1.0f);
+                photoViewer2.x2 = true;
+                photoViewer2.i0.invalidate();
+                break;
+            case 16:
+                u uVar = (u) obj;
+                PhotoViewer photoViewer3 = uVar.b;
+                photoViewer3.M1.m0.setVisibility(0);
+                photoViewer3.r6 = null;
+                photoViewer3.w4 = uVar.a;
+                photoViewer3.d0().P.b(photoViewer3.w4 != 0);
+                ia6 ia6Var2 = photoViewer3.O1;
+                if (ia6Var2 != null) {
+                    ia6Var2.b(photoViewer3.w4 != 3);
+                }
+                if (photoViewer3.w4 != 3) {
+                    photoViewer3.b6 = 0.0f;
+                }
+                photoViewer3.q6 = -1;
+                photoViewer3.g6 = 1.0f;
+                photoViewer3.c6 = 1.0f;
+                photoViewer3.e6 = 0.0f;
+                photoViewer3.f6 = 0.0f;
+                photoViewer3.J2(1.0f);
+                photoViewer3.x2 = true;
+                photoViewer3.i0.invalidate();
+                break;
+            case 17:
+                ((PhotoViewer) ((cs8) obj).t0).B3[0].setTag(null);
+                break;
+            case 18:
+                ((ds8) obj).d.X1.n0 = 1.0f;
+                break;
+            case 19:
+                PhotoViewer photoViewer4 = ((ds8) obj).d;
+                photoViewer4.X1.setVisibility(4);
+                photoViewer4.X1.n0 = 1.0f;
+                break;
+            case 20:
+                an.h3(new vo8(this, (byte) 7));
+                break;
+            case 21:
+                PhotoViewer photoViewer5 = ((yr8) obj).c;
+                if (animator.equals(photoViewer5.e8)) {
+                    photoViewer5.e8 = null;
+                    break;
+                }
+                break;
+            case 22:
+                xs8 xs8Var = (xs8) obj;
+                if (xs8Var.e == animator) {
+                    xs8Var.c[1].setVisibility(8);
+                    xs8Var.e = null;
+                    break;
+                }
+                break;
+            case 23:
+                yt8 yt8Var = (yt8) obj;
+                if (yt8Var.C != null) {
+                    yt8Var.C = null;
+                    yt8Var.c();
+                    break;
+                }
+                break;
+            case 24:
+                break;
+            case 25:
+                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) obj;
+                Runnable runnable = popupNotificationActivity.c0;
+                if (runnable != null) {
+                    runnable.run();
+                    popupNotificationActivity.c0 = null;
+                    break;
+                }
+                break;
+            case 26:
+                dz8 dz8Var = (dz8) obj;
+                dz8Var.f = false;
+                dz8Var.J = null;
+                break;
+            case 27:
+                n09 n09Var = (n09) obj;
+                n09Var.x = n09Var.w ? 1.0f : 0.0f;
+                n09Var.e();
+                break;
+            case 28:
+                super.onAnimationEnd(animator);
+                ((i29) obj).x = null;
+                break;
             default:
-                c58 c58Var2 = this.b;
-                ArrayList arrayList9 = c58Var2.b;
-                fv6 fv6Var6 = c58Var2.c;
-                ArrayList arrayList10 = c58Var2.a;
-                fv6 fv6Var7 = c58Var2.f;
-                int i11 = c58Var2.M;
-                c58Var2.getAccountInstance().d();
-                Integer num4 = 0;
-                int i12 = 0;
-                while (i12 < longSparseIntArray.size()) {
-                    long keyAt2 = longSparseIntArray.keyAt(i12);
-                    long j5 = -keyAt2;
-                    long j6 = longSparseIntArray.get(keyAt2);
-                    Integer num5 = (Integer) fv6Var7.f(j5);
-                    Integer num6 = num5 == null ? num4 : num5;
-                    Integer num7 = num4;
-                    Integer num8 = num6;
-                    int i13 = 0;
-                    while (i13 < arrayList10.size()) {
-                        vh7 vh7Var2 = (vh7) arrayList10.get(i13);
-                        int i14 = i13;
-                        if (vh7.E0(vh7Var2.k) == j5) {
-                            i2 = i12;
-                            j2 = j6;
-                            if (vh7Var2.i1() <= j2) {
-                                SparseArray sparseArray2 = (SparseArray) fv6Var6.f(j5);
-                                if (sparseArray2 != null) {
-                                    sparseArray2.remove(vh7Var2.i1());
-                                    if (sparseArray2.size() == 0) {
-                                        fv6Var6.l(j5);
-                                    }
-                                }
-                                arrayList9.remove(vh7Var2);
-                                arrayList10.remove(vh7Var2);
-                                i3 = i14 - 1;
-                                if (c58.y(vh7Var2)) {
-                                    c58Var2.N--;
-                                }
-                                arrayList5.add(vh7Var2);
-                                num8 = Integer.valueOf(num8.intValue() - 1);
-                                i13 = i3 + 1;
-                                i12 = i2;
-                                j6 = j2;
-                            }
-                        } else {
-                            i2 = i12;
-                            j2 = j6;
-                        }
-                        i3 = i14;
-                        i13 = i3 + 1;
-                        i12 = i2;
-                        j6 = j2;
-                    }
-                    int i15 = i12;
-                    if (num8.intValue() <= 0) {
-                        c58Var2.e.l(j5);
-                        num2 = num7;
-                    } else {
-                        num2 = num8;
-                    }
-                    if (!num2.equals(num6)) {
-                        if (!c58Var2.getMessagesController().r2(j5)) {
-                            boolean z24 = c58Var2.getMessagesController().z2(j5);
-                            int i16 = c58Var2.M;
-                            if (z24) {
-                                int i17 = i16 - (num6.intValue() > 0 ? 1 : 0);
-                                c58Var2.M = i17;
-                                c58Var2.M = i17 + (num2.intValue() > 0 ? 1 : 0);
-                            } else {
-                                int intValue = i16 - num6.intValue();
-                                c58Var2.M = intValue;
-                                c58Var2.M = num2.intValue() + intValue;
-                            }
-                        }
-                        fv6Var7.k(j5, num2);
-                    }
-                    if (num2.intValue() == 0) {
-                        fv6Var7.l(j5);
-                        c58Var2.r.l(j5);
-                    }
-                    i12 = i15 + 1;
-                    num4 = num7;
-                }
-                if (arrayList5.isEmpty()) {
-                    an.h3(new s48(c58Var2, arrayList5, (byte) 4));
-                }
-                if (i11 != c58Var2.M) {
-                    if (c58Var2.O) {
-                        c58Var2.Q(c58Var2.P > c58Var2.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList9.clear();
-                        c58Var2.Z(c58Var2.O);
-                    }
-                    an.h3(new w48(c58Var2, fv6Var7.m(), (byte) 3));
-                }
-                c58Var2.O = false;
-                if (c58Var2.V) {
-                    c58Var2.S(c58Var2.t());
+                super.onAnimationEnd(animator);
+                z39 z39Var = (z39) obj;
+                if (z39Var.getParent() != null) {
+                    ((ViewGroup) z39Var.getParent()).removeView(z39Var);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 15:
+                PhotoViewer photoViewer = ((t) this.b).b;
+                photoViewer.Y0.setVisibility(0);
+                photoViewer.G1.setVisibility(0);
+                break;
+            case 16:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

@@ -1,61 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class sve extends pye {
-    public final /* synthetic */ byte H = 1;
-    public final /* synthetic */ Object I;
+public final class sve extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sve(h0f h0fVar, Context context, mre mreVar) {
-        super(context, mreVar, 0);
-        this.I = h0fVar;
+    static {
+        yae.h(new sve());
     }
 
-    @Override // pye
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                tve tveVar = (tve) obj;
-                tveVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                tveVar.a.invalidate();
-                break;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((h0f) obj).a.setVisibility(0);
-                break;
-        }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ((tve) view).a(zaeVar.k, zaeVar.m, zaeVar.n);
     }
 
-    @Override // pye, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((h0f) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                break;
-        }
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new tve(context, bqdVar);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sve(tve tveVar, Context context, pve pveVar) {
-        super(context, pveVar, 2);
-        this.I = tveVar;
+    @Override // yae
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // yae
+    public final boolean g() {
+        return true;
     }
 }

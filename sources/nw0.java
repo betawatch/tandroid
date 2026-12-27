@@ -7,12 +7,12 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class nw0 implements a38, si0, u01 {
+public abstract class nw0 implements m28, si0, u01 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
-        TLRPC.UserFull c2 = kq7.w1(i).c2(j);
+        TLRPC.UserFull c2 = wp7.w1(i).c2(j);
         if (c2 == null || (botInfo = c2.bot_info) == null) {
             return;
         }
@@ -23,7 +23,7 @@ public abstract class nw0 implements a38, si0, u01 {
             int i2 = 0;
             while (true) {
                 if (i2 >= size) {
-                    str = qo6.M0(2131753053, null);
+                    str = oo6.M0(2131753053, null);
                     break;
                 }
                 TLRPC.BotCommand botCommand = arrayList.get(i2);
@@ -34,15 +34,15 @@ public abstract class nw0 implements a38, si0, u01 {
             }
         }
         if (str != null) {
-            g31.u(a.b, str);
+            f31.u(a.b, str);
             return;
         }
         e T = LaunchActivity.T();
         if (T == null) {
             return;
         }
-        if (!(T instanceof rx1) || ((rx1) T).a() != j) {
-            T.presentFragment(rx1.ra(j));
+        if (!(T instanceof qx1) || ((qx1) T).a() != j) {
+            T.presentFragment(qx1.ra(j));
         }
         an.i3(new xo0(i, j, (byte) 1), 150L);
     }

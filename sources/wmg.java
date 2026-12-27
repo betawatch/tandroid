@@ -1,32 +1,32 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class wmg {
-    public static final void a(c23 c23Var, Throwable th) {
-        Throwable runtimeException;
-        Iterator it = g23.a.iterator();
-        while (it.hasNext()) {
-            try {
-                ((xl) it.next()).d(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    qsg.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
-        }
-        try {
-            qsg.a(th, new hl3(c23Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+public enum wmg implements gyg {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    H(12),
+    I(13);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    wmg(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + wmg.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

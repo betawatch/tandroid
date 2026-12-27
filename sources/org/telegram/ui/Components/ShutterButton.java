@@ -14,21 +14,21 @@ import android.widget.FrameLayout;
 import java.io.File;
 import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class ShutterButton extends View {
     public Drawable a;
     public DecelerateInterpolator b;
     public Paint c;
     public Paint d;
-    public e3b e;
-    public f3b f;
+    public f2b e;
+    public g2b f;
     public boolean h;
     public float n;
     public long r;
     public long s;
     public boolean w;
-    public d3b x;
+    public e2b x;
 
     private void setHighlighted(boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
@@ -45,23 +45,23 @@ public class ShutterButton extends View {
         animatorSet.start();
     }
 
-    public final void a(f3b f3bVar) {
-        if (this.f != f3bVar) {
-            this.f = f3bVar;
+    public final void a(g2b g2bVar) {
+        if (this.f != g2bVar) {
+            this.f = g2bVar;
             this.r = System.currentTimeMillis();
             this.s = 0L;
-            if (this.f != f3b.b) {
+            if (this.f != g2b.b) {
                 this.n = 0.0f;
             }
             invalidate();
         }
     }
 
-    public e3b getDelegate() {
+    public f2b getDelegate() {
         return this.e;
     }
 
-    public f3b getState() {
+    public g2b getState() {
         return this.f;
     }
 
@@ -86,9 +86,9 @@ public class ShutterButton extends View {
         float f = measuredWidth;
         float f2 = measuredHeight;
         canvas.drawCircle(f, f2, an.M(26.0f), paint2);
-        f3b f3bVar = this.f;
+        g2b g2bVar = this.f;
         float f3 = this.n;
-        if (f3bVar != f3b.b) {
+        if (g2bVar != g2b.b) {
             if (f3 != 0.0f) {
                 canvas.drawCircle(f, f2, an.M(26.5f) * scaleX, paint);
                 return;
@@ -118,8 +118,8 @@ public class ShutterButton extends View {
         accessibilityNodeInfo.setClassName("android.widget.Button");
         accessibilityNodeInfo.setClickable(true);
         accessibilityNodeInfo.setLongClickable(true);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), qo6.M0(2131754922, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), qo6.M0(2131754924, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), oo6.M0(2131754922, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), oo6.M0(2131754924, null)));
     }
 
     @Override // android.view.View
@@ -142,12 +142,12 @@ public class ShutterButton extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         float f;
         float f2;
-        d3b d3bVar = this.x;
+        e2b e2bVar = this.x;
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         int action = motionEvent.getAction();
         if (action == 0) {
-            an.i3(d3bVar, 800L);
+            an.i3(e2bVar, 800L);
             this.h = true;
             this.w = true;
             setHighlighted(true);
@@ -155,9 +155,9 @@ public class ShutterButton extends View {
         }
         if (action == 1) {
             setHighlighted(false);
-            an.r(d3bVar);
+            an.r(e2bVar);
             if (this.w) {
-                ((o82) this.e).a();
+                ((n82) this.e).a();
             }
         } else if (action == 2) {
             if (x >= 0.0f && x <= getMeasuredWidth()) {
@@ -166,10 +166,10 @@ public class ShutterButton extends View {
             if (y >= 0.0f && y <= getMeasuredHeight()) {
                 y = 0.0f;
             }
-            o82 o82Var = (o82) this.e;
-            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = o82Var.e;
-            abf abfVar = chatAttachAlertPhotoLayout.A0;
-            FrameLayout frameLayout = o82Var.d;
+            n82 n82Var = (n82) this.e;
+            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n82Var.e;
+            l9f l9fVar = chatAttachAlertPhotoLayout.A0;
+            FrameLayout frameLayout = n82Var.d;
             if (frameLayout.getWidth() < frameLayout.getHeight()) {
                 f2 = x;
                 f = y;
@@ -177,38 +177,38 @@ public class ShutterButton extends View {
                 f = x;
                 f2 = y;
             }
-            if (o82Var.b || Math.abs(f2) <= Math.abs(f)) {
+            if (n82Var.b || Math.abs(f2) <= Math.abs(f)) {
                 if (f < 0.0f) {
                     boolean z = ChatAttachAlertPhotoLayout.T1;
                     chatAttachAlertPhotoLayout.S0(true);
-                    abfVar.b(true, (-f) / an.M(200.0f));
-                    o82Var.b = true;
+                    l9fVar.b(true, (-f) / an.M(200.0f));
+                    n82Var.b = true;
                     return true;
                 }
-                if (o82Var.b) {
-                    abfVar.b(true, 0.0f);
+                if (n82Var.b) {
+                    l9fVar.b(true, 0.0f);
                 }
                 if (x == 0.0f && y == 0.0f) {
-                    o82Var.b = false;
+                    n82Var.b = false;
                 }
-                if (!o82Var.b) {
+                if (!n82Var.b) {
                     if (x == 0.0f) {
                     }
-                    an.r(d3bVar);
-                    if (this.f == f3b.b) {
+                    an.r(e2bVar);
+                    if (this.f == g2b.b) {
                         this.w = false;
                         setHighlighted(false);
-                        o82 o82Var2 = (o82) this.e;
-                        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = o82Var2.e;
-                        File file = o82Var2.a;
+                        n82 n82Var2 = (n82) this.e;
+                        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = n82Var2.e;
+                        File file = n82Var2.a;
                         if (file != null) {
                             file.delete();
-                            o82Var2.a = null;
+                            n82Var2.a = null;
                         }
                         boolean z2 = ChatAttachAlertPhotoLayout.T1;
                         chatAttachAlertPhotoLayout2.K0();
                         CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout2.h0.getCameraSession(), true);
-                        a(f3b.a);
+                        a(g2b.a);
                         return true;
                     }
                 }
@@ -221,8 +221,8 @@ public class ShutterButton extends View {
         return true;
     }
 
-    public void setDelegate(e3b e3bVar) {
-        this.e = e3bVar;
+    public void setDelegate(f2b f2bVar) {
+        this.e = f2bVar;
     }
 
     @Override // android.view.View

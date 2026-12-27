@@ -1,222 +1,223 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.WorkSource;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ute extends FrameLayout {
-    public final upe a;
-    public tte b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ute {
+    public static volatile ScheduledExecutorService n;
+    public static final Object o = new Object();
+    public final Object a;
+    public final PowerManager.WakeLock b;
     public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+    public ScheduledFuture d;
+    public long e;
+    public final HashSet f;
+    public boolean g;
+    public slf h;
+    public final m9h i;
+    public final String j;
+    public final HashMap k;
+    public final AtomicInteger l;
+    public final ScheduledExecutorService m;
 
-    public ute(Activity activity, upe upeVar) {
-        super(activity);
-        this.a = upeVar;
-        setWillNotDraw(true);
-        tte tteVar = new tte(activity, upeVar);
-        this.b = tteVar;
-        addView(tteVar, tzg.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, tzg.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, tzg.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
-    }
-
-    public final void a(int i) {
-        this.b.a = new qj9(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b = new qj9(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        tte tteVar = new tte(getContext(), this.a);
-        if (i == R.raw.camera_flip2) {
-            qj9 qj9Var = new qj9(i, i2, i2, true, null);
-            tteVar.c = qj9Var;
-            qj9Var.N(tteVar);
+    public ute(Context context) {
+        String packageName = context.getPackageName();
+        this.a = new Object();
+        this.c = 0;
+        this.f = new HashSet();
+        this.g = true;
+        this.i = m9h.c;
+        this.k = new HashMap();
+        this.l = new AtomicInteger(0);
+        t2h.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        context.getApplicationContext();
+        WorkSource workSource = null;
+        this.h = null;
+        if ("com.google.android.gms".equals(context.getPackageName())) {
+            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
         } else {
-            tteVar.a = new qj9(i, i2, i2, true, null);
-            qj9 qj9Var2 = new qj9(i, i2, i2, true, null);
-            tteVar.b = qj9Var2;
-            qj9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
         }
-        tteVar.a(i3, z, false);
-        tteVar.setAlpha(0.0f);
-        tteVar.setOnBtnClickedListener(this.b.y);
-        addView(tteVar, tzg.a(53.5f, 53.5f, 1));
-        tte tteVar2 = this.b;
-        this.b = tteVar;
-        tteVar.animate().alpha(1.0f).setDuration(250L).start();
-        tteVar2.animate().alpha(0.0f).setDuration(250L).setListener(new ah8((Object) this, (Object) tteVar2, (byte) 26)).start();
-    }
-
-    public final void c(int i) {
-        this.b.a = new qj9(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b = new qj9(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x013d  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0152  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0187  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, boolean z, boolean z2) {
-        int i2;
-        String M0;
-        TextView textView;
-        int visibility;
-        TextView textView2;
-        boolean z3;
-        if (this.c == i && z == this.b.w) {
-            if (getVisibility() != 0) {
-                setVisibility(0);
-                return;
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        if (powerManager == null) {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new ju2(sb.toString());
+        }
+        this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
+        if (a9f.b(context)) {
+            int i = xvb.a;
+            packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
+            if (context.getPackageManager() != null && packageName != null) {
+                try {
+                    ApplicationInfo applicationInfo = b9f.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
+                    if (applicationInfo == null) {
+                        Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
+                    } else {
+                        int i2 = applicationInfo.uid;
+                        workSource = new WorkSource();
+                        a9f.a(workSource, i2, packageName);
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
+                }
             }
+            if (workSource != null) {
+                try {
+                    this.b.setWorkSource(workSource);
+                } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                    Log.wtf("WakeLock", e.toString());
+                }
+            }
+        }
+        ScheduledExecutorService scheduledExecutorService = n;
+        if (scheduledExecutorService == null) {
+            synchronized (o) {
+                scheduledExecutorService = n;
+                if (scheduledExecutorService == null) {
+                    scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
+                    n = scheduledExecutorService;
+                }
+            }
+        }
+        this.m = scheduledExecutorService;
+    }
+
+    public final void a() {
+        this.l.incrementAndGet();
+        synchronized (this.a) {
+            if (!b()) {
+                this.h = slf.a;
+                this.b.acquire();
+                this.i.getClass();
+                SystemClock.elapsedRealtime();
+            }
+            this.c++;
+            mrf mrfVar = (mrf) this.k.get(null);
+            if (mrfVar == null) {
+                mrfVar = new mrf();
+                this.k.put(null, mrfVar);
+            }
+            mrfVar.a++;
+            this.i.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = Long.MAX_VALUE - elapsedRealtime > 60000 ? elapsedRealtime + 60000 : Long.MAX_VALUE;
+            if (j > this.e) {
+                this.e = j;
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                }
+                this.d = this.m.schedule(new e2b(this, (byte) 27), 60000L, TimeUnit.MILLISECONDS);
+            }
+        }
+    }
+
+    public final boolean b() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.c > 0;
+        }
+        return z;
+    }
+
+    public final void c() {
+        if (this.l.decrementAndGet() < 0) {
+            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        }
+        synchronized (this.a) {
+            if (this.k.containsKey(null)) {
+                mrf mrfVar = (mrf) this.k.get(null);
+                if (mrfVar != null) {
+                    int i = mrfVar.a - 1;
+                    mrfVar.a = i;
+                    if (i == 0) {
+                        this.k.remove(null);
+                    }
+                }
+            } else {
+                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+            }
+            e();
+        }
+    }
+
+    public final void d() {
+        HashSet hashSet = this.f;
+        if (hashSet.isEmpty()) {
             return;
         }
-        if (getVisibility() != 0) {
-            setVisibility(0);
+        ArrayList arrayList = new ArrayList(hashSet);
+        hashSet.clear();
+        if (arrayList.size() <= 0) {
+            return;
         }
-        int M = an.M(53.5f);
-        int F = g19.F(i);
-        boolean z4 = true;
-        if (F != 0) {
-            if (F != 1) {
-                if (F != 2) {
-                    if (F == 3) {
-                        int i3 = this.c;
-                        if (i3 == 5) {
-                            tte tteVar = this.b;
-                            z3 = z == tteVar.w;
-                            qj9 qj9Var = z ? tteVar.b : tteVar.a;
-                            qj9Var.N(tteVar);
-                            qj9Var.v0 = new pte(this, M, (byte) 1);
-                            qj9Var.start();
-                            i2 = 1;
-                            z4 = z3;
-                        } else if (i3 == 2) {
-                            b(R.raw.bt_to_speaker, M, i, z);
-                            i2 = 1;
-                        } else if (i3 != 4) {
-                            a(M);
-                        }
-                    } else if (F == 4) {
-                        int i4 = this.c;
-                        if (i4 == 4) {
-                            tte tteVar2 = this.b;
-                            z3 = z == tteVar2.w;
-                            qj9 qj9Var2 = z ? tteVar2.b : tteVar2.a;
-                            qj9Var2.N(tteVar2);
-                            qj9Var2.v0 = new pte(this, M, (byte) 0);
-                            qj9Var2.start();
-                            i2 = 1;
-                            z4 = z3;
-                        } else if (i4 == 2) {
-                            b(R.raw.speaker_to_bt, M, i, z);
-                            i2 = 1;
-                        } else if (i4 != 5) {
-                            c(M);
-                        }
-                    }
-                } else if (this.c != 3) {
-                    i2 = 1;
-                    this.b.a = new qj9(R.raw.video_stop, M, M, true, null);
-                    this.b.b = new qj9(R.raw.video_stop, M, M, true, null);
-                    this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-                    tte tteVar3 = this.b;
-                    tteVar3.b.N(tteVar3);
-                }
-                i2 = 1;
-            } else {
-                i2 = 1;
-                int i5 = this.c;
-                if (i5 == 5 || i5 == 4) {
-                    b(R.raw.camera_flip2, M, i, z);
-                    z4 = true;
-                } else if (i5 != 2) {
-                    this.b.c = new qj9(R.raw.camera_flip2, M, M, true, null);
-                    tte tteVar4 = this.b;
-                    tteVar4.c.N(tteVar4);
-                }
-            }
-            if (!z4) {
-                this.b.a(i, z, (this.c == 0 || z2) ? 0 : i2);
-            }
-            int F2 = g19.F(i);
-            M0 = F2 == 0 ? F2 != i2 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : qo6.M0(2131742684, null) : qo6.M0(2131742948, null) : z ? qo6.M0(2131742683, null) : qo6.M0(2131742682, null) : qo6.M0(2131742851, null) : z ? qo6.M0(2131742675, null) : qo6.M0(2131742738, null);
-            setContentDescription(M0);
-            textView = this.d;
-            visibility = textView.getVisibility();
-            textView2 = this.e;
-            if (visibility != 8 && textView2.getVisibility() == 8) {
-                textView.setVisibility(0);
-                textView.setText(M0);
-                textView2.setText(M0);
-            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
-                textView.animate().alpha(0.0f).translationY(-an.M(4.0f)).setDuration(140L).setListener(new ah8(this, M0, (byte) 25)).start();
-                textView2.setText(M0);
-                textView2.setVisibility(0);
-                textView2.setAlpha(0.0f);
-                textView2.setTranslationY(an.M(5.0f));
-                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new dqe(this, (byte) 5)).start();
-            }
-            this.c = i;
-        }
-        i2 = 1;
-        if (this.c != 1) {
-            this.b.a = new qj9(R.raw.call_mute, M, M, true, null);
-            this.b.b = new qj9(R.raw.call_mute, M, M, true, null);
-            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-            tte tteVar5 = this.b;
-            tteVar5.b.N(tteVar5);
-        }
-        z4 = false;
-        if (!z4) {
-        }
-        int F22 = g19.F(i);
-        if (F22 == 0) {
-        }
-        setContentDescription(M0);
-        textView = this.d;
-        visibility = textView.getVisibility();
-        textView2 = this.e;
-        if (visibility != 8) {
-        }
-        if (textView2.getText().equals(M0)) {
-        }
-        textView.animate().alpha(0.0f).translationY(-an.M(4.0f)).setDuration(140L).setListener(new ah8(this, M0, (byte) 25)).start();
-        textView2.setText(M0);
-        textView2.setVisibility(0);
-        textView2.setAlpha(0.0f);
-        textView2.setTranslationY(an.M(5.0f));
-        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new dqe(this, (byte) 5)).start();
-        this.c = i;
+        arrayList.get(0).getClass();
+        mvd.f();
     }
 
-    public void setOnBtnClickedListener(ste steVar) {
-        this.b.setOnBtnClickedListener(steVar);
+    public final void e() {
+        synchronized (this.a) {
+            if (b()) {
+                if (this.g) {
+                    int i = this.c - 1;
+                    this.c = i;
+                    if (i > 0) {
+                        return;
+                    }
+                } else {
+                    this.c = 0;
+                }
+                d();
+                Iterator it = this.k.values().iterator();
+                while (it.hasNext()) {
+                    ((mrf) it.next()).a = 0;
+                }
+                this.k.clear();
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                    this.d = null;
+                    this.e = 0L;
+                }
+                try {
+                    if (this.b.isHeld()) {
+                        try {
+                            this.b.release();
+                        } catch (RuntimeException e) {
+                            if (!e.getClass().equals(RuntimeException.class)) {
+                                throw e;
+                            }
+                            Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
+                            if (this.h != null) {
+                                this.h = null;
+                            }
+                        }
+                    } else {
+                        Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
+                    }
+                } finally {
+                    if (this.h != null) {
+                        this.h = null;
+                    }
+                }
+            }
+        }
     }
 }

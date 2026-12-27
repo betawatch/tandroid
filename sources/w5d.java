@@ -5,26 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class w5d extends TLMethod {
-    public int random_length;
-    public int version;
+    public long hash;
+    public int limit;
+    public int offset;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (mlc) TLObject.TLdeserialize("messages.DhConfig", i != -1058912715 ? i != 740433629 ? null : new nlc() : new olc(), inputSerializedData, i, z);
+        return qkc.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getDhConfig";
+        return "messages.getOldFeaturedStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(651135312);
-        outputSerializedData.writeInt32(this.version);
-        outputSerializedData.writeInt32(this.random_length);
+        outputSerializedData.writeInt32(2127598753);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

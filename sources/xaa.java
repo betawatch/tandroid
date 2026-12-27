@@ -1,55 +1,45 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class xaa extends g2 {
-    public static final /* synthetic */ zo4 f;
-    public static final /* synthetic */ zo4 h;
-    public static final /* synthetic */ zo4 n;
-    public List e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class xaa extends zaa {
+    public final /* synthetic */ TLRPC.User b;
 
-    static {
-        cg4 cg4Var = new cg4(xaa.class, "SampleToChunkBox.java");
-        f = cg4Var.e(cg4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = cg4Var.e(cg4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        cg4Var.e(cg4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xaa(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = g3g.a(ayg.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new waa(ayg.g(byteBuffer), ayg.g(byteBuffer), ayg.g(byteBuffer)));
+    @Override // zaa
+    public final String b() {
+        return nee.r(this.b);
+    }
+
+    @Override // zaa
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != aee.h(aee.w0).e()) {
+            eVar.presentFragment(ProfileActivity.m3(user.id));
+            return;
         }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (waa waaVar : this.e) {
-            byteBuffer.putInt((int) waaVar.a);
-            byteBuffer.putInt((int) waaVar.b);
-            byteBuffer.putInt((int) waaVar.c);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
-    }
-
-    public final String toString() {
-        t5f b = cg4.b(n, this, this);
-        lt9.a().getClass();
-        lt9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+    @Override // zaa
+    public final void d(ImageReceiver imageReceiver) {
+        je0 je0Var = new je0((bqd) null);
+        TLRPC.User user = this.b;
+        je0Var.q(user);
+        imageReceiver.T(user, je0Var, null);
     }
 }

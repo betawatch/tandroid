@@ -1,116 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rg9 extends HorizontalScrollView {
-    public il8 a;
-    public ah9 b;
-    public final csd c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final /* synthetic */ fh9 h;
+public final class rg9 implements SensorEventListener {
+    public final /* synthetic */ wg9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg9(fh9 fh9Var, Activity activity) {
-        super(activity);
-        this.h = fh9Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        csd csdVar = new csd((byte) 12, activity, this);
-        this.c = csdVar;
-        csdVar.setOrientation(0);
-        csdVar.setGravity(16);
-        csdVar.setPadding(an.M(3.0f), 0, an.M(3.0f), 0);
-        addView(csdVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public rg9(wg9 wg9Var) {
+        this.a = wg9Var;
     }
 
-    public final void a(int i, boolean z) {
-        if (i == this.e || i < 0) {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float[] fArr = sensorEvent.values;
+        float f = fArr[0];
+        wg9 wg9Var = this.a;
+        wg9Var.L6 = f;
+        float f2 = fArr[1];
+        wg9Var.M6 = f2;
+        float f3 = fArr[2];
+        if (wg9Var.P6) {
             return;
         }
-        csd csdVar = this.c;
-        if (i < csdVar.getChildCount()) {
-            this.e = i;
-            if (!z) {
-                this.f = Float.NaN;
-            }
-            View childAt = csdVar.getChildAt(i);
-            int left = childAt.getLeft() - an.M(30.0f);
-            int M = an.M(30.0f) + childAt.getRight();
-            if (left >= getScrollX()) {
-                if (M > getWidth() + getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(M - getWidth(), 0);
-                    } else {
-                        scrollTo(M - getWidth(), 0);
-                    }
-                }
-            } else if (z) {
-                smoothScrollTo(left, 0);
-            } else {
-                scrollTo(left, 0);
-            }
-            csdVar.invalidate();
-        }
+        wg9Var.N6 = f;
+        wg9Var.O6 = f2;
+        wg9Var.P6 = true;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        il8 il8Var = this.a;
-        if (il8Var != null) {
-            canvas2 = canvas;
-            ((hh9) il8Var.c).s0(canvas2, (rg9) il8Var.b, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        ah9 ah9Var = this.b;
-        if (ah9Var != null) {
-            float scrollX = getScrollX();
-            float width = getWidth() + getScrollX();
-            float height = getHeight();
-            hh9 hh9Var = ah9Var.a;
-            RectF rectF = hh9Var.t0;
-            float f = hh9Var.e0;
-            rectF.set(scrollX + f, 0.0f + hh9Var.f0, width - f, height - hh9Var.g0);
-            hh9Var.s0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
-    }
-
-    public void setSections(ArrayList<pg9> arrayList) {
-        csd csdVar = this.c;
-        csdVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            pg9 pg9Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = pg9Var.a;
-            qg9 qg9Var = new qg9(this.h, context, b, b == 2 ? (TLRPC.Document) pg9Var.c.get(0) : null);
-            qg9Var.setOnClickListener(new v0(this, i, (byte) 22));
-            qg9Var.setContentDescription(pg9Var.b);
-            csdVar.addView(qg9Var, new LinearLayout.LayoutParams(an.M(34.0f), an.M(30.0f)));
-        }
-        this.e = -1;
-        this.f = Float.NaN;
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

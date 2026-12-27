@@ -1,107 +1,64 @@
 // default package
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class pv7 implements tx7 {
-    public static final tq9 h;
-    public static final tq9 n;
-    public final ok4 a;
-    public final ira b;
-    public final tv7 c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public int f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class pv7 extends gka {
+    public final /* synthetic */ byte O;
+    public boolean P;
+    public final /* synthetic */ e11 Q;
 
-    static {
-        vv4 vv4Var = t06.b;
-        Object[] objArr = {"video/av01", "video/3gpp", "video/avc", "video/hevc", "video/mp4v-es", "video/x-vnd.on2.vp9", "video/apv", "video/dolby-vision"};
-        u2h.a(8, objArr);
-        h = t06.o(8, objArr);
-        Object[] objArr2 = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb", "audio/opus", "audio/vorbis", "audio/raw", "audio/iamf"};
-        u2h.a(7, objArr2);
-        n = t06.o(7, objArr2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pv7(e11 e11Var, Context context, bqd bqdVar, byte b) {
+        super(context, bqdVar);
+        this.O = b;
+        this.Q = e11Var;
     }
 
-    public pv7(ok4 ok4Var) {
-        this.a = ok4Var;
-        ira iraVar = new ira((byte) 10);
-        this.b = iraVar;
-        this.c = new tv7(ok4Var, iraVar);
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        ux7 ux7Var;
-        try {
-            byte[] bArr = new byte[8];
-            int i = 7;
-            while (true) {
-                if (i < 0) {
-                    break;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.O;
+        e11 e11Var = this.Q;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                sv7 sv7Var = (sv7) e11Var;
+                sv7Var.f2 = an.M(64.0f) + getMeasuredHeight();
+                sv7Var.e2.G();
+                boolean z2 = this.P;
+                boolean z3 = sv7Var.d;
+                if (z2 != z3) {
+                    this.P = z3;
+                    if (z3) {
+                        pn9 pn9Var = sv7Var.m1;
+                        xh6 xh6Var = new xh6(sv7Var.getContext(), 2, 0.6f);
+                        xh6Var.a = 1;
+                        xh6Var.p = an.M(36.0f);
+                        pn9Var.getLayoutManager().v0(xh6Var);
+                        break;
+                    }
                 }
-                bArr[i] = 0;
-                i--;
-            }
-            i4h.f(bArr.length == 8);
-            this.c.b();
-            ux7Var = null;
-        } catch (IOException e) {
-            ux7Var = new ux7("Failed to finish writing data", e);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                uee ueeVar = (uee) e11Var;
+                ueeVar.j2 = an.M(64.0f) + getMeasuredHeight();
+                ueeVar.i2.G();
+                boolean z4 = this.P;
+                boolean z5 = ueeVar.d;
+                if (z4 != z5) {
+                    this.P = z5;
+                    if (z5) {
+                        pn9 pn9Var2 = ueeVar.m1;
+                        xh6 xh6Var2 = new xh6(ueeVar.getContext(), 2, 0.6f);
+                        xh6Var2.a = 1;
+                        xh6Var2.p = an.M(36.0f);
+                        pn9Var2.getLayoutManager().v0(xh6Var2);
+                        break;
+                    }
+                }
+                break;
         }
-        try {
-            this.a.close();
-        } catch (IOException e2) {
-            if (ux7Var == null) {
-                ux7Var = new ux7("Failed to close output stream", e2);
-            } else {
-                rmf.e("Mp4Muxer", "Failed to close output stream", e2);
-            }
-        }
-        if (ux7Var != null) {
-            throw ux7Var;
-        }
-    }
-
-    @Override // tx7
-    public final void g(kt7 kt7Var) {
-        i4h.e("Unsupported metadata", f2h.a(kt7Var));
-        this.b.c(kt7Var);
-    }
-
-    @Override // tx7
-    public final void h(int i, ByteBuffer byteBuffer, r31 r31Var) {
-        ArrayList arrayList = this.d;
-        i4h.e("Track id is invalid", i < arrayList.size());
-        byteBuffer.getClass();
-        int i2 = r31Var.b;
-        i4h.f(byteBuffer.remaining() == i2);
-        q5e q5eVar = (q5e) arrayList.get(i);
-        try {
-            if (this.e.contains(q5eVar)) {
-                throw null;
-            }
-            this.c.h(q5eVar, byteBuffer, r31Var);
-        } catch (IOException e) {
-            throw new ux7("Failed to write sample for presentationTimeUs=" + r31Var.a + ", size=" + i2, e);
-        }
-    }
-
-    @Override // tx7
-    public final int k(cx4 cx4Var) {
-        int i = this.f;
-        this.f = i + 1;
-        q5e q5eVar = new q5e(i, cx4Var);
-        ArrayList arrayList = this.c.c;
-        arrayList.add(q5eVar);
-        Collections.sort(arrayList, new sv7((byte) 0));
-        this.d.add(q5eVar);
-        return i;
     }
 }

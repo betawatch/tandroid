@@ -1,16 +1,17 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class rzc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public boolean enabled;
+    public ArrayList<TLRPC.InputUser> id = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -19,13 +20,12 @@ public final class rzc extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.toggleJoinToSend";
+        return "contacts.deleteContacts";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-456419968);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(157945344);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

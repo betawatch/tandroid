@@ -1,40 +1,46 @@
 // default package
 
-import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jne implements View.OnApplyWindowInsetsListener {
-    public w9f a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ s78 c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jne implements en9, fn9 {
+    public final /* synthetic */ pne a;
 
-    public jne(View view, s78 s78Var) {
-        this.b = view;
-        this.c = s78Var;
+    public /* synthetic */ jne(pne pneVar) {
+        this.a = pneVar;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        w9f h = w9f.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        s78 s78Var = this.c;
-        if (i < 30) {
-            kne.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return s78Var.D1(view, h).g();
+    @Override // en9
+    public final void d(float f, float f2, int i, View view) {
+        pne pneVar = this.a;
+        one oneVar = pneVar.H;
+        if (oneVar == null || oneVar.b()) {
+            nne nneVar = (nne) view;
+            if (i != pneVar.J || pneVar.H == null) {
+                yfe yfeVar = pneVar.p0;
+                if (yfeVar == null || !((Boolean) yfeVar.h(Integer.valueOf(nneVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    pneVar.f(nneVar.a.a, i);
+                }
             }
         }
-        this.a = h;
-        w9f D1 = s78Var.D1(view, h);
-        if (i >= 30) {
-            return D1.g();
+    }
+
+    @Override // fn9
+    public final boolean e(int i, View view) {
+        yfe yfeVar = this.a.b;
+        if (yfeVar == null) {
+            return false;
         }
-        WeakHashMap weakHashMap = sne.a;
-        ine.c(view);
-        return D1.g();
+        return ((Boolean) yfeVar.h(Integer.valueOf(((nne) view).a.a), view)).booleanValue();
+    }
+
+    @Override // en9
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override // en9
+    public final void q(View view, float f, float f2) {
     }
 }

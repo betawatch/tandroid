@@ -1,209 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kj7 extends FrameLayout {
+public final /* synthetic */ class kj7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vj7 b;
+    public final /* synthetic */ sj7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kj7(vj7 vj7Var, Context context, byte b) {
-        super(context);
+    public /* synthetic */ kj7(sj7 sj7Var, byte b) {
         this.a = b;
-        this.b = vj7Var;
+        this.b = sj7Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        vj7 vj7Var = this.b;
+        final sj7 sj7Var = this.b;
         switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                lj7 lj7Var = vj7Var.d0;
-                lj7Var.e(canvas);
-                ArrayList arrayList = lj7Var.J;
-                float f = -1.0f;
-                if (!arrayList.isEmpty()) {
-                    s24 s24Var = (s24) w50.g(1, arrayList);
-                    ImageReceiver imageReceiver = s24Var.r;
-                    oz5 oz5Var = imageReceiver.j0;
-                    if (oz5Var == null) {
-                        oz5Var = imageReceiver.S;
-                    }
-                    if (oz5Var == null) {
-                        oz5Var = imageReceiver.a0;
-                    }
-                    if (oz5Var != null) {
-                        String str = s24Var.s;
-                        if (str == null) {
-                            TLRPC.Document document = oz5Var.i;
-                            if (document != null) {
-                                str = hk4.t("tgs", document);
-                                s24Var.s = str;
-                            } else {
-                                str = hk4.t("tgs", oz5Var.f);
-                                s24Var.s = str;
-                            }
-                        }
-                        if (str != null) {
-                            Float s = nz5.z().s(s24Var.s);
-                            if (s == null) {
-                                s = Float.valueOf(1.0f);
-                            }
-                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
+                final byte b2 = 0;
+                an.h3(new Runnable() { // from class: jj7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sj7 sj7Var2 = sj7Var;
+                        switch (b3) {
+                            case 0:
+                                sj7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                sj7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                sj7Var2.n0(tLObject2, tL_error2);
+                                break;
                         }
                     }
-                }
-                if (f != -2.0f) {
-                    vj7Var.a0.h(f >= 0.0f && f < 1.0f);
-                }
-                if (!lj7Var.J.isEmpty()) {
-                    invalidate();
-                    break;
-                }
+                });
                 break;
-            default:
-                if (vj7Var.H <= 0.0f || vj7Var.h == null) {
-                    canvas2 = canvas;
-                } else {
-                    vj7Var.n.reset();
-                    float width = getWidth() / vj7Var.e.getWidth();
-                    vj7Var.n.postScale(width, width);
-                    vj7Var.f.setLocalMatrix(vj7Var.n);
-                    vj7Var.h.setAlpha((int) (vj7Var.H * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), vj7Var.h);
-                }
-                super.dispatchDraw(canvas2);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
             case 1:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.onBackPressed();
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                vj7 vj7Var = this.b;
-                if (!vj7Var.j0 || vj7Var.k0) {
-                    ArrayList arrayList = vj7Var.Q;
-                    rj7 rj7Var = vj7Var.N;
-                    if (vj7Var.I.getWidth() > 0) {
-                        int[] iArr = new int[2];
-                        vj7Var.b(iArr);
-                        vj7Var.a0.setScaleX(vj7Var.Z.getScaleX());
-                        vj7Var.a0.setScaleY(vj7Var.Z.getScaleY());
-                        int[] iArr2 = vj7Var.u0;
-                        iArr2[0] = iArr[0];
-                        iArr2[1] = iArr[1];
-                        int measuredHeight = (rj7Var.getMeasuredHeight() - vj7Var.a0.getHeight()) + (vj7Var.h0 != null ? an.M(320.0f) : 0);
-                        int M = an.M(8.0f) + vj7Var.d.b;
-                        int M2 = an.M(arrayList.isEmpty() ? -6.0f : 48.0f);
-                        ViewGroup viewGroup = vj7Var.c0;
-                        int measuredHeight2 = M2 + (viewGroup == null ? 0 : viewGroup.getMeasuredHeight());
-                        int measuredHeight3 = (vj7Var.J.getMeasuredHeight() - an.M(8.0f)) - vj7Var.d.d;
-                        if (iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = measuredHeight3 - measuredHeight2;
-                        }
-                        if (iArr[1] - measuredHeight < M) {
-                            iArr[1] = M + measuredHeight;
-                        }
-                        if (vj7Var.Z.getHeight() + iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = (measuredHeight3 - measuredHeight2) - vj7Var.Z.getHeight();
-                        }
-                        vj7Var.a0.setX(an.M(6.0f) + (iArr[0] - (r11.getWidth() - vj7Var.a0.l())));
-                        vj7Var.a0.setY(iArr[1]);
-                        if (vj7Var.s0) {
-                            iArr[0] = iArr[0] - (vj7Var.b0 - vj7Var.Z.l());
-                        }
-                        rj7Var.setX((an.M(7.0f) + iArr[0]) - rj7Var.getMeasuredWidth());
-                        if (vj7Var.j0) {
-                            g19.u(rj7Var.animate().translationY(((vj7Var.a0.getHeight() + iArr[1]) - rj7Var.getMeasuredHeight()) - rj7Var.getTop()), ye2.V, 250L);
-                        } else {
-                            rj7Var.setY((vj7Var.a0.getHeight() + iArr[1]) - rj7Var.getMeasuredHeight());
-                        }
-                        ViewGroup viewGroup2 = vj7Var.c0;
-                        if (viewGroup2 != null) {
-                            viewGroup2.setX((an.M(7.0f) + iArr[0]) - vj7Var.c0.getMeasuredWidth());
-                            vj7Var.c0.setY(iArr[1] + (arrayList.isEmpty() ? -an.M(6.0f) : vj7Var.a0.getHeight()));
-                        }
-                        FrameLayout frameLayout = vj7Var.g0;
-                        if (frameLayout != null) {
-                            frameLayout.setX(w50.d(6.0f, (vj7Var.a0.l() + iArr[0]) - vj7Var.g0.getMeasuredWidth(), 0));
-                            RectF rectF = vj7Var.o0;
-                            if (rectF != null) {
-                                FrameLayout frameLayout2 = vj7Var.g0;
-                                float max = Math.max(vj7Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
-                                vj7Var.f0 = max;
-                                frameLayout2.setY(max);
-                                nj7 nj7Var = vj7Var.h0;
-                                if (nj7Var != null) {
-                                    nj7Var.setY(Math.max(vj7Var.d.b, (vj7Var.o0.top - an.M(24.0f)) - vj7Var.h0.getMeasuredHeight()));
-                                }
-                            } else {
-                                float height = (vj7Var.a0.getHeight() + iArr[1]) - rj7Var.getMeasuredHeight();
-                                FrameLayout frameLayout3 = vj7Var.g0;
-                                float max2 = Math.max(vj7Var.d.b, height - frameLayout3.getMeasuredHeight()) + an.M(24.0f);
-                                vj7Var.f0 = max2;
-                                frameLayout3.setY(max2);
-                                nj7 nj7Var2 = vj7Var.h0;
-                                if (nj7Var2 != null) {
-                                    nj7Var2.setY(Math.max(0.0f, (height - nj7Var2.getMeasuredHeight()) - vj7Var.f0));
-                                }
-                            }
+                final byte b3 = 1;
+                an.h3(new Runnable() { // from class: jj7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sj7 sj7Var2 = sj7Var;
+                        switch (b32) {
+                            case 0:
+                                sj7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                sj7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                sj7Var2.n0(tLObject2, tL_error2);
+                                break;
                         }
                     }
-                    vj7Var.j0 = true;
-                    break;
-                }
+                });
                 break;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onSizeChanged(i, i2, i3, i4);
-                vj7 vj7Var = this.b;
-                rn0.d(vj7Var.m0, vj7Var.I);
-                ViewGroup viewGroup = vj7Var.c0;
-                if (viewGroup != null) {
-                    viewGroup.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
+                final byte b4 = 2;
+                an.h3(new Runnable() { // from class: jj7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        sj7 sj7Var2 = sj7Var;
+                        switch (b32) {
+                            case 0:
+                                sj7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                sj7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                sj7Var2.n0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

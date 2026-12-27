@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ww8 {
-    public final at4 a;
+import android.view.View;
 
-    public ww8(at4 at4Var) {
-        this.a = at4Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ww8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ xw8 a;
+
+    public ww8(xw8 xw8Var) {
+        this.a = xw8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ww8) {
-            return this.a.equals(((ww8) obj).a);
-        }
-        return false;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.c.d();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.a.c.e();
     }
 }

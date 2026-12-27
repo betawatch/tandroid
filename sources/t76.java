@@ -1,98 +1,116 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Process;
+import android.util.Log;
+import java.util.LinkedHashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class t76 extends b0c implements k15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ v76 c;
-    public final /* synthetic */ x09 d;
-    public final /* synthetic */ Long e;
+public final class t76 {
+    public static final /* synthetic */ x96[] d;
+    public final String a;
+    public final ThreadLocal b;
+    public final vz8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t76(v76 v76Var, x09 x09Var, Long l, p13 p13Var, byte b) {
-        super(2, p13Var);
-        this.a = b;
-        this.c = v76Var;
-        this.d = x09Var;
-        this.e = l;
+    static {
+        vc9 vc9Var = new vc9(pc1.NO_RECEIVER, t76.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
+        dp9.a.getClass();
+        d = new x96[]{vc9Var};
     }
 
-    @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        switch (this.a) {
-            case 0:
-                return new t76(this.c, this.d, this.e, p13Var, (byte) 0);
-            default:
-                return new t76(this.c, this.d, this.e, p13Var, (byte) 1);
+    public t76(Context context, String str) {
+        vz8 vz8Var;
+        context.getClass();
+        this.a = str;
+        this.b = new ThreadLocal();
+        final byte b = 0;
+        jc5 jc5Var = new jc5(new v05(this) { // from class: q76
+            public final /* synthetic */ t76 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // v05
+            public final Object invoke(Object obj) {
+                byte b2 = b;
+                t76 t76Var = this.b;
+                switch (b2) {
+                    case 0:
+                        o23 o23Var = (o23) obj;
+                        o23Var.getClass();
+                        Log.w(dp9.a(t76.class).b(), "CorruptionException in " + t76Var.a + " DataStore running in process " + Process.myPid(), o23Var);
+                        return new yw7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = t76Var.a;
+                        LinkedHashSet linkedHashSet = d1b.a;
+                        linkedHashSet.getClass();
+                        return bq2.a(new b1b(context2, str2, e1b.a, new sc3(linkedHashSet, null, (byte) 3), new c1b(3, null)));
+                }
+            }
+        }, (byte) 25);
+        final byte b2 = 1;
+        v05 v05Var = new v05(this) { // from class: q76
+            public final /* synthetic */ t76 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // v05
+            public final Object invoke(Object obj) {
+                byte b22 = b2;
+                t76 t76Var = this.b;
+                switch (b22) {
+                    case 0:
+                        o23 o23Var = (o23) obj;
+                        o23Var.getClass();
+                        Log.w(dp9.a(t76.class).b(), "CorruptionException in " + t76Var.a + " DataStore running in process " + Process.myPid(), o23Var);
+                        return new yw7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = t76Var.a;
+                        LinkedHashSet linkedHashSet = d1b.a;
+                        linkedHashSet.getClass();
+                        return bq2.a(new b1b(context2, str2, e1b.a, new sc3(linkedHashSet, null, (byte) 3), new c1b(3, null)));
+                }
+            }
+        };
+        ci3 ci3Var = qv3.a;
+        bh3 bh3Var = bh3.c;
+        gyb gybVar = new gyb();
+        bh3Var.getClass();
+        m13 a = amg.a(wkg.c(bh3Var, gybVar));
+        ef6 ef6Var = new ef6(str, jc5Var, v05Var, a);
+        d[0].getClass();
+        vz8 vz8Var2 = (vz8) ef6Var.c;
+        if (vz8Var2 == null) {
+            synchronized (ef6Var.b) {
+                if (((vz8) ef6Var.c) == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    applicationContext.getClass();
+                    List list = (List) v05Var.invoke(applicationContext);
+                    wz8 wz8Var = new wz8((byte) 0, applicationContext, ef6Var);
+                    ef6Var.c = new vz8(new vz8(new kd3(new nl4(gph.d, ll4.c, new ml4(wz8Var, (byte) 2)), bq2.a(new gl1(list, null, (byte) 3)), jc5Var, a)));
+                }
+                vz8Var = (vz8) ef6Var.c;
+                vz8Var.getClass();
+            }
+            vz8Var2 = vz8Var;
         }
+        this.c = vz8Var2;
     }
 
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        rde rdeVar = rde.a;
-        k23 k23Var = (k23) obj;
-        p13 p13Var = (p13) obj2;
-        switch (b) {
-        }
-        return ((t76) create(k23Var, p13Var)).invokeSuspend(rdeVar);
+    public final void a(v05 v05Var) {
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Long l = this.e;
-        x09 x09Var = this.d;
-        v76 v76Var = this.c;
-        l23 l23Var = l23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    q5h.b(obj);
-                    cv4 data = v76Var.c.a.getData();
-                    this.b = true;
-                    obj = vug.b(data, this);
-                    if (obj == l23Var) {
-                        return l23Var;
-                    }
-                } else {
-                    if (!z) {
-                        dld.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    q5h.b(obj);
-                }
-                mx7 mx7Var = (mx7) obj;
-                if (mx7Var == null) {
-                    return l;
-                }
-                x09Var.getClass();
-                Object obj2 = mx7Var.a.get(x09Var);
-                if (obj2 instanceof byte[]) {
-                    byte[] bArr = (byte[]) obj2;
-                    obj2 = Arrays.copyOf(bArr, bArr.length);
-                }
-                return obj2 != null ? obj2 : l;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        q5h.b(obj);
-                        return obj;
-                    }
-                    dld.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                q5h.b(obj);
-                v09 v09Var = v76Var.c;
-                u76 u76Var = new u76(x09Var, l, null);
-                this.b = true;
-                Object a = v09Var.a(new u09(u76Var, null, (byte) 1), this);
-                return a == l23Var ? l23Var : a;
-        }
+    public final Object b(xz8 xz8Var, Long l) {
+        xz8Var.getClass();
+        return t0g.a(new r76(this, xz8Var, l, null, (byte) 0));
     }
 }

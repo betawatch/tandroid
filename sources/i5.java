@@ -11,23 +11,23 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class i5 {
     public static boolean a;
 
     public static boolean a(int i, TLRPC.User user) {
         String p;
-        if (user != null && (p = zfe.p(user)) != null) {
+        if (user != null && (p = nee.p(user)) != null) {
             try {
-                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher(kq7.w1(i).r4.q3.f);
+                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher(wp7.w1(i).r4.p3.f);
                 if (matcher.find()) {
                     if (p.equalsIgnoreCase(matcher.group(1))) {
                         return true;
                     }
                 }
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
                 return false;
             }
         }
@@ -35,7 +35,7 @@ public abstract class i5 {
     }
 
     public static void b(int i) {
-        if (a || mfe.w0 != i) {
+        if (a || aee.w0 != i) {
             return;
         }
         Context context = LaunchActivity.N1;
@@ -49,44 +49,44 @@ public abstract class i5 {
         c(i, T != null ? T.getResourceProvider() : null, context);
     }
 
-    public static void c(int i, krd krdVar, Context context) {
+    public static void c(int i, bqd bqdVar, Context context) {
         if (a) {
             return;
         }
         byte b = 1;
         byte b2 = 0;
-        d01 h = de9.h(1, krdVar, context, false);
-        ps7 ps7Var = new ps7(i, context, r5, b);
-        LinearLayout j = de9.j(context, 1);
+        d01 h = dd9.h(1, bqdVar, context, false);
+        bs7 bs7Var = new bs7(i, context, r5, b);
+        LinearLayout j = dd9.j(context, 1);
         j.setPadding(an.M(16.0f), an.M(20.0f), an.M(16.0f), an.M(8.0f));
         j.setClipChildren(false);
         j.setClipToPadding(false);
-        tj9 tj9Var = new tj9(context);
-        tj9Var.f(R.raw.media_forbidden, an.M(115.0f), an.M(115.0f), null);
-        tj9Var.d();
-        j.addView(tj9Var, tzg.t(e38.z1, e38.z1, 17, 0, 0, 0, 9));
+        ti9 ti9Var = new ti9(context);
+        ti9Var.f(R.raw.media_forbidden, an.M(115.0f), an.M(115.0f), null);
+        ti9Var.d();
+        j.addView(ti9Var, hyg.t(q28.z1, q28.z1, 17, 0, 0, 0, 9));
         TextView textView = new TextView(context);
-        g19.w(textView, 1, 20.0f);
-        g19.y(textView, ord.A6, krdVar, null, 2131754691);
+        g09.w(textView, 1, 20.0f);
+        g09.y(textView, fqd.A6, bqdVar, null, 2131754691);
         textView.setGravity(17);
-        j.addView(textView, tzg.t(-1, -2, 17, 0, 0, 0, 23));
-        me4 me4Var = new me4(1, krdVar, context);
-        me4Var.a(R.drawable.msg_block2, qo6.M0(2131754702, null), qo6.M0(2131754703, null));
-        j.addView(me4Var, tzg.t(-1, -2, 17, 0, 0, 0, 0));
-        me4 me4Var2 = new me4(1, krdVar, context);
-        me4Var2.a(R.drawable.menu_privacy, qo6.M0(2131754700, null), qo6.M0(2131754701, null));
-        j.addView(me4Var2, tzg.t(-1, -2, 17, 0, 0, 0, 0));
-        me4 me4Var3 = new me4(1, krdVar, context);
-        me4Var3.a(R.drawable.menu_feature_hourglass, qo6.M0(2131754698, null), an.S2(qo6.a0(null, null, 2131754699, qo6.f0(kq7.w1(i).r4.p3.f())), -1, 0, new b1(ps7Var, (byte) 2), null));
-        j.addView(me4Var3, tzg.t(-1, -2, 17, 0, 0, 0, 0));
-        z71 z71Var = new z71(krdVar, context, true);
-        z71Var.i(qo6.M0(2131754693, null), false, true);
-        z71Var.setOnClickListener(new j1(ps7Var, b));
-        j.addView(z71Var, tzg.t(-1, 48, 7, 0, 13, 0, 4));
-        z71 z71Var2 = new z71(krdVar, context, false);
-        z71Var2.i(qo6.M0(2131754692, null), false, true);
-        z71Var2.setOnClickListener(new g5(r5, b2));
-        j.addView(z71Var2, tzg.t(-1, 48, 7, 0, 0, 0, 0));
+        j.addView(textView, hyg.t(-1, -2, 17, 0, 0, 0, 23));
+        le4 le4Var = new le4(1, bqdVar, context);
+        le4Var.a(R.drawable.msg_block2, oo6.M0(2131754702, null), oo6.M0(2131754703, null));
+        j.addView(le4Var, hyg.t(-1, -2, 17, 0, 0, 0, 0));
+        le4 le4Var2 = new le4(1, bqdVar, context);
+        le4Var2.a(R.drawable.menu_privacy, oo6.M0(2131754700, null), oo6.M0(2131754701, null));
+        j.addView(le4Var2, hyg.t(-1, -2, 17, 0, 0, 0, 0));
+        le4 le4Var3 = new le4(1, bqdVar, context);
+        le4Var3.a(R.drawable.menu_feature_hourglass, oo6.M0(2131754698, null), an.S2(oo6.a0(null, null, 2131754699, oo6.f0(wp7.w1(i).r4.o3.f())), -1, 0, new b1(bs7Var, (byte) 2), null));
+        j.addView(le4Var3, hyg.t(-1, -2, 17, 0, 0, 0, 0));
+        y71 y71Var = new y71(bqdVar, context, true);
+        y71Var.i(oo6.M0(2131754693, null), false, true);
+        y71Var.setOnClickListener(new j1(bs7Var, b));
+        j.addView(y71Var, hyg.t(-1, 48, 7, 0, 13, 0, 4));
+        y71 y71Var2 = new y71(bqdVar, context, false);
+        y71Var2.i(oo6.M0(2131754692, null), false, true);
+        y71Var2.setOnClickListener(new g5(r5, b2));
+        j.addView(y71Var2, hyg.t(-1, 48, 7, 0, 0, 0, 0));
         h.Q = j;
         d01[] d01VarArr = {h};
         h.U0 = false;

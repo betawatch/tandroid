@@ -1,109 +1,52 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.Period;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class r99 {
-    public final int a;
-    public boolean b;
-    public t99 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final /* synthetic */ class r99 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vxa b;
 
-    public r99(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
+    public /* synthetic */ r99(vxa vxaVar, byte b) {
+        this.a = b;
+        this.b = vxaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vxa vxaVar = this.b;
+        switch (b) {
+            case 0:
+                jfb jfbVar = vxaVar.e;
+                jfbVar.getClass();
+                ldd lddVar = new ldd();
+                lddVar.order = new ArrayList<>();
+                int i = jfbVar.a;
+                lddVar.peer = wp7.w1(i).n1(jfbVar.b);
+                ArrayList arrayList = jfbVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    lddVar.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
                 }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = u99.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            q57.e0(i).n0(tL_inputStickerSetShortName, 0, false, false, new mn7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 6));
-        }
-        String str = u99.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        q57.e0(i).n0(tL_inputStickerSetShortName2, 0, false, false, new ee5((Object) this, (Object) str, (byte) 27));
-    }
-
-    public static r99 c(int i, TLRPC.UserFull userFull, r99 r99Var) {
-        TL_account.TL_birthday tL_birthday;
-        if (!il6.e(2) || !hm0.d(userFull)) {
-            if (r99Var == null) {
-                return null;
-            }
-            r99Var.b(false);
-            return null;
-        }
-        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-        if (r99Var != null) {
-            if (r99Var.a == years) {
-                return r99Var;
-            }
-            r99Var.b(false);
-        }
-        return new r99(i, years);
-    }
-
-    public final void a() {
-        if (this.b || this.f.size() < this.e.size()) {
-            return;
-        }
-        boolean[] zArr = this.g;
-        int i = 0;
-        if (zArr[0] && zArr[1]) {
-            this.b = true;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((Runnable) obj).run();
-            }
-            arrayList.clear();
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                return;
-            } else {
-                ((t99) arrayList.get(i)).J();
-                i++;
-            }
+                ConnectionsManager.getInstance(i).sendRequest(lddVar, null);
+                jfbVar.j();
+                break;
+            case 1:
+                vxaVar.setReorderingCollections(true);
+                break;
+            case 2:
+                vxaVar.a();
+                break;
+            default:
+                vxaVar.s();
+                break;
         }
     }
 }

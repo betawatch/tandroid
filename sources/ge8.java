@@ -1,37 +1,49 @@
 // default package
 
-import java.io.Serializable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ge8 implements Serializable {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ge8 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
 
-    public ge8(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ge8)) {
-            return false;
-        }
-        ge8 ge8Var = (ge8) obj;
-        return i46.a(this.a, ge8Var.a) && i46.a(this.b, ge8Var.b);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

@@ -1,202 +1,171 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.mediarouter.app.OverlayListView;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class i77 extends c4 {
-    public static final Parcelable.Creator<i77> CREATOR = new gsf(15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+public final class i77 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ q77 b;
 
-    public i77(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str == null) {
-            this.r = null;
+    public i77(q77 q77Var, boolean z) {
+        this.b = q77Var;
+        this.a = z;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int i;
+        HashMap hashMap;
+        HashMap hashMap2;
+        Bitmap bitmap;
+        q77 q77Var = this.b;
+        q77Var.N.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        if (q77Var.z0) {
+            q77Var.A0 = true;
             return;
         }
-        try {
-            this.r = new JSONObject(this.n);
-        } catch (JSONException unused) {
-            this.r = null;
-            this.n = null;
-        }
-    }
-
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
+        x87 x87Var = q77Var.r;
+        int i2 = q77Var.U.getLayoutParams().height;
+        q77.o(-1, q77Var.U);
+        q77Var.u(q77Var.h());
+        View decorView = q77Var.getWindow().getDecorView();
+        decorView.measure(View.MeasureSpec.makeMeasureSpec(q77Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
+        q77.o(i2, q77Var.U);
+        if (!(q77Var.O.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) q77Var.O.getDrawable()).getBitmap()) == null) {
+            i = 0;
         } else {
-            z = false;
+            i = q77Var.k(bitmap.getWidth(), bitmap.getHeight());
+            q77Var.O.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
         }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
+        int l = q77Var.l(q77Var.h());
+        int size = q77Var.a0.size();
+        int size2 = q77Var.n() ? DesugarCollections.unmodifiableList(x87Var.v).size() * q77Var.i0 : 0;
+        if (size > 0) {
+            size2 += q77Var.k0;
         }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
+        int min = Math.min(size2, q77Var.j0);
+        if (!q77Var.y0) {
+            min = 0;
         }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
+        int max = Math.max(i, min) + l;
+        Rect rect = new Rect();
+        decorView.getWindowVisibleDisplayFrame(rect);
+        int height = rect.height() - (q77Var.M.getMeasuredHeight() - q77Var.N.getMeasuredHeight());
+        if (i <= 0 || max > height) {
+            if (q77Var.U.getMeasuredHeight() + q77Var.Y.getLayoutParams().height >= q77Var.N.getMeasuredHeight()) {
+                q77Var.O.setVisibility(8);
             }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
-                    }
-                }
-            }
-            z3 = true;
-            break;
+            max = min + l;
+            i = 0;
         } else {
-            jArr = null;
+            q77Var.O.setVisibility(0);
+            q77.o(i, q77Var.O);
         }
-        if (z3) {
-            this.h = jArr;
-            z = true;
+        if (!q77Var.h() || max > height) {
+            q77Var.V.setVisibility(8);
+        } else {
+            q77Var.V.setVisibility(0);
         }
-        if (!jSONObject.has("customData")) {
-            return z;
+        q77Var.u(q77Var.V.getVisibility() == 0);
+        int l2 = q77Var.l(q77Var.V.getVisibility() == 0);
+        int max2 = Math.max(i, min) + l2;
+        if (max2 > height) {
+            min -= max2 - height;
+        } else {
+            height = max2;
         }
-        this.r = jSONObject.getJSONObject("customData");
-        return true;
-    }
-
-    public final JSONObject d() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
+        q77Var.U.clearAnimation();
+        q77Var.Y.clearAnimation();
+        q77Var.N.clearAnimation();
+        LinearLayout linearLayout = q77Var.U;
+        boolean z = this.a;
+        if (z) {
+            q77Var.f(l2, linearLayout);
+            q77Var.f(min, q77Var.Y);
+            q77Var.f(height, q77Var.N);
+        } else {
+            q77.o(l2, linearLayout);
+            q77.o(min, q77Var.Y);
+            q77.o(height, q77Var.N);
+        }
+        q77.o(rect.height(), q77Var.L);
+        List unmodifiableList = DesugarCollections.unmodifiableList(x87Var.v);
+        boolean isEmpty = unmodifiableList.isEmpty();
+        ArrayList arrayList = q77Var.a0;
+        if (isEmpty) {
+            arrayList.clear();
+            q77Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
+            q77Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (z) {
+            OverlayListView overlayListView = q77Var.Y;
+            p77 p77Var = q77Var.Z;
+            hashMap = new HashMap();
+            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
+            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
+                Object item = p77Var.getItem(firstVisiblePosition + i3);
+                View childAt = overlayListView.getChildAt(i3);
+                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
             }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
-                }
-                jSONObject.put("activeTrackIds", jSONArray);
-            }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
+        } else {
+            hashMap = null;
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (z) {
+            Context context = q77Var.s;
+            OverlayListView overlayListView2 = q77Var.Y;
+            p77 p77Var2 = q77Var.Z;
+            hashMap2 = new HashMap();
+            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
+            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
+                Object item2 = p77Var2.getItem(firstVisiblePosition2 + i4);
+                View childAt2 = overlayListView2.getChildAt(i4);
+                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
+                childAt2.draw(new Canvas(createBitmap));
+                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
+            }
+        } else {
+            hashMap2 = null;
         }
-        if (!(obj instanceof i77)) {
-            return false;
+        ArrayList arrayList2 = q77Var.a0;
+        HashSet hashSet = new HashSet(unmodifiableList);
+        hashSet.removeAll(arrayList2);
+        q77Var.b0 = hashSet;
+        HashSet hashSet2 = new HashSet(q77Var.a0);
+        hashSet2.removeAll(unmodifiableList);
+        q77Var.c0 = hashSet2;
+        q77Var.a0.addAll(0, q77Var.b0);
+        q77Var.a0.removeAll(q77Var.c0);
+        q77Var.Z.notifyDataSetChanged();
+        if (z && q77Var.y0) {
+            if (q77Var.c0.size() + q77Var.b0.size() > 0) {
+                q77Var.Y.setEnabled(false);
+                q77Var.Y.requestLayout();
+                q77Var.z0 = true;
+                q77Var.Y.getViewTreeObserver().addOnGlobalLayoutListener(new k77(q77Var, hashMap, hashMap2));
+                return;
+            }
         }
-        i77 i77Var = (i77) obj;
-        JSONObject jSONObject = this.r;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = i77Var.r;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || t96.a(jSONObject, jSONObject2)) && pg1.d(this.a, i77Var.a) && this.b == i77Var.b && this.c == i77Var.c && ((Double.isNaN(this.d) && Double.isNaN(i77Var.d)) || this.d == i77Var.d) && this.e == i77Var.e && this.f == i77Var.f && Arrays.equals(this.h, i77Var.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.r;
-        this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        g6h.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        g6h.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        g6h.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        g6h.j(parcel, 8, this.h);
-        g6h.l(parcel, 9, this.n);
-        g6h.s(parcel, r);
-    }
-
-    public i77(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+        q77Var.b0 = null;
+        q77Var.c0 = null;
     }
 }

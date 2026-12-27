@@ -1,29 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xc8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sd8 b;
-    public final /* synthetic */ k7a c;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ xc8(sd8 sd8Var, k7a k7aVar, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xc8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cd8 b;
+
+    public /* synthetic */ xc8(cd8 cd8Var, byte b) {
         this.a = b;
-        this.b = sd8Var;
-        this.c = k7aVar;
+        this.b = cd8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
         byte b = this.a;
-        k7a k7aVar = this.c;
-        sd8 sd8Var = this.b;
+        final cd8 cd8Var = this.b;
         switch (b) {
             case 0:
-                sd8Var.x0(k7aVar, true);
+                final byte b2 = 1;
+                cd8Var.f.f(new Runnable() { // from class: wc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        cd8 cd8Var2 = cd8Var;
+                        switch (b3) {
+                            case 0:
+                                cd8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                d79 d79Var = cd8Var2.a;
+                                if (d79Var != null) {
+                                    d79Var.n2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                cd8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                d79 d79Var2 = cd8Var2.a;
+                                if (d79Var2 != null) {
+                                    d79Var2.n2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                sd8Var.v0(k7aVar);
+                final byte b3 = 0;
+                cd8Var.f.f(new Runnable() { // from class: wc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        cd8 cd8Var2 = cd8Var;
+                        switch (b32) {
+                            case 0:
+                                cd8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                d79 d79Var = cd8Var2.a;
+                                if (d79Var != null) {
+                                    d79Var.n2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                cd8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                d79 d79Var2 = cd8Var2.a;
+                                if (d79Var2 != null) {
+                                    d79Var2.n2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

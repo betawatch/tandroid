@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bs extends sk6 implements ds {
+public final class bs extends qk6 implements ds {
     public CharSequence W;
     public yr X;
     public final Rect Y;
@@ -51,20 +51,20 @@ public final class bs extends sk6 implements ds {
         r();
         mrVar.setInputMethodMode(2);
         f();
-        ly3 ly3Var = this.c;
+        ky3 ky3Var = this.c;
         byte b = 1;
-        ly3Var.setChoiceMode(1);
-        vr.d(ly3Var, i);
-        vr.c(ly3Var, i2);
+        ky3Var.setChoiceMode(1);
+        vr.d(ky3Var, i);
+        vr.c(ky3Var, i2);
         es esVar = this.a0;
         int selectedItemPosition = esVar.getSelectedItemPosition();
-        ly3 ly3Var2 = this.c;
+        ky3 ky3Var2 = this.c;
         byte b2 = 0;
-        if (mrVar.isShowing() && ly3Var2 != null) {
-            ly3Var2.setListSelectionHidden(false);
-            ly3Var2.setSelection(selectedItemPosition);
-            if (ly3Var2.getChoiceMode() != 0) {
-                ly3Var2.setItemChecked(selectedItemPosition, true);
+        if (mrVar.isShowing() && ky3Var2 != null) {
+            ky3Var2.setListSelectionHidden(false);
+            ky3Var2.setSelection(selectedItemPosition);
+            if (ky3Var2.getChoiceMode() != 0) {
+                ky3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = esVar.getViewTreeObserver()) == null) {
@@ -75,7 +75,7 @@ public final class bs extends sk6 implements ds {
         mrVar.setOnDismissListener(new as(this, trVar, b2));
     }
 
-    @Override // sk6, ds
+    @Override // qk6, ds
     public final void o(ListAdapter listAdapter) {
         super.o(listAdapter);
         this.X = (yr) listAdapter;
@@ -89,7 +89,7 @@ public final class bs extends sk6 implements ds {
         Rect rect = esVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = ppe.a(esVar) ? rect.right : -rect.left;
+            i = aoe.a(esVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class bs extends sk6 implements ds {
         } else {
             q(i2);
         }
-        this.f = ppe.a(esVar) ? (((width - paddingRight) - this.e) - this.Z) + i : paddingLeft + this.Z + i;
+        this.f = aoe.a(esVar) ? (((width - paddingRight) - this.e) - this.Z) + i : paddingLeft + this.Z + i;
     }
 }

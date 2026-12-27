@@ -1,11 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class eh9 {
-    public final /* synthetic */ hh9 a;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.telegram.tgnet.TLObject;
 
-    public eh9(hh9 hh9Var) {
-        this.a = hh9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class eh9 implements Closeable {
+    public static final Logger h = Logger.getLogger(eh9.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final bh9 d;
+    public final bh9 e;
+    public final byte[] f = new byte[16];
+
+    public eh9(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {TLObject.FLAG_12, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    av3.d("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
+            }
+        }
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int d = d(0, bArr2);
+        this.b = d;
+        if (d <= randomAccessFile2.length()) {
+            this.c = d(4, bArr2);
+            int d2 = d(8, bArr2);
+            int d3 = d(12, bArr2);
+            this.d = b(d2);
+            this.e = b(d3);
+            return;
+        }
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+    }
+
+    public static int d(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(dh9 dh9Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            bh9 b = b(i);
+            dh9Var.a(new ch9(this, b), b.c);
+            i = e(b.b + 4 + b.c);
+        }
+    }
+
+    public final bh9 b(int i) {
+        if (i == 0) {
+            return bh9.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new bh9(i, randomAccessFile.readInt(), (byte) 0);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int e(int i) {
+        int i2 = this.b;
+        return i < i2 ? i : (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(eh9.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new g61((Object) sb, (byte) 12));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
+        }
+        sb.append("]]");
+        return sb.toString();
     }
 }

@@ -1,44 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class yh9 {
-    public final Class a;
-    public final Class b;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-    public yh9(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class yh9 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
+
+    public yh9(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = aee.w0;
     }
 
-    public static yh9 a(Class cls) {
-        return new yh9(xh9.class, cls);
+    public static String b(vf2 vf2Var) {
+        hh7 messageObject = vf2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.y0() + "_" + messageObject.i1();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yh9.class != obj.getClass()) {
-            return false;
-        }
-        yh9 yh9Var = (yh9) obj;
-        if (this.b.equals(yh9Var.b)) {
-            return this.a.equals(yh9Var.a);
+    public final boolean a() {
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            if (!((xh9) ((Map.Entry) it.next()).getValue()).S) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
+    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof xh9) {
+            invalidate();
+        }
     }
 
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == xh9.class) {
-            return cls.getName();
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((xh9) ((Map.Entry) it.next()).getValue()).e();
         }
-        return "@" + cls2.getName() + " " + cls.getName();
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((xh9) ((Map.Entry) it.next()).getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            xh9 xh9Var = (xh9) hashMap.remove((String) obj);
+            if (xh9Var != null) {
+                xh9Var.e();
+            }
+        }
+        arrayList.clear();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            ((xh9) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
     }
 }

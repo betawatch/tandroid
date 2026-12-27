@@ -1,93 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class tba {
+    public static final tba a;
+    public static final tba b;
+    public static final /* synthetic */ tba[] c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class tba implements jz6 {
-    public final float a;
-    public final Matrix b;
-    public Matrix c;
-
-    public tba(float f) {
-        this.a = f;
-        Matrix matrix = new Matrix();
-        this.b = matrix;
-        matrix.postScale(1.0f, 1.0f);
-        matrix.postRotate(f);
+    static {
+        tba tbaVar = new tba("LINE", 0);
+        a = tbaVar;
+        tba tbaVar2 = new tba("TAB", 1);
+        b = tbaVar2;
+        c = new tba[]{tbaVar, tbaVar2};
     }
 
-    @Override // jz6
-    public final Matrix a() {
-        Matrix matrix = this.c;
-        i4h.l(matrix, "configure must be called first");
-        return matrix;
+    public static tba valueOf(String str) {
+        return (tba) Enum.valueOf(tba.class, str);
     }
 
-    @Override // jz6
-    public final /* synthetic */ float[] b(long j) {
-        return kl4.a(this, j);
-    }
-
-    @Override // jz6
-    public final int c() {
-        return 9729;
-    }
-
-    @Override // g95
-    public final boolean d(int i, int i2) {
-        w5b e = e(i, i2);
-        Matrix matrix = this.c;
-        matrix.getClass();
-        return matrix.isIdentity() && i == e.a && i2 == e.b;
-    }
-
-    @Override // jz6
-    public final w5b e(int i, int i2) {
-        i4h.e("inputWidth must be positive", i > 0);
-        i4h.e("inputHeight must be positive", i2 > 0);
-        Matrix matrix = this.b;
-        this.c = new Matrix(matrix);
-        if (matrix.isIdentity()) {
-            return new w5b(i, i2);
-        }
-        float f = i;
-        float f2 = i2;
-        float f3 = f / f2;
-        this.c.preScale(f3, 1.0f);
-        this.c.postScale(1.0f / f3, 1.0f);
-        float[][] fArr = {new float[]{-1.0f, -1.0f, 0.0f, 1.0f}, new float[]{-1.0f, 1.0f, 0.0f, 1.0f}, new float[]{1.0f, -1.0f, 0.0f, 1.0f}, new float[]{1.0f, 1.0f, 0.0f, 1.0f}};
-        float f4 = Float.MIN_VALUE;
-        int i3 = 0;
-        float f5 = Float.MAX_VALUE;
-        float f6 = Float.MAX_VALUE;
-        float f7 = Float.MIN_VALUE;
-        while (true) {
-            Matrix matrix2 = this.c;
-            if (i3 >= 4) {
-                float f8 = (f4 - f5) / 2.0f;
-                float f9 = (f7 - f6) / 2.0f;
-                matrix2.postScale(1.0f / f8, 1.0f / f9);
-                return new w5b(Math.round(f * f8), Math.round(f2 * f9));
-            }
-            float[] fArr2 = fArr[i3];
-            matrix2.mapPoints(fArr2);
-            f5 = Math.min(f5, fArr2[0]);
-            f4 = Math.max(f4, fArr2[0]);
-            f6 = Math.min(f6, fArr2[1]);
-            f7 = Math.max(f7, fArr2[1]);
-            i3++;
-        }
-    }
-
-    @Override // g95
-    public final /* synthetic */ n95 f(Context context, boolean z) {
-        return kl4.c(this, context, z);
-    }
-
-    @Override // r14
-    public final long g(long j) {
-        return j;
+    public static tba[] values() {
+        return (tba[]) c.clone();
     }
 }

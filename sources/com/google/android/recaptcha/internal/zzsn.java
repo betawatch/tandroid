@@ -11,7 +11,7 @@ import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, BuilderType extends zzsh<MessageType, BuilderType>> extends zzpw<MessageType, BuilderType> {
     private static final Map zzb = new ConcurrentHashMap();
@@ -34,7 +34,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
         try {
             return method.invoke(obj, objArr);
         } catch (IllegalAccessException e) {
-            zwd.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            mvd.h("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
@@ -44,7 +44,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             if (cause instanceof Error) {
                 throw ((Error) cause);
             }
-            zwd.h("Unexpected exception thrown by generated accessor method.", cause);
+            mvd.h("Unexpected exception thrown by generated accessor method.", cause);
             return null;
         }
     }
@@ -93,7 +93,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             }
             throw new zzsx(e3);
         } catch (IndexOutOfBoundsException unused) {
-            yaf.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            j9f.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
             return null;
         }
     }
@@ -126,7 +126,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 zzsnVar = (zzsn) map.get(cls);
             } catch (ClassNotFoundException e) {
-                bv3.e("Class initialization cannot fail.", e);
+                av3.e("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -138,7 +138,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             map.put(cls, zzsnVar2);
             return zzsnVar2;
         }
-        dld.a();
+        ujd.a();
         return null;
     }
 
@@ -253,7 +253,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             if (zza >= 0) {
                 return zza;
             }
-            dld.b(ayb.i(zza, "serialized size must be non-negative, was "));
+            ujd.b(uwb.i(zza, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -265,7 +265,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             this.zzd = (this.zzd & TLObject.FLAG_31) | zza2;
             return zza2;
         }
-        dld.b(ayb.i(zza2, "serialized size must be non-negative, was "));
+        ujd.b(uwb.i(zza2, "serialized size must be non-negative, was "));
         return 0;
     }
 
@@ -304,7 +304,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             if (zzf >= 0) {
                 return zzf;
             }
-            dld.b(ayb.i(zzf, "serialized size must be non-negative, was "));
+            ujd.b(uwb.i(zzf, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -316,7 +316,7 @@ public abstract class zzsn<MessageType extends zzsn<MessageType, BuilderType>, B
             this.zzd = (this.zzd & TLObject.FLAG_31) | zzf2;
             return zzf2;
         }
-        dld.b(ayb.i(zzf2, "serialized size must be non-negative, was "));
+        ujd.b(uwb.i(zzf2, "serialized size must be non-negative, was "));
         return 0;
     }
 

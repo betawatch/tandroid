@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pb0 extends b43 {
+public final class pb0 extends a43 {
     public final long a;
     public final long b;
     public final String c;
@@ -19,8 +19,8 @@ public final class pb0 extends b43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof b43) {
-            pb0 pb0Var = (pb0) ((b43) obj);
+        if (obj instanceof a43) {
+            pb0 pb0Var = (pb0) ((a43) obj);
             if (this.a == pb0Var.a && this.b == pb0Var.b && this.c.equals(pb0Var.c)) {
                 String str = pb0Var.d;
                 String str2 = this.d;

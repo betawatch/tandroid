@@ -4,145 +4,173 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class h0b extends no9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final /* synthetic */ s1b r;
+public final class h0b extends kn9 {
+    public final Context r;
+    public final /* synthetic */ t0b s;
 
-    public h0b(s1b s1bVar, Context context) {
-        this.r = s1bVar;
-        this.c = context;
+    public h0b(t0b t0bVar, Context context) {
+        this.s = t0bVar;
+        this.r = context;
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        int i = pp9Var.f;
-        return i == 14 || i == 25;
+    @Override // xm9
+    public final String F(int i) {
+        return null;
     }
 
-    public final void E(long j) {
-        e eVar = this.r.k1;
-        if (this.e) {
-            return;
-        }
-        t5d t5dVar = new t5d();
-        TLRPC.InputUser s1 = eVar.getMessagesController().s1(F());
-        t5dVar.user_id = s1;
-        if (s1 instanceof TLRPC.TL_inputUserEmpty) {
-            return;
-        }
-        t5dVar.limit = 100;
-        t5dVar.max_id = j;
-        this.e = true;
-        f();
-        this.n = eVar.getConnectionsManager().sendRequest(t5dVar, new sja(this, (byte) 1));
-        eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+    @Override // xm9
+    public final void G(pn9 pn9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
-    public final long F() {
-        s1b s1bVar = this.r;
-        long j = s1bVar.c1;
-        return dm3.B(j) ? s1bVar.k1.getMessagesController().c1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
-    }
-
-    public final boolean G() {
-        TLRPC.User b2;
-        return (this.d.isEmpty() || (b2 = this.r.k1.getMessagesController().b2(Long.valueOf(F()))) == null || b2.bot || b2.self || zfe.z(b2)) ? false : true;
-    }
-
-    @Override // to9
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
+    @Override // kn9
+    public final int M(int i) {
+        i0b[] i0bVarArr = this.s.i1;
+        if ((i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) || i >= i0bVarArr[3].c.size()) {
             return 1;
         }
-        int size = arrayList.size();
-        if (arrayList.isEmpty()) {
-            return size;
-        }
-        if (G()) {
-            size++;
-        }
-        return !this.h ? size + 1 : size;
+        i0b i0bVar = i0bVarArr[3];
+        return ((ArrayList) i0bVar.d.get(i0bVar.c.get(i))).size() + (i == 0 ? 0 : 1);
     }
 
-    @Override // to9
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
+    @Override // kn9
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override // kn9
+    public final int P(int i, int i2) {
+        i0b[] i0bVarArr = this.s.i1;
+        if (i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) {
+            return 5;
         }
-        if (G()) {
-            if (i == 0) {
-                return 25;
+        if (i < i0bVarArr[3].c.size()) {
+            return (i == 0 || i2 != 0) ? 4 : 3;
+        }
+        return 6;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
+    
+        if (r5[1] != false) goto L13;
+     */
+    @Override // kn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int R() {
+        i0b[] i0bVarArr = this.s.i1;
+        int i = 1;
+        if (i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) {
+            return 1;
+        }
+        int size = i0bVarArr[3].c.size();
+        if (!i0bVarArr[3].c.isEmpty()) {
+            boolean[] zArr = i0bVarArr[3].i;
+            if (zArr[0]) {
             }
-            i--;
+            return size + i;
         }
-        return i < arrayList.size() ? 14 : 16;
+        i = 0;
+        return size + i;
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        int i2 = pp9Var.f;
-        View view = pp9Var.a;
-        if (i2 != 14) {
-            if (i2 == 25 && (view instanceof ow6)) {
-                ((ow6) view).b(R.drawable.msg_groups_create, 5, qo6.a0(null, null, 2131751668, zfe.k(this.r.k1.getMessagesController().b2(Long.valueOf(F())), true)), true);
+    @Override // kn9
+    public final View T(int i, View view) {
+        t0b t0bVar = this.s;
+        i0b[] i0bVarArr = t0bVar.i1;
+        if (view == null) {
+            view = new kh5(28, t0bVar.u1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < i0bVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((kh5) view).setText(oo6.e0(((hh7) ((ArrayList) i0bVarArr[3].d.get((String) i0bVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // kn9
+    public final boolean V(int i, int i2, qo9 qo9Var) {
+        i0b[] i0bVarArr = this.s.i1;
+        if (i0bVarArr[3].c.size() != 0 || i0bVarArr[3].g) {
+            return i == 0 || i2 != 0;
+        }
+        return false;
+    }
+
+    @Override // kn9
+    public final void W(int i, int i2, qo9 qo9Var) {
+        t0b t0bVar = this.s;
+        i0b[] i0bVarArr = t0bVar.i1;
+        int i3 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i3 == 6 || i3 == 5) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) i0bVarArr[3].d.get((String) i0bVarArr[3].c.get(i));
+        int i4 = qo9Var.f;
+        if (i4 == 3) {
+            hh7 hh7Var = (hh7) arrayList.get(0);
+            if (view instanceof kh5) {
+                ((kh5) view).setText(oo6.e0(hh7Var.k.date, false));
                 return;
             }
             return;
         }
-        if (view instanceof pc9) {
-            pc9 pc9Var = (pc9) view;
-            if (G()) {
-                i--;
+        if (i4 == 4) {
+            if (i != 0) {
+                i2--;
             }
-            ArrayList arrayList = this.d;
-            pc9Var.t((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-            pc9Var.P = (i == arrayList.size() - 1 && this.h) ? false : true;
+            if (!(view instanceof uwa) || i2 < 0 || i2 >= arrayList.size()) {
+                return;
+            }
+            uwa uwaVar = (uwa) view;
+            hh7 hh7Var2 = (hh7) arrayList.get(i2);
+            uwaVar.H = i2 != arrayList.size() - 1 || (i == i0bVarArr[3].c.size() - 1 && i0bVarArr[3].g);
+            uwaVar.e();
+            uwaVar.f0 = hh7Var2;
+            uwaVar.requestLayout();
+            if (t0bVar.r1) {
+                uwaVar.f(t0bVar.S0[(hh7.E0(hh7Var2.k) > t0bVar.c1 ? 1 : (hh7.E0(hh7Var2.k) == t0bVar.c1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(hh7Var2.i1()) >= 0, !t0bVar.U0);
+            } else {
+                uwaVar.f(false, !t0bVar.U0);
+            }
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        pc9 pc9Var;
-        s1b s1bVar = this.r;
-        krd krdVar = s1bVar.u1;
-        Context context = this.c;
-        if (i == 14) {
-            pc9 pc9Var2 = new pc9(context, krdVar);
-            pc9Var2.I0 = true;
-            pc9Var = pc9Var2;
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        kh5 kh5Var;
+        t0b t0bVar = this.s;
+        bqd bqdVar = t0bVar.u1;
+        Context context = this.r;
+        if (i == 3) {
+            kh5Var = new kh5(28, bqdVar, context);
+        } else if (i == 4) {
+            uwa uwaVar = new uwa(0, bqdVar, context);
+            uwaVar.setDelegate(t0bVar.J1);
+            kh5Var = uwaVar;
         } else {
-            if (i == 15) {
-                wj G = s1b.G(6, s1bVar.c1, krdVar, context);
-                G.setLayoutParams(new bp9(-1, -1));
-                return new yn9(G);
+            if (i == 5) {
+                wj G = t0b.G(3, t0bVar.c1, bqdVar, context);
+                G.setLayoutParams(new co9(-1, -1));
+                return new zm9(G);
             }
-            if (i != 25) {
-                it4 it4Var = new it4(context, krdVar);
-                it4Var.setIsSingleCell(true);
-                it4Var.x = false;
-                it4Var.setViewType(1);
-                pc9Var = it4Var;
-            } else {
-                ow6 ow6Var = new ow6(context, krdVar);
-                ow6Var.a(ord.p6, ord.o6);
-                ow6Var.setTextLeft(an.C);
-                pc9Var = ow6Var;
-            }
+            ht4 ht4Var = new ht4(context, bqdVar);
+            ht4Var.setIsSingleCell(true);
+            ht4Var.x = false;
+            ht4Var.setViewType(5);
+            kh5Var = ht4Var;
         }
-        return qz6.h(pc9Var, pc9Var, -1, -2);
+        return cz6.h(kh5Var, kh5Var, -1, -2);
     }
 }

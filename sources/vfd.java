@@ -6,35 +6,54 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class vfd extends TLMethod {
-    public long connection_id;
-    public int duration;
-    private int flags;
-    public o4c peer;
-    public TLRPC.PhoneCallDiscardReason reason;
-    public boolean video;
+    public TLRPC.InputFile file;
+    public int flags;
+    public boolean save;
+    public boolean suggest;
+    public TLRPC.InputUser user_id;
+    public TLRPC.InputFile video;
+    public TLRPC.VideoSize video_emoji_markup;
+    public double video_start_ts;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        return doc.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.discardCall";
+        return "photos.uploadContactProfilePhoto";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1295269440);
-        int flag = TLObject.setFlag(this.flags, 1, this.video);
+        outputSerializedData.writeInt32(-515093903);
+        int flag = TLObject.setFlag(this.flags, 8, this.suggest);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.duration);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.connection_id);
+        int flag2 = TLObject.setFlag(flag, 16, this.save);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.file != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.video != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.video_emoji_markup != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        this.user_id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.file.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.video.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeDouble(this.video_start_ts);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.video_emoji_markup.serializeToStream(outputSerializedData);
+        }
     }
 }

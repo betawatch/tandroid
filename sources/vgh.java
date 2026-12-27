@@ -1,70 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vgh extends c4 {
-    public static final Parcelable.Creator<vgh> CREATOR = new vbh((byte) 14);
-    public final String a;
-    public final String b;
-    public final txg c;
-    public final String d;
-    public final String e;
-    public final Float f;
-    public final poh h;
+public final class vgh extends zoh {
+    private static final vgh zzb;
+    private int zzd;
+    private boolean zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private oih zzi;
+    private int zzj;
+    private boolean zzk;
 
-    public vgh(String str, String str2, txg txgVar, String str3, String str4, Float f, poh pohVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = txgVar;
-        this.d = str3;
-        this.e = str4;
-        this.f = f;
-        this.h = pohVar;
+    static {
+        vgh vghVar = new vgh();
+        zzb = vghVar;
+        zoh.e(vgh.class, vghVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (obj != null && vgh.class == obj.getClass()) {
-            vgh vghVar = (vgh) obj;
-            if (eih.a(this.a, vghVar.a) && eih.a(this.b, vghVar.b) && eih.a(this.c, vghVar.c) && eih.a(this.d, vghVar.d) && eih.a(this.e, vghVar.e) && eih.a(this.f, vghVar.f) && eih.a(this.h, vghVar.h)) {
-                return true;
-            }
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", vt7.n, "zzg", nch.s, "zzh", gph.n, "zzi", "zzj", m9h.s, "zzk"});
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.h);
-        String valueOf2 = String.valueOf(this.c);
-        StringBuilder m = ayb.m("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
-        m.append(this.e);
-        m.append("', starRating=");
-        m.append(this.f);
-        m.append(", wearDetails=");
-        qz6.w(m, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return w50.k(m, valueOf2, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.l(parcel, 2, this.b);
-        g6h.k(parcel, 3, this.c, i);
-        g6h.l(parcel, 4, this.d);
-        g6h.l(parcel, 5, this.e);
-        g6h.e(parcel, 6, this.f);
-        g6h.k(parcel, 7, this.h, i);
-        g6h.s(parcel, r);
+        if (i2 == 3) {
+            return new vgh();
+        }
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,30 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class f2h {
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
-    
-        if (r0.b <= 4294967295L) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(kt7 kt7Var) {
-        if (!(kt7Var instanceof qv7) && !(kt7Var instanceof ov7)) {
-            if (kt7Var instanceof rv7) {
-                rv7 rv7Var = (rv7) kt7Var;
-                if (rv7Var.a <= 4294967295L) {
-                }
-            }
-            if (!(kt7Var instanceof rz6)) {
-                return false;
-            }
-            int i = ((rz6) kt7Var).d;
-            if (i != 1 && i != 23) {
-                return false;
-            }
-        }
-        return true;
+public final class f2h extends c4 {
+    public static final Parcelable.Creator<f2h> CREATOR = new wrg((byte) 20);
+    public final byte[] a;
+
+    public f2h(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.c(parcel, 2, this.a);
+        s4h.s(parcel, r);
     }
 }

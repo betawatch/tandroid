@@ -1,47 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ss1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ts1 b;
+public final class ss1 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ int c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ vl9 e;
+    public final /* synthetic */ wk9 e;
     public final /* synthetic */ float f;
     public final /* synthetic */ float h;
-    public final /* synthetic */ jm9 n;
+    public final /* synthetic */ kl9 n;
+    public final /* synthetic */ hh7 r;
+    public final /* synthetic */ qx1 s;
 
-    public /* synthetic */ ss1(ts1 ts1Var, int i, boolean z, vl9 vl9Var, float f, float f2, jm9 jm9Var, byte b) {
-        this.a = b;
-        this.b = ts1Var;
+    public ss1(qx1 qx1Var, boolean z, boolean z2, int i, boolean z3, wk9 wk9Var, float f, float f2, kl9 kl9Var, hh7 hh7Var) {
+        this.s = qx1Var;
+        this.a = z;
+        this.b = z2;
         this.c = i;
-        this.d = z;
-        this.e = vl9Var;
+        this.d = z3;
+        this.e = wk9Var;
         this.f = f;
         this.h = f2;
-        this.n = jm9Var;
+        this.n = kl9Var;
+        this.r = hh7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                an.i3(new ss1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                rx1 rx1Var = this.b.s;
-                ai0 U6 = rx1Var.U6(this.c, true);
-                if (this.d) {
-                    i = ((e) rx1Var).currentAccount;
-                    fm9.d(rx1Var, this.e, U6, null, this.f, this.h, this.n, i, 1);
-                    fm9.f();
-                    break;
-                }
-                break;
+        if (this.a) {
+            return;
+        }
+        qx1 qx1Var = this.s;
+        if (qx1Var.sd != null) {
+            qx1Var.sd = null;
+            if (this.b) {
+                qx1Var.G6(new rs1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+            } else {
+                qx1Var.G6(new wk1(this, this.r, (byte) 21));
+            }
+            qx1Var.T5(true);
         }
     }
 }

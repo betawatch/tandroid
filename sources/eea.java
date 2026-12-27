@@ -1,61 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eea extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final /* synthetic */ mea d;
+public final class eea extends xr3 {
+    public final /* synthetic */ yp3 M0;
+    public final /* synthetic */ Activity N0;
+    public final /* synthetic */ fp3 O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eea(mea meaVar, Context context) {
-        super(context);
-        this.d = meaVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+    public eea(fp3 fp3Var, Activity activity, yp3 yp3Var, int i, int i2, kh3 kh3Var, boolean z, yp3 yp3Var2, Activity activity2) {
+        super(activity, yp3Var, i, i2, kh3Var, z);
+        this.O0 = fp3Var;
+        this.M0 = yp3Var2;
+        this.N0 = activity2;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int q1 = ord.q1(0.15f, ord.u0(ord.i6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(q1);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, width, height);
-        Path path = this.a;
-        Paint paint2 = km9.T;
-        km9.h(rectF, an.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            mea meaVar = this.d;
-            if (i5 >= meaVar.getChildCount()) {
-                setPivotX((width + i6) / 2.0f);
-                return;
-            } else {
-                width = Math.min(width, meaVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, meaVar.getChildAt(i5).getRight());
-                i5++;
-            }
+    @Override // un9
+    public final void f() {
+        uca ucaVar;
+        int i = this.F0;
+        super.f();
+        fp3 fp3Var = this.O0;
+        if (!fp3Var.O0 && (ucaVar = fp3Var.e0) != null) {
+            ucaVar.B0(0);
+            fp3Var.O0 = true;
         }
+        if (b() != 0 || i == 0 || this.H0 > 0) {
+            return;
+        }
+        fp3Var.f0.e(false, false);
     }
 }

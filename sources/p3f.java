@@ -1,60 +1,111 @@
 // default package
 
-import java.math.RoundingMode;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class p3f implements aha {
-    public final kq2 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class p3f extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public p3f(kq2 kq2Var, int i, long j, long j2) {
-        this.a = kq2Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / kq2Var.c;
-        this.d = j3;
-        this.e = i(j3);
-    }
-
-    @Override // aha
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // aha
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // aha
-    public final zga e(long j) {
-        kq2 kq2Var = this.a;
-        long j2 = this.d - 1;
-        long k = ghe.k((kq2Var.b * j) / (this.b * 1000000), 0L, j2);
-        int i = kq2Var.c;
-        long j3 = this.c;
-        long i2 = i(k);
-        cha chaVar = new cha(i2, (i * k) + j3);
-        if (i2 >= j || k == j2) {
-            return new zga(chaVar, chaVar);
+    public static p3f a(cy0 cy0Var) {
+        p3f p3fVar = new p3f();
+        String L0 = an.L0(cy0Var.getUrl(), true);
+        p3fVar.b = L0;
+        if (TextUtils.isEmpty(L0)) {
+            return null;
         }
-        long j4 = k + 1;
-        return new zga(chaVar, new cha(i(j4), (i * j4) + j3));
+        if (cy0Var.N) {
+            p3fVar.c = cy0Var.O;
+        }
+        p3fVar.d = cy0Var.r;
+        if (cy0Var.s) {
+            p3fVar.e = cy0Var.x;
+        }
+        if (cy0Var.w) {
+            p3fVar.f = cy0Var.y;
+        }
+        if (cy0Var.Q) {
+            p3fVar.i = cy0Var.S;
+        }
+        return p3fVar;
     }
 
-    @Override // aha
-    public final long h() {
-        return this.e;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
+        } else {
+            this.j = inputSerializedData.readByteArray(z);
+            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+        }
     }
 
-    public final long i(long j) {
-        long j2 = j * this.b;
-        long j3 = this.a.b;
-        String str = ghe.a;
-        return ghe.g0(j2, 1000000L, j3, RoundingMode.DOWN);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        if (str == null) {
+            str = "";
+        }
+        outputSerializedData.writeString(str);
+        String str2 = this.c;
+        if (str2 == null) {
+            str2 = "";
+        }
+        outputSerializedData.writeString(str2);
+        String str3 = this.d;
+        outputSerializedData.writeString(str3 != null ? str3 : "");
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 }

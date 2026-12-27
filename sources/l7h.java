@@ -1,35 +1,19 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class l7h {
-    public static HashMap a(yf1 yf1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", o7h.e((String) yf1Var.a));
-        hashMap2.put("cvc", o7h.e((String) yf1Var.b));
-        hashMap2.put("exp_month", (Integer) yf1Var.m);
-        hashMap2.put("exp_year", (Integer) yf1Var.n);
-        hashMap2.put("name", o7h.e((String) yf1Var.c));
-        hashMap2.put("currency", o7h.e((String) yf1Var.l));
-        hashMap2.put("address_line1", o7h.e((String) yf1Var.d));
-        hashMap2.put("address_line2", o7h.e((String) yf1Var.e));
-        hashMap2.put("address_city", o7h.e((String) yf1Var.f));
-        hashMap2.put("address_zip", o7h.e((String) yf1Var.h));
-        hashMap2.put("address_state", o7h.e((String) yf1Var.g));
-        hashMap2.put("address_country", o7h.e((String) yf1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
+public final class l7h implements f68 {
+    public static final l7h a = new l7h();
+
+    static {
+        uwb.w(vsf.h(psf.class, new kqf(1)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        throw null;
     }
 }

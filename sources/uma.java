@@ -1,177 +1,419 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uma implements jhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fna b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uma implements Runnable {
+    public final /* synthetic */ TL_stories.StoryItem H;
+    public final /* synthetic */ hma I;
+    public final /* synthetic */ long J;
+    public final /* synthetic */ boolean K;
+    public final /* synthetic */ long L;
+    public final /* synthetic */ ana M;
+    public final /* synthetic */ gy8 a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ k5 d;
+    public final /* synthetic */ CharSequence e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ArrayList h;
+    public final /* synthetic */ hh7 n;
+    public final /* synthetic */ hh7 r;
+    public final /* synthetic */ hh7 s;
+    public final /* synthetic */ boolean w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ int y;
 
-    public /* synthetic */ uma(fna fnaVar, byte b) {
-        this.a = b;
-        this.b = fnaVar;
+    public /* synthetic */ uma(gy8 gy8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, hh7 hh7Var, hh7 hh7Var2, hh7 hh7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, hma hmaVar, long j2, boolean z3, long j3, ana anaVar) {
+        this.a = gy8Var;
+        this.b = arrayList;
+        this.c = j;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = hh7Var;
+        this.r = hh7Var2;
+        this.s = hh7Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.H = storyItem;
+        this.I = hmaVar;
+        this.J = j2;
+        this.K = z3;
+        this.L = j3;
+        this.M = anaVar;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:75:0x0162, code lost:
+    
+        if (r15 == (r11 - 1)) goto L78;
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x01ee  */
-    /* JADX WARN: Type inference failed for: r16v1 */
-    /* JADX WARN: Type inference failed for: r16v2 */
-    /* JADX WARN: Type inference failed for: r16v6 */
-    @Override // jhe
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00e9  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0140  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0172  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0181  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x016c  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x012a  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0105  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x00c7  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
+        long j;
         boolean z;
         int i;
-        String a0;
         int i2;
+        String str;
+        TLRPC.TL_document tL_document;
+        TLRPC.TL_document tL_document2;
         int i3;
-        String a02;
-        CharSequence I2;
-        byte b = this.a;
-        fna fnaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                p75 p75Var = fnaVar.Y1;
-                FrameLayout frameLayout = fnaVar.j2;
-                boolean z2 = fnaVar.U1;
-                boolean z3 = fnaVar.V1;
-                TL_stars.StarGift starGift = fnaVar.W1;
-                String str = fnaVar.Z1;
-                boolean z4 = fnaVar.R1;
-                int i4 = fnaVar.S1;
-                kq7 w1 = kq7.w1(i4);
-                long j = fnaVar.T1;
-                long Q1 = w1.Q1(j);
-                arrayList.add(lce.j(-1, fnaVar.b2));
-                if (Q1 <= 0) {
-                    z = 0;
-                    arrayList.add(lce.j(-2, fnaVar.n2));
-                    arrayList.add(lce.F(an.M(12.0f)));
-                } else {
-                    z = 0;
-                }
-                if (starGift != null) {
-                    if (!starGift.can_upgrade || z4) {
-                        arrayList.add(lce.D(-5, null));
-                    } else {
-                        arrayList.add(lce.D(-3, null));
-                        int i5 = z4 ? 2131749720 : 2131749744;
-                        Object[] objArr = new Object[1];
-                        objArr[z] = Integer.valueOf((int) starGift.upgrade_stars);
-                        lce i6 = lce.i(2, wib.j1(z, qo6.a0(null, null, i5, objArr), 0.78f, null));
-                        i6.N(fnaVar.l2);
-                        arrayList.add(i6);
-                        if (z3) {
-                            I2 = qo6.a0(null, null, j < 0 ? 2131749971 : 2131749970, str);
-                        } else if (z2) {
-                            I2 = qo6.a0(null, null, j < 0 ? 2131749739 : 2131749723, str);
-                        } else {
-                            if (z4) {
-                                a02 = qo6.M0(2131749719, null);
-                                i3 = 0;
-                            } else {
-                                i3 = 0;
-                                a02 = qo6.a0(null, null, j >= 0 ? 2131749722 : 2131749738, str);
+        TLRPC.TL_document tL_document3;
+        TLRPC.TL_document tL_document4;
+        int i4;
+        final hh7 hh7Var;
+        final long j2;
+        String str2;
+        final ArrayList arrayList;
+        int i5;
+        Bitmap bitmap;
+        gy8 gy8Var = this.a;
+        int i6 = 1;
+        if (gy8Var != null) {
+            j = gy8Var.c;
+            z = true;
+        } else {
+            j = 0;
+            z = false;
+        }
+        ArrayList arrayList2 = this.b;
+        int size = arrayList2.size();
+        long j3 = j != 0 ? j : 0L;
+        int i7 = 0;
+        int i8 = 0;
+        while (i7 < size) {
+            hh7 hh7Var2 = (hh7) arrayList2.get(i7);
+            String str3 = hh7Var2.k.attachPath;
+            File file = new File(str3);
+            long j4 = this.c;
+            boolean B = cm3.B(j4);
+            if (!B && size > i6 && i8 % 10 == 0 && gy8Var == null) {
+                j3 = Utilities.b.nextLong();
+                i8 = 0;
+            }
+            long j5 = j3;
+            if (str3 == null || str3.length() <= 0) {
+                i = i6;
+                i2 = i7;
+            } else {
+                StringBuilder l = w50.l(str3, MediaStreamTrack.AUDIO_TRACK_KIND);
+                i = i6;
+                i2 = i7;
+                l.append(file.length());
+                str3 = l.toString();
+            }
+            final k5 k5Var = this.d;
+            if (!B && !TextUtils.isEmpty(str3) && !z) {
+                Object[] h0 = ms7.b0(k5Var.a).h0(!B ? i : 4, str3);
+                if (h0 != null) {
+                    Object obj = h0[0];
+                    if (obj instanceof TLRPC.TL_document) {
+                        tL_document = (TLRPC.TL_document) obj;
+                        str = (String) h0[i];
+                        xoa.v(k5Var, B, tL_document, str3, null, 0L, false);
+                        if (tL_document == null) {
+                            tL_document = (TLRPC.TL_document) hh7Var2.k.media.document;
+                        }
+                        tL_document2 = tL_document;
+                        if (tL_document2 != null && tL_document2.thumbs.isEmpty()) {
+                            w20 a = w20.a(file);
+                            bitmap = a == null ? a.o : null;
+                            if (bitmap != null) {
+                                i3 = i;
+                                TLRPC.PhotoSize V = lz5.V(bitmap, 132.0f, 132.0f, 55, B);
+                                if (V != null) {
+                                    tL_document2.thumbs.add(V);
+                                    tL_document2.flags |= 1;
+                                }
+                                bitmap.recycle();
+                                if (B) {
+                                    tL_document3 = tL_document2;
+                                    if (wp7.w1(k5Var.a).c1(Integer.valueOf((int) (j4 & 4294967295L))) == null) {
+                                        return;
+                                    }
+                                } else {
+                                    tL_document3 = tL_document2;
+                                }
+                                int i9 = i3;
+                                CharSequence[] charSequenceArr = new CharSequence[i9];
+                                charSequenceArr[0] = this.e;
+                                if (i2 == 0) {
+                                    ArrayList Z = c57.e0(k5Var.a).Z(charSequenceArr, i9, i9);
+                                    str2 = charSequenceArr[0].toString();
+                                    tL_document4 = tL_document3;
+                                    hh7Var = hh7Var2;
+                                    arrayList = Z;
+                                    i4 = size;
+                                    j2 = j4;
+                                } else {
+                                    tL_document4 = tL_document3;
+                                    i4 = size;
+                                    hh7Var = hh7Var2;
+                                    j2 = j4;
+                                    str2 = null;
+                                    arrayList = null;
+                                }
+                                int i10 = i8;
+                                final HashMap hashMap = new HashMap();
+                                if (str3 != null) {
+                                    hashMap.put("originalPath", str3);
+                                }
+                                if (str != null) {
+                                    hashMap.put("parentObject", str);
+                                }
+                                int i11 = i10 + 1;
+                                hashMap.put("groupId", String.valueOf(j5));
+                                if (this.f) {
+                                    i5 = i2;
+                                } else {
+                                    if (gy8Var == null && i11 == 10) {
+                                        i5 = i2;
+                                    } else {
+                                        i5 = i2;
+                                    }
+                                    hashMap.put("final", "1");
+                                }
+                                ArrayList arrayList3 = this.h;
+                                final int intValue = arrayList3 != null ? ((Integer) arrayList3.get(i5)).intValue() : 0;
+                                final gy8 gy8Var2 = gy8Var;
+                                ArrayList arrayList4 = arrayList2;
+                                final String str4 = str;
+                                final hh7 hh7Var3 = this.n;
+                                final hh7 hh7Var4 = this.r;
+                                int i12 = i4;
+                                final hh7 hh7Var5 = this.s;
+                                final boolean z2 = this.w;
+                                int i13 = i5;
+                                final int i14 = this.x;
+                                final int i15 = this.y;
+                                final TL_stories.StoryItem storyItem = this.H;
+                                final hma hmaVar = this.I;
+                                final long j6 = this.J;
+                                final boolean z3 = this.K;
+                                final long j7 = this.L;
+                                final String str5 = str2;
+                                final TLRPC.TL_document tL_document5 = tL_document4;
+                                an.h3(new Runnable() { // from class: gna
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        hh7 hh7Var6 = hh7.this;
+                                        k5 k5Var2 = k5Var;
+                                        TLRPC.TL_document tL_document6 = tL_document5;
+                                        hh7 hh7Var7 = hh7Var;
+                                        HashMap hashMap2 = hashMap;
+                                        String str6 = str4;
+                                        if (hh7Var6 != null) {
+                                            xoa.B(k5Var2.a).s(hh7Var6, null, null, null, tL_document6, hh7Var7.k.attachPath, null, hashMap2, false, false, str6);
+                                            return;
+                                        }
+                                        voa e = voa.e(tL_document6, null, hh7Var7.k.attachPath, j2, hh7Var4, hh7Var5, str5, arrayList, hashMap2, z2, i14, i15, 0, str6, false);
+                                        e.H = storyItem;
+                                        e.K = hmaVar;
+                                        e.Q = j6;
+                                        e.L = z3;
+                                        e.S = j7;
+                                        e.j = gy8Var2;
+                                        e.k = intValue;
+                                        xoa.B(k5Var2.a).q0(e);
+                                    }
+                                });
+                                i7 = i13 + 1;
+                                gy8Var = gy8Var2;
+                                j3 = j5;
+                                size = i12;
+                                i8 = i11;
+                                arrayList2 = arrayList4;
+                                i6 = 1;
                             }
-                            I2 = an.I2(an.S2(a02, -1, i3, new wma(fnaVar, (byte) 2), null), true);
                         }
-                        lce D = lce.D(-5, I2);
-                        D.g = (z2 || z3) ? false : true;
-                        arrayList.add(D);
-                    }
-                    lce i7 = lce.i(1, qo6.M0(z4 ? 2131750063 : 2131750068, null));
-                    i7.N(fnaVar.k2);
-                    arrayList.add(i7);
-                    if (z4) {
-                        i2 = 2131750062;
-                    } else if (j < 0) {
-                        i2 = 2131750067;
-                    } else {
-                        i = 0;
-                        a0 = qo6.a0(null, null, 2131750064, str);
-                        arrayList.add(lce.D(-6, a0));
-                        if (frameLayout != null) {
-                            int i8 = starGift.gifts_per_round;
-                            Object[] objArr2 = new Object[1];
-                            objArr2[i] = Integer.valueOf(i8);
-                            SpannableStringBuilder I22 = an.I2(an.S2(qo6.G(i8, "Gift2AuctionInfoLearnMore2", objArr2), -1, i, new wma(fnaVar, (byte) 3), null), true);
-                            arrayList.add(lce.j(-43, frameLayout));
-                            arrayList.add(lce.D(-44, I22));
+                        i3 = i;
+                        if (B) {
                         }
-                    }
-                    a0 = qo6.M0(i2, null);
-                    i = 0;
-                    arrayList.add(lce.D(-6, a0));
-                    if (frameLayout != null) {
-                    }
-                } else {
-                    if (Q1 <= 0) {
-                        arrayList.add(lce.D(-3, qo6.a0(null, null, 2131749996, str)));
-                    }
-                    if (p75Var != null && (p75Var.c != null || p75Var.d != null)) {
-                        lce i9 = lce.i(3, wib.j1(false, qo6.a0(null, null, 2131749995, Integer.valueOf((int) p75Var.g())), 0.78f, null));
-                        i9.N(fnaVar.m2);
-                        arrayList.add(i9);
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qo6.E(sgb.v(i4, false).m().amount, ','));
-                        spannableStringBuilder.setSpan(new ice(an.o()), 0, spannableStringBuilder.length(), 33);
-                        arrayList.add(lce.D(-7, TextUtils.concat(wib.j1(false, qo6.V(null, null, 2131749994, spannableStringBuilder), 0.66f, null), " ", an.J2(an.S2(qo6.M0(2131749993, null), -1, 0, new wma(fnaVar, (byte) 4), null), true, an.M(2.6666667f), an.M(1.0f)))));
-                    }
-                }
-                if (fnaVar.I1) {
-                    Collections.reverse(arrayList);
-                    break;
-                }
-                break;
-            default:
-                String str2 = (String) obj2;
-                TL_stars.StarGift starGift2 = fnaVar.W1;
-                ana anaVar = fnaVar.n2;
-                if (!((Boolean) obj).booleanValue()) {
-                    if (!"STARGIFT_USAGE_LIMITED".equalsIgnoreCase(str2)) {
-                        if ("STARGIFT_USER_USAGE_LIMITED".equalsIgnoreCase(str2)) {
-                            an.x1(anaVar);
-                            fnaVar.dismiss();
-                            x51 V0 = fnaVar.V0();
-                            if (V0 != null && starGift2 != null && starGift2.limited_per_user) {
-                                V0.R(starGift2.getDocument(), an.X2(qo6.H(',', "Gift2PerUserLimit", starGift2.per_user_total))).j();
-                                break;
+                        int i92 = i3;
+                        CharSequence[] charSequenceArr2 = new CharSequence[i92];
+                        charSequenceArr2[0] = this.e;
+                        if (i2 == 0) {
+                        }
+                        int i102 = i8;
+                        final HashMap hashMap2 = new HashMap();
+                        if (str3 != null) {
+                        }
+                        if (str != null) {
+                        }
+                        int i112 = i102 + 1;
+                        hashMap2.put("groupId", String.valueOf(j5));
+                        if (this.f) {
+                        }
+                        ArrayList arrayList32 = this.h;
+                        if (arrayList32 != null) {
+                        }
+                        final gy8 gy8Var22 = gy8Var;
+                        ArrayList arrayList42 = arrayList2;
+                        final String str42 = str;
+                        final hh7 hh7Var32 = this.n;
+                        final hh7 hh7Var42 = this.r;
+                        int i122 = i4;
+                        final hh7 hh7Var52 = this.s;
+                        final boolean z22 = this.w;
+                        int i132 = i5;
+                        final int i142 = this.x;
+                        final int i152 = this.y;
+                        final TL_stories.StoryItem storyItem2 = this.H;
+                        final hma hmaVar2 = this.I;
+                        final long j62 = this.J;
+                        final boolean z32 = this.K;
+                        final long j72 = this.L;
+                        final String str52 = str2;
+                        final TLRPC.TL_document tL_document52 = tL_document4;
+                        an.h3(new Runnable() { // from class: gna
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                hh7 hh7Var6 = hh7.this;
+                                k5 k5Var2 = k5Var;
+                                TLRPC.TL_document tL_document6 = tL_document52;
+                                hh7 hh7Var7 = hh7Var;
+                                HashMap hashMap22 = hashMap2;
+                                String str6 = str42;
+                                if (hh7Var6 != null) {
+                                    xoa.B(k5Var2.a).s(hh7Var6, null, null, null, tL_document6, hh7Var7.k.attachPath, null, hashMap22, false, false, str6);
+                                    return;
+                                }
+                                voa e = voa.e(tL_document6, null, hh7Var7.k.attachPath, j2, hh7Var42, hh7Var52, str52, arrayList, hashMap22, z22, i142, i152, 0, str6, false);
+                                e.H = storyItem2;
+                                e.K = hmaVar2;
+                                e.Q = j62;
+                                e.L = z32;
+                                e.S = j72;
+                                e.j = gy8Var22;
+                                e.k = intValue;
+                                xoa.B(k5Var2.a).q0(e);
                             }
-                        }
-                    } else {
-                        an.x1(anaVar);
-                        fnaVar.dismiss();
-                        sgb v = sgb.v(fnaVar.S1, false);
-                        int i10 = v.a;
-                        if (starGift2 != null && v.D) {
-                            starGift2.availability_remains = 0;
-                            ArrayList arrayList2 = v.H;
-                            int i11 = v.F;
-                            long j2 = v.G;
-                            at7 b0 = at7.b0(i10);
-                            b0.a.b(new pr7(b0, arrayList2, i11, j2));
-                            e38.f(i10).k(e38.O3, starGift2);
-                            break;
-                        }
+                        });
+                        i7 = i132 + 1;
+                        gy8Var = gy8Var22;
+                        j3 = j5;
+                        size = i122;
+                        i8 = i112;
+                        arrayList2 = arrayList42;
+                        i6 = 1;
                     }
-                } else {
-                    Runnable runnable = fnaVar.a2;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    an.x1(anaVar);
-                    fnaVar.dismiss();
                 }
-                fnaVar.i2.setLoading(false);
-                break;
+            }
+            str = null;
+            tL_document = null;
+            if (tL_document == null) {
+            }
+            tL_document2 = tL_document;
+            if (tL_document2 != null) {
+                w20 a2 = w20.a(file);
+                if (a2 == null) {
+                }
+                if (bitmap != null) {
+                }
+            }
+            i3 = i;
+            if (B) {
+            }
+            int i922 = i3;
+            CharSequence[] charSequenceArr22 = new CharSequence[i922];
+            charSequenceArr22[0] = this.e;
+            if (i2 == 0) {
+            }
+            int i1022 = i8;
+            final HashMap hashMap22 = new HashMap();
+            if (str3 != null) {
+            }
+            if (str != null) {
+            }
+            int i1122 = i1022 + 1;
+            hashMap22.put("groupId", String.valueOf(j5));
+            if (this.f) {
+            }
+            ArrayList arrayList322 = this.h;
+            if (arrayList322 != null) {
+            }
+            final gy8 gy8Var222 = gy8Var;
+            ArrayList arrayList422 = arrayList2;
+            final String str422 = str;
+            final hh7 hh7Var322 = this.n;
+            final hh7 hh7Var422 = this.r;
+            int i1222 = i4;
+            final hh7 hh7Var522 = this.s;
+            final boolean z222 = this.w;
+            int i1322 = i5;
+            final int i1422 = this.x;
+            final int i1522 = this.y;
+            final TL_stories.StoryItem storyItem22 = this.H;
+            final hma hmaVar22 = this.I;
+            final long j622 = this.J;
+            final boolean z322 = this.K;
+            final long j722 = this.L;
+            final String str522 = str2;
+            final TLRPC.TL_document tL_document522 = tL_document4;
+            an.h3(new Runnable() { // from class: gna
+                @Override // java.lang.Runnable
+                public final void run() {
+                    hh7 hh7Var6 = hh7.this;
+                    k5 k5Var2 = k5Var;
+                    TLRPC.TL_document tL_document6 = tL_document522;
+                    hh7 hh7Var7 = hh7Var;
+                    HashMap hashMap222 = hashMap22;
+                    String str6 = str422;
+                    if (hh7Var6 != null) {
+                        xoa.B(k5Var2.a).s(hh7Var6, null, null, null, tL_document6, hh7Var7.k.attachPath, null, hashMap222, false, false, str6);
+                        return;
+                    }
+                    voa e = voa.e(tL_document6, null, hh7Var7.k.attachPath, j2, hh7Var422, hh7Var522, str522, arrayList, hashMap222, z222, i1422, i1522, 0, str6, false);
+                    e.H = storyItem22;
+                    e.K = hmaVar22;
+                    e.Q = j622;
+                    e.L = z322;
+                    e.S = j722;
+                    e.j = gy8Var222;
+                    e.k = intValue;
+                    xoa.B(k5Var2.a).q0(e);
+                }
+            });
+            i7 = i1322 + 1;
+            gy8Var = gy8Var222;
+            j3 = j5;
+            size = i1222;
+            i8 = i1122;
+            arrayList2 = arrayList422;
+            i6 = 1;
+        }
+        ana anaVar = this.M;
+        if (anaVar != null) {
+            an.h3(anaVar);
         }
     }
 }

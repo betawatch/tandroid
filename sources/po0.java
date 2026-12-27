@@ -10,7 +10,7 @@ import android.view.View;
 import java.util.ArrayList;
 import javax.microedition.khronos.egl.EGLContext;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class po0 {
     public boolean a;
@@ -22,7 +22,7 @@ public final class po0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public zub j;
+    public aub j;
     public Object k;
     public Object l;
     public uo0 m;
@@ -110,8 +110,8 @@ public final class po0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(zub zubVar, Object obj) {
-        this.j = zubVar;
+    public final void g(aub aubVar, Object obj) {
+        this.j = aubVar;
         this.k = obj;
         this.i = -14737633;
         if (obj == null || Build.VERSION.SDK_INT < 31) {

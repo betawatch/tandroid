@@ -1,50 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tsg extends mug {
-    public final int e;
-    public final int f;
+public abstract class tsg {
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
 
-    public tsg(byte[] bArr, int i, int i2) {
-        super(bArr);
-        mug.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
-    }
-
-    @Override // mug
-    public final byte c(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
         }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(22);
-            sb.append("Index < 0: ");
-            sb.append(i);
-            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            lk4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
         }
-        StringBuilder sb2 = new StringBuilder(40);
-        sb2.append("Index > length: ");
-        sb2.append(i);
-        sb2.append(", ");
-        sb2.append(i2);
-        throw new ArrayIndexOutOfBoundsException(sb2.toString());
     }
 
-    @Override // mug
-    public final int g() {
-        return this.f;
+    public static void b(boolean z) {
+        if (d()) {
+            return;
+        }
+        Typeface typeface = an.a;
+        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && sq4.b(a.b) && sq4.a(a.b)) {
+            Utilities.e.b(new is3((byte) 1, z));
+        }
     }
 
-    @Override // mug
-    public final byte k(int i) {
-        return this.b[this.e + i];
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
+        }
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            lk4.g(e, true);
+            return null;
+        }
     }
 
-    @Override // mug
-    public final int m() {
-        return this.e;
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            lk4.g(e, true);
+            return false;
+        }
     }
 }

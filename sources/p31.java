@@ -1,64 +1,53 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public abstract class p31 {
-    public static final List a = Arrays.asList(new n31(), new i31(), new k31(), new m31(), new j31(), new l31());
+    private int flags;
 
-    public float a() {
-        return 0.85f;
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    public int b() {
-        return -16777216;
+    public void clear() {
+        this.flags = 0;
     }
 
-    public float c() {
-        return 0.25f;
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
     }
 
-    public int d() {
-        return R.raw.photo_arrow;
+    public final boolean getFlag(int i) {
+        return (this.flags & i) == i;
     }
 
-    public float e() {
-        return 1.0f;
+    public final boolean hasSupplementalData() {
+        return getFlag(TLObject.FLAG_28);
     }
 
-    public float f() {
-        return 0.4f;
+    public final boolean isEndOfStream() {
+        return getFlag(4);
     }
 
-    public float g() {
-        return 1.0f;
+    public final boolean isFirstSample() {
+        return getFlag(TLObject.FLAG_27);
     }
 
-    public String h(int i) {
-        if (i == 0) {
-            return "blitWithMask";
-        }
-        if (i == 1) {
-            return "compositeWithMask";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+    public final boolean isKeyFrame() {
+        return getFlag(1);
     }
 
-    public float i() {
-        return 1.0f;
+    public final boolean isLastSample() {
+        return getFlag(TLObject.FLAG_29);
     }
 
-    public float j() {
-        return 0.15f;
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
     }
 
-    public int k() {
-        return R.drawable.paint_radial_brush;
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

@@ -1,122 +1,56 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.os.Looper;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.FloatBuffer;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bo4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ do4 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ bo4(do4 do4Var, byte b) {
+    public /* synthetic */ bo4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = do4Var;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        fo4 fo4Var;
-        byte b = this.a;
-        do4 do4Var = this.b;
-        switch (b) {
+        m6f m6fVar;
+        r6f r6fVar;
+        switch (this.a) {
             case 0:
-                do4Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
+                co4 co4Var = (co4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    fo4 fo4Var = co4Var.N;
+                    fo4Var.a = true;
+                    fo4Var.b = true;
+                }
+                if (z2) {
+                    co4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(co4Var.e0 - currentTimeMillis) > 30) {
+                    co4Var.e0 = currentTimeMillis;
+                    co4Var.h0.run();
                     break;
                 }
                 break;
-            case 1:
-                if (do4Var.f) {
-                    do4Var.a();
-                    if (do4Var.y) {
-                        do4Var.x.updateTexImage();
-                        do4Var.x.getTransformMatrix(do4Var.H);
-                        do4Var.d();
-                        do4Var.y = false;
-                        go4 go4Var = do4Var.N;
-                        go4Var.P0 = do4Var.H;
-                        go4Var.W0 = false;
-                        do4Var.J = true;
-                    }
-                    if (do4Var.d0) {
-                        if (!do4Var.h || ((fo4Var = do4Var.N.f1) != null && !fo4Var.x())) {
-                            if (do4Var.f0 == null || do4Var.J) {
-                                GLES20.glViewport(0, 0, do4Var.Y, do4Var.Z);
-                                do4Var.N.f();
-                                do4Var.N.d();
-                                if (do4Var.f0 == null) {
-                                    do4Var.N.e();
-                                }
-                                do4Var.N.c();
-                                do4Var.X = do4Var.N.b();
-                                do4Var.g0 = true;
-                            }
-                            if (do4Var.g0) {
-                                GLES20.glViewport(0, 0, do4Var.n, do4Var.r);
-                                GLES20.glBindFramebuffer(36160, 0);
-                                int g = do4Var.N.g(!do4Var.X ? 1 : 0);
-                                GLES20.glUseProgram(do4Var.O);
-                                GLES20.glActiveTexture(33984);
-                                GLES20.glBindTexture(3553, g);
-                                GLES20.glUniform1i(do4Var.R, 0);
-                                GLES20.glEnableVertexAttribArray(do4Var.Q);
-                                int i = do4Var.Q;
-                                FloatBuffer floatBuffer = do4Var.c0;
-                                if (floatBuffer == null) {
-                                    floatBuffer = do4Var.N.a1;
-                                }
-                                GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
-                                GLES20.glEnableVertexAttribArray(do4Var.P);
-                                GLES20.glVertexAttribPointer(do4Var.P, 2, 5126, false, 8, (Buffer) do4Var.N.Z0);
-                                GLES20.glDrawArrays(5, 0, 4);
-                                do4Var.b.eglSwapBuffers(do4Var.c, do4Var.e);
-                                uo0 uo0Var = do4Var.M;
-                                if (uo0Var != null) {
-                                    uo0Var.a(g, do4Var.Y, do4Var.Z, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            GLES20.glViewport(0, 0, do4Var.n, do4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glUseProgram(do4Var.S);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(36197, do4Var.I[0]);
-                            GLES20.glUniform1i(do4Var.W, 0);
-                            GLES20.glEnableVertexAttribArray(do4Var.V);
-                            int i2 = do4Var.V;
-                            FloatBuffer floatBuffer2 = do4Var.c0;
-                            if (floatBuffer2 == null) {
-                                floatBuffer2 = do4Var.N.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
-                            GLES20.glEnableVertexAttribArray(do4Var.T);
-                            GLES20.glVertexAttribPointer(do4Var.T, 2, 5126, false, 8, (Buffer) do4Var.N.b1);
-                            GLES20.glUniformMatrix4fv(do4Var.U, 1, false, do4Var.H, 0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            do4Var.b.eglSwapBuffers(do4Var.c, do4Var.e);
-                            uo0 uo0Var2 = do4Var.M;
-                            if (uo0Var2 != null) {
-                                uo0Var2.a(do4Var.I[0], do4Var.a0, do4Var.b0, do4Var.H);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
             default:
-                ryb rybVar = do4Var.f0;
-                SurfaceTexture surfaceTexture = do4Var.x;
-                oje ojeVar = (oje) rybVar.b;
-                if (ojeVar.a != null) {
-                    ojeVar.a.x0(new Surface(surfaceTexture));
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (m6fVar = zVar.R) != null && (r6fVar = m6fVar.g) != null && r6fVar.w && !r6fVar.x) {
+                    r6fVar.l(z4, z5, z6);
                     break;
                 }
                 break;

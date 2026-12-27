@@ -1,70 +1,32 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class mn3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yp3 b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ mn3(zp3 zp3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
-        this.f = zp3Var;
-        this.e = i;
-        this.b = j;
-        this.h = chat;
-        this.c = z;
-        this.d = z2;
+    public /* synthetic */ mn3(yp3 yp3Var, float f, byte b) {
+        this.a = b;
+        this.b = yp3Var;
+        this.c = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.c;
+        yp3 yp3Var = this.b;
+        switch (b) {
             case 0:
-                ((zp3) this.f).R4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
-                return;
+                yp3Var.n4(f, valueAnimator);
+                break;
             default:
-                c4b c4bVar = (c4b) this.f;
-                long j = this.b;
-                boolean z = this.c;
-                boolean z2 = this.d;
-                String str = (String) this.h;
-                int i = this.e;
-                synchronized (c4bVar) {
-                    if (j > c4bVar.e) {
-                        c4bVar.e = j;
-                        c4bVar.z().edit().putLong("simb_seq", c4bVar.e).commit();
-                    }
-                }
-                c4bVar.R.i = c4bVar.j("login");
-                if (z) {
-                    if (z2 || c4bVar.q(c4bVar.a())) {
-                        if (!TextUtils.equals(str, c4bVar.a())) {
-                            i = -1;
-                        }
-                        c4bVar.Q = i;
-                        c4bVar.M = z2;
-                        c4bVar.u(null);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                yp3Var.b4(f, valueAnimator);
+                break;
         }
-    }
-
-    public /* synthetic */ mn3(c4b c4bVar, long j, boolean z, boolean z2, String str, int i) {
-        this.f = c4bVar;
-        this.b = j;
-        this.c = z;
-        this.d = z2;
-        this.h = str;
-        this.e = i;
     }
 }

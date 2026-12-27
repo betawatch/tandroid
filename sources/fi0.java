@@ -12,7 +12,7 @@ import android.text.TextPaint;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class fi0 {
     public int a;
@@ -30,7 +30,7 @@ public final class fi0 {
         this.d = hpVar;
         hp hpVar2 = new hp(true, true, true);
         this.e = hpVar2;
-        this.f = new go(tvVar, 0L, 300L, d93.h);
+        this.f = new go(tvVar, 0L, 300L, c93.h);
         this.b = false;
         hpVar.L = true;
         hpVar.w(an.M(18.33f));
@@ -84,7 +84,7 @@ public final class fi0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, kl4.z(1.0f, tvVar.K, f5, -an.M(1.0f)));
+        canvas.translate(0.0f, jl4.z(1.0f, tvVar.K, f5, -an.M(1.0f)));
         canvas.translate(0.0f, (-an.M(4.0f)) * f4);
         float V1 = an.V1(1.0f, 0.86f, f4) * tvVar.K;
         canvas.scale(V1, V1, 0.0f, 0.0f);
@@ -93,10 +93,10 @@ public final class fi0 {
         canvas.restore();
         float e = ((go) this.f).e(this.b);
         canvas.save();
-        canvas.translate(0.0f, de9.d(1.0f, f4, an.M(4.0f), (an.M(14.0f) * f4) + ((1.0f - tvVar.K) * f5 * f4) + (-an.M(1.0f))));
+        canvas.translate(0.0f, dd9.d(1.0f, f4, an.M(4.0f), (an.M(14.0f) * f4) + ((1.0f - tvVar.K) * f5 * f4) + (-an.M(1.0f))));
         float V12 = an.V1(1.15f, 0.9f, f4) * tvVar.K;
         canvas.scale(V12, V12, 0.0f, 0.0f);
-        hpVar2.u(gr2.f(e, this.a, ord.v0(null, ord.k7, false)));
+        hpVar2.u(fr2.f(e, this.a, fqd.v0(null, fqd.k7, false)));
         if (e > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -119,7 +119,7 @@ public final class fi0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int u0 = ord.u0(ord.X5, (krd) this.h);
+        int u0 = fqd.u0(fqd.X5, (bqd) this.h);
         int i3 = (i + i2) << 10;
         if (i3 != this.a || this.b) {
             this.b = false;
@@ -169,12 +169,12 @@ public final class fi0 {
         }
         long j2 = ((long[]) this.f)[i3];
         float f = j2 <= 0 ? 1.0f : (j - ((long[]) this.e)[i3]) / j2;
-        float d = this.b ? g7a.d(f, 0.3f, 0.0f, 0.2f) : g7a.d(f, 0.25f, 0.1f, 0.25f);
+        float d = this.b ? h6a.d(f, 0.3f, 0.0f, 0.2f) : h6a.d(f, 0.25f, 0.1f, 0.25f);
         int i6 = i3 * i;
         for (int i7 = 0; i7 < i; i7++) {
             int i8 = i6 + i7;
             float f2 = ((float[]) this.g)[i8];
-            fArr[i7] = kl4.z(((float[]) this.h)[i8], f2, d, f2);
+            fArr[i7] = jl4.z(((float[]) this.h)[i8], f2, d, f2);
         }
         return fArr;
     }
@@ -191,7 +191,7 @@ public final class fi0 {
         this.h = new float[i];
     }
 
-    public fi0(krd krdVar) {
+    public fi0(bqd bqdVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -199,6 +199,6 @@ public final class fi0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = krdVar;
+        this.h = bqdVar;
     }
 }

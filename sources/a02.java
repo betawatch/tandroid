@@ -1,67 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class a02 extends bne {
-    public long n0;
-    public final /* synthetic */ ChatActivityEnterView o0;
+public final class a02 implements lle, bl {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a02(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.o0 = chatActivityEnterView;
+    public /* synthetic */ a02(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // bne, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.o0;
-        boolean o3 = chatActivityEnterView.o3();
-        this.a0 = o3;
-        if (o3) {
-            this.b0 = chatActivityEnterView.G2;
-            if (getVideoLength() > 1000) {
-                setMinProgressDiff(1000.0f / getVideoLength());
-            }
-        }
-        if (!this.a0) {
-            this.n0 = 0L;
-            super.onDraw(canvas);
-            return;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.n0 == 0 || getAlpha() <= 0.0f) {
-            this.n0 = uptimeMillis;
-        }
-        float interpolation = d93.g.getInterpolation(Utilities.i((uptimeMillis - this.n0) / 180.0f, 1.0f, 0.0f));
-        if (interpolation < 1.0f) {
-            canvas2 = canvas;
-            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        super.onDraw(canvas2);
-        chatActivityEnterView.B0(canvas2, this);
-        if (i >= 0) {
-            canvas2.restoreToCount(i);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        if (i != 0) {
-            this.n0 = 0L;
+    @Override // bl
+    public final void D(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.b.L1(z, i, 0, 0L, true);
+                break;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
+                hj7 hj7Var = chatActivityEnterView.P0;
+                if (hj7Var != null) {
+                    hj7Var.f(!L1);
+                    chatActivityEnterView.P0 = null;
+                    break;
+                }
+                break;
+            default:
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
+                hj7 hj7Var2 = chatActivityEnterView2.P0;
+                if (hj7Var2 != null) {
+                    hj7Var2.f(!L12);
+                    chatActivityEnterView2.P0 = null;
+                    break;
+                }
+                break;
         }
     }
 }

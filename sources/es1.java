@@ -1,66 +1,44 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class es1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class es1 implements r90 {
+    public final /* synthetic */ qx1 a;
 
-    public es1(pl5 pl5Var, xg2 xg2Var, boolean z) {
-        this.d = pl5Var;
-        this.c = xg2Var;
-        this.b = z;
+    public es1(qx1 qx1Var) {
+        this.a = qx1Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                rx1 rx1Var = (rx1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                kt1 kt1Var = rx1Var.t1;
-                if (kt1Var != null) {
-                    kt1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return rx1Var.Y6();
-            default:
-                pl5 pl5Var = (pl5) obj2;
-                yk5 yk5Var = pl5Var.I1;
-                yk5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                pl5Var.h4 = null;
-                xg2 xg2Var = (xg2) obj;
-                pl5Var.S3.h(xg2Var);
-                if (pl5Var.k2) {
-                    pl5Var.k2 = false;
-                    pl5Var.z0(true);
-                    if (this.b && xg2Var != null) {
-                        yk5Var.B0(0);
-                    }
-                    pl5Var.k2 = true;
-                } else {
-                    pl5Var.z0(true);
-                }
-                pl5Var.b.requestLayout();
-                return false;
+    @Override // r90
+    public final void dismiss() {
+        o8 o8Var = this.a.p9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    public es1(rx1 rx1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = rx1Var;
-        this.c = viewTreeObserver;
+    @Override // r90
+    public final void o(int i, int i2) {
+        qx1 qx1Var = this.a;
+        qx1Var.getMessagesController().c5(i, qx1Var.q6);
+        if (qx1Var.z8 == null && qx1Var.y8 == null) {
+            return;
+        }
+        qx1Var.o6();
+        UndoView undoView = qx1Var.R3;
+        if (undoView == null) {
+            return;
+        }
+        long j = qx1Var.q6;
+        TLRPC.User user = qx1Var.f;
+        TLRPC.UserFull userFull = qx1Var.z8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : qx1Var.y8.ttl_period), null, null);
+    }
+
+    @Override // r90
+    public final void r() {
     }
 }

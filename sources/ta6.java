@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ta6 implements gy2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bt8 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ ta6(bt8 bt8Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ta6 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pb6 b;
+
+    public /* synthetic */ ta6(pb6 pb6Var, byte b) {
         this.a = b;
-        this.b = bt8Var;
+        this.b = pb6Var;
     }
 
-    @Override // gy2
-    public final void accept(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        bt8 bt8Var = this.b;
-        Integer num = (Integer) obj;
+        pb6 pb6Var = this.b;
         switch (b) {
             case 0:
-                bt8Var.h0(num);
+                pb6Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                bt8Var.g0(num);
+                pb6Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

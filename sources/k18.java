@@ -1,41 +1,75 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m18 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ q18 b;
+    public final /* synthetic */ TLRPC.Message c;
 
-    public /* synthetic */ k18(m18 m18Var, long j, byte b) {
+    public /* synthetic */ k18(q18 q18Var, TLRPC.Message message, byte b) {
         this.a = b;
-        this.b = m18Var;
-        this.c = j;
+        this.b = q18Var;
+        this.c = message;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        m18 m18Var = this.b;
+        TLRPC.Message message = this.c;
+        q18 q18Var = this.b;
         switch (b) {
             case 0:
-                m18Var.a.presentFragment(rx1.ra(j));
-                break;
+                if (!q18Var.e(message, q18.l(q18Var.a))) {
+                    q18Var.b(message, new k18(q18Var, message, (byte) 3));
+                    break;
+                } else {
+                    q18Var.b.a(message);
+                    break;
+                }
             case 1:
-                m18Var.a.presentFragment(ProfileActivity.m3(j));
+                q18Var.getClass();
+                q18Var.b(message, new k18(q18Var, message, (byte) 2));
+                break;
+            case 2:
+                ArrayList arrayList = q18Var.i;
+                HashSet hashSet = q18Var.e;
+                lz7 lz7Var = q18Var.b;
+                String l = q18.l(q18Var.a);
+                if (!q18Var.e(message, l)) {
+                    String a = q18.a(message, l);
+                    if (q18Var.m((String) q18Var.c.get(q18.g(message)), l) && !q18Var.f.contains(a) && !hashSet.contains(a)) {
+                        hashSet.add(a);
+                        arrayList.add(message);
+                        lz7Var.a(message);
+                        q18Var.k = message.message.length() + q18Var.k;
+                        if (arrayList.size() < 20 && q18Var.k < 32000) {
+                            if (q18Var.j == null) {
+                                o47 o47Var = new o47(q18Var, (byte) 28);
+                                q18Var.j = o47Var;
+                                an.i3(o47Var, 80L);
+                                break;
+                            }
+                        } else {
+                            o47 o47Var2 = q18Var.j;
+                            if (o47Var2 != null) {
+                                an.r(o47Var2);
+                            }
+                            q18Var.c();
+                            break;
+                        }
+                    }
+                } else {
+                    lz7Var.a(message);
+                    break;
+                }
                 break;
             default:
-                y08 y08Var = m18Var.a;
-                Activity parentActivity = y08Var.getParentActivity();
-                int i = ord.oj;
-                krd krdVar = m18Var.b;
-                q51 v = x51.v(parentActivity, y08Var, null, 1, this.c, 1, ord.u0(i, krdVar), ord.u0(ord.qj, krdVar), 5000, true, null);
-                v.k = true;
-                v.k(true);
+                q18Var.b.a(message);
                 break;
         }
     }

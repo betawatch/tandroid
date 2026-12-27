@@ -1,57 +1,38 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zk5 extends fp9 {
-    public final /* synthetic */ pl5 a;
+public final /* synthetic */ class zk5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ al5 b;
 
-    public zk5(pl5 pl5Var) {
-        this.a = pl5Var;
+    public /* synthetic */ zk5(al5 al5Var, byte b) {
+        this.a = b;
+        this.b = al5Var;
     }
 
-    @Override // fp9
-    public final void a(RecyclerView recyclerView, int i) {
-        yn9 yn9Var;
-        pl5 pl5Var = this.a;
-        yk5 yk5Var = pl5Var.I1;
-        if (i != 0) {
-            os5 os5Var = pl5Var.e2;
-            if (os5Var != null) {
-                os5Var.a();
-            }
-            os5 os5Var2 = pl5Var.f2;
-            if (os5Var2 != null) {
-                os5Var2.a();
-                return;
-            }
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        al5 al5Var = this.b;
+        switch (b) {
+            case 0:
+                wb wbVar = al5Var.b;
+                if (wbVar != null) {
+                    wbVar.setVisibility(0);
+                }
+                an.i3(new zk5(al5Var, (byte) 2), 16L);
+                break;
+            case 1:
+                wb wbVar2 = al5Var.b;
+                if (wbVar2 != null) {
+                    wbVar2.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                al5Var.b();
+                break;
         }
-        float M = pl5Var.r2 - an.M(74.0f);
-        yk5Var.getChildAt(0);
-        if (M + pl5Var.u0 >= a.getCurrentActionBarHeight() || !yk5Var.canScrollVertically(1) || (yn9Var = (yn9) yk5Var.N(0)) == null) {
-            return;
-        }
-        View view = yn9Var.a;
-        if (view.getTop() > 0) {
-            yk5Var.C0(0, view.getTop(), null);
-        }
-    }
-
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        wg2 wg2Var;
-        pl5 pl5Var = this.a;
-        if (pl5Var.I1.getChildCount() <= 0 || (wg2Var = pl5Var.S2) == null) {
-            return;
-        }
-        if (!wg2Var.u && !wg2Var.t && pl5Var.Q1.M0() > pl5Var.H1.J - 5) {
-            pl5Var.S2.l(false);
-        }
-        pl5Var.B1();
-        pl5Var.b.invalidate();
     }
 }

@@ -1,94 +1,101 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gp8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+public final class gp8 extends FrameLayout {
+    public vg0 a;
+    public FrameLayout b;
+    public vk2 c;
+    public TextView d;
+    public fp8 e;
+    public int f;
+    public int h;
 
-    public gp8(qf4 qf4Var, Bitmap bitmap, v5b v5bVar, boolean z) {
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (wb6 wb6Var : qf4Var.b) {
-            PointF pointF5 = wb6Var.a;
-            int i = wb6Var.b;
-            if (i == 4) {
-                pointF = b(pointF5, bitmap, v5bVar, z);
-            } else if (i == 5) {
-                pointF3 = b(pointF5, bitmap, v5bVar, z);
-            } else if (i == 10) {
-                pointF2 = b(pointF5, bitmap, v5bVar, z);
-            } else if (i == 11) {
-                pointF4 = b(pointF5, bitmap, v5bVar, z);
-            }
-        }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            double radians = (float) Math.toRadians(r0 - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 == null || pointF4 == null) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.b(fqd.Q9, fqd.R9, fqd.P9);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
+    }
+
+    public void setImage(f17 f17Var) {
+        fp8 fp8Var = this.e;
+        vg0 vg0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        String str = f17Var.c;
+        int i = f17Var.C;
+        if (str != null) {
+            vg0Var.p(str, null, drawable);
             return;
         }
-        if (pointF3.x < pointF4.x) {
-            PointF pointF8 = pointF4;
-            pointF4 = pointF3;
-            pointF3 = pointF8;
+        if (f17Var.I == null) {
+            vg0Var.setImageDrawable(drawable);
+            return;
         }
-        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-        this.f = pointF9;
-        float f2 = this.e * 0.7f;
-        double radians2 = (float) Math.toRadians(this.b + 90.0f);
-        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
+        vg0Var.s(f17Var.J, f17Var.K, true);
+        if (f17Var.d()) {
+            fp8Var.setVisibility(4);
+            setContentDescription(oo6.M0(2131753915, null));
+            StringBuilder l = uwb.l(i, "thumb://", ":");
+            l.append(f17Var.I);
+            vg0Var.p(l.toString(), null, drawable);
+            return;
+        }
+        if (!f17Var.b) {
+            fp8Var.setVisibility(4);
+            setContentDescription(oo6.M0(2131753901, null));
+            StringBuilder l2 = uwb.l(i, "thumb://", ":");
+            l2.append(f17Var.I);
+            vg0Var.p(l2.toString(), null, drawable);
+            return;
+        }
+        fp8Var.setVisibility(0);
+        this.d.setText(an.h0(f17Var.E, false, false));
+        setContentDescription(oo6.M0(2131753886, null) + ", " + oo6.z(f17Var.E));
+        vg0Var.p("vthumb://" + i + ":" + f17Var.I, null, drawable);
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, v5b v5bVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
+    public void setNum(int i) {
+        this.c.setNum(i);
+    }
+
+    public void setImage(j17 j17Var) {
+        vg0 vg0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        TLRPC.PhotoSize photoSize = j17Var.M;
+        if (photoSize != null) {
+            vg0Var.m(mz5.i(photoSize, j17Var.K), null, drawable, j17Var);
+            return;
+        }
+        TLRPC.PhotoSize photoSize2 = j17Var.L;
+        if (photoSize2 != null) {
+            vg0Var.m(mz5.i(photoSize2, j17Var.K), "80_80", drawable, j17Var);
+            return;
+        }
+        String str = j17Var.c;
+        if (str != null) {
+            vg0Var.p(str, null, drawable);
+            return;
+        }
+        String str2 = j17Var.D;
+        if (str2 != null && str2.length() > 0) {
+            vg0Var.p(j17Var.D, null, drawable);
+        } else if (hh7.i3(j17Var.J)) {
+            vg0Var.m(mz5.c(gk4.y(j17Var.J.thumbs, q28.q5, false, null, false), j17Var.J), null, drawable, j17Var);
         } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+            vg0Var.setImageDrawable(drawable);
         }
-        return new PointF((v5bVar.a * pointF.x) / width, (v5bVar.b * pointF.y) / height);
-    }
-
-    public final PointF a(int i) {
-        if (i == 0) {
-            return this.c;
-        }
-        if (i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.f;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.g;
     }
 }

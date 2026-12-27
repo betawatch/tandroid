@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -28,17 +28,17 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
                     int i = e0Var.b2 + 1;
                     e0Var.b2 = i;
-                    j1c[] j1cVarArr = e0Var.c2;
+                    c0c[] c0cVarArr = e0Var.c2;
                     byte b2 = 0;
-                    if (i >= j1cVarArr.length) {
+                    if (i >= c0cVarArr.length) {
                         e0Var.b2 = 0;
                         i = 0;
                     }
-                    if (j1cVarArr[i] == null) {
-                        awc awcVar = new awc();
-                        awcVar.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
-                        awcVar.num = i;
-                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(awcVar, new oc(b2), new c0(e0Var, i, b2));
+                    if (c0cVarArr[i] == null) {
+                        suc sucVar = new suc();
+                        sucVar.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
+                        sucVar.num = i;
+                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(sucVar, new oc(b2), new c0(e0Var, i, b2));
                     }
                     e0Var.a2.O(true);
                     break;

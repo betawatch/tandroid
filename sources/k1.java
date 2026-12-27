@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 1;
@@ -67,18 +67,18 @@ public final /* synthetic */ class k1 implements ValueAnimator.AnimatorUpdateLis
                 break;
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) kl4.z(f, f2, floatValue2, f2));
-                ((fl9) obj2).setOutlineProgress(1.0f - floatValue2);
-                ((fl9) obj).setOutlineProgress(floatValue2);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) jl4.z(f, f2, floatValue2, f2));
+                ((gk9) obj2).setOutlineProgress(1.0f - floatValue2);
+                ((gk9) obj).setOutlineProgress(floatValue2);
                 break;
         }
     }
 
-    public /* synthetic */ k1(HorizontalScrollView horizontalScrollView, float f, float f2, fl9 fl9Var, fl9 fl9Var2) {
+    public /* synthetic */ k1(HorizontalScrollView horizontalScrollView, float f, float f2, gk9 gk9Var, gk9 gk9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = fl9Var;
-        this.f = fl9Var2;
+        this.e = gk9Var;
+        this.f = gk9Var2;
     }
 }

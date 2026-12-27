@@ -1,30 +1,46 @@
 // default package
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class le7 implements spa {
-    public final /* synthetic */ ue7 a;
+public final class le7 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ pe7 b;
 
-    public le7(ue7 ue7Var) {
-        this.a = ue7Var;
+    public le7(pe7 pe7Var, e eVar) {
+        this.b = pe7Var;
+        this.a = eVar;
     }
 
-    @Override // spa
-    public final void G1(Location location) {
-        ue7 ue7Var = this.a;
-        TLRPC.User user = ue7Var.A0;
-        if (user == null || !user.bot_inline_geo) {
+    public final void a(boolean z) {
+        pe7 pe7Var = this.b;
+        ge7 ge7Var = pe7Var.f;
+        if (pe7Var.getNeededLayoutManager() != pe7Var.getCurrentLayoutManager() && pe7Var.a()) {
+            if (ge7Var.Q0 > 0) {
+                pe7Var.S = true;
+                pe7Var.o(false);
+                return;
+            }
+            pe7Var.b.setLayoutManager(pe7Var.getNeededLayoutManager());
+        }
+        if (z && !pe7Var.a()) {
+            z = false;
+        }
+        pe7Var.o((!z || ge7Var.K() > 0) ? z : false);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        pe7 pe7Var = this.b;
+        o47 o47Var = pe7Var.O;
+        if (pe7Var.b.getLayoutManager() == pe7Var.d || !pe7Var.N) {
             return;
         }
-        ue7Var.D0 = location;
-        ue7Var.T(true, user, ue7Var.v0, "");
-    }
-
-    @Override // spa
-    public final void q1() {
-        this.a.Q();
+        an.r(o47Var);
+        an.i3(o47Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

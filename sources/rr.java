@@ -9,9 +9,9 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rr extends sl2 {
+public final class rr extends rl2 {
     public boolean H;
     public final qr r;
     public Drawable s;
@@ -28,15 +28,15 @@ public final class rr extends sl2 {
         this.r = qrVar;
     }
 
-    @Override // sl2
+    @Override // rl2
     public final void W(AttributeSet attributeSet, int i) {
         super.W(attributeSet, R.attr.seekBarStyle);
         qr qrVar = this.r;
         Context context = qrVar.getContext();
-        int[] iArr = lj9.g;
-        sh8 T = sh8.T(context, attributeSet, iArr, R.attr.seekBarStyle);
+        int[] iArr = li9.g;
+        sg8 T = sg8.T(context, attributeSet, iArr, R.attr.seekBarStyle);
         TypedArray typedArray = (TypedArray) T.c;
-        sne.k(qrVar, qrVar.getContext(), iArr, attributeSet, (TypedArray) T.c, R.attr.seekBarStyle);
+        dme.k(qrVar, qrVar.getContext(), iArr, attributeSet, (TypedArray) T.c, R.attr.seekBarStyle);
         Drawable L = T.L(0);
         if (L != null) {
             qrVar.setThumb(L);
@@ -57,7 +57,7 @@ public final class rr extends sl2 {
         }
         qrVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = tx3.b(typedArray.getInt(3, -1), this.x);
+            this.x = sx3.b(typedArray.getInt(3, -1), this.x);
             this.H = true;
         }
         if (typedArray.hasValue(2)) {
@@ -87,7 +87,7 @@ public final class rr extends sl2 {
         }
     }
 
-    public final void i0(Canvas canvas) {
+    public final void j0(Canvas canvas) {
         if (this.s != null) {
             int max = this.r.getMax();
             if (max > 1) {

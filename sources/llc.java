@@ -1,27 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class llc extends TLObject {
-    public r7c result;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.composedRichMessageWithAI";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.result = r7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1279604680);
-        this.result.serializeToStream(outputSerializedData);
+public abstract class llc extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static llc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        nlc nlcVar;
+        if (i == -1334846497) {
+            nlcVar = new nlc();
+        } else if (i != -352454890) {
+            nlcVar = null;
+        } else {
+            mlc mlcVar = new mlc();
+            mlcVar.reactions = new ArrayList<>();
+            nlcVar = mlcVar;
+        }
+        return (llc) TLObject.TLdeserialize("messages.Reactions", nlcVar, inputSerializedData, i, z);
     }
 }

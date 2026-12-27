@@ -1,44 +1,6 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public interface wn1 {
-    void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
-
-    void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void G(zn1 zn1Var, int i);
-
-    void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean Y0(zn1 zn1Var, float f, float f2);
-
-    long a();
-
-    long c();
-
-    void c0(long j);
-
-    void h0(zn1 zn1Var);
-
-    boolean i();
-
-    void k(zn1 zn1Var);
-
-    void m(zn1 zn1Var, String str);
-
-    void o(zn1 zn1Var, int i, int i2);
-
-    void p(zn1 zn1Var);
-
-    void w0(zn1 zn1Var);
-
-    void x0(zn1 zn1Var);
-
-    e y();
-
-    void z(TLRPC.TL_chatInviteExported tL_chatInviteExported);
 }

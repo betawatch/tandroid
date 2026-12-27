@@ -1,94 +1,92 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ie1 implements TextWatcher {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ ne1 c;
+public final class ie1 extends pe7 {
+    public final /* synthetic */ byte c0;
+    public final /* synthetic */ KeyEvent.Callback d0;
 
-    public ie1(ne1 ne1Var) {
-        this.c = ne1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ie1(KeyEvent.Callback callback, Context context, long j, e eVar, bqd bqdVar, byte b) {
+        super(context, j, 0L, eVar, bqdVar);
+        this.c0 = b;
+        this.d0 = callback;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ne1 ne1Var = this.c;
-        fe1 fe1Var = ne1Var.g0;
-        ip ipVar = ne1Var.w;
-        ne1Var.x = Character.codePointCount(editable, 0, editable.length());
-        int captionLimit = ne1Var.getCaptionLimit();
-        int i = ne1Var.x;
-        String valueOf = i + 25 > captionLimit ? String.valueOf(captionLimit - i) : null;
-        ipVar.a();
-        ipVar.setText(valueOf);
-        ipVar.setTextColor(ne1Var.x >= captionLimit ? -1280137 : -1);
-        if (ne1Var.x > captionLimit && !mfe.h(ne1Var.b0).p() && ne1Var.x < ne1Var.getCaptionPremiumLimit() && ne1Var.x > this.a && (ne1Var.e() || kq7.w1(ne1Var.b0).T3())) {
-            int i2 = -ne1Var.R;
-            ne1Var.R = i2;
-            an.F3(i2, ipVar, null);
-            oz0.H.a();
-        }
-        int i3 = ne1Var.x;
-        this.a = i3;
-        boolean z = i3 > captionLimit;
-        if (z != this.b) {
-            ne1Var.q(z);
-        }
-        this.b = z;
-        if (!ne1Var.c0) {
-            an.r(fe1Var);
-            an.i3(fe1Var, 1500L);
-        }
-        ne1Var.c0 = false;
-        an.h3(new lu0(this, (byte) 22));
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ne1 ne1Var = this.c;
-        ObjectAnimator objectAnimator = ne1Var.j0;
-        if (objectAnimator == null || !objectAnimator.isRunning()) {
-            ne1Var.e0 = ne1Var.f.getEditText().getScrollY();
-            ne1Var.d0 = true;
+    @Override // pe7
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.c0) {
+            case 0:
+                me1 me1Var = (me1) this.d0;
+                Paint paint = me1Var.e;
+                RectF rectF = me1Var.C0;
+                rectF.set(rect);
+                boolean g = me1Var.g();
+                to0 to0Var = me1Var.a0;
+                if (!g) {
+                    Paint c = to0Var.c(1.0f);
+                    if (c != null) {
+                        canvas.drawRoundRect(rectF, f, f, c);
+                        paint.setAlpha(80);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    } else {
+                        paint.setAlpha(128);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    }
+                } else {
+                    me1Var.h(to0Var, canvas, me1Var.C0, f, false, -me1Var.Q.getX(), -me1Var.Q.getY(), false);
+                    break;
+                }
+            default:
+                super.f(canvas, rect, f);
+                break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ne1 ne1Var = this.c;
-        he1 he1Var = ne1Var.f;
-        if (he1Var.getEditText().h) {
-            return;
+    @Override // pe7
+    public final boolean h() {
+        switch (this.c0) {
+            case 0:
+                return true;
+            default:
+                return super.h();
         }
-        if (ne1Var.Q == null) {
-            je1 je1Var = new je1(ne1Var, ne1Var.getContext(), ne1Var.y, LaunchActivity.R(), new ua3(), (byte) 0);
-            ne1Var.Q = je1Var;
-            ne1Var.a0 = new to0(ne1Var.S, je1Var, 0, false);
-            ne1Var.Q.p(new xv6(ne1Var));
-            go0 go0Var = ne1Var.k0;
-            if (go0Var != null) {
-                je1 je1Var2 = ne1Var.Q;
-                eo0 c = go0Var.c(je1Var2, null, false);
-                c.q(r1g.i(ne1Var.a));
-                je1Var2.setBackgroundDrawable(c);
-            }
-            ne1Var.b.addView(ne1Var.Q, tzg.e(-1, -1, 83));
-            ne1Var.w();
+    }
+
+    @Override // pe7
+    public final void i() {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((s42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
+                }
+                break;
         }
-        if (ne1Var.Q.getAdapter() != null) {
-            ue7 adapter = ne1Var.Q.getAdapter();
-            kq7.w1(ne1Var.b0).b2(Long.valueOf(ne1Var.y));
-            TLRPC.Chat O0 = kq7.w1(ne1Var.b0).O0(Long.valueOf(-ne1Var.y));
-            adapter.getClass();
-            adapter.p0 = O0;
-            ne1Var.Q.getAdapter().U(charSequence, he1Var.getEditText().getSelectionStart(), null, false, false);
+    }
+
+    @Override // pe7
+    public final void n(boolean z) {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((s42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,51 +1,51 @@
 // default package
 
-import android.media.Rating;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class jk9 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jk9 implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wk9 b;
+
+    public /* synthetic */ jk9(wk9 wk9Var, byte b) {
+        this.a = b;
+        this.b = wk9Var;
     }
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
-    }
-
-    public static float c(Rating rating) {
-        return rating.getStarRating();
-    }
-
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
-    }
-
-    public static boolean e(Rating rating) {
-        return rating.isRated();
-    }
-
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
-    }
-
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        wk9 wk9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = wk9Var.d;
+                wk9Var.b.getClass();
+                int U = RecyclerView.U(view);
+                if (U >= 0 && U < arrayList.size() && (view instanceof uk9)) {
+                    ((uk9) view).f(((nk9) arrayList.get(U)).c, true);
+                    break;
+                }
+                break;
+            default:
+                if (view instanceof uk9) {
+                    uk9 uk9Var = (uk9) view;
+                    tk9 tk9Var = uk9Var.b;
+                    uk9Var.R = false;
+                    tk9Var.setAlpha(1.0f);
+                    if (!wk9Var.R0) {
+                        uk9Var.c();
+                        break;
+                    } else {
+                        tk9Var.setScaleX(uk9Var.M * (uk9Var.x ? 0.76f : 1.0f));
+                        tk9Var.setScaleY(uk9Var.M * (uk9Var.x ? 0.76f : 1.0f));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

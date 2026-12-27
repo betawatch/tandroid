@@ -1,35 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uif extends c4 {
-    public static final Parcelable.Creator<uif> CREATOR = new zgf((byte) 18);
-    public final String a;
+public final class uif extends ehf {
+    public final /* synthetic */ yif r;
 
-    public uif(String str) {
-        g4h.h(str);
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uif(yif yifVar) {
+        super((byte) 2);
+        this.r = yifVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uif) {
-            return this.a.equals(((uif) obj).a);
-        }
-        return false;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        yif yifVar = this.r;
+        bhh.a(i, yifVar.w);
+        Object[] objArr = yifVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.w;
     }
 }

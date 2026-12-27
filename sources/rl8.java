@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class rl8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ am8 b;
 
-    public /* synthetic */ rl8(Runnable runnable, long j, byte b) {
+    public /* synthetic */ rl8(am8 am8Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = am8Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        am8 am8Var = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                an.r(runnable);
-                an.i3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                fm8 fm8Var = am8Var.x;
+                bm8 bm8Var = fm8Var.u1;
+                if (bm8Var != null) {
+                    gvb gvbVar = ((xub) bm8Var).d;
+                    gvbVar.c1 = false;
+                    gvbVar.U();
+                }
+                fm8Var.W0(false);
+                fm8Var.L2 = true;
+                fm8Var.o0.E(true);
                 break;
             case 1:
-                Runnable runnable2 = this.b;
-                an.r(runnable2);
-                an.i3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                fm8 fm8Var2 = am8Var.x;
+                fm8Var2.x3 = true;
+                fm8Var2.setActive(false);
+                break;
+            case 2:
+                fm8 fm8Var3 = am8Var.x;
+                fm8Var3.x3 = true;
+                fm8Var3.setActive(false);
                 break;
             default:
-                Runnable runnable3 = this.b;
-                an.r(runnable3);
-                an.i3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ((xub) am8Var.x.u1).g(false);
                 break;
         }
     }

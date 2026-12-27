@@ -1,110 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class f1c extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class f1c extends TLObject {
+    public int period;
 
-    public f1c(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "defaultHistoryTTL";
     }
 
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            an.F2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null || !this.f) {
-            return;
-        }
-        canvas.drawColor(-16777216);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (!an.J1(this.a)) {
-            this.d = size;
-            this.e = size2;
-        } else if (size < this.d || size2 < this.e) {
-            z = true;
-            this.f = z;
-            setMeasuredDimension(size, size2);
-            if (this.c == null) {
-                boolean z2 = this.f;
-                Rect rect = this.b;
-                boolean z3 = z2 || rect.isEmpty();
-                View view = this.c;
-                if (!z3) {
-                    size = rect.width();
-                }
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                if (!z3) {
-                    size2 = rect.height();
-                }
-                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                return;
-            }
-            return;
-        }
-        z = false;
-        this.f = z;
-        setMeasuredDimension(size, size2);
-        if (this.c == null) {
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1135897376);
+        outputSerializedData.writeInt32(this.period);
     }
 }

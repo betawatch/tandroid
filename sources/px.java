@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class px implements Runnable {
     public static final /* synthetic */ px b = new px(14);
     public final /* synthetic */ byte a;
 
-    public px(c89 c89Var, int i) {
+    public px(d79 d79Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -31,37 +31,37 @@ public final class px implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = lv3.j;
+                ArrayList arrayList = kv3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    lv3.j = null;
+                    kv3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = lv3.j;
-                lv3.j = null;
-                if (lv3.k == null) {
+                ArrayList arrayList2 = kv3.j;
+                kv3.j = null;
+                if (kv3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    lv3 lv3Var = new lv3();
-                    lv3Var.a = new ArrayList(10);
-                    lv3Var.b = new SparseIntArray();
-                    lv3Var.c = new ArrayList(10);
-                    lv3Var.i = new o1(lv3Var, (byte) 26);
-                    lv3Var.d = max;
-                    lv3Var.f = Utilities.b.nextInt();
-                    lv3.k = lv3Var;
+                    kv3 kv3Var = new kv3();
+                    kv3Var.a = new ArrayList(10);
+                    kv3Var.b = new SparseIntArray();
+                    kv3Var.c = new ArrayList(10);
+                    kv3Var.i = new o1(kv3Var, (byte) 26);
+                    kv3Var.d = max;
+                    kv3Var.f = Utilities.b.nextInt();
+                    kv3.k = kv3Var;
                 }
                 Utilities.e.b(new ng(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = o5e.a;
+                    int i = b4e.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (f44.j != null) {
-                        f44.a().c();
+                    if (e44.j != null) {
+                        e44.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = o5e.a;
+                    int i2 = b4e.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -72,25 +72,25 @@ public final class px implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                dd5[] dd5VarArr = dqb.a;
-                e38.f(mfe.w0).k(2, 0);
-                an.i3(dqb.o, 1000L);
+                cd5[] cd5VarArr = epb.a;
+                q28.f(aee.w0).k(2, 0);
+                an.i3(epb.o, 1000L);
                 LaunchActivity.R().getFragmentView();
                 return;
             case 11:
-                ord.j = false;
-                ord.l(false);
+                fqd.j = false;
+                fqd.l(false);
                 return;
             case 12:
-                ord.k = false;
-                ord.l(true);
+                fqd.k = false;
+                fqd.l(true);
                 return;
             case 13:
-                sre sreVar = sre.X;
-                if (sreVar != null) {
-                    rre rreVar = sreVar.b;
-                    int i3 = rre.h;
-                    an.r(rreVar.f.R);
+                dqe dqeVar = dqe.X;
+                if (dqeVar != null) {
+                    cqe cqeVar = dqeVar.b;
+                    int i3 = cqe.h;
+                    an.r(cqeVar.f.R);
                     return;
                 }
                 return;
@@ -107,7 +107,7 @@ public final class px implements Runnable {
         }
     }
 
-    public /* synthetic */ px(ia3 ia3Var, String str, Bundle bundle, byte b2) {
+    public /* synthetic */ px(ha3 ha3Var, String str, Bundle bundle, byte b2) {
         this.a = b2;
     }
 
@@ -123,7 +123,7 @@ public final class px implements Runnable {
         this.a = b2;
     }
 
-    public px(ia3 ia3Var, int i, Bundle bundle) {
+    public px(ha3 ha3Var, int i, Bundle bundle) {
         this.a = (byte) 2;
     }
 

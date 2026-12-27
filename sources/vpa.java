@@ -1,39 +1,29 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vpa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public sje k;
-    public x17 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public t17 y;
-    public long z;
+public final class vpa implements mpa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ vpa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // mpa
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                qpa qpaVar = new qpa();
+                qpaVar.c = ((h86) obj).create(qpaVar, qpaVar);
+                return qpaVar;
+            default:
+                return (Iterator) obj;
+        }
+    }
 }

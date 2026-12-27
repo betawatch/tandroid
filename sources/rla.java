@@ -1,42 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class rla extends aea {
-    public tja f;
-    public final /* synthetic */ ema h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class rla extends kga {
+    public final /* synthetic */ AtomicReferenceArray g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rla(ema emaVar, Context context, ua3 ua3Var) {
-        super(context, 13.0f, ua3Var);
-        this.h = emaVar;
+    public rla(long j, rla rlaVar, int i) {
+        super(j, rlaVar, i);
+        this.g = new AtomicReferenceArray(qla.f);
     }
 
-    @Override // aea
-    public final void a(String str) {
-        tja tjaVar = this.f;
-        if (tjaVar != null) {
-            an.r(tjaVar);
-        }
-        this.f = new tja((Object) this, (Object) str, (byte) 2);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        tja tjaVar2 = this.f;
-        if (isEmpty) {
-            tjaVar2.run();
-        } else {
-            an.i3(tjaVar2, 300L);
-        }
-        if (this.f != null) {
-            ema emaVar = this.h;
-            if (emaVar.U) {
-                return;
-            }
-            emaVar.U = true;
-            emaVar.x.E();
-            emaVar.y.g1(0, -emaVar.r.getPaddingTop());
-        }
+    @Override // kga
+    public final int g() {
+        return qla.f;
+    }
+
+    @Override // kga
+    public final void h(int i, b23 b23Var) {
+        this.g.set(i, qla.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
     }
 }

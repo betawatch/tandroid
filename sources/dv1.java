@@ -1,164 +1,55 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dv1 extends i5b {
-    public final /* synthetic */ byte R0;
-    public final Object S0;
+public final class dv1 extends vg0 {
+    public final s7b K;
+    private Path L;
+    public final float[] M;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dv1(Context context, AtomicReference atomicReference) {
-        super(context);
-        this.R0 = (byte) 1;
-        this.S0 = atomicReference;
+    public dv1(Activity activity) {
+        super(activity);
+        this.K = new s7b();
+        this.L = new Path();
+        this.M = new float[8];
     }
 
-    @Override // i5b
-    public final boolean k(CharSequence charSequence) {
-        i5b i5bVar;
-        switch (this.R0) {
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) this.S0;
-                if (atomicReference != null && (i5bVar = (i5b) atomicReference.get()) != null) {
-                    i5bVar.k(charSequence);
-                }
-                return l(charSequence, false);
-            default:
-                return super.k(charSequence);
-        }
-    }
-
-    @Override // i5b, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.R0) {
-            case 2:
-                super.onAttachedToWindow();
-                ((wk8) this.S0).s.a();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // i5b, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.R0) {
-            case 2:
-                super.onDetachedFromWindow();
-                ((wk8) this.S0).s.b();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // i5b, android.view.View
+    @Override // vg0, android.view.View
     public final void onDraw(Canvas canvas) {
-        switch (this.R0) {
-            case 3:
-                int rightDrawableX = getRightDrawableX();
-                super.onDraw(canvas);
-                if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.S0).h4();
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.a1;
+            float f = iArr[0];
+            float[] fArr = this.M;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.L.rewind();
+            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.L);
+            int p = fr2.p(-1, 82);
+            s7b s7bVar = this.K;
+            s7bVar.h(p);
+            s7bVar.setBounds(0, 0, getWidth(), getHeight());
+            s7bVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
-    }
-
-    @Override // i5b, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.R0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.S0;
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (isFocusable()) {
-                    if (profileActivity.h != null || profileActivity.n != null) {
-                        StringBuilder sb = new StringBuilder(getText());
-                        if (profileActivity.n != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.n);
-                        }
-                        if (profileActivity.h != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.h);
-                        }
-                        accessibilityNodeInfo.setText(sb);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // i5b
-    public final void setTextColor(int i) {
-        switch (this.R0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.S0;
-                profileActivity.U5 = i;
-                super.setTextColor(gr2.f(profileActivity.R5, i, ord.u0(ord.A6, profileActivity.D0)));
-                break;
-            default:
-                super.setTextColor(i);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        i5b i5bVar;
-        byte b = this.R0;
-        Object obj = this.S0;
-        switch (b) {
-            case 0:
-                super.setTranslationY(f);
-                rx1 rx1Var = (rx1) obj;
-                if (this == rx1Var.W2[0] && rx1Var.a3[1] != null) {
-                    if (rx1Var.h5 && f < 0.0f) {
-                        rx1Var.S2.setTranslationY(f / 2.0f);
-                        break;
-                    } else {
-                        rx1Var.S2.setTranslationY(0.0f);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (i5bVar = (i5b) atomicReference.get()) != null) {
-                    i5bVar.setTranslationY(f);
-                }
-                super.setTranslationY(f);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dv1(byte b, Context context, Object obj) {
-        super(context);
-        this.R0 = b;
-        this.S0 = obj;
     }
 }

@@ -1,48 +1,21 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class b6e extends kh3 {
+    public final /* synthetic */ o6e F;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class b6e {
-    public static final String c;
-    public static final String d;
-    public final v5e a;
-    public final t06 b;
-
-    static {
-        String str = ghe.a;
-        c = "0";
-        d = "1";
+    public b6e(o6e o6eVar) {
+        this.F = o6eVar;
     }
 
-    public b6e(v5e v5eVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= v5eVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = v5eVar;
-        this.b = t06.q(list);
+    @Override // kh3
+    public final void O() {
+        this.F.b.invalidate();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && b6e.class == obj.getClass()) {
-            b6e b6eVar = (b6e) obj;
-            if (this.a.equals(b6eVar.a) && this.b.equals(b6eVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public b6e(v5e v5eVar, int i) {
-        this(v5eVar, t06.u(Integer.valueOf(i)));
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        this.F.b.invalidate();
     }
 }

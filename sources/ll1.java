@@ -1,331 +1,72 @@
 // default package
 
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.concurrent.locks.ReentrantLock;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ll1 extends wh0 {
-    public final /* synthetic */ byte i;
-    public final Object j;
+public final class ll1 {
+    public final int a;
+    public final int b;
+    public final float[] c;
+    public final boolean d;
+    public final boolean e;
 
-    public ll1() {
-        this.i = (byte) 0;
-        this.j = new SparseArray();
-    }
-
-    @Override // wh0
-    public final b50 a(b50 b50Var) {
-        switch (this.i) {
-            case 0:
-                boolean a = yzf.a(b50Var);
-                int i = b50Var.b;
-                if (!a) {
-                    throw new e50(b50Var);
-                }
-                ml1 ml1Var = (ml1) ((SparseArray) this.j).get(i);
-                if (ml1Var != null) {
-                    return ml1Var.e ? b50.e : new b50(b50Var.a, ml1Var.b, b50Var.c);
-                }
-                throw new e50(kl4.p(i, "No mixing matrix set for input channel count=", ". Please call putChannelMixingMatrix() with the appropriate matrix."), b50Var);
-            default:
-                return b50Var;
-        }
-    }
-
-    @Override // wh0
-    public final void b() {
-        switch (this.i) {
-            case 1:
-                m();
-                break;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00b0  */
-    @Override // f50
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void f(ByteBuffer byteBuffer) {
-        float f;
-        lle lleVar;
-        float f2;
-        float f3;
-        switch (this.i) {
-            case 0:
-                ml1 ml1Var = (ml1) ((SparseArray) this.j).get(this.b.b);
-                ml1Var.getClass();
-                int remaining = byteBuffer.remaining() / this.b.d;
-                ByteBuffer l = l(this.c.d * remaining);
-                yzf.c(byteBuffer, this.b, l, this.c, ml1Var, remaining, false);
-                l.flip();
-                return;
-            default:
-                int remaining2 = byteBuffer.remaining();
-                if (remaining2 != 0) {
-                    q3a q3aVar = (q3a) this.j;
-                    String str = ghe.a;
-                    ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
-                    gc9 gc9Var = ((rle) q3aVar.f).P;
-                    float f4 = 0.0f;
-                    int i = 0;
-                    if (gc9Var != null && order != f50.a) {
-                        int i2 = gc9Var.e;
-                        int i3 = i2 != 4 ? i2 == 2 ? 2 : 0 : 4;
-                        if (gc9Var.f != null && i3 != 0) {
-                            ByteBuffer order2 = order.duplicate().order(ByteOrder.LITTLE_ENDIAN);
-                            int remaining3 = order2.remaining() / (gc9Var.d * i3);
-                            int position = order2.position();
-                            gc9Var.a.lock();
-                            try {
-                                if (gc9Var.b > 0) {
-                                    for (int i4 = 0; i4 < remaining3; i4++) {
-                                        float f5 = 0.0f;
-                                        int i5 = 0;
-                                        while (true) {
-                                            int i6 = gc9Var.d;
-                                            if (i5 < i6) {
-                                                f5 += i3 == 2 ? order2.getShort(position) / 32768.0f : order2.getFloat(position);
-                                                position += i3;
-                                                i5++;
-                                            } else {
-                                                gc9Var.a(f5 / i6);
-                                            }
-                                        }
-                                    }
-                                    f = 32768.0f;
-                                    rle rleVar = (rle) q3aVar.f;
-                                    lleVar = rleVar.O;
-                                    if (lleVar != null) {
-                                        if (order == f50.a || !rleVar.M) {
-                                            rleVar.g0.postDelayed(new g8e(q3aVar, (byte) 19), 80L);
-                                        } else if (lleVar.d()) {
-                                            int limit = order.limit();
-                                            if (limit > 8192) {
-                                                ((rle) q3aVar.f).g0.removeCallbacksAndMessages(null);
-                                                ((rle) q3aVar.f).O.m(false, null);
-                                            } else {
-                                                ((ByteBuffer) q3aVar.e).put(order);
-                                                int i7 = q3aVar.a + limit;
-                                                q3aVar.a = i7;
-                                                if (i7 >= 1024) {
-                                                    ((ByteBuffer) q3aVar.e).position(0);
-                                                    for (int i8 = 0; i8 < 1024; i8++) {
-                                                        ((float[]) q3aVar.d)[i8] = ((ByteBuffer) q3aVar.e).getShort() / f;
-                                                    }
-                                                    ((ByteBuffer) q3aVar.e).rewind();
-                                                    q3aVar.a = 0;
-                                                    ux4 ux4Var = (ux4) q3aVar.c;
-                                                    float[] fArr = (float[]) q3aVar.d;
-                                                    if (fArr.length != 1024) {
-                                                        f2 = 0.0f;
-                                                        f3 = 1.0f;
-                                                    } else {
-                                                        for (int i9 = 0; i9 < 1024; i9++) {
-                                                            ux4Var.a[i9] = fArr[ux4Var.f[i9]];
-                                                            ux4Var.b[i9] = 0.0f;
-                                                        }
-                                                        int i10 = 1;
-                                                        while (i10 < ux4Var.a.length) {
-                                                            float f6 = ux4Var.h[i10];
-                                                            float f7 = ux4Var.g[i10];
-                                                            float f8 = f4;
-                                                            int i11 = i;
-                                                            float f9 = 1.0f;
-                                                            while (i11 < i10) {
-                                                                float f10 = f4;
-                                                                int i12 = i11;
-                                                                while (true) {
-                                                                    float[] fArr2 = ux4Var.a;
-                                                                    if (i12 < fArr2.length) {
-                                                                        int i13 = i12 + i10;
-                                                                        float f11 = fArr2[i13];
-                                                                        float[] fArr3 = ux4Var.b;
-                                                                        float f12 = fArr3[i13];
-                                                                        float f13 = (f9 * f11) - (f8 * f12);
-                                                                        float f14 = (f11 * f8) + (f12 * f9);
-                                                                        fArr2[i13] = fArr2[i12] - f13;
-                                                                        fArr3[i13] = fArr3[i12] - f14;
-                                                                        fArr2[i12] = fArr2[i12] + f13;
-                                                                        fArr3[i12] = fArr3[i12] + f14;
-                                                                        i12 += i10 << 1;
-                                                                    }
-                                                                }
-                                                                float f15 = (f9 * f6) - (f8 * f7);
-                                                                f8 = (f8 * f6) + (f9 * f7);
-                                                                i11++;
-                                                                f9 = f15;
-                                                                f4 = f10;
-                                                            }
-                                                            i10 <<= 1;
-                                                            i = 0;
-                                                        }
-                                                        f2 = f4;
-                                                        f3 = 1.0f;
-                                                        int i14 = 0;
-                                                        while (true) {
-                                                            float[] fArr4 = ux4Var.c;
-                                                            if (i14 < fArr4.length) {
-                                                                float f16 = ux4Var.a[i14];
-                                                                float f17 = ux4Var.b[i14];
-                                                                fArr4[i14] = (float) Math.sqrt((f17 * f17) + (f16 * f16));
-                                                                i14++;
-                                                            } else if (ux4Var.e == 1) {
-                                                                int length = fArr4.length / ux4Var.d.length;
-                                                                for (int i15 = 0; i15 < ux4Var.d.length; i15++) {
-                                                                    float f18 = f2;
-                                                                    int i16 = 0;
-                                                                    while (i16 < length) {
-                                                                        int i17 = (i15 * length) + i16;
-                                                                        float[] fArr5 = ux4Var.c;
-                                                                        if (i17 < fArr5.length) {
-                                                                            f18 += fArr5[i17];
-                                                                            i16++;
-                                                                        }
-                                                                    }
-                                                                    ux4Var.d[i15] = f18 / (i16 + 1);
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                    float f19 = f2;
-                                                    for (int i18 = 0; i18 < 1024; i18++) {
-                                                        ux4 ux4Var2 = (ux4) q3aVar.c;
-                                                        float f20 = ux4Var2.a[i18];
-                                                        float f21 = ux4Var2.b[i18];
-                                                        float sqrt = ((float) Math.sqrt((f21 * f21) + (f20 * f20))) / 30.0f;
-                                                        if (sqrt > f3) {
-                                                            sqrt = f3;
-                                                        } else if (sqrt < f2) {
-                                                            sqrt = f2;
-                                                        }
-                                                        f19 += sqrt * sqrt;
-                                                    }
-                                                    float sqrt2 = (float) Math.sqrt(f19 / 1024.0f);
-                                                    float[] fArr6 = new float[7];
-                                                    fArr6[6] = sqrt2;
-                                                    int i19 = 0;
-                                                    if (sqrt2 < 0.4f) {
-                                                        while (i19 < 7) {
-                                                            fArr6[i19] = f2;
-                                                            i19++;
-                                                        }
-                                                    } else {
-                                                        while (i19 < 6) {
-                                                            int i20 = e38.z2 * i19;
-                                                            ux4 ux4Var3 = (ux4) q3aVar.c;
-                                                            float f22 = ux4Var3.a[i20];
-                                                            float f23 = ux4Var3.b[i20];
-                                                            float sqrt3 = (float) (Math.sqrt((f23 * f23) + (f22 * f22)) / 30.0d);
-                                                            fArr6[i19] = sqrt3;
-                                                            if (sqrt3 > f3) {
-                                                                fArr6[i19] = f3;
-                                                            } else if (sqrt3 < f2) {
-                                                                fArr6[i19] = f2;
-                                                            }
-                                                            i19++;
-                                                        }
-                                                    }
-                                                    if (System.currentTimeMillis() - q3aVar.b >= 64) {
-                                                        q3aVar.b = System.currentTimeMillis();
-                                                        ((rle) q3aVar.f).g0.postDelayed(new mge(q3aVar, fArr6, (byte) 14), 130L);
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    l(remaining2).put(byteBuffer).flip();
-                                    return;
-                                }
-                                gc9Var.g += remaining3;
-                                gc9Var.k = 0;
-                                gc9Var.l = 0;
-                                gc9Var.m = 0.0d;
-                                gc9Var.a.unlock();
-                            } finally {
-                                gc9Var.a.unlock();
-                            }
-                        }
-                    }
-                    f = 32768.0f;
-                    rle rleVar2 = (rle) q3aVar.f;
-                    lleVar = rleVar2.O;
-                    if (lleVar != null) {
-                    }
-                    l(remaining2).put(byteBuffer).flip();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override // wh0
-    public final void j() {
-        switch (this.i) {
-            case 1:
-                m();
-                break;
-        }
-    }
-
-    @Override // wh0
-    public final void k() {
-        switch (this.i) {
-            case 1:
-                m();
-                break;
-        }
-    }
-
-    public final void m() {
-        if (isActive()) {
-            q3a q3aVar = (q3a) this.j;
-            b50 b50Var = this.b;
-            int i = b50Var.a;
-            int i2 = b50Var.b;
-            int i3 = b50Var.c;
-            gc9 gc9Var = ((rle) q3aVar.f).P;
-            if (gc9Var != null) {
-                ReentrantLock reentrantLock = gc9Var.a;
-                reentrantLock.lock();
-                try {
-                    fc9 fc9Var = gc9Var.f;
-                    if (fc9Var == null || gc9Var.c != i) {
-                        gc9Var.f = new fc9(i / 512.0d);
-                    } else {
-                        fc9Var.b = 0;
-                        fc9Var.i = 0;
-                        fc9Var.j = false;
-                        fc9Var.p = 0.0f;
-                        fc9Var.o = 0.0f;
-                        fc9Var.q = false;
-                        fc9Var.w = 0;
-                        fc9Var.x = null;
-                        fc9Var.z = Double.NEGATIVE_INFINITY;
-                    }
-                    gc9Var.c = i;
-                    gc9Var.d = Math.max(1, i2);
-                    gc9Var.e = i3;
-                    gc9Var.g = 0L;
-                    gc9Var.k = 0;
-                    gc9Var.l = 0;
-                    gc9Var.m = 0.0d;
-                    gc9Var.i = Double.NaN;
-                    int i4 = gc9Var.h + 1;
-                    gc9Var.h = i4;
-                    an.h3(new xr7((Object) gc9Var, i4, (byte) 13));
-                } finally {
-                    reentrantLock.unlock();
-                }
+    public ll1(int i, int i2, float[] fArr) {
+        boolean z = false;
+        v2h.e("Input channel count must be positive.", i > 0);
+        v2h.e("Output channel count must be positive.", i2 > 0);
+        v2h.e("Coefficient array length is invalid.", fArr.length == i * i2);
+        this.a = i;
+        this.b = i2;
+        for (int i3 = 0; i3 < fArr.length; i3++) {
+            if (fArr[i3] < 0.0f) {
+                no6.j(jl4.p(i3, "Coefficient at index ", " is negative."));
+                throw null;
             }
         }
+        this.c = fArr;
+        int i4 = 0;
+        boolean z2 = true;
+        boolean z3 = true;
+        boolean z4 = true;
+        while (i4 < i) {
+            int i5 = 0;
+            while (i5 < i2) {
+                float f = this.c[(this.b * i4) + i5];
+                boolean z5 = i4 == i5;
+                if (f != 1.0f && z5) {
+                    z4 = false;
+                }
+                if (f != 0.0f) {
+                    z2 = false;
+                    if (!z5) {
+                        z3 = false;
+                    }
+                }
+                i5++;
+            }
+            i4++;
+        }
+        this.d = z2;
+        if (this.a == this.b && z3 && z4) {
+            z = true;
+        }
+        this.e = z;
     }
 
-    public ll1(q3a q3aVar) {
-        this.i = (byte) 1;
-        this.j = q3aVar;
+    public static ll1 a(int i, int i2) {
+        float[] fArr;
+        if (i == i2) {
+            fArr = new float[i2 * i2];
+            for (int i3 = 0; i3 < i2; i3++) {
+                fArr[(i2 * i3) + i3] = 1.0f;
+            }
+        } else if (i == 1 && i2 == 2) {
+            fArr = new float[]{1.0f, 1.0f};
+        } else {
+            if (i != 2 || i2 != 1) {
+                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+            }
+            fArr = new float[]{0.5f, 0.5f};
+        }
+        return new ll1(i, i2, fArr);
     }
 }

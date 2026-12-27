@@ -12,19 +12,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wo0 implements qhe {
+public final /* synthetic */ class wo0 implements ege {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ wo0(uk1 uk1Var) {
+    public /* synthetic */ wo0(tk1 tk1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // qhe
+    @Override // ege
     public final void a(Object obj) {
-        vh7 messageObject;
-        vh7 messageObject2;
+        hh7 messageObject;
+        hh7 messageObject2;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
@@ -38,11 +38,11 @@ public final /* synthetic */ class wo0 implements qhe {
             case 2:
                 break;
             case 3:
-                uk1.n1((View) obj);
+                tk1.n1((View) obj);
                 break;
             case 4:
                 View view2 = (View) obj;
-                if ((view2 instanceof wf2) && (messageObject = ((wf2) view2).getMessageObject()) != null) {
+                if ((view2 instanceof vf2) && (messageObject = ((vf2) view2).getMessageObject()) != null) {
                     messageObject.M1 = true;
                     messageObject.H = true;
                     break;
@@ -50,15 +50,15 @@ public final /* synthetic */ class wo0 implements qhe {
                 break;
             case 5:
                 View view3 = (View) obj;
-                if ((view3 instanceof wf2) && (messageObject2 = ((wf2) view3).getMessageObject()) != null) {
+                if ((view3 instanceof vf2) && (messageObject2 = ((vf2) view3).getMessageObject()) != null) {
                     messageObject2.M1 = true;
                     break;
                 }
                 break;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof ki9) {
-                    ((ki9) view4).c.invalidate();
+                if (view4 instanceof lh9) {
+                    ((lh9) view4).c.invalidate();
                     break;
                 }
                 break;
@@ -72,7 +72,7 @@ public final /* synthetic */ class wo0 implements qhe {
                 ((View) obj).setTranslationY(0.0f);
                 break;
             case 9:
-                ((wm3) ((View) obj)).invalidate();
+                ((vm3) ((View) obj)).invalidate();
                 break;
             case 10:
                 break;
@@ -89,10 +89,10 @@ public final /* synthetic */ class wo0 implements qhe {
                 ((View) obj).invalidate();
                 break;
             case 13:
-                ((ih5) obj).a();
+                ((gh5) obj).a();
                 break;
             case 14:
-                ((ih5) obj).b();
+                ((gh5) obj).b();
                 break;
             case 15:
                 ((Boolean) obj).getClass();
@@ -101,13 +101,13 @@ public final /* synthetic */ class wo0 implements qhe {
                 break;
             case 17:
                 View view7 = (View) obj;
-                if (view7 instanceof je7) {
-                    je7 je7Var = (je7) view7;
-                    je7Var.b.invalidate();
-                    je7Var.c.invalidate();
+                if (view7 instanceof vd7) {
+                    vd7 vd7Var = (vd7) view7;
+                    vd7Var.b.invalidate();
+                    vd7Var.c.invalidate();
                     break;
-                } else if (view7 instanceof ki9) {
-                    ((ki9) view7).c.invalidate();
+                } else if (view7 instanceof lh9) {
+                    ((lh9) view7).c.invalidate();
                     break;
                 } else {
                     view7.invalidate();
@@ -122,7 +122,7 @@ public final /* synthetic */ class wo0 implements qhe {
                         break;
                     }
                 } else {
-                    an.h3(new w07((byte) 5));
+                    an.h3(new i07((byte) 5));
                     break;
                 }
                 break;
@@ -142,32 +142,32 @@ public final /* synthetic */ class wo0 implements qhe {
                 break;
             case 22:
                 View view8 = (View) obj;
-                if (view8 instanceof ki9) {
-                    ((ki9) view8).d.a(false, true);
+                if (view8 instanceof lh9) {
+                    ((lh9) view8).d.a(false, true);
                     break;
                 }
                 break;
             case 23:
                 HashSet hashSet = (HashSet) obj;
-                String str = qo6.D0().B.f;
-                hashSet.addAll(mv9.k0());
-                SharedPreferences.Editor edit = kq7.g1().edit();
+                String str = oo6.D0().B.f;
+                hashSet.addAll(nu9.k0());
+                SharedPreferences.Editor edit = wp7.g1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                mv9.s = false;
+                nu9.s = false;
                 for (int i = 0; i < 4; i++) {
                     try {
-                        kq7.w1(i).o4.g();
+                        wp7.w1(i).o4.g();
                     } catch (Exception unused) {
                     }
                 }
                 break;
             case 24:
-                e38.e().k(((Boolean) obj).booleanValue() ? 101 : e38.m1, 4);
+                q28.e().k(((Boolean) obj).booleanValue() ? 101 : q28.m1, 4);
                 break;
             case 25:
                 View view9 = (View) obj;
@@ -178,15 +178,15 @@ public final /* synthetic */ class wo0 implements qhe {
                 break;
             case 27:
                 View view10 = (View) obj;
-                if (view10 instanceof fmb) {
-                    ((fmb) view10).a(true);
+                if (view10 instanceof glb) {
+                    ((glb) view10).a(true);
                     break;
                 }
                 break;
             default:
                 View view11 = (View) obj;
-                if (view11 instanceof fmb) {
-                    ((fmb) view11).c(true);
+                if (view11 instanceof glb) {
+                    ((glb) view11).c(true);
                     break;
                 }
                 break;

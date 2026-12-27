@@ -17,22 +17,22 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class cu0 extends FrameLayout implements hrd, a38 {
+public abstract class cu0 extends FrameLayout implements ypd, m28 {
     public static LongSparseArray I;
     public static LongSparseArray J;
     public static final int[] K = {2, 3, 4, 5, 6};
     public int H;
     public final e a;
     public final int b;
-    public final krd c;
+    public final bqd c;
     public final long d;
-    public final zob e;
+    public final aob e;
     public final ArrayList f;
     public final ArrayList h;
     public final ot0 n;
-    public final epe r;
+    public final pne r;
     public Boolean s;
     public int w;
     public float x;
@@ -44,14 +44,14 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         this.h = new ArrayList();
         this.s = null;
         this.w = an.q.y;
-        this.H = Utilities.j(pxa.q1, 6, 2);
+        this.H = Utilities.j(pwa.q1, 6, 2);
         this.a = eVar;
         int currentAccount = eVar.getCurrentAccount();
         this.b = currentAccount;
-        krd resourceProvider = eVar.getResourceProvider();
+        bqd resourceProvider = eVar.getResourceProvider();
         this.c = resourceProvider;
         this.d = j;
-        setBackgroundColor(ord.s(ord.u0(ord.X5, resourceProvider), ord.q1(0.04f, ord.u0(ord.A6, resourceProvider))));
+        setBackgroundColor(fqd.s(fqd.u0(fqd.X5, resourceProvider), fqd.q1(0.04f, fqd.u0(fqd.A6, resourceProvider))));
         LongSparseArray longSparseArray = J;
         if (longSparseArray == null) {
             longSparseArray = new LongSparseArray();
@@ -65,24 +65,24 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             longSparseArray3.put(j2, longSparseArray4);
             longSparseArray2 = longSparseArray4;
         }
-        zob zobVar = (zob) longSparseArray2.get(j);
-        if (zobVar == null) {
-            zob zobVar2 = new zob(currentAccount, j, "", null);
-            longSparseArray2.put(j, zobVar2);
-            zobVar = zobVar2;
+        aob aobVar = (aob) longSparseArray2.get(j);
+        if (aobVar == null) {
+            aob aobVar2 = new aob(currentAccount, j, "", null);
+            longSparseArray2.put(j, aobVar2);
+            aobVar = aobVar2;
         }
-        this.e = zobVar;
-        tya tyaVar = (tya) this;
-        ot0 ot0Var = new ot0(tyaVar, context);
+        this.e = aobVar;
+        uxa uxaVar = (uxa) this;
+        ot0 ot0Var = new ot0(uxaVar, context);
         this.n = ot0Var;
         ot0Var.setAllowDisallowInterceptTouch(true);
-        ot0Var.setAdapter(new wp0((byte) 1, context, tyaVar));
-        addView(ot0Var, tzg.e(-1, -1, e38.D1));
-        epe k = ot0Var.k(9, true);
+        ot0Var.setAdapter(new wp0((byte) 1, context, uxaVar));
+        addView(ot0Var, hyg.e(-1, -1, q28.D1));
+        pne k = ot0Var.k(9, true);
         this.r = k;
         k.r = 12;
-        k.setPreTabClick(new tg0(tyaVar, (byte) 12));
-        addView(k, tzg.e(-1, 42, 48));
+        k.setPreTabClick(new tg0(uxaVar, (byte) 12));
+        addView(k, hyg.e(-1, 42, 48));
         i(false);
     }
 
@@ -91,20 +91,20 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         if (eVar == null || eVar.getParentActivity() == null) {
             return;
         }
-        t42 t42Var = new t42(eVar.getParentActivity(), eVar, false, false, false, this.c);
-        t42Var.X0(1, false);
-        t42Var.f2 = true;
-        t42Var.e2 = false;
-        t42Var.y2.setText(qo6.M0(2131752044, null));
-        t42Var.s1.getClass();
+        s42 s42Var = new s42(eVar.getParentActivity(), eVar, false, false, false, this.c);
+        s42Var.X0(1, false);
+        s42Var.f2 = true;
+        s42Var.e2 = false;
+        s42Var.y2.setText(oo6.M0(2131752044, null));
+        s42Var.s1.getClass();
         ChatAttachAlertPhotoLayout.D0();
-        t42Var.g3 = new ta7((Object) this, (Object) t42Var, (Object) str, (byte) 10);
-        t42Var.v0();
-        t42Var.show();
+        s42Var.g3 = new fa7((Object) this, (Object) s42Var, (Object) str, (byte) 10);
+        s42Var.v0();
+        s42Var.show();
     }
 
     public final void b(String str) {
-        zob zobVar;
+        aob aobVar;
         TLRPC.MessageMedia messageMedia;
         if (TextUtils.isEmpty(str)) {
             return;
@@ -115,58 +115,58 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         while (true) {
             ArrayList arrayList = this.f;
             if (i >= arrayList.size()) {
-                zobVar = null;
+                aobVar = null;
                 break;
             }
-            zobVar = (zob) arrayList.get(i);
-            if (zobVar != null && TextUtils.equals(zobVar.E, str)) {
+            aobVar = (aob) arrayList.get(i);
+            if (aobVar != null && TextUtils.equals(aobVar.E, str)) {
                 break;
             } else {
                 i++;
             }
         }
-        if (zobVar != null) {
-            ArrayList arrayList2 = zobVar.i;
-            fxc fxcVar = new fxc();
+        if (aobVar != null) {
+            ArrayList arrayList2 = aobVar.i;
+            xvc xvcVar = new xvc();
             int i2 = this.b;
-            fxcVar.bot = kq7.w1(i2).s1(this.d);
-            fxcVar.lang_code = str;
+            xvcVar.bot = wp7.w1(i2).s1(this.d);
+            xvcVar.lang_code = str;
             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((vh7) arrayList2.get(i3)).l;
+                TL_stories.StoryItem storyItem = ((hh7) arrayList2.get(i3)).l;
                 if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    fxcVar.media.add(kq7.u5(messageMedia));
+                    xvcVar.media.add(wp7.u5(messageMedia));
                 }
             }
-            ConnectionsManager.getInstance(i2).sendRequest(fxcVar, null);
+            ConnectionsManager.getInstance(i2).sendRequest(xvcVar, null);
         }
         i(true);
         this.r.f(-1, 0);
     }
 
-    public abstract boolean c(vh7 vh7Var);
+    public abstract boolean c(hh7 hh7Var);
 
     public final boolean d() {
-        zob zobVar;
+        aob aobVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof yt0) || (zobVar = ((yt0) currentView).a) == null) {
+        if (!(currentView instanceof yt0) || (aobVar = ((yt0) currentView).a) == null) {
             return true;
         }
-        ArrayList arrayList = zobVar.i;
+        ArrayList arrayList = aobVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((vh7) arrayList.get(i))) {
+            if (!c((hh7) arrayList.get(i))) {
                 return false;
             }
         }
         return true;
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = e38.G5;
+        int i3 = q28.G5;
         ot0 ot0Var = this.n;
         int i4 = 0;
         if (i != i3) {
-            if (i == e38.E5) {
+            if (i == q28.E5) {
                 i(true);
                 View[] viewPages = ot0Var.getViewPages();
                 int length = viewPages.length;
@@ -182,8 +182,8 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             return;
         }
         Object obj = objArr[0];
-        zob zobVar = this.e;
-        if (obj == zobVar) {
+        aob aobVar = this.e;
+        if (obj == aobVar) {
             i(true);
             View[] viewPages2 = ot0Var.getViewPages();
             int length2 = viewPages2.length;
@@ -191,7 +191,7 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
                 View view2 = viewPages2[i4];
                 if (view2 instanceof yt0) {
                     yt0 yt0Var = (yt0) view2;
-                    if (yt0Var.a == zobVar) {
+                    if (yt0Var.a == aobVar) {
                         yt0Var.n.f();
                     }
                 }
@@ -211,23 +211,23 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         }
     }
 
-    public abstract boolean e(vh7 vh7Var);
+    public abstract boolean e(hh7 hh7Var);
 
     public final void f() {
-        zob zobVar;
+        aob aobVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof yt0) || (zobVar = ((yt0) currentView).a) == null) {
+        if (!(currentView instanceof yt0) || (aobVar = ((yt0) currentView).a) == null) {
             return;
         }
-        ArrayList arrayList = zobVar.i;
+        ArrayList arrayList = aobVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((vh7) arrayList.get(i))) {
-                e((vh7) arrayList.get(i));
+            if (!c((hh7) arrayList.get(i))) {
+                e((hh7) arrayList.get(i));
             }
         }
     }
 
-    public abstract boolean g(vh7 vh7Var);
+    public abstract boolean g(hh7 hh7Var);
 
     public String getBotPreviewsSubtitle() {
         int i;
@@ -236,18 +236,18 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         StringBuilder sb = new StringBuilder();
         View currentView = this.n.getCurrentView();
         if (currentView instanceof yt0) {
-            zob zobVar = ((yt0) currentView).a;
-            if (zobVar != null) {
-                ArrayList arrayList = zobVar.i;
+            aob aobVar = ((yt0) currentView).a;
+            if (aobVar != null) {
+                ArrayList arrayList = aobVar.i;
                 i = 0;
                 i2 = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    vh7 vh7Var = (vh7) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = vh7Var.l;
+                    hh7 hh7Var = (hh7) arrayList.get(i3);
+                    TL_stories.StoryItem storyItem = hh7Var.l;
                     if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (vh7.W4(messageMedia.document)) {
+                        if (hh7.W4(messageMedia.document)) {
                             i2++;
-                        } else if (vh7Var.l.media.photo != null) {
+                        } else if (hh7Var.l.media.photo != null) {
                             i++;
                         }
                     }
@@ -257,16 +257,16 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
                 i2 = 0;
             }
             if (i == 0 && i2 == 0) {
-                return qo6.M0(2131752960, null);
+                return oo6.M0(2131752960, null);
             }
             if (i > 0) {
-                sb.append(qo6.G(i, "Images", new Object[0]));
+                sb.append(oo6.G(i, "Images", new Object[0]));
             }
             if (i2 > 0) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(qo6.G(i2, "Videos", new Object[0]));
+                sb.append(oo6.G(i2, "Videos", new Object[0]));
             }
         }
         return sb.toString();
@@ -274,28 +274,28 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
 
     public String getCurrentLang() {
         View view;
-        zob zobVar;
+        aob aobVar;
         ot0 ot0Var = this.n;
         View[] viewPages = ot0Var.getViewPages();
         if (Math.abs(ot0Var.getCurrentPosition() - ot0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
             view = viewPages[0];
         }
-        if (!(view instanceof yt0) || (zobVar = ((yt0) view).a) == null) {
+        if (!(view instanceof yt0) || (aobVar = ((yt0) view).a) == null) {
             return null;
         }
-        return zobVar.E;
+        return aobVar.E;
     }
 
-    public zob getCurrentList() {
-        zob zobVar;
+    public aob getCurrentList() {
+        aob aobVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof yt0) || (zobVar = ((yt0) currentView).a) == null) {
+        if (!(currentView instanceof yt0) || (aobVar = ((yt0) currentView).a) == null) {
             return null;
         }
-        return zobVar;
+        return aobVar;
     }
 
-    public oo9 getCurrentListView() {
+    public pn9 getCurrentListView() {
         View currentView = this.n.getCurrentView();
         if (currentView instanceof yt0) {
             return ((yt0) currentView).c;
@@ -304,12 +304,12 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
     }
 
     public int getItemsCount() {
-        zob zobVar;
+        aob aobVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof yt0) || (zobVar = ((yt0) currentView).a) == null) {
+        if (!(currentView instanceof yt0) || (aobVar = ((yt0) currentView).a) == null) {
             return 0;
         }
-        return zobVar.i.size();
+        return aobVar.i.size();
     }
 
     public int getStartedTrackingX() {
@@ -317,22 +317,22 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
     }
 
     public final void h() {
-        zob zobVar;
+        aob aobVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof yt0) || (zobVar = ((yt0) currentView).a) == null) {
+        if (!(currentView instanceof yt0) || (aobVar = ((yt0) currentView).a) == null) {
             return;
         }
-        ArrayList arrayList = zobVar.i;
+        ArrayList arrayList = aobVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (c((vh7) arrayList.get(i))) {
-                g((vh7) arrayList.get(i));
+            if (c((hh7) arrayList.get(i))) {
+                g((hh7) arrayList.get(i));
             }
         }
     }
 
     public final void i(boolean z) {
-        zob zobVar;
-        urb urbVar;
+        aob aobVar;
+        vqb vqbVar;
         ArrayList arrayList = new ArrayList(this.e.G);
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
@@ -345,7 +345,7 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
                 arrayList.add(str);
             }
         }
-        npb S1 = kq7.w1(this.b).S1();
+        nob S1 = wp7.w1(this.b).S1();
         long j = this.d;
         ArrayList E = S1.E(j);
         if (E != null) {
@@ -354,9 +354,9 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             while (i2 < size2) {
                 Object obj2 = E.get(i2);
                 i2++;
-                mpb mpbVar = (mpb) obj2;
-                if (mpbVar != null && (urbVar = mpbVar.c) != null && urbVar.J0 == j && !TextUtils.isEmpty(urbVar.K0) && !arrayList.contains(urbVar.K0)) {
-                    arrayList.add(urbVar.K0);
+                mob mobVar = (mob) obj2;
+                if (mobVar != null && (vqbVar = mobVar.c) != null && vqbVar.J0 == j && !TextUtils.isEmpty(vqbVar.K0) && !arrayList.contains(vqbVar.K0)) {
+                    arrayList.add(vqbVar.K0);
                 }
             }
         }
@@ -372,34 +372,34 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             int i4 = 0;
             while (true) {
                 if (i4 >= arrayList4.size()) {
-                    zobVar = null;
+                    aobVar = null;
                     break;
                 } else {
-                    if (TextUtils.equals(((zob) arrayList4.get(i4)).E, str2)) {
-                        zobVar = (zob) arrayList4.get(i4);
+                    if (TextUtils.equals(((aob) arrayList4.get(i4)).E, str2)) {
+                        aobVar = (aob) arrayList4.get(i4);
                         break;
                     }
                     i4++;
                 }
             }
-            if (zobVar == null) {
-                zob zobVar2 = new zob(this.b, this.d, str2, null);
-                zobVar2.H(null);
-                zobVar = zobVar2;
+            if (aobVar == null) {
+                aob aobVar2 = new aob(this.b, this.d, str2, null);
+                aobVar2.H(null);
+                aobVar = aobVar2;
             }
-            arrayList3.add(zobVar);
+            arrayList3.add(aobVar);
         }
         ot0 ot0Var = this.n;
         ot0Var.m(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(qo6.M0(2131746275, null)));
-        hr2 hr2Var = new hr2(R.drawable.msg_filled_plus, 0);
-        hr2Var.L = 0.9f;
-        hr2Var.M = 0.9f;
-        hr2Var.K = 0.85f;
-        spannableString.setSpan(hr2Var, 0, 1, 33);
-        epe epeVar = this.r;
-        epeVar.a(-1, spannableString);
-        epeVar.b();
+        SpannableString spannableString = new SpannableString("+ ".concat(oo6.M0(2131746275, null)));
+        gr2 gr2Var = new gr2(R.drawable.msg_filled_plus, 0);
+        gr2Var.L = 0.9f;
+        gr2Var.M = 0.9f;
+        gr2Var.K = 0.85f;
+        spannableString.setSpan(gr2Var, 0, 1, 33);
+        pne pneVar = this.r;
+        pneVar.a(-1, spannableString);
+        pneVar.b();
         boolean z2 = arrayList3.size() + 1 > 1;
         Boolean bool = this.s;
         if (bool == null || bool.booleanValue() != z2) {
@@ -410,7 +410,7 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             this.s = Boolean.valueOf(z2);
             if (!z) {
                 this.x = z2 ? 1.0f : 0.0f;
-                epeVar.setTranslationY(an.M(z2 ? 0.0f : -42.0f));
+                pneVar.setTranslationY(an.M(z2 ? 0.0f : -42.0f));
                 ot0Var.setTranslationY(an.M(z2 ? 42.0f : 0.0f));
                 return;
             }
@@ -419,7 +419,7 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             ofFloat.addUpdateListener(new f0(this, (byte) 19));
             this.y.addListener(new a8((byte) 6, (Object) this, z2));
             this.y.setDuration(320L);
-            this.y.setInterpolator(d93.h);
+            this.y.setInterpolator(c93.h);
             this.y.start();
         }
     }
@@ -431,9 +431,9 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             st0 st0Var = yt0Var.c;
             for (int i = 0; i < st0Var.getChildCount(); i++) {
                 View childAt = st0Var.getChildAt(i);
-                if (childAt instanceof v1b) {
-                    v1b v1bVar = (v1b) childAt;
-                    v1bVar.j(yt0Var.J.c(v1bVar.getMessageObject()), true);
+                if (childAt instanceof w0b) {
+                    w0b w0bVar = (w0b) childAt;
+                    w0bVar.j(yt0Var.J.c(w0bVar.getMessageObject()), true);
                 }
             }
         }
@@ -457,8 +457,8 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
             longSparseArray2 = longSparseArray4;
         }
         longSparseArray2.put(this.d, this);
-        e38.f(i).b(this, e38.G5);
-        e38.f(i).b(this, e38.E5);
+        q28.f(i).b(this, q28.G5);
+        q28.f(i).b(this, q28.E5);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -474,8 +474,8 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         if (longSparseArray2 != null) {
             longSparseArray2.remove(this.d);
         }
-        e38.f(i).n(this, e38.G5);
-        e38.f(i).n(this, e38.E5);
+        q28.f(i).n(this, q28.G5);
+        q28.f(i).n(this, q28.E5);
     }
 
     public void setVisibleHeight(int i) {
@@ -490,18 +490,18 @@ public abstract class cu0 extends FrameLayout implements hrd, a38 {
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
-        krd krdVar = this.c;
+        bqd bqdVar = this.c;
         try {
-            setBackgroundColor(ord.s(ord.u0(ord.X5, krdVar), ord.q1(0.04f, ord.u0(ord.A6, krdVar))));
+            setBackgroundColor(fqd.s(fqd.u0(fqd.X5, bqdVar), fqd.q1(0.04f, fqd.u0(fqd.A6, bqdVar))));
             invalidate();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

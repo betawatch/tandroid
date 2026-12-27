@@ -1,36 +1,36 @@
 // default package
 
 import j$.util.Objects;
-import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class y06 extends jee {
-    public final jee b;
+public final class y06 extends xce {
+    public int b;
     public Object c;
-    public jee d;
+    public final /* synthetic */ xce d;
 
-    public y06(u06 u06Var) {
+    public y06(xce xceVar) {
         super((byte) 0);
-        this.b = u06Var.e.entrySet().iterator();
-        this.c = null;
-        this.d = i76.e;
+        this.d = xceVar;
     }
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
+        return this.b > 0 || this.d.hasNext();
     }
 
     @Override // java.util.Iterator
     public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((o06) entry.getValue()).iterator();
+        int i = this.b;
+        if (i <= 0) {
+            b68 b68Var = (b68) this.d.next();
+            this.c = b68Var.a;
+            i = b68Var.a();
+            this.b = i;
         }
+        this.b = i - 1;
         Object obj = this.c;
         Objects.requireNonNull(obj);
-        return new p06(obj, this.d.next());
+        return obj;
     }
 }

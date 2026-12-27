@@ -1,37 +1,53 @@
 // default package
 
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bgf implements wp {
-    public static final bgf c;
-    public final boolean a;
-    public final String b;
+public final class bgf extends o9f {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    static {
-        l8b l8bVar = new l8b((byte) 14, false);
-        l8bVar.b = Boolean.FALSE;
-        c = new bgf(l8bVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bgf(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public bgf(l8b l8bVar) {
-        this.a = ((Boolean) l8bVar.b).booleanValue();
-        this.b = (String) l8bVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // o9f
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                h7h.a(status, Boolean.valueOf(z), this.c);
+                break;
         }
-        if (!(obj instanceof bgf)) {
-            return false;
-        }
-        bgf bgfVar = (bgf) obj;
-        return a3h.a(null, null) && this.a == bgfVar.a && a3h.a(this.b, bgfVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override // o9f
+    public final void R(Status status, lh8 lh8Var) {
+        switch (this.b) {
+            case 0:
+                int i = fa0.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(bxf.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(lh8Var);
+                    break;
+                }
+        }
+    }
+
+    @Override // o9f
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                h7h.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

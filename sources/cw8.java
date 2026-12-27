@@ -1,23 +1,48 @@
 // default package
 
-import android.media.MediaRouter;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cw8 extends d97 {
-    public final MediaRouter.RouteInfo a;
+public final class cw8 implements Handler.Callback {
+    public final s63 a;
+    public final vv6 b;
+    public va3 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = ufe.r(this);
+    public final qt c = new qt((byte) 1);
 
-    public cw8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
+    public cw8(va3 va3Var, vv6 vv6Var, s63 s63Var) {
+        this.f = va3Var;
+        this.b = vv6Var;
+        this.a = s63Var;
     }
 
-    @Override // d97
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override // d97
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            aw8 aw8Var = (aw8) message.obj;
+            long j = aw8Var.a;
+            long j2 = aw8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
+        }
+        return true;
     }
 }

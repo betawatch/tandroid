@@ -3,159 +3,154 @@
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Rect;
 import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lz4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
+public class lz4 extends ScrollView {
+    public final int a;
+    public final dv6 b;
     public final ArrayList c;
-    public cp5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
+    public final kz4 d;
+    public int e;
+    public iz4 f;
+    public boolean h;
     public int n;
-    public final /* synthetic */ mz4 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lz4(mz4 mz4Var, Context context) {
+    public lz4(Context context, int i) {
         super(context);
-        this.r = mz4Var;
+        this.b = new dv6();
         this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+        this.a = i;
+        kz4 kz4Var = new kz4(this, context);
+        this.d = kz4Var;
+        setVerticalScrollBarEnabled(false);
+        addView(kz4Var, hyg.c(-2.0f, -1));
+    }
+
+    public void a(ap5 ap5Var) {
+        kz4 kz4Var = this.d;
+        ArrayList arrayList = kz4Var.c;
+        lz4 lz4Var = kz4Var.r;
+        lz4Var.c.add(ap5Var);
+        if (!ap5Var.d) {
+            lz4Var.b.k(ap5Var.getUid(), ap5Var);
+        }
+        AnimatorSet animatorSet = kz4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            kz4Var.a.setupEndValues();
+            kz4Var.a.cancel();
+        }
+        kz4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        kz4Var.a = animatorSet2;
+        animatorSet2.addListener(new jz4(kz4Var, (byte) 1));
+        kz4Var.a.setDuration(150L);
+        kz4Var.d = ap5Var;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(kz4Var.d, (Property<ap5, Float>) View.SCALE_X, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(kz4Var.d, (Property<ap5, Float>) View.SCALE_Y, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(kz4Var.d, (Property<ap5, Float>) View.ALPHA, 0.0f, 1.0f));
+        kz4Var.addView(ap5Var);
+    }
+
+    public void b() {
+        kz4 kz4Var = this.d;
+        ArrayList arrayList = kz4Var.c;
+        lz4 lz4Var = kz4Var.r;
+        lz4Var.h = true;
+        ArrayList arrayList2 = lz4Var.c;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        arrayList2.clear();
+        ArrayList arrayList4 = kz4Var.e;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList3);
+        for (int i = 0; i < arrayList3.size(); i++) {
+            ((ap5) arrayList3.get(i)).setOnClickListener(null);
+        }
+        AnimatorSet animatorSet = kz4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            kz4Var.a.setupEndValues();
+            kz4Var.a.cancel();
+        }
+        kz4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        kz4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5((Object) kz4Var, (Object) arrayList3, (byte) 25));
+        arrayList.clear();
+        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+            ap5 ap5Var = (ap5) arrayList3.get(i2);
+            arrayList.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.SCALE_X, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.ALPHA, 1.0f, 0.0f));
+        }
+        kz4Var.requestLayout();
+    }
+
+    public void c(ap5 ap5Var) {
+        kz4 kz4Var = this.d;
+        ArrayList arrayList = kz4Var.e;
+        ArrayList arrayList2 = kz4Var.c;
+        lz4 lz4Var = kz4Var.r;
+        lz4Var.h = true;
+        if (!ap5Var.d) {
+            lz4Var.b.l(ap5Var.getUid());
+        }
+        lz4Var.c.remove(ap5Var);
+        ap5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = kz4Var.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            kz4Var.a.cancel();
+        }
+        kz4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        kz4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5((Object) kz4Var, (Object) ap5Var, (byte) 24));
+        kz4Var.a.setDuration(150L);
+        arrayList.clear();
+        arrayList.add(ap5Var);
+        arrayList2.clear();
+        arrayList2.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.SCALE_X, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(ap5Var, (Property<ap5, Float>) View.ALPHA, 1.0f, 0.0f));
+        kz4Var.requestLayout();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        float f = this.e;
+        float y = motionEvent.getY();
+        if (action != 0 || y <= f) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int E;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - an.M(26.0f);
-        int M2 = an.M(10.0f);
-        int M3 = an.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
+    public ViewGroup getSpansContainer() {
+        return this.d;
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.h) {
+            this.h = false;
+            return false;
         }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof cp5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = de9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                        i4 = b2;
-                    }
-                }
-                if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = de9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i5 = b2;
-                }
-                int M4 = an.M(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(an.M(13.0f) + i5);
-                        childAt.setTranslationY(M3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
-                    } else {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, M2);
-                    }
-                }
-                if (!contains) {
-                    i4 = de9.v(9.0f, childAt.getMeasuredWidth(), i4);
-                }
-                i5 = de9.v(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
-            }
-            i3++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (an.S1()) {
-            E = an.M(372.0f) / 3;
-        } else {
-            Point point = an.q;
-            E = g19.E(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i4 < E) {
-            M2 += an.M(40.0f);
-        }
-        if (M - i5 < E) {
-            M3 += an.M(40.0f);
-        }
-        boolean z = this.b;
-        mz4 mz4Var = this.r;
-        if (z) {
-            b = b4;
-        } else {
-            int M5 = an.M(42.0f) + M3;
-            mz4Var.n = M2;
-            if (this.a != null) {
-                this.h = an.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new kz4(this, b));
-                this.f = e38.f(mz4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
-            }
-        }
-        int i6 = this.n;
-        mz4Var.e = i6 > 0 ? an.M(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        jz4 jz4Var = mz4Var.f;
-        if (jz4Var != null) {
-            jz4Var.a(mz4Var.e);
-        }
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = dd9.v(20.0f, this.n, rect.top);
+        rect.bottom = dd9.v(50.0f, this.n, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    public void setDelegate(iz4 iz4Var) {
+        this.f = iz4Var;
     }
 }

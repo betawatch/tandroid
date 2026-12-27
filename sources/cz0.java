@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class cz0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -29,32 +29,32 @@ public final class cz0 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 nz0 nz0Var = (nz0) obj;
-                nz0Var.W = gr2.f(1.0f, i2, i);
+                nz0Var.W = fr2.f(1.0f, i2, i);
                 nz0Var.h();
                 break;
             case 1:
-                ul5 ul5Var = (ul5) obj;
-                ul5Var.P = i2;
-                ul5Var.Q = i;
-                ul5Var.J.setColorFilter(new PorterDuffColorFilter(ul5Var.P, PorterDuff.Mode.MULTIPLY));
-                ul5Var.I.setColor(ul5Var.P);
-                ul5Var.r.setColor(ul5Var.Q);
-                ul5Var.N.d(gr2.p(ul5Var.Q, 38));
+                sl5 sl5Var = (sl5) obj;
+                sl5Var.P = i2;
+                sl5Var.Q = i;
+                sl5Var.J.setColorFilter(new PorterDuffColorFilter(sl5Var.P, PorterDuff.Mode.MULTIPLY));
+                sl5Var.I.setColor(sl5Var.P);
+                sl5Var.r.setColor(sl5Var.Q);
+                sl5Var.N.d(fr2.p(sl5Var.Q, 38));
                 break;
             case 2:
-                pm5 pm5Var = (pm5) obj;
-                pm5Var.E0 = i2;
-                pm5Var.F0 = i2;
-                pm5Var.G0 = i;
-                pm5Var.W.setColor(i);
-                if (pm5Var.V > 0.0f) {
-                    pm5Var.invalidate();
+                nm5 nm5Var = (nm5) obj;
+                nm5Var.E0 = i2;
+                nm5Var.F0 = i2;
+                nm5Var.G0 = i;
+                nm5Var.W.setColor(i);
+                if (nm5Var.V > 0.0f) {
+                    nm5Var.invalidate();
                     break;
                 }
                 break;
             default:
                 if (i2 != i) {
-                    ((lvb) obj).Q(i2, i);
+                    ((nub) obj).Q(i2, i);
                     break;
                 }
                 break;

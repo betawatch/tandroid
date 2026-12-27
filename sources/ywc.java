@@ -6,38 +6,36 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class ywc extends TLMethod {
-    public boolean auto_code_entry;
-    public String first_name;
+    public TLRPC.TL_chatAdminRights admin_rights;
+    public TLRPC.InputChannel channel;
     private int flags;
-    public String last_name;
-    public boolean no_joined_notifications;
-    public String phone_code_hash;
-    public String phone_number;
+    public String rank;
+    public TLRPC.InputUser user_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.signUp";
+        return "channels.editAdmin";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1429752041);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        outputSerializedData.writeInt32(-1701270168);
+        int flag = TLObject.setFlag(this.flags, 1, this.rank != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
+        this.admin_rights.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.rank);
+        }
     }
 }

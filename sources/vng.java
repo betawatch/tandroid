@@ -1,44 +1,71 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vng extends cj0 {
-    public final j5g q;
+public abstract class vng {
+    protected int zza;
 
-    public vng(j5g j5gVar, xdf xdfVar) {
-        super(jn2.j, xdfVar);
-        this.q = j5gVar;
-    }
-
-    @Override // cj0
-    public final void n(sb5 sb5Var) {
-        j5g j5gVar = this.q;
-        tyg tygVar = (tyg) sb5Var;
-        otg otgVar = new otg(this);
-        try {
-            nog nogVar = j5gVar.r;
-            int c = nogVar.c();
-            byte[] bArr = new byte[c];
-            hgg.b(nogVar, bArr, c);
-            j5gVar.b = bArr;
-            dhh dhhVar = (dhh) tygVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = isf.a;
-            obtain.writeStrongBinder(otgVar);
-            obtain.writeInt(1);
-            j5gVar.writeToParcel(obtain, 0);
-            try {
-                dhhVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
+    public static void a(List list, List list2) {
+        Charset charset = lyg.a;
+        list.getClass();
+        if (list instanceof j1h) {
+            List zzd = ((j1h) list).zzd();
+            j1h j1hVar = (j1h) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    int size2 = j1hVar.size() - size;
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(size2);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size3 = j1hVar.size() - 1; size3 >= size; size3--) {
+                        j1hVar.remove(size3);
+                    }
+                    j9f.i(sb2);
+                    return;
+                }
+                if (obj instanceof xsg) {
+                    j1hVar.f((xsg) obj);
+                } else {
+                    j1hVar.add((String) obj);
+                }
             }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+            return;
+        }
+        if (list instanceof d6h) {
+            list2.addAll(list);
+            return;
+        }
+        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+        }
+        int size4 = list2.size();
+        for (Object obj2 : list) {
+            if (obj2 == null) {
+                int size5 = list2.size() - size4;
+                StringBuilder sb3 = new StringBuilder(37);
+                sb3.append("Element at index ");
+                sb3.append(size5);
+                sb3.append(" is null.");
+                String sb4 = sb3.toString();
+                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
+                    list2.remove(size6);
+                }
+                j9f.i(sb4);
+                return;
+            }
+            list2.add(obj2);
         }
     }
+
+    public abstract void b(int i);
+
+    public abstract int c();
 }

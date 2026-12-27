@@ -1,57 +1,47 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hg2 extends ac2 {
-    @Override // zn1
-    public final void c0(vh7 vh7Var, boolean z) {
-        super.c0(vh7Var, z || (vh7Var != null && vh7Var.D == 21));
+public final /* synthetic */ class hg2 implements ege {
+    public final /* synthetic */ w66 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ qx1 e;
+    public final /* synthetic */ bqd f;
+
+    public /* synthetic */ hg2(w66 w66Var, int i, long j, long j2, qx1 qx1Var, bqd bqdVar) {
+        this.a = w66Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = qx1Var;
+        this.f = bqdVar;
     }
 
-    @Override // ac2, bc2, zn1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // ac2, bc2, zn1, rw5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // ac2, bc2, zn1
-    public nh7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // zn1
-    public xd2 getItemType() {
-        return xd2.J;
-    }
-
-    @Override // ac2, bc2, zn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // ac2, bc2, zn1, rw5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // ac2
-    public final s71 l0() {
-        return new o28(this, getCurrentAccount(), getResourcesProvider());
-    }
-
-    @Override // ac2, bc2, zn1, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        vh7 messageObject = getMessageObject();
-        if (messageObject == null || messageObject.D != 21) {
+    @Override // ege
+    public final void a(Object obj) {
+        Integer num = (Integer) obj;
+        this.a.v();
+        int intValue = num.intValue();
+        int i = this.b;
+        long j = this.c;
+        long j2 = this.d;
+        qx1 qx1Var = this.e;
+        bqd bqdVar = this.f;
+        if (intValue != 0) {
+            o48.n(i).H(j, num.intValue(), j2);
+            if (w51.a(qx1Var)) {
+                w51.z(qx1Var, 5, num.intValue(), bqdVar).j();
+                return;
+            }
             return;
         }
-        super.c0(messageObject, true);
+        if (wp7.w1(i).t2(j, j2, null)) {
+            o48.n(i).G(j, j2, false);
+        }
+        if (w51.a(qx1Var)) {
+            w51.z(qx1Var, 4, num.intValue(), bqdVar).j();
+        }
     }
 }

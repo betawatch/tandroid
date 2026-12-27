@@ -8,77 +8,77 @@ import android.os.Build;
 import java.util.LinkedHashMap;
 import java.util.concurrent.LinkedBlockingQueue;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vm0 extends kv2 {
+public final class vm0 extends jv2 {
     public final LinkedBlockingQueue d;
-    public final h95 e;
+    public final g95 e;
     public final boolean f;
-    public hi3 h;
-    public o95 n;
+    public gi3 h;
+    public n95 n;
     public int r;
     public boolean s;
     public boolean w;
 
-    public vm0(h95 h95Var, fke fkeVar, boolean z) {
-        super(fkeVar);
-        this.e = h95Var;
+    public vm0(g95 g95Var, qie qieVar, boolean z) {
+        super(qieVar);
+        this.e = g95Var;
         this.d = new LinkedBlockingQueue();
         this.f = z;
     }
 
-    @Override // l95
+    @Override // k95
     public final void C() {
-        ((fke) this.a).f(new tm0(this, (byte) 1), true);
+        ((qie) this.a).f(new tm0(this, (byte) 1), true);
     }
 
-    @Override // kv2
+    @Override // jv2
     public final void e() {
         this.d.clear();
         this.w = false;
         this.s = false;
         this.r = 0;
-        o95 o95Var = this.n;
-        if (o95Var != null) {
+        n95 n95Var = this.n;
+        if (n95Var != null) {
             try {
-                o95Var.a();
+                n95Var.a();
                 this.n = null;
-            } catch (q95 e) {
-                throw ake.a(e, -9223372036854775807L);
+            } catch (p95 e) {
+                throw lie.a(e, -9223372036854775807L);
             }
         }
         super.e();
     }
 
-    @Override // kv2
-    public final void i(final Bitmap bitmap, final j05 j05Var, final by2 by2Var) {
-        ((fke) this.a).f(new eke() { // from class: sm0
-            @Override // eke
+    @Override // jv2
+    public final void i(final Bitmap bitmap, final i05 i05Var, final ay2 ay2Var) {
+        ((qie) this.a).f(new pie() { // from class: sm0
+            @Override // pie
             public final void run() {
-                by2 by2Var2 = by2Var;
-                i4h.e("Bitmap queued but no timestamps provided.", by2Var2.b());
+                ay2 ay2Var2 = ay2Var;
+                v2h.e("Bitmap queued but no timestamps provided.", ay2Var2.b());
                 vm0 vm0Var = vm0.this;
-                vm0Var.d.add(new um0(bitmap, j05Var, by2Var2));
+                vm0Var.d.add(new um0(bitmap, i05Var, ay2Var2));
                 vm0Var.u();
                 vm0Var.s = false;
             }
         }, true);
     }
 
-    @Override // kv2
+    @Override // jv2
     public final void l() {
-        ((fke) this.a).f(new tm0(this, (byte) 2), true);
+        ((qie) this.a).f(new tm0(this, (byte) 2), true);
     }
 
-    @Override // kv2
-    public final void q(hi3 hi3Var) {
+    @Override // jv2
+    public final void q(gi3 gi3Var) {
         this.r = 0;
-        this.h = hi3Var;
+        this.h = gi3Var;
     }
 
-    @Override // kv2
+    @Override // jv2
     public final void s() {
-        ((fke) this.a).f(new tm0(this, (byte) 0), true);
+        ((qie) this.a).f(new tm0(this, (byte) 0), true);
     }
 
     public final void u() {
@@ -86,64 +86,64 @@ public final class vm0 extends kv2 {
             return;
         }
         um0 um0Var = (um0) this.d.element();
-        j05 j05Var = um0Var.b;
-        by2 by2Var = um0Var.c;
-        i4h.q(by2Var.b());
+        i05 i05Var = um0Var.b;
+        ay2 ay2Var = um0Var.c;
+        v2h.q(ay2Var.b());
         long j = um0Var.b.b;
-        i4h.q(by2Var.b());
-        int i = by2Var.e;
-        by2Var.e = i + 1;
-        long round = Math.round(by2Var.b * i);
-        i4h.q(round >= 0);
+        v2h.q(ay2Var.b());
+        int i = ay2Var.e;
+        ay2Var.e = i + 1;
+        long round = Math.round(ay2Var.b * i);
+        v2h.q(round >= 0);
         long j2 = round + j;
         if (!this.w) {
             this.w = true;
             Bitmap bitmap = um0Var.a;
             try {
-                o95 o95Var = this.n;
-                if (o95Var != null) {
-                    o95Var.a();
+                n95 n95Var = this.n;
+                if (n95Var != null) {
+                    n95Var.a();
                 }
                 int[] iArr = new int[1];
                 GLES20.glGenTextures(1, iArr, 0);
-                ylf.d();
+                qkf.d();
                 int i2 = iArr[0];
-                ylf.a(bitmap.getWidth(), bitmap.getHeight());
-                ylf.b(3553, i2, 9729);
+                qkf.a(bitmap.getWidth(), bitmap.getHeight());
+                qkf.b(3553, i2, 9729);
                 GLUtils.texImage2D(3553, 0, bitmap, 0);
-                ylf.d();
-                cx4 cx4Var = j05Var.a;
-                this.n = new o95(i2, -1, cx4Var.A, cx4Var.B);
+                qkf.d();
+                bx4 bx4Var = i05Var.a;
+                this.n = new n95(i2, -1, bx4Var.A, bx4Var.B);
                 if (Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-                    hi3 hi3Var = this.h;
-                    hi3Var.getClass();
+                    gi3 gi3Var = this.h;
+                    gi3Var.getClass();
                     Gainmap gainmap = bitmap.getGainmap();
                     gainmap.getClass();
-                    hi3Var.m(gainmap);
+                    gi3Var.m(gainmap);
                 }
                 if (this.f) {
-                    hi3 hi3Var2 = this.h;
-                    hi3Var2.getClass();
-                    i4h.q(hi3Var2.a.c == 1);
-                    hi3Var2.u = true;
-                    hi3Var2.v = false;
+                    gi3 gi3Var2 = this.h;
+                    gi3Var2.getClass();
+                    v2h.q(gi3Var2.a.c == 1);
+                    gi3Var2.u = true;
+                    gi3Var2.v = false;
                 }
-            } catch (q95 e) {
-                throw ake.a(e, -9223372036854775807L);
+            } catch (p95 e) {
+                throw lie.a(e, -9223372036854775807L);
             }
         }
         this.r--;
-        hi3 hi3Var3 = this.h;
-        hi3Var3.getClass();
-        h95 h95Var = this.e;
-        o95 o95Var2 = this.n;
-        o95Var2.getClass();
-        hi3Var3.c(h95Var, o95Var2, j2);
-        cx4 cx4Var2 = j05Var.a;
-        int i3 = cx4Var2.A;
-        int i4 = cx4Var2.B;
-        LinkedHashMap linkedHashMap = je3.a;
-        synchronized (je3.class) {
+        gi3 gi3Var3 = this.h;
+        gi3Var3.getClass();
+        g95 g95Var = this.e;
+        n95 n95Var2 = this.n;
+        n95Var2.getClass();
+        gi3Var3.c(g95Var, n95Var2, j2);
+        bx4 bx4Var2 = i05Var.a;
+        int i3 = bx4Var2.A;
+        int i4 = bx4Var2.B;
+        LinkedHashMap linkedHashMap = ie3.a;
+        synchronized (ie3.class) {
         }
         if (um0Var.c.b()) {
             return;
@@ -151,10 +151,10 @@ public final class vm0 extends kv2 {
         this.w = false;
         ((um0) this.d.remove()).a.recycle();
         if (this.d.isEmpty() && this.s) {
-            hi3 hi3Var4 = this.h;
-            hi3Var4.getClass();
-            hi3Var4.b();
-            je3.c();
+            gi3 gi3Var4 = this.h;
+            gi3Var4.getClass();
+            gi3Var4.b();
+            ie3.c();
             this.s = false;
         }
     }

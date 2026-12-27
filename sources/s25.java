@@ -1,28 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class s25 implements ValueAnimator.AnimatorUpdateListener {
+public final class s25 extends go9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yo0 b;
+    public final /* synthetic */ b35 b;
 
-    public /* synthetic */ s25(yo0 yo0Var, byte b) {
+    public /* synthetic */ s25(b35 b35Var, byte b) {
         this.a = b;
-        this.b = yo0Var;
+        this.b = b35Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // go9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        yo0 yo0Var = this.b;
+        b35 b35Var = this.b;
         switch (b) {
             case 0:
-                ((c35) yo0Var.c).invalidate();
+                b35Var.invalidate();
                 break;
             default:
-                ((c35) yo0Var.c).invalidate();
+                t7 t7Var = b35Var.K;
+                if (b35Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
+                    an.x1(t7Var.getSearchContainer());
+                    break;
+                }
                 break;
         }
     }

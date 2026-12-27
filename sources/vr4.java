@@ -1,30 +1,32 @@
 // default package
 
-import android.app.Application;
 import android.content.Context;
-import android.util.Log;
+import java.io.File;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vr4 {
-    public final yq4 a;
-    public final rta b;
+public final /* synthetic */ class vr4 implements t05 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    public vr4(yq4 yq4Var, rta rtaVar, c23 c23Var, pta ptaVar) {
-        yq4Var.getClass();
-        rtaVar.getClass();
-        c23Var.getClass();
-        ptaVar.getClass();
-        this.a = yq4Var;
-        this.b = rtaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        yq4Var.a();
-        Context applicationContext = yq4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(ptaVar);
-            i2g.b(fng.a(c23Var), new ur4(this, ptaVar, null, (byte) 0));
-        } else {
-            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+    public /* synthetic */ vr4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override // t05
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = dog.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                wr4.b(a);
+                return a;
+            default:
+                File a2 = dog.a(context, "firebaseSessions/sessionDataStore.data");
+                wr4.b(a2);
+                return a2;
         }
     }
 }

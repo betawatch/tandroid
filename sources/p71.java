@@ -1,84 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class p71 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+public final /* synthetic */ class p71 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r71 b;
+    public final /* synthetic */ q71 c;
 
-    public p71(rd8 rd8Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = rd8Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    public /* synthetic */ p71(r71 r71Var, q71 q71Var, byte b) {
+        this.a = b;
+        this.b = r71Var;
+        this.c = q71Var;
     }
 
-    public final float a(float f) {
-        return kl4.z(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        q71 q71Var = this.c;
+        r71 r71Var = this.b;
+        switch (b) {
+            case 0:
+                r71Var.a.post(new p71(r71Var, q71Var, b2));
+                break;
+            default:
+                r71Var.f0 = false;
+                zb2 zb2Var = r71Var.a;
+                zb2Var.getMessageObject().N0 = true;
+                q71Var.f.clear();
+                zb2Var.invalidate();
+                break;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void c(boolean z) {
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new f0(this, (byte) 24));
-            this.g.addListener(new a8((byte) 8, (Object) this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(d93.f);
-                this.g.setDuration((long) (this.b * 60.0f));
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration((long) (this.c * 350.0f));
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
-        }
-    }
-
-    public p71(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public p71(View view) {
-        this(view, 1.0f, 5.0f);
     }
 }

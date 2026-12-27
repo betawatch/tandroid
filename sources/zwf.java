@@ -1,32 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zwf implements Executor {
-    public static final zwf a;
-    public static final /* synthetic */ zwf[] b;
+public final class zwf implements f68 {
+    public static final zwf a = new zwf();
 
     static {
-        zwf zwfVar = new zwf("INSTANCE", 0);
-        a = zwfVar;
-        b = new zwf[]{zwfVar};
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
     }
 
-    public static zwf[] values() {
-        return (zwf[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

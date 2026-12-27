@@ -1,43 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class rxf {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
-        }
-    }
+public final class rxf extends PhantomReference {
+    public final Set a;
+    public final px b;
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    public /* synthetic */ rxf(wm2 wm2Var, ReferenceQueue referenceQueue, Set set, px pxVar) {
+        super(wm2Var, referenceQueue);
+        this.a = set;
+        this.b = pxVar;
     }
 }

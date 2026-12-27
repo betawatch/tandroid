@@ -1,413 +1,193 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.PathInterpolator;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class o1f {
-    public final t42 a;
-    public final ViewGroup b;
-    public final View c;
-    public final vye d;
-    public final pxe e;
-    public final TL_wallet.walletTransaction f;
-    public final Runnable g;
-    public final m1f h;
-    public final vye i;
-    public final e1f j = new e1f();
-    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-    public final float l;
-    public final AnimatorSet m;
-    public final RectF n;
-    public final RectF o;
-    public m6e p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public final long t;
-    public final l1f u;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o1f implements ve, sp3 {
+    public final /* synthetic */ p1f a;
 
-    /* JADX WARN: Type inference failed for: r1v3, types: [l1f] */
-    public o1f(ViewGroup viewGroup, View view, vye vyeVar, pxe pxeVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, t42 t42Var) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.m = animatorSet;
-        this.o = new RectF();
-        this.t = SystemClock.uptimeMillis();
-        final byte b = 0;
-        this.u = new Runnable(this) { // from class: l1f
-            public final /* synthetic */ o1f b;
+    public /* synthetic */ o1f(p1f p1fVar) {
+        this.a = p1fVar;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // sp3
+    public final boolean I() {
+        return false;
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                m6e m6eVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b2 = b;
-                o1f o1fVar = this.b;
-                switch (b2) {
-                    case 0:
-                        vye vyeVar2 = o1fVar.d;
-                        ViewGroup viewGroup2 = o1fVar.b;
-                        AnimatorSet animatorSet2 = o1fVar.m;
-                        vye vyeVar3 = o1fVar.i;
-                        RectF rectF = o1fVar.o;
-                        RectF rectF2 = o1fVar.n;
-                        if (!o1fVar.s && !o1fVar.r) {
-                            o1fVar.e();
-                            o1fVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            pxe pxeVar2 = o1fVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = o1fVar.f;
-                            cee ceeVar = pxeVar2.C0[0];
-                            m6e m6eVar2 = null;
-                            if (ceeVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < ceeVar.getChildCount()) {
-                                        View childAt = ceeVar.getChildAt(i);
-                                        if ((childAt instanceof m6e) && (wallettransaction2 = (m6eVar = (m6e) childAt).c0) != null && k6e.j(wallettransaction2, wallettransaction3)) {
-                                            m6eVar2 = m6eVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (m6eVar2 != null && m6eVar2.getWidth() > 0) {
-                                m6e m6eVar3 = o1fVar.p;
-                                if (m6eVar3 != m6eVar2) {
-                                    if (m6eVar3 != null) {
-                                        m6eVar3.f(false);
-                                    }
-                                    o1fVar.p = m6eVar2;
-                                    m6eVar2.f(true);
-                                }
-                                vye pendingDiamond = o1fVar.p.getPendingDiamond();
-                                if (o1fVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !o1fVar.p.isLayoutRequested()) {
-                                    rectF.set(o1fVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        o1fVar.r = true;
-                                        vyeVar3.c(vyeVar2);
-                                        vyeVar3.setAlpha(1.0f);
-                                        vyeVar2.setAlpha(0.0f);
-                                        o1fVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        break;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - o1fVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                o1fVar.h.postOnAnimation(o1fVar.u);
-                                break;
-                            } else {
-                                o1fVar.r = true;
-                                vyeVar3.setAlpha(0.0f);
-                                animatorSet2.setDuration(180L);
-                                animatorSet2.start();
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        o1fVar.q = true;
-                        break;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        o3b o3bVar;
+        o3b o3bVar2;
+        int i2;
+        p1f p1fVar = this.a;
+        WallpapersListActivity wallpapersListActivity = p1fVar.a;
+        Activity parentActivity = wallpapersListActivity.getParentActivity();
+        LongSparseArray longSparseArray = wallpapersListActivity.i0;
+        byte b = 3;
+        df dfVar2 = new df(3, null, parentActivity);
+        wallpapersListActivity.P = dfVar2;
+        dfVar2.m0 = false;
+        dfVar2.show();
+        int[] iArr = {0};
+        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
+            Object valueAt = longSparseArray.valueAt(i3);
+            if (valueAt instanceof r1f) {
+                r1f r1fVar = (r1f) valueAt;
+                TLRPC.WallPaper wallPaper = r1fVar.k;
+                if (wallPaper == null || wallPaper.id >= 0) {
+                    valueAt = wallPaper;
+                } else {
+                    ms7 messagesStorage = wallpapersListActivity.getMessagesStorage();
+                    messagesStorage.a.b(new nr7(messagesStorage, r1fVar.k.id, b));
+                    wallpapersListActivity.f0.remove(r1fVar);
+                    wallpapersListActivity.d0.remove(r1fVar.a());
                 }
             }
-        };
-        this.a = t42Var;
-        this.b = viewGroup;
-        this.c = view;
-        this.d = vyeVar;
-        this.l = vyeVar.getAlpha();
-        this.e = pxeVar;
-        this.f = wallettransaction;
-        this.g = runnable;
-        RectF a = a(vyeVar, viewGroup);
-        this.n = a;
-        m1f m1fVar = new m1f(this, viewGroup.getContext());
-        this.h = m1fVar;
-        m1fVar.setClipChildren(false);
-        m1fVar.setClipToPadding(false);
-        final byte b2 = 1;
-        m1fVar.setClickable(true);
-        vye vyeVar2 = new vye(60, viewGroup.getContext(), true);
-        this.i = vyeVar2;
-        vyeVar2.setContinuousRotation(540.0f);
-        vyeVar2.c(vyeVar);
-        vyeVar2.setAlpha(0.0f);
-        m1fVar.addView(vyeVar2, tzg.e(60, 60, 51));
-        viewGroup.addView(m1fVar, new ViewGroup.LayoutParams(-1, -1));
-        c(a.centerX(), a.centerY(), a.width());
-        vyeVar2.l(new Runnable(this) { // from class: l1f
-            public final /* synthetic */ o1f b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                m6e m6eVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b22 = b2;
-                o1f o1fVar = this.b;
-                switch (b22) {
-                    case 0:
-                        vye vyeVar22 = o1fVar.d;
-                        ViewGroup viewGroup2 = o1fVar.b;
-                        AnimatorSet animatorSet2 = o1fVar.m;
-                        vye vyeVar3 = o1fVar.i;
-                        RectF rectF = o1fVar.o;
-                        RectF rectF2 = o1fVar.n;
-                        if (!o1fVar.s && !o1fVar.r) {
-                            o1fVar.e();
-                            o1fVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            pxe pxeVar2 = o1fVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = o1fVar.f;
-                            cee ceeVar = pxeVar2.C0[0];
-                            m6e m6eVar2 = null;
-                            if (ceeVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < ceeVar.getChildCount()) {
-                                        View childAt = ceeVar.getChildAt(i);
-                                        if ((childAt instanceof m6e) && (wallettransaction2 = (m6eVar = (m6e) childAt).c0) != null && k6e.j(wallettransaction2, wallettransaction3)) {
-                                            m6eVar2 = m6eVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (m6eVar2 != null && m6eVar2.getWidth() > 0) {
-                                m6e m6eVar3 = o1fVar.p;
-                                if (m6eVar3 != m6eVar2) {
-                                    if (m6eVar3 != null) {
-                                        m6eVar3.f(false);
-                                    }
-                                    o1fVar.p = m6eVar2;
-                                    m6eVar2.f(true);
-                                }
-                                vye pendingDiamond = o1fVar.p.getPendingDiamond();
-                                if (o1fVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !o1fVar.p.isLayoutRequested()) {
-                                    rectF.set(o1fVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        o1fVar.r = true;
-                                        vyeVar3.c(vyeVar22);
-                                        vyeVar3.setAlpha(1.0f);
-                                        vyeVar22.setAlpha(0.0f);
-                                        o1fVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        break;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - o1fVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                o1fVar.h.postOnAnimation(o1fVar.u);
-                                break;
-                            } else {
-                                o1fVar.r = true;
-                                vyeVar3.setAlpha(0.0f);
-                                animatorSet2.setDuration(180L);
-                                animatorSet2.start();
-                                break;
-                            }
-                        }
-                        break;
-                    default:
-                        o1fVar.q = true;
-                        break;
+            if (valueAt instanceof TLRPC.WallPaper) {
+                iArr[0] = iArr[0] + 1;
+                TLRPC.WallPaper wallPaper2 = (TLRPC.WallPaper) valueAt;
+                ssc sscVar = new ssc();
+                sscVar.settings = new TLRPC.TL_wallPaperSettings();
+                sscVar.unsave = true;
+                if (valueAt instanceof TLRPC.TL_wallPaperNoFile) {
+                    TLRPC.TL_inputWallPaperNoFile tL_inputWallPaperNoFile = new TLRPC.TL_inputWallPaperNoFile();
+                    tL_inputWallPaperNoFile.id = wallPaper2.id;
+                    sscVar.wallpaper = tL_inputWallPaperNoFile;
+                } else {
+                    TLRPC.TL_inputWallPaper tL_inputWallPaper = new TLRPC.TL_inputWallPaper();
+                    tL_inputWallPaper.id = wallPaper2.id;
+                    tL_inputWallPaper.access_hash = wallPaper2.access_hash;
+                    sscVar.wallpaper = tL_inputWallPaper;
                 }
+                String str = wallPaper2.slug;
+                if (str != null && str.equals(wallpapersListActivity.S)) {
+                    wallpapersListActivity.S = fqd.f1() ? "t" : "d";
+                    fqd.I.v(null);
+                    fqd.t1(true);
+                }
+                i2 = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(sscVar, new wqe(p1fVar, iArr, b));
             }
-        });
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setDuration(600L);
-        ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new gze(this, (byte) 5));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.addListener(new n1f(this, t42Var, vyeVar));
-        pxeVar.h1();
-        pxeVar.q1(false);
-        za zaVar = pxeVar.a;
-        if (zaVar != null) {
-            zaVar.I0();
-            pxeVar.a.i3.g1(0, 0);
-            cee ceeVar = pxeVar.C0[0];
-            if (ceeVar != null) {
-                wde wdeVar = ceeVar.j3;
-                ceeVar.I0();
-                wdeVar.O(false);
-                for (int i = 0; i < wdeVar.H.size(); i++) {
-                    lce G = wdeVar.G(i);
-                    if (G != null) {
-                        Object obj = G.H;
-                        if (obj instanceof TL_wallet.walletTransaction) {
-                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                            int i2 = k6e.b;
-                            if ((wallettransaction2 instanceof j6e ? ((j6e) wallettransaction2).a : wallettransaction2) == wallettransaction || c.D0((TL_wallet.walletTransaction) obj, wallettransaction)) {
-                                ceeVar.i3.g1(i, 0);
-                                break;
-                            }
-                        } else {
-                            continue;
+        }
+        if (iArr[0] == 0) {
+            wallpapersListActivity.M0(true);
+        }
+        longSparseArray.clear();
+        o3bVar = ((e) wallpapersListActivity).simpleActionBar;
+        o3bVar.L();
+        o3bVar2 = ((e) wallpapersListActivity).simpleActionBar;
+        o3bVar2.y(true);
+    }
+
+    @Override // sp3
+    public final boolean s(yp3 yp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, h2e h2eVar) {
+        o3b o3bVar;
+        o3b o3bVar2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        String b;
+        WallpapersListActivity wallpapersListActivity = this.a.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.i0;
+        StringBuilder sb = new StringBuilder();
+        for (int i9 = 0; i9 < longSparseArray.size(); i9++) {
+            Object valueAt = longSparseArray.valueAt(i9);
+            if (valueAt instanceof TLRPC.TL_wallPaper) {
+                Typeface typeface = an.a;
+                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) valueAt;
+                b = "https://" + wp7.w1(aee.w0).S2 + "/bg/" + tL_wallPaper.slug;
+                StringBuilder sb2 = new StringBuilder();
+                TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
+                if (wallPaperSettings != null) {
+                    if (wallPaperSettings.blur) {
+                        sb2.append("blur");
+                    }
+                    if (tL_wallPaper.settings.motion) {
+                        if (sb2.length() > 0) {
+                            sb2.append("+");
                         }
+                        sb2.append("motion");
                     }
                 }
+                if (sb2.length() > 0) {
+                    StringBuilder l = w50.l(b, "?mode=");
+                    l.append(sb2.toString());
+                    b = l.toString();
+                }
+            } else if (valueAt instanceof r1f) {
+                b = ((r1f) valueAt).b();
+            }
+            if (!TextUtils.isEmpty(b)) {
+                if (sb.length() > 0) {
+                    sb.append('\n');
+                }
+                sb.append(b);
             }
         }
-        this.h.post(this.u);
-    }
-
-    public static RectF a(View view, ViewGroup viewGroup) {
-        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF);
-            rectF.offset(view.getLeft(), view.getTop());
-            Object parent = view.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view = (View) parent;
-            rectF.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        return rectF;
-    }
-
-    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
-        if (!view.isAttachedToWindow() || view.getWidth() <= 0 || view.getHeight() <= 0) {
-            return;
-        }
-        RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF2);
-            if (view == view2) {
-                rectF2.offset(0.0f, -view2.getTranslationY());
-            }
-            rectF2.offset(view.getLeft(), view.getTop());
-            Object parent = view.getParent();
-            if (!(parent instanceof View)) {
-                return;
-            }
-            view = (View) parent;
-            rectF2.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        rectF.set(rectF2);
-    }
-
-    public final void b() {
-        TL_wallet.walletTransaction wallettransaction;
-        if (this.s) {
-            return;
-        }
-        this.s = true;
-        l1f l1fVar = this.u;
-        m1f m1fVar = this.h;
-        m1fVar.removeCallbacks(l1fVar);
-        vye vyeVar = this.i;
-        vyeVar.l(null);
-        m6e m6eVar = this.p;
-        if (m6eVar != null && (wallettransaction = m6eVar.c0) != null && k6e.j(wallettransaction, this.f)) {
-            vye pendingDiamond = this.p.getPendingDiamond();
-            if (pendingDiamond != null) {
-                pendingDiamond.c(vyeVar);
-            }
-            this.p.f(false);
-            RectF rectF = this.o;
-            if (!rectF.isEmpty()) {
-                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - an.M(150.0f))) * 2.0f) / 0.6f) / an.p;
-                m6e m6eVar2 = this.p;
-                m6eVar2.d();
-                z8b z8bVar = new z8b(new mt4(0.0f));
-                m6eVar2.P = z8bVar;
-                a9b a9bVar = new a9b(0.0f);
-                a9bVar.a(0.65f);
-                a9bVar.b(200.0f);
-                z8bVar.m = a9bVar;
-                m6eVar2.P.f(0.001f);
-                m6eVar2.P.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
-                m6eVar2.P.b(new y30(m6eVar2, (byte) 18));
-                m6eVar2.P.h();
-            }
-        }
-        vyeVar.setPaused(true);
-        m1fVar.removeView(vyeVar);
-        m1fVar.setClickable(false);
-        this.d.setAlpha(this.l);
-        t42 t42Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (t42Var == null) {
-            this.c.setTranslationY(0.0f);
-        } else {
-            t42Var.V0(1.0f);
-            if (this.j.d()) {
-                pxe pxeVar = this.e;
-                if (pxeVar.getParentLayout() != null) {
-                    ViewGroup view = pxeVar.getParentLayout().getView();
-                    if (view.isAttachedToWindow()) {
-                        viewGroup.getLocationOnScreen(new int[2]);
-                        view.getLocationOnScreen(new int[2]);
-                        viewGroup.removeView(m1fVar);
-                        m1fVar.setTranslationX(r6[0] - r4[0]);
-                        m1fVar.setTranslationY(r6[1] - r4[1]);
-                        view.addView(m1fVar, new ViewGroup.LayoutParams(-1, -1));
-                        viewGroup = view;
+        longSparseArray.clear();
+        o3bVar = ((e) wallpapersListActivity).simpleActionBar;
+        o3bVar.L();
+        o3bVar2 = ((e) wallpapersListActivity).simpleActionBar;
+        o3bVar2.y(true);
+        if (arrayList.size() <= 1) {
+            long j = ((ls7) arrayList.get(0)).a;
+            i5 = ((e) wallpapersListActivity).currentAccount;
+            if (j != aee.h(i5).e() && charSequence == null) {
+                long j2 = ((ls7) arrayList.get(0)).a;
+                Bundle m = rw2.m("scrollToTopOnResume", true);
+                if (cm3.B(j2)) {
+                    m.putInt("enc_id", (int) (4294967295L & j2));
+                } else {
+                    if (cm3.D(j2)) {
+                        m.putLong("user_id", j2);
+                    } else if (cm3.y(j2)) {
+                        m.putLong("chat_id", -j2);
+                    }
+                    i6 = ((e) wallpapersListActivity).currentAccount;
+                    if (!wp7.w1(i6).C(m, yp3Var, null, null)) {
+                        return true;
                     }
                 }
+                i7 = ((e) wallpapersListActivity).currentAccount;
+                q28.f(i7).k(q28.s, new Object[0]);
+                wallpapersListActivity.presentFragment(new qx1(m), true);
+                i8 = ((e) wallpapersListActivity).currentAccount;
+                xoa.B(i8).q0(voa.b(sb.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                return true;
             }
         }
-        this.g.run();
-        an.i3(new lse(this, viewGroup, (byte) 25), 650L);
-    }
-
-    public final void c(float f, float f2, float f3) {
-        float M = an.M(60.0f);
-        m1f m1fVar = this.h;
-        float f4 = M / 2.0f;
-        vye vyeVar = this.i;
-        vyeVar.setTranslationX((f - m1fVar.getLeft()) - f4);
-        vyeVar.setTranslationY((f2 - m1fVar.getTop()) - f4);
-        float f5 = f3 / M;
-        vyeVar.setScaleX(f5);
-        vyeVar.setScaleY(f5);
-    }
-
-    public final RectF d(vye vyeVar) {
-        t42 t42Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (t42Var == null) {
-            return a(vyeVar, viewGroup);
+        wallpapersListActivity.Q0();
+        for (int i10 = 0; i10 < arrayList.size(); i10++) {
+            long j3 = ((ls7) arrayList.get(i10)).a;
+            if (charSequence != null) {
+                i4 = ((e) wallpapersListActivity).currentAccount;
+                xoa.B(i4).q0(voa.b(charSequence.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            if (!TextUtils.isEmpty(sb)) {
+                i3 = ((e) wallpapersListActivity).currentAccount;
+                xoa.B(i3).q0(voa.b(sb.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
         }
-        ViewGroup viewGroup2 = (ViewGroup) vyeVar.getRootView();
-        RectF a = a(vyeVar, viewGroup2);
-        int[] iArr = new int[2];
-        viewGroup2.getLocationOnScreen(iArr);
-        a.offset(iArr[0], iArr[1]);
-        viewGroup.getLocationOnScreen(iArr);
-        a.offset(-iArr[0], -iArr[1]);
-        return a;
+        yp3Var.finishFragment();
+        return true;
     }
 
-    public final void e() {
-        RectF rectF = this.n;
-        ViewGroup viewGroup = this.b;
-        t42 t42Var = this.a;
-        vye vyeVar = this.d;
-        if (t42Var == null) {
-            f(vyeVar, this.c, viewGroup, rectF);
-        } else if (vyeVar.isAttachedToWindow() && vyeVar.getRootView() == viewGroup.getRootView()) {
-            rectF.set(a(vyeVar, viewGroup));
-            rectF.offset(0.0f, -t42Var.H1);
-        }
+    @Override // sp3
+    public final boolean w(yp3 yp3Var) {
+        return false;
     }
 }

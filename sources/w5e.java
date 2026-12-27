@@ -1,69 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class w5e {
-    public static final w5e d = new w5e(new v5e[0]);
-    public static final String e;
-    public final int a;
-    public final tq9 b;
-    public int c;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        String str = ghe.a;
-        e = "0";
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w5e implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ w5e(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public w5e(v5e... v5eVarArr) {
-        tq9 r = t06.r(v5eVarArr);
-        this.b = r;
-        this.a = v5eVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((v5e) r.get(i)).equals(r.get(i3))) {
-                    rmf.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((o6e) obj).dismiss();
+                break;
+            case 1:
+                qx1 qx1Var = ((pu1) obj).H;
+                if (qx1Var.getMessagesController().o4.p(qx1Var.a())) {
+                    qx1Var.getMessagesController().o4.M(qx1Var.a(), !r6.C(r2));
+                } else {
+                    i = ((e) qx1Var).currentAccount;
+                    wp7.w1(i).c4.edit().putInt("dialog_show_translate_count" + qx1Var.a(), 14).commit();
+                    qx1Var.showDialog(new w09((e) qx1Var, 13, false));
                 }
-            }
-            i = i2;
+                qx1Var.Sd(true);
+                break;
+            case 2:
+                ((wce) obj).dismiss();
+                break;
+            case 3:
+                f31.w((Activity) obj, "https://fragment.com/", false);
+                break;
+            case 4:
+                ((yue) obj).dismiss();
+                break;
+            case 5:
+                gxe gxeVar = (gxe) obj;
+                if (!gxeVar.y && gxeVar.r && !gxeVar.h.b()) {
+                    gxeVar.h.setProgress(0.0f);
+                    gxeVar.h.d();
+                    break;
+                }
+                break;
+            case 6:
+                ((wye) obj).b(!r5.H);
+                break;
+            case 7:
+                ize izeVar = ((mze) obj).c;
+                izeVar.requestFocus();
+                an.J3(izeVar);
+                break;
+            case 8:
+                ((jue) obj).run();
+                break;
+            default:
+                w2f w2fVar = (w2f) obj;
+                w2fVar.a.c(!r6.b(), true);
+                w2fVar.c.setEnabled(w2fVar.a.b());
+                w2fVar.c.animate().alpha(w2fVar.a.b() ? 1.0f : 0.5f).start();
+                break;
         }
-    }
-
-    public final v5e a(int i) {
-        return (v5e) this.b.get(i);
-    }
-
-    public final int b(v5e v5eVar) {
-        int indexOf = this.b.indexOf(v5eVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || w5e.class != obj.getClass()) {
-            return false;
-        }
-        w5e w5eVar = (w5e) obj;
-        return this.a == w5eVar.a && this.b.equals(w5eVar.b);
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode();
-        this.c = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return this.b.toString();
     }
 }

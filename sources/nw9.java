@@ -1,25 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface nw9 {
-    void C1();
+import android.view.View;
 
-    qpd F0();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nw9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d01 b;
+    public final /* synthetic */ Runnable c;
 
-    void N0(CharSequence charSequence);
+    public /* synthetic */ nw9(d01 d01Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = d01Var;
+        this.c = runnable;
+    }
 
-    ppd Y0();
-
-    jn0 c1();
-
-    boolean d1();
-
-    void e(ix9 ix9Var);
-
-    void f2();
-
-    void n1(int i, int i2);
-
-    void s();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        d01 d01Var = this.b;
+        switch (b) {
+            case 0:
+                d01Var.dismiss();
+                runnable.run();
+                break;
+            case 1:
+                d01Var.dismiss();
+                runnable.run();
+                break;
+            default:
+                d01Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
+    }
 }

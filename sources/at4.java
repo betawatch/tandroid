@@ -1,56 +1,31 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class at4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ft4 b;
+    public final /* synthetic */ sw9 c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class at4 {
-    public final SparseBooleanArray a;
-
-    public at4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
+    public /* synthetic */ at4(ft4 ft4Var, sw9 sw9Var, byte b) {
+        this.a = b;
+        this.b = ft4Var;
+        this.c = sw9Var;
     }
 
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        i4h.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sw9 sw9Var = this.c;
+        ft4 ft4Var = this.b;
+        ft4Var.getClass();
+        switch (b) {
+            case 0:
+                an.i3(new at4(ft4Var, sw9Var, (byte) 1), 320L);
+                break;
+            default:
+                sw9Var.a(new dq3(ft4Var, (byte) 9));
+                break;
         }
-        if (obj instanceof at4) {
-            at4 at4Var = (at4) obj;
-            SparseBooleanArray sparseBooleanArray = at4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == at4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
-        }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
-        }
-        return size;
     }
 }

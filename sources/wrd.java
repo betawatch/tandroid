@@ -1,43 +1,16 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wrd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+public final class wrd extends kh3 {
+    public final /* synthetic */ atd F;
 
-    public /* synthetic */ wrd(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    public wrd(atd atdVar) {
+        this.F = atdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.k1(new xrd(themeActivity, b2));
-                break;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(ord.x, ord.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                an.h3(new lpb(themeActivity, str, (byte) 26));
-                break;
-        }
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        this.F.z0.n1();
     }
 }

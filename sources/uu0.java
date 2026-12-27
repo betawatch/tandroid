@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uu0 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -25,14 +25,14 @@ public final /* synthetic */ class uu0 implements Runnable {
     public final /* synthetic */ Object r;
     public final /* synthetic */ Object s;
 
-    public /* synthetic */ uu0(df dfVar, Context context, int i, long j, pmc pmcVar, File[] fileArr, krd krdVar, sw0 sw0Var, o oVar) {
+    public /* synthetic */ uu0(df dfVar, Context context, int i, long j, hlc hlcVar, File[] fileArr, bqd bqdVar, sw0 sw0Var, o oVar) {
         this.d = dfVar;
         this.e = context;
         this.c = i;
         this.b = j;
-        this.f = pmcVar;
+        this.f = hlcVar;
         this.h = fileArr;
-        this.n = krdVar;
+        this.n = bqdVar;
         this.r = sw0Var;
         this.s = oVar;
     }
@@ -45,7 +45,7 @@ public final /* synthetic */ class uu0 implements Runnable {
     */
     public final void run() {
         String h;
-        tg5 tg5Var;
+        rg5 rg5Var;
         TL_stars.TL_starGiftUnique tL_starGiftUnique;
         byte b = this.a;
         Object obj = this.s;
@@ -58,108 +58,108 @@ public final /* synthetic */ class uu0 implements Runnable {
         switch (b) {
             case 0:
                 ((df) obj6).dismiss();
-                new dv0((Context) obj5, this.c, this.b, (pmc) tLObject, ((File[]) obj3)[0], null, (krd) obj4, (sw0) obj2, (o) obj).show();
+                new dv0((Context) obj5, this.c, this.b, (hlc) tLObject, ((File[]) obj3)[0], null, (bqd) obj4, (sw0) obj2, (o) obj).show();
                 break;
             case 1:
-                wg5 wg5Var = (wg5) obj6;
-                arc arcVar = (arc) obj5;
+                ug5 ug5Var = (ug5) obj6;
+                spc spcVar = (spc) obj5;
                 TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                re5 re5Var = (re5) obj3;
+                qe5 qe5Var = (qe5) obj3;
                 String str = (String) obj4;
                 byte[] bArr = (byte[]) obj2;
-                vi2 vi2Var = (vi2) obj;
-                wg5Var.getClass();
+                ui2 ui2Var = (ui2) obj;
+                ug5Var.getClass();
                 try {
                 } catch (Exception e) {
                     e = e;
                 }
                 try {
-                    JSONObject f = wg5.f(re5Var, arcVar.session, str, bArr, tonconnectrequest.body, wg5Var.f.getCurrentTime());
-                    re5Var = re5Var;
+                    JSONObject f = ug5.f(qe5Var, spcVar.session, str, bArr, tonconnectrequest.body, ug5Var.f.getCurrentTime());
+                    qe5Var = qe5Var;
                     h = null;
-                    tg5Var = new tg5(arcVar, tonconnectrequest, f, str, bArr);
+                    rg5Var = new rg5(spcVar, tonconnectrequest, f, str, bArr);
                 } catch (Exception e2) {
                     e = e2;
-                    re5Var = re5Var;
-                    h = wg5.h("decode request", e);
-                    tg5Var = null;
-                    an.h3(new lg(wg5Var, tg5Var, vi2Var, h, this.b, this.c, re5Var, (byte) 1));
+                    qe5Var = qe5Var;
+                    h = ug5.h("decode request", e);
+                    rg5Var = null;
+                    an.h3(new lg(ug5Var, rg5Var, ui2Var, h, this.b, this.c, qe5Var, (byte) 1));
                     return;
                 }
-                an.h3(new lg(wg5Var, tg5Var, vi2Var, h, this.b, this.c, re5Var, (byte) 1));
+                an.h3(new lg(ug5Var, rg5Var, ui2Var, h, this.b, this.c, qe5Var, (byte) 1));
             case 2:
                 k5 k5Var = (k5) obj3;
-                t86 t86Var = (t86) obj4;
+                r86 r86Var = (r86) obj4;
                 Context context = (Context) obj5;
                 e eVar = (e) obj2;
                 TLRPC.Peer peer = (TLRPC.Peer) obj;
                 try {
                     ((df) obj6).dismiss();
                 } catch (Exception e3) {
-                    mk4.g(e3, true);
+                    lk4.g(e3, true);
                 }
                 if (tLObject != null) {
-                    jpc jpcVar = (jpc) tLObject;
-                    if (jpcVar.peers.size() != 1) {
-                        v86.B1 = jpcVar.peers;
+                    boc bocVar = (boc) tLObject;
+                    if (bocVar.peers.size() != 1) {
+                        t86.B1 = bocVar.peers;
                         long j = this.b;
-                        v86.D1 = j;
-                        v86.C1 = SystemClock.elapsedRealtime();
+                        t86.D1 = j;
+                        t86.C1 = SystemClock.elapsedRealtime();
                         int i = k5Var.a;
-                        v86.E1 = i;
-                        kq7.w1(i).j4(jpcVar.chats, false);
-                        kq7.w1(k5Var.a).q4(jpcVar.users, false);
-                        v86.B0(context, j, jpcVar.peers, eVar, this.c, peer, t86Var);
+                        t86.E1 = i;
+                        wp7.w1(i).j4(bocVar.chats, false);
+                        wp7.w1(k5Var.a).q4(bocVar.users, false);
+                        t86.B0(context, j, bocVar.peers, eVar, this.c, peer, r86Var);
                         break;
                     } else {
-                        t86Var.a(kq7.w1(k5Var.a).n1(vh7.F1(jpcVar.peers.get(0))), false, false, false);
+                        r86Var.a(wp7.w1(k5Var.a).n1(hh7.F1(bocVar.peers.get(0))), false, false, false);
                         break;
                     }
                 }
                 break;
             default:
                 Context context2 = (Context) obj5;
-                krd krdVar = (krd) obj4;
-                x51 x51Var = (x51) obj3;
+                bqd bqdVar = (bqd) obj4;
+                w51 w51Var = (w51) obj3;
                 Boolean bool = (Boolean) obj2;
-                l98 l98Var = (l98) obj;
-                ((qhe) obj6).a(Boolean.FALSE);
+                o88 o88Var = (o88) obj;
+                ((ege) obj6).a(Boolean.FALSE);
                 boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
                 int i2 = this.c;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    kq7.w1(i2).q4(tL_payments_uniqueStarGift.users, false);
-                    kq7.w1(i2).j4(tL_payments_uniqueStarGift.chats, false);
+                    wp7.w1(i2).q4(tL_payments_uniqueStarGift.users, false);
+                    wp7.w1(i2).j4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
                         if (tL_starGiftUnique == null) {
-                            sgb.v(i2, false).b0(tL_starGiftUnique);
-                            uu9.v0(i2, tL_starGiftUnique);
-                            if (!u98.p(tL_starGiftUnique)) {
-                                u98.u(context2, krdVar, qo6.M0(u98.f(bool, 2131749512, 2131749511, 2131749511), null), bool);
+                            tfb.v(i2, false).b0(tL_starGiftUnique);
+                            vt9.v0(i2, tL_starGiftUnique);
+                            if (!w88.p(tL_starGiftUnique)) {
+                                w88.u(context2, bqdVar, oo6.M0(w88.f(bool, 2131749512, 2131749511, 2131749511), null), bool);
                                 break;
                             } else {
                                 long j2 = tL_starGiftUnique.getResellAmount(il.b).b;
                                 if (j2 > 0) {
                                     long j3 = this.b;
                                     if (j2 != j3) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, krdVar, context2);
-                                        String M0 = qo6.M0(2131749477, null);
+                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bqdVar, context2);
+                                        String M0 = oo6.M0(2131749477, null);
                                         df dfVar = alertDialog$Builder.a;
                                         dfVar.V = M0;
-                                        dfVar.X = an.X2(qo6.a0(null, null, 2131749478, u98.j(tL_starGiftUnique), u98.k(j3), u98.k(j2)));
-                                        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                                        alertDialog$Builder.j(qo6.a0(null, null, 2131749479, u98.k(j2)), new tt6(l98Var, tL_starGiftUnique, (byte) 15));
+                                        dfVar.X = an.X2(oo6.a0(null, null, 2131749478, w88.j(tL_starGiftUnique), w88.k(j3), w88.k(j2)));
+                                        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
+                                        alertDialog$Builder.j(oo6.a0(null, null, 2131749479, w88.k(j2)), new rt6(o88Var, tL_starGiftUnique, (byte) 15));
                                         alertDialog$Builder.o();
                                         break;
                                     }
                                 }
-                                u98.v(context2, i2, krdVar, x51Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
+                                w88.v(context2, i2, bqdVar, w51Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
                                 break;
                             }
                         } else {
-                            u98.v(context2, i2, krdVar, x51Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
+                            w88.v(context2, i2, bqdVar, w51Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
                             break;
                         }
                     }
@@ -170,11 +170,11 @@ public final /* synthetic */ class uu0 implements Runnable {
         }
     }
 
-    public /* synthetic */ uu0(df dfVar, TLObject tLObject, k5 k5Var, t86 t86Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+    public /* synthetic */ uu0(df dfVar, TLObject tLObject, k5 k5Var, r86 r86Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
         this.d = dfVar;
         this.f = tLObject;
         this.h = k5Var;
-        this.n = t86Var;
+        this.n = r86Var;
         this.b = j;
         this.e = context;
         this.r = eVar;
@@ -182,27 +182,27 @@ public final /* synthetic */ class uu0 implements Runnable {
         this.s = peer;
     }
 
-    public /* synthetic */ uu0(wg5 wg5Var, arc arcVar, TL_wallet.tonConnectRequest tonconnectrequest, re5 re5Var, String str, byte[] bArr, vi2 vi2Var, long j, int i) {
-        this.d = wg5Var;
-        this.e = arcVar;
+    public /* synthetic */ uu0(ug5 ug5Var, spc spcVar, TL_wallet.tonConnectRequest tonconnectrequest, qe5 qe5Var, String str, byte[] bArr, ui2 ui2Var, long j, int i) {
+        this.d = ug5Var;
+        this.e = spcVar;
         this.f = tonconnectrequest;
-        this.h = re5Var;
+        this.h = qe5Var;
         this.n = str;
         this.r = bArr;
-        this.s = vi2Var;
+        this.s = ui2Var;
         this.b = j;
         this.c = i;
     }
 
-    public /* synthetic */ uu0(qhe qheVar, TLObject tLObject, int i, Context context, krd krdVar, x51 x51Var, Boolean bool, long j, l98 l98Var) {
-        this.d = qheVar;
+    public /* synthetic */ uu0(ege egeVar, TLObject tLObject, int i, Context context, bqd bqdVar, w51 w51Var, Boolean bool, long j, o88 o88Var) {
+        this.d = egeVar;
         this.f = tLObject;
         this.c = i;
         this.e = context;
-        this.n = krdVar;
-        this.h = x51Var;
+        this.n = bqdVar;
+        this.h = w51Var;
         this.r = bool;
         this.b = j;
-        this.s = l98Var;
+        this.s = o88Var;
     }
 }

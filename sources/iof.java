@@ -1,51 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class iof extends lof {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ lof r;
+public final class iof extends aof {
+    public final me9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iof(lof lofVar, int i, int i2) {
-        super((byte) 1);
-        this.r = lofVar;
-        this.h = i;
-        this.n = i2;
+    public iof(me9 me9Var) {
+        this.a = me9Var;
     }
 
-    @Override // ykf
-    public final int g() {
-        return this.r.h() + this.h + this.n;
+    @Override // aof
+    public final Object a() {
+        return this.a;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        nih.a(i, this.n);
-        return this.r.get(i + this.h);
+    @Override // aof
+    public final boolean b() {
+        return true;
     }
 
-    @Override // ykf
-    public final int h() {
-        return this.r.h() + this.h;
+    public final boolean equals(Object obj) {
+        if (obj instanceof iof) {
+            return this.a.equals(((iof) obj).a);
+        }
+        return false;
     }
 
-    @Override // ykf
-    public final Object[] k() {
-        return this.r.k();
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override // lof, java.util.List
-    /* renamed from: l */
-    public final lof subList(int i, int i2) {
-        nih.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final String toString() {
+        return cz6.n("Optional.of(", this.a.toString(), ")");
     }
 }

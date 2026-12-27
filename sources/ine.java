@@ -1,21 +1,37 @@
 // default package
 
 import android.view.View;
-import android.view.WindowInsets;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public abstract class ine {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = une.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+    public void b(View view, int i, int i2) {
+        di7 di7Var = (di7) view;
+        di7Var.i();
+        di7Var.l(false);
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
+    public boolean c(int i) {
+        return false;
     }
 
-    public static void c(View view) {
-        view.requestApplyInsets();
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

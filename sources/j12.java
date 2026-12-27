@@ -1,29 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class j12 extends j94 {
-    public final /* synthetic */ ChatActivityEnterView X2;
+public final /* synthetic */ class j12 implements bl, ve {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j12(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, krd krdVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, krdVar, z3, z4);
-        this.X2 = chatActivityEnterView;
+    public /* synthetic */ j12(m12 m12Var, View view, Object obj, String str, Object obj2, f17 f17Var, boolean z) {
+        this.c = m12Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = f17Var;
+        this.b = z;
     }
 
-    @Override // j94, android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.X2;
-        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 0) {
-            return;
-        }
-        chatActivityEnterView.R3.h(f);
+    @Override // bl
+    public final void D(int i, int i2, boolean z) {
+        ((m12) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (f17) this.h, this.b);
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        gk2 gk2Var = (gk2) this.c;
+        TLRPC.User user = (TLRPC.User) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        gk2Var.getClass();
+        gk2Var.F0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, gk2Var.h1 == 1 ? 0 : 1, false);
+    }
+
+    public /* synthetic */ j12(gk2 gk2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = gk2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

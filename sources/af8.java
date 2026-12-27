@@ -1,64 +1,110 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class af8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+public final class af8 extends FrameLayout implements ypd {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final bqd d;
+    public final FrameLayout e;
+    public final vg0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public /* synthetic */ af8(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public af8(int i, bqd bqdVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = bqdVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, hyg.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        vg0 vg0Var = new vg0(context);
+        this.f = vg0Var;
+        vg0Var.setImageResource(R.drawable.msg2_permissions);
+        a();
+        frameLayout.addView(vg0Var, hyg.e(36, 36, 17));
+        TextView b = q7h.b(context, 15.0f, fqd.A6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, hyg.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = fqd.s6;
+        TextView b2 = q7h.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, hyg.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        hrd.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = fqd.c6;
+        f3a d0 = fqd.d0(fqd.u0(i3, bqdVar), 1, -1);
+        drd M = hrd.M(i3);
+        imageView.setBackground(d0);
+        hrd.j(imageView, d0, null, M, bqdVar);
+        addView(imageView, hyg.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
-                passcodeActivity.V = true;
-                break;
-            case 1:
-                en4 en4Var = passcodeActivity.Z;
-                if (en4Var != null) {
-                    an.h3(en4Var);
-                    passcodeActivity.Z = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                xi6 xi6Var = passcodeActivity.Y;
-                if (xi6Var != null) {
-                    an.h3(xi6Var);
-                    passcodeActivity.Y = null;
-                    break;
-                }
-                break;
-            case 3:
-                an.i3(new af8(passcodeActivity, (byte) 4), passcodeActivity.y0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.y0()) {
-                    for (wo2 wo2Var : passcodeActivity.n.f) {
-                        wo2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.V = false;
-                an.W3(passcodeActivity.r, false);
-                break;
-            default:
-                passcodeActivity.F0();
-                break;
+    public final void a() {
+        this.b = fqd.q1(0.3f, fqd.u0(fqd.A6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint V0 = fqd.V0(this.d);
+            if (V0 == null) {
+                V0 = fqd.h0;
+            }
+            canvas.drawRect(an.M(oo6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - an.M(oo6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), V0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        vg0 vg0Var;
+        int q1;
+        try {
+            if (!this.a || (vg0Var = this.f) == null || (q1 = fqd.q1(0.3f, fqd.u0(fqd.A6, this.d))) == this.b) {
+                return;
+            }
+            this.b = q1;
+            vg0Var.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

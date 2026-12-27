@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class rn0 {
     public static final Matrix a = new Matrix();
@@ -18,16 +18,16 @@ public abstract class rn0 {
     public static final Matrix e = new Matrix();
     public static int f;
 
-    public static void a(av5 av5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(av5Var, canvas, rectF, view, viewGroup, e38.d4);
+    public static void a(yu5 yu5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(yu5Var, canvas, rectF, view, viewGroup, q28.d4);
     }
 
-    public static void b(av5 av5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
-        if (i <= 0 || av5Var == null) {
+    public static void b(yu5 yu5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || yu5Var == null) {
             return;
         }
         RectF rectF2 = c;
-        if (ipe.c(view, viewGroup, rectF2)) {
+        if (tne.c(view, viewGroup, rectF2)) {
             float f2 = rectF2.left;
             float f3 = rectF2.top;
             RectF rectF3 = b;
@@ -42,7 +42,7 @@ public abstract class rn0 {
             if (z2) {
                 canvas.saveLayerAlpha(rectF3, i);
             }
-            av5Var.e(canvas, rectF3);
+            yu5Var.e(canvas, rectF3);
             if (z2) {
                 canvas.restore();
             }
@@ -52,7 +52,7 @@ public abstract class rn0 {
         }
     }
 
-    public static void c(Canvas canvas, RectF rectF, View view, g42 g42Var) {
+    public static void c(Canvas canvas, RectF rectF, View view, f42 f42Var) {
         if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
             return;
         }
@@ -87,22 +87,22 @@ public abstract class rn0 {
             if (alpha < 1.0f) {
                 canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
             }
-            g42Var.a(canvas, rectF2);
+            f42Var.a(canvas, rectF2);
         } finally {
             canvas.restoreToCount(save);
             f--;
         }
     }
 
-    public static void d(ab5 ab5Var, View view) {
+    public static void d(za5 za5Var, View view) {
         Bitmap bitmap;
-        if (ab5Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = ab5Var.f) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+        if (za5Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = za5Var.f) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
             return;
         }
         Matrix matrix = a;
         matrix.reset();
         matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-        ab5Var.c(matrix);
+        za5Var.c(matrix);
     }
 
     public static qn0 e(eo0 eo0Var, int i, int i2) {

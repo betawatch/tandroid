@@ -1,54 +1,68 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class pd3 extends na {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+public final /* synthetic */ class pd3 implements an9, ve {
+    public final /* synthetic */ td3 a;
 
-    public pd3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    public /* synthetic */ pd3(td3 td3Var) {
+        this.a = td3Var;
     }
 
-    public static pd3 b(CharSequence charSequence, String str) {
-        return new pd3(-1, 0, 0, 0, charSequence, str);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        td3 td3Var = this.a;
+        wd3 wd3Var = td3Var.z3;
+        ArrayList arrayList = td3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            sd3[] sd3VarArr = td3Var.r3;
+            if (i5 >= sd3VarArr.length) {
+                i2 = ((e) wd3Var).currentAccount;
+                jkb.c(i2).l(0);
+                i3 = ((e) wd3Var).currentAccount;
+                jkb.c(i3).l(1);
+                i4 = ((e) wd3Var).currentAccount;
+                jkb.c(i4).l(2);
+                td3Var.i3 = true;
+                td3Var.L1();
+                td3Var.M1(true);
+                return;
+            }
+            sd3 sd3Var = sd3VarArr[i5];
+            if (sd3Var.c > 0) {
+                arrayList.add(Integer.valueOf(sd3Var.d));
+            }
+            i5++;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pd3)) {
-            return false;
+    @Override // an9
+    public final int run() {
+        td3 td3Var = this.a;
+        ArrayList arrayList = td3Var.n3;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            }
+            if (((od3) arrayList.get(i)).a == 5) {
+                break;
+            }
+            i++;
         }
-        pd3 pd3Var = (pd3) obj;
-        CharSequence charSequence = pd3Var.f;
-        int i = pd3Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
+        if (i < 0) {
+            return -1;
         }
-        CharSequence charSequence2 = this.f;
-        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
-            return TextUtils.equals(charSequence2, charSequence);
-        }
-        if (i2 == 2) {
-            return pd3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && pd3Var.d == this.d && pd3Var.e == this.e && pd3Var.c == this.c;
-        }
-        return true;
-    }
-
-    public pd3(int i, String str) {
-        super(i, false);
-        this.f = str;
+        td3Var.k3.g1(i, an.M(60.0f));
+        return i;
     }
 }

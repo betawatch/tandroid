@@ -1,51 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class abg extends AbstractList implements myf, RandomAccess {
-    public final byf a;
+public final class abg implements f68 {
+    public static final abg a = new abg();
 
-    public abg(byf byfVar) {
-        this.a = byfVar;
+    static {
+        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)));
     }
 
-    @Override // myf
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        dof dofVar = new dof((byte) 2);
-        dofVar.b = this.a.iterator();
-        return dofVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        bbg bbgVar = new bbg((byte) 0);
-        bbgVar.b = this.a.listIterator(i);
-        return bbgVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // myf
-    public final myf j() {
-        return this;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

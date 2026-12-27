@@ -1,90 +1,92 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class uxb extends zxb {
-    public final zxb c;
-    public final double d;
-    public final double[] e;
-    public final zxb[] f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class uxb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final go e;
+    public final /* synthetic */ vxb f;
 
-    public uxb(zxb zxbVar, double d, double[] dArr, zxb[] zxbVarArr) {
-        this.c = zxbVar;
-        this.d = d;
-        this.e = dArr;
-        this.f = zxbVarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uxb(vxb vxbVar, Context context) {
+        super(context);
+        this.f = vxbVar;
+        this.d = 0;
+        this.e = new go(350L, this, new OvershootInterpolator(5.0f));
     }
 
-    @Override // zxb
-    public final Object c(m65 m65Var) {
-        double[] dArr = this.e;
-        txb txbVar = null;
-        if (dArr.length == 0) {
-            return null;
-        }
-        double f = zxb.f(this.c.c(m65Var), 0.0f);
-        double d = dArr[0];
-        zxb[] zxbVarArr = this.f;
-        if (f <= d) {
-            return zxbVarArr[0].c(m65Var);
-        }
-        int length = dArr.length - 1;
-        if (f >= dArr[length]) {
-            return zxbVarArr[length].c(m65Var);
-        }
-        int i = 0;
-        while (i < length) {
-            int i2 = i + 1;
-            if (f < dArr[i2]) {
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = ((1.0f - this.e.f(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(f, f, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof pn) {
+                ((pn) drawable).p(System.currentTimeMillis());
             }
-            i = i2;
+            this.b.draw(canvas);
         }
-        int i3 = i + 1;
-        double d2 = dArr[i3];
-        double d3 = dArr[i];
-        double d4 = d2 - d3;
-        double d5 = f - d3;
-        double d6 = 0.0d;
-        if (d4 != 0.0d) {
-            double d7 = this.d;
-            if (d7 != 1.0d) {
-                d5 = Math.pow(d7, d5) - 1.0d;
-                d4 = Math.pow(d7, d4) - 1.0d;
-            }
-            d6 = d5 / d4;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof pn) {
+            ((pn) drawable).b(this);
         }
-        Object c = zxbVarArr[i].c(m65Var);
-        Object c2 = zxbVarArr[i3].c(m65Var);
-        if ((c instanceof Double) && (c2 instanceof Double)) {
-            Double d8 = (Double) c;
-            return Double.valueOf(((((Double) c2).doubleValue() - d8.doubleValue()) * d6) + d8.doubleValue());
+        this.c = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof pn) {
+            ((pn) drawable).o(this);
         }
-        txb d9 = c instanceof txb ? (txb) c : c instanceof String ? zxb.d((String) c) : null;
-        if (c2 instanceof txb) {
-            txbVar = (txb) c2;
-        } else if (c2 instanceof String) {
-            txbVar = zxb.d((String) c2);
+        this.c = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(an.M(3.0f), an.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), an.M(3.0f), an.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof pn) {
+            ((pn) drawable2).o(this);
         }
-        if (d9 != null && txbVar != null) {
-            int i4 = d9.a;
-            int i5 = txbVar.a;
-            float f2 = (float) d6;
-            return new txb((Math.round((((i5 >>> 24) - r4) * f2) + (i4 >>> 24)) << 24) | (Math.round(((((i5 >> 16) & e38.d4) - r5) * f2) + ((i4 >> 16) & e38.d4)) << 16) | (Math.round(((((i5 >> 8) & e38.d4) - r6) * f2) + ((i4 >> 8) & e38.d4)) << 8) | Math.round((((i5 & e38.d4) - r1) * f2) + (i4 & e38.d4)));
+        this.b = drawable;
+        if ((drawable instanceof pn) && this.c) {
+            ((pn) drawable).b(this);
         }
-        if ((c instanceof List) && (c2 instanceof List)) {
-            List list = (List) c;
-            if (list.size() == ((List) c2).size()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i6 = 0; i6 < list.size(); i6++) {
-                    arrayList.add(Double.valueOf(((zxb.f(r6.get(i6), 0.0f) - r1) * d6) + zxb.f(list.get(i6), 0.0f)));
-                }
-                return arrayList;
-            }
-        }
-        return d6 < 0.5d ? c : c2;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

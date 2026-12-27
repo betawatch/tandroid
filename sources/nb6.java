@@ -1,136 +1,117 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class nb6 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final /* synthetic */ bt8 d;
+public final class nb6 extends LinearLayout {
+    public final TextView a;
+    public final mb6 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final /* synthetic */ pb6 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nb6(bt8 bt8Var, Context context) {
+    public nb6(pb6 pb6Var, Context context) {
         super(context);
-        this.d = bt8Var;
-        this.c = new Path();
-        setWillNotDraw(false);
-        Paint paint = bt8Var.m1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(2.0f));
+        this.r = pb6Var;
+        setOrientation(0);
+        int i = fqd.c6;
+        pa6 pa6Var = pb6Var.v1;
+        setBackground(fqd.d0(fqd.u0(i, pa6Var), 2, -1));
+        mb6 mb6Var = new mb6(this, context);
+        this.b = mb6Var;
+        addView(mb6Var, hyg.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = fqd.y8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        hrd.s(imageView2, i2, pa6Var, mode);
+        mb6Var.addView(this.c, hyg.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        hrd.s(this.d, i2, pa6Var, mode);
+        this.d.setVisibility(8);
+        mb6Var.addView(this.d, hyg.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        hrd.X(textView, i2, pa6Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, hyg.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(R.drawable.msg_text_check);
+        imageView4.setScaleType(scaleType);
+        hrd.s(imageView4, fqd.b7, pa6Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, hyg.o(50, -1));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        bt8 bt8Var = this.d;
-        l0c l0cVar = bt8Var.p1;
-        Paint paint = bt8Var.n1;
-        Paint paint2 = bt8Var.m1;
-        Paint paint3 = bt8Var.o1;
-        barView = bt8Var.getBarView();
-        Rect rect = an.Q;
-        int left = barView.getLeft();
-        db6 db6Var = bt8Var.l1;
-        rect.set(an.Y1(bt8Var.s1, left, db6Var.getLeft()), an.Y1(bt8Var.s1, barView.getTop(), db6Var.getTop()), an.Y1(bt8Var.s1, barView.getRight(), db6Var.getRight()), an.Y1(bt8Var.s1, barView.getBottom(), db6Var.getBottom()));
-        RectF rectF = an.P;
-        rectF.set(rect);
-        float Y1 = an.Y1(bt8Var.s1, an.M(32.0f), an.M(24.0f));
-        if (bt8Var.L1 != null) {
-            rect.inset(-an.M(4.0f), -an.M(4.0f));
-            bt8Var.L1.s(Y1);
-            bt8Var.L1.setBounds(rect);
-            bt8Var.L1.draw(canvas);
-        } else {
-            canvas.drawRoundRect(rectF, Y1, Y1, bt8Var.t1);
-        }
-        if (barView.getChildCount() < 1 || bt8Var.s1 == 1.0f) {
+    public final void a(int i, boolean z, boolean z2) {
+        if (!z2) {
+            this.c.setImageResource(i);
             return;
         }
-        canvas.save();
-        canvas.translate(barView.getLeft(), barView.getTop());
-        View childAt = barView.getChildAt(0);
-        if (barView instanceof ac8) {
-            childAt = ((ac8) barView).getColorClickableView();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+            a(i, false, false);
+            return;
         }
-        if (childAt.getAlpha() != 0.0f) {
-            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - bt8Var.s1) * 255.0f));
-            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-            int i = l0cVar.a;
-            int i2 = bt8Var.L0;
-            View view = childAt;
-            if (i2 != -1) {
-                ViewGroup viewGroup = i2 == 0 ? bt8Var.X0 : i2 == 2 ? bt8Var.Y0 : null;
-                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
-                if (viewGroup instanceof ac8) {
-                    childAt2 = ((ac8) viewGroup).getColorClickableView();
-                }
-                x = an.V1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), bt8Var.M0);
-                y = an.V1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), bt8Var.M0);
-            }
-            if (db6Var != null && db6Var.getChildCount() > 0) {
-                View childAt3 = db6Var.getChildAt(0);
-                x = an.V1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (db6Var.getX() - barView.getLeft()), bt8Var.s1);
-                y = an.V1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (db6Var.getY() - barView.getTop()), bt8Var.s1);
-                i = gr2.f(bt8Var.s1, l0cVar.a, bt8Var.A1.b(0));
-            }
-            float f = x;
-            float f2 = y;
-            if (f != this.a || f2 != this.b) {
-                this.a = f;
-                this.b = f2;
-                paint2.setShader(new SweepGradient(f, f2, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
-            }
-            float min = (Math.min(width, height) / 2.0f) - an.M(0.5f);
-            if (db6Var != null && db6Var.getChildCount() > 0) {
-                View childAt4 = db6Var.getChildAt(0);
-                min = an.V1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - an.M(2.0f), bt8Var.s1);
-            }
-            float f3 = min;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-            paint.setColor(i);
-            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-            paint3.setColor(i);
-            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-            float M = f3 - an.M(3.0f);
-            if (db6Var != null && db6Var.getSelectedColorIndex() != 0) {
-                M = an.V1(f3 - an.M(3.0f), an.M(2.0f) + f3, bt8Var.s1);
-            }
-            tb8.J1(f, f2, M, paint.getColor(), canvas2);
-            if (db6Var != null && db6Var.getSelectedColorIndex() == 0) {
-                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * bt8Var.s1));
-                canvas2.drawCircle(f, f2, de9.d(1.0f, bt8Var.s1, paint3.getStrokeWidth() + an.M(3.0f), f3), paint3);
-            }
-        } else {
-            canvas2 = canvas;
-        }
-        canvas2.restore();
+        this.f = z;
+        this.d.setImageResource(i);
+        this.d.setVisibility(0);
+        this.d.setAlpha(1.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new t40((byte) 4, this, z));
+        this.h.addListener(new io4((Object) this, (byte) 19));
+        this.h.setInterpolator(c93.h);
+        this.h.setDuration(420L);
+        this.h.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        mb6 mb6Var = this.d.H0;
-        if (mb6Var != null) {
-            mb6Var.invalidate();
+    public final boolean performClick() {
+        pb6 pb6Var = this.r;
+        o8 o8Var = pb6Var.w1;
+        if (o8Var != null && o8Var.isShowing()) {
+            pb6Var.w1.d(true);
         }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.n.setVisibility(z ? 0 : 8);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

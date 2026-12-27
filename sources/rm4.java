@@ -3,9 +3,9 @@
 import android.content.DialogInterface;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rm4 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class rm4 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ EditTextBoldCursor b;
 
@@ -14,25 +14,22 @@ public final /* synthetic */ class rm4 implements DialogInterface.OnShowListener
         this.b = editTextBoldCursor;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                an.h3(new k(editTextBoldCursor, (byte) 1));
+                an.x1(editTextBoldCursor);
                 break;
             case 1:
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                an.x1(editTextBoldCursor);
                 break;
             case 2:
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
+                an.x1(editTextBoldCursor);
                 break;
             default:
-                an.h3(new k(editTextBoldCursor, (byte) 7));
+                an.x1(editTextBoldCursor);
                 break;
         }
     }

@@ -1,21 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class x1e extends b6b {
-    public boolean a0;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        J();
-        if (getKeyboardHeight() != 0 || this.a0) {
-            this.a0 = true;
-            setPadding(0, 0, 0, 0);
-        } else {
-            int i3 = kq7.f1().getInt("kbd_height", an.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class x1e extends go9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h2e b;
+
+    public /* synthetic */ x1e(h2e h2eVar, byte b) {
+        this.a = b;
+        this.b = h2eVar;
+    }
+
+    @Override // go9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jx3 jx3Var;
+        byte b = this.a;
+        h2e h2eVar = this.b;
+        switch (b) {
+            case 0:
+                h2eVar.H0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (jx3Var = h2eVar.l1) != null) {
+                    jx3Var.f(i, i2);
+                    h2eVar.G0();
+                    break;
+                }
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

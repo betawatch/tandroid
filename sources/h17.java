@@ -1,29 +1,32 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ float c;
+public final class h17 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public int n;
+    public float o;
+    public s35 p = new s35();
+    public float q;
+    public PointF r;
+    public float s;
+    public float t;
 
-    public /* synthetic */ h17(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-        }
+    public final boolean a() {
+        return Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f;
     }
 }

@@ -2,26 +2,40 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class efc extends x9c {
-    public TL_stars.StarsAmount balance;
+public final class efc extends zec {
+    private int flags;
+    public wec primary;
+    public wec secondary;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStarsBalance";
+        return "videoMessageTrackEventDataTrackMap";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.balance = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.primary = (wec) TLObject.TLdeserialize("videoMessageMappedTrack", -973837270 != readInt32 ? null : new wec(), inputSerializedData, readInt32, z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            this.secondary = (wec) TLObject.TLdeserialize("videoMessageMappedTrack", -973837270 == readInt322 ? new wec() : null, inputSerializedData, readInt322, z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1317053305);
-        this.balance.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-324598041);
+        int flag = TLObject.setFlag(this.flags, 1, this.secondary != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.primary.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.secondary.serializeToStream(outputSerializedData);
+        }
     }
 }

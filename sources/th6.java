@@ -1,76 +1,70 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class th6 {
-    public mw2 a;
+    public boolean a;
     public int b;
     public int c;
-    public boolean d;
-    public boolean e;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public final void a() {
-        boolean z = this.d;
-        mw2 mw2Var = this.a;
-        this.c = z ? mw2Var.f() : mw2Var.j();
-    }
-
-    public final void b(int i, View view) {
-        mw2 mw2Var = this.a;
-        int k = Integer.MIN_VALUE == mw2Var.a ? 0 : mw2Var.k() - mw2Var.a;
-        if (k >= 0) {
-            boolean z = this.d;
-            mw2 mw2Var2 = this.a;
-            if (z) {
-                int a = mw2Var2.a(view);
-                mw2 mw2Var3 = this.a;
-                this.c = (Integer.MIN_VALUE != mw2Var3.a ? mw2Var3.k() - mw2Var3.a : 0) + a;
-            } else {
-                this.c = mw2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
-        this.b = i;
-        boolean z2 = this.d;
-        mw2 mw2Var4 = this.a;
-        if (!z2) {
-            int d = mw2Var4.d(view);
-            int j = d - this.a.j();
-            this.c = d;
-            if (j > 0) {
-                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-                if (f < 0) {
-                    this.c -= Math.min(j, -f);
-                    return;
+    public final void a(View view) {
+        int a;
+        int size = this.k.size();
+        View view2 = null;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((qo9) this.k.get(i2)).a;
+            co9 co9Var = (co9) view3.getLayoutParams();
+            if (view3 != view && !co9Var.a.j() && (a = (co9Var.a() - this.d) * this.e) >= 0 && a < i) {
+                view2 = view3;
+                if (a == 0) {
+                    break;
+                } else {
+                    i = a;
                 }
-                return;
             }
-            return;
         }
-        int f2 = (mw2Var4.f() - k) - this.a.a(view);
-        this.c = this.a.f() - f2;
-        if (f2 > 0) {
-            int b = this.c - this.a.b(view);
-            int j2 = this.a.j();
-            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
-            if (min < 0) {
-                this.c = Math.min(f2, -min) + this.c;
-            }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((co9) view2.getLayoutParams()).a();
         }
     }
 
-    public final void c() {
-        this.b = -1;
-        this.c = TLObject.FLAG_31;
-        this.d = false;
-        this.e = false;
+    public final boolean b(no9 no9Var) {
+        int i = this.d;
+        return i >= 0 && i < no9Var.b();
     }
 
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    public final View c(ul2 ul2Var) {
+        List list = this.k;
+        if (list == null) {
+            View view = ul2Var.k(this.d, Long.MAX_VALUE).a;
+            this.d += this.e;
+            return view;
+        }
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            View view2 = ((qo9) this.k.get(i)).a;
+            co9 co9Var = (co9) view2.getLayoutParams();
+            if (!co9Var.a.j() && this.d == co9Var.a()) {
+                a(view2);
+                return view2;
+            }
+        }
+        return null;
     }
 }

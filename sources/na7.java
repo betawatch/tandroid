@@ -1,14 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class na7 extends la7 {
-    @Override // la7, ia7
-    public final MediaSession a(Context context, String str, Bundle bundle) {
-        return tx1.f(context, str, bundle);
+public final /* synthetic */ class na7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eb7 b;
+
+    public /* synthetic */ na7(eb7 eb7Var, byte b) {
+        this.a = b;
+        this.b = eb7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eb7 eb7Var = this.b;
+        switch (b) {
+            case 0:
+                eb7Var.m0(new na7(eb7Var, (byte) 1));
+                break;
+            default:
+                eb7Var.p0();
+                break;
+        }
     }
 }

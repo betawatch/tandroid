@@ -1,51 +1,11 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hea implements TextView.OnEditorActionListener {
-    public final /* synthetic */ gea a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Reaction c;
-    public final /* synthetic */ df[] d;
-    public final /* synthetic */ View e;
+public interface hea {
+    void D(ul3 ul3Var);
 
-    public hea(gea geaVar, int i, TLRPC.Reaction reaction, df[] dfVarArr, View view) {
-        this.a = geaVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = dfVarArr;
-        this.e = view;
-    }
+    void finish();
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
-        }
-        gea geaVar = this.a;
-        String obj = geaVar.getText().toString();
-        if (obj.length() > 12) {
-            an.E3(geaVar);
-            return true;
-        }
-        kq7.w1(this.b).D4(jm9.d(this.c), obj);
-        df[] dfVarArr = this.d;
-        df dfVar = dfVarArr[0];
-        if (dfVar != null) {
-            dfVar.dismiss();
-        }
-        if (dfVarArr[0] == mea.L) {
-            mea.L = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
-    }
+    void l(float f);
 }

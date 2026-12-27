@@ -1,197 +1,242 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class iqa extends View implements hrd {
-    public static final f5b x;
-    public ImageReceiver a;
-    public je0 b;
-    public e4a c;
-    public Paint d;
-    public Paint e;
-    public z8b f;
-    public ValueAnimator h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public int w;
+public final class iqa {
+    public final yn1 a;
+    public StaticLayout b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean j;
+    public wn k;
+    public int n;
+    public int o;
+    public final ArrayList h = new ArrayList();
+    public final Stack i = new Stack();
+    private final Path l = new Path();
+    public boolean m = true;
+    public final ArrayList p = new ArrayList();
+    public final ArrayList q = new ArrayList();
+    public final RectF r = new RectF();
 
-    static {
-        f5b f5bVar = new f5b(new oga((byte) 1), new oga((byte) 2));
-        f5bVar.c = 100.0f;
-        x = f5bVar;
+    public iqa(yn1 yn1Var) {
+        this.a = yn1Var;
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (!z) {
-            this.n = f;
-            invalidate();
-            return;
+    public final boolean a(int i, int i2) {
+        RectF rectF;
+        ArrayList arrayList;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        ArrayList arrayList2;
+        float f;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        if (!this.m) {
+            return false;
         }
-        z8b z8bVar = this.f;
-        if (z8bVar != null) {
-            z8bVar.d();
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.s = false;
-        this.r = false;
-        float f2 = this.n;
-        if (!z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(d93.f);
-            this.h.addUpdateListener(new fga(this, (byte) 7));
-            this.h.addListener(new e59((Object) this, (byte) 22));
-            this.h.start();
-            return;
-        }
-        final float f3 = f2 * 100.0f;
-        z8b z8bVar2 = new z8b(this, x);
-        z8bVar2.b = f3;
-        z8bVar2.c = true;
-        this.f = z8bVar2;
-        final boolean z3 = f < this.n;
-        final float f4 = f * 100.0f;
-        this.s = z3;
-        this.r = !z3;
-        a9b a9bVar = new a9b(f4);
-        a9bVar.i = f4;
-        a9bVar.b(450.0f);
-        a9bVar.a(1.0f);
-        z8bVar2.m = a9bVar;
-        this.f.b(new gz3() { // from class: hqa
-            @Override // gz3
-            public final void a(z8b z8bVar3, float f5, float f6) {
-                iqa iqaVar = iqa.this;
-                boolean z4 = z3;
-                if (z4) {
-                    if (f5 > f3 / 2.0f || !iqaVar.s) {
-                        return;
-                    }
-                } else if (f5 < f4 / 2.0f || !iqaVar.r) {
-                    return;
-                }
-                iqaVar.s = !z4;
-                iqaVar.r = z4;
+        this.m = false;
+        this.n = i;
+        this.o = 0;
+        int M = an.M(4.0f);
+        StaticLayout staticLayout = this.b;
+        ArrayList arrayList3 = this.p;
+        arrayList3.clear();
+        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
+        int M2 = an.M(11.0f);
+        int M3 = an.M(8.0f);
+        int i11 = 0;
+        for (int i12 = 0; i12 < lineCount; i12 = cz6.f(i11, i12, 1, arrayList3)) {
+            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
+            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
+                i11 = ceil;
             }
-        });
-        this.f.a(new yy0(this, (byte) 10));
-        this.f.h();
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
         }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.g(canvas);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + an.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, TLObject.FLAG_30));
-        this.a.h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        je0 je0Var = this.b;
-        setContentDescription(qo6.a0("AccDescrSendAsPeer", null, 2131754770, tLObject instanceof TLRPC.User ? zfe.k((TLRPC.User) tLObject, true) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : tLObject instanceof TLRPC.ChatInvite ? ((TLRPC.ChatInvite) tLObject).title : ""));
-        je0Var.k(tLObject);
-        this.a.T(tLObject, je0Var, null);
-    }
-
-    public void setProgress(float f) {
-        a(true, f != 0.0f, f);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        this.d.setColor(ord.v0(null, ord.Of, false));
-        this.e.setColor(ord.v0(null, ord.Nf, false));
-        if (this.c != null) {
-            int q1 = ord.q1(0.2f, ord.v0(null, ord.X5, false));
-            if (q1 != this.w) {
-                this.w = q1;
-                ord.G1(this.c, q1, true);
+        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
+            int intValue = ((Integer) arrayList3.get(i13)).intValue();
+            int i14 = i11 - intValue;
+            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
+                i11 = intValue;
             }
-            invalidate();
-            return;
+            arrayList3.set(i13, Integer.valueOf(i11));
         }
-        this.w = ord.q1(0.2f, ord.v0(null, ord.X5, false));
-        int M = an.M(18.0f);
-        int i = this.w;
-        e4a h0 = ord.h0(M, M, M, M, 0, i, i);
-        this.c = h0;
-        h0.setCallback(this);
+        int M4 = an.M(3.0f);
+        int M5 = an.M(6.0f);
+        int i15 = M2 - M4;
+        ArrayList arrayList4 = this.q;
+        arrayList4.clear();
+        this.l.reset();
+        float f2 = i2;
+        this.l.moveTo(f2, M);
+        int i16 = 0;
+        int i17 = 0;
+        while (true) {
+            rectF = this.r;
+            if (i16 >= lineCount) {
+                break;
+            }
+            float f3 = f2;
+            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
+            int lineBottom = staticLayout.getLineBottom(i16);
+            StaticLayout staticLayout2 = staticLayout;
+            int i18 = lineCount - 1;
+            if (i16 < i18) {
+                i5 = lineCount;
+                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
+            } else {
+                i5 = lineCount;
+                i6 = 0;
+            }
+            int i19 = lineBottom - i17;
+            if (i16 == 0 || intValue2 > i11) {
+                i19 = an.M(3.0f) + i19;
+            }
+            if (i16 == i18 || intValue2 > i6) {
+                i19 = an.M(3.0f) + i19;
+            }
+            int i20 = M3;
+            float f4 = (intValue2 / 2.0f) + f3;
+            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
+            if (i16 == 0 || intValue2 > i11) {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, 90.0f);
+            } else if (intValue2 < i11) {
+                f = f4;
+                float f5 = f + i15;
+                i7 = M5;
+                i8 = i19;
+                arrayList2 = arrayList3;
+                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, -90.0f);
+            } else {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+            }
+            M += i8;
+            if (i16 == i18 || intValue2 >= i6) {
+                i9 = i8;
+            } else {
+                M -= an.M(3.0f);
+                i9 = i8 - an.M(3.0f);
+            }
+            if (i16 != 0 && intValue2 < i11) {
+                M -= an.M(3.0f);
+                i9 -= an.M(3.0f);
+            }
+            arrayList4.add(Integer.valueOf(i9));
+            if (i16 == i18 || intValue2 > i6) {
+                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
+                d();
+                this.l.arcTo(rectF, 0.0f, 90.0f);
+            } else if (intValue2 < i6) {
+                float f6 = f + i15;
+                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
+                d();
+                this.l.arcTo(rectF, 180.0f, -90.0f);
+            }
+            i16++;
+            i11 = intValue2;
+            i17 = lineBottom;
+            f2 = f3;
+            staticLayout = staticLayout2;
+            lineCount = i5;
+            M3 = i20;
+            M5 = i7;
+            arrayList3 = arrayList2;
+        }
+        ArrayList arrayList5 = arrayList3;
+        int i22 = M3;
+        int i23 = M5;
+        int i24 = lineCount - 1;
+        int i25 = i24;
+        while (i25 >= 0) {
+            if (i25 != 0) {
+                arrayList = arrayList5;
+                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
+            } else {
+                arrayList = arrayList5;
+                i3 = 0;
+            }
+            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
+            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
+            float f7 = i2 - (intValue3 / 2);
+            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
+            if (i25 == i24 || intValue3 > intValue4) {
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, 90.0f);
+            } else if (intValue3 < intValue4) {
+                float f8 = f7 - i15;
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, -90.0f);
+            } else {
+                arrayList5 = arrayList;
+                i4 = i24;
+            }
+            M -= ((Integer) arrayList4.get(i25)).intValue();
+            if (i25 == 0 || intValue3 > i3) {
+                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, 180.0f, 90.0f);
+            } else if (intValue3 < i3) {
+                float f9 = f7 - i15;
+                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
+                d();
+                this.l.arcTo(rectF, 0.0f, -90.0f);
+            }
+            i25--;
+            i24 = i4;
+        }
+        this.l.close();
+        return true;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || this.c == drawable;
+    public final void b(Canvas canvas, Paint paint, Paint paint2) {
+        canvas.drawPath(this.l, paint);
+        if (paint2 != null) {
+            canvas.drawPath(this.l, paint2);
+        }
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c(RectF rectF, float f) {
+        this.l.rewind();
+        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
+        this.n = (int) rectF.left;
+        this.o = (int) Math.ceil(rectF.right);
+    }
+
+    public final void d() {
+        float f = this.n;
+        RectF rectF = this.r;
+        this.n = (int) Math.min(f, rectF.left);
+        this.o = (int) Math.max(this.o, rectF.right);
     }
 }

@@ -4,38 +4,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class msc extends TLMethod {
-    public boolean compare_sound;
-    public boolean compare_stories;
-    private int flags;
-    public TLRPC.InputNotifyPeer peer;
+    public String slug;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        return TL_account.resolvedBusinessChatLinks.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getNotifyExceptions";
+        return "account.resolveBusinessChatLink";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1398240377);
-        int flag = TLObject.setFlag(this.flags, 2, this.compare_sound);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.compare_stories);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.peer != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1418913262);
+        outputSerializedData.writeString(this.slug);
     }
 }

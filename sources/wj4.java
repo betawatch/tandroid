@@ -1,77 +1,41 @@
 // default package
 
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wj4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gk4 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ wj4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public /* synthetic */ wj4(gk4 gk4Var, String str, byte b) {
+        this.a = b;
+        this.b = gk4Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        byte b = 7;
         switch (this.a) {
             case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            mk4.g(e, true);
-                        }
-                        try {
-                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            mk4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            mk4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        mk4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    nz5.z().f();
+                gk4 gk4Var = this.b;
+                qj4 qj4Var = (qj4) gk4Var.w.remove(this.c);
+                if (qj4Var != null && ((ArrayList) qj4Var.f1.d).remove(qj4Var)) {
+                    Utilities.d.b(new gj4(qj4Var, b));
                     break;
                 }
                 break;
             default:
-                kq7.w1(this.b).q4(this.c, true);
+                gk4 gk4Var2 = this.b;
+                qj4 qj4Var2 = (qj4) gk4Var2.w.remove(this.c);
+                if (qj4Var2 != null && ((ArrayList) qj4Var2.f1.d).remove(qj4Var2)) {
+                    Utilities.d.b(new gj4(qj4Var2, b));
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ wj4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
     }
 }

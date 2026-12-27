@@ -1,18 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ld9 extends ox4 {
+import java.util.Locale;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ld9 implements k58, m58 {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ qd9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ld9(qd9 qd9Var, aha ahaVar) {
-        super(ahaVar);
+    public /* synthetic */ ld9(qd9 qd9Var, byte b) {
+        this.a = b;
         this.b = qd9Var;
     }
 
-    @Override // ox4, aha
-    public final long h() {
-        return this.b.X;
+    @Override // k58
+    public final String c(int i) {
+        byte b = this.a;
+        qd9 qd9Var = this.b;
+        switch (b) {
+            case 0:
+                return qd9Var.S ? oo6.a0("MilesShort", null, 2131748061, Integer.valueOf(i)) : oo6.a0("KMetersShort", null, 2131748703, Integer.valueOf(i));
+            default:
+                if (!qd9Var.S) {
+                    if (i == 1) {
+                        return oo6.a0("MetersShort", null, 2131748076, 50);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    return oo6.a0("MetersShort", null, 2131748076, Integer.valueOf(i * 100));
+                }
+                if (i == 1) {
+                    return oo6.a0("FootsShort", null, 2131750519, Integer.valueOf(q28.Y3));
+                }
+                if (i > 1) {
+                    i--;
+                }
+                Locale locale = Locale.US;
+                return uwb.i(i, ".");
+        }
+    }
+
+    @Override // m58
+    public final void f(o58 o58Var, int i) {
+        qd9 qd9Var = this.b;
+        try {
+            qd9Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        qd9Var.c(true);
     }
 }

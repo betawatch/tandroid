@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class qa5 {
-    public final pa5 a;
-    public final pa5 b;
-    public float c;
-    public float d;
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-    static {
-        pa5 pa5Var = pa5.c;
+    public qa5(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public qa5(pa5 pa5Var, pa5 pa5Var2) {
-        this.a = pa5Var;
-        this.b = pa5Var2;
+    public final boolean a() {
+        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
+            return false;
+        }
+        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
+    }
+
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        return f == f2 && this.h == f2;
+    }
+
+    public qa5(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

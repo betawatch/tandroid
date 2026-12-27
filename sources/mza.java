@@ -1,23 +1,47 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mza extends FragmentContextView {
-    public final /* synthetic */ s1b a1;
+public final /* synthetic */ class mza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nza b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mza(s1b s1bVar, Context context, e eVar, s1b s1bVar2, krd krdVar) {
-        super(context, eVar, s1bVar2, false, krdVar);
-        this.a1 = s1bVar;
+    public /* synthetic */ mza(nza nzaVar, String str, byte b) {
+        this.a = b;
+        this.b = nzaVar;
+        this.c = str;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        s1b s1bVar = this.a1;
-        s1bVar.G0.j(s1bVar.H0, i == 0, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                nza nzaVar = this.b;
+                String str = this.c;
+                nzaVar.getClass();
+                an.h3(new mza(nzaVar, str, b));
+                break;
+            default:
+                nza nzaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                nzaVar2.f = null;
+                if (!xg2.T(nzaVar2.n) && nzaVar2.s.W0 != null) {
+                    arrayList = new ArrayList(nzaVar2.s.W0.participants.participants);
+                }
+                nzaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.b(new hxa(nzaVar2, str2, arrayList, (byte) 3));
+                } else {
+                    nzaVar2.r = 1;
+                }
+                nzaVar2.e.g(str2, false, false, true, false, xg2.T(nzaVar2.n) ? nzaVar2.n.id : 0L, false, 2, 1);
+                break;
+        }
     }
 }

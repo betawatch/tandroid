@@ -1,47 +1,16 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class by6 {
-    public byte a;
-    public String b;
-    public zxb e;
-    public float c = 0.0f;
-    public float d = 24.0f;
-    public boolean f = true;
-    public final HashMap g = new HashMap();
+    public final hu5 a;
+    public final int b;
+    public final ArrayList c = new ArrayList();
 
-    public final int a(String str, m65 m65Var, int i) {
-        txb d;
-        zxb zxbVar = (zxb) this.g.get(str);
-        if (zxbVar != null) {
-            Object c = zxbVar.c(m65Var);
-            if (c instanceof txb) {
-                return ((txb) c).a;
-            }
-            if ((c instanceof String) && (d = zxb.d((String) c)) != null) {
-                return d.a;
-            }
-        }
-        return i;
-    }
-
-    public final float b(String str, m65 m65Var, float f) {
-        zxb zxbVar = (zxb) this.g.get(str);
-        return zxbVar == null ? f : zxb.f(zxbVar.c(m65Var), f);
-    }
-
-    public final String c(String str, m65 m65Var, String str2) {
-        zxb zxbVar = (zxb) this.g.get(str);
-        if (zxbVar != null) {
-            Object c = zxbVar.c(m65Var);
-            String g = c == null ? null : zxb.g(c);
-            if (g != null) {
-                return g;
-            }
-        }
-        return str2;
+    public by6(hu5 hu5Var, int i) {
+        this.a = hu5Var;
+        this.b = i;
     }
 }

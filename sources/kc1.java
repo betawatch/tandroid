@@ -1,27 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kc1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mc1 b;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-    public /* synthetic */ kc1(mc1 mc1Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class kc1 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
+
+    public /* synthetic */ kc1(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = mc1Var;
+        this.b = viewGroup;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mc1 mc1Var = this.b;
-        switch (b) {
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        switch (this.a) {
             case 0:
-                mc1Var.x = false;
-                mc1Var.c();
+                boolean z = SystemClock.elapsedRealtime() - ((lc1) this.b).r > 1000;
+                ((lc1) this.b).r = SystemClock.elapsedRealtime();
+                ((lc1) this.b).s = videoFrame.getRotatedWidth();
+                ((lc1) this.b).w = videoFrame.getRotatedHeight();
+                ((lc1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((lc1) this.b).x) {
+                    ((lc1) this.b).x = true;
+                    an.h3(((lc1) this.b).y);
+                    break;
+                }
                 break;
             default:
-                mc1Var.a.setVisibility(4);
+                ((dn5) this.b).s = SystemClock.elapsedRealtime();
+                ((dn5) this.b).w = videoFrame.getRotatedWidth();
+                ((dn5) this.b).x = videoFrame.getRotatedHeight();
+                ire ireVar = ((dn5) this.b).c;
+                if (ireVar != null) {
+                    ireVar.d.onFrame(videoFrame);
+                    break;
+                }
                 break;
         }
     }

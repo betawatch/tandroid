@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class xg0 extends Drawable implements Drawable.Callback {
     public static int[] s;
@@ -27,7 +27,7 @@ public final class xg0 extends Drawable implements Drawable.Callback {
         hp hpVar = new hp(false, false, false);
         this.b = hpVar;
         hpVar.x(an.r1("fonts/rcondensedbold.ttf"));
-        hpVar.n(0.2f, 160L, d93.h);
+        hpVar.n(0.2f, 160L, c93.h);
         hpVar.w(an.M(10.0f));
         hpVar.b = 17;
         hpVar.setCallback(this);
@@ -91,7 +91,7 @@ public final class xg0 extends Drawable implements Drawable.Callback {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        int p = gr2.p(this.e, i);
+        int p = fr2.p(this.e, i);
         if (this.e != p) {
             this.e = p;
             Drawable drawable = this.c;
@@ -100,7 +100,7 @@ public final class xg0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p2 = gr2.p(this.f, i);
+        int p2 = fr2.p(this.f, i);
         if (this.f != p2) {
             this.f = p2;
             if (this.c != null) {
@@ -108,7 +108,7 @@ public final class xg0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p3 = gr2.p(this.h, i);
+        int p3 = fr2.p(this.h, i);
         if (this.h != p3) {
             this.h = p3;
             this.b.v(p3, false);

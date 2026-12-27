@@ -1,33 +1,52 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class z8c extends TLObject {
-    public static z8c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject c9cVar;
-        switch (i) {
-            case -822614104:
-                c9cVar = new c9c();
-                break;
-            case -607231095:
-                c9cVar = new e9c();
-                break;
-            case -259174037:
-                c9cVar = new d9c();
-                break;
-            case 910391095:
-                c9cVar = new a9c();
-                break;
-            case 2029777832:
-                c9cVar = new b9c();
-                break;
-            default:
-                c9cVar = null;
-                break;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class z8c extends p8c {
+    public byte[] data;
+    private int flags;
+    public long query_id;
+    public ifc query_type;
+    public long user_id;
+    public TL_wallet.card wallet_card;
+    public long widget_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateBotWidgetCopyQuery";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.query_type = ifc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.data = inputSerializedData.readByteArray(z);
+        this.widget_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (z8c) TLObject.TLdeserialize("StarGiftAttributeRarity", c9cVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-91635977);
+        int flag = TLObject.setFlag(this.flags, 2, this.wallet_card != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt64(this.widget_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card.serializeToStream(outputSerializedData);
+        }
     }
 }

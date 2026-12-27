@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hc0 {
     public final Integer a;
     public final Object b;
-    public final q39 c;
+    public final q29 c;
     public final bd0 d;
 
-    public hc0(Integer num, Object obj, q39 q39Var, bd0 bd0Var) {
+    public hc0(Integer num, Object obj, q29 q29Var, bd0 bd0Var) {
         this.a = num;
         if (obj == null) {
-            yaf.i("Null payload");
+            j9f.i("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = q39Var;
+        this.c = q29Var;
         this.d = bd0Var;
     }
 
     public static hc0 a(Object obj) {
-        return new hc0(null, obj, q39.a, null);
+        return new hc0(null, obj, q29.a, null);
     }
 
     public final boolean equals(Object obj) {

@@ -1,27 +1,50 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public interface m5f {
-    void a(boolean z, i5f i5fVar, float f, boolean z2);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class m5f {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public static boolean a(td8 td8Var) {
+        String n = td8Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
+    }
 
-    void c();
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
 
-    void d(float f);
+    public static long c(String str) {
+        String str2 = ufe.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                no6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
 
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(p5f p5fVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    public static void d(td8 td8Var) {
+        int i = td8Var.b;
+        if (a(td8Var)) {
+            return;
+        }
+        td8Var.N(i);
+        throw wd8.a("Expected WEBVTT. Got " + td8Var.n(StandardCharsets.UTF_8), null);
+    }
 }

@@ -1,76 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class itb extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final go f;
-    public final /* synthetic */ ktb h;
+public final class itb extends tw7 {
+    private final Path R;
+    public final /* synthetic */ nub S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public itb(ktb ktbVar, Context context) {
-        super(context);
-        this.h = ktbVar;
-        this.e = new Paint(1);
-        this.f = new go(this);
+    public itb(nub nubVar, Activity activity, ta3 ta3Var, po0 po0Var) {
+        super(activity, ta3Var, po0Var);
+        this.S = nubVar;
+        this.R = new Path();
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override // tw7
+    public final void a(to0 to0Var, Canvas canvas, RectF rectF, float f) {
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            this.R.rewind();
+            this.R.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.R);
+            canvas.translate(0.0f, 0.0f);
+            to0Var.b(canvas, true);
+            canvas.restore();
         }
-        if (!z2) {
-            setVisibility(z ? 8 : 0);
-            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
-            this.b = measuredHeight;
-            super.setTranslationY(measuredHeight + this.a);
-            return;
-        }
-        setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
-        this.c = ofFloat;
-        ofFloat.addUpdateListener(new htb(this, (byte) 0));
-        this.c.addListener(new sza((byte) 2, this, z));
-        this.c.setDuration(320L);
-        this.c.setInterpolator(d93.h);
-        this.c.start();
-    }
-
-    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int i = ord.U6;
-        ktb ktbVar = this.h;
-        ptb ptbVar = ktbVar.d0;
-        int i2 = ptb.W1;
-        int u0 = ord.u0(i, ptbVar.K0);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        paint.setAlpha((int) (this.f.f(false, ktbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
     }
 }

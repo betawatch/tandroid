@@ -1,27 +1,36 @@
 // default package
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class wdh {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = bxf.b;
-            }
-        } else {
-            if (!(collection instanceof uvf)) {
-                return false;
-            }
-            obj = ((uvf) collection).s;
+public final class wdh extends zoh {
+    private static final wdh zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        wdh wdhVar = new wdh();
+        zzb = wdhVar;
+        zoh.e(wdh.class, wdhVar);
+    }
+
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return comparator.equals(obj);
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", qr5.h});
+        }
+        if (i2 == 3) {
+            return new wdh();
+        }
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

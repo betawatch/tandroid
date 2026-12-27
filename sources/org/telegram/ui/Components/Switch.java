@@ -19,15 +19,15 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements hrd {
+public class Switch extends View implements ypd {
     public int H;
     public int I;
     public Drawable J;
     public int K;
     public boolean L;
-    public e4a M;
+    public f3a M;
     public final int[] N;
     public byte O;
     public boolean P;
@@ -43,7 +43,7 @@ public class Switch extends View implements hrd {
     public final RectF b;
     public Paint b0;
     public float c;
-    public final krd c0;
+    public final bqd c0;
     public ObjectAnimator d;
     public int d0;
     public ObjectAnimator e;
@@ -56,17 +56,17 @@ public class Switch extends View implements hrd {
     public int x;
     public int y;
 
-    public Switch(Context context, krd krdVar) {
+    public Switch(Context context, bqd bqdVar) {
         super(context);
-        this.a = new bp0(0, new tg0(this, (byte) 5), d93.h, 380L, true);
+        this.a = new bp0(0, new tg0(this, (byte) 5), c93.h, 380L, true);
         this.w = 1.0f;
-        this.x = ord.l7;
-        this.y = ord.P6;
-        int i = ord.X5;
+        this.x = fqd.l7;
+        this.y = fqd.P6;
+        int i = fqd.X5;
         this.H = i;
         this.I = i;
         this.N = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.c0 = krdVar;
+        this.c0 = bqdVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements hrd {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new p0c(this, (byte) 0));
+                this.d.addListener(new izb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements hrd {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new p0c(this, (byte) 1));
+                this.e.addListener(new izb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements hrd {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        krd krdVar;
+        bqd bqdVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -193,7 +193,7 @@ public class Switch extends View implements hrd {
         int i2;
         int i3;
         Paint paint5;
-        e4a e4aVar;
+        f3a f3aVar;
         Drawable drawable;
         if (getVisibility() == 0) {
             int M = an.M(31.0f);
@@ -208,7 +208,7 @@ public class Switch extends View implements hrd {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                krdVar = this.c0;
+                bqdVar = this.c0;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements hrd {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(ord.u0(this.x, krdVar));
-                        int a2 = a(ord.u0(this.y, krdVar));
+                        int a = a(fqd.u0(this.x, bqdVar));
+                        int a2 = a(fqd.u0(this.y, bqdVar));
                         if (i6 == 0 && (drawable = this.J) != null) {
                             if (this.K != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements hrd {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & e38.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & e38.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & e38.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & e38.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & q28.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & q28.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & q28.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & q28.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = an.O(f8) + measuredHeight;
@@ -264,8 +264,8 @@ public class Switch extends View implements hrd {
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
                         canvas3.drawRoundRect(rectF, an.O(f2), an.O(f2), paint5);
                         canvas3.drawCircle(M2, measuredHeight2, an.O(10.0f), paint5);
-                        if (i6 == 0 && (e4aVar = this.M) != null) {
-                            e4aVar.setBounds(M2 - an.M(18.0f), measuredHeight2 - an.M(18.0f), an.M(18.0f) + M2, an.M(18.0f) + measuredHeight2);
+                        if (i6 == 0 && (f3aVar = this.M) != null) {
+                            f3aVar.setBounds(M2 - an.M(18.0f), measuredHeight2 - an.M(18.0f), an.M(18.0f) + M2, an.M(18.0f) + measuredHeight2);
                             this.M.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.S, 0.0f, 0.0f, this.b0);
@@ -303,8 +303,8 @@ public class Switch extends View implements hrd {
                             f3 = this.c;
                         }
                     }
-                    int u0 = ord.u0(this.H, krdVar);
-                    int a3 = a(ord.u0(this.I, krdVar));
+                    int u0 = fqd.u0(this.H, bqdVar);
+                    int a3 = a(fqd.u0(this.I, bqdVar));
                     int red3 = Color.red(u0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(u0);
@@ -312,7 +312,7 @@ public class Switch extends View implements hrd {
                     int blue3 = Color.blue(u0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & e38.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & e38.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & e38.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & e38.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & q28.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & q28.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & q28.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & q28.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, an.M(8.0f), paint6);
@@ -326,7 +326,7 @@ public class Switch extends View implements hrd {
                                     canvas.scale(f12, f12, f10, f11);
                                 }
                                 Drawable drawable2 = this.J;
-                                drawable2.setBounds(xr1.z(2, M2, drawable2), xr1.y(2, measuredHeight2, this.J), xr1.w(2, M2, this.J), xr1.j(2, measuredHeight2, this.J));
+                                drawable2.setBounds(wr1.z(2, M2, drawable2), wr1.y(2, measuredHeight2, this.J), wr1.w(2, M2, this.J), wr1.j(2, measuredHeight2, this.J));
                                 this.J.draw(canvas4);
                                 if (z) {
                                     canvas.restore();
@@ -423,17 +423,17 @@ public class Switch extends View implements hrd {
         this.L = z;
         if (this.M == null) {
             new Paint(1).setColor(-1);
-            e4a e4aVar = new e4a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
-            this.M = e4aVar;
-            e4aVar.setRadius(an.M(18.0f));
+            f3a f3aVar = new f3a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
+            this.M = f3aVar;
+            f3aVar.setRadius(an.M(18.0f));
             this.M.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.O;
         if (!z2) {
             if (b != 1) {
-                i = ord.M6;
-                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(ord.u0(i, this.c0))}));
+                i = fqd.M6;
+                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(fqd.u0(i, this.c0))}));
                 z2 = this.h;
                 this.O = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements hrd {
             invalidate();
         }
         if (b != 2) {
-            i = ord.N6;
-            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(ord.u0(i, this.c0))}));
+            i = fqd.N6;
+            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(fqd.u0(i, this.c0))}));
             z2 = this.h;
             this.O = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements hrd {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.J = mutate;
             if (mutate != null) {
-                int u0 = ord.u0(this.h ? this.y : this.x, this.c0);
+                int u0 = fqd.u0(this.h ? this.y : this.x, this.c0);
                 this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements hrd {
         invalidate();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         this.O = (byte) 0;
     }
@@ -530,18 +530,18 @@ public class Switch extends View implements hrd {
         if (super.verifyDrawable(drawable)) {
             return true;
         }
-        e4a e4aVar = this.M;
-        return e4aVar != null && drawable == e4aVar;
+        f3a f3aVar = this.M;
+        return f3aVar != null && drawable == f3aVar;
     }
 
     public int a(int i) {
         return i;
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(q0c q0cVar) {
+    public void setOnCheckedChangeListener(jzb jzbVar) {
     }
 }

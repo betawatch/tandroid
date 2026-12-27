@@ -1,47 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class c5h {
-    public static u4h a(Object obj, Object obj2) {
-        u4h u4hVar = (u4h) obj;
-        u4h u4hVar2 = (u4h) obj2;
-        if (!u4hVar2.isEmpty()) {
-            if (!u4hVar.a) {
-                if (u4hVar.isEmpty()) {
-                    u4hVar = new u4h();
-                } else {
-                    u4h u4hVar3 = new u4h(u4hVar);
-                    u4hVar3.a = true;
-                    u4hVar = u4hVar3;
-                }
-            }
-            u4hVar.c();
-            if (!u4hVar2.isEmpty()) {
-                u4hVar.putAll(u4hVar2);
-            }
-        }
-        return u4hVar;
-    }
+public final class c5h implements f68 {
+    public static final c5h a = new c5h();
+    public static final bj4 b = new bj4("inferenceCommonLogEvent", w50.o(vsf.h(psf.class, new kqf(1))));
+    public static final bj4 c = new bj4("imageInfo", w50.o(vsf.h(psf.class, new kqf(2))));
+    public static final bj4 d = new bj4("subjectSegmenterOptions", w50.o(vsf.h(psf.class, new kqf(3))));
+    public static final bj4 e = new bj4("subjectInfos", w50.o(vsf.h(psf.class, new kqf(4))));
+    public static final bj4 f = new bj4("qualityScores", w50.o(vsf.h(psf.class, new kqf(5))));
 
-    public static void b(Object obj, Object obj2) {
-        u4h u4hVar = (u4h) obj;
-        if (obj2 != null) {
-            zwd.f();
-            return;
-        }
-        if (u4hVar.isEmpty()) {
-            return;
-        }
-        Iterator it = u4hVar.entrySet().iterator();
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            entry.getKey();
-            entry.getValue();
-            throw new NoSuchMethodError();
-        }
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        mlh mlhVar = (mlh) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, mlhVar.a);
+        g68Var.a(c, mlhVar.b);
+        g68Var.a(d, mlhVar.c);
+        g68Var.a(e, mlhVar.d);
+        g68Var.a(f, mlhVar.e);
     }
 }

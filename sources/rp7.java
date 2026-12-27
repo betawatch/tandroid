@@ -1,158 +1,123 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rp7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tp7 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class rp7 {
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ rp7(tp7 tp7Var, byte b) {
-        this.a = b;
-        this.b = tp7Var;
+    public rp7(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:62:0x015e  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int readInt32;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        r1 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r1 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        int i2 = 0;
-        tp7 tp7Var = this.b;
-        switch (b) {
-            case 0:
-                long j = tp7Var.a;
-                SQLiteDatabase sQLiteDatabase = tp7Var.h.getMessagesStorage().b;
-                HashMap hashMap = new HashMap();
-                try {
-                    try {
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT count FROM dialog_photos_count WHERE uid = " + j, new Object[0]);
-                        try {
-                            try {
-                                i = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
-                                try {
-                                    queryFinalized.dispose();
-                                    try {
-                                        SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT num, data FROM dialog_photos WHERE uid = " + j, new Object[0]);
-                                        while (queryFinalized2.next()) {
-                                            try {
-                                                try {
-                                                    int intValue = queryFinalized2.intValue(0);
-                                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
-                                                    TLRPC.Photo TLdeserialize = (byteBufferValue == null || (readInt32 = byteBufferValue.readInt32(false)) == 1450380236) ? null : TLRPC.Photo.TLdeserialize(byteBufferValue, readInt32, false);
-                                                    if (TLdeserialize != null) {
-                                                        int max = Math.max(intValue + 1, i);
-                                                        try {
-                                                            hashMap.put(Integer.valueOf(intValue), TLdeserialize);
-                                                            i = max;
-                                                        } catch (Exception unused) {
-                                                            sQLiteCursor2 = queryFinalized2;
-                                                            i2 = max;
-                                                            if (sQLiteCursor2 != null) {
-                                                            }
-                                                            i = i2;
-                                                            an.h3(new pf5((Object) tp7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                                                            return;
-                                                        }
-                                                    }
-                                                } catch (Exception unused2) {
-                                                    sQLiteCursor2 = queryFinalized2;
-                                                    i2 = i;
-                                                    if (sQLiteCursor2 != null) {
-                                                        sQLiteCursor2.dispose();
-                                                    }
-                                                    i = i2;
-                                                    an.h3(new pf5((Object) tp7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                                                    return;
-                                                }
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                sQLiteCursor = queryFinalized2;
-                                                if (sQLiteCursor != null) {
-                                                    sQLiteCursor.dispose();
-                                                }
-                                                throw th;
-                                            }
-                                        }
-                                        queryFinalized2.dispose();
-                                    } catch (Exception unused3) {
-                                    }
-                                } catch (Exception unused4) {
-                                    sQLiteCursor2 = queryFinalized;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                sQLiteCursor = queryFinalized;
-                            }
-                        } catch (Exception unused5) {
-                            sQLiteCursor2 = queryFinalized;
-                        }
-                    } catch (Exception unused6) {
-                    }
-                    an.h3(new pf5((Object) tp7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 15));
-                    return;
-                } catch (Throwable th3) {
-                    th = th3;
-                }
-                break;
-            default:
-                ArrayList arrayList = tp7Var.b;
-                long j2 = tp7Var.a;
-                SQLiteDatabase sQLiteDatabase2 = tp7Var.h.getMessagesStorage().b;
-                try {
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos_count VALUES(" + j2 + ", " + arrayList.size() + ")").stepThis().dispose();
-                    sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos VALUES(?, ?, ?, ?)");
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i3);
-                        if (photo != null) {
-                            if (photo.file_reference == null) {
-                                photo.file_reference = new byte[0];
-                            }
-                            sQLitePreparedStatement.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(photo.getObjectSize());
-                            photo.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindLong(1, j2);
-                            sQLitePreparedStatement.bindLong(2, photo.id);
-                            sQLitePreparedStatement.bindInteger(3, i3);
-                            sQLitePreparedStatement.bindByteBuffer(4, nativeByteBuffer);
-                            sQLitePreparedStatement.step();
-                            nativeByteBuffer.reuse();
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Exception unused7) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th4) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th4;
-                }
+    public final TLRPC.Document a() {
+        hh7 hh7Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (hh7Var = (hh7) arrayList.get(0)) == null) {
+            return null;
         }
+        return hh7Var.I0();
+    }
+
+    public final void b() {
+        if (this.f || this.e) {
+            return;
+        }
+        this.f = true;
+        jid jidVar = new jid();
+        int i = this.a;
+        jidVar.id = wp7.w1(i).s1(this.b);
+        jidVar.offset = this.c.size();
+        jidVar.limit = 30;
+        ConnectionsManager.getInstance(i).sendRequest(jidVar, new jk5(this, (byte) 13));
+    }
+
+    public final void c(int i, int i2) {
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        hh7 hh7Var = (hh7) arrayList.get(i2);
+        hh7 hh7Var2 = (hh7) arrayList.get(i);
+        arrayList.set(i, hh7Var);
+        arrayList.set(i2, hh7Var2);
+        if (a() != a) {
+            e();
+        }
+        hh7 hh7Var3 = i2 == 0 ? null : (hh7) arrayList.get(i2 - 1);
+        TLRPC.Document I0 = hh7Var2.I0();
+        TLRPC.Document I02 = hh7Var3 == null ? null : hh7Var3.I0();
+        osc oscVar = new osc();
+        if (I0 == null) {
+            return;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        oscVar.id = tL_inputDocument;
+        tL_inputDocument.id = I0.id;
+        tL_inputDocument.access_hash = I0.access_hash;
+        byte[] bArr = I0.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        if (I02 != null) {
+            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
+            oscVar.after_id = tL_inputDocument2;
+            tL_inputDocument2.id = I02.id;
+            tL_inputDocument2.access_hash = I02.access_hash;
+            byte[] bArr2 = I02.file_reference;
+            tL_inputDocument2.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument2.file_reference = new byte[0];
+            }
+        }
+        oscVar.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(oscVar, null);
+    }
+
+    public final hh7 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = pwa.p();
+        int i = this.a;
+        wp7 w1 = wp7.w1(i);
+        long j = this.b;
+        tL_message.peer_id = w1.C1(j);
+        tL_message.from_id = wp7.w1(i).C1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        hh7 hh7Var = new hh7(i, tL_message, false, false);
+        hh7Var.L(true);
+        return hh7Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        wp7 w1 = wp7.w1(i);
+        long j = this.b;
+        TLRPC.UserFull c2 = w1.c2(j);
+        if (c2 == null) {
+            return;
+        }
+        int i2 = c2.flags2;
+        if (a == null) {
+            c2.flags2 = i2 & (-2097153);
+            c2.saved_music = null;
+        } else {
+            c2.flags2 = i2 | TLObject.FLAG_21;
+            c2.saved_music = a;
+        }
+        ms7.b0(i).q2(c2, false);
+        aee.h(i).u(true);
+        q28.f(i).k(q28.c4, Long.valueOf(j));
     }
 }

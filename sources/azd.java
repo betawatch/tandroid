@@ -1,20 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum azd extends u0e {
+public enum azd extends izd {
     public azd() {
-        super("CharacterReferenceInData", 1);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        int[] c = eydVar.c(null, false);
-        if (c == null) {
-            eydVar.f('&');
-        } else {
-            eydVar.h(new String(c, 0, c.length));
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        jwd jwdVar = swdVar.m;
+        char d = hn1Var.d();
+        if (d == 0) {
+            swdVar.m(this);
+            jwdVar.g.append((char) 65533);
+            return;
         }
-        eydVar.c = u0e.a;
+        if (d == '\'') {
+            swdVar.c = izd.F0;
+            return;
+        }
+        dxd dxdVar = izd.a;
+        if (d == '>') {
+            swdVar.m(this);
+            swdVar.j();
+            swdVar.c = dxdVar;
+        } else {
+            if (d != 65535) {
+                jwdVar.g.append(d);
+                return;
+            }
+            swdVar.l(this);
+            swdVar.j();
+            swdVar.c = dxdVar;
+        }
     }
 }

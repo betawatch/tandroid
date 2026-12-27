@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v8e implements zb6, yb6 {
-    public final /* synthetic */ l9e a;
-    public final /* synthetic */ vh7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ v8e(l9e l9eVar, vh7 vh7Var, long j, int i) {
-        this.a = l9eVar;
-        this.b = vh7Var;
-        this.c = j;
-        this.d = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class v8e implements zmb {
+    public final /* synthetic */ b9e a;
+
+    public v8e(b9e b9eVar) {
+        this.a = b9eVar;
     }
 
-    @Override // zb6
-    public final void a(String str) {
-        an.h3(new r8e(this.a, str, this.b, this.c, this.d, (byte) 1));
+    @Override // zmb
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    @Override // yb6
-    public final void n(Exception exc) {
-        an.h3(new zk7(this.a, this.b, this.c, this.d, (byte) 20));
+    @Override // zmb
+    public final boolean d() {
+        return this.a.b.c();
+    }
+
+    @Override // zmb
+    public final void e(TLRPC.Document document, String str, Object obj, dh7 dh7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

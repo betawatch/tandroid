@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zg implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -13,11 +13,11 @@ public final /* synthetic */ class zg implements DialogInterface.OnCancelListene
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ zg(int i, int[] iArr, hc6 hc6Var) {
+    public /* synthetic */ zg(int i, int[] iArr, fc6 fc6Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = hc6Var;
+        this.d = fc6Var;
     }
 
     @Override // android.content.DialogInterface.OnCancelListener
@@ -29,43 +29,43 @@ public final /* synthetic */ class zg implements DialogInterface.OnCancelListene
         byte b2 = 1;
         switch (b) {
             case 0:
-                ro1 ro1Var = (ro1) obj;
+                qo1 qo1Var = (qo1) obj;
                 for (int i2 : (int[]) obj2) {
                     if (i2 != 0) {
                         ConnectionsManager.getInstance(i).cancelRequest(i2, true);
                     }
                 }
-                if (ro1Var != null) {
-                    ro1Var.run();
+                if (qo1Var != null) {
+                    qo1Var.run();
                     break;
                 }
                 break;
             case 1:
-                hc6 hc6Var = (hc6) obj;
+                fc6 fc6Var = (fc6) obj;
                 String str = LaunchActivity.I1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (hc6Var != null) {
-                    hc6Var.run();
+                if (fc6Var != null) {
+                    fc6Var.run();
                     break;
                 }
                 break;
             case 2:
-                ((kq7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((wp7) obj2).getConnectionsManager().cancelRequest(i, true);
                 ((e) obj).setVisibleDialog(null);
                 break;
             default:
-                rge rgeVar = (rge) obj;
+                efe efeVar = (efe) obj;
                 ((boolean[]) obj2)[0] = true;
-                int i3 = rgeVar.b;
+                int i3 = efeVar.b;
                 ConnectionsManager.getInstance(i3).cancelRequest(i, true);
-                wz4 wz4Var = rgeVar.c;
-                String str2 = rgeVar.d;
-                c0 c0Var = new c0(wz4Var, i3, b2);
-                o2d o2dVar = new o2d();
-                g4c g4cVar = new g4c();
-                g4cVar.username = str2;
-                o2dVar.collectible = g4cVar;
-                ConnectionsManager.getInstance(i3).sendRequest(o2dVar, new ed5(c0Var, (byte) 2));
+                vz4 vz4Var = efeVar.c;
+                String str2 = efeVar.d;
+                c0 c0Var = new c0(vz4Var, i3, b2);
+                g1d g1dVar = new g1d();
+                z2c z2cVar = new z2c();
+                z2cVar.username = str2;
+                g1dVar.collectible = z2cVar;
+                ConnectionsManager.getInstance(i3).sendRequest(g1dVar, new dd5(c0Var, (byte) 2));
                 break;
         }
     }
@@ -77,10 +77,10 @@ public final /* synthetic */ class zg implements DialogInterface.OnCancelListene
         this.d = obj2;
     }
 
-    public /* synthetic */ zg(boolean[] zArr, rge rgeVar, int i) {
+    public /* synthetic */ zg(boolean[] zArr, efe efeVar, int i) {
         this.a = (byte) 3;
         this.c = zArr;
-        this.d = rgeVar;
+        this.d = efeVar;
         this.b = i;
     }
 }

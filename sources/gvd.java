@@ -1,55 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gvd extends ik9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public class gvd {
+    public final String c;
+    public int d;
+    public final /* synthetic */ hvd e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-    static {
-        String str = ghe.a;
-        d = "1";
-        e = "2";
+    public gvd(hvd hvdVar, String str) {
+        this.e = hvdVar;
+        this.c = str;
+        hvdVar.a++;
     }
 
-    public gvd() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // ik9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // ik9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ik9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gvd)) {
-            return false;
-        }
-        gvd gvdVar = (gvd) obj;
-        return this.c == gvdVar.c && this.b == gvdVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public gvd(boolean z) {
-        this.b = true;
-        this.c = z;
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : cz6.q(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

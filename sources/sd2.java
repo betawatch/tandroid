@@ -1,60 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sd2 extends TextView {
-    public meb a;
-    private final Path b;
+public final class sd2 implements rz5 {
+    public boolean a;
+    public final /* synthetic */ s61 b;
+    public final /* synthetic */ u61 c;
 
-    public sd2(Context context) {
-        super(context);
-        this.b = new Path();
+    public sd2(u61 u61Var, s61 s61Var) {
+        this.c = u61Var;
+        this.b = s61Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    @Override // rz5
+    public final void N(int i, Drawable drawable) {
+        qi9 qi9Var;
+        bn0 bn0Var;
+        if (this.a) {
+            return;
         }
-        super.onDraw(canvas);
+        if ((i == 0 || i == 3) && drawable != null) {
+            this.a = true;
+            boolean z = drawable instanceof qi9;
+            s61 s61Var = this.b;
+            if (z && (bn0Var = (qi9Var = (qi9) drawable).D0) != null && bn0Var.h()) {
+                qi9Var.C0 = new u02(this, s61Var, (byte) 28);
+            } else {
+                this.c.d();
+                s61Var.run();
+            }
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        meb mebVar = new meb(10);
-        this.a = mebVar;
-        mebVar.N = 100;
-        mebVar.I = false;
-        mebVar.L = true;
-        mebVar.G = false;
-        mebVar.J = true;
-        mebVar.H = true;
-        mebVar.r = (byte) 1;
-        mebVar.w = 0.98f;
-        mebVar.v = 0.98f;
-        mebVar.u = 0.98f;
-        mebVar.g = false;
-        mebVar.o = 0.0f;
-        mebVar.x = (short) 750;
-        mebVar.y = (short) 750;
-        mebVar.c();
-        RectF rectF = an.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+    @Override // rz5
+    public final void v(ImageReceiver imageReceiver) {
+    }
+
+    @Override // rz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

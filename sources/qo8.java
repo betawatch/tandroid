@@ -1,154 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class qo8 extends vg0 {
-    public final Paint K;
-    public long L;
-    public Drawable M;
-    public Drawable N;
-    public final /* synthetic */ uo8 O;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class qo8 extends View {
+    public boolean H;
+    public long I;
+    public float J;
+    public float K;
+    public float L;
+    public e28 M;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public go s;
+    public boolean w;
+    public so8 x;
+    public vsb y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qo8(uo8 uo8Var, Context context) {
-        super(context);
-        this.O = uo8Var;
-        this.K = new Paint(1);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0150  */
-    @Override // vg0, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        t17 t17Var;
-        Drawable drawable;
-        int l;
-        uo8 uo8Var = this.O;
-        Paint paint = uo8Var.P;
-        pn pnVar = this.e;
-        ImageReceiver imageReceiver = pnVar != null ? pnVar.k : this.a;
-        if (imageReceiver == null) {
+        float e = this.s.e(this.r);
+        if (e <= 0.0f || this.c == null || this.f == null) {
             return;
         }
-        if (this.c == -1 || this.d == -1) {
-            imageReceiver.h0(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.h0(0.0f, 0.0f, getWidth(), getHeight());
-        } else {
-            float width = (getWidth() - this.c) / 2;
-            int height = getHeight();
-            imageReceiver.h0(width, (height - r3) / 2, this.c, this.d);
-            ImageReceiver imageReceiver2 = this.b;
-            float width2 = (getWidth() - this.c) / 2;
-            int height2 = getHeight();
-            imageReceiver2.h0(width2, (height2 - r4) / 2, this.c, this.d);
-        }
-        if (!uo8Var.n0) {
-            ImageReceiver imageReceiver3 = uo8Var.a.getImageReceiver();
-            if (imageReceiver3.D() && imageReceiver3.l1 == 1.0f && imageReceiver3.U0) {
-                Bitmap m = imageReceiver3.m();
-                l = (m == null || m.hasAlpha()) ? uo8Var.m0 : 0;
-            } else {
-                l = gr2.l(ord.u0(ord.R9, uo8Var.R), uo8Var.m0);
-            }
-            if (l != 0) {
-                paint.setColor(l);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                imageReceiver.g(canvas2);
-                if (uo8Var.U) {
-                    this.b.g(canvas2);
-                    if (uo8Var.T == null) {
-                        if (uo8Var.S == null) {
-                            r8b r8bVar = new r8b();
-                            uo8Var.S = r8bVar;
-                            r8bVar.h(gr2.p(-1, 82));
-                        }
-                        uo8Var.S.setBounds(0, 0, getWidth(), getHeight());
-                        uo8Var.S.draw(canvas2);
-                    }
-                    invalidate();
-                }
-                f = uo8Var.i0;
-                Bitmap bitmap = uo8Var.c0;
-                if (f == 1.0f) {
-                    if (bitmap != null) {
-                        int interpolation = (int) (d93.f.getInterpolation(1.0f - f) * 255.0f);
-                        Paint paint2 = this.K;
-                        paint2.setAlpha(interpolation);
-                        canvas2.drawBitmap(uo8Var.c0, 0.0f, 0.0f, paint2);
-                        long min = Math.min(16L, System.currentTimeMillis() - this.L);
-                        Float f2 = uo8Var.d0;
-                        uo8Var.i0 = qz6.A(min, f2 == null ? 250.0f : f2.floatValue(), uo8Var.i0, 1.0f);
-                        this.L = System.currentTimeMillis();
-                        invalidate();
-                        if (uo8Var.T != null) {
-                            uo8Var.b.invalidate();
-                        }
-                    }
-                } else if (bitmap != null) {
-                    bitmap.recycle();
-                    uo8Var.c0 = null;
-                    uo8Var.d0 = null;
-                    invalidate();
-                }
-                if (uo8Var.s) {
-                    return;
-                }
-                so8 so8Var = uo8Var.j0;
-                if ((so8Var == null || !((g92) ((ue1) so8Var).b).w) && (t17Var = uo8Var.N) != null && t17Var.h() && uo8Var.N.d()) {
-                    if (uo8Var.N.i()) {
-                        drawable = this.N;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_off).mutate();
-                            this.N = drawable;
-                        }
-                    } else {
-                        drawable = this.M;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_on).mutate();
-                            this.M = drawable;
-                        }
-                    }
-                    drawable.setBounds((int) (imageReceiver.O0 + an.M(8.0f)), (int) (imageReceiver.P0 + an.M(8.0f)), (int) (imageReceiver.O0 + an.M(30.0f)), (int) (imageReceiver.P0 + an.M(26.0f)));
-                    drawable.draw(canvas2);
-                    return;
-                }
-                return;
-            }
-        }
-        canvas2 = canvas;
-        imageReceiver.g(canvas2);
-        if (uo8Var.U) {
-        }
-        f = uo8Var.i0;
-        Bitmap bitmap2 = uo8Var.c0;
-        if (f == 1.0f) {
-        }
-        if (uo8Var.s) {
-        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        canvas.save();
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + an.M(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        uo8 uo8Var = this.O;
-        t17 t17Var = uo8Var.N;
-        uo8Var.l(t17Var != null && t17Var.M);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(an.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(an.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(an.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(an.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(oo6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
+        }
+    }
+
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(so8 so8Var) {
+        this.x = so8Var;
     }
 }

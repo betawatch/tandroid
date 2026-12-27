@@ -1,64 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bv9 {
-    public final /* synthetic */ byte a;
+public final class bv9 extends s98 implements Serializable {
+    public final s98 a;
 
-    public /* synthetic */ bv9(byte b) {
-        this.a = b;
+    public bv9(s98 s98Var) {
+        this.a = s98Var;
     }
 
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute != null) {
-                    try {
-                        Drawable drawable = (Drawable) bv9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                        eu2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                        break;
-                    } catch (Exception e) {
-                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                        return null;
-                    }
-                }
-                break;
-            case 1:
-                try {
-                    break;
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    mp mpVar = new mp(context);
-                    mpVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    sie sieVar = new sie();
-                    sieVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+    @Override // s98
+    public final s98 a() {
+        return this.a;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return null;
+        if (obj instanceof bv9) {
+            return this.a.equals(((bv9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

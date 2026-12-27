@@ -1,12 +1,19 @@
 // default package
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ScheduledExecutorService;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class v1h {
-    public static ru7 a(ExecutorService executorService) {
-        return executorService instanceof ru7 ? (ru7) executorService : executorService instanceof ScheduledExecutorService ? new uu7((ScheduledExecutorService) executorService) : new ru7(executorService);
+public final class v1h implements f68 {
+    public static final v1h a = new v1h();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

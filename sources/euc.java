@@ -6,26 +6,33 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class euc extends TLMethod {
-    public String phone_number;
-    public TLRPC.TL_codeSettings settings;
+    public TLRPC.InputFile file;
+    private int flags;
+    public boolean for_chat;
+    public String mime_type;
+    public TLRPC.TL_wallPaperSettings settings;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.sendVerifyPhoneCode";
+        return "account.uploadWallPaper";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1516022023);
-        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeInt32(-476410109);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_chat);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.mime_type);
         this.settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,66 +1,41 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae6 implements us7 {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ zp3 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ Uri f;
-    public final /* synthetic */ df h;
+public final /* synthetic */ class ae6 implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ae6(LaunchActivity launchActivity, int i, zp3 zp3Var, boolean z, ArrayList arrayList, Uri uri, df dfVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = zp3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = dfVar;
+    public /* synthetic */ ae6(LaunchActivity launchActivity, int i, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.c = i;
     }
 
-    @Override // us7
-    public final void run(long j) {
-        df dfVar = this.h;
-        String str = LaunchActivity.I1;
-        LaunchActivity launchActivity = this.a;
-        if (j != 0) {
-            Bundle m = sw2.m("scrollToTopOnResume", true);
-            if (!an.S1()) {
-                e38.f(this.b).k(e38.s, new Object[0]);
-            }
-            if (dm3.D(j)) {
-                m.putLong("user_id", j);
-            } else {
-                m.putLong("chat_id", -j);
-            }
-            rx1 rx1Var = new rx1(m);
-            rx1Var.X9 = true;
-            yw5 O = launchActivity.O();
-            zp3 zp3Var = this.c;
-            ((ActionBarLayout) O).U(rx1Var, zp3Var != null || this.d, zp3Var == null);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.a0 = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.a0 = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.k0(true);
-        }
-        try {
-            dfVar.dismiss();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        int i2 = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                ArrayList arrayList = launchActivity.h0;
+                if (!arrayList.isEmpty()) {
+                    wp7.w1(i2).O3("spambot", (e) w50.g(1, arrayList), 1, null);
+                    break;
+                }
+                break;
+            default:
+                String str2 = LaunchActivity.I1;
+                launchActivity.q1 = i2;
+                launchActivity.requestPermissions(new String[]{i3b.c()}, q28.P3);
+                break;
         }
     }
 }

@@ -1,32 +1,69 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bj2 implements Runnable {
+public final /* synthetic */ class bj2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Bitmap c;
 
-    public /* synthetic */ bj2(long j, Bitmap bitmap, byte b) {
+    public /* synthetic */ bj2(byte b) {
         this.a = b;
-        this.b = j;
-        this.c = bitmap;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                hbh.d(hbh.c(j), bitmap);
+                break;
+            case 1:
+                an.h3(new wd((byte) 10));
+                break;
+            case 2:
+                an.h3(new tl1(tL_error, b));
+                break;
+            case 3:
+                an.h3(new im7(tLObject, b));
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.o7;
+                break;
+            case 5:
+                an.h3(new wd((byte) 10));
+                break;
+            case 6:
+                an.h3(new wd((byte) 10));
+                break;
+            case 7:
+                an.h3(new wd((byte) 10));
+                break;
+            case 8:
+                an.h3(new wd((byte) 10));
+                break;
+            case 9:
+                an.h3(new wd((byte) 10));
+                break;
+            case 10:
+                an.h3(new wd((byte) 10));
+                break;
+            case 11:
+                an.h3(new wd((byte) 10));
+                break;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
                 break;
             default:
-                hbh.d("thumb_" + j, bitmap);
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
                 break;
         }
+    }
+
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

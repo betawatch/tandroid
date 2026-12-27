@@ -1,46 +1,22 @@
 // default package
 
 import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lm9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lm9 implements qaa {
+    public final LinkedHashSet a = new LinkedHashSet();
 
-    public /* synthetic */ lm9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public lm9(nq nqVar) {
+        nqVar.f("androidx.savedstate.Restarter", this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(elb.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
-        }
-    }
-
-    public /* synthetic */ lm9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    @Override // qaa
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
     }
 }

@@ -1,32 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wpc extends vpc {
-    public ArrayList<TL_stories.TL_storyAlbum> albums;
-    public long hash;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stories.albums";
+public abstract class wpc {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
+        }
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (cls.isInstance(type)) {
+            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+        }
+        return null;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.albums = Vector.deserialize(inputSerializedData, new npc((byte) 6), z);
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1013417414);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.albums);
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return a(keyboardButtonProto, cls) != null;
     }
 }

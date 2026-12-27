@@ -1,49 +1,37 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class kaf {
-    public static final kaf a;
-    public static final kaf b;
-    public static final kaf c;
-    public static final kaf d;
-    public static final kaf e;
-    public static final kaf f;
-    public static final kaf h;
-    public static final kaf n;
-    public static final kaf r;
-    public static final /* synthetic */ kaf[] s;
+    public final byte a;
+    public final long b;
 
-    static {
-        kaf kafVar = new kaf("INT", 0);
-        a = kafVar;
-        kaf kafVar2 = new kaf("LONG", 1);
-        b = kafVar2;
-        kaf kafVar3 = new kaf("FLOAT", 2);
-        c = kafVar3;
-        kaf kafVar4 = new kaf("DOUBLE", 3);
-        d = kafVar4;
-        kaf kafVar5 = new kaf("BOOLEAN", 4);
-        e = kafVar5;
-        kaf kafVar6 = new kaf("STRING", 5);
-        f = kafVar6;
-        k81 k81Var = k81.c;
-        kaf kafVar7 = new kaf("BYTE_STRING", 6);
-        h = kafVar7;
-        kaf kafVar8 = new kaf("ENUM", 7);
-        n = kafVar8;
-        kaf kafVar9 = new kaf("MESSAGE", 8);
-        r = kafVar9;
-        s = new kaf[]{kafVar, kafVar2, kafVar3, kafVar4, kafVar5, kafVar6, kafVar7, kafVar8, kafVar9};
+    /* JADX WARN: Multi-variable type inference failed */
+    public kaf(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static kaf valueOf(String str) {
-        return (kaf) Enum.valueOf(kaf.class, str);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof kaf)) {
+            return false;
+        }
+        kaf kafVar = (kaf) obj;
+        return this.a == kafVar.a && this.b == kafVar.b;
     }
 
-    public static kaf[] values() {
-        return (kaf[]) s.clone();
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return cz6.q(sb, this.b, "}");
     }
 }

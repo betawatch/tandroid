@@ -1,198 +1,87 @@
 // default package
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class rx3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public File g;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class rx3 {
+    public static final Rect a = new Rect();
 
-    public rx3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
-            return;
-        }
-        this.f = true;
-        nx3 nx3Var = new nx3(this, (byte) 0);
-        at7 b0 = at7.b0(i);
-        b0.a.b(new pn7((Object) b0, true, (Object) nx3Var, (byte) 18));
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f - an.O(36.0f);
+        float O2 = f2 - an.O(36.0f);
+        float O3 = f3 / an.O(72.0f);
+        d(drawable, an.O(9.66f) + O, an.O(4.66f) + O2, 53);
+        canvas.save();
+        canvas.scale(O3, O3, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public final void a(qx3 qx3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        at7 b0 = at7.b0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(qx3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(qx3Var.G);
-        if (qx3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(qx3Var.H);
-            sb3.append(", ");
-            if (qx3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = qx3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = qx3Var.K;
-            }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(qx3Var.L);
-            str = sb3.toString();
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null || f == 0.0f) {
+            return;
+        }
+        if (f == 1.0f) {
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int i4 = i3 & 7;
+        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
+        int i5 = i3 & q28.w1;
+        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
+        rect.set(round, round2, i + round, i2 + round2);
+    }
+
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    }
+
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
+        }
+    }
+
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.i0(rect);
+        }
+    }
+
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
         } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        mk4.b(sb2.toString());
-        b0.a.b(new px3(b0, qx3Var, (byte) 1));
-        e38.f(i).k(e38.H5, new Object[0]);
-    }
-
-    public final void b(urb urbVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(urbVar);
-        c(arrayList);
-    }
-
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
-            int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                urb urbVar = (urb) arrayList.get(i);
-                if (urbVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(urbVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(urbVar.g);
-                    if (urbVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(urbVar.f);
-                        sb3.append(", ");
-                        if (urbVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = urbVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = urbVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(urbVar.J);
-                        str = sb3.toString();
-                    } else {
-                        str = "";
-                    }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    mk4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(urbVar.b));
-                    urbVar.i(true);
-                }
-                i++;
-            }
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            at7 b0 = at7.b0(i2);
-            b0.a.b(new k71(b0, arrayList2, b));
-            e38.f(i2).k(e38.H5, new Object[0]);
+            drawable.setBounds(i, i2, i3, i4);
         }
     }
 
-    public final void d(urb urbVar) {
-        if (urbVar == null) {
-            return;
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
         }
-        e(urbVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(urbVar);
-        byte b = 0;
-        if (!urbVar.w) {
-            arrayList.add(0, urbVar);
-        }
-        qx3 qx3Var = new qx3(urbVar);
-        int i = this.a;
-        at7 b0 = at7.b0(i);
-        b0.a.b(new px3(b0, qx3Var, b));
-        e38.f(i).k(e38.H5, new Object[0]);
-    }
-
-    public final void e(urb urbVar) {
-        if (urbVar == null) {
-            return;
-        }
-        if (urbVar.b == 0) {
-            urbVar.b = Utilities.b.nextLong();
-        }
-        urbVar.d = System.currentTimeMillis();
-        urbVar.c = true;
-        boolean z = urbVar.M;
-        File file = urbVar.L;
-        if (z) {
-            urbVar.L = f(file);
-        } else if (file != null) {
-            File w = urb.w(this.a, urbVar.K ? "mp4" : "jpg");
-            try {
-                an.E(urbVar.L, w);
-                urbVar.L = f(w);
-                urbVar.M = true;
-            } catch (IOException e) {
-                mk4.g(e, true);
-            }
-        }
-        urbVar.Z0 = f(urbVar.Z0);
-        urbVar.P0 = f(urbVar.P0);
-        urbVar.O0 = f(urbVar.O0);
-    }
-
-    public final File f(File file) {
-        if (file == null) {
-            return null;
-        }
-        if (this.g == null) {
-            File file2 = new File(hk4.B(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
-            }
-        }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
-            }
-        }
-        return file;
     }
 }

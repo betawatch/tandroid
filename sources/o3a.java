@@ -1,25 +1,26 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class o3a {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+public final /* synthetic */ class o3a {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qr8 b;
 
-    public o3a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ o3a(qr8 qr8Var, byte b) {
+        this.a = b;
+        this.b = qr8Var;
     }
 
-    public o3a(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    public final void a(Exception exc) {
+        byte b = this.a;
+        qr8 qr8Var = this.b;
+        switch (b) {
+            case 0:
+                ((y5a) qr8Var.b).i.post(new n5a(qr8Var, exc, (byte) 0));
+                break;
+            default:
+                ((y5a) qr8Var.b).i.post(new n5a(qr8Var, exc, (byte) 1));
+                break;
+        }
     }
 }

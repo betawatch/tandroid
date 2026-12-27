@@ -1,71 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class sq9 extends k06 {
-    public static final sq9 r = new sq9();
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-    public final transient sq9 n;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public sq9(int i, Object[] objArr) {
-        this.e = objArr;
-        this.h = i;
-        this.f = false;
-        int o = i >= 2 ? f16.o(i) : 0;
-        Object k = yq9.k(objArr, i, o, 0);
-        if (k instanceof Object[]) {
-            throw ((w06) ((Object[]) k)[2]).a();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class sq9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
+
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
         }
-        this.d = k;
-        Object k2 = yq9.k(objArr, i, o, 1);
-        if (k2 instanceof Object[]) {
-            throw ((w06) ((Object[]) k2)[2]).a();
+        if (i != -1) {
+            this.j.position(i * 20);
         }
-        this.n = new sq9(k2, objArr, i, this);
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    @Override // x06
-    public final f16 c() {
-        boolean z = this.f;
-        return new vq9(this, this.e, z ? 1 : 0, this.h);
-    }
-
-    @Override // x06
-    public final f16 d() {
-        boolean z = this.f;
-        return new wq9(this, new xq9(z ? 1 : 0, this.h, this.e));
-    }
-
-    @Override // x06, java.util.Map
-    public final Object get(Object obj) {
-        Object l = yq9.l(this.d, this.e, this.h, this.f ? 1 : 0, obj);
-        if (l == null) {
-            return null;
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
         }
-        return l;
+        this.h = i2;
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
-    }
-
-    public sq9() {
-        this.d = null;
-        this.e = new Object[0];
-        this.f = false;
+    public final void c() {
         this.h = 0;
-        this.n = this;
+        if (this.j != null) {
+            return;
+        }
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 
-    public sq9(Object obj, Object[] objArr, int i, sq9 sq9Var) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = true;
-        this.h = i;
-        this.n = sq9Var;
+    public final void d() {
+        if (this.j != null) {
+            this.j = null;
+        }
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

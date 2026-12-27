@@ -13,10 +13,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wd0 extends b6b {
-    public final ai9 a0;
+public final class wd0 extends c5b {
+    public final bh9 a0;
     public final /* synthetic */ ge0 b0;
     public boolean c0;
     public boolean d0;
@@ -29,15 +29,15 @@ public final class wd0 extends b6b {
         super(context, null);
         this.g0 = ge0Var;
         this.b0 = ge0Var;
-        this.a0 = new ai9((byte) 3);
+        this.a0 = new bh9((byte) 3);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        n4b n4bVar;
-        n4b n4bVar2;
-        ea5 ea5Var;
-        n4b n4bVar3;
+        o3b o3bVar;
+        o3b o3bVar2;
+        da5 da5Var;
+        o3b o3bVar3;
         int save = canvas.save();
         super.dispatchDraw(canvas);
         ge0 ge0Var = this.g0;
@@ -45,11 +45,11 @@ public final class wd0 extends b6b {
             float f = ge0Var.Q;
             Paint paint = ge0Var.R;
             if (f > 0.0f) {
-                paint.setColor(ge0Var.getThemedColor(ord.U6));
+                paint.setColor(ge0Var.getThemedColor(fqd.U6));
                 paint.setAlpha((int) (ge0Var.Q * 255.0f));
                 float measuredWidth = getMeasuredWidth();
-                n4bVar3 = ((e) ge0Var).simpleActionBar;
-                canvas.drawRect(0.0f, 0.0f, measuredWidth, n4bVar3.getMeasuredHeight(), paint);
+                o3bVar3 = ((e) ge0Var).simpleActionBar;
+                canvas.drawRect(0.0f, 0.0f, measuredWidth, o3bVar3.getMeasuredHeight(), paint);
             }
             if (!ge0Var.h) {
                 canvas.save();
@@ -72,8 +72,8 @@ public final class wd0 extends b6b {
                     xd0Var.P = f2;
                     xd0Var.Q = xd0Var.f;
                     xd0Var.R = xd0Var.h;
-                    ea5Var = ((e) ge0Var2).glassEngine;
-                    ea5Var.g();
+                    da5Var = ((e) ge0Var2).glassEngine;
+                    da5Var.g();
                 }
                 ge0Var2.C0();
                 RectF rectF = an.P;
@@ -82,13 +82,13 @@ public final class wd0 extends b6b {
                 xd0 xd0Var2 = ge0Var.a;
                 float f4 = x + xd0Var2.H;
                 float f5 = V1 + xd0Var2.I;
-                xd1 xd1Var = ge0Var.N;
+                wd1 wd1Var = ge0Var.N;
                 float f6 = xd0Var2.y;
-                xd1Var.getClass();
+                wd1Var.getClass();
                 rectF.set((int) (f4 - f6), (int) (f5 - f6), (int) (f4 + f6), (int) (f5 + f6));
-                xd1Var.i = false;
-                xd1Var.c = 0;
-                xd1Var.a(rectF);
+                wd1Var.i = false;
+                wd1Var.c = 0;
+                wd1Var.a(rectF);
                 canvas.restore();
             }
             canvas.restoreToCount(save);
@@ -96,11 +96,11 @@ public final class wd0 extends b6b {
             if (alpha > 0.0f && !ge0Var.h) {
                 if (alpha < 1.0f) {
                     float measuredWidth2 = getMeasuredWidth();
-                    n4bVar2 = ((e) ge0Var).simpleActionBar;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, n4bVar2.getBottom(), (int) (alpha * 255.0f));
+                    o3bVar2 = ((e) ge0Var).simpleActionBar;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, o3bVar2.getBottom(), (int) (alpha * 255.0f));
                 }
-                n4bVar = ((e) ge0Var).simpleActionBar;
-                super.drawChild(canvas, n4bVar, getDrawingTime());
+                o3bVar = ((e) ge0Var).simpleActionBar;
+                super.drawChild(canvas, o3bVar, getDrawingTime());
                 if (alpha < 1.0f) {
                     canvas.restore();
                 }
@@ -113,10 +113,10 @@ public final class wd0 extends b6b {
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        n4b n4bVar;
+        o3b o3bVar;
         ge0 ge0Var = this.g0;
-        n4bVar = ((e) ge0Var).simpleActionBar;
-        if (view != n4bVar || ge0Var.W) {
+        o3bVar = ((e) ge0Var).simpleActionBar;
+        if (view != o3bVar || ge0Var.W) {
             return super.drawChild(canvas, view, j);
         }
         return false;
@@ -138,7 +138,7 @@ public final class wd0 extends b6b {
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
-        n4b n4bVar;
+        o3b o3bVar;
         J();
         boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2) + this.f;
         ge0 ge0Var = this.g0;
@@ -150,9 +150,9 @@ public final class wd0 extends b6b {
             if (ge0Var.W) {
                 ge0Var.x0(false, 0.0f);
                 ge0Var.a.setExpanded(false);
-                addView(ge0Var.a, 0, tzg.c(-1.0f, -1));
+                addView(ge0Var.a, 0, hyg.c(-1.0f, -1));
             } else {
-                ge0Var.r.addView(ge0Var.a, 0, tzg.c(-2.0f, -1));
+                ge0Var.r.addView(ge0Var.a, 0, hyg.c(-2.0f, -1));
             }
             an.a3(ge0Var.getParentActivity(), ge0Var.getClassGuid());
         }
@@ -179,13 +179,13 @@ public final class wd0 extends b6b {
             super.onMeasure(i, i2);
             if (ge0Var.O) {
                 int i4 = -ge0Var.b.getTop();
-                n4bVar = ((e) ge0Var).simpleActionBar;
-                i3 = an.M(8.0f) + n4bVar.getMeasuredHeight() + i4;
+                o3bVar = ((e) ge0Var).simpleActionBar;
+                i3 = an.M(8.0f) + o3bVar.getMeasuredHeight() + i4;
             } else {
                 i3 = 0;
             }
-            csd csdVar = ge0Var.r;
-            csdVar.setTranslationY((csdVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) ge0Var.r.getLayoutParams()).topMargin) - i3);
+            tqd tqdVar = ge0Var.r;
+            tqdVar.setTranslationY((tqdVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) ge0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) ge0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = ge0Var.O;
             if (!ge0Var.W) {

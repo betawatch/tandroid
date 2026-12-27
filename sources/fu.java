@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fu extends no9 {
+public final class fu extends on9 {
     public final Context c;
     public final /* synthetic */ gu d;
 
@@ -18,17 +18,17 @@ public final class fu extends no9 {
         this.c = context;
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return pp9Var.f == 0;
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return qo9Var.f == 0;
     }
 
-    @Override // to9
+    @Override // un9
     public final int b() {
         return this.d.K;
     }
 
-    @Override // to9
+    @Override // un9
     public final int d(int i) {
         gu guVar = this.d;
         if (i >= guVar.y && i < guVar.H) {
@@ -40,24 +40,24 @@ public final class fu extends no9 {
         return (i == guVar.J || i == guVar.x) ? 2 : 0;
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
         int i2;
-        View view = pp9Var.a;
+        View view = qo9Var.a;
         gu guVar = this.d;
         ArrayList arrayList = guVar.h;
         if (d(i) != 0) {
             if (d(i) == 2) {
-                xod xodVar = (xod) view;
+                ond ondVar = (ond) view;
                 if (i == guVar.x) {
-                    xodVar.setTopPadding(17);
-                    xodVar.setBottomPadding(10);
-                    xodVar.setText(qo6.M0(guVar.L == 5 ? 2131754088 : 2131754077, null));
+                    ondVar.setTopPadding(17);
+                    ondVar.setBottomPadding(10);
+                    ondVar.setText(oo6.M0(guVar.L == 5 ? 2131754088 : 2131754077, null));
                     return;
                 } else {
-                    xodVar.setTopPadding(10);
-                    xodVar.setBottomPadding(17);
-                    xodVar.setText(null);
+                    ondVar.setTopPadding(10);
+                    ondVar.setBottomPadding(17);
+                    ondVar.setText(null);
                     return;
                 }
             }
@@ -67,39 +67,39 @@ public final class fu extends no9 {
         du duVar = (du) view;
         TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i3);
         duVar.b(stickerSetCovered, i3 != arrayList.size() - 1);
-        id9 id9Var = duVar.f;
+        ic9 ic9Var = duVar.f;
         i2 = ((e) guVar).currentAccount;
-        boolean E0 = q57.e0(i2).E0(stickerSetCovered.set.id, true);
+        boolean E0 = c57.e0(i2).E0(stickerSetCovered.set.id, true);
         duVar.a(E0, false, false);
-        fv6 fv6Var = guVar.a;
+        dv6 dv6Var = guVar.a;
         if (E0) {
-            fv6Var.l(stickerSetCovered.set.id);
-            if (id9Var != null) {
-                id9Var.a(false, false);
+            dv6Var.l(stickerSetCovered.set.id);
+            if (ic9Var != null) {
+                ic9Var.a(false, false);
             }
         } else {
-            boolean z = fv6Var.h(stickerSetCovered.set.id) >= 0;
-            if (id9Var != null) {
-                id9Var.a(z, false);
+            boolean z = dv6Var.h(stickerSetCovered.set.id) >= 0;
+            if (ic9Var != null) {
+                ic9Var.a(z, false);
             }
         }
         duVar.setOnCheckedChangeListener(new n(this, stickerSetCovered, (byte) 13));
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         View view = null;
         if (i == 0) {
             du duVar = new du(context, true);
-            qsd.h(ord.X5, null, duVar);
+            hrd.h(fqd.X5, null, duVar);
             view = duVar;
         } else if (i == 1) {
-            view = new vn6(context);
+            view = new tn6(context);
         } else if (i == 2) {
-            view = new xod(context);
+            view = new ond(context);
         }
-        view.setLayoutParams(new bp9(-1, -2));
-        return new yn9(view);
+        view.setLayoutParams(new co9(-1, -2));
+        return new zm9(view);
     }
 }

@@ -1,56 +1,90 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class qf9 extends c4 {
-    public static final Parcelable.Creator<qf9> CREATOR = new klf((byte) 2);
-    public final kmg a;
-    public final String b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qf9 extends View {
+    public final pn a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    public qf9(String str, byte[] bArr, String str2, String str3) {
-        g4h.h(bArr);
-        this.a = kmg.o(bArr.length, bArr);
-        g4h.h(str);
-        this.b = str;
-        this.c = str2;
-        g4h.h(str3);
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qf9)) {
-            return false;
+    public qf9(gg9 gg9Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        if (document != null) {
+            this.a = pn.l(gg9Var.a, 5, document);
+            this.b = null;
+        } else {
+            this.a = null;
+            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
+            this.b = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
         }
-        qf9 qf9Var = (qf9) obj;
-        return a3h.a(this.a, qf9Var.a) && a3h.a(this.b, qf9Var.b) && a3h.a(this.c, qf9Var.c) && a3h.a(this.d, qf9Var.d);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn pnVar = this.a;
+        if (pnVar != null) {
+            pnVar.b(this);
+        }
     }
 
-    public final String toString() {
-        StringBuilder p = g19.p("PublicKeyCredentialUserEntity{\n id=", o0g.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return w50.k(p, this.d, "'}");
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn pnVar = this.a;
+        if (pnVar != null) {
+            pnVar.o(this);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.c(parcel, 2, this.a.p());
-        g6h.l(parcel, 3, this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.l(parcel, 5, this.d);
-        g6h.s(parcel, r);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.d ? 1.0f : 0.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = jl4.z(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (c93.g.getInterpolation(this.c) * 0.15f)) * an.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            sf9.b(canvas, drawable);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

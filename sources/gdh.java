@@ -1,38 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class gdh {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = hdh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    po6.j(ayb.i(i2, "negative size: "));
-                    return;
-                }
-                a = hdh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class gdh extends zoh {
+    private static final gdh zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
+
+    static {
+        gdh gdhVar = new gdh();
+        zzb = gdhVar;
+        zoh.e(gdh.class, gdhVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : hdh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return hdh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
-        if (i2 >= 0) {
-            return hdh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 3) {
+            return new gdh();
         }
-        po6.j(ayb.i(i2, "negative size: "));
-        return null;
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

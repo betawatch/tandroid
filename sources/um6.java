@@ -1,97 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class um6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wm6 b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class um6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final go d;
-    public boolean e;
-
-    public um6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new go(this, 0L, 320L, d93.h);
-        m6h.a(this);
-        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+    public /* synthetic */ um6(wm6 wm6Var, byte b) {
+        this.a = b;
+        this.b = wm6Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wm6 wm6Var = this.b;
+        switch (b) {
+            case 0:
+                wm6Var.u();
+                q28.f(wm6Var.e).k(q28.H2, Long.valueOf(wm6Var.s.id));
+                wm6Var.E(true);
+                break;
+            case 1:
+                wm6Var.A();
+                break;
+            case 2:
+                wm6Var.B();
+                break;
+            case 3:
+                q28.f(wm6Var.e).k(q28.H2, Long.valueOf(wm6Var.j()));
+                break;
+            case 4:
+            case 7:
+                wm6Var.G();
+                break;
+            case 5:
+                wm6Var.B();
+                break;
+            case 6:
+                if (!wm6Var.w) {
+                    wm6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                wm6Var.A();
+                break;
+            default:
+                wm6Var.f();
+                break;
         }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.d.e(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        if (e > 0.0f) {
-            float M = an.M(4.0f);
-            Paint paint = this.c;
-            paint.setStrokeWidth(M);
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, e38.d4, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - an.M(4.0f), height2 - an.M(4.0f), an.V1(width3 - an.M(4.0f), an.M(4.0f) + width2, e), an.V1(height2 - an.M(4.0f), an.M(4.0f) + height, e), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + an.M(4.0f), height + an.M(4.0f), an.V1(an.M(4.0f) + width2, width3 - an.M(4.0f), e), an.V1(an.M(4.0f) + height, height2 - an.M(4.0f), e), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (e > 0.0f) {
-            float M2 = an.M(2.0f);
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(M2);
-            if (!this.e) {
-                canvas.drawLine(width2, height, an.V1(width2, width3, e), an.V1(height, height2, e), paint2);
-            } else {
-                canvas2.drawLine(width3, height2, an.V1(width3, width2, e), an.V1(height2, height, e), paint2);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(45.0f), TLObject.FLAG_30));
     }
 }

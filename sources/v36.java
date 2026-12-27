@@ -1,52 +1,23 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class v36 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+public final class v36 implements y96 {
+    public static final v36 a = new v36();
+    public static final p29 b = new p29("kotlin.Int", o29.d);
 
-    public v36(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
+    @Override // y96
+    public final void b(s50 s50Var, Object obj) {
+        s50Var.d(((Number) obj).intValue());
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
+    @Override // y96
+    public final Object c(mqh mqhVar) {
+        return Integer.valueOf(mqhVar.d());
     }
 
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
-        }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        ye5.p();
-        return 0;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // y96
+    public final ypa d() {
+        return b;
     }
 }

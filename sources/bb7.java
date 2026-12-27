@@ -1,27 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bb7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sb7 b;
+import j$.util.Objects;
 
-    public /* synthetic */ bb7(sb7 sb7Var, byte b) {
-        this.a = b;
-        this.b = sb7Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class bb7 implements k97 {
+    public final fb7 a;
+
+    public bb7(fb7 fb7Var) {
+        this.a = fb7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sb7 sb7Var = this.b;
-        switch (b) {
-            case 0:
-                sb7Var.m0(new bb7(sb7Var, (byte) 1));
-                break;
-            default:
-                sb7Var.p0();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != bb7.class) {
+            return false;
+        }
+        return Objects.equals(this.a, ((bb7) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
+
+    @Override // k97
+    public final void e() {
+    }
+
+    @Override // k97
+    public final void b(int i) {
+    }
+
+    @Override // k97
+    public final void a(int i, wqa wqaVar) {
+    }
+
+    @Override // k97
+    public final void d(int i, pf6 pf6Var) {
+    }
+
+    @Override // k97
+    public final void f(int i, vv8 vv8Var) {
+    }
+
+    @Override // k97
+    public final void h(int i, vra vraVar) {
+    }
+
+    @Override // k97
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // k97
+    public final void i(int i, gw8 gw8Var, vv8 vv8Var, boolean z, boolean z2) {
+    }
+
+    @Override // k97
+    public final void j(int i, sra sraVar, boolean z, boolean z2, int i2) {
     }
 }

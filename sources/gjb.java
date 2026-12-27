@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class gjb {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public long f;
-    public long g;
-    public float h;
-    public float i;
-    public final /* synthetic */ hjb j;
+import android.content.Context;
 
-    public gjb(hjb hjbVar) {
-        this.j = hjbVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class gjb extends pn9 {
+    public int i3;
+    public final /* synthetic */ fkb j3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gjb(fkb fkbVar, Context context) {
+        super(context, null);
+        this.j3 = fkbVar;
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ljb ljbVar;
+        super.onMeasure(i, i2);
+        if (this.i3 != getMeasuredHeight() && (ljbVar = this.j3.a0) != null) {
+            ljbVar.f();
+        }
+        this.i3 = getMeasuredHeight();
     }
 }

@@ -6,61 +6,61 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qt extends b7h {
+public final class qt extends n5h {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ qt(byte b) {
         this.a = b;
     }
 
-    public static ac4 c(te8 te8Var) {
-        String v = te8Var.v();
+    public static zb4 c(td8 td8Var) {
+        String v = td8Var.v();
         v.getClass();
-        String v2 = te8Var.v();
+        String v2 = td8Var.v();
         v2.getClass();
-        return new ac4(v, v2, te8Var.u(), te8Var.u(), Arrays.copyOfRange(te8Var.a, te8Var.b, te8Var.c));
+        return new zb4(v, v2, td8Var.u(), td8Var.u(), Arrays.copyOfRange(td8Var.a, td8Var.b, td8Var.c));
     }
 
-    @Override // b7h
-    public final mt7 b(ot7 ot7Var, ByteBuffer byteBuffer) {
+    @Override // n5h
+    public final ys7 b(at7 at7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
                     return null;
                 }
-                xg1 xg1Var = new xg1(byteBuffer.limit(), byteBuffer.array());
-                xg1Var.n(12);
-                int d = (xg1Var.d() + xg1Var.f(12)) - 4;
-                xg1Var.n(44);
-                xg1Var.o(xg1Var.f(12));
-                xg1Var.n(16);
+                wg1 wg1Var = new wg1(byteBuffer.limit(), byteBuffer.array());
+                wg1Var.n(12);
+                int d = (wg1Var.d() + wg1Var.f(12)) - 4;
+                wg1Var.n(44);
+                wg1Var.o(wg1Var.f(12));
+                wg1Var.n(16);
                 ArrayList arrayList = new ArrayList();
-                while (xg1Var.d() < d) {
-                    xg1Var.n(48);
-                    int f = xg1Var.f(8);
-                    xg1Var.n(4);
-                    int d2 = xg1Var.d() + xg1Var.f(12);
+                while (wg1Var.d() < d) {
+                    wg1Var.n(48);
+                    int f = wg1Var.f(8);
+                    wg1Var.n(4);
+                    int d2 = wg1Var.d() + wg1Var.f(12);
                     String str = null;
                     String str2 = null;
-                    while (xg1Var.d() < d2) {
-                        int f2 = xg1Var.f(8);
-                        int f3 = xg1Var.f(8);
-                        int d3 = xg1Var.d() + f3;
+                    while (wg1Var.d() < d2) {
+                        int f2 = wg1Var.f(8);
+                        int f3 = wg1Var.f(8);
+                        int d3 = wg1Var.d() + f3;
                         if (f2 == 2) {
-                            int f4 = xg1Var.f(16);
-                            xg1Var.n(8);
+                            int f4 = wg1Var.f(16);
+                            wg1Var.n(8);
                             if (f4 == 3) {
-                                while (xg1Var.d() < d3) {
-                                    int f5 = xg1Var.f(8);
+                                while (wg1Var.d() < d3) {
+                                    int f5 = wg1Var.f(8);
                                     Charset charset = StandardCharsets.US_ASCII;
                                     byte[] bArr = new byte[f5];
-                                    xg1Var.i(f5, bArr);
+                                    wg1Var.i(f5, bArr);
                                     String str3 = new String(bArr, charset);
-                                    int f6 = xg1Var.f(8);
+                                    int f6 = wg1Var.f(8);
                                     for (int i = 0; i < f6; i++) {
-                                        xg1Var.o(xg1Var.f(8));
+                                        wg1Var.o(wg1Var.f(8));
                                     }
                                     str = str3;
                                 }
@@ -68,12 +68,12 @@ public final class qt extends b7h {
                         } else if (f2 == 21) {
                             Charset charset2 = StandardCharsets.US_ASCII;
                             byte[] bArr2 = new byte[f3];
-                            xg1Var.i(f3, bArr2);
+                            wg1Var.i(f3, bArr2);
                             str2 = new String(bArr2, charset2);
                         }
-                        xg1Var.l(d3 << 3);
+                        wg1Var.l(d3 << 3);
                     }
-                    xg1Var.l(d2 << 3);
+                    wg1Var.l(d2 << 3);
                     if (str != null && str2 != null) {
                         arrayList.add(new pt(f, str.concat(str2)));
                     }
@@ -81,9 +81,9 @@ public final class qt extends b7h {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new mt7(arrayList);
+                return new ys7(arrayList);
             default:
-                return new mt7(c(new te8(byteBuffer.limit(), byteBuffer.array())));
+                return new ys7(c(new td8(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

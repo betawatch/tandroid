@@ -1,51 +1,222 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Collection;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class jjf implements pqf {
-    public transient ihf a;
-    public transient e3 b;
+public abstract class jjf extends AbstractCollection implements Serializable {
+    public static final Object[] b = new Object[0];
+    public static final Object[] c = new Object[0];
+    public static final Object[] d = new Object[0];
+    public static final Object[] e = new Object[0];
+    public final /* synthetic */ byte a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        ljf ljfVar = (ljf) this;
-        e3 e3Var2 = new e3(ljfVar, ljfVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
     }
 
-    public final Set b() {
-        ihf ihfVar = this.a;
-        if (ihfVar != null) {
-            return ihfVar;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        ljf ljfVar = (ljf) this;
-        ihf ihfVar2 = new ihf(ljfVar, ljfVar.c);
-        this.a = ihfVar2;
-        return ihfVar2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public abstract int c(Object[] objArr);
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        if (obj instanceof pqf) {
-            return a().equals(((jjf) ((pqf) obj)).a());
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return ((wt2) ((e3) a()).d).hashCode();
+    public int g() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    public final String toString() {
-        return ((wt2) ((e3) a()).d).toString();
+    public int h() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public Object[] k() {
+        byte b2 = this.a;
+        return null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                int size = size();
+                int length = objArr.length;
+                if (length < size) {
+                    Object[] k = k();
+                    if (k != null) {
+                        break;
+                    } else {
+                        if (length != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size);
+                    }
+                } else if (length > size) {
+                    objArr[size] = null;
+                }
+                c(objArr);
+                break;
+            case 1:
+                objArr.getClass();
+                int size2 = size();
+                int length2 = objArr.length;
+                if (length2 < size2) {
+                    Object[] k2 = k();
+                    if (k2 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
+                    }
+                } else if (length2 > size2) {
+                    objArr[size2] = null;
+                }
+                c(objArr);
+                break;
+            case 2:
+                objArr.getClass();
+                int size3 = size();
+                int length3 = objArr.length;
+                if (length3 < size3) {
+                    Object[] k3 = k();
+                    if (k3 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
+                    }
+                } else if (length3 > size3) {
+                    objArr[size3] = null;
+                }
+                c(objArr);
+                break;
+            default:
+                objArr.getClass();
+                int size4 = size();
+                int length4 = objArr.length;
+                if (length4 < size4) {
+                    Object[] k4 = k();
+                    if (k4 != null) {
+                        break;
+                    } else {
+                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
+                    }
+                } else if (length4 > size4) {
+                    objArr[size4] = null;
+                }
+                c(objArr);
+                break;
+        }
+        return objArr;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        switch (this.a) {
+            case 0:
+                return toArray(b);
+            case 1:
+                return toArray(c);
+            case 2:
+                return toArray(d);
+            default:
+                return toArray(e);
+        }
     }
 }

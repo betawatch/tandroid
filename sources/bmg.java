@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bmg implements t68 {
-    public static final bmg a = new bmg();
+public abstract class bmg {
+    public static l1b a;
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final void a() {
+        try {
+            l1b l1bVar = a;
+            if (l1bVar == null) {
+                l1bVar = (l1b) ((oa3) ((xr4) xq4.c().b(xr4.class))).o.get();
+                l1bVar.getClass();
+                a = l1bVar;
+            }
+            if (l1bVar == null) {
+                g46.f("sharedSessionRepository");
+                throw null;
+            }
+            if (l1bVar.i) {
+                if (l1bVar != null) {
+                    l1bVar.a();
+                } else {
+                    g46.f("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        throw null;
     }
 }

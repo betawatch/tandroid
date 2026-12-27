@@ -1,75 +1,69 @@
 // default package
 
-import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gy1 implements bl, zb6, nbe {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ a38 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class gy1 implements ege {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ String g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+    public final /* synthetic */ Object j;
 
-    public /* synthetic */ gy1(rx1 rx1Var, vh7 vh7Var, wpa wpaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = wpaVar;
-        this.b = z;
-        this.d = vh7Var;
-        this.a = keyboardButtonProto;
-        this.e = twoStepVerificationActivity;
-        this.f = rx1Var;
+    public /* synthetic */ gy1(m12 m12Var, Object obj, f17 f17Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+        this.h = m12Var;
+        this.b = obj;
+        this.i = f17Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = z2;
+        this.g = str;
+        this.j = obj2;
     }
 
-    @Override // bl
-    public final void D(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        String str = (String) this.a;
-        rh7 rh7Var = (rh7) this.f;
-        float f = ChatActivityEnterView.s9;
-        chatActivityEnterView.e(document, str, this.e, rh7Var, this.b, z, i, i2);
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.i;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                float f = ChatActivityEnterView.s9;
+                ry1 ry1Var = new ry1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (dh7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.m2(ry1Var)) {
+                    ry1Var.run();
+                    break;
+                }
+                break;
+            default:
+                m12 m12Var = (m12) obj3;
+                ry1 ry1Var2 = new ry1(m12Var, this.b, (f17) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!m12Var.a.m2(ry1Var2)) {
+                    ry1Var2.run();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // zb6
-    public final void a(String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        String[] strArr = (String[]) this.d;
-        boolean[] zArr = (boolean[]) this.e;
-        String str2 = (String) this.a;
-        pv pvVar = (pv) this.f;
-        RectF rectF = ProfileActivity.o7;
-        strArr[0] = str;
-        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !mv9.k0().contains(str)) || ((chat = profileActivity.I2) != null && ((chat.has_link || yg2.t0(chat)) && ("uk".equals(str) || "ru".equals(str)))));
-        pvVar.run();
-    }
-
-    @Override // nbe
-    public final void e(d4c d4cVar) {
-        ((wpa) this.c).m0(this.b, (vh7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, d4cVar, (TwoStepVerificationActivity) this.e, (rx1) this.f);
-    }
-
-    public /* synthetic */ gy1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, rh7 rh7Var, boolean z) {
-        this.c = chatActivityEnterView;
-        this.d = document;
-        this.a = str;
-        this.e = obj;
-        this.f = rh7Var;
-        this.b = z;
-    }
-
-    public /* synthetic */ gy1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, pv pvVar) {
-        this.c = profileActivity;
-        this.d = strArr;
-        this.e = zArr;
-        this.a = str;
-        this.b = z;
-        this.f = pvVar;
+    public /* synthetic */ gy1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, dh7 dh7Var, boolean z, int i, int i2, Object obj, boolean z2) {
+        this.h = chatActivityEnterView;
+        this.i = document;
+        this.g = str;
+        this.j = dh7Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = obj;
+        this.f = z2;
     }
 }

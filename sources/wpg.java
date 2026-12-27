@@ -1,44 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wpg extends mrg {
-    public final boolean a;
+public final class wpg implements f68 {
+    public static final wpg a = new wpg();
 
-    public wpg(boolean z) {
-        this.a = z;
+    static {
+        uwb.w(vsf.h(psf.class, new kqf(1)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        mrg mrgVar = (mrg) obj;
-        int zza = mrgVar.zza();
-        int c = mrg.c((byte) -32);
-        if (c != zza) {
-            return c - mrgVar.zza();
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return (true != this.a ? 20 : 21) - (true != ((wpg) mrgVar).a ? 20 : 21);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && wpg.class == obj.getClass() && this.a == ((wpg) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(mrg.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override // mrg
-    public final int zza() {
-        return mrg.c((byte) -32);
+        throw null;
     }
 }

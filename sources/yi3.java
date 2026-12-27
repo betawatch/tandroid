@@ -1,7 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface yi3 {
-    tq9 e(int i, v5e v5eVar, int[] iArr);
+public abstract class yi3 {
+    public final int a;
+    public final i4e b;
+    public final int c;
+    public final bx4 d;
+
+    public yi3(int i, i4e i4eVar, int i2) {
+        this.a = i;
+        this.b = i4eVar;
+        this.c = i2;
+        this.d = i4eVar.d[i2];
+    }
+
+    public abstract int a();
+
+    public boolean b(yi3 yi3Var) {
+        return false;
+    }
 }

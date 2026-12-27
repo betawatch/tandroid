@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ce0 extends oo9 {
+public final class ce0 extends pn9 {
     public final ArrayList i3;
     public final int j3;
     public int k3;
@@ -21,11 +21,11 @@ public final class ce0 extends oo9 {
         byte b2;
         this.n3 = ge0Var;
         this.i3 = new ArrayList();
-        this.j3 = e38.d3;
+        this.j3 = q28.d3;
         this.k3 = -1;
-        xh6 xh6Var = new xh6();
-        xh6Var.i1(0);
-        setLayoutManager(xh6Var);
+        vh6 vh6Var = new vh6();
+        vh6Var.i1(0);
+        setLayoutManager(vh6Var);
         int i = 0;
         while (true) {
             b = 7;
@@ -87,7 +87,7 @@ public final class ce0 extends oo9 {
         this.l3.f();
     }
 
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.l3.b();
         ge0 ge0Var = this.n3;

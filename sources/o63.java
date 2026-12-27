@@ -1,101 +1,41 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o63 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q63 b;
-    public final /* synthetic */ z71 c;
+public final class o63 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ o63(q63 q63Var, z71 z71Var, byte b) {
-        this.a = b;
-        this.b = q63Var;
-        this.c = z71Var;
+    static {
+        yae.h(new o63());
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final z71 z71Var = this.c;
-        final q63 q63Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                an.h3(new Runnable() { // from class: n63
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        z71 z71Var2 = z71Var;
-                        q63 q63Var2 = q63Var;
-                        switch (b3) {
-                            case 0:
-                                z71Var2.setLoading(false);
-                                if (tLObject2 != null && (tLObject2 instanceof ipc)) {
-                                    ipc ipcVar = (ipc) tLObject2;
-                                    q63Var2.V1 = ipcVar.url;
-                                    q63Var2.W1 = ipcVar.key;
-                                    q63Var2.X1 = new SpannableStringBuilder(q63Var2.W1);
-                                    q63Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                z71Var2.setLoading(false);
-                                if (tLObject2 instanceof ipc) {
-                                    ipc ipcVar2 = (ipc) tLObject2;
-                                    q63Var2.V1 = ipcVar2.url;
-                                    q63Var2.W1 = ipcVar2.key;
-                                    q63Var2.X1 = new SpannableStringBuilder(q63Var2.W1);
-                                    q63Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: n63
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        z71 z71Var2 = z71Var;
-                        q63 q63Var2 = q63Var;
-                        switch (b32) {
-                            case 0:
-                                z71Var2.setLoading(false);
-                                if (tLObject2 != null && (tLObject2 instanceof ipc)) {
-                                    ipc ipcVar = (ipc) tLObject2;
-                                    q63Var2.V1 = ipcVar.url;
-                                    q63Var2.W1 = ipcVar.key;
-                                    q63Var2.X1 = new SpannableStringBuilder(q63Var2.W1);
-                                    q63Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                z71Var2.setLoading(false);
-                                if (tLObject2 instanceof ipc) {
-                                    ipc ipcVar2 = (ipc) tLObject2;
-                                    q63Var2.V1 = ipcVar2.url;
-                                    q63Var2.W1 = ipcVar2.key;
-                                    q63Var2.X1 = new SpannableStringBuilder(q63Var2.W1);
-                                    q63Var2.Y1.O(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ind indVar = (ind) view;
+        indVar.c(zaeVar.m, zaeVar.o, !zaeVar.j);
+        y7b y7bVar = indVar.a;
+        if (zaeVar.m instanceof SpannableStringBuilder) {
+            y7bVar.setTextSize(1, 13.0f);
+            y7bVar.setTranslationY(an.M(2.0f));
+            y7bVar.setTypeface(an.r1("fonts/rmono.ttf"));
         }
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        ind indVar = new ind(bqdVar, context, true);
+        hrd.h(fqd.X5, bqdVar, indVar);
+        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
+        hrd.x(indVar, mutate, fqd.F6, bqdVar, PorterDuff.Mode.MULTIPLY);
+        indVar.setImage(mutate);
+        indVar.setImageClickListener(new oe1(this, context, indVar));
+        return indVar;
     }
 }

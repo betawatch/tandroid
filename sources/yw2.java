@@ -1,27 +1,115 @@
 // default package
 
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class yw2 extends mw2 {
-    public Object d;
+public final class yw2 extends ow2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
 
-    public final zw2 u(ax2 ax2Var) {
-        zw2 zw2Var = new zw2(s(), (Set) this.d, this.a);
-        q(ax2Var, zw2Var);
-        return zw2Var;
+    public yw2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    public final bx2 v(ax2 ax2Var) {
-        bx2 bx2Var = new bx2(this.a, s(), (String) this.d);
-        q(ax2Var, bx2Var);
-        return bx2Var;
+    @Override // ow2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonArray) {
+            TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+            HashSet hashSet = new HashSet();
+            int size = tL_jsonArray.value.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+                if (jSONValue2 instanceof TLRPC.TL_jsonNumber) {
+                    double d = ((TLRPC.TL_jsonNumber) jSONValue2).value;
+                    if (d == Math.rint(d) && Math.abs(d) < 9.223372036854776E18d) {
+                        hashSet.add(Long.valueOf((long) d));
+                    }
+                } else if (jSONValue2 instanceof TLRPC.TL_jsonString) {
+                    String str = ((TLRPC.TL_jsonString) jSONValue2).value;
+                    Long l = null;
+                    if (str != null) {
+                        try {
+                            l = Long.valueOf(Long.parseLong(str));
+                        } catch (NumberFormatException unused) {
+                        }
+                    }
+                    if (l != null) {
+                        hashSet.add(l);
+                    }
+                }
+            }
+            if (!hashSet.equals(this.f)) {
+                this.f = DesugarCollections.unmodifiableSet(hashSet);
+                HashSet hashSet2 = new HashSet();
+                Iterator it = hashSet.iterator();
+                while (it.hasNext()) {
+                    hashSet2.add(Long.toString(((Long) it.next()).longValue()));
+                }
+                editor.putStringSet(e(), hashSet2);
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final cx2 w(ax2 ax2Var) {
-        cx2 cx2Var = new cx2(s(), (Set) this.d, this.a);
-        q(ax2Var, cx2Var);
-        return cx2Var;
+    @Override // ow2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || this.f.equals(this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0033 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0019 A[SYNTHETIC] */
+    @Override // ow2
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(SharedPreferences sharedPreferences) {
+        Long valueOf;
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            if (stringSet == null) {
+                this.f = this.d;
+                return;
+            }
+            HashSet hashSet = new HashSet();
+            for (String str : stringSet) {
+                if (str != null) {
+                    try {
+                        valueOf = Long.valueOf(Long.parseLong(str));
+                    } catch (NumberFormatException unused) {
+                    }
+                    if (valueOf == null) {
+                        hashSet.add(valueOf);
+                    }
+                }
+                valueOf = null;
+                if (valueOf == null) {
+                }
+            }
+            this.f = DesugarCollections.unmodifiableSet(hashSet);
+        } catch (ClassCastException e) {
+            lk4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

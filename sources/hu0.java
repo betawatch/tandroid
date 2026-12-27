@@ -12,7 +12,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class hu0 extends View {
     public final eo0 a;
@@ -59,19 +59,19 @@ public final class hu0 extends View {
     }
 
     public final void b() {
-        n4b n4bVar;
-        n4b n4bVar2;
-        n4b n4bVar3;
+        o3b o3bVar;
+        o3b o3bVar2;
+        o3b o3bVar3;
         iu0 iu0Var = this.w;
-        n4bVar = ((e) iu0Var).simpleActionBar;
-        View backButton = n4bVar.getBackButton();
+        o3bVar = ((e) iu0Var).simpleActionBar;
+        View backButton = o3bVar.getBackButton();
         if (backButton == null || this.f == null) {
             return;
         }
-        n4bVar2 = ((e) iu0Var).simpleActionBar;
-        if (n4bVar2.getHeight() != 0) {
-            n4bVar3 = ((e) iu0Var).simpleActionBar;
-            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + n4bVar3.getTop();
+        o3bVar2 = ((e) iu0Var).simpleActionBar;
+        if (o3bVar2.getHeight() != 0) {
+            o3bVar3 = ((e) iu0Var).simpleActionBar;
+            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + o3bVar3.getTop();
             float height2 = backButton.getHeight();
             float max = (Math.max(this.n, this.r) + an.M(36.0f)) / 2.0f;
             float f = height2 / 2.0f;
@@ -85,20 +85,20 @@ public final class hu0 extends View {
         String p;
         iu0 iu0Var = this.w;
         TLRPC.User b2 = iu0Var.getMessagesController().b2(Long.valueOf(iu0Var.a));
-        int themedColor = iu0Var.getThemedColor(ord.A6);
+        int themedColor = iu0Var.getThemedColor(fqd.A6);
         TextPaint textPaint = this.b;
         textPaint.setColor(themedColor);
-        int themedColor2 = iu0Var.getThemedColor(ord.s6);
+        int themedColor2 = iu0Var.getThemedColor(fqd.s6);
         TextPaint textPaint2 = this.c;
         textPaint2.setColor(themedColor2);
         if (b2 == null) {
             r = "";
             p = null;
         } else {
-            r = zfe.r(b2);
-            p = zfe.p(b2);
+            r = nee.r(b2);
+            p = nee.p(b2);
         }
-        String M0 = TextUtils.isEmpty(p) ? qo6.M0(2131753111, null) : w50.i("@", p);
+        String M0 = TextUtils.isEmpty(p) ? oo6.M0(2131753111, null) : w50.i("@", p);
         float d = w50.d(156.0f, getWidth(), an.M(40.0f));
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
@@ -141,7 +141,7 @@ public final class hu0 extends View {
                     return;
                 }
                 float f8 = iu0Var.x;
-                float interpolation = d93.g.getInterpolation(Math.min(1.0f, 1.15f * f8));
+                float interpolation = c93.g.getInterpolation(Math.min(1.0f, 1.15f * f8));
                 RectF rectF4 = (RectF) drVar.a;
                 rectF3.set(an.V1(rectF4.left, rectF2.left, interpolation), an.V1(rectF4.top, rectF2.top, interpolation), an.V1(rectF4.right, rectF2.right, interpolation), an.V1(rectF4.bottom, rectF2.bottom, interpolation));
                 f = f8;
@@ -169,15 +169,15 @@ public final class hu0 extends View {
                     textPaint = textPaint3;
                     rectF = rectF5;
                     f4 = 0.0f;
-                    a(canvas, ((kt1) drVar.f).e, (RectF) drVar.b, f9, min, an.V1(1.0f, 0.6f, 1.0f - min));
-                    a(canvas, ((kt1) drVar.f).getSubtitleTextView(), (RectF) drVar.d, f9, min, 1.0f);
+                    a(canvas, ((jt1) drVar.f).e, (RectF) drVar.b, f9, min, an.V1(1.0f, 0.6f, 1.0f - min));
+                    a(canvas, ((jt1) drVar.f).getSubtitleTextView(), (RectF) drVar.d, f9, min, 1.0f);
                 } else {
                     textPaint = textPaint3;
                     f4 = 0.0f;
                     f3 = 2.0f;
                     rectF = rectF5;
                 }
-                i5b titleTextView = ((kt1) drVar.f).getTitleTextView();
+                j4b titleTextView = ((jt1) drVar.f).getTitleTextView();
                 float textSize = titleTextView.getTextPaint().getTextSize();
                 float textSize2 = textSize > f4 ? textPaint.getTextSize() / textSize : 1.0f;
                 float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
@@ -213,8 +213,8 @@ public final class hu0 extends View {
                 textPaint2.setAlpha((int) (Math.max(0.0f, (f7 - 0.25f) / 0.75f) * 255.0f));
             } else {
                 f3 = 2.0f;
-                textPaint3.setAlpha(e38.d4);
-                textPaint2.setAlpha(e38.d4);
+                textPaint3.setAlpha(q28.d4);
+                textPaint2.setAlpha(q28.d4);
             }
             canvas2.save();
             canvas2.translate(centerX, centerY);

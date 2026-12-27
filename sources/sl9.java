@@ -1,145 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
+import android.os.CountDownTimer;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sl9 extends vg0 {
-    public final /* synthetic */ byte K;
-    public final /* synthetic */ tl9 L;
+public final class sl9 extends CountDownTimer {
+    public final /* synthetic */ xl9 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sl9(tl9 tl9Var, Context context, byte b) {
-        super(context);
-        this.K = b;
-        this.L = tl9Var;
+    public sl9(xl9 xl9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = xl9Var;
     }
 
-    @Override // vg0
-    public final ImageReceiver d() {
-        switch (this.K) {
-            case 0:
-                return new rl9(this, (byte) 0);
-            case 1:
-                return new rl9(this, (byte) 1);
-            default:
-                return super.d();
+    @Override // android.os.CountDownTimer
+    public final void onTick(long j) {
+        xl9 xl9Var = this.a;
+        pn9 pn9Var = xl9Var.m1;
+        ArrayList arrayList = xl9Var.S1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.K) {
-            case 0:
-                tl9 tl9Var = this.L;
-                sl9 sl9Var = tl9Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.x() != null && !tl9Var.I) {
-                    this.a.x().start();
-                }
-                if (tl9Var.s && !tl9Var.w && this.a.x() != null && this.a.x().w() && sl9Var.a.x() != null && sl9Var.a.x().q()) {
-                    tl9Var.w = true;
-                    sl9Var.a.x().J(0, false, true);
-                    sl9Var.setVisibility(0);
-                    Runnable runnable = tl9Var.T.T0;
-                    if (runnable != null) {
-                        runnable.run();
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        for (int i2 = 0; i2 < pn9Var.getChildCount(); i2++) {
+            View childAt = pn9Var.getChildAt(i2);
+            if (childAt instanceof jka) {
+                jka jkaVar = (jka) childAt;
+                if (arrayList2.contains(jkaVar.getBoost())) {
+                    j4b j4bVar = jkaVar.e;
+                    xh0 xh0Var = jkaVar.d;
+                    int i3 = jkaVar.N.cooldown_until_date;
+                    if (i3 > 0) {
+                        jkaVar.setSubtitle(oo6.a0(null, null, 2131753549, jka.f((i3 * 1000) - System.currentTimeMillis())));
+                        xh0Var.setAlpha(0.65f);
+                        j4bVar.setAlpha(0.65f);
+                        jkaVar.i(false, 0.3f);
+                    } else {
+                        jkaVar.setSubtitle(oo6.a0(null, null, 2131753616, oo6.D0().n0().format(new Date(jkaVar.N.expires * 1000))));
+                        if (xh0Var.getAlpha() < 1.0f) {
+                            xh0Var.animate().alpha(1.0f).start();
+                            j4bVar.animate().alpha(1.0f).start();
+                            jkaVar.i(true, 1.0f);
+                        } else {
+                            xh0Var.setAlpha(1.0f);
+                            j4bVar.setAlpha(1.0f);
+                            jkaVar.i(false, 1.0f);
+                        }
                     }
-                    an.h3(new d99(this, (byte) 15));
                 }
-                invalidate();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.K;
-        tl9 tl9Var = this.L;
-        switch (b) {
-            case 0:
-                vl9 vl9Var = tl9Var.T;
-                if (!tu5.c(this, vl9Var)) {
-                    super.invalidate();
-                    vl9Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                if (!tu5.c(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                tl9Var.T.invalidate();
-                break;
-        }
-    }
-
-    @Override // vg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.K) {
-            case 1:
-                this.L.a();
-                super.onDraw(canvas);
-                break;
-            case 2:
-                pn pnVar = this.e;
-                ImageReceiver imageReceiver = pnVar != null ? pnVar.k : this.a;
-                if (imageReceiver != null && imageReceiver.x() != null) {
-                    imageReceiver.x().start();
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.K) {
-            case 0:
-                if (!tu5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            case 1:
-                if (!tu5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        switch (this.K) {
-            case 0:
-                vl9 vl9Var = this.L.T;
-                if (!tu5.c(this, vl9Var)) {
-                    super.invalidate(rect);
-                    vl9Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(rect);
-                break;
-        }
+    @Override // android.os.CountDownTimer
+    public final void onFinish() {
     }
 }

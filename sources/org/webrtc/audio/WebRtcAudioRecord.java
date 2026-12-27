@@ -25,7 +25,7 @@ import org.webrtc.Logging;
 import org.webrtc.ThreadUtils;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 class WebRtcAudioRecord {
     private static final int AUDIO_RECORD_START = 0;
@@ -61,7 +61,7 @@ class WebRtcAudioRecord {
     private final JavaAudioDeviceModule.AudioRecordStateCallback stateCallback;
     private final ThreadUtils.ThreadChecker threadChecker;
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     private class AudioRecordThread extends Thread {
         private volatile boolean keepAlive;
 
@@ -115,7 +115,7 @@ class WebRtcAudioRecord {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     interface Natives {
         void cacheDirectBufferAddress(long j, WebRtcAudioRecord webRtcAudioRecord, ByteBuffer byteBuffer);
 
@@ -129,11 +129,11 @@ class WebRtcAudioRecord {
         this.threadChecker = threadChecker;
         threadChecker.detachThread();
         if (z && !WebRtcAudioEffects.isAcousticEchoCancelerSupported()) {
-            po6.j("HW AEC not supported");
+            no6.j("HW AEC not supported");
             throw null;
         }
         if (z2 && !WebRtcAudioEffects.isNoiseSuppressorSupported()) {
-            po6.j("HW NS not supported");
+            no6.j("HW NS not supported");
             throw null;
         }
         this.context = context;
@@ -154,7 +154,7 @@ class WebRtcAudioRecord {
         if (z) {
             return;
         }
-        bt7.j("Expected condition to be true");
+        ns7.j("Expected condition to be true");
     }
 
     private static String audioStateToString(int i) {
@@ -218,7 +218,7 @@ class WebRtcAudioRecord {
                 i2 = 4;
                 if (i != 4) {
                     if (i != 13) {
-                        po6.j(ayb.i(i, "Bad audio format "));
+                        no6.j(uwb.i(i, "Bad audio format "));
                         return 0;
                     }
                 }
@@ -251,7 +251,7 @@ class WebRtcAudioRecord {
                 int channelCountToConfiguration = channelCountToConfiguration(i2);
                 int minBufferSize = AudioRecord.getMinBufferSize(i, channelCountToConfiguration, this.audioFormat);
                 if (minBufferSize == -1 || minBufferSize == -2) {
-                    reportWebRtcAudioRecordInitError(ayb.i(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
+                    reportWebRtcAudioRecordInitError(uwb.i(minBufferSize, "AudioRecord.getMinBufferSize failed: "));
                     return -1;
                 }
                 Logging.d(TAG, "AudioRecord.getMinBufferSize: " + minBufferSize);
@@ -338,7 +338,7 @@ class WebRtcAudioRecord {
         Iterator<AudioRecordingConfiguration> it = list.iterator();
         Logging.d(TAG, "AudioRecordingConfigurations: ");
         while (it.hasNext()) {
-            AudioRecordingConfiguration a = y5f.a(it.next());
+            AudioRecordingConfiguration a = j4f.a(it.next());
             StringBuilder sb = new StringBuilder("  client audio source=");
             sb.append(WebRtcAudioUtils.audioSourceToString(a.getClientAudioSource()));
             sb.append(", client session id=");
@@ -529,7 +529,7 @@ class WebRtcAudioRecord {
         assertTrue(!list.isEmpty());
         Iterator<AudioRecordingConfiguration> it = list.iterator();
         while (it.hasNext()) {
-            AudioRecordingConfiguration a = y5f.a(it.next());
+            AudioRecordingConfiguration a = j4f.a(it.next());
             AudioDeviceInfo audioDevice = a.getAudioDevice();
             if (audioDevice != null && a.getClientAudioSource() == i && a.getClientAudioSessionId() == i2 && a.getClientFormat().getEncoding() == audioFormat.getEncoding() && a.getClientFormat().getSampleRate() == audioFormat.getSampleRate() && a.getClientFormat().getChannelMask() == audioFormat.getChannelMask() && a.getClientFormat().getChannelIndexMask() == audioFormat.getChannelIndexMask() && a.getFormat().getEncoding() != 0 && a.getFormat().getSampleRate() > 0 && (a.getFormat().getChannelMask() != 0 || a.getFormat().getChannelIndexMask() != 0)) {
                 if (checkDeviceMatch(audioDevice, audioDeviceInfo)) {

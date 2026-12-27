@@ -7,7 +7,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class bw0 {
     public static volatile bw0[] m = new bw0[4];
@@ -96,24 +96,24 @@ public final class bw0 {
         return zv0Var2;
     }
 
-    public final void f(Context context, long j, long j2, qhe qheVar) {
+    public final void f(Context context, long j, long j2, ege egeVar) {
         yv0 yv0Var = (yv0) this.g.get(Long.valueOf(j));
         byte b = 0;
         if (yv0Var != null) {
             ArrayList arrayList = yv0Var.e;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!((j2c) arrayList.get(i)).revoked && ((j2c) arrayList.get(i)).bot_id == j2) {
-                    qheVar.a((j2c) arrayList.get(i));
+                if (!((c1c) arrayList.get(i)).revoked && ((c1c) arrayList.get(i)).bot_id == j2) {
+                    egeVar.a((c1c) arrayList.get(i));
                     return;
                 }
             }
         }
         df dfVar = new df(3, null, context);
-        ndd nddVar = new ndd();
+        dcd dcdVar = new dcd();
         int i2 = this.a;
-        nddVar.peer = kq7.w1(i2).n1(j);
-        nddVar.bot = kq7.w1(i2).s1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(nddVar, new wv0((Object) this, (Object) dfVar, j2, (Object) qheVar, (byte) 0));
+        dcdVar.peer = wp7.w1(i2).n1(j);
+        dcdVar.bot = wp7.w1(i2).s1(j2);
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(dcdVar, new wv0((Object) this, (Object) dfVar, j2, (Object) egeVar, (byte) 0));
         dfVar.m0 = true;
         dfVar.setOnCancelListener(new xv0(this, sendRequest, b));
         dfVar.r(200L);
@@ -125,11 +125,11 @@ public final class bw0 {
         if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
             return tL_payments_starsRevenueStats;
         }
-        ked kedVar = new ked();
-        kedVar.dark = ord.I.o();
+        add addVar = new add();
+        addVar.dark = fqd.I.o();
         int i = this.a;
-        kedVar.peer = kq7.w1(i).n1(j);
-        ConnectionsManager.getInstance(i).sendRequest(kedVar, new sv0(this, j, (byte) 0));
+        addVar.peer = wp7.w1(i).n1(j);
+        ConnectionsManager.getInstance(i).sendRequest(addVar, new sv0(this, j, (byte) 0));
         return tL_payments_starsRevenueStats;
     }
 
@@ -149,14 +149,14 @@ public final class bw0 {
         if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
             return tL_payments_starsRevenueStats;
         }
-        ked kedVar = new ked();
+        add addVar = new add();
         byte b = 1;
-        kedVar.ton = true;
-        kedVar.dark = ord.I.o();
+        addVar.ton = true;
+        addVar.dark = fqd.I.o();
         int i = this.a;
-        kedVar.peer = kq7.w1(i).n1(j);
-        TLRPC.ChatFull P0 = kq7.w1(i).P0(-j);
-        ConnectionsManager.getInstance(i).sendRequest(kedVar, new sv0(this, j, b), null, null, 0, P0 != null ? P0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
+        addVar.peer = wp7.w1(i).n1(j);
+        TLRPC.ChatFull P0 = wp7.w1(i).P0(-j);
+        ConnectionsManager.getInstance(i).sendRequest(addVar, new sv0(this, j, b), null, null, 0, P0 != null ? P0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
         return tL_payments_starsRevenueStats;
     }
 
@@ -196,7 +196,7 @@ public final class bw0 {
             return;
         }
         this.i = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new hxc(), new vv0(this, (byte) 1));
+        ConnectionsManager.getInstance(this.a).sendRequest(new zvc(), new vv0(this, (byte) 1));
     }
 
     public final void o() {
@@ -204,7 +204,7 @@ public final class bw0 {
             return;
         }
         this.k = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new pyc(), new vv0(this, (byte) 0));
+        ConnectionsManager.getInstance(this.a).sendRequest(new hxc(), new vv0(this, (byte) 0));
     }
 
     public final void p(int i, long j) {
@@ -214,39 +214,39 @@ public final class bw0 {
             return;
         }
         zArr[i] = true;
-        ped pedVar = new ped();
+        fdd fddVar = new fdd();
         int i2 = this.a;
-        pedVar.peer = kq7.w1(i2).n1(j);
-        pedVar.inbound = i == 1;
-        pedVar.outbound = i == 2;
+        fddVar.peer = wp7.w1(i2).n1(j);
+        fddVar.inbound = i == 1;
+        fddVar.outbound = i == 2;
         String str = k.c[i];
-        pedVar.offset = str;
+        fddVar.offset = str;
         if (str == null) {
-            pedVar.offset = "";
+            fddVar.offset = "";
         }
-        pedVar.limit = 50;
-        ConnectionsManager.getInstance(i2).sendRequest(pedVar, new ai((Object) this, (Object) k, i, j, (byte) 1));
+        fddVar.limit = 50;
+        ConnectionsManager.getInstance(i2).sendRequest(fddVar, new ai((Object) this, (Object) k, i, j, (byte) 1));
     }
 
-    public final void q(ffc ffcVar) {
-        long n2 = dm3.n(ffcVar.peer);
+    public final void q(xdc xdcVar) {
+        long n2 = cm3.n(xdcVar.peer);
         if (n2 >= 0) {
             TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
             if (h != null) {
-                h.status = ffcVar.status;
-                e38.f(this.a).k(e38.I3, Long.valueOf(n2));
+                h.status = xdcVar.status;
+                q28.f(this.a).k(q28.I3, Long.valueOf(n2));
             }
             l(n2);
             return;
         }
-        jm1 jm1Var = jm1.w1;
-        if (jm1Var == null || jm1Var.s0 != dm3.n(ffcVar.peer)) {
+        im1 im1Var = im1.w1;
+        if (im1Var == null || im1Var.s0 != cm3.n(xdcVar.peer)) {
             return;
         }
-        jm1 jm1Var2 = jm1.w1;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = ffcVar.status;
-        jm1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
-        jm1.w1.K();
+        im1 im1Var2 = im1.w1;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = xdcVar.status;
+        im1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
+        im1.w1.K();
     }
 
     public final void r(long j) {

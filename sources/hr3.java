@@ -1,162 +1,130 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class hr3 extends LinearLayout implements a38 {
-    public final int a;
-    public final vg0 b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
+public final /* synthetic */ class hr3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xr3 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ String e;
 
-    public hr3(Context context) {
-        super(context);
-        this.a = mfe.w0;
-        final byte b = 1;
-        setOrientation(1);
-        qsd.h(ord.U6, null, this);
-        gr3 gr3Var = new gr3(context);
-        gr3Var.a = new Path();
-        Paint paint = new Paint(1);
-        gr3Var.b = paint;
-        final byte b2 = 0;
-        paint.setColor(ord.v0(null, ord.X5, false));
-        paint.setShadowLayer(an.M(1.33f), 0.0f, an.M(0.33f), 503316480);
-        gr3Var.setWillNotDraw(false);
-        gr3Var.setOrientation(1);
-        gr3Var.setPadding(an.M(32.0f), an.M(16.0f), an.M(32.0f), an.M(32.0f));
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        final fq3 fq3Var = (fq3) this;
-        vg0Var.setOnClickListener(new View.OnClickListener() { // from class: fr3
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                fq3 fq3Var2 = fq3Var;
-                switch (b3) {
-                    case 0:
-                        fq3Var2.b.getImageReceiver().v0(false);
-                        break;
-                    default:
-                        fq3Var2.f.L();
-                        break;
+    public /* synthetic */ hr3(xr3 xr3Var, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = xr3Var;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:55:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x0150  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        String str;
+        int i2;
+        byte b = this.a;
+        String str2 = this.e;
+        switch (b) {
+            case 0:
+                xr3 xr3Var = this.b;
+                xr3Var.f = null;
+                byte b2 = xr3Var.Z;
+                String str3 = this.d;
+                int i3 = this.c;
+                if (b2 != 2) {
+                    String lowerCase = str3.trim().toLowerCase();
+                    if (lowerCase.length() != 0) {
+                        i = i3;
+                        str = str3;
+                        ms7.b0(xr3Var.w0).a.b(new hr3(xr3Var, lowerCase, i, str, (byte) 2));
+                        if (xr3Var.l0 == 15) {
+                            hr3 hr3Var = new hr3(xr3Var, i, str, str2);
+                            xr3Var.h = hr3Var;
+                            an.h3(hr3Var);
+                            break;
+                        } else {
+                            xr3Var.H0 -= 2;
+                            break;
+                        }
+                    } else {
+                        xr3Var.h0 = 0;
+                        an.h3(new ek7((Object) xr3Var, xr3Var.h0, (Object) new ArrayList(), (Object) new ArrayList(), (Object) new ArrayList(), (byte) 12));
+                    }
                 }
-            }
-        });
-        a();
-        gr3Var.addView(vg0Var, tzg.r(e38.N1, e38.N1, 49));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 18.0f);
-        qsd.X(textView, ord.A6, null);
-        textView.setTypeface(an.o());
-        gr3Var.addView(textView, tzg.t(-1, -2, 49, 0, 6, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 14.0f);
-        qsd.X(textView2, ord.s6, null);
-        gr3Var.addView(textView2, tzg.t(-1, -2, 49, 0, 7, 0, 0));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setGravity(17);
-        textView3.setBackground(grd.f(ord.xi, 8.0f));
-        textView3.setTextSize(1, 14.0f);
-        qsd.X(textView3, ord.Bi, null);
-        textView3.setTypeface(an.o());
-        textView3.setPadding(an.M(14.0f), an.M(14.0f), an.M(14.0f), an.M(14.0f));
-        textView3.setOnClickListener(new View.OnClickListener() { // from class: fr3
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                fq3 fq3Var2 = fq3Var;
-                switch (b3) {
-                    case 0:
-                        fq3Var2.b.getImageReceiver().v0(false);
-                        break;
-                    default:
-                        fq3Var2.f.L();
-                        break;
+                i = i3;
+                str = str3;
+                if (xr3Var.l0 == 15) {
                 }
-            }
-        });
-        gr3Var.addView(textView3, tzg.t(-1, -2, 49, 0, 18, 0, 0));
-        addView(gr3Var, tzg.o(-1, -2));
-        set(null);
+            case 1:
+                xr3 xr3Var2 = this.b;
+                byte b3 = xr3Var2.Z;
+                int i4 = xr3Var2.l0;
+                xr3Var2.h = null;
+                int i5 = xr3Var2.h0;
+                int i6 = this.c;
+                if (i6 == i5) {
+                    if (b3 == 2 || i4 == 6 || i4 == 5 || xr3Var2.Y.a() != 0) {
+                        i2 = i6;
+                        xr3Var2.H0 -= 2;
+                    } else {
+                        qr3 qr3Var = xr3Var2.n0;
+                        long j = 0;
+                        boolean z = i4 != 4;
+                        boolean z2 = (i4 == 4 || i4 == 11) ? false : true;
+                        boolean z3 = i4 == 2 || i4 == 1;
+                        boolean z4 = i4 == 0;
+                        hp3 hp3Var = xr3Var2.Y;
+                        if (hp3Var != null) {
+                            j = hp3Var.a();
+                        }
+                        qr3Var.h(this.d, true, z, true, z2, z3, 0L, z4, 0, i6, j, null);
+                        i2 = i6;
+                    }
+                    if (b3 != 0 && i4 != 15) {
+                        xr3Var2.W(str2);
+                        xr3Var2.V(i2, str2);
+                        xr3Var2.U(i2, str2);
+                        break;
+                    } else {
+                        xr3Var2.H0--;
+                        break;
+                    }
+                }
+                break;
+            default:
+                xr3 xr3Var3 = this.b;
+                xr3Var3.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ms7 b0 = ms7.b0(xr3Var3.w0);
+                int i7 = xr3Var3.l0;
+                ArrayList arrayList4 = xr3Var3.u0;
+                String str4 = this.d;
+                b0.Q0(i7, str4, arrayList, arrayList2, arrayList3, arrayList4, -1);
+                an.h3(new ek7((Object) xr3Var3, this.c, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 12));
+                fq4.K1(str4, xr3Var3.C0);
+                xr3Var3.D0 = false;
+                if (str4.length() >= 3 && (oo6.M0(2131754103, null).toLowerCase().startsWith(str4) || "archive".startsWith(str2))) {
+                    xr3Var3.D0 = true;
+                }
+                an.h3(new nr3(xr3Var3, (byte) 0));
+                break;
+        }
     }
 
-    public final void a() {
-        int i = this.a;
-        TLRPC.TL_messages_stickerSet r0 = q57.e0(i).r0("tg_placeholders_android");
-        if (r0 == null) {
-            r0 = q57.e0(i).p0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        TLRPC.Document document = (tL_messages_stickerSet == null || 1 >= tL_messages_stickerSet.documents.size()) ? null : tL_messages_stickerSet.documents.get(1);
-        vg0 vg0Var = this.b;
-        if (document == null) {
-            q57.e0(i).f1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-            vg0Var.getImageReceiver().f();
-            return;
-        }
-        j0c d = bw3.d(document.thumbs, ord.U6, 0.2f, false);
-        if (d != null) {
-            d.d = 512;
-            d.e = 512;
-        }
-        this.b.o(oz5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
-        vg0Var.getImageReceiver().L(2);
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.A0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
-            a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        e38.f(this.a).b(this, e38.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        e38.f(this.a).n(this, e38.A0);
-    }
-
-    public void set(TLRPC.RequestPeerType requestPeerType) {
-        boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        TextView textView3 = this.e;
-        if (z) {
-            textView.setText(qo6.M0(2131747713, null));
-            textView2.setText(qo6.M0(2131747712, null));
-            textView3.setVisibility(0);
-            textView3.setText(qo6.M0(2131751675, null));
-            return;
-        }
-        if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeChat)) {
-            textView.setText(qo6.M0(2131747709, null));
-            textView2.setText(qo6.M0(2131747708, null));
-            textView3.setVisibility(8);
-        } else {
-            textView.setText(qo6.M0(2131747711, null));
-            textView2.setText(qo6.M0(2131747710, null));
-            textView3.setVisibility(0);
-            textView3.setText(qo6.M0(2131751669, null));
-        }
+    public /* synthetic */ hr3(xr3 xr3Var, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = xr3Var;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

@@ -7,16 +7,16 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class TL_fragment {
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class TL_collectibleInfo extends TLObject {
         public static final int constructor = 1651093407;
         public long amount;
         public TLRPC.Peer assigned_to;
-        public t8c backdrop;
+        public l7c backdrop;
         public boolean bot_allowed;
         public long crypto_amount;
         public String crypto_currency;
@@ -41,7 +41,7 @@ public class TL_fragment {
             this.is_assigned_to_my_wallet = TLObject.hasFlag(this.flags, 16);
             if (TLObject.hasFlag(this.flags, 2)) {
                 int readInt322 = inputSerializedData.readInt32(z);
-                this.backdrop = (t8c) TLObject.TLdeserialize("shareThemeBackdropOption", 1170331218 != readInt322 ? null : new t8c(), inputSerializedData, readInt322, z);
+                this.backdrop = (l7c) TLObject.TLdeserialize("shareThemeBackdropOption", 1170331218 != readInt322 ? null : new l7c(), inputSerializedData, readInt322, z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.assigned_to = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -55,8 +55,8 @@ public class TL_fragment {
             this.crypto_currency = inputSerializedData.readString(z);
             this.crypto_amount = inputSerializedData.readInt64(z);
             this.url = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
+            this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
         }
 
         @Override // org.telegram.tgnet.TLObject

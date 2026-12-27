@@ -1,75 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class dib extends vg0 {
-    public q8b K;
-    private Path L;
-    public final RectF M;
-    public final Drawable N;
+public final class dib extends lib {
+    public final /* synthetic */ boolean q0;
+    public final /* synthetic */ int r0;
+    public final /* synthetic */ oib s0;
 
-    public dib(Context context, Context context2) {
-        super(context);
-        this.L = new Path();
-        this.M = new RectF();
-        this.N = w50.e(context2, R.drawable.large_locked_post);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dib(oib oibVar, Context context, bqd bqdVar, boolean z, int i) {
+        super(context, bqdVar);
+        this.s0 = oibVar;
+        this.q0 = z;
+        this.r0 = i;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        dib dibVar;
-        Canvas canvas2;
-        super.dispatchDraw(canvas);
-        q8b q8bVar = this.K;
-        if (q8bVar == null) {
-            q8bVar = q8b.e(this);
-            this.K = q8bVar;
+    @Override // lib
+    public final void e(int i) {
+        long j = i;
+        oib oibVar = this.s0;
+        oibVar.E0(j);
+        y71 y71Var = oibVar.v1;
+        if (y71Var != null) {
+            y71Var.i(xhb.h1(false, oo6.a0(null, null, 2131744500, oo6.E(j, ',')), oibVar.L1), true, true);
         }
-        if (q8bVar != null) {
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.M;
-            rectF.set(0.0f, 0.0f, width, height);
-            this.L.rewind();
-            this.L.addRoundRect(rectF, an.M(24.0f), an.M(24.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.L);
-            dibVar = this;
-            canvas2 = canvas;
-            this.K.c(canvas2, dibVar, getWidth(), getHeight(), 1.0f, false);
-            canvas2.restore();
-        } else {
-            dibVar = this;
-            canvas2 = canvas;
+        if (this.q0) {
+            mm6 mm6Var = oibVar.z1;
+            mm6Var.g = j;
+            oibVar.A1.set(mm6Var);
+            int i2 = this.r0;
+            f(es5.b(i2, i, 3), es5.b(i2, i, 4), true);
         }
-        int width2 = dibVar.getWidth();
-        Drawable drawable = dibVar.N;
-        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (dibVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + dibVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + dibVar.getHeight()) / 2);
-        drawable.draw(canvas2);
     }
 
-    @Override // vg0, android.view.View
-    public final void onAttachedToWindow() {
-        q8b q8bVar = this.K;
-        if (q8bVar != null) {
-            q8bVar.a(this);
+    @Override // lib
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.q0) {
+            int i2 = this.r0;
+            f(es5.b(i2, i, 3), es5.b(i2, i, 4), true);
         }
-        super.onAttachedToWindow();
-    }
-
-    @Override // vg0, android.view.View
-    public final void onDetachedFromWindow() {
-        q8b q8bVar = this.K;
-        if (q8bVar != null) {
-            q8bVar.b(this);
-        }
-        super.onDetachedFromWindow();
     }
 }

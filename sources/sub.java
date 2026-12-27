@@ -1,77 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class sub extends e {
+public final class sub extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lvb b;
+    public final /* synthetic */ uub b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sub(lvb lvbVar, byte b) {
-        super(null);
+    public /* synthetic */ sub(uub uubVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = lvbVar;
-                super(null);
-                this.currentAccount = lvbVar.c;
-                break;
-            default:
-                this.b = lvbVar;
-                break;
-        }
+        this.b = uubVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-        }
-        return lvbVar.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final krd getResourceProvider() {
-        byte b = this.a;
-        lvb lvbVar = this.b;
+        uub uubVar = this.b;
         switch (b) {
             case 0:
-                return new gx0(lvbVar.a, (byte) 8);
+                gvb gvbVar = uubVar.m0;
+                gvbVar.b0 = 0.0f;
+                gvbVar.V();
+                break;
             default:
-                return new gx0(lvbVar.a, (byte) 9);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
+                gvb gvbVar2 = uubVar.m0;
+                gvbVar2.a0 = 0.0f;
+                gvbVar2.d0 = 0.0f;
+                gvbVar2.V();
+                break;
         }
     }
 }

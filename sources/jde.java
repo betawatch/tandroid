@@ -1,32 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jde implements a23, b23 {
-    public static final jde a = new jde();
-
-    @Override // c23
-    public final Object fold(Object obj, k15 k15Var) {
-        return k15Var.invoke(obj, this);
-    }
-
-    @Override // c23
-    public final a23 get(b23 b23Var) {
-        return fmg.a(this, b23Var);
-    }
-
-    @Override // c23
-    public final c23 minusKey(b23 b23Var) {
-        return fmg.b(this, b23Var);
-    }
-
-    @Override // c23
-    public final c23 plus(c23 c23Var) {
-        return fmg.c(this, c23Var);
-    }
-
-    @Override // a23
-    public final b23 getKey() {
-        return this;
-    }
+public final class jde extends Exception {
 }

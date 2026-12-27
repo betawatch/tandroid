@@ -1,91 +1,48 @@
 // default package
 
+import android.content.pm.PackageInfo;
 import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class s4f extends c4 {
-    public static final Parcelable.Creator<s4f> CREATOR = new bdf((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+public abstract class s4f {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s4f(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
+    }
+
+    public static void a(WebView webView, String str, Set set, r4f r4fVar) {
+        if (!v4f.c.b()) {
+            j4f.c("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
+        x4f c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new f11(new d79(r4fVar, (byte) 27)));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static x4f c(WebView webView) {
+        if (!v4f.e.b() || !a) {
+            return new x4f(w4f.a.createWebView(webView));
         }
-        if (obj != null && (obj instanceof s4f)) {
-            s4f s4fVar = (s4f) obj;
-            if (a3h.a(this.b, s4fVar.b) && this.c == s4fVar.c && this.d == s4fVar.d) {
-                return true;
-            }
+        WeakHashMap weakHashMap = b;
+        x4f x4fVar = (x4f) weakHashMap.get(webView);
+        if (x4fVar != null) {
+            return x4fVar;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder p = sw2.p("Image ", this.c, "x", this.d, " ");
-        p.append(uri);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.k(parcel, 2, this.b, i);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        g6h.s(parcel, r);
-    }
-
-    public s4f(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            po6.j("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            po6.j("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public s4f(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
+        x4f x4fVar2 = new x4f(w4f.a.createWebView(webView));
+        weakHashMap.put(webView, x4fVar2);
+        return x4fVar2;
     }
 }

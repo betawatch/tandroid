@@ -1,70 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class nm6 extends FrameLayout {
-    public final km6 a;
-    public final vg0 b;
-    public final je0 c;
-    public final ImageView d;
-    public final lm6 e;
-    public pm6 f;
+public final class nm6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
 
-    public nm6(Context context) {
-        super(context);
-        m6h.a(this);
-        km6 km6Var = new km6(this, context);
-        this.a = km6Var;
-        km6Var.setOrientation(0);
-        addView(km6Var, tzg.d(-2, -2.0f, e38.D1, 0.0f, 0.0f, 6.0f, 0.0f));
-        this.c = new je0((krd) null);
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        vg0Var.setRoundRadius(an.M(11.0f));
-        km6Var.addView(vg0Var, tzg.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setVisibility(8);
-        km6Var.addView(imageView, tzg.t(18, 18, 19, 0, 0, 3, 0));
-        lm6 lm6Var = new lm6(context);
-        this.e = lm6Var;
-        lm6Var.setLines(1);
-        lm6Var.setSingleLine();
-        lm6Var.setTextColor(-1);
-        lm6Var.setTextSize(1, 14.0f);
-        lm6Var.setTypeface(an.o());
-        km6Var.addView(lm6Var, tzg.t(-2, -2, 16, 0, 0, 7, 0));
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            mm6 mm6Var = (mm6) obj;
+            if (mm6Var.g > 0) {
+                i = Math.min(i, mm6Var.d);
+                i2 = Math.max(i2, es5.b(this.a, (int) mm6Var.g, 0) + mm6Var.d);
+            }
+        }
+        Typeface typeface = an.a;
+        return (currentTime - i2) / (i - i2);
     }
 
-    public void set(pm6 pm6Var) {
-        this.f = pm6Var;
-        long j = pm6Var.b;
-        int i = mfe.w0;
-        vg0 vg0Var = this.b;
-        je0 je0Var = this.c;
-        if (j >= 0) {
-            TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(pm6Var.b));
-            je0Var.q(b2);
-            vg0Var.g(b2, je0Var);
-        } else {
-            TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-pm6Var.b));
-            je0Var.p(O0);
-            vg0Var.g(O0, je0Var);
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            mm6 mm6Var = (mm6) obj;
+            long j = mm6Var.g;
+            if (j > 0 && currentTime - mm6Var.d <= es5.b(this.a, (int) j, 0)) {
+                i += (int) mm6Var.g;
+            }
         }
-        int i2 = pm6Var.e;
-        ImageView imageView = this.d;
-        if (i2 > 0) {
-            imageView.setImageDrawable(new ch1(getContext(), pm6Var.e));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            mm6 mm6Var = (mm6) obj;
+            if (mm6Var.g > 0) {
+                currentTime = Math.min(currentTime, mm6Var.d);
+            }
         }
-        this.e.setText(dm3.k(mfe.w0, pm6Var.b));
-        this.a.invalidate();
+        this.c = currentTime;
     }
 }

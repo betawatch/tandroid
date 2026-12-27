@@ -1,38 +1,46 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class zid extends TLMethod {
-    public boolean add_to_recent;
     private int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+    public boolean force;
+    public ArrayList<TLRPC.InputUser> id = new ArrayList<>();
+    public ArrayList<String> addresses = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        vpc vpcVar;
+        if (-1836156075 != i) {
+            vpcVar = null;
+        } else {
+            vpcVar = new vpc();
+            vpcVar.addresses = new ArrayList<>();
+            vpcVar.users = new ArrayList<>();
+        }
+        return (vpc) TLObject.TLdeserialize("wallet.userAddresses", vpcVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.sendReaction";
+        return "wallet.getUserAddresses";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2144810674);
-        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        outputSerializedData.writeInt32(1383456733);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.story_id);
-        this.reaction.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.id);
+        Vector.serializeString(outputSerializedData, this.addresses);
     }
 }

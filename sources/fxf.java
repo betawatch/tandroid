@@ -1,23 +1,19 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum fxf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(cpf.class, cpf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
-
-    public final Class a;
-
-    fxf(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class fxf {
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection == null || editorInfo.hintText != null) {
+            return;
+        }
+        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
+        }
     }
 }

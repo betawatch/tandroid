@@ -1,51 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class gsa {
-    public static final fsa Companion = new fsa();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
 
-    public /* synthetic */ gsa(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            e4h.a(i, 15, esa.a.d());
-            throw null;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gsa implements ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+
+    public /* synthetic */ gsa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.r0();
+                break;
         }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gsa)) {
-            return false;
-        }
-        gsa gsaVar = (gsa) obj;
-        return i46.a(this.a, gsaVar.a) && i46.a(this.b, gsaVar.b) && this.c == gsaVar.c && this.d == gsaVar.d;
-    }
-
-    public final int hashCode() {
-        int k = (sw2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return k + ((int) (j ^ (j >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public gsa(String str, String str2, int i, long j) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
     }
 }

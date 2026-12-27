@@ -1,96 +1,128 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class j0b extends no9 {
-    public final Context c;
-    public final /* synthetic */ s1b d;
+public abstract class j0b extends oza {
+    public TextPaint n3;
+    public StaticLayout o3;
+    public float p3;
+    public float q3;
+    public kee r3;
+    public vh5 s3;
+    public zh5 t3;
 
-    public j0b(s1b s1bVar, Context context) {
-        this.d = s1bVar;
-        this.c = context;
-    }
-
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        h1b[] h1bVarArr = this.d.i1;
-        return h1bVarArr[5].a.size() != 0 || h1bVarArr[5].g;
-    }
-
-    @Override // to9
-    public final int b() {
-        h1b[] h1bVarArr = this.d.i1;
-        if (h1bVarArr[5].a.size() != 0 || h1bVarArr[5].g) {
-            return h1bVarArr[5].a.size();
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void J1(View view) {
+        if (view instanceof sh5) {
+            vh5 vh5Var = this.s3;
+            if (vh5Var == null || !vh5Var.g()) {
+                ((sh5) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((sh5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
+            }
         }
-        return 1;
     }
 
-    @Override // to9
-    public final long c(int i) {
-        return i;
+    public final void K1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            J1(getChildAt(i));
+        }
     }
 
-    @Override // to9
-    public final int d(int i) {
-        h1b[] h1bVarArr = this.d.i1;
-        return (h1bVarArr[5].a.size() != 0 || h1bVarArr[5].g) ? 12 : 11;
+    @Override // pn9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        vh5 vh5Var = this.s3;
+        if (vh5Var == null || !vh5Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
+        }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof yu5) {
+                ((yu5) b0).e(canvas, rectF);
+            }
+        }
+        this.t3.a(canvas, rectF, j);
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        if (pp9Var.f == 12) {
-            s1b s1bVar = this.d;
-            vh7 vh7Var = (vh7) s1bVar.i1[5].a.get(i);
-            TLRPC.Document I0 = vh7Var.I0();
-            if (I0 != null) {
-                View view = pp9Var.a;
-                if (view instanceof l13) {
-                    l13 l13Var = (l13) view;
-                    l13Var.d(vh7Var.k.date, vh7Var, I0);
-                    if (s1bVar.r1) {
-                        l13Var.c(s1bVar.S0[(vh7.E0(vh7Var.k) > s1bVar.c1 ? 1 : (vh7.E0(vh7Var.k) == s1bVar.c1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(vh7Var.i1()) >= 0, !s1bVar.U0);
-                    } else {
-                        l13Var.c(false, !s1bVar.U0);
-                    }
+    @Override // pn9, yu5
+    public final void a(mxb mxbVar, RectF rectF) {
+        vh5 vh5Var = this.s3;
+        if (vh5Var == null || !vh5Var.g()) {
+            super.a(mxbVar, rectF);
+        } else {
+            mxbVar.b = true;
+        }
+    }
+
+    @Override // pn9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int R = t0b.R(childAt);
+            float f = 1.0f;
+            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
+                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof w0b) {
+                w0b w0bVar = (w0b) childAt;
+                I1(w0bVar);
+                if (w0bVar.w != f) {
+                    w0bVar.w = f;
+                    w0bVar.invalidate();
                 }
+            } else if (childAt instanceof rwa) {
+                ((rwa) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof nwa) {
+                ((nwa) childAt).setEnterAnimationAlpha(f);
             }
+        }
+        super.dispatchDraw(canvas);
+        zh5 zh5Var = this.t3;
+        if (zh5Var != null) {
+            zh5Var.a(canvas, null, getDrawingTime());
         }
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        s1b s1bVar = this.d;
-        krd krdVar = s1bVar.u1;
-        Context context = this.c;
-        if (i == 11) {
-            wj G = s1b.G(5, s1bVar.c1, krdVar, context);
-            G.setLayoutParams(new bp9(-1, -1));
-            return new yn9(G);
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        zh5 zh5Var = this.t3;
+        if (zh5Var == null || zh5Var.d || !zh5Var.b.g() || !(view.getLayoutParams() instanceof co9)) {
+            return super.drawChild(canvas, view, j);
         }
-        l13 l13Var = new l13(krdVar, context, true);
-        l13Var.setCanPreviewGif(true);
-        return new yn9(l13Var);
+        return false;
     }
 
-    @Override // to9
-    public final void y(pp9 pp9Var) {
-        View view = pp9Var.a;
-        if (view instanceof l13) {
-            ImageReceiver photoImage = ((l13) view).getPhotoImage();
-            if (this.d.b0[0].y == 5) {
-                photoImage.x0 = true;
-                photoImage.v0(false);
-            } else {
-                photoImage.x0 = false;
-                photoImage.w0();
-            }
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        J1(view);
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        vh5 vh5Var = this.s3;
+        if (vh5Var != null) {
+            vh5Var.i();
         }
+        K1();
+    }
+
+    public void I1(w0b w0bVar) {
     }
 }

@@ -1,75 +1,28 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s6f {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final te8 a = new te8();
-    public final StringBuilder b = new StringBuilder();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public abstract class s6f {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new o50((byte) 11));
+    public static File b;
 
-    public static String a(te8 te8Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = te8Var.b;
-        int i2 = te8Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) te8Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        te8Var.O(i - te8Var.b);
-        return sb.toString();
-    }
-
-    public static String b(te8 te8Var, StringBuilder sb) {
-        c(te8Var);
-        if (te8Var.a() == 0) {
-            return null;
-        }
-        String a = a(te8Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) te8Var.A());
-    }
-
-    public static void c(te8 te8Var) {
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[TLObject.FLAG_14];
         while (true) {
-            for (boolean z = true; te8Var.a() > 0 && z; z = false) {
-                int i = te8Var.b;
-                byte[] bArr = te8Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    te8Var.O(1);
-                } else {
-                    int i2 = te8Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            te8Var.O(i2 - te8Var.b);
-                        }
-                    }
-                }
+            int read = inputStream.read(bArr);
+            if (read == -1) {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
             }
-            return;
+            byteArrayOutputStream.write(bArr, 0, read);
         }
     }
 }

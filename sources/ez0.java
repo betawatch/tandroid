@@ -7,9 +7,9 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ez0 extends m52 {
+public final class ez0 extends l52 {
     public final /* synthetic */ byte g0;
     public final /* synthetic */ Object h0;
 
@@ -88,8 +88,8 @@ public final class ez0 extends m52 {
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(24.0f) + size, TLObject.FLAG_30));
             default:
-                n52 n52Var = (n52) obj;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - n52Var.d.N0()) - an.M(84.0f)) + n52Var.e0, TLObject.FLAG_30));
+                m52 m52Var = (m52) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - m52Var.d.N0()) - an.M(84.0f)) + m52Var.e0, TLObject.FLAG_30));
                 break;
         }
     }
@@ -109,7 +109,7 @@ public final class ez0 extends m52 {
         }
     }
 
-    @Override // m52, android.view.View
+    @Override // l52, android.view.View
     public final void setTranslationY(float f) {
         switch (this.g0) {
             case 0:

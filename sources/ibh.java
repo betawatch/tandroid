@@ -1,28 +1,31 @@
 // default package
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ibh {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = fq.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                zwd.j(e);
-                return null;
-            }
-        }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+public final class ibh {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final qpf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ ibh(u2h u2hVar) {
+        this.a = u2hVar.a;
+        this.b = u2hVar.b;
+        this.c = u2hVar.c;
+        this.d = u2hVar.d;
+        this.e = (qpf) u2hVar.k;
+        this.f = u2hVar.e;
+        this.g = u2hVar.f;
+        this.h = u2hVar.g;
+        this.i = u2hVar.h;
+        this.j = u2hVar.i;
+        this.k = u2hVar.j;
     }
 }

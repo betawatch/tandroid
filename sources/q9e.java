@@ -1,25 +1,40 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class q9e implements p9e {
-    public final Set a;
-    public final ld0 b;
-    public final s9e c;
+public final class q9e {
+    public static q9e d;
+    public long a;
+    public long b;
+    public boolean c;
 
-    public q9e(Set set, ld0 ld0Var, s9e s9eVar) {
-        this.a = set;
-        this.b = ld0Var;
-        this.c = s9eVar;
-    }
-
-    public final r9e a(String str, la4 la4Var, b7e b7eVar) {
-        Set set = this.a;
-        if (set.contains(la4Var)) {
-            return new r9e(this.b, str, la4Var, b7eVar, this.c);
+    public final void a(double d2, double d3, long j) {
+        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d5 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            if (sin3 <= -1.0d) {
+                this.c = false;
+                this.a = -1L;
+                this.b = -1L;
+                return;
+            }
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round >= j || this.a <= j) {
+                this.c = true;
+            } else {
+                this.c = false;
+            }
         }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", la4Var, set));
     }
 }

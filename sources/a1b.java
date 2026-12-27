@@ -1,111 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class a1b extends wf2 {
-    public final /* synthetic */ byte Ke = 1;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class a1b extends p13 {
+    public b1b a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ b1b c;
+    public int d;
 
-    public /* synthetic */ a1b(Context context, int i) {
-        super(context, i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a1b(b1b b1bVar, p13 p13Var) {
+        super(p13Var);
+        this.c = b1bVar;
     }
 
-    @Override // wf2
-    public final void M3(vh7 vh7Var, qh7 qh7Var, boolean z, boolean z2, boolean z3) {
-        switch (this.Ke) {
-            case 1:
-                pxa.y();
-                try {
-                    super.M3(vh7Var, qh7Var, z, z2, z3);
-                    return;
-                } finally {
-                    pxa.x();
-                }
-            default:
-                super.M3(vh7Var, qh7Var, z, z2, z3);
-                return;
-        }
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.Ke) {
-            case 1:
-                pxa.y();
-                try {
-                    super.draw(canvas);
-                    return;
-                } finally {
-                    pxa.x();
-                }
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override // wf2
-    public final int getParentWidth() {
-        int i;
-        int M;
-        switch (this.Ke) {
-            case 1:
-                if (getMeasuredWidth() != 0) {
-                    i = getMeasuredWidth();
-                    M = an.M(24.0f);
-                } else {
-                    i = an.q.x;
-                    M = an.M(24.0f);
-                }
-                return i - M;
-            default:
-                return super.getParentWidth();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean isPressed() {
-        byte b = this.Ke;
-        return false;
-    }
-
-    @Override // wf2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.Ke) {
-            case 1:
-                pxa.y();
-                try {
-                    super.onLayout(z, i, i2, i3, i4);
-                    return;
-                } finally {
-                    pxa.x();
-                }
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override // wf2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Ke) {
-            case 1:
-                pxa.y();
-                try {
-                    super.onMeasure(i, i2);
-                    return;
-                } finally {
-                    pxa.x();
-                }
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public /* synthetic */ a1b(Context context, int i, boolean z, ta7 ta7Var, krd krdVar) {
-        super(context, i, z, ta7Var, krdVar);
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(null, this);
     }
 }

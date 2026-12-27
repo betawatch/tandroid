@@ -1,32 +1,56 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dpd extends MetricAffectingSpan {
-    public TextPaint a;
+public abstract class dpd extends TextView {
+    public boolean a;
+    public final go b;
+    public final km2 c;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public dpd(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new go(320L, this, c93.h);
+        this.c = new km2(-1);
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e < 1.0f) {
+            if (e <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, an.M(6.0f) * e);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (e > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = width - ((int) ((1.0f - e) * an.M(6.0f)));
+            km2 km2Var = this.c;
+            km2Var.setAlpha((int) (e * 255.0f));
+            km2Var.setBounds(M - (km2Var.getIntrinsicWidth() / 2), height - (km2Var.getIntrinsicWidth() / 2), (km2Var.getIntrinsicWidth() / 2) + M, (km2Var.getIntrinsicHeight() / 2) + height);
+            km2Var.draw(canvas2);
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

@@ -1,33 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class fx7 extends kce {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public interface fx7 extends AutoCloseable {
+    void g(ws7 ws7Var);
 
-    static {
-        kce.h(new fx7());
-    }
+    void h(int i, ByteBuffer byteBuffer, q31 q31Var);
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        gx7 gx7Var = (gx7) view;
-        gx7Var.a(lceVar.d, lceVar.A, (urb) lceVar.H);
-        gx7Var.b(lceVar.e, false);
-        boolean z2 = lceVar.f;
-        if (gx7Var.h != z2) {
-            gx7Var.h = z2;
-            gx7Var.J.a(z2);
-            gx7Var.invalidate();
-        }
-        gx7Var.setOnCheckboxClick(lceVar.E);
-    }
-
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new gx7(context, krdVar);
-    }
+    int k(bx4 bx4Var);
 }

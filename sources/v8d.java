@@ -6,31 +6,34 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final class v8d extends TLMethod {
-    public boolean approved;
     private int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputUser user_id;
+    public String platform;
+    public long query_id;
+    public e1c theme_params;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.hideChatJoinRequest";
+        return "messages.requestChatJoinWebView";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2145904661);
-        int flag = TLObject.setFlag(this.flags, 1, this.approved);
+        outputSerializedData.writeInt32(-1163991431);
+        int flag = TLObject.setFlag(this.flags, 1, this.theme_params != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.query_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
     }
 }

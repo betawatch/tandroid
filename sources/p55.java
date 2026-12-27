@@ -1,46 +1,104 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class p55 extends o55 {
-    public final /* synthetic */ q55 r;
+public final class p55 extends e11 {
+    public final TLRPC.TL_payments_checkedGiftCode R1;
+    public final boolean S1;
+    public o55 T1;
+    public final String U1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p55(q55 q55Var, krd krdVar) {
-        super(krdVar);
-        this.r = q55Var;
+    public p55(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        this.S1 = tL_payments_checkedGiftCode.used_date == 0;
+        this.R1 = tL_payments_checkedGiftCode;
+        this.U1 = str;
+        this.w0 = false;
+        this.x0 = false;
+        D();
+        S0();
+        o55 o55Var = this.T1;
+        uz0 uz0Var = this.c;
+        o55Var.getClass();
+        o55Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        o55Var.e = eVar;
+        o55Var.f = tL_payments_checkedGiftCode;
+        o55Var.h = str;
+        o55Var.n = uz0Var;
     }
 
-    @Override // o55
-    public final void E() {
-        q55 q55Var = this.r;
-        String str = q55Var.U1;
-        new x51(q55Var.c, q55Var.K0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && q55Var.R1.to_id == -1) ? qo6.M0(2131753289, null) : qo6.M0(2131753288, null)).k(true);
+    public static boolean U0(Intent intent, e31 e31Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data == null || (scheme = data.getScheme()) == null) {
+            return false;
+        }
+        if (!scheme.equals("http") && !scheme.equals("https")) {
+            if (!scheme.equals("tg")) {
+                return false;
+            }
+            String uri = data.toString();
+            String lastPathSegment = data.getLastPathSegment();
+            if ((!uri.startsWith("tg:giftcode") && !uri.startsWith("tg://giftcode")) || lastPathSegment == null) {
+                return false;
+            }
+            V0(LaunchActivity.R(), lastPathSegment, e31Var);
+            return true;
+        }
+        String lowerCase = data.getHost().toLowerCase();
+        if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = data.getPath()) == null) {
+            return false;
+        }
+        String lastPathSegment2 = data.getLastPathSegment();
+        if (!path.startsWith("/giftcode") || lastPathSegment2 == null) {
+            return false;
+        }
+        V0(LaunchActivity.R(), lastPathSegment2, e31Var);
+        return true;
     }
 
-    @Override // o55
-    public final void F(TLObject tLObject) {
-        q55 q55Var = this.r;
-        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = q55Var.R1;
-        e eVar = q55Var.q1;
-        q55Var.dismiss();
-        if (tLObject instanceof TLRPC.Chat) {
-            eVar.presentFragment(rx1.ra(-((TLRPC.Chat) tLObject).id));
+    public static void V0(e eVar, String str, e31 e31Var) {
+        if (eVar == null) {
             return;
         }
-        if (tLObject instanceof TLRPC.User) {
-            eVar.presentFragment(rx1.ra(((TLRPC.User) tLObject).id));
-            return;
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        byte b = 1;
+        if (e31Var != null) {
+            e31Var.d();
+            e31Var.b = new pp0(atomicBoolean, (byte) 1);
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", -dm3.n(tL_payments_checkedGiftCode.from_id));
-        bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
-        eVar.presentFragment(new rx1(bundle));
+        bx0 bx0Var = new bx0((Object) atomicBoolean, (Object) eVar, (Object) str, (Object) e31Var, (byte) 10);
+        jp0 jp0Var = new jp0(atomicBoolean, e31Var, b);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aee.w0);
+        wp7 w1 = wp7.w1(aee.w0);
+        obd obdVar = new obd();
+        obdVar.slug = str;
+        connectionsManager.sendRequest(obdVar, new aq0(w1, bx0Var, jp0Var));
+    }
+
+    @Override // e11
+    public final on9 C0(pn9 pn9Var) {
+        o55 o55Var = new o55(this, this.K0);
+        this.T1 = o55Var;
+        return o55Var;
+    }
+
+    @Override // e11
+    public final CharSequence F0() {
+        return this.S1 ? oo6.M0(2131753455, null) : oo6.M0(2131753128, null);
+    }
+
+    @Override // e11
+    public final void L0(c5b c5bVar) {
+        p51.a(this.c, new d10((byte) 7));
     }
 }

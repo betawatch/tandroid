@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public class MediaStream {
     private static final String TAG = "MediaStream";
@@ -14,7 +14,7 @@ public class MediaStream {
     public final List<VideoTrack> videoTracks = new ArrayList();
     public final List<VideoTrack> preservedVideoTracks = new ArrayList();
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     interface Natives {
         boolean addAudioTrackToNativeStream(long j, long j2);
 
@@ -42,7 +42,7 @@ public class MediaStream {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Boolean lambda$addPreservedTrack$5(VideoTrack videoTrack, long j) {
-        return (Boolean) videoTrack.lifecycleLock.call(new od7(this, j, videoTrack, (byte) 1));
+        return (Boolean) videoTrack.lifecycleLock.call(new ad7(this, j, videoTrack, (byte) 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -70,7 +70,7 @@ public class MediaStream {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Boolean lambda$addTrack$3(VideoTrack videoTrack, long j) {
-        return (Boolean) videoTrack.lifecycleLock.call(new od7(this, j, videoTrack, (byte) 0));
+        return (Boolean) videoTrack.lifecycleLock.call(new ad7(this, j, videoTrack, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -146,19 +146,19 @@ public class MediaStream {
     }
 
     public boolean addPreservedTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.call(new nd7(this, videoTrack, (byte) 1))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new zc7(this, videoTrack, (byte) 1))).booleanValue();
     }
 
     public boolean addTrack(AudioTrack audioTrack) {
-        return ((Boolean) this.lifecycleLock.call(new pd7(this, audioTrack, (byte) 0))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new bd7(this, audioTrack, (byte) 0))).booleanValue();
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new cs6(this, (byte) 15));
+        this.lifecycleLock.dispose(new as6(this, (byte) 14));
     }
 
     public String getId() {
-        return (String) this.lifecycleLock.call(new gc7((byte) 21));
+        return (String) this.lifecycleLock.call(new sb7((byte) 21));
     }
 
     public long getNativeMediaStream() {
@@ -170,7 +170,7 @@ public class MediaStream {
     }
 
     public boolean removeTrack(AudioTrack audioTrack) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<pd7>) new pd7(this, audioTrack, (byte) 1), (pd7) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<bd7>) new bd7(this, audioTrack, (byte) 1), (bd7) Boolean.FALSE)).booleanValue();
     }
 
     public void removeVideoTrack(long j) {
@@ -182,10 +182,10 @@ public class MediaStream {
     }
 
     public boolean addTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.call(new nd7(this, videoTrack, (byte) 2))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new zc7(this, videoTrack, (byte) 2))).booleanValue();
     }
 
     public boolean removeTrack(VideoTrack videoTrack) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<nd7>) new nd7(this, videoTrack, (byte) 0), (nd7) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<zc7>) new zc7(this, videoTrack, (byte) 0), (zc7) Boolean.FALSE)).booleanValue();
     }
 }

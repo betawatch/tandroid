@@ -1,68 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wh9 extends Drawable {
-    private static Path c;
-    public final Paint a = new Paint(3);
-    public Bitmap b;
+public abstract class wh9 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final vh9 c;
+    public static final vh9 d;
+    public static final vh9 e;
+    public static final vh9 f;
+    public static final vh9 g;
+    public static final vh9 h;
+    public static final vh9 i;
+    public static final vh9 j;
+    public static final vh9 k;
+    public static final vh9 l;
+    public static final vh9 m;
+    public static final vh9 n;
+    public static final vh9 o;
+    public static final vh9 p;
+    public static final vh9 q;
+    public static final vh9 r;
+    public static final vh9 s;
+    public static final vh9 t;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            return;
-        }
-        Bitmap bitmap = this.b;
-        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
-            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
-            Path path = new Path();
-            Matrix matrix = new Matrix();
-            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
-            Path path2 = c;
-            if (path2 == null) {
-                path2 = m3h.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
-                c = path2;
-            }
-            path2.transform(matrix, path);
-            Paint paint = new Paint(1);
-            paint.setColor(-1);
-            new Canvas(this.b).drawPath(path, paint);
-        }
-        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = xh9.j(new DecelerateInterpolator(), 0, q28.P3, q28.P3, false);
+        d = xh9.j(linearInterpolator, 0, q28.P3, q28.P3, false);
+        e = xh9.j(new DecelerateInterpolator(), q28.w3, q28.P3, q28.P3, false);
+        f = xh9.j(new c93(0.7f, -0.6f, 0.4f, 1.0f), 0, q28.d3, 560, false);
+        g = xh9.j(new c93(0.7f, -0.6f, 0.4f, 1.0f), q28.d3, 400, 560, true);
+        h = xh9.j(new DecelerateInterpolator(), 0, q28.f2, 560, false);
+        i = xh9.j(new DecelerateInterpolator(), q28.n3, 425, 560, false);
+        c93 c93Var = c93.h;
+        j = xh9.j(c93Var, 0, q28.q5, 560, false);
+        k = xh9.j(c93Var, 40, q28.q5, 560, false);
+        l = xh9.j(new DecelerateInterpolator(), 0, q28.Y3, 560, false);
+        m = xh9.j(c93Var, 0, 460, 560, false);
+        n = xh9.j(c93Var, 0, q28.v5, 560, false);
+        o = xh9.j(new DecelerateInterpolator(), q28.f2, q28.Y3, 560, false);
+        p = xh9.j(new DecelerateInterpolator(), q28.d3, 480, 560, false);
+        q = xh9.j(c93Var, 60, q28.q5, 560, false);
+        r = xh9.j(c93Var, 90, 380, 560, false);
+        s = xh9.j(c93Var, q28.u1, 440, 560, false);
+        t = xh9.j(new DecelerateInterpolator(), q28.d3, 460, 560, false);
     }
 }

@@ -1,92 +1,32 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
+import android.content.Context;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class knh extends jih {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class knh {
+    public static final hjf b = hjf.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 6));
+    public knh(Context context, y0b y0bVar) {
+        context.getPackageName();
+        rr2.a(context);
+        synchronized (hoh.class) {
+            byte b2 = 0;
+            if (hoh.b == null) {
+                hoh.b = new hoh(b2);
             }
-            try {
-                c = unsafe.objectFieldOffset(nnh.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(nnh.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(nnh.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(lnh.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(lnh.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                zwd.j(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            zwd.h("Could not initialize intrinsics", e4.getCause());
         }
-    }
-
-    @Override // jih
-    public final hnh a(nnh nnhVar) {
-        hnh hnhVar;
-        hnh hnhVar2 = hnh.d;
-        do {
-            hnhVar = nnhVar.b;
-            if (hnhVar2 == hnhVar) {
-                break;
-            }
-        } while (!e(nnhVar, hnhVar, hnhVar2));
-        return hnhVar;
-    }
-
-    @Override // jih
-    public final lnh b(nnh nnhVar) {
-        lnh lnhVar;
-        lnh lnhVar2 = lnh.c;
-        do {
-            lnhVar = nnhVar.c;
-            if (lnhVar2 == lnhVar) {
-                break;
-            }
-        } while (!g(nnhVar, lnhVar, lnhVar2));
-        return lnhVar;
-    }
-
-    @Override // jih
-    public final void c(lnh lnhVar, lnh lnhVar2) {
-        a.putObject(lnhVar, f, lnhVar2);
-    }
-
-    @Override // jih
-    public final void d(lnh lnhVar, Thread thread) {
-        a.putObject(lnhVar, e, thread);
-    }
-
-    @Override // jih
-    public final boolean e(nnh nnhVar, hnh hnhVar, hnh hnhVar2) {
-        return mih.a(a, nnhVar, b, hnhVar, hnhVar2);
-    }
-
-    @Override // jih
-    public final boolean f(nnh nnhVar, Object obj, Object obj2) {
-        return mih.a(a, nnhVar, d, obj, obj2);
-    }
-
-    @Override // jih
-    public final boolean g(nnh nnhVar, lnh lnhVar, lnh lnhVar2) {
-        return mih.a(a, nnhVar, c, lnhVar, lnhVar2);
+        this.a = "common";
+        vv6.G();
+        vv6.K(new wt7(this, (byte) 8));
+        vv6.G();
+        Objects.requireNonNull(y0bVar);
+        vv6.K(new m7h(y0bVar, (byte) 3));
+        hjf hjfVar = b;
+        if (hjfVar.containsKey("common")) {
+            kz3.d(context, (String) hjfVar.get("common"), false);
+        }
     }
 }

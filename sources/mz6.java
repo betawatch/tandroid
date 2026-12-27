@@ -1,90 +1,13 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public interface mz6 {
+    void a(jv8 jv8Var);
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class mz6 implements aha {
-    public final zl2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
+    jv8 k();
 
-    public mz6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        zl2 zl2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            zl2Var = null;
-        } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                lz6 lz6Var = (lz6) list.get(i4);
-                jArr3[i4] = lz6Var.a;
-                jArr[i4] = lz6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                rmf.g("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            zl2Var = new zl2(iArr, jArr, jArr2, jArr3);
-        }
-        this.a = zl2Var;
-    }
+    long o();
 
-    @Override // aha
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // aha
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // aha
-    public final zga e(long j) {
-        zl2 zl2Var = this.a;
-        if (zl2Var != null) {
-            return zl2Var.e(j);
-        }
-        cha chaVar = cha.c;
-        return new zga(chaVar, chaVar);
-    }
-
-    @Override // aha
-    public final long h() {
-        return this.c;
-    }
+    boolean q();
 }

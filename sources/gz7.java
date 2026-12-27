@@ -1,101 +1,34 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 gz7, still in use, count: 1, list:
-  (r0v0 gz7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 gz7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gz7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF15(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(10),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(15),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(16),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(17),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(18),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(19),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF236(100);
+public final class gz7 extends a26 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public static final SparseArray a;
-
-    static {
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(5, r9);
-        sparseArray.put(6, r11);
-        sparseArray.put(7, r13);
-        sparseArray.put(8, r15);
-        sparseArray.put(9, r14);
-        sparseArray.put(10, r12);
-        sparseArray.put(11, r10);
-        sparseArray.put(12, r8);
-        sparseArray.put(13, r6);
-        sparseArray.put(14, r4);
-        sparseArray.put(15, r2);
-        sparseArray.put(16, r6);
-        sparseArray.put(17, r4);
-        sparseArray.put(18, r2);
-        sparseArray.put(19, r6);
+    @Override // a26
+    public final cw6 b() {
+        this.d++;
+        cw6 cw6Var = (cw6) this.b.d;
+        if (cw6Var instanceof wmd) {
+            wmd wmdVar = (wmd) cw6Var;
+            if (wmdVar.g.endsWith(" ")) {
+                String str = wmdVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    wmdVar.g = rw2.n(end, 0, str);
+                }
+                return end >= 2 ? new j94((byte) 1) : new j94((byte) 2);
+            }
+        }
+        return new j94((byte) 2);
     }
 
-    public gz7(int i) {
-    }
-
-    public static gz7 valueOf(String str) {
-        return (gz7) Enum.valueOf(gz7.class, str);
-    }
-
-    public static gz7[] values() {
-        return (gz7[]) b.clone();
+    @Override // a26
+    public final char c() {
+        return '\n';
     }
 }

@@ -1,49 +1,79 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class nle implements ec3 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class nle extends View implements et4 {
+    public Paint a;
+    public Paint b;
+    public hp c;
+    public boolean d;
+    public go e;
 
-    public nle(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
+        }
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
+        }
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    @Override // ec3
-    public final void addTransferListener(w6e w6eVar) {
-        this.a.addTransferListener(w6eVar);
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.f(true, z ? 1.0f : 0.0f);
+        }
+        invalidate();
     }
 
-    @Override // ec3
-    public final void close() {
-        this.a.close();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        hp hpVar = this.c;
+        super.onDraw(canvas);
+        float f = this.e.f(false, this.d ? 1.0f : 0.0f);
+        float M = an.M(12.66f) * f;
+        float c = hpVar.c() + M;
+        RectF rectF = an.P;
+        rectF.set(((getWidth() - c) / 2.0f) - an.M(8.0f), an.M(18.0f), ((getWidth() + c) / 2.0f) + an.M(8.0f), an.M(40.0f));
+        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), this.a);
+        if (f > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + an.M(10.66f), rectF.centerY(), an.M(4.0f) * f, paint);
+        }
+        hpVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - an.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        hpVar.draw(canvas);
     }
 
-    @Override // ec3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(45.0f), TLObject.FLAG_30));
     }
 
-    @Override // ec3
-    public final Uri getUri() {
-        return this.a.getUri();
+    @Override // et4
+    public void setInvert(float f) {
+        this.a.setColor(fr2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(fr2.f(f, -1, -16777216));
     }
 
-    @Override // ec3
-    public final long open(kc3 kc3Var) {
-        jc3 a = kc3Var.a();
-        a.e = kc3Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // wb3
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

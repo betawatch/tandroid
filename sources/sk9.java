@@ -1,38 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sk9 extends vg0 {
-    public final /* synthetic */ boolean K;
-    public final /* synthetic */ tk9 L;
+public final class sk9 extends ImageReceiver {
+    public final /* synthetic */ byte Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public sk9(tk9 tk9Var, Context context, int i) {
-        super(context);
-        this.L = tk9Var;
-        this.K = i;
+    public /* synthetic */ sk9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
-    @Override // vg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        tk9 tk9Var = this.L;
-        rb2 rb2Var = tk9Var.I;
-        bj7 bj7Var = tk9.L;
-        if (!this.K) {
-            super.onDraw(canvas);
-        } else {
-            rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            dqb.h(tk9Var.H, canvas, getImageReceiver(), rb2Var);
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable instanceof qi9) {
+                    ((qi9) drawable).J(0, false, true);
+                }
+                return super.g0(drawable, str, i, z, i2);
+            default:
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (g0 && (drawable instanceof qi9)) {
+                    qi9 qi9Var = (qi9) drawable;
+                    qi9Var.J(0, false, true);
+                    qi9Var.stop();
+                }
+                return g0;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.L.I.a(this, motionEvent);
     }
 }

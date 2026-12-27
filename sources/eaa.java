@@ -1,48 +1,23 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class eaa extends faa implements Iterator {
-    public daa a;
-    public boolean b = true;
-    public final /* synthetic */ gaa c;
+public abstract class eaa {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    public eaa(gaa gaaVar) {
-        this.c = gaaVar;
+    public final boolean a() {
+        return this.a || this.b;
     }
 
-    @Override // faa
-    public final void a(daa daaVar) {
-        daa daaVar2 = this.a;
-        if (daaVar == daaVar2) {
-            daa daaVar3 = daaVar2.d;
-            this.a = daaVar3;
-            this.b = daaVar3 == null;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
-        }
-        daa daaVar = this.a;
-        return (daaVar == null || daaVar.c == null) ? false : true;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
+    public void b() {
+        if (a()) {
             this.b = false;
-            daa daaVar = this.c.a;
-            this.a = daaVar;
-            return daaVar;
+            this.a = false;
+        } else {
+            this.a = true;
+            this.b = true;
         }
-        daa daaVar2 = this.a;
-        daa daaVar3 = daaVar2 != null ? daaVar2.c : null;
-        this.a = daaVar3;
-        return daaVar3;
     }
 }

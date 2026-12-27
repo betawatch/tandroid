@@ -1,51 +1,40 @@
 // default package
 
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class vhe {
-    public static final ExecutorService a;
+public final /* synthetic */ class vhe implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ VideoCapturerDevice b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    static {
-        li3 li3Var = new li3(new AtomicLong(1L), (byte) 1);
-        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), li3Var, discardPolicy));
-        Runtime.getRuntime().addShutdownHook(new Thread(new mc4(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
-        a = unconfigurableExecutorService;
+    public /* synthetic */ vhe(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
-    public static void a(Task task) {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(a, new ryb(countDownLatch, (byte) 22));
-        Looper mainLooper = Looper.getMainLooper();
-        Looper myLooper = Looper.myLooper();
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        if (mainLooper == myLooper) {
-            countDownLatch.await(3000L, timeUnit);
-        } else {
-            countDownLatch.await(4000L, timeUnit);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                break;
+            default:
+                videoCapturerDevice.lambda$onStateChanged$7(j, i);
+                break;
         }
-        if (task.isSuccessful()) {
-            task.getResult();
-        } else {
-            if (task.isCanceled()) {
-                throw new CancellationException("Task is already canceled");
-            }
-            if (!task.isComplete()) {
-                throw new TimeoutException();
-            }
-            oga.r(task.getException());
-        }
+    }
+
+    public /* synthetic */ vhe(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

@@ -1,35 +1,75 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class d5f extends TLObject {
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class d5f {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final td8 a = new td8();
+    public final StringBuilder b = new StringBuilder();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            e5f e5fVar = new e5f();
-            e5fVar.readParams(inputSerializedData, z);
-            if (TextUtils.isEmpty(e5fVar.b)) {
-                return;
+    public static String a(td8 td8Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = td8Var.b;
+        int i2 = td8Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) td8Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
             }
-            this.a.add(e5fVar);
         }
+        td8Var.O(i - td8Var.b);
+        return sb.toString();
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((e5f) arrayList.get(i)).serializeToStream(outputSerializedData);
+    public static String b(td8 td8Var, StringBuilder sb) {
+        c(td8Var);
+        if (td8Var.a() == 0) {
+            return null;
+        }
+        String a = a(td8Var, sb);
+        return !a.isEmpty() ? a : String.valueOf((char) td8Var.A());
+    }
+
+    public static void c(td8 td8Var) {
+        while (true) {
+            for (boolean z = true; td8Var.a() > 0 && z; z = false) {
+                int i = td8Var.b;
+                byte[] bArr = td8Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
+                    td8Var.O(1);
+                } else {
+                    int i2 = td8Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                }
+                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            td8Var.O(i2 - td8Var.b);
+                        }
+                    }
+                }
+            }
+            return;
         }
     }
 }

@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uc0 extends er6 {
+public final class uc0 extends cr6 {
     public final long a;
     public final Integer b;
     public final sa0 c;
@@ -31,11 +31,11 @@ public final class uc0 extends er6 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof er6)) {
+        if (!(obj instanceof cr6)) {
             return false;
         }
-        er6 er6Var = (er6) obj;
-        uc0 uc0Var = (uc0) er6Var;
+        cr6 cr6Var = (cr6) obj;
+        uc0 uc0Var = (uc0) cr6Var;
         if (this.a != uc0Var.a) {
             return false;
         }
@@ -60,7 +60,7 @@ public final class uc0 extends er6 {
         if (this.d != uc0Var.d) {
             return false;
         }
-        if (!Arrays.equals(this.e, (er6Var instanceof uc0 ? (uc0) er6Var : uc0Var).e)) {
+        if (!Arrays.equals(this.e, (cr6Var instanceof uc0 ? (uc0) cr6Var : uc0Var).e)) {
             return false;
         }
         String str = uc0Var.f;

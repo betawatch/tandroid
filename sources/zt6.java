@@ -1,30 +1,29 @@
 // default package
 
-import android.content.Context;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zt6 extends jo2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ cu6 n;
+public final class zt6 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ au6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zt6(cu6 cu6Var, Context context, byte b) {
-        super(context);
-        this.h = b;
-        this.n = cu6Var;
+    public /* synthetic */ zt6(au6 au6Var, byte b) {
+        this.a = b;
+        this.b = au6Var;
     }
 
-    @Override // jo2
-    public final void a() {
-        byte b = this.h;
-        cu6 cu6Var = this.n;
-        switch (b) {
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                cu6Var.h(null);
+                an.h3(new k46(this, (byte) 20));
                 break;
             default:
-                cu6Var.h(null);
+                if (this.b.a0 != null) {
+                    an.h3(new k46(this, (byte) 21));
+                    break;
+                }
                 break;
         }
     }

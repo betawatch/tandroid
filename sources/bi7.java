@@ -1,66 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bi7 extends fpe {
-    public final /* synthetic */ xi7 c0;
+public final class bi7 extends vf2 {
+    public final /* synthetic */ jt Ke;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bi7(xi7 xi7Var, Context context, ti7 ti7Var) {
-        super(context, ti7Var);
-        this.c0 = xi7Var;
+    public bi7(jt jtVar, Context context, int i, fa7 fa7Var, bqd bqdVar) {
+        super(context, i, false, fa7Var, bqdVar);
+        this.Ke = jtVar;
     }
 
-    @Override // fpe, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.c0.f.e;
-            if (i >= viewArr.length) {
-                z = false;
-                break;
-            }
-            View view = viewArr[i];
-            if (view != null) {
-                ri7 ri7Var = (ri7) view;
-                if (ri7Var.a == 0) {
-                    z = ri7Var.e.i;
-                    break;
-                }
-            }
-            i++;
-        }
-        if (z) {
-            return false;
-        }
-        return B(motionEvent);
+    @Override // vf2
+    public final void N3(hh7 hh7Var, ch7 ch7Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.N3(hh7Var, ch7Var, z, z2, z3, z4);
+        di7 di7Var = (di7) this.Ke.d;
+        int i = di7.h0;
+        di7Var.h(this);
     }
 
-    @Override // fpe
-    public final void t() {
-        View view = this.e[0];
-        if (view instanceof ri7) {
-            ((ri7) view).e.U();
-        }
+    @Override // vf2, android.view.View, ood
+    public final void invalidate() {
+        super.invalidate();
+        ((di7) this.Ke.d).f.invalidate();
     }
 
-    @Override // fpe
-    public final void v(boolean z) {
-        xi7 xi7Var = this.c0;
-        xi7Var.e.setSelectedTab(xi7Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof ri7) {
-            ((ri7) view).e.F();
-        }
-        View view2 = viewArr[1];
-        if (view2 instanceof ri7) {
-            ((ri7) view2).e.F();
-        }
+    @Override // vf2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        di7 di7Var = (di7) this.Ke.d;
+        int i5 = di7.h0;
+        di7Var.h(this);
+    }
+
+    @Override // vf2, android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((di7) this.Ke.d).f.invalidate();
     }
 }

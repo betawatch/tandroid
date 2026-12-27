@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class m50 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class m50 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        wde wdeVar;
+        kce kceVar;
         byte b = this.a;
         long j = this.c;
         long j2 = this.b;
@@ -70,41 +70,41 @@ public final /* synthetic */ class m50 implements Runnable {
                 }
                 break;
             case 2:
-                ((cd2) obj).r0(j2, j);
+                ((bd2) obj).r0(j2, j);
                 break;
             case 3:
-                ((nt3) obj).k(j2, Math.max(120L, j - j2));
+                ((mt3) obj).k(j2, Math.max(120L, j - j2));
                 break;
             case 4:
-                kq7 kq7Var = (kq7) obj;
-                fv6 fv6Var = kq7Var.O1;
-                HashMap hashMap = kq7Var.Q1;
+                wp7 wp7Var = (wp7) obj;
+                dv6 dv6Var = wp7Var.O1;
+                HashMap hashMap = wp7Var.Q1;
                 if (j2 == 0) {
-                    dq7 dq7Var = (dq7) fv6Var.f(j);
-                    if (dq7Var != null) {
-                        kq7Var.P(dq7Var);
-                        kq7Var.N1.remove(dq7Var);
-                        fv6Var.l(j);
+                    pp7 pp7Var = (pp7) dv6Var.f(j);
+                    if (pp7Var != null) {
+                        wp7Var.P(pp7Var);
+                        wp7Var.N1.remove(pp7Var);
+                        dv6Var.l(j);
                         break;
                     }
                 } else {
                     String str = j + "_" + j2;
-                    dq7 dq7Var2 = (dq7) hashMap.get(str);
-                    if (dq7Var2 != null) {
-                        kq7Var.P(dq7Var2);
-                        kq7Var.P1.remove(dq7Var2);
+                    pp7 pp7Var2 = (pp7) hashMap.get(str);
+                    if (pp7Var2 != null) {
+                        wp7Var.P(pp7Var2);
+                        wp7Var.P1.remove(pp7Var2);
                         hashMap.remove(str);
                         break;
                     }
                 }
                 break;
             default:
-                q4f q4fVar = (q4f) obj;
-                q4fVar.h = j2;
-                q4fVar.n = j;
-                za zaVar = q4fVar.a;
-                if (zaVar != null && (wdeVar = zaVar.j3) != null && zaVar.K) {
-                    wdeVar.O(true);
+                a3f a3fVar = (a3f) obj;
+                a3fVar.h = j2;
+                a3fVar.n = j;
+                za zaVar = a3fVar.a;
+                if (zaVar != null && (kceVar = zaVar.j3) != null && zaVar.K) {
+                    kceVar.O(true);
                     break;
                 }
                 break;

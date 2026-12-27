@@ -1,51 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.messenger.Utilities;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t8b b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class s8b implements vk3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ s8b(t8b t8bVar, int i, byte b) {
-        this.a = b;
-        this.b = t8bVar;
-        this.c = i;
+    public s8b(char c) {
+        this.a = c;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        t8b t8bVar = this.b;
-        switch (b) {
-            case 0:
-                int i2 = t8bVar.k;
-                x5b[] x5bVarArr = t8bVar.c;
-                if (x5bVarArr[i] == null) {
-                    x5bVarArr[i] = new x5b(i2);
-                }
-                Bitmap bitmap = t8bVar.e;
-                if (bitmap == null) {
-                    t8bVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    t8bVar.f = new Canvas(t8bVar.e);
-                } else {
-                    bitmap.eraseColor(0);
-                }
-                t8bVar.a(t8bVar.f);
-                Utilities.copyBitmaps(t8bVar.e, (Bitmap) x5bVarArr[i].b);
-                an.h3(new s8b(t8bVar, i, (byte) 1));
+    @Override // vk3
+    public final void a(wmd wmdVar, wmd wmdVar2, int i) {
+        vk3 vk3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                vk3Var = (vk3) linkedList.getFirst();
                 break;
-            default:
-                t8bVar.d = i;
-                t8bVar.g.setShader((BitmapShader) t8bVar.c[i].c);
-                t8bVar.j = false;
-                break;
+            } else {
+                vk3Var = (vk3) it.next();
+                if (vk3Var.c() <= i) {
+                    break;
+                }
+            }
         }
+        vk3Var.a(wmdVar, wmdVar2, i);
+    }
+
+    @Override // vk3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // vk3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // vk3
+    public final int d(uk3 uk3Var, uk3 uk3Var2) {
+        vk3 vk3Var;
+        int i = uk3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                vk3Var = (vk3) linkedList.getFirst();
+                break;
+            }
+            vk3Var = (vk3) it.next();
+            if (vk3Var.c() <= i) {
+                break;
+            }
+        }
+        return vk3Var.d(uk3Var, uk3Var2);
+    }
+
+    @Override // vk3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(vk3 vk3Var) {
+        int c = vk3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((vk3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(vk3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(vk3Var);
+        this.b = c;
     }
 }

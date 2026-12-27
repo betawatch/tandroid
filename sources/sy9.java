@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.view.View;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sy9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uz9 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public interface sy9 {
+    void A0();
 
-    public /* synthetic */ sy9(uz9 uz9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = uz9Var;
-        this.c = i;
-        this.d = i2;
-    }
+    void H0(ry9 ry9Var, View view);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.d2(this.c, this.d);
-                break;
-            default:
-                this.b.p4(this.c, this.d);
-                break;
-        }
-    }
+    void L(int i);
+
+    void O();
+
+    void V();
+
+    void Y(jw9 jw9Var, boolean z);
+
+    void d0();
+
+    void f0(jn0 jn0Var);
+
+    void h0(int i);
+
+    void l0(ty9 ty9Var, View view);
+
+    boolean o(float f);
+
+    void onContentChanged();
+
+    void p0();
+
+    void q(q2a q2aVar, String str);
+
+    w66 z0(View view);
 }

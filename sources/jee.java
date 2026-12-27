@@ -1,41 +1,32 @@
 // default package
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class jee implements Iterator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class jee implements Runnable {
+    public final /* synthetic */ kee a;
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public jee(kee keeVar) {
+        this.a = keeVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        kee keeVar = this.a;
+        int i = keeVar.a;
+        ArrayList arrayList = keeVar.d;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        chd chdVar = new chd();
+        chdVar.id = new ArrayList<>();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            chdVar.id.add(wp7.w1(i).n1(((Long) arrayList2.get(i2)).longValue()));
+        }
+        ConnectionsManager.getInstance(i).sendRequestTyped(chdVar, new oc((byte) 0), new pm7(this, arrayList2, (byte) 20));
     }
 }

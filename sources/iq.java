@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class iq extends zx5 {
+public final class iq extends xx5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class iq extends zx5 {
         this.e = bArr;
     }
 
-    @Override // zx5, kt7
-    public final void b(r67 r67Var) {
-        r67Var.a(this.d, this.e);
+    @Override // xx5, ws7
+    public final void b(d67 d67Var) {
+        d67Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -37,12 +37,12 @@ public final class iq extends zx5 {
     }
 
     public final int hashCode() {
-        int k = sw2.k((527 + this.d) * 31, 31, this.b);
+        int k = rw2.k((527 + this.d) * 31, 31, this.b);
         String str = this.c;
         return Arrays.hashCode(this.e) + ((k + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // zx5
+    @Override // xx5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

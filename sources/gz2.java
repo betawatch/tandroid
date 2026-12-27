@@ -1,148 +1,103 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.provider.ContactsContract;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gz2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b03 b;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ gz2(b03 b03Var, byte b) {
-        this.a = b;
-        this.b = b03Var;
-    }
-
-    private final void a() {
-        b03 b03Var = this.b;
-        if (b03Var.i0.isEmpty() && !b03Var.h) {
-            b03Var.A(0L, true);
-            return;
-        }
-        synchronized (b03Var.c) {
-            b03Var.b = false;
-        }
-    }
-
-    private final void b() {
-        b03 b03Var = this.b;
-        synchronized (b03Var.c) {
-            b03Var.b = false;
-        }
-        b03Var.getNotificationCenter().k(e38.N, new Object[0]);
+    public /* synthetic */ gz2(n5f n5fVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        boolean z = true;
-        byte b = 0;
         switch (this.a) {
             case 0:
-                b03 b03Var = this.b;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    for (int i = 0; i < accountsByType.length; i++) {
-                        Account account = accountsByType[i];
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < 4) {
-                                TLRPC.User f = mfe.h(i2).f();
-                                if (f != null) {
-                                    if (account.name.equals("" + f.id)) {
-                                        if (i2 == b03Var.currentAccount) {
-                                            b03Var.a = account;
-                                        }
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                try {
-                                    accountManager.removeAccount(accountsByType[i], null, null);
-                                } catch (Exception unused) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable unused2) {
-                }
-                if (b03Var.getUserConfig().o()) {
-                    synchronized (b03Var.c) {
-                        if (!b03Var.b) {
-                            b03Var.b = true;
-                            Utilities.d.b(new gz2(b03Var, (byte) 5));
-                        }
-                    }
-                    if (b03Var.a == null) {
-                        try {
-                            Account account2 = new Account("" + b03Var.getUserConfig().e(), "org.telegram.messenger");
-                            b03Var.a = account2;
-                            accountManager.addAccountExplicitly(account2, "", null);
-                            return;
-                        } catch (Exception unused3) {
-                            return;
-                        }
-                    }
-                    return;
-                }
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
                 return;
             case 1:
-                b03 b03Var2 = this.b;
-                if (a41.a) {
-                    mk4.b("force import contacts");
-                }
-                b03Var2.F(new HashMap(), true, true, true, true, false, false);
+                mi4.h(this.b).e(0L);
                 return;
             case 2:
-                this.b.A(0L, false);
-                return;
-            case 3:
-                b03 b03Var3 = this.b;
-                if (b03Var3.e()) {
-                    if (a41.a) {
-                        mk4.b("detected contacts change");
-                    }
-                    b03Var3.F(b03.q(b03Var3.c0), true, false, true, false, true, false);
+                String str = this.b;
+                try {
+                    lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    lk4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
                     return;
                 }
-                return;
-            case 4:
-                b03 b03Var4 = this.b;
-                b03Var4.s = false;
-                b03Var4.q0 = 0;
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                b03 b03Var5 = this.b;
+            case 3:
+                String str2 = this.b;
                 try {
-                    if (b03.w()) {
-                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new zz2(b03Var5));
+                    lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    lk4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    lk4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (an.H1(e3)) {
+                        LaunchActivity.E(1);
                         return;
                     }
                     return;
-                } catch (Throwable unused4) {
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (z31.a) {
+                    lk4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                kf5 kf5Var = lug.b;
+                if (kf5Var == null || !str5.equals(kf5Var.d)) {
                     return;
                 }
+                lug.b.c("STORAGE_CANCELED");
+                lug.b.e();
+                return;
             case 7:
-                b();
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                q28.e().k(q28.p4, str6);
                 return;
             case 8:
-                at7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new zr7(messagesStorage, z, b));
+                an.g(this.b);
                 return;
             default:
-                b03 b03Var6 = this.b;
-                b03Var6.n = true;
-                b03Var6.getNotificationCenter().k(25, new Object[0]);
-                return;
+                throw null;
         }
+    }
+
+    public /* synthetic */ gz2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

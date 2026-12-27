@@ -1,53 +1,45 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class de6 implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public final /* synthetic */ class de6 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ de6(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = hashMap;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ de6(int i, long j, ege egeVar, boolean z) {
+        this.b = z;
+        this.c = i;
+        this.d = j;
+        this.e = egeVar;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        switch (b) {
             case 0:
-                int i2 = this.b;
-                HashMap hashMap = this.c;
-                boolean z = this.d;
-                boolean z2 = this.e;
                 String str = LaunchActivity.I1;
-                Utilities.e.b(new mz2(b03.r(i2), hashMap, z, z2, false, (byte) 0));
-                break;
-            case 1:
-                int i3 = this.b;
-                HashMap hashMap2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                String str2 = LaunchActivity.I1;
-                Utilities.e.b(new mz2(b03.r(i3), hashMap2, z3, z4, true, (byte) 0));
+                an.h3(new ut3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
                 break;
             default:
-                int i4 = this.b;
-                HashMap hashMap3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                String str3 = LaunchActivity.I1;
-                Utilities.e.b(new mz2(b03.r(i4), hashMap3, z5, z6, true, (byte) 0));
+                an.h3(new ut3(tL_error, this.b, this.c, this.d, (ege) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ de6(LaunchActivity launchActivity, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.c = i;
+        this.d = j;
+        this.b = z;
     }
 }

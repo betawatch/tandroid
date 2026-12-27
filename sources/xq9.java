@@ -1,36 +1,45 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class xq9 extends t06 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yq9 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xq9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public /* synthetic */ xq9(yq9 yq9Var, byte b) {
+        this.a = b;
+        this.b = yq9Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        i4h.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // o06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yq9 yq9Var = this.b;
+        switch (b) {
+            case 0:
+                mj7 mj7Var = yq9Var.x;
+                xq9 xq9Var = yq9Var.s;
+                if (xq9Var != null) {
+                    yq9Var.cancelRunnable(xq9Var);
+                    yq9Var.s = null;
+                }
+                yq9Var.cancelRunnable(mj7Var);
+                yq9Var.postRunnable(mj7Var);
+                break;
+            case 1:
+                yq9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
+                break;
+            default:
+                yq9Var.s = null;
+                yq9Var.x.run();
+                break;
+        }
     }
 }

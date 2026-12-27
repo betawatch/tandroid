@@ -1,88 +1,41 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import java.util.List;
+import android.os.Build;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class eme implements ske {
-    public final tke a;
-    public final Object b = new Object();
-    public final ryb c;
-    public final boolean d;
-    public final long e;
-    public int f;
-    public int g;
-    public final /* synthetic */ fme h;
+public abstract class eme {
+    public static final Method a;
 
-    public eme(fme fmeVar, Context context, rke rkeVar, lq2 lq2Var, ceh cehVar, List list, ryb rybVar, long j, boolean z) {
-        this.h = fmeVar;
-        this.c = rybVar;
-        this.d = z;
-        this.e = j;
-        tke a = rkeVar.a(context, lq2Var, this, cv3.a, j, z);
-        this.a = a;
-        a.h(list);
-        a.m(cehVar);
-    }
-
-    @Override // ske
-    public final void a(long j) {
-        this.h.h = j;
-        try {
-            this.h.f.b();
-        } catch (qe4 e) {
-            this.c.accept(e);
-        }
-    }
-
-    public final void b() {
-        boolean z;
-        int i;
-        synchronized (this.b) {
-            int i2 = this.g;
-            if (i2 <= 0 || (i = this.f) >= -1) {
-                z = false;
-            } else {
-                z = true;
-                this.f = i + 1;
-                this.g = i2 - 1;
+    static {
+        if (Build.VERSION.SDK_INT == 25) {
+            try {
+                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
             }
         }
-        if (z) {
-            this.a.k(-3L);
-        }
     }
 
-    @Override // ske
-    public final void c(ake akeVar) {
-        this.c.accept(qe4.e(akeVar));
-    }
-
-    @Override // ske
-    public final void i(int i, int i2) {
-        yzb yzbVar;
-        try {
-            yzbVar = this.h.f.a(i, i2);
-        } catch (qe4 e) {
-            this.c.accept(e);
-            yzbVar = null;
+    public static float a(ViewConfiguration viewConfiguration, Context context) {
+        Method method;
+        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+            try {
+                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
         }
-        this.a.p(yzbVar);
-    }
-
-    @Override // ske
-    public final void j(long j, boolean z) {
-        if (this.d) {
-            return;
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
+            return typedValue.getDimension(context.getResources().getDisplayMetrics());
         }
-        synchronized (this.b) {
-            this.g++;
-        }
-        b();
-    }
-
-    @Override // ske
-    public final void l(float f) {
+        return 0.0f;
     }
 }

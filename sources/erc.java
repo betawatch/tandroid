@@ -1,26 +1,41 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class erc {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto == null) {
-            return null;
-        }
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (cls.isInstance(type)) {
-            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-        }
-        return null;
+public final class erc extends TLMethod {
+    public boolean compare_sound;
+    public boolean compare_stories;
+    private int flags;
+    public TLRPC.InputNotifyPeer peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getNotifyExceptions";
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        return a(keyboardButtonProto, cls) != null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1398240377);
+        int flag = TLObject.setFlag(this.flags, 2, this.compare_sound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.compare_stories);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.peer != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
     }
 }

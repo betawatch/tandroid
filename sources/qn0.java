@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class qn0 extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class qn0 extends Drawable {
 
     public qn0() {
         this.a = (byte) 1;
-        this.d = e38.d4;
+        this.d = q28.d4;
         this.b = w50.e(a.b, R.drawable.settings_arrow);
     }
 
@@ -34,19 +34,19 @@ public final class qn0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int v0 = ord.v0(null, ord.A6, false);
-                int v02 = ord.v0(null, ord.X5, false);
+                int v0 = fqd.v0(null, fqd.A6, false);
+                int v02 = fqd.v0(null, fqd.X5, false);
                 if (this.c != v02) {
                     this.c = v02;
                     drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, an.M(7.6666665f), ord.k0(gr2.p(v02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, an.M(6.6666665f), ord.k0(gr2.p(v0, this.d)));
-                sx3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.drawCircle(exactCenterX, exactCenterY, an.M(7.6666665f), fqd.k0(fr2.p(v02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, an.M(6.6666665f), fqd.k0(fr2.p(v0, this.d)));
+                rx3.d(drawable, exactCenterX, exactCenterY, 17);
                 canvas.translate(0.0f, an.M(0.66f));
                 canvas.save();
                 canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                sx3.b(canvas, drawable, 0.8f);
+                rx3.b(canvas, drawable, 0.8f);
                 canvas.restore();
                 break;
         }

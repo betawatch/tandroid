@@ -1,61 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class px4 extends awd {
-    public final awd e;
+public abstract class px4 implements m4e {
+    public final m4e a;
 
-    public px4(awd awdVar) {
-        this.e = awdVar;
+    public px4(m4e m4eVar) {
+        this.a = m4eVar;
     }
 
-    @Override // awd
-    public final int a(boolean z) {
-        return this.e.a(z);
+    @Override // m4e
+    public void a(long j, int i, int i2, int i3, l4e l4eVar) {
+        this.a.a(j, i, i2, i3, l4eVar);
     }
 
-    @Override // awd
-    public int b(Object obj) {
-        return this.e.b(obj);
+    @Override // m4e
+    public void b(td8 td8Var, int i, int i2) {
+        this.a.b(td8Var, i, i2);
     }
 
-    @Override // awd
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // m4e
+    public int c(vb3 vb3Var, int i, boolean z) {
+        return this.a.c(vb3Var, i, z);
     }
 
-    @Override // awd
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
+    @Override // m4e
+    public final void d(long j) {
+        this.a.d(j);
     }
 
-    @Override // awd
-    public xvd f(int i, xvd xvdVar, boolean z) {
-        return this.e.f(i, xvdVar, z);
+    @Override // m4e
+    public void e(int i, td8 td8Var) {
+        this.a.e(i, td8Var);
     }
 
-    @Override // awd
-    public final int h() {
-        return this.e.h();
+    @Override // m4e
+    public int f(vb3 vb3Var, int i, boolean z) {
+        return this.a.f(vb3Var, i, z);
     }
 
-    @Override // awd
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // awd
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // awd
-    public zvd m(int i, zvd zvdVar, long j) {
-        return this.e.m(i, zvdVar, j);
-    }
-
-    @Override // awd
-    public final int o() {
-        return this.e.o();
+    @Override // m4e
+    public void g(bx4 bx4Var) {
+        this.a.g(bx4Var);
     }
 }

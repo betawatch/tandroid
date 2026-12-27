@@ -1,49 +1,97 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o89 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b99 b;
+public final class o89 extends Drawable {
+    public final hp a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final jm1 f;
+    public yn1 g;
 
-    public /* synthetic */ o89(b99 b99Var, byte b) {
-        this.a = b;
-        this.b = b99Var;
+    public o89(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new jm1(this);
+        hp hpVar = new hp(false, false, false);
+        this.a = hpVar;
+        hpVar.setCallback(new jp(this, (byte) 7));
+        hpVar.t(str, true, true);
+        hpVar.w(an.M(11.0f));
+        hpVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        b99 b99Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = b99Var.e;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.w3();
-                break;
-            case 1:
-                ProfileActivity profileActivity2 = b99Var.e;
-                profileActivity2.getMessagesController().N3(profileActivity2, profileActivity2.getMessagesController().b2(Long.valueOf(profileActivity2.h1)), null, profileActivity2.getClassGuid(), null, false, false);
-                break;
-            default:
-                ProfileActivity profileActivity3 = b99Var.e;
-                profileActivity3.a5 = !profileActivity3.a5;
-                if (!profileActivity3.Z4) {
-                    profileActivity3.Z4 = true;
-                }
-                profileActivity3.G3();
-                view.requestLayout();
-                profileActivity3.d.g(profileActivity3.S3);
-                int i = profileActivity3.F6;
-                if (i >= 0) {
-                    profileActivity3.c.g1(i, profileActivity3.G6 - profileActivity3.a.getPaddingTop());
-                    break;
-                }
-                break;
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
+        }
+        RectF rectF = an.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, an.M(20.0f), an.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        hp hpVar = this.a;
+        hpVar.u(i);
+        hpVar.C = (int) (f * 255.0f);
+        hpVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        hpVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(17.33f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + an.M(11.0f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

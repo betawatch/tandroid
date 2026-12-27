@@ -1,73 +1,11 @@
 // default package
 
-import java.util.Collection;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.media.metrics.MediaItemInfo;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class m14 {
-    public static final f16 e = f16.p(2, 1, 2);
-    public final tq9 a;
-    public final f16 b;
-    public final boolean c;
-    public final boolean d;
-
-    public m14(sl2 sl2Var) {
-        tq9 g = ((r06) sl2Var.b).g();
-        this.a = g;
-        boolean z = true;
-        i4h.e("The sequence must contain at least one EditedMediaItem.", !g.isEmpty());
-        f16 f16Var = (f16) sl2Var.c;
-        if (f16Var.contains(-2)) {
-            if (l14.d(((l14) g.get(0)).a) && !f16Var.contains(1) && !f16Var.contains(2)) {
-                z = false;
-            }
-            i4h.e("If the first item in the sequence is a Gap, then forceAudioTrack or forceVideoTrack flag must be set", z);
-        }
-        this.b = f16Var;
-        this.c = f16Var.contains(1);
-        this.d = f16Var.contains(2);
-    }
-
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            tq9 tq9Var = this.a;
-            if (i >= tq9Var.d) {
-                return false;
-            }
-            if (l14.d(((l14) tq9Var.get(i)).a)) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            JSONArray jSONArray = new JSONArray();
-            int i = 0;
-            while (true) {
-                tq9 tq9Var = this.a;
-                if (i >= tq9Var.d) {
-                    jSONObject.put("mediaItems", jSONArray);
-                    jSONObject.put("trackTypes", new JSONArray((Collection) this.b));
-                    jSONObject.put("isLooping", false);
-                    return jSONObject;
-                }
-                jSONArray.put(((l14) tq9Var.get(i)).f());
-                i++;
-            }
-        } catch (JSONException e2) {
-            rmf.h("EditedSequence", "JSON conversion failed.", e2);
-            return new JSONObject();
-        }
-    }
-
-    public final String toString() {
-        return b().toString();
+public abstract /* synthetic */ class m14 {
+    public static /* synthetic */ MediaItemInfo.Builder a() {
+        return new MediaItemInfo.Builder();
     }
 }

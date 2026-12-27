@@ -1,33 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class yhb extends ClickableSpan {
-    public final /* synthetic */ d01[] a;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class yhb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oib b;
 
-    public yhb(d01[] d01VarArr, long j) {
-        this.a = d01VarArr;
-        this.b = j;
+    public /* synthetic */ yhb(oib oibVar, byte b) {
+        this.a = b;
+        this.b = oibVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(rx1.ra(this.b));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oib oibVar = this.b;
+        switch (b) {
+            case 0:
+                oibVar.M1 = true;
+                oibVar.A0(null);
+                an.i3(new yhb(oibVar, (byte) 1), 240L);
+                break;
+            case 1:
+                oibVar.dismiss();
+                break;
+            default:
+                dib dibVar = oibVar.r1;
+                dibVar.J = false;
+                dibVar.invalidate();
+                break;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

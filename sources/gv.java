@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gv implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final /* synthetic */ class gv implements Runnable {
                 ((o) obj).l0.Q.c(true, f);
                 break;
             case 1:
-                g41 g41Var = (g41) obj;
-                if (g41Var.a.getTranslationX() == f) {
-                    g41Var.H.b();
+                f41 f41Var = (f41) obj;
+                if (f41Var.a.getTranslationX() == f) {
+                    f41Var.H.b();
                     break;
                 }
                 break;
@@ -36,41 +36,41 @@ public final /* synthetic */ class gv implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                ((bx7) ((kc5) obj).b).d.l(f);
+                ((nw7) ((jc5) obj).b).d.l(f);
                 break;
             case 4:
-                b59 b59Var = (b59) obj;
-                sqe sqeVar = b59Var.c;
-                int i = sqeVar.x;
+                c49 c49Var = (c49) obj;
+                dpe dpeVar = c49Var.c;
+                int i = dpeVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        sqeVar.c(i + 1, true);
+                        dpeVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    sqeVar.c(i - 1, true);
+                    dpeVar.c(i - 1, true);
                 }
-                b59Var.b = false;
+                c49Var.b = false;
                 break;
             case 5:
-                y8a y8aVar = ((n8a) obj).a;
-                if (y8aVar.w0 != f) {
-                    y8aVar.w0 = f;
-                    y8aVar.r();
-                    y8aVar.f.requestLayout();
+                z7a z7aVar = ((o7a) obj).a;
+                if (z7aVar.w0 != f) {
+                    z7aVar.w0 = f;
+                    z7aVar.r();
+                    z7aVar.f.requestLayout();
                     break;
                 }
                 break;
             case 6:
-                l9a l9aVar = (l9a) obj;
-                l9aVar.i = f;
-                td4 td4Var = l9aVar.f;
-                if (td4Var != null) {
-                    td4Var.R(f);
+                m8a m8aVar = (m8a) obj;
+                m8aVar.i = f;
+                sd4 sd4Var = m8aVar.f;
+                if (sd4Var != null) {
+                    sd4Var.R(f);
                     break;
                 }
                 break;
             default:
-                ((k5b) ((gl2) obj).c).d.l(f);
+                ((l4b) ((fl2) obj).c).d.l(f);
                 break;
         }
     }

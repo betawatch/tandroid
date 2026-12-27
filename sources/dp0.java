@@ -1,72 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dp0 implements aa6 {
+public final class dp0 implements y96 {
     public static final dp0 a = new dp0();
-    public static final p39 b = new p39("kotlin.Boolean", o39.b);
+    public static final p29 b = new p29("kotlin.Boolean", o29.b);
 
-    @Override // aa6
+    @Override // y96
     public final void b(s50 s50Var, Object obj) {
         boolean booleanValue = ((Boolean) obj).booleanValue();
         if (s50Var.a) {
             s50Var.k(String.valueOf(booleanValue));
         } else {
-            ((wm1) ((h61) s50Var.b).c).c(String.valueOf(booleanValue));
+            ((vm1) ((g61) s50Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    @Override // aa6
-    public final Object c(bsh bshVar) {
+    @Override // y96
+    public final Object c(mqh mqhVar) {
         boolean z;
         boolean z2;
-        wx6 wx6Var = (wx6) bshVar.d;
-        int y = wx6Var.y();
-        String str = (String) wx6Var.f;
-        if (y == str.length()) {
-            wx6.m(wx6Var, "EOF", 0, 6);
+        s4e s4eVar = (s4e) mqhVar.d;
+        int v = s4eVar.v();
+        String str = (String) s4eVar.f;
+        if (v == str.length()) {
+            s4e.m(s4eVar, "EOF", 0, 6);
             throw null;
         }
-        if (str.charAt(y) == '\"') {
-            y++;
+        if (str.charAt(v) == '\"') {
+            v++;
             z = true;
         } else {
             z = false;
         }
-        int u = wx6Var.u(y);
-        if (u >= str.length() || u == -1) {
-            wx6.m(wx6Var, "EOF", 0, 6);
+        int r = s4eVar.r(v);
+        if (r >= str.length() || r == -1) {
+            s4e.m(s4eVar, "EOF", 0, 6);
             throw null;
         }
-        int i = u + 1;
-        int charAt = str.charAt(u) | ' ';
+        int i = r + 1;
+        int charAt = str.charAt(r) | ' ';
         if (charAt == 102) {
-            wx6Var.f(i, "alse");
+            s4eVar.f(i, "alse");
             z2 = false;
         } else {
             if (charAt != 116) {
-                wx6.m(wx6Var, "Expected valid boolean literal prefix, but had '" + wx6Var.k() + '\'', 0, 6);
+                s4e.m(s4eVar, "Expected valid boolean literal prefix, but had '" + s4eVar.k() + '\'', 0, 6);
                 throw null;
             }
-            wx6Var.f(i, "rue");
+            s4eVar.f(i, "rue");
             z2 = true;
         }
         if (z) {
-            if (wx6Var.b == str.length()) {
-                wx6.m(wx6Var, "EOF", 0, 6);
+            if (s4eVar.b == str.length()) {
+                s4e.m(s4eVar, "EOF", 0, 6);
                 throw null;
             }
-            if (str.charAt(wx6Var.b) != '\"') {
-                wx6.m(wx6Var, "Expected closing quotation mark", 0, 6);
+            if (str.charAt(s4eVar.b) != '\"') {
+                s4e.m(s4eVar, "Expected closing quotation mark", 0, 6);
                 throw null;
             }
-            wx6Var.b++;
+            s4eVar.b++;
         }
         return Boolean.valueOf(z2);
     }
 
-    @Override // aa6
-    public final xqa d() {
+    @Override // y96
+    public final ypa d() {
         return b;
     }
 }

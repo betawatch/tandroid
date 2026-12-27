@@ -1,45 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class op6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+public final class op6 extends t0b {
+    public final /* synthetic */ vp6 n2;
 
-    public op6(wp6 wp6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
-        je0 je0Var = new je0((krd) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        je0Var.q(wp6Var.getUserConfig().f());
-        imageReceiver.T(wp6Var.getUserConfig().f(), je0Var, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public op6(vp6 vp6Var, Context context, l0b l0bVar, vp6 vp6Var2, np6 np6Var, bqd bqdVar) {
+        super(context, 0L, l0bVar, 0, null, null, null, 8, 0, vp6Var2, np6Var, 0, bqdVar, null);
+        this.n2 = vp6Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = an.M(62.0f);
-        int M2 = an.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = an.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.p0(M3);
-        imageReceiver.h0(an.M(6.0f), an.M(6.0f), an.M(50.0f), an.M(50.0f));
-        imageReceiver.g(canvas);
+    @Override // t0b
+    public final boolean I() {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(85.0f), TLObject.FLAG_30));
+    @Override // t0b
+    public final int O0() {
+        return 32;
+    }
+
+    @Override // t0b
+    public final int f1() {
+        return 3;
+    }
+
+    @Override // t0b
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.n2.W0;
     }
 }

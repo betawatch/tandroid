@@ -1,162 +1,155 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public abstract class rtb extends View {
-    public static final /* synthetic */ int a = 0;
+public final class rtb extends sc8 {
+    public boolean j2;
+    public final /* synthetic */ nub k2;
 
-    public static void a(int i, urb urbVar) {
-        ntb ntbVar;
-        if (urbVar != null) {
-            try {
-                String string = kq7.w1(i).d4.getString("story_privacy2", null);
-                if (string == null) {
-                    ntbVar = new ntb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    ntbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (ntbVar.f.isEmpty() && ntbVar.b.isEmpty()) {
-                        ntbVar = new ntb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(ntbVar.c);
-                        Iterator it = ntbVar.d.values().iterator();
-                        while (it.hasNext()) {
-                            hashSet.addAll((ArrayList) it.next());
-                        }
-                        if (!hashSet.isEmpty()) {
-                            at7 b0 = at7.b0(i);
-                            b0.a.b(new p89(b0, hashSet, i, (byte) 25));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                mk4.g(e, true);
-                ntbVar = new ntb();
-            }
-            urbVar.E0 = ntbVar;
-            urbVar.F0.clear();
-            urbVar.F0.addAll(urbVar.E0.b);
-            if (mfe.h(i).p()) {
-                urbVar.I0 = kq7.w1(i).d4.getInt("story_period", 86400);
-            } else {
-                urbVar.I0 = 86400;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rtb(nub nubVar, Context context, boolean z, File file, boolean z2, boolean z3, mub mubVar, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, vqb vqbVar, int i3, int i4, x07 x07Var, po0 po0Var, ta3 ta3Var, e30 e30Var, cub cubVar) {
+        super(context, z, file, z2, z3, mubVar, activity, i, bitmap, bitmap2, i2, arrayList, vqbVar, i3, i4, x07Var, po0Var, ta3Var, e30Var, cubVar);
+        this.k2 = nubVar;
+    }
+
+    @Override // ab4
+    public final void B(boolean z) {
+        nub nubVar = this.k2;
+        nubVar.s1.a(true, z, nubVar.m0);
+    }
+
+    @Override // ab4
+    public final void C() {
+        nub nubVar = this.k2;
+        nubVar.z1.I0(false);
+        nubVar.g1.clearAnimation();
+        ViewPropertyAnimator duration = nubVar.g1.animate().alpha(0.0f).setDuration(180L);
+        c93 c93Var = c93.g;
+        duration.setInterpolator(c93Var).start();
+        if (nubVar.k0 != 2) {
+            nubVar.c1.clearAnimation();
+            nubVar.c1.animate().alpha(0.0f).setDuration(180L).setInterpolator(c93Var).start();
+        }
+        P0(o(), false);
+    }
+
+    public final void P0(boolean z, boolean z2) {
+        nub nubVar = this.k2;
+        i8e i8eVar = nubVar.t1;
+        if (!z) {
+            i8eVar.a(false, z2);
+            nubVar.t1.clearAnimation();
+            nubVar.t1.animate().alpha(0.0f).withEndAction(new qb8(this, (byte) 1)).setDuration(180L).setInterpolator(c93.g).setStartDelay(z2 ? 500L : 0L).start();
+        } else {
+            i8eVar.setVisibility(0);
+            nubVar.t1.setAlpha(0.0f);
+            nubVar.t1.clearAnimation();
+            nubVar.t1.animate().alpha(1.0f).setDuration(180L).setInterpolator(c93.g).start();
         }
     }
 
-    public static ntb b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) != 481674261) {
-            ar4.i("wrong Vector magic in TL_StoryPrivacy");
-            return null;
-        }
-        int readInt322 = serializedData.readInt32(true);
-        ArrayList arrayList = new ArrayList(readInt322);
-        for (int i = 0; i < readInt322; i++) {
-            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            ar4.i("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
-        }
-        int readInt323 = serializedData.readInt32(true);
-        ArrayList arrayList2 = new ArrayList(readInt323);
-        for (int i2 = 0; i2 < readInt323; i2++) {
-            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
-        }
-        if (serializedData.readInt32(true) != 481674261) {
-            ar4.i("wrong Vector magic in TL_StoryPrivacy (3)");
-            return null;
-        }
-        int readInt324 = serializedData.readInt32(true);
-        HashMap hashMap = new HashMap();
-        int i3 = 0;
-        while (i3 < readInt324) {
-            long readInt64 = serializedData.readInt64(z);
-            if (serializedData.readInt32(z) != 481674261) {
-                ar4.i("wrong Vector magic in TL_StoryPrivacy (4)");
-                return null;
-            }
-            int readInt325 = serializedData.readInt32(z);
-            ArrayList arrayList3 = new ArrayList(readInt325);
-            int i4 = 0;
-            while (i4 < readInt325) {
-                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                i4++;
-                z = true;
-            }
-            hashMap.put(Long.valueOf(readInt64), arrayList3);
-            i3++;
-            z = true;
-        }
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(arrayList2);
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            hashSet.addAll((ArrayList) it.next());
-        }
-        ntb ntbVar = new ntb(readInt32, arrayList, 0);
-        ArrayList arrayList4 = ntbVar.c;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList2);
-        HashMap hashMap2 = ntbVar.d;
-        hashMap2.clear();
-        hashMap2.putAll(hashMap);
-        return ntbVar;
+    @Override // ab4
+    public final void d(boolean z) {
+        nub nubVar = this.k2;
+        nubVar.s1.b(nubVar.g1.getText());
+        nubVar.s1.a(false, z && this.j2, null);
     }
 
-    public static void c(SerializedData serializedData, ntb ntbVar) {
-        int i = ntbVar.a;
-        HashMap hashMap = ntbVar.d;
-        ArrayList arrayList = ntbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = ntbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+    @Override // ab4
+    public final void e(boolean z) {
+        cb4 cb4Var;
+        if (!o()) {
+            z = false;
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
+        nub nubVar = this.k2;
+        nubVar.g1.clearAnimation();
+        ViewPropertyAnimator duration = nubVar.g1.animate().alpha(nubVar.k0 == -1 ? 1.0f : 0.0f).setDuration(180L);
+        c93 c93Var = c93.g;
+        duration.setInterpolator(c93Var).start();
+        nubVar.c1.clearAnimation();
+        ViewPropertyAnimator animate = nubVar.c1.animate();
+        int i = nubVar.k0;
+        animate.alpha((i == -1 || i == 2) ? 1.0f : 0.0f).setDuration(180L).setInterpolator(c93Var).start();
+        P0(false, z);
+        if (z && (cb4Var = this.n0) != null) {
+            v0(cb4Var);
         }
-        serializedData.writeInt32(Vector.constructor);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(Vector.constructor);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
+        N0();
+        this.V1 = true;
+        this.j2 = false;
+    }
+
+    @Override // ab4
+    public final void f() {
+        this.j2 = false;
+        P0(o(), false);
+        this.k2.s1.a(false, false, null);
+    }
+
+    @Override // ab4
+    public final void g() {
+        this.j2 = true;
+        this.k2.z1.I0(false);
+        P0(false, false);
+    }
+
+    @Override // sc8
+    public final void i0() {
+        nub nubVar = this.k2;
+        nubVar.g1.f.l();
+        nubVar.l0(0, false, true);
+        cb4 cb4Var = this.n0;
+        if (!(cb4Var instanceof ynd) || this.o0) {
+            return;
+        }
+        ynd yndVar = (ynd) cb4Var;
+        if (yndVar instanceof if1) {
+            if1 if1Var = (if1) yndVar;
+            if1Var.z();
+            if (if1Var.H0 == null) {
+                return;
             }
         }
+        this.o0 = true;
+        yndVar.q();
+        View focusedView = yndVar.getFocusedView();
+        focusedView.requestFocus();
+        an.J3(focusedView);
+    }
+
+    @Override // ab4
+    public final void j(boolean z) {
+        this.k2.t1.a(z, false);
+    }
+
+    @Override // sc8
+    public final void s0(boolean z) {
+        nub nubVar = this.k2;
+        cub cubVar = nubVar.b1;
+        if (cubVar != null) {
+            cubVar.x(6, z);
+            xa1 xa1Var = nubVar.n1;
+            if (xa1Var != null) {
+                ((hv8) xa1Var.c).a(nubVar.b1.j(), true);
+            }
+        }
+        dub dubVar = nubVar.g1;
+        if (dubVar != null) {
+            dubVar.h0 = z;
+            dubVar.P.b(z);
+        }
+    }
+
+    @Override // ab4
+    public final void x() {
+        this.k2.z1.I0(false);
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class yk0 {
     public int a;
@@ -16,9 +16,9 @@ public final class yk0 {
 
     public final String toString() {
         int i = this.a;
-        int i2 = vsf.a;
-        puf pufVar = gnf.c;
+        int i2 = grf.a;
+        atf atfVar = rlf.c;
         Integer valueOf = Integer.valueOf(i);
-        return qz6.o("Response Code: ", (!pufVar.containsKey(valueOf) ? gnf.b : (gnf) pufVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+        return cz6.o("Response Code: ", (!atfVar.containsKey(valueOf) ? rlf.b : (rlf) atfVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

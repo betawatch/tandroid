@@ -1,64 +1,81 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class mha extends kha {
-    public final sh8 j;
-    public final sh8 k;
-    public final long l;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mha extends t54 {
+    public final /* synthetic */ int j0;
+    public final /* synthetic */ pia k0;
 
-    public mha(dk9 dk9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, sh8 sh8Var, sh8 sh8Var2, long j7, long j8) {
-        super(dk9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = sh8Var;
-        this.k = sh8Var2;
-        this.l = j4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mha(pia piaVar, Context context, bqd bqdVar, boolean z, boolean z2, int i, wz9 wz9Var, int i2, int i3) {
+        super(context, bqdVar, z, z2, false, true, i, wz9Var, i2, false);
+        this.k0 = piaVar;
+        this.j0 = i3;
     }
 
-    @Override // pha
-    public final pha a() {
-        return new mha(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    @Override // t54
+    public final ColorFilter getEmojiColorFilter() {
+        return this.k0.o1;
     }
 
-    @Override // pha
-    public final dk9 b(gt9 gt9Var) {
-        sh8 sh8Var = this.j;
-        if (sh8Var == null) {
-            return this.a;
+    @Override // t54
+    public final boolean h(int i) {
+        int i2;
+        eia eiaVar;
+        pia piaVar = this.k0;
+        SparseIntArray sparseIntArray = piaVar.B0;
+        if (piaVar.B1) {
+            return false;
         }
-        cx4 cx4Var = gt9Var.a;
-        return new dk9(0L, -1L, sh8Var.t(cx4Var.k, 0L, 0L, cx4Var.a));
+        int i3 = this.j0;
+        if (i3 == 4 && i == 0) {
+            piaVar.U = !piaVar.U;
+            piaVar.h0.setVisibility(8);
+            t54 t54Var = piaVar.g0[piaVar.U ? 1 : 0];
+            piaVar.h0 = t54Var;
+            t54Var.setVisibility(0);
+            piaVar.h0.x.setDrawable(getContext().getDrawable(piaVar.U ? R.drawable.msg_emoji_stickers : R.drawable.msg_emoji_smiles));
+            piaVar.h0.x.setContentDescription(oo6.M0(piaVar.U ? 2131754751 : 2131751119, null));
+            piaVar.A(true, false, false);
+            piaVar.v0.g1(0, 0);
+            return true;
+        }
+        q54 q54Var = this.H;
+        int i4 = ((q54Var == null || !this.e0) ? 0 : 1) + 1;
+        if (q54Var != null && this.e0 && i == 1) {
+            i2 = piaVar.n;
+        } else {
+            if ((i3 != 4 || i != 0) && i > 0) {
+                int i5 = i - i4;
+                if (sparseIntArray.indexOfKey(i5) >= 0) {
+                    i2 = sparseIntArray.get(i5);
+                }
+            }
+            i2 = 0;
+        }
+        piaVar.t(i2, an.M((i3 == 6 ? 7 : 0) - 2));
+        piaVar.h0.j(i, true);
+        piaVar.l0.N1 = true;
+        piaVar.u(null, true, true);
+        hha hhaVar = piaVar.j0;
+        if (hhaVar != null && (eiaVar = hhaVar.n) != null) {
+            eiaVar.R1(null);
+        }
+        return true;
     }
 
-    @Override // kha
-    public final long e(long j) {
-        if (this.f != null) {
-            return r0.size();
+    @Override // t54
+    public final void i(q54 q54Var) {
+        ValueAnimator valueAnimator = this.k0.Z1;
+        if (valueAnimator == null || valueAnimator.isRunning()) {
+            q54Var.setScaleX(0.0f);
+            q54Var.setScaleY(0.0f);
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = mk0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override // kha
-    public final dk9 i(et9 et9Var, long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((nha) arrayList.get((int) j2)).a : j2 * this.e;
-        cx4 cx4Var = et9Var.a;
-        return new dk9(0L, -1L, this.k.t(cx4Var.k, j, j3, cx4Var.a));
     }
 }

@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vc0 extends hr6 {
+public final class vc0 extends fr6 {
     public final long a;
     public final long b;
     public final ra0 c;
@@ -13,7 +13,7 @@ public final class vc0 extends hr6 {
     public final ArrayList f;
 
     public vc0(long j, long j2, ra0 ra0Var, Integer num, String str, ArrayList arrayList) {
-        dg9 dg9Var = dg9.a;
+        df9 df9Var = df9.a;
         this.a = j;
         this.b = j2;
         this.c = ra0Var;
@@ -26,10 +26,10 @@ public final class vc0 extends hr6 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof hr6)) {
+        if (!(obj instanceof fr6)) {
             return false;
         }
-        vc0 vc0Var = (vc0) ((hr6) obj);
+        vc0 vc0Var = (vc0) ((fr6) obj);
         if (this.a != vc0Var.a || this.b != vc0Var.b || !this.c.equals(vc0Var.c)) {
             return false;
         }
@@ -54,7 +54,7 @@ public final class vc0 extends hr6 {
         if (!this.f.equals(vc0Var.f)) {
             return false;
         }
-        Object obj2 = dg9.a;
+        Object obj2 = df9.a;
         return obj2.equals(obj2);
     }
 
@@ -65,10 +65,10 @@ public final class vc0 extends hr6 {
         Integer num = this.d;
         int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
         String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ dg9.a.hashCode();
+        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ df9.a.hashCode();
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + dg9.a + "}";
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + df9.a + "}";
     }
 }

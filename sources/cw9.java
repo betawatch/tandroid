@@ -1,232 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class cw9 extends e11 {
-    public final int R1;
-    public final qhe S1;
-    public wde T1;
-    public final FrameLayout U1;
-    public final FrameLayout V1;
-    public final e1a W1;
-    public final FrameLayout X1;
-    public final q04 Y1;
-    public final z71 Z1;
-    public boolean a2;
-    public int b2;
-    public r7c c2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class cw9 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public cw9(int i, krd krdVar, qhe qheVar, Context context) {
-        super(context, (e) null, true, false, krdVar);
-        this.R1 = i;
-        this.S1 = qheVar;
-        int i2 = ord.U6;
-        q0(i2);
-        G(i2);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.U1 = frameLayout;
-        TextView textView = new TextView(context);
-        textView.setText(qo6.M0(2131754013, null));
-        final byte b = 1;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(an.o());
-        int i3 = ord.A6;
-        qsd.X(textView, i3, krdVar);
-        textView.setGravity(19);
-        frameLayout.addView(textView, tzg.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
-        this.B1 = an.M(-8.0f);
-        ImageView l = kl4.l(context, R.drawable.ic_close_white);
-        l.setScaleType(ImageView.ScaleType.CENTER);
-        qsd.s(l, i3, krdVar, PorterDuff.Mode.SRC_IN);
-        m6h.a(l);
-        final byte b2 = 0;
-        l.setOnClickListener(new View.OnClickListener(this) { // from class: bw9
-            public final /* synthetic */ cw9 b;
+    static {
+        yae.h(new cw9());
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                cw9 cw9Var = this.b;
-                switch (b3) {
-                    case 0:
-                        cw9Var.dismiss();
-                        break;
-                    default:
-                        q04 q04Var = cw9Var.Y1;
-                        if (!cw9Var.a2) {
-                            r7c r7cVar = cw9Var.c2;
-                            if (r7cVar == null) {
-                                String trim = q04Var.d.getText().toString().trim();
-                                if (!TextUtils.isEmpty(trim)) {
-                                    cw9Var.a2 = true;
-                                    cw9Var.Z1.setLoading(true);
-                                    w3d w3dVar = new w3d();
-                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
-                                    inputaicomposetonesingleuse.custom_prompt = trim;
-                                    w3dVar.tone = inputaicomposetonesingleuse;
-                                    cw9Var.b2 = ConnectionsManager.getInstance(cw9Var.R1).sendRequest(w3dVar, new lk5(cw9Var, (byte) 25));
-                                    an.x1(q04Var.d);
-                                    break;
-                                }
-                            } else {
-                                qhe qheVar2 = cw9Var.S1;
-                                if (qheVar2 != null) {
-                                    qheVar2.a(r7cVar);
-                                }
-                                cw9Var.dismiss();
-                                break;
-                            }
-                        }
-                        break;
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        hh7 hh7Var;
+        ed7 ed7Var;
+        dw9 dw9Var = (dw9) view;
+        jn0 jn0Var = (jn0) zaeVar.H;
+        py9 py9Var = (py9) zaeVar.I;
+        dw9Var.a = jn0Var;
+        dw9Var.W = py9Var;
+        dw9Var.Q = oo6.a0;
+        dw9Var.c(jn0Var);
+        dw9Var.J.b();
+        TLRPC.Document j = dw9Var.j();
+        if (dw9Var.b0 != j) {
+            dw9Var.b0 = j;
+            if (j == null) {
+                hh7Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(j.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i = dw9Var.n;
+                long e = aee.h(i).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = j;
+                tL_message.flags |= 768;
+                jn0 jn0Var2 = dw9Var.a;
+                if (jn0Var2 != null && (ed7Var = jn0Var2.g) != null && !TextUtils.isEmpty(ed7Var.e)) {
+                    tL_message.attachPath = dw9Var.a.g.e;
                 }
+                hh7Var = new hh7(i, tL_message, false, true);
             }
-        });
-        frameLayout.addView(l, tzg.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.V1 = frameLayout2;
-        e1a e1aVar = new e1a(i, krdVar, context);
-        this.W1 = e1aVar;
-        e1aVar.setPadding(an.M(14.0f), an.M(12.0f), an.M(14.0f), an.M(12.0f));
-        int M = an.M(12.0f);
-        int i4 = ord.X5;
-        ShapeDrawable Z = ord.Z(M, ord.u0(i4, krdVar));
-        msd M2 = qsd.M(i4);
-        e1aVar.setBackground(Z);
-        qsd.j(e1aVar, Z, M2, null, krdVar);
-        frameLayout2.addView(e1aVar, tzg.c(-2.0f, -1));
-        frameLayout2.setPadding(an.M(12.0f), an.M(12.0f), an.M(12.0f), 0);
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.X1 = frameLayout3;
-        q04 q04Var = new q04(context, qo6.M0(2131754011, null), true, false, kq7.w1(i).r4.j0.f(), krdVar);
-        this.Y1 = q04Var;
-        p04 p04Var = q04Var.d;
-        p04Var.setImeOptions(6);
-        p04Var.setMaxLines(5);
-        ShapeDrawable Z2 = ord.Z(an.M(20.0f), ord.u0(i4, krdVar));
-        msd M3 = qsd.M(i4);
-        q04Var.setBackground(Z2);
-        qsd.j(q04Var, Z2, M3, null, krdVar);
-        p04Var.addTextChangedListener(new is6(this, (byte) 11));
-        frameLayout3.addView(q04Var, tzg.c(-2.0f, -1));
-        frameLayout3.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
-        z71 g = ayb.g(24, krdVar, context, true);
-        this.Z1 = g;
-        g.i(qo6.M0(2131754012, null), false, true);
-        g.setOnClickListener(new View.OnClickListener(this) { // from class: bw9
-            public final /* synthetic */ cw9 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                cw9 cw9Var = this.b;
-                switch (b3) {
-                    case 0:
-                        cw9Var.dismiss();
-                        break;
-                    default:
-                        q04 q04Var2 = cw9Var.Y1;
-                        if (!cw9Var.a2) {
-                            r7c r7cVar = cw9Var.c2;
-                            if (r7cVar == null) {
-                                String trim = q04Var2.d.getText().toString().trim();
-                                if (!TextUtils.isEmpty(trim)) {
-                                    cw9Var.a2 = true;
-                                    cw9Var.Z1.setLoading(true);
-                                    w3d w3dVar = new w3d();
-                                    TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
-                                    inputaicomposetonesingleuse.custom_prompt = trim;
-                                    w3dVar.tone = inputaicomposetonesingleuse;
-                                    cw9Var.b2 = ConnectionsManager.getInstance(cw9Var.R1).sendRequest(w3dVar, new lk5(cw9Var, (byte) 25));
-                                    an.x1(q04Var2.d);
-                                    break;
-                                }
-                            } else {
-                                qhe qheVar2 = cw9Var.S1;
-                                if (qheVar2 != null) {
-                                    qheVar2.a(r7cVar);
-                                }
-                                cw9Var.dismiss();
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        });
-        this.b.addView(g, tzg.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
-        ((ViewGroup.MarginLayoutParams) g.getLayoutParams()).leftMargin += this.v0;
-        ((ViewGroup.MarginLayoutParams) g.getLayoutParams()).rightMargin += this.v0;
-        lh3 lh3Var = new lh3();
-        lh3Var.m = false;
-        lh3Var.C = false;
-        lh3Var.o(d93.h);
-        lh3Var.n(350L);
-        this.m1.setItemAnimator(lh3Var);
-        oo9 oo9Var = this.m1;
-        int i5 = this.v0;
-        oo9Var.setPadding(i5, 0, i5, an.M(72.0f));
-        this.m1.setClipToPadding(false);
-        this.T1.O(false);
-        U0();
-    }
-
-    @Override // e11
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(oo9Var, getContext(), this.R1, 0, true, new hz8(this, (byte) 13), this.K0);
-        this.T1 = wdeVar;
-        return wdeVar;
-    }
-
-    @Override // e11
-    public final CharSequence F0() {
-        return qo6.M0(2131754013, null);
-    }
-
-    public final void U0() {
-        r7c r7cVar = this.c2;
-        z71 z71Var = this.Z1;
-        if (r7cVar != null) {
-            z71Var.setEnabled(true);
-        } else {
-            z71Var.setEnabled(!TextUtils.isEmpty(this.Y1.d.getText().toString().trim()));
+            dw9Var.a0 = hh7Var;
         }
-    }
-
-    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        if (this.b2 != 0) {
-            ConnectionsManager.getInstance(this.R1).cancelRequest(this.b2, true);
-            this.b2 = 0;
+        dw9Var.h(j);
+        dw9Var.l();
+        if (dw9Var.R) {
+            dw9Var.m(false);
         }
-        an.x1(this.Y1.d);
-        super.dismiss();
+        dw9Var.requestLayout();
+        dw9Var.invalidate();
     }
 
-    @Override // d01, android.app.Dialog
-    public final void show() {
-        super.show();
-        an.i3(new d99(this, (byte) 27), 200L);
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        dw9 dw9Var = new dw9(i, bqdVar, context);
+        dw9Var.setBackground(new cx9(fqd.u0(fqd.X5, bqdVar)));
+        dw9Var.d0 = true;
+        return dw9Var;
+    }
+
+    @Override // yae
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,30 +1,42 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jfh {
-    public final gfh a;
-    public final Integer b;
-
-    public /* synthetic */ jfh(l8b l8bVar) {
-        this.a = (gfh) l8bVar.b;
-        this.b = (Integer) l8bVar.c;
+public final class jfh extends rb5 {
+    @Override // aj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        return queryLocalInterface instanceof aif ? (aif) queryLocalInterface : new aif(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof jfh)) {
-            return false;
-        }
-        jfh jfhVar = (jfh) obj;
-        return a3h.a(this.a, jfhVar.a) && a3h.a(this.b, jfhVar.b) && a3h.a(null, null) && a3h.a(null, null);
+    @Override // aj0
+    public final hg4[] f() {
+        return fpf.e;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override // aj0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // aj0
+    public final boolean x() {
+        return true;
     }
 }

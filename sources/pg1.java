@@ -1,66 +1,73 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
+import android.animation.ValueAnimator;
+import java.net.URL;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class pg1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+public final class pg1 {
+    public int a;
+    public long b;
+    public Object c;
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject == null || !jSONObject.has(str)) {
-            return null;
-        }
-        return jSONObject.optString(str);
+    public pg1(int i, URL url, long j) {
+        this.a = i;
+        this.c = url;
+        this.b = j;
     }
 
-    public static void b(String str) {
-        if (TextUtils.isEmpty(str)) {
-            po6.j("Namespace cannot be null or empty");
+    public final void a(jn0 jn0Var, uj9 uj9Var) {
+        int i;
+        int b = e4h.b(jn0Var);
+        long j = jn0Var != null ? jn0Var.a : Long.MIN_VALUE;
+        boolean z = j == this.b && this.a >= 0;
+        this.b = j;
+        ValueAnimator valueAnimator = (ValueAnimator) this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.c = null;
+        }
+        if (!z || (i = this.a) == b) {
+            this.a = b;
+            uj9Var.a(b);
             return;
         }
-        if (str.length() > 128) {
-            po6.j("Invalid namespace length");
-        } else if (!str.startsWith("urn:x-cast:")) {
-            po6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
-        } else {
-            if (str.length() != 11) {
-                return;
-            }
-            po6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
-        }
+        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
+        ofInt.addUpdateListener(new em(this, uj9Var, (byte) 28));
+        ofInt.setInterpolator(c93.f);
+        ofInt.setDuration(200L);
+        this.c = ofInt;
+        ofInt.start();
     }
 
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = qz6.f(iArr[i], i, 1, arrayList);
+    public final synchronized long b(int i) {
+        if (i != 429 && (i < 500 || i >= 600)) {
+            return 86400000L;
         }
-        return arrayList;
+        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
     }
 
-    public static boolean d(Object obj, Object obj2) {
-        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
+    public final synchronized boolean c() {
+        boolean z;
+        if (this.a != 0) {
+            ((ige) this.c).a.getClass();
+            z = System.currentTimeMillis() > this.b;
+        }
+        return z;
     }
 
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
+    public final synchronized void d() {
+        this.a = 0;
+    }
+
+    public final synchronized void e(int i) {
+        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
+            d();
+            return;
         }
-        return iArr;
+        this.a++;
+        long b = b(i);
+        ((ige) this.c).a.getClass();
+        this.b = System.currentTimeMillis() + b;
     }
 }

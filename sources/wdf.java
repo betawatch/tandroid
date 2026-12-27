@@ -1,37 +1,35 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Set;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wdf implements yi0 {
-    public final sb5 a;
-    public final gq b;
-    public yu5 c;
-    public Set d;
-    public boolean e;
-    public final /* synthetic */ bc5 f;
+public final class wdf extends c4 {
+    public static final Parcelable.Creator<wdf> CREATOR = new mbf((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public wdf(bc5 bc5Var, sb5 sb5Var, gq gqVar) {
-        Objects.requireNonNull(bc5Var);
-        this.f = bc5Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = sb5Var;
-        this.b = gqVar;
+    public wdf(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
-    @Override // yi0
-    public final void a(nx2 nx2Var) {
-        this.f.y.post(new z15((Object) this, (Object) nx2Var, false, (byte) 15));
-    }
-
-    public final void b(nx2 nx2Var) {
-        udf udfVar = (udf) this.f.s.get(this.b);
-        if (udfVar != null) {
-            udfVar.k(nx2Var);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.k(parcel, 2, this.b, i);
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        s4h.k(parcel, 4, this.d, i);
+        s4h.s(parcel, r);
     }
 }

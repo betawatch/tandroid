@@ -1,75 +1,35 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fi2 implements rsd {
+public final class fi2 implements ValueAnimator.AnimatorUpdateListener {
     public boolean a = false;
-    public final /* synthetic */ ti2 b;
+    public final /* synthetic */ gtd b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ si2 e;
 
-    public fi2(ti2 ti2Var) {
-        this.b = ti2Var;
+    public fi2(si2 si2Var, gtd gtdVar, float f, boolean z) {
+        this.e = si2Var;
+        this.b = gtdVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // rsd
-    public final void a(float f) {
-        ArrayList arrayList;
-        ti2 ti2Var = this.b;
-        ri2 ri2Var = ti2Var.p1;
-        if (f == 0.0f && !this.a) {
-            if (ri2Var != null && (arrayList = ri2Var.d) != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((si2) obj).c = ti2Var.F1 ? 1 : 0;
-                }
-            }
-            if (!ti2Var.H1) {
-                for (int i2 = 0; i2 < ri2Var.b(); i2++) {
-                    ((si2) ri2Var.d.get(i2)).getClass();
-                }
-            }
-            this.a = true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        si2 si2Var = this.e;
+        si2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
-        qj9 qj9Var = ti2Var.x1;
-        int i3 = ord.xi;
-        int u0 = ord.u0(i3, ti2Var.K0);
-        ti2Var.c2 = u0;
-        qj9Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-        ti2Var.u0(ord.u0(ord.U6, ti2Var.K0));
-        if (ti2Var.H1) {
-            for (int i4 = 0; i4 < ri2Var.b(); i4++) {
-                ((si2) ri2Var.d.get(i4)).getClass();
-            }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || si2Var.K1 <= 0.5f) {
+            return;
         }
-        if (f == 1.0f && this.a) {
-            ti2Var.H1 = false;
-            this.a = false;
-        }
-        ti2Var.P0();
-        pga pgaVar = ti2Var.R1;
-        if (pgaVar != null) {
-            int M = an.M(0.0f);
-            int u02 = ord.u0(ord.X5, ti2Var.K0);
-            int p = gr2.p(ord.u0(i3, ti2Var.K0), 76);
-            pgaVar.setBackground(ord.h0(M, M, M, M, u02, p, p));
-        }
-        ip ipVar = ti2Var.S1;
-        if (ipVar != null) {
-            ipVar.setTextColor(ord.u0(i3, ti2Var.K0));
-        }
-        int u03 = ord.u0(ord.b5, ti2Var.K0);
-        ti2Var.d2 = u03;
-        ti2Var.p0(u03);
-    }
-
-    @Override // rsd
-    public final void b() {
-        this.b.D0();
+        this.a = true;
     }
 }

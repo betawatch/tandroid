@@ -1,39 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bn3 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class bn3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zp3 b;
+    public final /* synthetic */ yp3 b;
 
-    public /* synthetic */ bn3(zp3 zp3Var, byte b) {
+    public /* synthetic */ bn3(yp3 yp3Var, byte b) {
         this.a = b;
-        this.b = zp3Var;
+        this.b = yp3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        zp3 zp3Var = this.b;
+        yp3 yp3Var = this.b;
         switch (b) {
             case 0:
-                zp3Var.f4();
+                yp3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                if (zp3Var.b4 != null) {
-                    zp3Var.getMessagesController().C4(0L, zp3Var.b4);
-                    zp3Var.b4 = null;
-                    zp3Var.o5();
-                    break;
-                }
-                break;
-            case 2:
-                zp3Var.H3(true);
+                yp3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                zp3Var.H3(true);
+                yp3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

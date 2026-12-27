@@ -1,37 +1,38 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dz5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ez5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ gz5 b;
 
-    public /* synthetic */ dz5(ez5 ez5Var, long j, long j2, byte b) {
+    public /* synthetic */ dz5(gz5 gz5Var, byte b) {
         this.a = b;
-        this.b = ez5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = gz5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        gz5 gz5Var = this.b;
+        switch (b) {
             case 0:
-                ez5 ez5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = ez5Var.i.u;
-                String str = ez5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                an.h3(new dz5(ez5Var, j, j2, (byte) 1));
+                lz5 lz5Var = gz5Var.h;
+                ThreadLocal threadLocal = lz5.I;
+                lz5Var.R(true);
+                break;
+            case 1:
+                gz5Var.h.u.remove(gz5Var.a.e);
+                an.h3(new dz5(gz5Var, (byte) 3));
+                break;
+            case 2:
+                lz5 lz5Var2 = gz5Var.h;
+                ThreadLocal threadLocal2 = lz5.I;
+                lz5Var2.R(true);
                 break;
             default:
-                ez5 ez5Var2 = this.b;
-                e38.f(ez5Var2.h).k(e38.Z1, ez5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                zy5 zy5Var = gz5Var.a;
+                q28.f(zy5Var.o).k(q28.b2, zy5Var.e, 1);
                 break;
         }
     }

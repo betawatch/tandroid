@@ -1,64 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tha implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pja b;
+public final class tha extends FrameLayout {
+    public FrameLayout a;
+    public mk b;
+    public n09 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public /* synthetic */ tha(pja pjaVar, byte b) {
-        this.a = b;
-        this.b = pjaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pja pjaVar = this.b;
-        switch (b) {
-            case 0:
-                pjaVar.getClass();
-                HashSet hashSet = tu5.a;
-                i13 i13Var = nz5.z().p;
-                if (((CountDownLatch) i13Var.c) == null) {
-                    i13Var.c = new CountDownLatch(1);
-                }
-                tu5.b = true;
-                tu5.e = false;
-                tu5.g = false;
-                an.i3(new tha(pjaVar, (byte) 2), 0L);
-                break;
-            case 1:
-                ArrayList arrayList = pjaVar.F1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = pjaVar.G1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = pjaVar.I1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                pjaVar.u0.E(true);
-                break;
-            case 2:
-                pjaVar.Z1.start();
-                break;
-            case 3:
-                pjaVar.A(true, true, true);
-                break;
-            default:
-                e38 e = e38.e();
-                tha thaVar = pjaVar.W1;
-                e.e.remove(thaVar);
-                e38.e().d(thaVar);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(an.M(5.0f), an.M(8.0f), an.M(5.0f), an.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + an.M(44.0f), TLObject.FLAG_30));
     }
 }

@@ -1,29 +1,97 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import java.util.function.Consumer;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nn7 implements Consumer {
-    public final /* synthetic */ kq7 a;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class nn7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ nn7(kq7 kq7Var, long j) {
-        this.a = kq7Var;
-        this.b = j;
+    public /* synthetic */ nn7(wp7 wp7Var, TLRPC.TL_error tL_error, e eVar, ywc ywcVar, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = wp7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = ywcVar;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        kq7 kq7Var = this.a;
-        kq7Var.getClass();
-        an.h3(new xk7(kq7Var, (ArrayList) obj, this.b, (byte) 3));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                dl.c0(((wp7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (ywc) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                break;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
+                }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                break;
+            case 2:
+                ((o48) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                break;
+            default:
+                ((TwoStepVerificationActivity) obj4).t0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                break;
+        }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    public /* synthetic */ nn7(m28 m28Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = m28Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
+    }
+
+    public /* synthetic */ nn7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

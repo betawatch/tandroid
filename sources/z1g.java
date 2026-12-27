@@ -1,27 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class z1g extends c4 {
-    public static final Parcelable.Creator<z1g> CREATOR = new n1g((byte) 1);
-    public final int a;
-    public final int b;
+public abstract class z1g {
+    protected int zza;
 
-    public z1g(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public final byte[] a() {
+        try {
+            jcg jcgVar = (jcg) this;
+            int e = jcgVar.e();
+            byte[] bArr = new byte[e];
+            k6g k6gVar = new k6g(e, bArr);
+            glg a = okg.c.a(jcgVar.getClass());
+            h8a h8aVar = k6gVar.a;
+            if (h8aVar == null) {
+                h8aVar = new h8a(k6gVar);
+            }
+            a.b(jcgVar, h8aVar);
+            if (e - k6gVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            mvd.h(cz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        g6h.s(parcel, r);
-    }
+    public abstract int b(glg glgVar);
 }

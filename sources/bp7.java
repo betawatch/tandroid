@@ -1,41 +1,20 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bp7 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq7 b;
+public final class bp7 {
+    public final TL_communities.CommunityPeer a;
+    public final TLRPC.Chat b;
+    public final TLRPC.User c;
+    public final TLRPC.Dialog d;
 
-    public /* synthetic */ bp7(kq7 kq7Var, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-    }
-
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
-                if (kq7Var.f5 != messages_availableeffects) {
-                    kq7Var.f5 = messages_availableeffects;
-                    if (messages_availableeffects != null) {
-                        pn.g(kq7Var.currentAccount).f(kq7Var.f5.documents);
-                    }
-                    kq7Var.getNotificationCenter().k(e38.A3, new Object[0]);
-                }
-                kq7Var.e5 = false;
-                break;
-            case 1:
-                an.h3(new xd7(kq7Var, (TLRPC.TL_help_appConfig) obj, (byte) 16));
-                break;
-            default:
-                an.h3(new wl7(kq7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
-                break;
-        }
+    public bp7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
+        this.a = communityPeer;
+        this.b = chat;
+        this.c = user;
+        this.d = dialog;
     }
 }

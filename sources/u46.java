@@ -1,88 +1,77 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u46 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y23 b;
-    public final /* synthetic */ String c;
+public final class u46 extends FrameLayout {
+    public final eo0 a;
+    private final Path b;
+    public final RectF c;
+    public float d;
+    public final /* synthetic */ w46 e;
 
-    public /* synthetic */ u46(y23 y23Var, String str, byte b) {
-        this.a = b;
-        this.b = y23Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u46(w46 w46Var, Context context) {
+        super(context);
+        this.e = w46Var;
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = -1.0f;
+        eo0 c = w46Var.getBaseSimpleGlass().c.c(this, null, false);
+        c.q(d0g.m(w46Var.getResourceProvider()));
+        c.r(an.M(6.0f));
+        this.a = c;
+        setWillNotDraw(false);
+        addView(w46Var.e, hyg.c(-1.0f, -1));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                Utilities.g.b(new u46(this.b, this.c, b));
-                break;
-            default:
-                y23 y23Var = this.b;
-                String str = this.c;
-                v46 v46Var = (v46) y23Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    ?? r5 = 0;
-                    String S0 = qo6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < v46Var.n.w.size()) {
-                        yz2 yz2Var = (yz2) v46Var.n.w.get(i2);
-                        String lowerCase2 = b03.m(r5, yz2Var.i, yz2Var.j).toLowerCase();
-                        String S02 = qo6.D0().S0(lowerCase2, true, r5);
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        int i3 = r5;
-                        int i4 = i3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str2 = strArr[i3];
-                                if (lowerCase2.startsWith(str2) || de9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || de9.s(" ", str2, S02)))) {
-                                    i4 = 1;
-                                }
-                                if (i4 != 0) {
-                                    arrayList2.add(an.s0(yz2Var.i, yz2Var.j, str2));
-                                    arrayList.add(yz2Var);
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r5 = 0;
-                    }
-                    an.h3(new jn4(v46Var, arrayList, arrayList2, (byte) 29));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    v46Var.getClass();
-                    an.h3(new jn4(v46Var, arrayList3, arrayList4, (byte) 29));
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.e.a.f;
+        if (f < 1.0f) {
+            return;
         }
+        float min = Math.min(1.0f, f / an.M(44.0f));
+        float M = (1.0f - min) * an.M(24.0f);
+        RectF rectF = this.c;
+        rectF.set(M, 0.0f, getWidth() - M, f);
+        float min2 = Math.min(f / 2.0f, an.M(22.0f));
+        float abs = Math.abs(min2 - this.d);
+        eo0 eo0Var = this.a;
+        if (abs > 0.5f) {
+            this.d = min2;
+            eo0Var.s(min2);
+        }
+        int M2 = an.M(6.0f);
+        eo0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
+        eo0Var.setAlpha((int) (min * 255.0f));
+        eo0Var.draw(canvas);
+        canvas.save();
+        this.b.rewind();
+        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() <= this.e.a.f) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, TLObject.FLAG_30));
     }
 }

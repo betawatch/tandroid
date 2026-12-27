@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import androidx.appcompat.widget.Toolbar;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum tzd extends u0e {
-    public tzd() {
-        super("Comment", 46);
+public final /* synthetic */ class tzd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Toolbar b;
+
+    public /* synthetic */ tzd(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        uxd uxdVar = eydVar.n;
-        char i = in1Var.i();
-        if (i == 0) {
-            eydVar.m(this);
-            in1Var.a();
-            uxdVar.e.append((char) 65533);
-        } else if (i == '-') {
-            eydVar.a(u0e.o0);
-        } else {
-            if (i != 65535) {
-                uxdVar.e.append(in1Var.g('-', 0));
-                return;
-            }
-            eydVar.l(this);
-            eydVar.i();
-            eydVar.c = u0e.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                vzd vzdVar = toolbar.i0;
+                xe7 xe7Var = vzdVar == null ? null : vzdVar.b;
+                if (xe7Var != null) {
+                    xe7Var.collapseActionView();
+                    break;
+                }
+                break;
+            default:
+                toolbar.m();
+                break;
         }
     }
 }

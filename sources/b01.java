@@ -20,9 +20,9 @@ import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class b01 extends FrameLayout implements hrd {
+public abstract class b01 extends FrameLayout implements ypd {
     public float H;
     public boolean I;
     public final Paint J;
@@ -34,7 +34,7 @@ public abstract class b01 extends FrameLayout implements hrd {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final ai9 n;
+    public final bh9 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -55,7 +55,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         this.y = 0.0f;
         this.H = 0.0f;
         this.J = new Paint(1);
-        this.n = new ai9((byte) 3);
+        this.n = new bh9((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -68,7 +68,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         this.K.l0();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
         this.K.x(hashSet);
     }
@@ -86,9 +86,9 @@ public abstract class b01 extends FrameLayout implements hrd {
         ofFloat.addUpdateListener(new zz0(this, (byte) 4));
         this.h.playTogether(ObjectAnimator.ofFloat(d01Var.b, "translationY", 0.0f), ofFloat);
         this.h.setDuration((int) ((Math.max(0.0f, r1) / an.d1(false, 0.8f)) * 250.0f));
-        this.h.setInterpolator(d93.f);
+        this.h.setInterpolator(c93.f);
         this.h.addListener(new a01(this, b));
-        e38.e().k(e38.l1, 512);
+        q28.e().k(q28.l1, 512);
         this.h.start();
     }
 
@@ -99,7 +99,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         if (i >= 26) {
             int i2 = d01Var.H0;
             if (i2 >= 0) {
-                paint.setColor(ord.u0(i2, d01Var.K0));
+                paint.setColor(fqd.u0(i2, d01Var.K0));
             } else {
                 paint.setColor(d01Var.I0);
             }
@@ -193,13 +193,13 @@ public abstract class b01 extends FrameLayout implements hrd {
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, getMeasuredWidth());
                             ofFloat.addUpdateListener(new zz0(this, b3));
                             ofFloat.addListener(new a01(this, b3));
-                            d93 d93Var = d93.h;
-                            ofFloat.setInterpolator(d93Var);
+                            c93 c93Var = c93.h;
+                            ofFloat.setInterpolator(c93Var);
                             ofFloat.setDuration(320L);
                             ofFloat.start();
                             ValueAnimator ofFloat2 = ValueAnimator.ofFloat(1.0f, 0.0f);
                             ofFloat2.addUpdateListener(new zz0(this, b2));
-                            ofFloat2.setInterpolator(d93Var);
+                            ofFloat2.setInterpolator(c93Var);
                             ofFloat2.setDuration(320L);
                             ofFloat2.start();
                         } else {
@@ -208,7 +208,7 @@ public abstract class b01 extends FrameLayout implements hrd {
                             ValueAnimator ofFloat3 = ValueAnimator.ofFloat(max, 0.0f);
                             ofFloat3.addUpdateListener(new zz0(this, b));
                             ofFloat3.addListener(new a01(this, b));
-                            ofFloat3.setInterpolator(d93.f);
+                            ofFloat3.setInterpolator(c93.f);
                             ofFloat3.setDuration(220L);
                             ofFloat3.start();
                         }
@@ -306,7 +306,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         if (i4 >= 26) {
             int i5 = d01Var.H0;
             if (i5 >= 0) {
-                paint3.setColor(ord.u0(i5, d01Var.K0));
+                paint3.setColor(fqd.u0(i5, d01Var.K0));
             } else {
                 paint3.setColor(d01Var.I0);
             }
@@ -332,7 +332,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         if (d01Var.n) {
             if ((getMeasuredHeight() - d01Var.b.getY()) - d01Var.b.getMeasuredHeight() > an.M(48.0f)) {
                 int i6 = d01Var.d0;
-                paint3.setColor(i6 >= 0 ? ord.u0(i6, d01Var.K0) : 0);
+                paint3.setColor(i6 >= 0 ? fqd.u0(i6, d01Var.K0) : 0);
                 canvas.drawRect(d01Var.b.getLeft() + d01Var.v0, d01Var.b.getY() + d01Var.b.getMeasuredHeight(), d01Var.b.getRight() - d01Var.v0, getMeasuredHeight(), paint3);
                 return;
             }
@@ -354,7 +354,7 @@ public abstract class b01 extends FrameLayout implements hrd {
                 }
                 if (d01Var.b.getY() + d01Var.b.getMeasuredHeight() >= getMeasuredHeight()) {
                     int i7 = d01Var.d0;
-                    paint.setColor(i7 >= 0 ? ord.u0(i7, d01Var.K0) : 0);
+                    paint.setColor(i7 >= 0 ? fqd.u0(i7, d01Var.K0) : 0);
                     canvas.drawRect(d01Var.b.getLeft() + d01Var.v0, d01Var.b.getY() + d01Var.b.getMeasuredHeight(), d01Var.b.getRight() - d01Var.v0, getMeasuredHeight(), paint);
                     return;
                 }
@@ -410,7 +410,7 @@ public abstract class b01 extends FrameLayout implements hrd {
         super.onDraw(canvas2);
         if (d01Var.h && d01Var.f != null && d01Var.e != 0) {
             int i = d01Var.d0;
-            paint.setColor(i >= 0 ? ord.u0(i, d01Var.K0) : 0);
+            paint.setColor(i >= 0 ? fqd.u0(i, d01Var.K0) : 0);
             canvas2.drawRect(d01Var.b.getLeft() + d01Var.v0, (getMeasuredHeight() - d01Var.e) - (d01Var.h ? d01Var.I() : 0), d01Var.b.getRight() - d01Var.v0, getMeasuredHeight() - (d01Var.h ? d01Var.I() : 0), paint);
         }
         d01Var.X();
@@ -543,7 +543,7 @@ public abstract class b01 extends FrameLayout implements hrd {
                     if (i17 == -1) {
                         i17 = 51;
                     }
-                    int i18 = i17 & e38.w1;
+                    int i18 = i17 & q28.w1;
                     int i19 = i17 & 7;
                     if (i19 == i14) {
                         i7 = (((i6 - i5) - measuredWidth2) / 2) + layoutParams.leftMargin;
@@ -712,7 +712,7 @@ public abstract class b01 extends FrameLayout implements hrd {
                 for (int i12 = 0; i12 < childCount; i12++) {
                     View childAt = getChildAt(i12);
                     if (childAt.getVisibility() != 8 && childAt != d01Var.b) {
-                        if (childAt instanceof u66) {
+                        if (childAt instanceof s66) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30), 0);
                         } else if (!d01Var.f0(childAt)) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(i10, TLObject.FLAG_30), 0);
@@ -834,14 +834,14 @@ public abstract class b01 extends FrameLayout implements hrd {
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         d01 d01Var = this.K;
         try {
             int i = d01.j1;
             d01Var.y0();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
         d01Var.m0();
     }

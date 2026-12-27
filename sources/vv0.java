@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vv0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class vv0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         bw0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    kq7.w1(bw0Var2.a).q4(bw0Var2.j, false);
+                                    wp7.w1(bw0Var2.a).q4(bw0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -47,12 +47,12 @@ public final /* synthetic */ class vv0 implements RequestDelegate {
                                 int i2 = bw0Var2.a;
                                 bw0Var2.l = new ArrayList();
                                 bw0Var2.k = false;
-                                if (tLObject2 instanceof glc) {
-                                    glc glcVar = (glc) tLObject2;
-                                    kq7.w1(i2).j4(glcVar.chats, false);
-                                    bw0Var2.l.addAll(glcVar.chats);
+                                if (tLObject2 instanceof yjc) {
+                                    yjc yjcVar = (yjc) tLObject2;
+                                    wp7.w1(i2).j4(yjcVar.chats, false);
+                                    bw0Var2.l.addAll(yjcVar.chats);
                                 }
-                                e38.f(i2).k(e38.T3, new Object[0]);
+                                q28.f(i2).k(q28.T3, new Object[0]);
                                 break;
                         }
                     }
@@ -75,7 +75,7 @@ public final /* synthetic */ class vv0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         bw0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    kq7.w1(bw0Var2.a).q4(bw0Var2.j, false);
+                                    wp7.w1(bw0Var2.a).q4(bw0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -83,12 +83,12 @@ public final /* synthetic */ class vv0 implements RequestDelegate {
                                 int i2 = bw0Var2.a;
                                 bw0Var2.l = new ArrayList();
                                 bw0Var2.k = false;
-                                if (tLObject2 instanceof glc) {
-                                    glc glcVar = (glc) tLObject2;
-                                    kq7.w1(i2).j4(glcVar.chats, false);
-                                    bw0Var2.l.addAll(glcVar.chats);
+                                if (tLObject2 instanceof yjc) {
+                                    yjc yjcVar = (yjc) tLObject2;
+                                    wp7.w1(i2).j4(yjcVar.chats, false);
+                                    bw0Var2.l.addAll(yjcVar.chats);
                                 }
-                                e38.f(i2).k(e38.T3, new Object[0]);
+                                q28.f(i2).k(q28.T3, new Object[0]);
                                 break;
                         }
                     }

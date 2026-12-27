@@ -1,221 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Pattern;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ife extends FrameLayout implements hrd {
-    public final krd a;
-    public final vg0 b;
-    public final xh0 c;
-    public final i5b d;
-    public final ImageView e;
-    public final je0 f;
-    public String h;
-    public int n;
-    public final int r;
-    public int s;
-    public int w;
-    public final boolean x;
+public abstract class ife {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
+    public static WeakReference c;
 
-    public ife(Context context, krd krdVar) {
-        super(context);
-        this.r = mfe.w0;
-        this.x = true;
-        this.a = krdVar;
-        this.s = ord.u0(ord.s6, krdVar);
-        this.w = ord.u0(ord.h6, krdVar);
-        this.f = new je0((krd) null);
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        vg0Var.setRoundRadius(an.M(24.0f));
-        boolean z = qo6.a0;
-        addView(vg0Var, tzg.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
-        xh0 xh0Var = new xh0(context, (byte) 5);
-        this.c = xh0Var;
-        e38.i(xh0Var);
-        qsd.W(xh0Var, ord.A6, krdVar);
-        xh0Var.setTextSize(17);
-        xh0Var.setGravity((qo6.a0 ? 5 : 3) | 48);
-        boolean z2 = qo6.a0;
-        addView(xh0Var, tzg.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
-        i5b i5bVar = new i5b(context);
-        this.d = i5bVar;
-        i5bVar.setTextSize(14);
-        i5bVar.setGravity((qo6.a0 ? 5 : 3) | 48);
-        boolean z3 = qo6.a0;
-        addView(i5bVar, tzg.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        qsd.s(imageView, ord.g6, krdVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        boolean z4 = qo6.a0;
-        addView(imageView, tzg.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
+    public static void a(int i, String str) {
+        String d = d(i, str);
+        g().edit().remove(d.concat("_date")).remove(d.concat("_bot")).remove(d.concat("_accepted")).apply();
+        Runnable runnable = (Runnable) a.remove(d);
+        if (runnable != null) {
+            an.r(runnable);
+        }
     }
 
-    public final void a(String str, TLObject tLObject) {
-        TLRPC.Chat chat;
-        TLRPC.User user;
-        TLRPC.UserStatus userStatus;
-        vg0 vg0Var = this.b;
-        i5b i5bVar = this.d;
-        xh0 xh0Var = this.c;
-        if (tLObject == null && str == null) {
-            this.h = null;
-            xh0Var.k("");
-            i5bVar.l("", false);
-            vg0Var.setImageDrawable(null);
+    public static void b(int i, String str, long j) {
+        String d = d(i, str);
+        HashMap hashMap = b;
+        Long l = (Long) hashMap.get(d);
+        if (l == null || SystemClock.elapsedRealtime() >= l.longValue()) {
+            wp7 w1 = wp7.w1(i);
+            TLRPC.User b2 = w1.b2(Long.valueOf(j));
+            byte b3 = 1;
+            if (b2 == null) {
+                b2 = ms7.b0(i).k0(j);
+                w1.p4(b2, true, false);
+            }
+            TLRPC.User user = b2;
+            if (user == null) {
+                a(i, str);
+                return;
+            }
+            String r = nee.r(user);
+            hashMap.put(d, Long.MAX_VALUE);
+            hi hiVar = new hi(d, i, str, r, j);
+            Pattern pattern = gfe.a;
+            f1d f1dVar = new f1d();
+            f1dVar.username = str;
+            f1dVar.peer = wp7.o1(user);
+            ConnectionsManager.getInstance(i).sendRequest(f1dVar, new dd5(hiVar, b3), 1024);
+        }
+    }
+
+    public static boolean c(int i, String str) {
+        String d = d(i, str);
+        int i2 = g().getInt(d.concat("_date"), 0);
+        return i2 != 0 && ConnectionsManager.getInstance(i).getCurrentTime() - i2 < (g().getBoolean(d.concat("_accepted"), false) ? 86400 : 900);
+    }
+
+    public static String d(int i, String str) {
+        return aee.h(i).e() + "_" + str.toLowerCase(Locale.ROOT);
+    }
+
+    public static long e(int i, String str) {
+        if (c(i, str)) {
+            return g().getLong(d(i, str).concat("_bot"), 0L);
+        }
+        return 0L;
+    }
+
+    public static void f(int i, long j, String str, int i2) {
+        String d = d(i, str);
+        HashMap hashMap = a;
+        Runnable runnable = (Runnable) hashMap.remove(d);
+        if (runnable != null) {
+            an.r(runnable);
+        }
+        if (i2 >= 48) {
             return;
         }
-        this.h = str;
-        if (tLObject instanceof TLRPC.User) {
-            user = (TLRPC.User) tLObject;
-            chat = null;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            chat = (TLRPC.Chat) tLObject;
-            user = null;
-        } else {
-            chat = null;
-            user = null;
+        z11 z11Var = new z11((Object) d, i, (Object) str, (Object) r4, i2, (byte) 11);
+        Runnable[] runnableArr = {z11Var};
+        hashMap.put(d, z11Var);
+        an.i3(runnableArr[0], j);
+    }
+
+    public static SharedPreferences g() {
+        return a.b.getSharedPreferences("username_bot_payments", 0);
+    }
+
+    public static void h(int i, String str, long j) {
+        String d = d(i, str);
+        g().edit().putLong(d.concat("_bot"), j).apply();
+        if (j != 0) {
+            f(i, 5000L, str, 0);
+            return;
         }
-        je0 je0Var = this.f;
-        if (user != null) {
-            je0Var.q(user);
-        } else if (chat != null) {
-            je0Var.p(chat);
-        } else {
-            je0Var.j(this.n, "#", null, null);
+        Runnable runnable = (Runnable) a.remove(d);
+        if (runnable != null) {
+            an.r(runnable);
         }
-        xh0Var.k(user != null ? zfe.r(user) : chat.title);
-        if (this.h != null) {
-            i5bVar.setTextColor(this.s);
-            i5bVar.l(this.h, false);
-            if (vg0Var != null) {
-                vg0Var.g(user, je0Var);
-            }
-        } else if (user != null) {
-            if (user.bot) {
-                i5bVar.setTextColor(this.s);
-                if (user.bot_chat_history) {
-                    i5bVar.l(qo6.M0(2131752889, null), false);
-                } else {
-                    i5bVar.l(qo6.M0(2131752890, null), false);
-                }
-            } else {
-                long j = user.id;
-                int i = this.r;
-                if (j == mfe.h(i).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || kq7.w1(i).f0.containsKey(Long.valueOf(user.id)))) {
-                    i5bVar.setTextColor(this.w);
-                    i5bVar.l(qo6.M0(2131747391, null), false);
-                } else {
-                    i5bVar.setTextColor(this.s);
-                    i5bVar.l(qo6.d0(i, user, null, null), false);
-                }
-            }
-            vg0Var.g(user, je0Var);
-        } else if (chat != null) {
-            i5bVar.setTextColor(this.s);
-            if (!yg2.T(chat) || chat.megagroup) {
-                int i2 = chat.participants_count;
-                if (i2 != 0) {
-                    i5bVar.l(qo6.G(i2, "Members", new Object[0]), false);
-                } else if (chat.has_geo) {
-                    i5bVar.l(qo6.M0(2131748281, null), false);
-                } else if (yg2.t0(chat)) {
-                    i5bVar.l(qo6.M0(2131748277, null), false);
-                } else {
-                    i5bVar.l(qo6.M0(2131748280, null), false);
-                }
-            } else {
-                int i3 = chat.participants_count;
-                if (i3 != 0) {
-                    i5bVar.l(qo6.G(i3, "Subscribers", new Object[0]), false);
-                } else if (yg2.t0(chat)) {
-                    i5bVar.l(qo6.M0(2131752247, null), false);
-                } else {
-                    i5bVar.l(qo6.M0(2131752258, null), false);
-                }
-            }
-            vg0Var.g(chat, je0Var);
-        } else {
-            vg0Var.setImageDrawable(je0Var);
-        }
-        vg0Var.setRoundRadius(an.M((chat == null || !chat.forum) ? 24.0f : 14.0f));
-        ImageView imageView = this.e;
-        if (imageView.getVisibility() != 0) {
-            imageView.getVisibility();
-        } else {
-            imageView.setVisibility(8);
-            imageView.setImageResource(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(70.0f), TLObject.FLAG_30));
-    }
-
-    public void setCurrentId(int i) {
-        this.n = i;
-    }
-
-    public void setNameTypeface(Typeface typeface) {
-        this.c.setTypeface(typeface);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        int i;
-        int i2;
-        try {
-            int i3 = this.s;
-            int i4 = this.w;
-            krd krdVar = this.a;
-            if (this.x) {
-                this.s = ord.u0(ord.s6, krdVar);
-                this.w = ord.u0(ord.h6, krdVar);
-            }
-            i5b i5bVar = this.d;
-            if (i5bVar != null) {
-                int textColor = i5bVar.getTextColor();
-                if (textColor == i4 && i4 != (i2 = this.w)) {
-                    i5bVar.setTextColor(i2);
-                } else {
-                    if (textColor != i3 || i3 == (i = this.s)) {
-                        return;
-                    }
-                    i5bVar.setTextColor(i);
-                }
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void setCheckDisabled(boolean z) {
     }
 }

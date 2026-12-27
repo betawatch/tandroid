@@ -1,46 +1,70 @@
 // default package
 
-import android.app.Activity;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ln3 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+public final /* synthetic */ class ln3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ln3(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+    public /* synthetic */ ln3(yp3 yp3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
+        this.f = yp3Var;
+        this.e = i;
+        this.b = j;
+        this.h = chat;
+        this.c = z;
+        this.d = z2;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (!o3h.a()) {
-                        o3h.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
-                break;
+                ((yp3) this.f).R4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
+                return;
             default:
-                if (bool.booleanValue()) {
-                    if (!o3h.a()) {
-                        o3h.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
+                d3b d3bVar = (d3b) this.f;
+                long j = this.b;
+                boolean z = this.c;
+                boolean z2 = this.d;
+                String str = (String) this.h;
+                int i = this.e;
+                synchronized (d3bVar) {
+                    if (j > d3bVar.e) {
+                        d3bVar.e = j;
+                        d3bVar.z().edit().putLong("simb_seq", d3bVar.e).commit();
                     }
                 }
-                break;
+                d3bVar.R.i = d3bVar.j("login");
+                if (z) {
+                    if (z2 || d3bVar.q(d3bVar.a())) {
+                        if (!TextUtils.equals(str, d3bVar.a())) {
+                            i = -1;
+                        }
+                        d3bVar.Q = i;
+                        d3bVar.M = z2;
+                        d3bVar.u(null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ ln3(d3b d3bVar, long j, boolean z, boolean z2, String str, int i) {
+        this.f = d3bVar;
+        this.b = j;
+        this.c = z;
+        this.d = z2;
+        this.h = str;
+        this.e = i;
     }
 }

@@ -1,57 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fua extends kce {
-    static {
-        kce.h(new fua());
+public final class fua {
+    public int a;
+    public HashMap b;
+
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    public static lce i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        lce M = lce.M(fua.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
+    public static bh9 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && z31.a) {
+            lk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+        }
+        int i2 = iArr[0];
+        bh9 bh9Var = new bh9((byte) 5);
+        bh9Var.b = glCreateShader;
+        bh9Var.c = i2;
+        return bh9Var;
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        long j = lceVar.C;
-        int i = (int) j;
-        int i2 = (int) (j >>> 32);
-        gua guaVar = (gua) view;
-        int i3 = lceVar.k;
-        CharSequence charSequence = lceVar.m;
-        CharSequence charSequence2 = lceVar.n;
-        CharSequence charSequence3 = lceVar.o;
-        TextView textView = guaVar.e;
-        TextView textView2 = guaVar.f;
-        guaVar.n = (i == 0 && i2 == 0) ? false : true;
-        guaVar.c.setVisibility(i3 != 0 ? 0 : 8);
-        textView.setTranslationX(i3 == 0 ? an.M(2.0f) : 0.0f);
-        textView2.setTranslationX(i3 == 0 ? an.M(2.0f) : 0.0f);
-        guaVar.b.b(i, i2);
-        guaVar.d.setImageResource(i3);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        guaVar.r = !isEmpty;
-        textView2.setVisibility(isEmpty ? 8 : 0);
-        textView2.setText(charSequence2);
-        guaVar.setValue(charSequence3);
-        guaVar.updateColors();
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
+        }
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new gua(context, krdVar);
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

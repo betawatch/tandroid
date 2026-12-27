@@ -1,24 +1,30 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fb6 extends y34 {
-    public final /* synthetic */ rb6 C1;
+public final class fb6 extends gmb {
+    public final /* synthetic */ pb6 D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb6(rb6 rb6Var, Context context, ra6 ra6Var) {
-        super(ra6Var, context, false, false);
-        this.C1 = rb6Var;
+    public fb6(pb6 pb6Var, Context context, PointF pointF, float f, float f2, w4b w4bVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, w4bVar, document, obj);
+        this.D0 = pb6Var;
     }
 
-    @Override // y34
-    public final boolean A0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // gmb
+    public final void q(qi9 qi9Var) {
+        PhotoViewer photoViewer = ((bs8) this.D0).Y1;
+        cke ckeVar = photoViewer.J2;
+        if (ckeVar == null) {
+            return;
         }
-        ef1 ef1Var = this.C1.E1;
-        return ef1Var != null && ef1Var.c();
+        long S = ckeVar.S();
+        long j = photoViewer.w8;
+        qi9Var.Q(S - (j > 0 ? j / 1000 : 0L));
     }
 }

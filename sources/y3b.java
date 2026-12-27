@@ -1,157 +1,400 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c4b b;
+public class y3b {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public /* synthetic */ y3b(c4b c4bVar, byte b) {
-        this.a = b;
-        this.b = c4bVar;
+    public y3b(int i) {
+        this.a = i == 0 ? g46.a : new int[i];
+        this.b = i == 0 ? g46.c : new Object[i << 1];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        c4b c4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (c4bVar.a) {
-                    ConnectionsManager.native_setSimBindFrozen(c4bVar.currentAccount, false);
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
                 }
-                c4bVar.a = false;
-                c4bVar.c = null;
-                c4bVar.Q = -1;
-                c4bVar.d = -1;
-                synchronized (c4bVar) {
-                    c4bVar.e = 0L;
-                }
-                c4bVar.f.clear();
-                c4bVar.w = 0;
-                c4bVar.s = 0;
-                c4bVar.r = 0;
-                c4bVar.h = 0;
-                c4bVar.n = null;
-                c4bVar.b = false;
-                c4bVar.M = false;
-                c4bVar.V = false;
-                c4bVar.H = false;
-                c4bVar.y = false;
-                c4bVar.x = false;
-                c4bVar.K = 0L;
-                c4bVar.L = null;
-                c4bVar.U = null;
-                c4bVar.S = null;
-                c4bVar.T = 0;
-                if (c4bVar.W != null) {
-                    Utilities.d.a(c4bVar.W);
-                    c4bVar.W = null;
-                }
-                if (c4bVar.J != null) {
-                    Utilities.d.a(c4bVar.J);
-                    c4bVar.J = null;
-                }
-                e4b e4bVar = c4bVar.R;
-                e4bVar.i = null;
-                e4bVar.f = 0;
-                e4bVar.e = 0;
-                if (!e4bVar.g) {
-                    e4bVar.b();
-                }
-                qz6.i(c4bVar.z().edit().remove("simb_frozen").remove("simb_state").remove("simb_anchor").remove("simb_seq"), "simb_outbox", "simb_last_report", "simb_next_check_done", "simb_prompted").remove("simb_outcome").remove("simb_state_time").remove("simb_corr").apply();
-                an.h3(new y3b(c4bVar, (byte) 4));
-                return;
-            case 1:
-                c4bVar.v("frozen by server");
-                c4bVar.F(true);
-                return;
-            case 2:
-                e4b e4bVar2 = c4bVar.R;
-                if (!e4bVar2.g) {
-                    if (e4bVar2.f()) {
-                        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = e4bVar2.i;
-                        if (inputsimbinddiagnosticevent != null) {
-                            e4bVar2.d(inputsimbinddiagnosticevent);
-                            e4bVar2.i = null;
-                        }
-                        e4bVar2.l();
-                    } else {
-                        e4bVar2.i = null;
-                        e4bVar2.e();
-                        if (!e4bVar2.b.isEmpty()) {
-                            e4bVar2.b();
-                        }
-                    }
-                }
-                if (c4bVar.getMessagesController().r4.C.f) {
-                    an.h3(new w07((byte) 26));
-                    if (c4bVar.x && c4bVar.c == null && !c4bVar.H) {
-                        c4bVar.u(null);
-                        return;
-                    } else {
-                        c4bVar.y();
-                        return;
-                    }
-                }
-                return;
-            case 3:
-                c4bVar.getMessagesController().Z0();
-                e38.f(c4bVar.currentAccount).k(e38.i3, new Object[0]);
-                return;
-            case 4:
-                e38.f(c4bVar.currentAccount).k(e38.h3, new Object[0]);
-                return;
-            case 5:
-                e38.f(c4bVar.currentAccount).k(e38.j3, new Object[0]);
-                return;
-            case 6:
-                c4bVar.W = null;
-                c4bVar.h("subscription_changed", null, null);
-                return;
-            case 7:
-                c4bVar.y();
-                return;
-            case 8:
-                if (c4bVar.a || c4bVar.b) {
-                    return;
-                }
-                c4bVar.b = true;
-                c4bVar.v("401 while unfrozen, reading the state");
-                c4bVar.u(new y3b(c4bVar, b2));
-                return;
-            case 9:
-                c4bVar.h("background", null, null);
-                return;
-            case 10:
-                c4bVar.u(null);
-                return;
-            case 11:
-                if (c4bVar.getUserConfig().o()) {
-                    if (c4bVar.r()) {
-                        c4bVar.d("push", true);
-                        return;
-                    } else {
-                        c4bVar.u(null);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (c4bVar.U == null) {
-                    String format = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
-                    c4bVar.U = format;
-                    c4bVar.h("recovery", "verify_shown", format);
-                    c4bVar.D();
-                    return;
-                }
-                return;
+            }
+            return -1;
         }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int b = g46.b(i2, i, this.a);
+        if (b < 0 || g46.a(obj, this.b[b << 1])) {
+            return b;
+        }
+        int i3 = b + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (g46.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = b - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (g46.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = g46.a;
+            this.b = g46.c;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
+            return;
+        }
+        vh.b();
+    }
+
+    public final boolean containsKey(Object obj) {
+        return d(obj) >= 0;
+    }
+
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
+    }
+
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
+    }
+
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int b = g46.b(i, 0, this.a);
+        if (b < 0 || this.b[b << 1] == null) {
+            return b;
+        }
+        int i2 = b + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = b - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof y3b) {
+                int i = this.c;
+                if (i != ((y3b) obj).c) {
+                    return false;
+                }
+                y3b y3bVar = (y3b) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = y3bVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !y3bVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            }
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+        }
+        return false;
+    }
+
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
+        }
+        pfa.p(uwb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            pfa.p(uwb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                su.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                su.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
+        } else {
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                vh.b();
+                return null;
+            }
+            if (i > 0) {
+                su.b(0, 0, i, iArr, this.a);
+                su.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                su.b(i, i8, i2, iArr, this.a);
+                su.c(i3, i8 << 1, i2 << 1, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
+        }
+        vh.b();
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            pfa.p(uwb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        pfa.p(uwb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                vh.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            su.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            su.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        vh.b();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !g46.a(obj2, i(d))) {
+            return false;
+        }
+        g(d);
+        return true;
+    }
+
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !g46.a(obj2, i(d))) {
+            return false;
+        }
+        h(d, obj3);
+        return true;
+    }
+
+    public final int size() {
+        return this.c;
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
+        }
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
+        }
+        return null;
     }
 }

@@ -4,7 +4,7 @@ import java.text.Collator;
 import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fq0 implements Comparator {
     public final /* synthetic */ byte a;
@@ -36,36 +36,36 @@ public final /* synthetic */ class fq0 implements Comparator {
                 }
                 return -1;
             case 2:
-                yz2 yz2Var = (yz2) obj;
-                yz2 yz2Var2 = (yz2) obj2;
-                String str4 = yz2Var.i;
+                xz2 xz2Var = (xz2) obj;
+                xz2 xz2Var2 = (xz2) obj2;
+                String str4 = xz2Var.i;
                 if (str4.length() == 0) {
-                    str4 = yz2Var.j;
+                    str4 = xz2Var.j;
                 }
-                String str5 = yz2Var2.i;
+                String str5 = xz2Var2.i;
                 if (str5.length() == 0) {
-                    str5 = yz2Var2.j;
+                    str5 = xz2Var2.j;
                 }
                 return collator.compare(str4, str5);
             case 3:
                 String str6 = "";
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    str = b03.m(0, user.first_name, user.last_name);
-                } else if (obj instanceof yz2) {
-                    yz2 yz2Var3 = (yz2) obj;
-                    TLRPC.User user2 = yz2Var3.m;
-                    str = user2 != null ? b03.m(0, user2.first_name, user2.last_name) : b03.m(0, yz2Var3.i, yz2Var3.j);
+                    str = a03.m(0, user.first_name, user.last_name);
+                } else if (obj instanceof xz2) {
+                    xz2 xz2Var3 = (xz2) obj;
+                    TLRPC.User user2 = xz2Var3.m;
+                    str = user2 != null ? a03.m(0, user2.first_name, user2.last_name) : a03.m(0, xz2Var3.i, xz2Var3.j);
                 } else {
                     str = "";
                 }
                 if (obj2 instanceof TLRPC.User) {
                     TLRPC.User user3 = (TLRPC.User) obj2;
-                    str6 = b03.m(0, user3.first_name, user3.last_name);
-                } else if (obj2 instanceof yz2) {
-                    yz2 yz2Var4 = (yz2) obj2;
-                    TLRPC.User user4 = yz2Var4.m;
-                    str6 = user4 != null ? b03.m(0, user4.first_name, user4.last_name) : b03.m(0, yz2Var4.i, yz2Var4.j);
+                    str6 = a03.m(0, user3.first_name, user3.last_name);
+                } else if (obj2 instanceof xz2) {
+                    xz2 xz2Var4 = (xz2) obj2;
+                    TLRPC.User user4 = xz2Var4.m;
+                    str6 = user4 != null ? a03.m(0, user4.first_name, user4.last_name) : a03.m(0, xz2Var4.i, xz2Var4.j);
                 }
                 return collator.compare(str, str6);
             case 4:

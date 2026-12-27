@@ -21,9 +21,9 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class s90 implements z17, y15, y97 {
+public final class s90 implements l17, x15, k97 {
     public long a;
     public Object b;
     public Object c;
@@ -35,18 +35,18 @@ public final class s90 implements z17, y15, y97 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public s90(Context context, d09 d09Var, final r90 r90Var, boolean z, int i, krd krdVar) {
+    public s90(Context context, dz8 dz8Var, final r90 r90Var, boolean z, int i, bqd bqdVar) {
         int i2;
         final byte b = 1;
         final byte b2 = 0;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(z ? R.drawable.popup_fixed_alert : 0, 0, krdVar, context);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(z ? R.drawable.popup_fixed_alert : 0, 0, bqdVar, context);
         this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
         this.d = r90Var;
-        if (d09Var != null) {
-            t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, qo6.M0(2131753710, null), false, krdVar).setOnClickListener(new p90(d09Var, (byte) 0));
+        if (dz8Var != null) {
+            t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, oo6.M0(2131753710, null), false, bqdVar).setOnClickListener(new p90(dz8Var, (byte) 0));
         }
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1d, qo6.M0(2131753835, null), false, krdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
+        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1d, oo6.M0(2131753835, null), false, bqdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
             public final /* synthetic */ s90 b;
 
             {
@@ -78,7 +78,7 @@ public final class s90 implements z17, y15, y97 {
                 }
             }
         });
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1w, qo6.M0(2131753832, null), false, krdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
+        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1w, oo6.M0(2131753832, null), false, bqdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
             public final /* synthetic */ s90 b;
 
             {
@@ -111,7 +111,7 @@ public final class s90 implements z17, y15, y97 {
             }
         });
         final byte b3 = 2;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1m, qo6.M0(2131753834, null), false, krdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
+        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_autodelete_1m, oo6.M0(2131753834, null), false, bqdVar).setOnClickListener(new View.OnClickListener(this) { // from class: q90
             public final /* synthetic */ s90 b;
 
             {
@@ -143,8 +143,8 @@ public final class s90 implements z17, y15, y97 {
                 }
             }
         });
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, i == 1 ? qo6.M0(2131753817, null) : qo6.M0(2131753818, null), false, krdVar).setOnClickListener(new wh(this, context, i, krdVar, r90Var));
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_disable, qo6.M0(2131753816, null), false, krdVar);
+        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, i == 1 ? oo6.M0(2131753817, null) : oo6.M0(2131753818, null), false, bqdVar).setOnClickListener(new wh(this, context, i, bqdVar, r90Var));
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_disable, oo6.M0(2131753816, null), false, bqdVar);
         this.c = c;
         final byte b4 = 3;
         c.setOnClickListener(new View.OnClickListener(this) { // from class: q90
@@ -180,13 +180,13 @@ public final class s90 implements z17, y15, y97 {
             }
         });
         if (i != 1) {
-            if (krdVar != null) {
-                int i3 = ord.k7;
+            if (bqdVar != null) {
+                int i3 = fqd.k7;
                 yz yzVar = new yz((byte) 10);
                 yz yzVar2 = new yz((byte) 11);
-                int P = qsd.P(i3, -1, 0, 0.0f, null);
+                int P = hrd.P(i3, -1, 0, 0.0f, null);
                 yzVar2.d(P, c);
-                ksd w = qsd.w(100, c);
+                brd w = hrd.w(100, c);
                 w.c(i3, -1, 0, 0.0f, null);
                 w.n = yzVar;
                 w.o = yzVar2;
@@ -194,25 +194,25 @@ public final class s90 implements z17, y15, y97 {
                 w.g = P;
                 i2 = 1;
                 if (i == i2) {
-                    l8 l8Var = new l8(context, krdVar);
-                    qsd.h(ord.B8, krdVar, l8Var);
+                    l8 l8Var = new l8(context, bqdVar);
+                    hrd.h(fqd.B8, bqdVar, l8Var);
                     l8Var.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, tzg.o(-1, 8));
-                    pj6 pj6Var = new pj6(context, null);
-                    this.e = pj6Var;
-                    pj6Var.setTag(R.id.fit_width_tag, 1);
-                    pj6Var.setPadding(an.M(13.0f), 0, an.M(13.0f), an.M(8.0f));
-                    pj6Var.setTextSize(1, 13.0f);
-                    qsd.X(pj6Var, ord.y8, null);
-                    pj6Var.setMovementMethod(LinkMovementMethod.getInstance());
-                    qsd.G(pj6Var, ord.D6, null);
-                    pj6Var.setText(qo6.M0(2131753802, null));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(pj6Var, tzg.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, hyg.o(-1, 8));
+                    nj6 nj6Var = new nj6(context, null);
+                    this.e = nj6Var;
+                    nj6Var.setTag(R.id.fit_width_tag, 1);
+                    nj6Var.setPadding(an.M(13.0f), 0, an.M(13.0f), an.M(8.0f));
+                    nj6Var.setTextSize(1, 13.0f);
+                    hrd.X(nj6Var, fqd.y8, null);
+                    nj6Var.setMovementMethod(LinkMovementMethod.getInstance());
+                    hrd.G(nj6Var, fqd.D6, null);
+                    nj6Var.setText(oo6.M0(2131753802, null));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(nj6Var, hyg.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
                     return;
                 }
                 return;
             }
-            int i4 = ord.k7;
+            int i4 = fqd.k7;
             c.c(i4, i4);
         }
         i2 = 1;
@@ -220,11 +220,11 @@ public final class s90 implements z17, y15, y97 {
         }
     }
 
-    @Override // y97
-    public final void a(int i, vra vraVar) {
+    @Override // k97
+    public final void a(int i, wqa wqaVar) {
         Bundle bundle = Bundle.EMPTY;
         boolean isEmpty = bundle.isEmpty();
-        Bundle bundle2 = vraVar.c;
+        Bundle bundle2 = wqaVar.c;
         if (isEmpty) {
             bundle = bundle2;
         } else if (!bundle2.isEmpty()) {
@@ -232,70 +232,70 @@ public final class s90 implements z17, y15, y97 {
             bundle3.putAll(bundle);
             bundle = bundle3;
         }
-        sa7 sa7Var = ((sb7) this.e).p;
-        String str = vraVar.b;
-        sa7Var.getClass();
+        ea7 ea7Var = ((eb7) this.e).p;
+        String str = wqaVar.b;
+        ea7Var.getClass();
         if (TextUtils.isEmpty(str)) {
-            po6.j("event cannot be null or empty");
+            no6.j("event cannot be null or empty");
         } else {
-            ((ia7) sa7Var.b).a.sendSessionEvent(str, bundle);
+            ((u97) ea7Var.b).a.sendSessionEvent(str, bundle);
         }
     }
 
-    @Override // y97
-    public final void f(int i, vw8 vw8Var) {
-        sb7 sb7Var = (sb7) this.e;
-        ab7 ab7Var = sb7Var.j;
-        ab7Var.t();
-        kx8 kx8Var = ab7Var.t;
-        byte b = kx8Var.m0(20) ? (byte) 4 : (byte) 0;
-        if (sb7Var.v != b) {
-            sb7Var.v = b;
-            ((ia7) sb7Var.p.b).a.setFlags(b | 3);
+    @Override // k97
+    public final void f(int i, vv8 vv8Var) {
+        eb7 eb7Var = (eb7) this.e;
+        ma7 ma7Var = eb7Var.j;
+        ma7Var.t();
+        kw8 kw8Var = ma7Var.t;
+        byte b = kw8Var.m0(20) ? (byte) 4 : (byte) 0;
+        if (eb7Var.v != b) {
+            eb7Var.v = b;
+            ((u97) eb7Var.p.b).a.setFlags(b | 3);
         }
-        sb7Var.q0(kx8Var);
+        eb7Var.q0(kw8Var);
     }
 
-    @Override // y15
+    @Override // x15
     public final void g(Throwable th) {
-        if (this != ((sb7) ((s90) this.e).e).u) {
+        if (this != ((eb7) ((s90) this.e).e).u) {
             return;
         }
-        rmf.g("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
+        flf.g("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
     }
 
-    @Override // y97
-    public final void j(int i, rsa rsaVar, boolean z, boolean z2, int i2) {
-        sb7 sb7Var = (sb7) this.e;
-        ab7 ab7Var = sb7Var.j;
-        ab7Var.t();
-        sb7Var.q0(ab7Var.t);
+    @Override // k97
+    public final void j(int i, sra sraVar, boolean z, boolean z2, int i2) {
+        eb7 eb7Var = (eb7) this.e;
+        ma7 ma7Var = eb7Var.j;
+        ma7Var.t();
+        eb7Var.q0(ma7Var.t);
     }
 
     public final boolean k() {
-        return ((sje) this.b).W;
+        return ((die) this.b).W;
     }
 
     public final void l(long j, float f) {
-        if (((sje) this.b).W) {
+        if (((die) this.b).W) {
             return;
         }
         if (j < 0) {
             j = ((File) this.c).length();
         }
         long j2 = j;
-        if (((sje) this.b).Y || this.a != j2) {
+        if (((die) this.b).Y || this.a != j2) {
             this.a = j2;
             MediaController mediaController = (MediaController) this.e;
-            y17 y17Var = (y17) this.d;
+            k17 k17Var = (k17) this.d;
             File file = (File) this.c;
             ConcurrentHashMap concurrentHashMap = MediaController.N1;
-            sje sjeVar = y17Var.b;
-            boolean z = sjeVar.X;
+            die dieVar = k17Var.b;
+            boolean z = dieVar.X;
             if (z) {
-                sjeVar.X = false;
+                dieVar.X = false;
             }
-            an.h3(new c17(mediaController, false, false, y17Var, file, f, 0L, z, j2));
+            an.h3(new o07(mediaController, false, false, k17Var, file, f, 0L, z, j2));
         }
     }
 
@@ -305,97 +305,97 @@ public final class s90 implements z17, y15, y97 {
     }
 
     public final void n() {
-        sb7 sb7Var = (sb7) this.e;
-        ab7 ab7Var = sb7Var.j;
-        ab7Var.t();
-        kx8 kx8Var = ab7Var.t;
-        kx8Var.H().getClass();
-        ((ia7) sb7Var.p.b).a.setPlaybackToLocal((kx8Var.m0(21) ? kx8Var.F() : c20.i).b());
+        eb7 eb7Var = (eb7) this.e;
+        ma7 ma7Var = eb7Var.j;
+        ma7Var.t();
+        kw8 kw8Var = ma7Var.t;
+        kw8Var.H().getClass();
+        ((u97) eb7Var.p.b).a.setPlaybackToLocal((kw8Var.m0(21) ? kw8Var.F() : c20.i).b());
     }
 
-    public final void o(l67 l67Var) {
+    public final void o(x57 x57Var) {
         v();
-        sb7 sb7Var = (sb7) this.e;
-        sa7 sa7Var = sb7Var.p;
-        if (l67Var == null) {
-            ((ia7) sa7Var.b).a.setRatingType(0);
+        eb7 eb7Var = (eb7) this.e;
+        ea7 ea7Var = eb7Var.p;
+        if (x57Var == null) {
+            ((u97) ea7Var.b).a.setRatingType(0);
         } else {
-            ((ia7) sa7Var.b).a.setRatingType(kf6.e(l67Var.d.i));
+            ((u97) ea7Var.b).a.setRatingType(if6.e(x57Var.d.i));
         }
-        ab7 ab7Var = sb7Var.j;
-        ab7Var.t();
-        sb7Var.q0(ab7Var.t);
+        ma7 ma7Var = eb7Var.j;
+        ma7Var.t();
+        eb7Var.q0(ma7Var.t);
     }
 
-    @Override // y15
+    @Override // x15
     public final void onSuccess(Object obj) {
         Bitmap bitmap = (Bitmap) obj;
-        sb7 sb7Var = (sb7) ((s90) this.e).e;
-        if (this != sb7Var.u) {
+        eb7 eb7Var = (eb7) ((s90) this.e).e;
+        if (this != eb7Var.u) {
             return;
         }
-        sb7Var.p.H(kf6.b((t67) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
-        ab7 ab7Var = sb7Var.j;
-        ghe.c0(ab7Var.o, new ua7(ab7Var, (byte) 0));
+        eb7Var.p.H(if6.b((f67) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
+        ma7 ma7Var = eb7Var.j;
+        ufe.c0(ma7Var.o, new ga7(ma7Var, (byte) 0));
     }
 
-    public final void p(int i, kx8 kx8Var) {
-        sb7 sb7Var = (sb7) this.e;
-        t(kx8Var.T0());
-        q(kx8Var.m0(18) ? kx8Var.g0() : t67.M);
-        kx8Var.U0();
+    public final void p(int i, kw8 kw8Var) {
+        eb7 eb7Var = (eb7) this.e;
+        t(kw8Var.T0());
+        q(kw8Var.m0(18) ? kw8Var.g0() : f67.M);
+        kw8Var.U0();
         v();
-        s(kx8Var.F0());
-        r(kx8Var.x0());
-        kx8Var.H();
+        s(kw8Var.F0());
+        r(kw8Var.x0());
+        kw8Var.H();
         n();
-        byte b = kx8Var.m0(20) ? (byte) 4 : (byte) 0;
-        if (sb7Var.v != b) {
-            sb7Var.v = b;
-            ((ia7) sb7Var.p.b).a.setFlags(b | 3);
+        byte b = kw8Var.m0(20) ? (byte) 4 : (byte) 0;
+        if (eb7Var.v != b) {
+            eb7Var.v = b;
+            ((u97) eb7Var.p.b).a.setFlags(b | 3);
         }
-        o(kx8Var.S0());
+        o(kw8Var.S0());
     }
 
-    public final void q(t67 t67Var) {
-        sb7 sb7Var = (sb7) this.e;
-        sa7 sa7Var = sb7Var.p;
-        CharSequence queueTitle = ((d27) ((zo4) sa7Var.c).b).a.getQueueTitle();
-        CharSequence charSequence = t67Var.a;
+    public final void q(f67 f67Var) {
+        eb7 eb7Var = (eb7) this.e;
+        ea7 ea7Var = eb7Var.p;
+        CharSequence queueTitle = ((p17) ((yo4) ea7Var.c).b).a.getQueueTitle();
+        CharSequence charSequence = f67Var.a;
         if (TextUtils.equals(queueTitle, charSequence)) {
             return;
         }
-        if (!sb7Var.l0()) {
+        if (!eb7Var.l0()) {
             charSequence = null;
         }
-        ((ia7) sa7Var.b).a.setQueueTitle(charSequence);
+        ((u97) ea7Var.b).a.setQueueTitle(charSequence);
     }
 
     public final void r(int i) {
-        sa7 sa7Var = ((sb7) this.e).p;
-        int i2 = kf6.a;
+        ea7 ea7Var = ((eb7) this.e).p;
+        int i2 = if6.a;
         byte b = 0;
         if (i != 0) {
             if (i == 1) {
                 b = 1;
             } else if (i != 2) {
-                rmf.g("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
+                flf.g("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
             } else {
                 b = 2;
             }
         }
-        ia7 ia7Var = (ia7) sa7Var.b;
-        if (ia7Var.j != b) {
-            ia7Var.j = b;
-            synchronized (ia7Var.d) {
-                int beginBroadcast = ia7Var.f.beginBroadcast() - 1;
+        u97 u97Var = (u97) ea7Var.b;
+        if (u97Var.j != b) {
+            u97Var.j = b;
+            synchronized (u97Var.d) {
+                int beginBroadcast = u97Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = ia7Var.f;
+                    RemoteCallbackList remoteCallbackList = u97Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((lw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
+                            ((jw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
                         } catch (RemoteException | SecurityException e) {
-                            rmf.e("MediaSessionCompat", "Dead object in setRepeatMode.", e);
+                            flf.e("MediaSessionCompat", "Dead object in setRepeatMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -407,20 +407,20 @@ public final class s90 implements z17, y15, y97 {
     }
 
     public final void s(boolean z) {
-        sa7 sa7Var = ((sb7) this.e).p;
-        int i = kf6.a;
-        ia7 ia7Var = (ia7) sa7Var.b;
-        if (ia7Var.k != z) {
-            ia7Var.k = z ? 1 : 0;
-            synchronized (ia7Var.d) {
-                int beginBroadcast = ia7Var.f.beginBroadcast() - 1;
+        ea7 ea7Var = ((eb7) this.e).p;
+        int i = if6.a;
+        u97 u97Var = (u97) ea7Var.b;
+        if (u97Var.k != z) {
+            u97Var.k = z ? 1 : 0;
+            synchronized (u97Var.d) {
+                int beginBroadcast = u97Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = ia7Var.f;
+                    RemoteCallbackList remoteCallbackList = u97Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((lw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
+                            ((jw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
                         } catch (RemoteException | SecurityException e) {
-                            rmf.e("MediaSessionCompat", "Dead object in setShuffleMode.", e);
+                            flf.e("MediaSessionCompat", "Dead object in setShuffleMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -431,8 +431,8 @@ public final class s90 implements z17, y15, y97 {
         }
     }
 
-    public final void t(awd awdVar) {
-        w(awdVar);
+    public final void t(nud nudVar) {
+        w(nudVar);
         v();
     }
 
@@ -452,129 +452,129 @@ public final class s90 implements z17, y15, y97 {
     public final void v() {
         long j;
         Uri uri;
-        t67 t67Var;
+        f67 f67Var;
         Uri uri2;
-        sb7 sb7Var = (sb7) this.e;
-        ab7 ab7Var = sb7Var.j;
-        ab7Var.t();
-        kx8 kx8Var = ab7Var.t;
-        l67 S0 = kx8Var.S0();
-        t67 U0 = kx8Var.U0();
+        eb7 eb7Var = (eb7) this.e;
+        ma7 ma7Var = eb7Var.j;
+        ma7Var.t();
+        kw8 kw8Var = ma7Var.t;
+        x57 S0 = kw8Var.S0();
+        f67 U0 = kw8Var.U0();
         long j2 = -9223372036854775807L;
-        if ((!kx8Var.m0(16) || !kx8Var.P0()) && kx8Var.m0(16)) {
-            j2 = kx8Var.getDuration();
+        if ((!kw8Var.m0(16) || !kw8Var.P0()) && kw8Var.m0(16)) {
+            j2 = kw8Var.getDuration();
         }
         String str = S0 != null ? S0.a : "";
         Bitmap bitmap = null;
         Uri uri3 = (S0 == null || (uri2 = S0.f.a) == null) ? null : uri2;
-        if (Objects.equals((t67) this.b, U0) && Objects.equals((String) this.c, str) && Objects.equals((Uri) this.d, uri3) && this.a == j2) {
+        if (Objects.equals((f67) this.b, U0) && Objects.equals((String) this.c, str) && Objects.equals((Uri) this.d, uri3) && this.a == j2) {
             return;
         }
         this.c = str;
         this.d = uri3;
         this.b = U0;
         this.a = j2;
-        xk6 M = ab7Var.m.M(U0);
+        vk6 M = ma7Var.m.M(U0);
         if (M != null) {
-            sb7Var.u = null;
+            eb7Var.u = null;
             if (!M.isDone()) {
                 j = j2;
                 uri = uri3;
-                t67Var = U0;
-                s90 s90Var = new s90(this, t67Var, str, uri, j);
+                f67Var = U0;
+                s90 s90Var = new s90(this, f67Var, str, uri, j);
                 str = str;
-                sb7Var.u = s90Var;
-                Handler handler = ab7Var.l;
+                eb7Var.u = s90Var;
+                Handler handler = ma7Var.l;
                 Objects.requireNonNull(handler);
-                M.b(new z15((Object) M, (Object) s90Var, (byte) 0), new z60(handler, (byte) 1));
-                sb7Var.p.H(kf6.b(t67Var, str, uri, j, bitmap));
+                M.b(new y15((Object) M, (Object) s90Var, (byte) 0), new z60(handler, (byte) 1));
+                eb7Var.p.H(if6.b(f67Var, str, uri, j, bitmap));
             }
             try {
-                bitmap = (Bitmap) kvg.a(M);
+                bitmap = (Bitmap) wtg.a(M);
             } catch (CancellationException | ExecutionException e) {
-                rmf.g("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
+                flf.g("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
             }
         }
         j = j2;
         uri = uri3;
-        t67Var = U0;
-        sb7Var.p.H(kf6.b(t67Var, str, uri, j, bitmap));
+        f67Var = U0;
+        eb7Var.p.H(if6.b(f67Var, str, uri, j, bitmap));
     }
 
-    public final void w(awd awdVar) {
-        sb7 sb7Var = (sb7) this.e;
-        ab7 ab7Var = sb7Var.j;
-        if (!sb7Var.l0() || awdVar.p()) {
-            sb7Var.p.J(null);
+    public final void w(nud nudVar) {
+        eb7 eb7Var = (eb7) this.e;
+        ma7 ma7Var = eb7Var.j;
+        if (!eb7Var.l0() || nudVar.p()) {
+            eb7Var.p.J(null);
             return;
         }
-        int i = kf6.a;
+        int i = if6.a;
         ArrayList arrayList = new ArrayList();
-        zvd zvdVar = new zvd();
-        for (int i2 = 0; i2 < awdVar.o(); i2++) {
-            arrayList.add(awdVar.m(i2, zvdVar, 0L).b);
+        mud mudVar = new mud();
+        for (int i2 = 0; i2 < nudVar.o(); i2++) {
+            arrayList.add(nudVar.m(i2, mudVar, 0L).b);
         }
         ArrayList arrayList2 = new ArrayList();
-        qb7 qb7Var = new qb7(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
+        cb7 cb7Var = new cb7(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            byte[] bArr = ((l67) arrayList.get(i3)).d.k;
+            byte[] bArr = ((x57) arrayList.get(i3)).d.k;
             if (bArr == null) {
                 arrayList2.add(null);
-                qb7Var.run();
+                cb7Var.run();
             } else {
-                xk6 S = ab7Var.m.S(bArr);
+                vk6 S = ma7Var.m.S(bArr);
                 arrayList2.add(S);
-                Handler handler = ab7Var.l;
+                Handler handler = ma7Var.l;
                 Objects.requireNonNull(handler);
-                S.b(qb7Var, new z60(handler, (byte) 1));
+                S.b(cb7Var, new z60(handler, (byte) 1));
             }
         }
     }
 
-    @Override // y97
+    @Override // k97
     public final void e() {
     }
 
-    @Override // y97
+    @Override // k97
     public final void b(int i) {
     }
 
-    @Override // y97
-    public final void d(int i, rf6 rf6Var) {
+    @Override // k97
+    public final void d(int i, pf6 pf6Var) {
     }
 
-    @Override // y97
-    public final void h(int i, usa usaVar) {
+    @Override // k97
+    public final void h(int i, vra vraVar) {
     }
 
-    @Override // y97
+    @Override // k97
     public final void c(int i, int i2, int i3) {
     }
 
-    @Override // y97
-    public final void i(int i, gx8 gx8Var, vw8 vw8Var, boolean z, boolean z2) {
+    @Override // k97
+    public final void i(int i, gw8 gw8Var, vv8 vv8Var, boolean z, boolean z2) {
     }
 
-    public s90(sb7 sb7Var) {
-        this.e = sb7Var;
-        this.b = t67.M;
+    public s90(eb7 eb7Var) {
+        this.e = eb7Var;
+        this.b = f67.M;
         this.c = "";
         this.a = -9223372036854775807L;
     }
 
-    public s90(s90 s90Var, t67 t67Var, String str, Uri uri, long j) {
+    public s90(s90 s90Var, f67 f67Var, String str, Uri uri, long j) {
         this.e = s90Var;
-        this.b = t67Var;
+        this.b = f67Var;
         this.c = str;
         this.d = uri;
         this.a = j;
     }
 
-    public s90(MediaController mediaController, sje sjeVar, File file, y17 y17Var) {
+    public s90(MediaController mediaController, die dieVar, File file, k17 k17Var) {
         this.e = mediaController;
-        this.b = sjeVar;
+        this.b = dieVar;
         this.c = file;
-        this.d = y17Var;
+        this.d = k17Var;
         this.a = 0L;
     }
 }

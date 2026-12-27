@@ -4,18 +4,18 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class um extends ClickableSpan {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ krd c;
+    public final /* synthetic */ bqd c;
     public final /* synthetic */ Runnable d;
 
-    public um(boolean z, int i, krd krdVar, Runnable runnable) {
+    public um(boolean z, int i, bqd bqdVar, Runnable runnable) {
         this.a = z;
         this.b = i;
-        this.c = krdVar;
+        this.c = bqdVar;
         this.d = runnable;
     }
 
@@ -31,6 +31,6 @@ public final class um extends ClickableSpan {
         if (this.a) {
             textPaint.setTypeface(an.o());
         }
-        textPaint.setColor(ord.u0(this.b, this.c));
+        textPaint.setColor(fqd.u0(this.b, this.c));
     }
 }

@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class fd extends hc {
     public final bd H;
@@ -25,8 +25,8 @@ public final class fd extends hc {
     public final ArrayList V;
     public final qc y;
 
-    public fd(int i, View view, jq2 jq2Var, krd krdVar) {
-        super(i, view, jq2Var, krdVar);
+    public fd(int i, View view, iq2 iq2Var, bqd bqdVar) {
+        super(i, view, iq2Var, bqdVar);
         this.J = new ArrayList();
         this.K = "";
         this.O = -1;
@@ -37,25 +37,25 @@ public final class fd extends hc {
         this.y = qc.c(i);
         bd bdVar = new bd(this, view.getContext());
         this.H = bdVar;
-        this.f.a(bdVar, tzg.o(e38.m4, -2));
+        this.f.a(bdVar, hyg.o(q28.m4, -2));
     }
 
-    public static bic e(String str, ArrayList arrayList) {
+    public static tgc e(String str, ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
-            if (TextUtils.equals(((bic) arrayList.get(i)).id, str)) {
-                return (bic) arrayList.get(i);
+            if (TextUtils.equals(((tgc) arrayList.get(i)).id, str)) {
+                return (tgc) arrayList.get(i);
             }
         }
         return null;
     }
 
-    @Override // qf7
+    @Override // cf7
     public final int getMenuAnchorTint() {
         int i = yc.h;
-        return ord.q1(0.06f, ord.u0(ord.Fe, this.d));
+        return fqd.q1(0.06f, fqd.u0(fqd.Fe, this.d));
     }
 
-    @Override // qf7
+    @Override // cf7
     public final int getMenuDimAlpha() {
         return 51;
     }
@@ -92,18 +92,18 @@ public final class fd extends hc {
         this.N = true;
         String str2 = this.K;
         String str3 = this.L;
-        vi2 vi2Var = new vi2((Object) this, (Object) str2, (byte) 2);
+        ui2 ui2Var = new ui2((Object) this, (Object) str2, (byte) 2);
         qc qcVar = this.y;
         qcVar.getClass();
-        rvc rvcVar = new rvc();
-        rvcVar.provider = str;
+        juc jucVar = new juc();
+        jucVar.provider = str;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }
-        rvcVar.query = str2;
-        rvcVar.offset = TextUtils.isEmpty(str3) ? null : str3;
-        rvcVar.limit = 20;
-        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(rvcVar, new oc(b), vi2Var);
+        jucVar.query = str2;
+        jucVar.offset = TextUtils.isEmpty(str3) ? null : str3;
+        jucVar.limit = 20;
+        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(jucVar, new oc(b), ui2Var);
         bdVar.c();
     }
 }

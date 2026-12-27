@@ -1,23 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class bu1 implements Runnable {
-    public final /* synthetic */ rx1 a;
+import android.content.Context;
 
-    public bu1(rx1 rx1Var) {
-        this.a = rx1Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class bu1 extends wh2 {
+    public final /* synthetic */ qx1 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bu1(qx1 qx1Var, Context context) {
+        super(context);
+        this.f = qx1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        rx1 rx1Var = this.a;
-        vh7 vh7Var = rx1Var.A5;
-        if (vh7Var == null || rx1Var.u9 == null) {
-            return;
+    @Override // wh2
+    public final void a(boolean z) {
+        qx1 qx1Var = this.f;
+        qx1Var.M5();
+        qx1Var.K5();
+        qx1Var.N5();
+        qx1Var.O5();
+        vu1 vu1Var = qx1Var.fc;
+        if (vu1Var != null) {
+            vu1Var.setTranslationY(qx1Var.ca + getCurrentHeight());
         }
-        int max = Math.max(0, vh7Var.k.ttl_period - (rx1Var.getConnectionsManager().getCurrentTime() - rx1Var.A5.k.date));
-        rx1Var.u9.setSubtext(qo6.a0(null, null, 2131753807, max < 86400 ? an.h0(max, false, true) : qo6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
-        an.i3(rx1Var.v9, 1000L);
+        if (!z) {
+            qx1Var.W7();
+        } else {
+            qx1Var.ma = true;
+            qx1Var.hd();
+        }
     }
 }

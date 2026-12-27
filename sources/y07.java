@@ -1,80 +1,84 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y07 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ df c;
+public abstract class y07 {
+    public x07 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public hh7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public h17 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public die s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    public /* synthetic */ y07(df dfVar, boolean[] zArr, byte b) {
-        this.a = b;
-        this.c = dfVar;
-        this.b = zArr;
-    }
+    public abstract String a();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        df dfVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (!zArr[0]) {
-                    dfVar.show();
-                    break;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                if (!zArr[0]) {
-                    dfVar.show();
-                    break;
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
-                try {
-                    if (dfVar.isShowing()) {
-                        dfVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
-                try {
-                    if (dfVar.isShowing()) {
-                        dfVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-            default:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.N1;
-                if (!zArr[0]) {
-                    dfVar.show();
-                    break;
-                }
-                break;
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
         }
+        die dieVar = this.s;
+        if (dieVar != null && (dieVar.u || dieVar.a > 0 || dieVar.b > 0)) {
+            return true;
+        }
+        x07 x07Var = this.A;
+        return ((x07Var == null || x07Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
     }
 
-    public /* synthetic */ y07(boolean[] zArr, df dfVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = dfVar;
+    public final boolean c() {
+        Boolean bool = this.z;
+        return bool == null ? pwa.d1 : bool.booleanValue();
+    }
+
+    public boolean d() {
+        return (this instanceof f17) && ((f17) this).d();
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

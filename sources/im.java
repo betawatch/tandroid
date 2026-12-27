@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.view.PixelCopy;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class im implements PixelCopy.OnPixelCopyFinishedListener {
     public final /* synthetic */ byte a;
@@ -47,13 +47,13 @@ public final /* synthetic */ class im implements PixelCopy.OnPixelCopyFinishedLi
                 }
                 break;
             default:
-                vx6 vx6Var = (vx6) this.b;
+                ox6 ox6Var = (ox6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                vx6Var.h = false;
-                if (!vx6Var.i && i == 0) {
-                    vx6Var.f = vx6Var.e;
-                    vx6Var.e = bitmap2;
-                    vx6Var.a.run();
+                ox6Var.h = false;
+                if (!ox6Var.i && i == 0) {
+                    ox6Var.f = ox6Var.e;
+                    ox6Var.e = bitmap2;
+                    ox6Var.a.run();
                     break;
                 }
                 break;

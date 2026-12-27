@@ -1,23 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class i8h extends c4 {
-    public static final Parcelable.Creator<i8h> CREATOR = new vbh((byte) 3);
-    public final int a;
+public abstract class i8h {
+    public static long a;
+    public static Method b;
 
-    public i8h(int i) {
-        this.a = i;
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, q28.K1);
+        }
+        Trace.beginSection(str);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.s(parcel, r);
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return a4e.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            mvd.j(cause);
+            return false;
+        }
     }
 }

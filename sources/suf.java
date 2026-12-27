@@ -1,52 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class suf implements Cloneable {
-    public final uuf a;
-    public uuf b;
-    public boolean c = false;
+public final class suf implements f68 {
+    public static final suf a = new suf();
 
-    public suf(uuf uufVar) {
-        this.a = uufVar;
-        this.b = (uuf) uufVar.a(4);
+    static {
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
     }
 
-    public final void a(uuf uufVar) {
-        b();
-        uuf uufVar2 = this.b;
-        q5g q5gVar = q5g.c;
-        q5gVar.getClass();
-        q5gVar.a(uufVar2.getClass()).d(uufVar2, uufVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            uuf uufVar = (uuf) this.b.a(4);
-            uuf uufVar2 = this.b;
-            q5g q5gVar = q5g.c;
-            q5gVar.getClass();
-            q5gVar.a(uufVar.getClass()).d(uufVar, uufVar2);
-            this.b = uufVar;
-            this.c = false;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final uuf c() {
-        boolean z = this.c;
-        uuf uufVar = this.b;
-        if (z) {
-            return uufVar;
-        }
-        q5g q5gVar = q5g.c;
-        q5gVar.getClass();
-        q5gVar.a(uufVar.getClass()).b(uufVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        suf sufVar = (suf) this.a.a(5);
-        sufVar.a(c());
-        return sufVar;
+        throw null;
     }
 }

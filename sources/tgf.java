@@ -1,275 +1,139 @@
 // default package
 
-import android.content.Intent;
-import android.location.Location;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
 import android.util.Log;
-import com.android.billingclient.api.ProxyBillingActivityV2;
-import com.google.android.gms.location.LocationResult;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.nio.charset.Charset;
-import java.util.List;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tgf implements cr9, OnFailureListener, zk6, u9, qsa {
-    public final /* synthetic */ byte a;
-    public Object b;
+public abstract class tgf {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final sg8 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile fgf e = null;
 
-    public tgf(fvg fvgVar) {
-        this.a = (byte) 6;
-        Charset charset = a0h.a;
-        this.b = fvgVar;
-        fvgVar.a = this;
-    }
-
-    @Override // qsa
-    public final void C(jra jraVar, String str) {
-        qth qthVar = new qth(new kv8(7));
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        fth fthVar = (fth) jq2Var.e;
-        g4h.h(fthVar);
-        fthVar.a((lg1) jraVar);
-        fth fthVar2 = (fth) jq2Var.e;
-        g4h.h(fthVar2);
-        String str2 = fthVar2.k;
-        if (str2 == null) {
-            fthVar2.k = str;
-        } else {
-            if (TextUtils.equals(str, str2)) {
-                return;
-            }
-            fthVar2.b(4);
+    public tgf(sg8 sg8Var, String str, Object obj) {
+        if (((Uri) sg8Var.b) == null) {
+            no6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
         }
+        this.a = sg8Var;
+        String valueOf = String.valueOf((String) sg8Var.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) sg8Var.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    @Override // qsa
-    public final void D(jra jraVar, String str) {
-        qth qthVar = new qth(new kv8(4));
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        fth fthVar = (fth) jq2Var.e;
-        g4h.h(fthVar);
-        fthVar.a((lg1) jraVar);
-        fth fthVar2 = (fth) jq2Var.e;
-        g4h.h(fthVar2);
-        String str2 = fthVar2.k;
-        if (str2 == null) {
-            fthVar2.k = str;
-        } else {
-            if (TextUtils.equals(str, str2)) {
-                return;
-            }
-            fthVar2.b(4);
-        }
-    }
-
-    public final void a(int i, Object obj, q8h q8hVar) {
-        fvg fvgVar = (fvg) this.b;
-        kpg kpgVar = (kpg) obj;
-        fvgVar.c(i, 2);
-        int c = kpgVar.c();
-        if (c == -1) {
-            c = q8hVar.zzb(kpgVar);
-            kpgVar.b(c);
-        }
-        fvgVar.g(c);
-        q8hVar.e(kpgVar, fvgVar.a);
-    }
-
-    @Override // cr9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                rag ragVar = new rag((TaskCompletionSource) obj2, (byte) 0);
-                ioh iohVar = (ioh) ((ijh) obj).k();
-                kf9 kf9Var = (kf9) this.b;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(iohVar.b);
-                int i = lsf.a;
-                obtain.writeStrongBinder(ragVar);
-                obtain.writeInt(1);
-                kf9Var.writeToParcel(obtain, 0);
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    iohVar.a.transact(1, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                    obtain.recycle();
-                    obtain2.recycle();
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
                 }
-            case 4:
-                s53 s53Var = (s53) this.b;
-                g46 g46Var = new g46((TaskCompletionSource) obj2, (byte) 0);
-                ov5 ov5Var = (ov5) ((ey5) obj).k();
-                hq hqVar = new hq(new nu2(-1, -1, 0, true), false);
-                hqVar.c = false;
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
-                int i2 = osf.a;
-                obtain3.writeStrongBinder(g46Var);
-                osf.b(obtain3, s53Var);
-                osf.b(obtain3, hqVar);
-                ((mv5) ov5Var).a(obtain3, 6);
-                return;
-            default:
-                w3h w3hVar = new w3h((TaskCompletionSource) obj2, (byte) 2);
-                pjf pjfVar = (pjf) ((ygh) obj).k();
-                String[] strArr = (String[]) this.b;
-                Parcel R = pjfVar.R();
-                hsf.d(R, w3hVar);
-                R.writeStringArray(strArr);
-                pjfVar.W(R, 7);
-                return;
-        }
-    }
-
-    public final void b(int i, mug mugVar) {
-        fvg fvgVar = (fvg) this.b;
-        fvgVar.c(i, 2);
-        fvgVar.g(mugVar.g());
-        fvgVar.k(mugVar.b, mugVar.m(), mugVar.g());
-    }
-
-    public final void c(int i, Object obj, q8h q8hVar) {
-        fvg fvgVar = (fvg) this.b;
-        fvgVar.c(i, 3);
-        q8hVar.e((kpg) obj, fvgVar.a);
-        fvgVar.c(i, 4);
-    }
-
-    @Override // qsa
-    public final void d(jra jraVar, int i) {
-        kv8 kv8Var = new kv8(9);
-        kv8Var.b = Integer.valueOf(i);
-        jq2 jq2Var = (jq2) this.b;
-        kv8Var.c = Boolean.valueOf(((rif) jq2Var.c).c == 2);
-        jq2.K(jq2Var, new qth(kv8Var));
-        jq2Var.M();
-    }
-
-    @Override // zk6
-    public final void i(Object obj) {
-        LocationResult locationResult = (LocationResult) this.b;
-        rv5 rv5Var = ((fc5) obj).a;
-        List list = locationResult.a;
-        int size = list.size();
-        rv5Var.onLocationChanged(size == 0 ? null : (Location) list.get(size - 1));
-    }
-
-    @Override // u9
-    public final void j(Object obj) {
-        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.b;
-        t9 t9Var = (t9) obj;
-        Intent intent = t9Var.b;
-        int i = t9Var.a;
-        Bundle extras = intent == null ? null : intent.getExtras();
-        if (i != -1) {
-            if (extras == null) {
-                extras = new Bundle();
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
             }
-            vsf.h("ProxyBillingActivityV2", "External offer flow finished with resultCode: " + i);
-            extras.putInt("INTERNAL_LOG_ERROR_REASON", e38.R1);
-            extras.putString("INTERNAL_LOG_ERROR_ADDITIONAL_DETAILS", "External offer flow finished with error resultCode: " + i);
         }
-        int i2 = vsf.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.S;
-        if (resultReceiver != null) {
-            resultReceiver.send(i2, extras);
-        } else {
-            vsf.h("ProxyBillingActivityV2", "External offer flow result receiver is null");
+    }
+
+    public static Object c(tif tifVar) {
+        try {
+            return tifVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return tifVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
         }
-        if (i2 != 0) {
-            vsf.h("ProxyBillingActivityV2", "External offer flow finished with billing responseCode: " + i2);
+    }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
+                return false;
+            }
+            h = Boolean.valueOf(z1h.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
         }
-        proxyBillingActivityV2.finish();
+        return h.booleanValue();
     }
 
-    @Override // qsa
-    public final void m(jra jraVar) {
-        lg1 lg1Var = (lg1) jraVar;
-        kv8 kv8Var = new kv8(2);
-        jq2 jq2Var = (jq2) this.b;
-        kv8Var.c = Boolean.valueOf(((rif) jq2Var.c).c == 2);
-        jq2.K(jq2Var, new qth(kv8Var));
-        fth fthVar = (fth) jq2Var.e;
-        g4h.h(fthVar);
-        fthVar.a(lg1Var);
-        lg1Var.l = (tee) jq2Var.f;
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0092 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0093  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            ujd.b("Must call PhenotypeFlag.init() first");
+            return null;
+        }
+        if (e() ? ((Boolean) c(new ei3("gms:phenotype:phenotype_flag:debug_bypass_phenotype", (byte) 2))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = fgf.h;
+                fgf fgfVar = (fgf) concurrentHashMap.get(uri);
+                if (fgfVar == null) {
+                    fgfVar = new fgf(contentResolver, uri);
+                    fgf fgfVar2 = (fgf) concurrentHashMap.putIfAbsent(uri, fgfVar);
+                    if (fgfVar2 == null) {
+                        fgfVar.a.registerContentObserver(fgfVar.b, false, fgfVar.c);
+                    } else {
+                        fgfVar = fgfVar2;
+                    }
+                }
+                this.e = fgfVar;
+            }
+            String str2 = (String) c(new y4b(this, this.e, (byte) 14));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = urh.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = urh.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                        }
+                    }
+                    if (b != null) {
+                        obj2 = d(b);
+                    }
+                }
+                return obj2 != null ? obj2 : this.d;
+            }
+        }
+        obj = null;
+        if (obj == null) {
+        }
     }
 
-    @Override // qsa
-    public final void n(jra jraVar, int i) {
-        kv8 kv8Var = new kv8(6);
-        kv8Var.b = Integer.valueOf(i);
-        qth qthVar = new qth(kv8Var);
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        fth fthVar = (fth) jq2Var.e;
-        g4h.h(fthVar);
-        fthVar.a((lg1) jraVar);
-    }
-
-    @Override // qsa
-    public final /* bridge */ /* synthetic */ void o(jra jraVar) {
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        wpf wpfVar = (wpf) this.b;
-        wpfVar.getClass();
-        lr6 lr6Var = wpf.i;
-        Log.w(lr6Var.a, lr6Var.d("Fail to store SessionState", new Object[0]), exc);
-        wpfVar.b(100);
-    }
-
-    @Override // qsa
-    public final /* bridge */ /* synthetic */ void r(jra jraVar, boolean z) {
-        qth qthVar = new qth(new kv8(4));
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        fth fthVar = (fth) jq2Var.e;
-        g4h.h(fthVar);
-        fthVar.a((lg1) jraVar);
-    }
-
-    @Override // qsa
-    public final void t(jra jraVar, int i) {
-        kv8 kv8Var = new kv8(8);
-        kv8Var.b = Integer.valueOf(i);
-        qth qthVar = new qth(kv8Var);
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        jq2Var.M();
-    }
-
-    @Override // qsa
-    public final void y(jra jraVar, int i) {
-        kv8 kv8Var = new kv8(5);
-        kv8Var.b = Integer.valueOf(i);
-        qth qthVar = new qth(kv8Var);
-        jq2 jq2Var = (jq2) this.b;
-        jq2.K(jq2Var, qthVar);
-        jq2Var.M();
-    }
-
-    public /* synthetic */ tgf(vb5 vb5Var, Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public /* synthetic */ tgf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public /* synthetic */ tgf() {
-        this.a = (byte) 7;
-    }
+    public abstract Object d(String str);
 }

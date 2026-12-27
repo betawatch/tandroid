@@ -1,56 +1,120 @@
 // default package
 
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.webrtc.MediaStreamTrack;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s14 {
-    public static final s14 c;
-    public final t06 a;
-    public final t06 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class s14 extends y7b {
+    public final kj6 b0;
+    public oj6 c0;
+    public boolean d0;
+    public boolean e0;
+    public boolean f0;
 
-    static {
-        vv4 vv4Var = t06.b;
-        tq9 tq9Var = tq9.e;
-        c = new s14(tq9Var, tq9Var);
+    public s14(Context context) {
+        super(null, context, true);
+        this.b0 = new kj6(this);
     }
 
-    public s14(List list, List list2) {
-        this.a = t06.q(list);
-        this.b = t06.q(list2);
-    }
-
-    public final JSONObject a() {
-        JSONObject jSONObject = new JSONObject();
-        t06 t06Var = this.a;
-        boolean isEmpty = t06Var.isEmpty();
-        t06 t06Var2 = this.b;
-        if (isEmpty && t06Var2.isEmpty()) {
-            return jSONObject;
+    @Override // y7b
+    public final ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
         }
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < t06Var.size(); i++) {
-            jSONArray.put(((f50) t06Var.get(i)).getClass().getSimpleName());
-        }
-        try {
-            jSONObject.put(MediaStreamTrack.AUDIO_TRACK_KIND, jSONArray);
-            JSONArray jSONArray2 = new JSONArray();
-            for (int i2 = 0; i2 < t06Var2.size(); i2++) {
-                jSONArray2.put(((r14) t06Var2.get(i2)).getClass().getSimpleName());
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = getLayout().getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !an.E1()) {
+                return clickableSpanArr[0];
             }
-            jSONObject.put(MediaStreamTrack.VIDEO_TRACK_KIND, jSONArray2);
-            return jSONObject;
-        } catch (JSONException e) {
-            rmf.h("Effects", "JSON conversion failed.", e);
-            return new JSONObject();
         }
+        return null;
     }
 
-    public final String toString() {
-        return a().toString();
+    @Override // y7b, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        if (!this.d0) {
+            canvas.translate(this.e0 ? 0.0f : getPaddingLeft(), this.f0 ? 0.0f : getPaddingTop());
+        }
+        if (this.b0.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        kj6 kj6Var = this.b0;
+        if (kj6Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                oj6 oj6Var = new oj6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.c0 = oj6Var;
+                kj6Var.a(oj6Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.c0.i);
+                int spanEnd = spannableString.getSpanEnd(this.c0.i);
+                dj6 b = this.c0.b();
+                b.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                an.i3(new wt3(this, oj6Var, a, (byte) 1), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                kj6Var.e(true);
+                oj6 oj6Var2 = this.c0;
+                if (oj6Var2 != null && (characterStyle = oj6Var2.i) == a) {
+                    if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.c0 = null;
+                    return true;
+                }
+                this.c0 = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                kj6Var.e(true);
+                this.c0 = null;
+            }
+        }
+        return this.c0 != null || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // y7b
+    public void setDisablePaddingsOffset(boolean z) {
+        this.d0 = z;
+    }
+
+    @Override // y7b
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.e0 = z;
+    }
+
+    @Override // y7b
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.f0 = z;
+    }
+
+    @Override // y7b, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

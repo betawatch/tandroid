@@ -1,61 +1,93 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ce9 {
-    public static final ce9 c = new ce9();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final mgf a = new mgf((byte) 1);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ce9 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ de9 b;
 
-    public final bca a(Class cls) {
-        cf4 cf4Var;
-        bca w;
-        Class cls2;
-        d46.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        bca bcaVar = (bca) concurrentHashMap.get(cls);
-        if (bcaVar != null) {
-            return bcaVar;
-        }
-        Class cls3 = eca.a;
-        if (!c45.class.isAssignableFrom(cls) && (cls2 = eca.a) != null && !cls2.isAssignableFrom(cls)) {
-            po6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        lk9 a = ((kx6) this.a.b).a(cls);
-        if ((a.d & 2) == 2) {
-            if (c45.class.isAssignableFrom(cls)) {
-                w = new wj7(eca.c, df4.a, a.a);
-            } else {
-                fee feeVar = eca.b;
-                cf4 cf4Var2 = df4.b;
-                if (cf4Var2 == null) {
-                    dld.b("Protobuf runtime is not correctly loaded.");
-                    return null;
+    public /* synthetic */ ce9(de9 de9Var, byte b) {
+        this.a = b;
+        this.b = de9Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        de9 de9Var = this.b;
+        switch (b) {
+            case 0:
+                de9Var.h0(true);
+                break;
+            case 1:
+                if (!de9Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = de9Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    de9Var.O = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    de9Var.O = false;
+                    de9Var.h0(true);
+                    break;
                 }
-                w = new wj7(feeVar, cf4Var2, a.a);
-            }
-        } else if (c45.class.isAssignableFrom(cls)) {
-            w = aj7.w(a, tz7.b, ik6.b, eca.c, g19.F(a.a()) != 1 ? df4.a : null, qx6.b);
-        } else {
-            sz7 sz7Var = tz7.a;
-            hk6 hk6Var = ik6.a;
-            fee feeVar2 = eca.b;
-            if (g19.F(a.a()) != 1) {
-                cf4 cf4Var3 = df4.b;
-                if (cf4Var3 == null) {
-                    dld.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                cf4Var = cf4Var3;
-            } else {
-                cf4Var = null;
-            }
-            w = aj7.w(a, sz7Var, hk6Var, feeVar2, cf4Var, qx6.a);
+                break;
+            default:
+                de9Var.h0(true);
+                break;
         }
-        bca bcaVar2 = (bca) concurrentHashMap.putIfAbsent(cls, w);
-        return bcaVar2 != null ? bcaVar2 : w;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

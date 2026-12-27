@@ -1,33 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class to1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rx1 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ to1(rx1 rx1Var, long j, long j2, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class to1 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ to1(Object obj, byte b) {
         this.a = b;
-        this.b = rx1Var;
-        this.c = j;
-        this.d = j2;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        rx1 rx1Var = this.b;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean z;
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                rx1Var.fa(j2, j);
-                break;
+                return ((qx1) obj2).y8((TLRPC.MessageEntity) obj);
+            case 1:
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((hh7) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
+                    }
+                } else {
+                    if (peer == null) {
+                        return false;
+                    }
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
+                }
+                return true;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                hh7 hh7Var = (hh7) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (hh7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
+                    }
+                } else if (!(tLObject instanceof TLRPC.Chat) || hh7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
             default:
-                rx1Var.D9(j2, j);
-                break;
+                w85 w85Var = (w85) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = w85Var.U1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    h1c h1cVar = w85Var.U1;
+                    if (z2) {
+                        return !h1cVar.disallow_limited_stargifts || (starGift.can_upgrade && !h1cVar.disallow_unique_stargifts);
+                    }
+                    z = h1cVar.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
     }
 }

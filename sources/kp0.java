@@ -3,7 +3,7 @@
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,14 +20,14 @@ public final /* synthetic */ class kp0 implements Runnable {
         SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                x51 Y = x51.Y();
+                w51 Y = w51.Y();
                 if (Y != null) {
                     Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
                     break;
                 }
                 break;
             default:
-                q51 I = b98.h().I(R.raw.contact_check, qo6.M0(2131749427, null), spannableStringBuilder);
+                p51 I = e88.h().I(R.raw.contact_check, oo6.M0(2131749427, null), spannableStringBuilder);
                 I.u = true;
                 I.j();
                 break;

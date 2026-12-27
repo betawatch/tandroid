@@ -17,11 +17,11 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class m extends FrameLayout {
     public int H;
-    public x4f I;
+    public i3f I;
     public boolean J;
     public String K;
     public String L;
@@ -32,7 +32,7 @@ public final class m extends FrameLayout {
     public int a;
     public final fy b;
     public final bz c;
-    public final xh6 d;
+    public final vh6 d;
     public final gy e;
     public final l f;
     public boolean h;
@@ -47,10 +47,10 @@ public final class m extends FrameLayout {
     public m(o oVar, Activity activity) {
         super(activity);
         this.P = oVar;
-        int i = ord.yl;
+        int i = fqd.yl;
         final byte b = 0;
-        this.x = ord.v0(null, i, false);
-        int v0 = ord.v0(null, i, false);
+        this.x = fqd.v0(null, i, false);
+        int v0 = fqd.v0(null, i, false);
         this.y = v0;
         this.H = v0;
         this.J = false;
@@ -60,22 +60,22 @@ public final class m extends FrameLayout {
         fyVar.setClipToPadding(false);
         fyVar.setPadding(0, an.M(56.0f), 0, 0);
         fyVar.setTopGlowOffset(an.M(56.0f));
-        ((lh3) fyVar.getItemAnimator()).C = false;
+        ((kh3) fyVar.getItemAnimator()).C = false;
         final byte b2 = 1;
         bz bzVar = new bz(oVar, activity, oVar.O != null);
         this.c = bzVar;
         fyVar.setAdapter(bzVar);
-        xh6 xh6Var = new xh6(1, false);
-        this.d = xh6Var;
-        fyVar.setLayoutManager(xh6Var);
+        vh6 vh6Var = new vh6(1, false);
+        this.d = vh6Var;
+        fyVar.setLayoutManager(vh6Var);
         fyVar.setOnScrollListener(new x(this, (byte) 5));
-        addView(fyVar, tzg.c(-1.0f, -1));
+        addView(fyVar, hyg.c(-1.0f, -1));
         gy gyVar = new gy(getContext());
         this.e = gyVar;
         gyVar.setShouldWaitWebViewScroll(true);
         gyVar.setFullSize(true);
         gyVar.setAllowFullSizeSwipe(true);
-        l lVar = new l(this, getContext(), ord.v0(null, ord.X5, false));
+        l lVar = new l(this, getContext(), fqd.v0(null, fqd.X5, false));
         this.f = lVar;
         lVar.setOnCloseRequestedListener(new Runnable(this) { // from class: dy
             public final /* synthetic */ m b;
@@ -140,8 +140,8 @@ public final class m extends FrameLayout {
         });
         lVar.setWebViewProgressListener(new ey(this, b));
         lVar.setDelegate(new hy(this));
-        lVar.setWebViewScrollListener(new g4a((Object) this, (byte) 6));
-        gyVar.addView(lVar, tzg.c(-1.0f, -1));
+        lVar.setWebViewScrollListener(new h3a((Object) this, (byte) 6));
+        gyVar.addView(lVar, hyg.c(-1.0f, -1));
         gyVar.setScrollEndListener(new Runnable(this) { // from class: dy
             public final /* synthetic */ m b;
 
@@ -267,7 +267,7 @@ public final class m extends FrameLayout {
             }
         });
         gyVar.setTopActionBarOffsetY(an.M(56.0f) + an.m);
-        addView(gyVar, tzg.c(-1.0f, -1));
+        addView(gyVar, hyg.c(-1.0f, -1));
         a();
         setType(0);
     }
@@ -279,9 +279,9 @@ public final class m extends FrameLayout {
         l lVar = this.f;
         lVar.f();
         lVar.a = null;
-        int i = ord.yl;
-        this.x = ord.v0(null, i, false);
-        int v0 = ord.v0(null, i, false);
+        int i = fqd.yl;
+        this.x = fqd.v0(null, i, false);
+        int v0 = fqd.v0(null, i, false);
         this.y = v0;
         this.H = v0;
         zx zxVar = this.r;
@@ -348,10 +348,10 @@ public final class m extends FrameLayout {
         o oVar = this.P;
         qy qyVar = oVar.O;
         if (z) {
-            int s = ord.s(ord.v0(null, ord.yl, false), i);
+            int s = fqd.s(fqd.v0(null, fqd.yl, false), i);
             this.x = s;
             if (this == oVar.y0[0]) {
-                if (pxa.q0) {
+                if (pwa.q0) {
                     oVar.l0.d(s, true);
                 }
                 if (qyVar != null) {
@@ -359,10 +359,10 @@ public final class m extends FrameLayout {
                 }
             }
         } else {
-            int s2 = ord.s(-1, i);
+            int s2 = fqd.s(-1, i);
             this.y = s2;
             if (this == oVar.y0[0]) {
-                if (pxa.q0) {
+                if (pwa.q0) {
                     oVar.l0.setMenuColors(s2);
                 }
                 if (qyVar != null) {
@@ -374,7 +374,7 @@ public final class m extends FrameLayout {
     }
 
     public int getActionBarColor() {
-        return (e() && pxa.q0) ? this.x : ord.v0(null, ord.yl, false);
+        return (e() && pwa.q0) ? this.x : fqd.v0(null, fqd.yl, false);
     }
 
     public bz getAdapter() {
@@ -382,7 +382,7 @@ public final class m extends FrameLayout {
     }
 
     public int getBackgroundColor() {
-        return (e() && pxa.q0) ? this.n ? ord.v0(null, ord.yl, false) : this.y : ord.v0(null, ord.yl, false);
+        return (e() && pwa.q0) ? this.n ? fqd.v0(null, fqd.yl, false) : this.y : fqd.v0(null, fqd.yl, false);
     }
 
     public float getListTop() {
@@ -408,7 +408,7 @@ public final class m extends FrameLayout {
         return height;
     }
 
-    public oo9 getListView() {
+    public pn9 getListView() {
         return this.b;
     }
 
@@ -420,16 +420,16 @@ public final class m extends FrameLayout {
             if (f >= 0.0f) {
                 return f;
             }
-            xh6 xh6Var = this.d;
-            int K0 = xh6Var.K0();
-            if (xh6Var.m(K0) != null) {
+            vh6 vh6Var = this.d;
+            int K0 = vh6Var.K0();
+            if (vh6Var.m(K0) != null) {
                 int[] iArr = this.c.N;
                 fy fyVar = this.b;
                 if (iArr != null) {
                     int i = K0 - 1;
                     return Utilities.l((((i < 0 || i >= iArr.length) ? 0 : iArr[i]) + ((K0 != 0 || qyVar == null) ? -r4.getTop() : 0)) / Math.max(1, r5.O - fyVar.getHeight()));
                 }
-                int M0 = xh6Var.M0();
+                int M0 = vh6Var.M0();
                 if (qyVar != null) {
                     if (K0 < 1) {
                         K0 = 1;
@@ -438,8 +438,8 @@ public final class m extends FrameLayout {
                         M0 = 1;
                     }
                 }
-                int A = xh6Var.A() - 2;
-                View m = M0 >= A ? xh6Var.m(A) : xh6Var.m(K0);
+                int A = vh6Var.A() - 2;
+                View m = M0 >= A ? vh6Var.m(A) : vh6Var.m(K0);
                 if (m != null) {
                     float width = getWidth() / (r0 - 1);
                     float measuredHeight = m.getMeasuredHeight();
@@ -473,19 +473,19 @@ public final class m extends FrameLayout {
                         if (parse2.getHost() != null) {
                             parse = parse2;
                         }
-                        String a = g31.a(parse.getHost());
+                        String a = f31.a(parse.getHost());
                         String[] split = a.split("\\.");
-                        if (split.length > 2 && (tvVar = this.P.l0) != null && ns5.h(a, tvVar.I) > an.q.x - an.M(162.0f)) {
+                        if (split.length > 2 && (tvVar = this.P.l0) != null && ls5.h(a, tvVar.I) > an.q.x - an.M(162.0f)) {
                             a = split[split.length - 2] + '.' + split[split.length - 1];
                         }
-                        uri = g31.x(parse, null, "", a, null);
+                        uri = f31.x(parse, null, "", a, null);
                     } catch (Exception e) {
-                        mk4.g(e, false);
+                        lk4.g(e, false);
                     }
                     uri = URLDecoder.decode(uri.replaceAll("\\+", "%2b"), "UTF-8");
                 }
             } catch (Exception e2) {
-                mk4.g(e2, true);
+                lk4.g(e2, true);
             }
             if (uri.startsWith("//")) {
                 uri = uri.substring(2);
@@ -542,9 +542,9 @@ public final class m extends FrameLayout {
         if (!this.n || (zxVar = this.r) == null) {
             return;
         }
-        int i = ord.yl;
-        zxVar.b(an.B(ord.v0(null, i, false)) <= 0.721f, false);
-        qsd.h(i, null, this.r);
+        int i = fqd.yl;
+        zxVar.b(an.B(fqd.v0(null, i, false)) <= 0.721f, false);
+        hrd.h(i, null, this.r);
     }
 
     public void setLastVisible(boolean z) {
@@ -593,24 +593,24 @@ public final class m extends FrameLayout {
                 l lVar = this.f;
                 if (cy0Var != null) {
                     cy0Var.onResume();
-                    lVar.L(mfe.w0, wxVar.b, wxVar.d, wxVar.x, false);
+                    lVar.L(aee.w0, wxVar.b, wxVar.d, wxVar.x, false);
                     g(wxVar.q, true);
                     g(wxVar.r, false);
                 } else {
                     String str = wxVar.x;
                     if (str != null) {
-                        lVar.q(mfe.w0, str, false);
+                        lVar.q(aee.w0, str, false);
                     }
                 }
             }
-            x4f x4fVar = this.I;
-            if (x4fVar != null) {
-                x4fVar.a();
-                x4f x4fVar2 = this.I;
-                TLRPC.TL_webPage tL_webPage = x4fVar2.j;
+            i3f i3fVar = this.I;
+            if (i3fVar != null) {
+                i3fVar.a();
+                i3f i3fVar2 = this.I;
+                TLRPC.TL_webPage tL_webPage = i3fVar2.j;
                 if (tL_webPage != null) {
-                    z4f.o(tL_webPage);
-                    x4fVar2.j = null;
+                    k3f.o(tL_webPage);
+                    i3fVar2.j = null;
                 }
                 this.I = null;
             }

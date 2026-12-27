@@ -3,48 +3,44 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rbc extends x9c {
-    public TLRPC.DraftMessage draft;
+public final class rbc extends p8c {
+    public int date;
+    public String device;
     private int flags;
-    public TLRPC.Peer peer;
-    public TLRPC.Peer saved_peer_id;
-    public int top_msg_id;
+    public long hash;
+    public String location;
+    public boolean unconfirmed;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDraftMessage";
+        return "updateNewAuthorization";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unconfirmed = TLObject.hasFlag(readInt32, 1);
+        this.hash = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+            this.date = inputSerializedData.readInt32(z);
+            this.device = inputSerializedData.readString(z);
+            this.location = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.draft = TLRPC.DraftMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-302247650);
-        int flag = TLObject.setFlag(this.flags, 2, this.saved_peer_id != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1991136273);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.hash);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
+            outputSerializedData.writeInt32(this.date);
+            outputSerializedData.writeString(this.device);
+            outputSerializedData.writeString(this.location);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
-        this.draft.serializeToStream(outputSerializedData);
     }
 }

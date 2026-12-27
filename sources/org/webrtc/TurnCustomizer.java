@@ -1,11 +1,11 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public class TurnCustomizer {
     private final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     interface Natives {
         void freeTurnCustomizer(long j);
     }
@@ -20,7 +20,7 @@ public class TurnCustomizer {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new zwd((byte) 12));
+        this.lifecycleLock.dispose(new mvd((byte) 12));
     }
 
     public long getNativeTurnCustomizer() {

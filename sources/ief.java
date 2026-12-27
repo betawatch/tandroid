@@ -1,55 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ief extends zcf implements yb5, zb5 {
-    public static final f46 l = nef.a;
-    public final Context c;
-    public final lq9 d;
-    public final f46 e;
-    public final Set f;
-    public final tl4 i;
-    public l3b j;
-    public wdf k;
+public final class ief implements Runnable {
+    public static final ek0 c = new ek0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final okb b;
 
-    public ief(Context context, lq9 lq9Var, tl4 tl4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = lq9Var;
-        this.i = tl4Var;
-        this.f = (Set) tl4Var.b;
-        this.e = l;
+    public ief(String str) {
+        t2h.f(str);
+        this.a = str;
+        this.b = new okb(null, (byte) 0);
     }
 
-    @Override // zcf
-    public final void U(cff cffVar) {
-        this.d.post(new z15((Object) this, (Object) cffVar, false, (byte) 16));
-    }
-
-    @Override // yb5
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // zb5
-    public final void onConnectionFailed(nx2 nx2Var) {
-        this.k.b(nx2Var);
-    }
-
-    @Override // yb5
-    public final void onConnectionSuspended(int i) {
-        wdf wdfVar = this.k;
-        udf udfVar = (udf) wdfVar.f.s.get(wdfVar.b);
-        if (udfVar != null) {
-            if (udfVar.k) {
-                udfVar.k(new nx2(17, null, null));
+    @Override // java.lang.Runnable
+    public final void run() {
+        ek0 ek0Var = c;
+        Status status = Status.h;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
             } else {
-                udfVar.onConnectionSuspended(i);
+                Log.e(ek0Var.b, ek0Var.b("Unable to revoke access!", new Object[0]));
             }
+            ek0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(ek0Var.b, ek0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(ek0Var.b, ek0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
+        this.b.a(status);
     }
 }

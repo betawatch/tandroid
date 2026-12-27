@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ npb b;
+import android.view.ViewTreeObserver;
+import android.widget.TextView;
 
-    public /* synthetic */ pob(npb npbVar, byte b) {
-        this.a = b;
-        this.b = npbVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class pob implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ TextView a;
+    public final /* synthetic */ uub b;
+    public final /* synthetic */ TextView c;
+    public final /* synthetic */ av9 d;
+
+    public pob(av9 av9Var, TextView textView, uub uubVar, TextView textView2) {
+        this.d = av9Var;
+        this.a = textView;
+        this.b = uubVar;
+        this.c = textView2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        npb npbVar = this.b;
-        switch (b) {
-            case 0:
-                npbVar.s = true;
-                npbVar.l.edit().putBoolean("read_loaded", true).apply();
-                break;
-            case 1:
-            default:
-                npbVar.R = false;
-                npbVar.S = null;
-                break;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int[] iArr = new int[2];
+        TextView textView = this.a;
+        textView.getLocationOnScreen(iArr);
+        int M = an.M(24.0f) + iArr[1];
+        int measuredHeight = this.b.getMeasuredHeight();
+        av9 av9Var = this.d;
+        if (M > measuredHeight) {
+            textView.setLayoutParams(hyg.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(hyg.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            av9Var.requestLayout();
         }
+        av9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 }

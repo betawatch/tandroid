@@ -1,48 +1,49 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lp6 extends d6 {
-    public final /* synthetic */ xp6 a;
+public final class lp6 extends wp6 {
+    public boolean h0;
+    public final /* synthetic */ vp6 i0;
 
-    public lp6(xp6 xp6Var) {
-        this.a = xp6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lp6(vp6 vp6Var, Context context, int i, long j, bqd bqdVar, boolean z, boolean z2) {
+        super(context, i, j, false, bqdVar, false, z, z2);
+        this.i0 = vp6Var;
+        this.h0 = true;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        xp6 xp6Var = this.a;
-        if (i == -1) {
-            xp6Var.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 5) {
-                xp6Var.K0(false);
-                return;
+    @Override // wp6
+    public final void J() {
+        this.i0.J0(null);
+    }
+
+    @Override // wp6
+    public final void N(ArrayList arrayList) {
+        int i;
+        vp6 vp6Var = this.i0;
+        hh7 hh7Var = vp6Var.M0;
+        if (hh7Var != null && hh7Var.O3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    qp6 qp6Var = (qp6) arrayList.get(i2);
+                    if (qp6Var != null && !nee.D(qp6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
             }
-            if (i == 6) {
-                xp6Var.J0(null);
-                return;
+            if (this.h0 && i == 1) {
+                vp6Var.t0 = ((qp6) arrayList.get(0)).a;
             }
-            if ((i == 2 || i == 3 || i == 4) && xp6Var.I != null) {
-                xp6Var.L0();
-                xp6Var.I.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
+            this.h0 = false;
+            vp6Var.Z.setVisibility(i != 1 ? 8 : 0);
         }
-        try {
-            TLRPC.GeoPoint geoPoint = xp6Var.M0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            xp6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+        super.N(arrayList);
     }
 }

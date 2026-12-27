@@ -1,26 +1,33 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ge5 extends PasscodeActivity {
-    public final /* synthetic */ boolean[] a0;
-    public final /* synthetic */ qhe b0;
+public final class ge5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ xfe h;
+    public final /* synthetic */ c n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ge5(boolean[] zArr, qhe qheVar) {
-        super(3);
-        this.a0 = zArr;
-        this.b0 = qheVar;
+    public ge5(c cVar, String str, long j, String str2, byte[] bArr, xfe xfeVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = xfeVar;
     }
 
-    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.a0[0]) {
+    @Override // java.lang.Runnable
+    public final synchronized void run() {
+        if (this.a) {
             return;
         }
-        this.b0.a("PASSCODE_FAILED");
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new ui2((Object) this, (Object) this.h, (byte) 21));
     }
 }

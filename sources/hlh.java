@@ -1,6 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class hlh {
+public final class hlh {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final /* synthetic */ byte e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public hlh(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
+    }
+
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String hlhVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(hlhVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(hlhVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setResult(bundle);
+    }
+
+    public final void c(n60 n60Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String hlhVar = toString();
+            String obj = n60Var.toString();
+            StringBuilder sb = new StringBuilder(hlhVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(hlhVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setException(n60Var);
+    }
+
+    public final String toString() {
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
+    }
 }

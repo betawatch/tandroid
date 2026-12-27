@@ -1,79 +1,62 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qda implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ yda b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ArrayList e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class qda implements TextWatcher {
+    public final h40 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ qda(yda ydaVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = ydaVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    public qda(n7 n7Var, h40 h40Var) {
+        this.a = h40Var;
+        this.b = n7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        yda ydaVar = this.b;
-        switch (b) {
-            case 0:
-                int i = ydaVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String D = hk4.D(((vh7) arrayList2.get(i2)).I0());
-                    if (D != null && D.toLowerCase().contains(str)) {
-                        vh7 vh7Var = new vh7(i, ((vh7) arrayList2.get(i2)).k, false, false);
-                        vh7Var.z0 = ((vh7) arrayList2.get(i2)).z0;
-                        vh7Var.Y5(ydaVar.O, true);
-                        arrayList3.add(vh7Var);
-                    }
+    public final void a() {
+        this.e = true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
+        }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
+            return;
+        }
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            h40 h40Var = this.a;
+            if (h40Var.c()) {
+                if (z) {
+                    h40Var.i();
+                } else {
+                    h40Var.h();
                 }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String D2 = hk4.D(((vh7) arrayList.get(i3)).I0());
-                    if (D2 != null && D2.toLowerCase().contains(str)) {
-                        vh7 vh7Var2 = new vh7(i, ((vh7) arrayList.get(i3)).k, false, false);
-                        vh7Var2.z0 = ((vh7) arrayList.get(i3)).z0;
-                        vh7Var2.Y5(ydaVar.O, true);
-                        arrayList4.add(vh7Var2);
-                    }
-                }
-                an.h3(new qda(ydaVar, str, arrayList3, arrayList4));
-                break;
-            default:
-                hmb hmbVar = ydaVar.a;
-                if (str.equals(ydaVar.P)) {
-                    if (ydaVar.r == 0) {
-                        ydaVar.R.b(0);
-                    }
-                    ydaVar.e(arrayList2, arrayList, true);
-                    if (ydaVar.r == 0) {
-                        hmbVar.e(false, true);
-                        pj6 pj6Var = hmbVar.e;
-                        hmbVar.d.setText(qo6.M0(2131745362, null));
-                        pj6Var.setVisibility(0);
-                        pj6Var.setText(qo6.M0(2131745369, null));
-                        break;
-                    }
-                }
-                break;
+                this.d = z;
+            }
         }
     }
 
-    public /* synthetic */ qda(yda ydaVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = ydaVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

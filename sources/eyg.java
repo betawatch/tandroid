@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class eyg implements t68 {
-    public static final eyg a = new eyg();
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class eyg {
+    public static boolean a(bf6 bf6Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(bf6Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && bf6Var == bf6.h);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(bf6 bf6Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        bf6[] values = bf6.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            bf6 bf6Var2 = values[i];
+            packageManager.setComponentEnabledSetting(bf6Var2.a(context), bf6Var2 == bf6Var ? 1 : 2, 1);
         }
-        throw null;
     }
 }

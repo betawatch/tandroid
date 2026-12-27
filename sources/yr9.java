@@ -1,17 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface yr9 {
-    void B0();
+public final /* synthetic */ class yr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zr9 b;
 
-    void F();
+    public /* synthetic */ yr9(zr9 zr9Var, byte b) {
+        this.a = b;
+        this.b = zr9Var;
+    }
 
-    void H();
-
-    void J();
-
-    void L0();
-
-    boolean T();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zr9 zr9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = zr9Var.a;
+                as9 as9Var = zr9Var.w;
+                if (i != 0) {
+                    as9Var.onBackPressed();
+                    break;
+                } else {
+                    as9Var.dismiss();
+                    break;
+                }
+            default:
+                an.J3(zr9Var.n.d);
+                break;
+        }
+    }
 }

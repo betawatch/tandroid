@@ -1,144 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ek3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ hk3 d;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
 
-    public /* synthetic */ ek3(gk3 gk3Var, Runnable runnable, hk3 hk3Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ek3 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ek3(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = gk3Var;
-        this.c = runnable;
-        this.d = hk3Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
         byte b = this.a;
-        final hk3 hk3Var = this.d;
-        final Runnable runnable = this.c;
-        gk3 gk3Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                gk3Var.a.execute(new Runnable() { // from class: ck3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        hk3 hk3Var2 = hk3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b3) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((jk3) hk3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((jk3) hk3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                jk3 jk3Var = (jk3) hk3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    jk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    jk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b3 = 2;
-                gk3Var.a.execute(new Runnable() { // from class: ck3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        hk3 hk3Var2 = hk3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b32) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((jk3) hk3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((jk3) hk3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                jk3 jk3Var = (jk3) hk3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    jk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    jk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                break;
+                return ((fk3) obj3).a.submit(new tj3((Callable) obj2, (gk3) obj, (byte) 1));
             default:
-                final byte b4 = 1;
-                gk3Var.a.execute(new Runnable() { // from class: ck3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        hk3 hk3Var2 = hk3Var;
-                        Runnable runnable2 = runnable;
-                        switch (b32) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((jk3) hk3Var2.b).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((jk3) hk3Var2.b).l(e2);
-                                    return;
-                                }
-                            default:
-                                jk3 jk3Var = (jk3) hk3Var2.b;
-                                try {
-                                    runnable2.run();
-                                    jk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    jk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                break;
+                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
         }
     }
 }

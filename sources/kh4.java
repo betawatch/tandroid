@@ -1,80 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kh4 extends vg0 {
-    public boolean K;
-    public int L;
-    public vh7 M;
-    public float N;
-    public final Paint O;
-    public final sz6 P;
+public final class kh4 {
+    public final View a;
+    public final Bitmap b;
+    public boolean c;
+    public final Paint d = new Paint(2);
+    public float e;
 
-    public kh4(Context context) {
-        super(context);
-        this.N = 1.0f;
-        Paint paint = new Paint(1);
-        this.O = paint;
-        sz6 sz6Var = new sz6();
-        this.P = sz6Var;
-        paint.setColor(1711276032);
-        sz6Var.d(0, false);
-        sz6Var.c(-1);
+    public kh4(View view, Bitmap bitmap) {
+        this.a = view;
+        this.b = bitmap;
     }
 
-    @Override // vg0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        nb2.e(this);
-    }
-
-    @Override // vg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        kh4 kh4Var;
-        Canvas canvas2;
-        vh7 vh7Var;
-        super.onDraw(canvas);
-        if (this.K || (vh7Var = this.M) == null || PhotoViewer.O0(vh7Var)) {
-            kh4Var = this;
-            canvas2 = canvas;
-            nb2.e(kh4Var);
-        } else {
-            fo l = getImageReceiver().l();
-            if (l != null) {
-                kh4Var = this;
-                canvas2 = canvas;
-                nb2.a(kh4Var, canvas2, this.L, this.M, l, getImageReceiver(), 34);
-            } else {
-                kh4Var = this;
-                canvas2 = canvas;
-                nb2.e(kh4Var);
-            }
+    public static kh4 a(View view) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return null;
         }
-        if (!kh4Var.K || kh4Var.N <= 0.0f) {
-            return;
+        int width = view.getWidth();
+        int height = view.getHeight();
+        if (width <= 0 || height <= 0 || width * height > 4000000) {
+            return null;
         }
-        int width = kh4Var.getWidth() / 2;
-        int height = kh4Var.getHeight() / 2;
-        int M = an.M(22.0f);
-        float V1 = an.V1(0.5f, 1.0f, kh4Var.N);
-        canvas2.save();
-        float f = width;
-        float f2 = height;
-        canvas2.scale(V1, V1, f, f2);
-        int i = (int) (kh4Var.N * 102.0f);
-        Paint paint = kh4Var.O;
-        paint.setAlpha(i);
-        canvas2.drawCircle(f, f2, M, paint);
-        float f3 = kh4Var.N;
-        sz6 sz6Var = kh4Var.P;
-        sz6Var.o = f3;
-        sz6Var.setBounds(width - M, height - M, width + M, height + M);
-        sz6Var.draw(canvas2);
-        canvas2.restore();
+        try {
+            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            float alpha = view.getAlpha();
+            view.setAlpha(1.0f);
+            view.draw(canvas);
+            view.setAlpha(alpha);
+            return new kh4(view, createBitmap);
+        } catch (Throwable unused) {
+            return null;
+        }
     }
 }

@@ -1,221 +1,233 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import android.graphics.drawable.Drawable;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class nud {
-    public float b;
-    public float c;
-    public RuntimeShader j;
-    public Paint k;
-    public Paint l;
-    public Paint p;
-    public final /* synthetic */ oud q;
-    public final int[] a = {1, 2, 4, 8, 16, 32, 64, 128, 256, 4};
-    public final mud[] d = new mud[2];
-    public final mud[] e = new mud[2];
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path m = new Path();
-    private final Path n = new Path();
-    public final PathMeasure o = new PathMeasure();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class nud {
+    public static final jud a = new jud();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public nud(oud oudVar) {
-        this.q = oudVar;
+    static {
+        String str = ufe.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    public static void a(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f3 <= 0.0f) {
-            return;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == oy6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        renderNode.setPivotX(f5);
-        renderNode.setPivotY(f6);
-        renderNode.setScaleX(f4);
-        renderNode.setScaleY(f4);
-        renderNode.setTranslationX(f);
-        renderNode.setTranslationY(f2);
-        renderNode.setAlpha(f3);
-        canvas.drawRenderNode(renderNode);
+        return o() - 1;
     }
 
-    public static void f(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f6 <= 0.0f) {
-            return;
+    public final int d(int i, kud kudVar, mud mudVar, int i2, boolean z) {
+        int i3 = f(i, kudVar, false).c;
+        if (m(i3, mudVar, 0L).n != i) {
+            return i + 1;
         }
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(f5);
-        renderNode.setScaleY(f5);
-        renderNode.setTranslationX(f - (f3 * f5));
-        renderNode.setTranslationY(f2 - (f4 * f5));
-        renderNode.setAlpha(f6);
-        canvas.drawRenderNode(renderNode);
-    }
-
-    public static void g(Canvas canvas, mud mudVar, int i, float f, float f2, float f3) {
-        float l = l(f3, 0.65f, 1.0f);
-        float f4 = 1.0f - f3;
-        a(canvas, mudVar.a[i], mudVar.h - (f * f4), mudVar.i - (f2 * f4), l, an.V1(0.92f, 1.0f, l), mudVar.j, mudVar.k);
-    }
-
-    public static void h(Canvas canvas, mud mudVar, int i, float f, float f2, float f3) {
-        float l = l(f3, 0.0f, 0.35f);
-        a(canvas, mudVar.a[i], (f * f3) + mudVar.h, (f2 * f3) + mudVar.i, 1.0f - l, an.V1(1.0f, 0.92f, l), mudVar.j, mudVar.k);
-    }
-
-    public static void i(RectF rectF, mud mudVar) {
-        RectF[] rectFArr = mudVar.b;
-        if (rectFArr[2].isEmpty()) {
-            return;
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
         }
-        rectF.left -= Math.max(0.0f, rectFArr[2].left - rectFArr[1].left);
+        return m(e, mudVar, 0L).m;
     }
 
-    public static void j(float f, RectF rectF, RectF rectF2, RectF rectF3) {
-        rectF.set(an.V1(rectF2.left, rectF3.left, f), an.V1(rectF2.top, rectF3.top, f), an.V1(rectF2.right, rectF3.right, f), an.V1(rectF2.bottom, rectF3.bottom, f));
-    }
-
-    public static void k(RectF rectF, mud mudVar, RectF rectF2) {
-        RectF[] rectFArr = mudVar.b;
-        rectF.set(rectFArr[2]);
-        if (!rectFArr[4].isEmpty()) {
-            if (rectF.isEmpty()) {
-                rectF.set(rectFArr[4]);
-            } else {
-                rectF.union(rectFArr[4]);
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
-        }
-        if (!rectFArr[3].isEmpty()) {
-            if (rectF.isEmpty()) {
-                rectF.set(rectFArr[3]);
-            } else {
-                rectF.union(rectFArr[3]);
+            if (i2 != 2) {
+                ujd.a();
+                return 0;
             }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        if (!rectF.isEmpty()) {
-            rectF.offset(mudVar.h, mudVar.i);
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof nud) {
+                nud nudVar = (nud) obj;
+                if (nudVar.o() == o() && nudVar.h() == h()) {
+                    mud mudVar = new mud();
+                    kud kudVar = new kud();
+                    mud mudVar2 = new mud();
+                    kud kudVar2 = new kud();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == nudVar.a(true) && (c2 = c(true)) == nudVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == nudVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, kudVar, true).equals(nudVar.f(i2, kudVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, mudVar, 0L).equals(nudVar.m(i, mudVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public kud f(int i, kud kudVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = oy6.h;
         } else {
-            rectF.set(rectF2);
-            rectF.inset((rectF2.width() / 2.0f) - 1.0f, (rectF2.height() / 2.0f) - 1.0f);
+            num = null;
+            obj = null;
         }
+        ha haVar = ha.c;
+        kudVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return kudVar;
     }
 
-    public static float l(float f, float f2, float f3) {
-        return Math.max(0.0f, Math.min(1.0f, (f - f2) / (f3 - f2)));
+    public kud g(Object obj, kud kudVar) {
+        return f(b(obj), kudVar, true);
     }
 
-    public final void b(Canvas canvas, mud mudVar, float f, float f2, float f3) {
-        RectF rectF = mudVar.c;
-        if (f3 <= 0.0f || rectF.isEmpty()) {
-            return;
-        }
-        if (this.p == null) {
-            Paint paint = new Paint(1);
-            this.p = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            this.p.setStrokeCap(Paint.Cap.ROUND);
-            this.p.setStrokeJoin(Paint.Join.ROUND);
-            this.p.setStrokeWidth(an.M(2.0f));
-        }
-        this.p.setColor(ord.q1(Math.min(1.0f, 3.0f * f3), mudVar.d));
-        Path path = this.m;
-        float f4 = rectF.left;
-        float f5 = rectF.top;
-        float f6 = rectF.right;
-        float f7 = rectF.bottom;
-        float[] fArr = wf2.Ee;
-        float M = an.M(7.0f);
-        path.rewind();
-        path.moveTo(f4, f7);
-        path.lineTo(f4, f5 + M);
-        path.quadTo(f4, f5, M + f4, f5);
-        path.lineTo(f6, f5);
-        Path path2 = this.m;
-        PathMeasure pathMeasure = this.o;
-        pathMeasure.setPath(path2, false);
-        this.n.rewind();
-        pathMeasure.getSegment(0.0f, pathMeasure.getLength() * f3, this.n, true);
-        canvas.save();
-        canvas.translate(f, f2);
-        canvas.drawPath(this.n, this.p);
-        canvas.restore();
+    public int h() {
+        return 1;
     }
 
-    public final void c(Canvas canvas, RenderNode renderNode, RectF rectF, float f) {
-        if (f <= 0.0f || rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-            return;
+    public final int hashCode() {
+        int i;
+        mud mudVar = new mud();
+        kud kudVar = new kud();
+        int o = o() + q28.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, mudVar, 0L).hashCode();
+            i2++;
         }
-        RectF rectF2 = this.h;
-        if (rectF2.width() <= 0.0f || rectF2.height() <= 0.0f) {
-            return;
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, kudVar, true).hashCode();
         }
-        float width = rectF2.width() / rectF.width();
-        float height = rectF2.height() / rectF.height();
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(width);
-        renderNode.setScaleY(height);
-        renderNode.setTranslationX(rectF2.left - (rectF.left * width));
-        renderNode.setTranslationY(rectF2.top - (rectF.top * height));
-        renderNode.setAlpha(f);
-        canvas.drawRenderNode(renderNode);
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
     }
 
-    public final void d(Canvas canvas, mud mudVar, float f, float f2, float f3, float f4, float f5) {
-        RectF rectF = mudVar.b[2];
-        float f6 = f3 / (mudVar.g - mudVar.f);
-        float M = an.M(1.0f);
-        boolean z = mudVar.f - rectF.left > M;
-        boolean z2 = rectF.right - mudVar.g > M;
-        float f7 = z ? f - M : 0.0f;
-        oud oudVar = this.q;
-        float width = z2 ? f + f3 + M : oudVar.getWidth();
-        canvas.save();
-        canvas.clipRect(f7, 0.0f, width, oudVar.getHeight());
-        f(canvas, mudVar.a[2], f, f2, mudVar.f, rectF.centerY(), f6, f4);
-        canvas.restore();
-        if (z || z2) {
-            canvas.save();
-            canvas.clipOutRect(f7, 0.0f, width, oudVar.getHeight());
-            f(canvas, mudVar.a[9], f, f2, mudVar.f, rectF.centerY(), f6, f5);
-            canvas.restore();
-        }
+    public final Pair i(mud mudVar, kud kudVar, int i, long j) {
+        Pair j2 = j(mudVar, kudVar, i, j, 0L);
+        j2.getClass();
+        return j2;
     }
 
-    public final void e(Canvas canvas, Drawable drawable) {
-        float f = this.b;
-        oud oudVar = this.q;
-        int measuredWidth = oudVar.getMeasuredWidth();
-        int measuredHeight = oudVar.getMeasuredHeight();
-        if (this.j == null || !canvas.isHardwareAccelerated()) {
-            oudVar.b(canvas, drawable, (int) ((1.0f - f) * 255.0f));
-            return;
+    public final Pair j(mud mudVar, kud kudVar, int i, long j, long j2) {
+        v2h.j(i, o());
+        m(i, mudVar, j2);
+        if (j == -9223372036854775807L) {
+            j = mudVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
         }
-        float M = an.M(28.0f);
-        float f2 = measuredHeight;
-        double d = f2;
-        float f3 = measuredWidth;
-        float A = ayb.A(M, 2.0f, (float) Math.max(Math.hypot(this.c, d), Math.hypot(f3 - this.c, d)), f);
-        this.j.setFloatUniform("center", this.c, f2);
-        this.j.setFloatUniform("radius", A);
-        this.j.setFloatUniform("feather", M);
-        this.j.setFloatUniform("rim", ord.I.o() ? 0.04f : 0.08f);
-        this.j.setFloatUniform("mode", 0.0f);
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f3, f2, null);
-        oudVar.b(canvas, drawable, e38.d4);
-        canvas.drawRect(0.0f, 0.0f, f3, f2, this.k);
-        canvas.restoreToCount(saveLayer);
-        this.j.setFloatUniform("mode", 1.0f);
-        canvas.drawRect(0.0f, 0.0f, f3, f2, this.l);
+        int i2 = mudVar.m;
+        f(i2, kudVar, false);
+        while (i2 < mudVar.n && kudVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, kudVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, kudVar, true);
+        long j3 = j - kudVar.e;
+        long j4 = kudVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = kudVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                ujd.a();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return oy6.h;
+    }
+
+    public mud m(int i, mud mudVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, mud mudVar) {
+        m(i, mudVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

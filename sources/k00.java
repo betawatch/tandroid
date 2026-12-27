@@ -42,15 +42,15 @@ import java.util.TreeSet;
 import java.util.concurrent.Executor;
 import org.telegram.utils.twidget.y;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class k00 {
     public static float a = -1.0f;
     public static RenderEffect b;
 
-    public static void A(dr drVar, ex8 ex8Var) {
+    public static void A(dr drVar, ew8 ew8Var) {
         LogSessionId logSessionId;
-        LogSessionId a2 = ex8Var.a();
+        LogSessionId a2 = ew8Var.a();
         logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
         if (a2.equals(logSessionId)) {
             return;
@@ -67,34 +67,34 @@ public abstract class k00 {
         mediaFormat.setString("log-session-id", logSessionId.getStringId());
     }
 
-    public static void C(sa7 sa7Var, ComponentName componentName) {
+    public static void C(ea7 ea7Var, ComponentName componentName) {
         try {
-            MediaSession mediaSession = ((ia7) sa7Var.b).a;
+            MediaSession mediaSession = ((u97) ea7Var.b).a;
             mediaSession.getClass();
             mediaSession.setMediaButtonBroadcastReceiver(componentName);
         } catch (IllegalArgumentException e) {
             if (!Build.MANUFACTURER.equals("motorola")) {
                 throw e;
             }
-            rmf.e("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
+            flf.e("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
         }
     }
 
     public static ColorFilter D(int i) {
         BlendMode blendMode;
-        tx1.j();
+        sx1.j();
         blendMode = BlendMode.SRC_IN;
         return new BlendModeColorFilter(i, blendMode);
     }
 
-    public static void a(y yVar, i7b i7bVar, g7f g7fVar, int i, jq2 jq2Var, RectF rectF, float[] fArr, d8f d8fVar, float f) {
+    public static void a(y yVar, j6b j6bVar, r5f r5fVar, int i, iq2 iq2Var, RectF rectF, float[] fArr, o6f o6fVar, float f) {
         Path path;
-        RenderEffect k = k(jq2Var, f, Shader.TileMode.CLAMP);
+        RenderEffect k = k(iq2Var, f, Shader.TileMode.CLAMP);
         Matrix matrix = new Matrix();
-        if (k == null || !((Matrix) i7bVar.f).invert(matrix) || rectF.isEmpty()) {
+        if (k == null || !((Matrix) j6bVar.f).invert(matrix) || rectF.isEmpty()) {
             return;
         }
-        if (yVar.q(i7bVar, new RectF(rectF), y.k(jq2Var, new RectF(rectF)))) {
+        if (yVar.q(j6bVar, new RectF(rectF), y.k(iq2Var, new RectF(rectF)))) {
             int floor = (int) Math.floor(r3.left * f);
             int floor2 = (int) Math.floor(r3.top * f);
             int ceil = (int) Math.ceil(r3.right * f);
@@ -107,10 +107,10 @@ public abstract class k00 {
                 beginRecording.translate(-floor, -floor2);
                 beginRecording.scale(f, f);
                 beginRecording.concat(matrix);
-                yVar.f(beginRecording, g7fVar, i, d8fVar, f, false);
+                yVar.f(beginRecording, r5fVar, i, o6fVar, f, false);
                 renderNode.endRecording();
                 renderNode.setRenderEffect(k);
-                Canvas canvas = (Canvas) i7bVar.d;
+                Canvas canvas = (Canvas) j6bVar.d;
                 canvas.save();
                 path = yVar.f;
                 path.rewind();
@@ -129,10 +129,10 @@ public abstract class k00 {
         }
     }
 
-    public static Canvas b(y yVar, c8f c8fVar, RectF rectF, jq2 jq2Var, float f) {
+    public static Canvas b(y yVar, n6f n6fVar, RectF rectF, iq2 iq2Var, float f) {
         Shader.TileMode tileMode;
         tileMode = Shader.TileMode.DECAL;
-        RenderEffect k = k(jq2Var, f, tileMode);
+        RenderEffect k = k(iq2Var, f, tileMode);
         if (k == null) {
             return null;
         }
@@ -144,13 +144,13 @@ public abstract class k00 {
             return null;
         }
         RenderNode renderNode = new RenderNode("widget-filter");
-        c8fVar.d = floor;
-        c8fVar.e = floor2;
+        n6fVar.d = floor;
+        n6fVar.e = floor2;
         renderNode.setPosition(floor, floor2, ceil, ceil2);
         renderNode.setRenderEffect(k);
-        c8fVar.c = renderNode;
+        n6fVar.c = renderNode;
         RecordingCanvas beginRecording = renderNode.beginRecording();
-        beginRecording.translate(-c8fVar.d, -c8fVar.e);
+        beginRecording.translate(-n6fVar.d, -n6fVar.e);
         beginRecording.scale(f, f);
         return beginRecording;
     }
@@ -210,20 +210,20 @@ public abstract class k00 {
             options.inSampleSize = 1;
         }
         if (decodeByteArray == null) {
-            throw we8.a("Could not decode image data", new IllegalStateException());
+            throw wd8.a("Could not decode image data", new IllegalStateException());
         }
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         try {
-            tc4 tc4Var = new tc4(byteArrayInputStream);
+            sc4 sc4Var = new sc4(byteArrayInputStream);
             byteArrayInputStream.close();
-            switch (tc4Var.c()) {
+            switch (sc4Var.c()) {
                 case 3:
                 case 4:
-                    i3 = e38.J2;
+                    i3 = q28.J2;
                     break;
                 case 5:
                 case 8:
-                    i3 = e38.s4;
+                    i3 = q28.s4;
                     break;
                 case 6:
                 case 7:
@@ -240,15 +240,15 @@ public abstract class k00 {
         }
     }
 
-    public static void i(Context context, o03 o03Var) {
+    public static void i(Context context, n03 n03Var) {
         try {
             TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
             telephonyManager.getClass();
-            jz7 jz7Var = new jz7(o03Var);
-            telephonyManager.registerTelephonyCallback((Executor) o03Var.b, jz7Var);
-            telephonyManager.unregisterTelephonyCallback(jz7Var);
+            vy7 vy7Var = new vy7(n03Var);
+            telephonyManager.registerTelephonyCallback((Executor) n03Var.b, vy7Var);
+            telephonyManager.unregisterTelephonyCallback(vy7Var);
         } catch (RuntimeException unused) {
-            o03Var.i(5);
+            n03Var.i(5);
         }
     }
 
@@ -256,17 +256,17 @@ public abstract class k00 {
         canvas.drawRenderNode(lo0.h(obj));
     }
 
-    public static RenderEffect k(jq2 jq2Var, float f, Shader.TileMode tileMode) {
+    public static RenderEffect k(iq2 iq2Var, float f, Shader.TileMode tileMode) {
         BlendMode blendMode;
         Shader.TileMode tileMode2;
         RenderEffect renderEffect = null;
         int i = 0;
         while (true) {
-            int[] iArr = (int[]) jq2Var.b;
+            int[] iArr = (int[]) iq2Var.b;
             if (i >= iArr.length) {
                 return renderEffect;
             }
-            float f2 = ((float[]) jq2Var.f)[i];
+            float f2 = ((float[]) iq2Var.f)[i];
             int i2 = iArr[i];
             if (i2 == 0) {
                 float f3 = f2 * f;
@@ -279,7 +279,7 @@ public abstract class k00 {
                     if (renderEffect == null) {
                         renderEffect = RenderEffect.createOffsetEffect(0.0f, 0.0f);
                     }
-                    RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) jq2Var.d)[i] * f, ((float[]) jq2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) jq2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
+                    RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) iq2Var.d)[i] * f, ((float[]) iq2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) iq2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
                     float f5 = (f2 / 2.0f) * f;
                     float f6 = f5 > 0.5f ? (f5 - 0.5f) / 0.57735f : 0.0f;
                     if (f6 > 0.0f) {
@@ -302,24 +302,24 @@ public abstract class k00 {
         }
     }
 
-    public static void l(c8f c8fVar, float f) {
-        RenderNode h = lo0.h(c8fVar.c);
+    public static void l(n6f n6fVar, float f) {
+        RenderNode h = lo0.h(n6fVar.c);
         h.endRecording();
-        c8fVar.a.save();
+        n6fVar.a.save();
         float f2 = 1.0f / f;
-        c8fVar.a.scale(f2, f2);
-        c8fVar.a.drawRenderNode(h);
-        c8fVar.a.restore();
+        n6fVar.a.scale(f2, f2);
+        n6fVar.a.drawRenderNode(h);
+        n6fVar.a.restore();
     }
 
     public static void m(Object obj) {
         lo0.h(obj).endRecording();
     }
 
-    public static t06 n(List list) {
+    public static r06 n(List list) {
         if (Build.VERSION.SDK_INT < 31 || list == null) {
-            vv4 vv4Var = t06.b;
-            return tq9.e;
+            uv4 uv4Var = r06.b;
+            return up9.e;
         }
         TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new k20((byte) 0))));
         Iterator it = list.iterator();
@@ -328,17 +328,17 @@ public abstract class k00 {
             if (a2.getStandard() == 1) {
                 byte[] descriptor = a2.getDescriptor();
                 if (descriptor.length != 3) {
-                    rmf.g("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
+                    flf.g("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
                 } else {
                     byte b2 = descriptor[0];
                     int i = (b2 & 7) + 1;
                     if (((b2 >> 3) & 15) == 1) {
-                        treeSet.add(Integer.valueOf(ghe.v(i)));
+                        treeSet.add(Integer.valueOf(ufe.v(i)));
                     }
                 }
             }
         }
-        return t06.q(treeSet);
+        return r06.q(treeSet);
     }
 
     public static RenderEffect o() {
@@ -446,9 +446,9 @@ public abstract class k00 {
         lo0.h(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
     }
 
-    public static void z(MediaDrm mediaDrm, byte[] bArr, ex8 ex8Var) {
+    public static void z(MediaDrm mediaDrm, byte[] bArr, ew8 ew8Var) {
         LogSessionId logSessionId;
-        LogSessionId a2 = ex8Var.a();
+        LogSessionId a2 = ew8Var.a();
         logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
         if (a2.equals(logSessionId)) {
             return;

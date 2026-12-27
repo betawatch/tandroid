@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class yh0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -47,8 +47,8 @@ public final class yh0 implements Runnable {
                 break;
             case 1:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                j12 j12Var = chatActivityEnterView.Y0;
-                if (j12Var != null && (currentPage = j12Var.getCurrentPage()) != this.b) {
+                i12 i12Var = chatActivityEnterView.Y0;
+                if (i12Var != null && (currentPage = i12Var.getCurrentPage()) != this.b) {
                     this.b = currentPage;
                     boolean z = chatActivityEnterView.p4;
                     boolean z2 = currentPage == 1 || currentPage == 2;
@@ -71,64 +71,64 @@ public final class yh0 implements Runnable {
                 break;
             case 2:
                 int i = this.b;
-                ti2 ti2Var = (ti2) obj;
-                ap9 layoutManager = ti2Var.u1.getLayoutManager();
+                si2 si2Var = (si2) obj;
+                bo9 layoutManager = si2Var.u1.getLayoutManager();
                 if (layoutManager != null) {
-                    int min = i > ti2Var.I1 ? Math.min(i + 1, ti2Var.p1.d.size() - 1) : Math.max(i - 1, 0);
-                    ni2 ni2Var = ti2Var.z1;
-                    ni2Var.a = min;
-                    layoutManager.v0(ni2Var);
+                    int min = i > si2Var.I1 ? Math.min(i + 1, si2Var.p1.d.size() - 1) : Math.max(i - 1, 0);
+                    mi2 mi2Var = si2Var.z1;
+                    mi2Var.a = min;
+                    layoutManager.v0(mi2Var);
                 }
-                ti2Var.I1 = i;
+                si2Var.I1 = i;
                 break;
             case 3:
                 int i2 = this.b;
-                qf8 qf8Var = (qf8) obj;
-                if (((yh0) qf8Var.f) == this) {
+                qe8 qe8Var = (qe8) obj;
+                if (((yh0) qe8Var.f) == this) {
                     ArrayList arrayList = new ArrayList();
-                    TextView textView = (TextView) ((ArrayList) qf8Var.b).get(i2);
+                    TextView textView = (TextView) ((ArrayList) qe8Var.b).get(i2);
                     Property property = View.SCALE_X;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
                     Property property2 = View.SCALE_Y;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
                     Property property3 = View.ALPHA;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
-                    TextView textView2 = (TextView) ((ArrayList) qf8Var.c).get(i2);
+                    TextView textView2 = (TextView) ((ArrayList) qe8Var.c).get(i2);
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 1.0f));
                     AnimatorSet animatorSet = new AnimatorSet();
-                    qf8Var.e = animatorSet;
+                    qe8Var.e = animatorSet;
                     animatorSet.setDuration(150L);
-                    ((AnimatorSet) qf8Var.e).playTogether(arrayList);
-                    ((AnimatorSet) qf8Var.e).addListener(new j58(this, (byte) 6));
-                    ((AnimatorSet) qf8Var.e).start();
+                    ((AnimatorSet) qe8Var.e).playTogether(arrayList);
+                    ((AnimatorSet) qe8Var.e).addListener(new v48(this, (byte) 6));
+                    ((AnimatorSet) qe8Var.e).start();
                     break;
                 }
                 break;
             case 4:
-                uxa uxaVar = (uxa) obj;
-                if (uxaVar.a && uxaVar.getParent() != null && this.b == uxaVar.c) {
-                    uxaVar.a = false;
+                uwa uwaVar = (uwa) obj;
+                if (uwaVar.a && uwaVar.getParent() != null && this.b == uwaVar.c) {
+                    uwaVar.a = false;
                     try {
-                        uxaVar.performHapticFeedback(0);
+                        uwaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i3 = uxaVar.h;
+                    int i3 = uwaVar.h;
                     if (i3 >= 0) {
-                        uxaVar.y.c(((CharSequence) uxaVar.I.get(i3)).toString(), true);
+                        uwaVar.y.c(((CharSequence) uwaVar.I.get(i3)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    uxaVar.onTouchEvent(obtain2);
+                    uwaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     break;
                 }
                 break;
             case 5:
-                ((udf) obj).b(this.b);
+                ((fcf) obj).b(this.b);
                 break;
             default:
-                ((rsh) obj).H.b(this.b);
+                ((crh) obj).H.b(this.b);
                 break;
         }
     }

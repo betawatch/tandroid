@@ -1,26 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class xw5 {
-    public final nrd a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public fi h;
-    public jx1 i;
-    public jx1 j;
-    public mx1 k;
-    public px1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.os.IBinder;
 
-    public xw5(nrd nrdVar, int i, boolean z, boolean z2) {
-        this.a = nrdVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class xw5 implements zw5 {
+    public IBinder a;
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

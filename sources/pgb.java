@@ -1,28 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class pgb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qgb b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ pgb(qgb qgbVar, long j, byte b) {
+    public /* synthetic */ pgb(Runnable runnable, Runnable runnable2, byte b) {
         this.a = b;
-        this.b = qgbVar;
-        this.c = j;
+        this.b = runnable;
+        this.c = runnable2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qgb qgbVar = this.b;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
         switch (b) {
             case 0:
-                qgbVar.q.c0(qgbVar.b, qgbVar.c, this.c, true, true, qgbVar.n);
+                runnable2.run();
+                runnable.run();
                 break;
             default:
-                qgbVar.q.c0(qgbVar.b, qgbVar.c, this.c, true, true, qgbVar.n);
+                opd.b(runnable2);
+                if (runnable != null) {
+                    an.h3(runnable);
+                    break;
+                }
                 break;
         }
     }

@@ -1,46 +1,93 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class uhb extends st8 {
-    public final /* synthetic */ vg0 a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class uhb extends FrameLayout implements m28 {
+    public final qce a;
+    public final bqd b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final shb h;
+    public z4e n;
+    public String r;
 
-    public uhb(vg0 vg0Var, LinearLayout linearLayout, long j) {
-        this.a = vg0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public uhb(Context context, boolean z, long j, int i, int i2, int i3, bqd bqdVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = bqdVar;
+        this.h = new shb(i2, i, j, z);
+        qce qceVar = new qce(context, i2, i3, true, new thb(this, (byte) 0), new vja(this, (byte) 16), null, bqdVar);
+        this.a = qceVar;
+        addView(qceVar, hyg.c(-1.0f, -1));
+        qceVar.setOnScrollListener(new obb(this, (byte) 2));
     }
 
-    @Override // st8, yt8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // st8, yt8
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        vg0 vg0Var = this.a;
-        ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        vg0Var.getLocationInWindow(iArr);
-        zt8 zt8Var = new zt8();
-        zt8Var.b = iArr[0];
-        zt8Var.c = iArr[1];
-        zt8Var.d = this.b;
-        zt8Var.m = null;
-        zt8Var.a = imageReceiver;
-        if (z) {
-            zt8Var.e = imageReceiver.o();
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = q28.F3;
+        qce qceVar = this.a;
+        if (i == i3) {
+            qceVar.j3.O(true);
+            if (qceVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < qceVar.getChildCount(); i4++) {
+                    if (!(qceVar.getChildAt(i4) instanceof ht4)) {
+                    }
+                }
+                return;
+            }
+            this.h.run();
+            return;
         }
-        zt8Var.h = imageReceiver.y();
-        zt8Var.f = this.c;
-        zt8Var.j = 0;
-        zt8Var.i = 0;
-        return zt8Var;
+        if (i == q28.J3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                qceVar.j3.O(true);
+            }
+        } else {
+            if (i != q28.i4 || this.n == null || TextUtils.equals(this.r, c.F(this.c).A())) {
+                return;
+            }
+            qceVar.j3.O(true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            q28.f(i).b(this, q28.J3);
+        } else {
+            q28.f(i).b(this, q28.F3);
+            if (this.e) {
+                q28.f(i).b(this, q28.i4);
+            }
+        }
+        this.a.j3.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            q28.f(i).n(this, q28.J3);
+            return;
+        }
+        q28.f(i).n(this, q28.F3);
+        if (this.e) {
+            q28.f(i).n(this, q28.i4);
+        }
     }
 }

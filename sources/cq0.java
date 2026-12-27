@@ -4,27 +4,27 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cq0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qhe b;
-    public final /* synthetic */ qhe c;
+    public final /* synthetic */ ege b;
+    public final /* synthetic */ ege c;
 
-    public /* synthetic */ cq0(qhe qheVar, qhe qheVar2, byte b) {
+    public /* synthetic */ cq0(ege egeVar, ege egeVar2, byte b) {
         this.a = b;
-        this.b = qheVar;
-        this.c = qheVar2;
+        this.b = egeVar;
+        this.c = egeVar2;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                an.h3(new h57(tL_error, this.b, this.c));
+                an.h3(new t47(tL_error, this.b, this.c));
                 break;
             default:
-                an.h3(new dm7(tL_error, this.b, tLObject, this.c, (byte) 9));
+                an.h3(new ol7(tL_error, this.b, tLObject, this.c, (byte) 9));
                 break;
         }
     }

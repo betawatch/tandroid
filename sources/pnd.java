@@ -1,184 +1,359 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pnd extends fa7 {
-    public final /* synthetic */ qnd g;
+public final class pnd extends xx5 {
+    public final String b;
+    public final r06 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pnd(qnd qndVar) {
-        super((byte) 1);
-        this.g = qndVar;
+    public pnd(String str, String str2, up9 up9Var) {
+        super(str);
+        v2h.f(!up9Var.isEmpty());
+        this.b = str2;
+        r06 q = r06.q(up9Var);
+        this.c = q;
     }
 
-    @Override // fa7
-    public final void A(String str, Bundle bundle) {
-        t(str);
-    }
-
-    @Override // fa7
-    public final void G(long j) {
-        vh7 vh7Var = MediaController.x().y0;
-        if (vh7Var != null) {
-            MediaController.x().f0(vh7Var, (float) ((j / 1000.0d) / vh7Var.P0()));
-        }
-    }
-
-    @Override // fa7
-    public final void M(int i) {
-        pxa.F(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
-        this.g.f();
-        an.h3(new oub(this, (byte) 10));
-    }
-
-    @Override // fa7
-    public final void P(int i) {
-        boolean z = true;
-        if (i != 1 && i != 2) {
-            z = false;
-        }
-        if (z != pxa.J0) {
-            MediaController.x().j0(z ? 2 : 0);
-        }
-        this.g.b.y0(pxa.J0 ? 1 : 0);
-        an.h3(new oub(this, (byte) 10));
-    }
-
-    @Override // fa7
-    public final void S() {
-        vh7 vh7Var = MediaController.x().y0;
-        if (vh7Var == null || !vh7Var.U3()) {
-            return;
-        }
-        MediaController.x().S(false);
-    }
-
-    @Override // fa7
-    public final void V() {
-        vh7 vh7Var = MediaController.x().y0;
-        if (vh7Var == null || !vh7Var.U3()) {
-            return;
-        }
-        MediaController.x().T();
-    }
-
-    @Override // fa7
-    public final void Y(long j) {
-        MediaController.x().R((int) j);
-    }
-
-    @Override // fa7
-    public final void f(String str) {
-        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
-        qnd qndVar = this.g;
-        if (equals) {
-            pxa.F((pxa.O0 + 1) % 3);
-            qndVar.f();
-        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-            MediaController.x().j0(pxa.J0 ? 0 : 2);
-            qndVar.b.y0(pxa.J0 ? 1 : 0);
-        }
-    }
-
-    @Override // fa7
-    public final void k() {
-        MediaController.x().P(MediaController.x().y0, true);
-    }
-
-    @Override // fa7
-    public final void n() {
-        vh7 vh7Var = MediaController.x().y0;
-        if (vh7Var != null) {
-            MediaController.x().Q(vh7Var);
-            return;
-        }
-        qnd qndVar = this.g;
-        if (qndVar.d != 0) {
-            q(qz6.q(new StringBuilder(), qndVar.d, "_0"), null);
-        }
-    }
-
-    @Override // fa7
-    public final void q(String str, Bundle bundle) {
-        qnd qndVar = this.g;
-        ta7 ta7Var = qndVar.b;
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        String[] split = str.split("_");
-        if (split.length == 2) {
-            try {
-                long parseLong = Long.parseLong(split[0]);
-                int parseInt = Integer.parseInt(split[1]);
-                ArrayList arrayList = (ArrayList) qndVar.j.f(parseLong);
-                if (arrayList == null) {
-                    qndVar.e(new yob(this, str, bundle, (byte) 10), parseLong);
-                    return;
-                }
-                ArrayList arrayList2 = (ArrayList) qndVar.k.f(parseLong);
-                if (parseInt < 0 || parseInt >= arrayList.size()) {
-                    return;
-                }
-                qndVar.d = parseLong;
-                kq7.w1(qndVar.c).c4.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                MediaController.x().m0(arrayList, (vh7) arrayList.get(parseInt), 0L, false, null, 0L);
-                ta7Var.v0(arrayList2);
-                if (dm3.D(parseLong)) {
-                    TLRPC.User user = (TLRPC.User) qndVar.h.f(parseLong);
-                    ((ga7) ta7Var.b).a.setQueueTitle(user != null ? b03.m(0, user.first_name, user.last_name) : "DELETED USER");
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) qndVar.i.f(-parseLong);
-                    ((ga7) ta7Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
-                }
-            } catch (Exception e) {
-                mk4.g(e, true);
+    public static ArrayList d(String str) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (str.length() >= 10) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
+                return arrayList;
             }
+            if (str.length() >= 7) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                return arrayList;
+            }
+            if (str.length() >= 4) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+            }
+            return arrayList;
+        } catch (NumberFormatException unused) {
+            return new ArrayList();
         }
     }
 
-    @Override // fa7
-    public final void t(String str) {
-        String str2;
-        qnd qndVar = this.g;
-        ArrayList arrayList = qndVar.g;
-        if (str == null || str.length() == 0) {
-            return;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // xx5, ws7
+    public final void b(d67 d67Var) {
+        char c;
+        Integer valueOf;
+        String str = this.a;
+        switch (str.hashCode()) {
+            case 82815:
+                if (str.equals("TAL")) {
+                    c = 0;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82878:
+                if (str.equals("TCM")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82897:
+                if (str.equals("TDA")) {
+                    c = 2;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83253:
+                if (str.equals("TP1")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83254:
+                if (str.equals("TP2")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83255:
+                if (str.equals("TP3")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83341:
+                if (str.equals("TRK")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83378:
+                if (str.equals("TT2")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83536:
+                if (str.equals("TXT")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83552:
+                if (str.equals("TYE")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2567331:
+                if (str.equals("TALB")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569357:
+                if (str.equals("TCOM")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569358:
+                if (str.equals("TCON")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569891:
+                if (str.equals("TDAT")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570401:
+                if (str.equals("TDRC")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570410:
+                if (str.equals("TDRL")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2571565:
+                if (str.equals("TEXT")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2575251:
+                if (str.equals("TIT2")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581512:
+                if (str.equals("TPE1")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581513:
+                if (str.equals("TPE2")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581514:
+                if (str.equals("TPE3")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581856:
+                if (str.equals("TPOS")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2583398:
+                if (str.equals("TRCK")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2584864:
+                if (str.equals("TSST")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2590194:
+                if (str.equals("TYER")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
         }
-        String lowerCase = str.toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (dm3.D(longValue)) {
-                TLRPC.User user = (TLRPC.User) qndVar.h.f(longValue);
-                if (user == null) {
-                    continue;
-                } else {
-                    String str3 = user.first_name;
-                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
-                    String str4 = user.last_name;
-                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
-                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
-                        q(longValue + "_0", null);
-                        return;
+        r06 r06Var = this.c;
+        try {
+            switch (c) {
+                case 0:
+                case '\n':
+                    d67Var.c = (CharSequence) r06Var.get(0);
+                    break;
+                case 1:
+                case 11:
+                    d67Var.A = (CharSequence) r06Var.get(0);
+                    break;
+                case 2:
+                case '\r':
+                    String str2 = (String) r06Var.get(0);
+                    int parseInt = Integer.parseInt(str2.substring(2, 4));
+                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
+                    d67Var.u = Integer.valueOf(parseInt);
+                    d67Var.v = Integer.valueOf(parseInt2);
+                    break;
+                case 3:
+                case 18:
+                    d67Var.b = (CharSequence) r06Var.get(0);
+                    break;
+                case 4:
+                case 19:
+                    d67Var.d = (CharSequence) r06Var.get(0);
+                    break;
+                case 5:
+                case 20:
+                    d67Var.B = (CharSequence) r06Var.get(0);
+                    break;
+                case 6:
+                case 22:
+                    String str3 = (String) r06Var.get(0);
+                    String str4 = ufe.a;
+                    String[] split = str3.split("/", -1);
+                    int parseInt3 = Integer.parseInt(split[0]);
+                    valueOf = split.length > 1 ? Integer.valueOf(Integer.parseInt(split[1])) : null;
+                    d67Var.o = Integer.valueOf(parseInt3);
+                    d67Var.p = valueOf;
+                    break;
+                case 7:
+                case 17:
+                    d67Var.a = (CharSequence) r06Var.get(0);
+                    break;
+                case '\b':
+                case 16:
+                    d67Var.z = (CharSequence) r06Var.get(0);
+                    break;
+                case '\t':
+                case 24:
+                    d67Var.t = Integer.valueOf(Integer.parseInt((String) r06Var.get(0)));
+                    break;
+                case '\f':
+                    Integer g = lwg.g((String) r06Var.get(0));
+                    if (g != null) {
+                        String a = yx5.a(g.intValue());
+                        if (a != null) {
+                            d67Var.F = a;
+                            break;
+                        }
+                    } else {
+                        d67Var.F = (CharSequence) r06Var.get(0);
+                        break;
                     }
-                }
-            } else {
-                TLRPC.Chat chat = (TLRPC.Chat) qndVar.i.f(-longValue);
-                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                    q(longValue + "_0", null);
-                    return;
-                }
+                    break;
+                case 14:
+                    ArrayList d = d((String) r06Var.get(0));
+                    int size = d.size();
+                    if (size != 1) {
+                        if (size != 2) {
+                            if (size == 3) {
+                                d67Var.v = (Integer) d.get(2);
+                            }
+                        }
+                        d67Var.u = (Integer) d.get(1);
+                    }
+                    d67Var.t = (Integer) d.get(0);
+                    break;
+                case 15:
+                    ArrayList d2 = d((String) r06Var.get(0));
+                    int size2 = d2.size();
+                    if (size2 != 1) {
+                        if (size2 != 2) {
+                            if (size2 == 3) {
+                                d67Var.y = (Integer) d2.get(2);
+                            }
+                        }
+                        d67Var.x = (Integer) d2.get(1);
+                    }
+                    d67Var.w = (Integer) d2.get(0);
+                    break;
+                case 21:
+                    String str5 = (String) r06Var.get(0);
+                    String str6 = ufe.a;
+                    String[] split2 = str5.split("/", -1);
+                    int parseInt4 = Integer.parseInt(split2[0]);
+                    valueOf = split2.length > 1 ? Integer.valueOf(Integer.parseInt(split2[1])) : null;
+                    d67Var.D = Integer.valueOf(parseInt4);
+                    d67Var.E = valueOf;
+                    break;
+                case 23:
+                    d67Var.C = (CharSequence) r06Var.get(0);
+                    break;
             }
+        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
         }
     }
 
-    @Override // fa7
-    public final void x(String str, Bundle bundle) {
-        q(str, bundle);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || pnd.class != obj.getClass()) {
+            return false;
+        }
+        pnd pndVar = (pnd) obj;
+        return this.a.equals(pndVar.a) && Objects.equals(this.b, pndVar.b) && this.c.equals(pndVar.c);
+    }
+
+    public final int hashCode() {
+        int k = rw2.k(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((k + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // xx5
+    public final String toString() {
+        return this.a + ": description=" + this.b + ": values=" + this.c;
     }
 }

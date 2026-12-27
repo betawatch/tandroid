@@ -3,10 +3,10 @@
 import android.graphics.Color;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class xn0 implements wn0 {
-    public final krd a;
+    public final bqd a;
     public final int b;
     public final float c;
     public int d;
@@ -16,32 +16,32 @@ public class xn0 implements wn0 {
     public int n;
     public int r;
 
-    public xn0(float f, int i, krd krdVar) {
+    public xn0(float f, int i, bqd bqdVar) {
         this.n = -1;
-        this.r = qsd.b;
-        this.a = krdVar;
+        this.r = hrd.b;
+        this.a = bqdVar;
         this.b = i;
         this.c = f;
         d();
     }
 
     @Override // wn0
-    public int E1() {
+    public int D1() {
         a();
-        return b() ? ord.u0(ord.ra, this.a) : this.e;
+        return b() ? fqd.u0(fqd.ra, this.a) : this.e;
     }
 
     @Override // wn0
-    public int G0() {
+    public int F0() {
         a();
-        if (!b() || Color.alpha(ord.u0(this.n, this.a)) == 0) {
+        if (!b() || Color.alpha(fqd.u0(this.n, this.a)) == 0) {
             return this.h;
         }
         return 0;
     }
 
     @Override // wn0
-    public final float J0() {
+    public final float I0() {
         if (b()) {
             return an.O(1.0f);
         }
@@ -49,7 +49,7 @@ public class xn0 implements wn0 {
     }
 
     @Override // wn0
-    public final float K0() {
+    public final float J0() {
         if (b()) {
             return an.O(2.25f);
         }
@@ -57,22 +57,22 @@ public class xn0 implements wn0 {
     }
 
     public final void a() {
-        if (this.r != qsd.b) {
+        if (this.r != hrd.b) {
             d();
         }
     }
 
     public final boolean b() {
-        return this.n >= 0 && ord.h1(this.a);
+        return this.n >= 0 && fqd.h1(this.a);
     }
 
     public boolean c() {
-        return an.B(ord.u0(this.b, this.a)) < 0.721f;
+        return an.B(fqd.u0(this.b, this.a)) < 0.721f;
     }
 
     public final void d() {
-        this.r = qsd.b;
-        this.d = ord.q1(this.c, ord.u0(this.b, this.a));
+        this.r = hrd.b;
+        this.d = fqd.q1(this.c, fqd.u0(this.b, this.a));
         if (c()) {
             this.f = 687865855;
             this.h = 352321535;
@@ -91,36 +91,36 @@ public class xn0 implements wn0 {
     }
 
     @Override // wn0
-    public int m0() {
+    public int l0() {
         a();
-        if (!b() || Color.alpha(ord.u0(this.n, this.a)) == 0) {
+        if (!b() || Color.alpha(fqd.u0(this.n, this.a)) == 0) {
             return this.f;
         }
         return 0;
     }
 
     @Override // wn0
-    public final float o1() {
+    public final float n1() {
         return an.O(0.6f);
     }
 
     @Override // wn0
-    public int p1() {
+    public int o1() {
         if (b()) {
-            return ord.u0(ord.sa, this.a);
+            return fqd.u0(fqd.sa, this.a);
         }
         return 0;
     }
 
     @Override // wn0
-    public int z0() {
+    public int y0() {
         if (b()) {
-            return ord.u0(this.n, this.a);
+            return fqd.u0(this.n, this.a);
         }
         return 0;
     }
 
-    public xn0(int i, krd krdVar) {
-        this(il6.e(262144) ? 0.85f : 0.76f, i, krdVar);
+    public xn0(int i, bqd bqdVar) {
+        this(gl6.e(262144) ? 0.85f : 0.76f, i, bqdVar);
     }
 }

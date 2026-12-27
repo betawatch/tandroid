@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ezg {
-    public static final void a(wx6 wx6Var, String str) {
-        wx6Var.l(wx6Var.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+public final class ezg implements f68 {
+    public static final ezg a = new ezg();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            if (i != -1) {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                String str = i2 <= 0 ? "" : ".....";
-                String str2 = i3 >= charSequence.length() ? "" : ".....";
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length = charSequence.length();
-                if (i3 > length) {
-                    i3 = length;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-            int length2 = charSequence.length() - 60;
-            if (length2 > 0) {
-                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
-            }
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return charSequence;
+        throw null;
     }
 }

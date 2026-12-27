@@ -4,13 +4,13 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.Random;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class g70 {
     public float f;
     public boolean g;
     public final Paint h;
-    public wf2 i;
+    public vf2 i;
     public int p;
     public int q;
     public float r;
@@ -24,21 +24,21 @@ public final class g70 {
     public final float m = 120.0f;
     public final byte n = 61;
     public final float[] o = new float[6];
-    public final gm2[] a = new gm2[2];
+    public final fm2[] a = new fm2[2];
 
     public g70() {
         for (int i = 0; i < 2; i++) {
-            gm2[] gm2VarArr = this.a;
-            gm2 gm2Var = new gm2();
-            gm2VarArr[i] = gm2Var;
-            gm2Var.g = an.M(24.0f);
-            gm2Var.j = 1.0f;
+            fm2[] fm2VarArr = this.a;
+            fm2 fm2Var = new fm2();
+            fm2VarArr[i] = fm2Var;
+            fm2Var.g = an.M(24.0f);
+            fm2Var.j = 1.0f;
         }
         this.h = new Paint(1);
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (il6.e(32)) {
+        if (gl6.e(32)) {
             Paint paint = this.h;
             paint.setColor(i);
             paint.setAlpha((int) (this.n * f3));
@@ -50,7 +50,7 @@ public final class g70 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (il6.e(32)) {
+        if (gl6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -106,10 +106,10 @@ public final class g70 {
                 iArr[i3] = (int) (fArr[i3] * f3);
                 i3++;
             }
-            gm2[] gm2VarArr = this.a;
-            gm2 gm2Var = gm2VarArr[0];
-            while (i < gm2Var.f) {
-                float[] fArr4 = gm2Var.i;
+            fm2[] fm2VarArr = this.a;
+            fm2 fm2Var = fm2VarArr[0];
+            while (i < fm2Var.f) {
+                float[] fArr4 = fm2Var.i;
                 fArr4[i] = iArr[i / 2];
                 fArr4[i + 1] = 0.0f;
                 i += 2;
@@ -119,9 +119,9 @@ public final class g70 {
             for (int i4 = 0; i4 < 3; i4++) {
                 iArr[i4] = (int) (fArr[i4 + 3] * f3);
             }
-            gm2 gm2Var2 = gm2VarArr[z3 ? 1 : 0];
-            for (int i5 = 0; i5 < gm2Var2.f; i5 += 2) {
-                float[] fArr5 = gm2Var2.i;
+            fm2 fm2Var2 = fm2VarArr[z3 ? 1 : 0];
+            for (int i5 = 0; i5 < fm2Var2.f; i5 += 2) {
+                float[] fArr5 = fm2Var2.i;
                 fArr5[i5] = iArr[i5 / 2];
                 fArr5[i5 + 1] = 0.0f;
             }
@@ -129,9 +129,9 @@ public final class g70 {
             if (M > an.M(26.0f)) {
                 M = an.M(26.0f);
             }
-            gm2 gm2Var3 = gm2VarArr[0];
-            gm2VarArr[z3 ? 1 : 0].g = M;
-            gm2Var3.g = M;
+            fm2 fm2Var3 = fm2VarArr[0];
+            fm2VarArr[z3 ? 1 : 0].g = M;
+            fm2Var3.g = M;
             canvas.save();
             float f13 = (float) (this.r + 0.6d);
             this.r = f13;
@@ -139,27 +139,27 @@ public final class g70 {
             canvas.save();
             float f14 = (this.f * 0.04f) + 1.0f;
             canvas.scale(f14, f14, f, f2);
-            gm2 gm2Var4 = gm2VarArr[0];
+            fm2 fm2Var4 = fm2VarArr[0];
             Paint paint = this.h;
-            gm2Var4.a(f, f2, canvas, paint);
+            fm2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float z4 = kl4.z(1.0f, this.f, 0.04f, 1.0f);
+            float z4 = jl4.z(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(z4, z4, f, f2);
-            gm2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
+            fm2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, krd krdVar) {
-        if (il6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, bqd bqdVar) {
+        if (gl6.e(32)) {
             byte b = this.n;
             Paint paint = this.h;
             if (z) {
-                paint.setColor(ord.u0(ord.yc, krdVar));
+                paint.setColor(fqd.u0(fqd.yc, bqdVar));
                 paint.setAlpha((int) (b * f3));
             } else {
-                paint.setColor(ord.u0(ord.Te, krdVar));
+                paint.setColor(fqd.u0(fqd.Te, bqdVar));
                 paint.setAlpha((int) (b * f3));
             }
             b(canvas, f, f2);
@@ -170,7 +170,7 @@ public final class g70 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (il6.e(32)) {
+        if (gl6.e(32)) {
             int i = 0;
             boolean z2 = fArr != null && fArr[6] == 0.0f;
             float f = fArr == null ? 0.0f : fArr[6];
@@ -201,7 +201,7 @@ public final class g70 {
                 }
                 float f5 = f4 / 6.0f;
                 if (f5 > 0.52f) {
-                    f3 = de9.d(f5, 0.4f, f2, f3);
+                    f3 = dd9.d(f5, 0.4f, f2, f3);
                 }
             }
             while (true) {

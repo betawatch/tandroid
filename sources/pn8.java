@@ -1,56 +1,46 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pn8 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ qhe d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class pn8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
-    public /* synthetic */ pn8(String[] strArr, Activity activity, qhe qheVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = qheVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.d;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        qhe qheVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                qheVar.a(Boolean.valueOf(z));
-                break;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
-                    }
-                }
-                qheVar.a(Boolean.valueOf(z));
-                break;
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(R.drawable.permissions_camera1);
+            imageView.setImageResource(R.drawable.permissions_camera2);
+            textView.setText(oo6.M0(2131752536, null));
+            imageView2.setLayoutParams(hyg.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(hyg.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
         }
+        imageView2.setImageResource(R.drawable.permissions_gallery1);
+        imageView.setImageResource(R.drawable.permissions_gallery2);
+        textView.setText(oo6.M0(2131750356, null));
+        imageView2.setLayoutParams(hyg.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(hyg.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

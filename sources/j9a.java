@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class j9a extends u07 {
-    @Override // u07
-    public final boolean V0(g07 g07Var) {
-        return false;
-    }
+import android.os.Parcelable;
 
-    @Override // u07
-    public final boolean W0(g07 g07Var) {
-        return false;
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public interface j9a extends Parcelable {
+    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
 }

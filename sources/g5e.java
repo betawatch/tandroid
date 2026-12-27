@@ -1,51 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class g5e extends kce {
-    public static final /* synthetic */ int b = 0;
+public final class g5e implements m28 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ q28 b;
+    public final /* synthetic */ hh7 c;
 
-    static {
-        kce.h(new g5e());
+    public g5e(String str, q28 q28Var, hh7 hh7Var, of2 of2Var) {
+        this.a = str;
+        this.b = q28Var;
+        this.c = hh7Var;
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        h5e h5eVar = (h5e) view;
-        boolean z2 = false;
-        if (lceVar.s) {
-            h5eVar.f();
-        } else {
-            Object obj = lceVar.H;
-            if (obj == null) {
-                if (lceVar.d == -2) {
-                    h5eVar.c();
-                } else {
-                    h5eVar.d((lceVar.z & 1) != 0, lceVar.r, lceVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = lceVar.J;
-                long j = lceVar.y;
-                if (z3) {
-                    h5eVar.b(j, (TLRPC.TL_forumTopic) obj, lceVar.e);
-                } else {
-                    h5eVar.g(j, (TLRPC.TL_forumTopic) obj, lceVar.e);
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            q28 q28Var = this.b;
+            int i3 = q28.a2;
+            q28Var.n(this, i3);
+            q28Var.n(this, q28.b2);
+            hh7 hh7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    j5e.D(hh7Var, ((File) obj).getAbsolutePath());
+                    return;
                 }
             }
+            j5e.r(hh7Var);
         }
-        h5eVar.P = e1g.a(lceVar.z, 8) ? an.M(10.0f) : 0;
-        if (ceeVar != null && ceeVar.n3 && h5eVar.s) {
-            z2 = true;
-        }
-        h5eVar.setReorder(z2);
-    }
-
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new h5e(i, krdVar, context);
     }
 }

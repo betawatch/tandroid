@@ -1,30 +1,43 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class mke implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+public final /* synthetic */ class mke implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m7b b;
+    public final /* synthetic */ pe3 c;
 
-    public mke(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public /* synthetic */ mke(m7b m7bVar, pe3 pe3Var, byte b) {
+        this.a = b;
+        this.b = m7bVar;
+        this.c = pe3Var;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                m7b m7bVar = this.b;
+                pe3 pe3Var = this.c;
+                oke okeVar = (oke) m7bVar.c;
+                String str = ufe.a;
+                ef3 ef3Var = ((md4) okeVar).a.s;
+                nl U = ef3Var.U();
+                ef3Var.V(U, 1015, new af3(U, pe3Var, (byte) 28));
+                break;
+            default:
+                m7b m7bVar2 = this.b;
+                pe3 pe3Var2 = this.c;
+                synchronized (pe3Var2) {
+                }
+                oke okeVar2 = (oke) m7bVar2.c;
+                String str2 = ufe.a;
+                sd4 sd4Var = ((md4) okeVar2).a;
+                ef3 ef3Var2 = sd4Var.s;
+                nl R = ef3Var2.R((jc7) ef3Var2.d.e);
+                ef3Var2.V(R, 1020, new nq2(R, pe3Var2, (byte) 18));
+                sd4Var.S = null;
+                break;
+        }
     }
 }

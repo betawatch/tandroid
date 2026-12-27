@@ -6,9 +6,9 @@ import android.os.Build;
 import android.os.Handler;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ml0 implements w68 {
+public final class ml0 implements i68 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ tl0 b;
 
@@ -18,12 +18,12 @@ public final class ml0 implements w68 {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
-    @Override // w68
+    @Override // i68
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void V0(Object obj) {
-        lx7 lx7Var;
+    public final void U0(Object obj) {
+        xw7 xw7Var;
         byte b = this.a;
         tl0 tl0Var = this.b;
         switch (b) {
@@ -57,22 +57,22 @@ public final class ml0 implements w68 {
                     int i2 = Build.VERSION.SDK_INT;
                     int i3 = 0;
                     if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
-                        KeyguardManager a = ma6.a(n);
-                        if ((a == null ? false : ma6.b(a)) && b0g.b(tl0Var.p0.c())) {
+                        KeyguardManager a = ka6.a(n);
+                        if ((a == null ? false : ka6.b(a)) && nyf.b(tl0Var.p0.c())) {
                             tl0Var.T();
                             em0 em0Var = tl0Var.p0;
-                            lx7Var = em0Var.q;
-                            if (lx7Var == null) {
-                                lx7Var = new lx7();
-                                em0Var.q = lx7Var;
+                            xw7Var = em0Var.q;
+                            if (xw7Var == null) {
+                                xw7Var = new xw7();
+                                em0Var.q = xw7Var;
                             }
-                            em0.f(lx7Var, null);
+                            em0.f(xw7Var, null);
                             break;
                         }
                     }
                     if (tl0Var.S()) {
                         if (charSequence == null) {
-                            charSequence = osg.a(tl0Var.n(), i);
+                            charSequence = brg.a(tl0Var.n(), i);
                         }
                         em0 em0Var2 = tl0Var.p0;
                         if (i == 5) {
@@ -111,10 +111,10 @@ public final class ml0 implements w68 {
                         tl0Var.U(i, charSequence);
                     }
                     em0 em0Var3 = tl0Var.p0;
-                    lx7Var = em0Var3.q;
-                    if (lx7Var == null) {
+                    xw7Var = em0Var3.q;
+                    if (xw7Var == null) {
                     }
-                    em0.f(lx7Var, null);
+                    em0.f(xw7Var, null);
                 }
                 break;
             default:
@@ -122,12 +122,12 @@ public final class ml0 implements w68 {
                     tl0Var.O(1);
                     tl0Var.P();
                     em0 em0Var4 = tl0Var.p0;
-                    lx7 lx7Var2 = em0Var4.v;
-                    if (lx7Var2 == null) {
-                        lx7Var2 = new lx7();
-                        em0Var4.v = lx7Var2;
+                    xw7 xw7Var2 = em0Var4.v;
+                    if (xw7Var2 == null) {
+                        xw7Var2 = new xw7();
+                        em0Var4.v = xw7Var2;
                     }
-                    em0.f(lx7Var2, Boolean.FALSE);
+                    em0.f(xw7Var2, Boolean.FALSE);
                     break;
                 }
                 break;

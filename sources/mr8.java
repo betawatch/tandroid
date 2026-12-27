@@ -1,59 +1,48 @@
 // default package
 
+import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mr8 implements ap8 {
-    public final /* synthetic */ PhotoViewer a;
+public final class mr8 extends bwa {
+    public final /* synthetic */ FrameLayout T2;
+    public final /* synthetic */ boolean U2;
+    public final /* synthetic */ PhotoViewer V2;
 
-    public /* synthetic */ mr8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mr8(PhotoViewer photoViewer, Context context, qx1 qx1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
+        super(context, qx1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
+        this.V2 = photoViewer;
+        this.T2 = frameLayout;
+        this.U2 = z;
     }
 
-    public final void a() {
-        jrb jrbVar;
+    @Override // bwa, d01
+    public final void C() {
+        super.C();
+        if (this.U2) {
+            an.i3(new vo8(this, (byte) 4), 50L);
+        }
         Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.s7 == null) {
-            return;
-        }
-        tle tleVar = photoViewer.o7;
-        boolean z = false;
-        boolean z2 = (tleVar == null || (jrbVar = tleVar.b) == null || jrbVar.f == null) ? false : true;
-        if (z2 && tleVar.d) {
-            z = true;
-        }
-        photoViewer.s0.Q(e38.J1, z2);
-        photoViewer.t7.a(z, true);
-        photoViewer.s7.setSubtext(qo6.M0(z ? 2131743035 : 2131743036, null));
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(d93.f).setDuration(150L).withEndAction(new vc8((byte) 2, (Object) photoViewer, z2));
+        PhotoViewer photoViewer = this.V2;
+        photoViewer.h0.softInputMode = q28.u4;
+        try {
+            ((WindowManager) photoViewer.H.getSystemService("window")).updateViewLayout(photoViewer.k0, photoViewer.h0);
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        rle rleVar = photoViewer.J2;
-        if (rleVar == null) {
-            return;
+    @Override // bwa
+    public final void H0(dv6 dv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            an.i3(new ug6((Object) this, (Object) this.T2, (Object) dv6Var, i, (byte) 20), 250L);
         }
-        rleVar.o0((long) (rleVar.U() * photoViewer.G8));
-        photoViewer.J2.f0();
-        photoViewer.c8.setProgress(photoViewer.G8);
-        photoViewer.n();
-        vp8 vp8Var = new vp8(this, (byte) 6);
-        photoViewer.L2 = vp8Var;
-        an.i3(vp8Var, 860L);
     }
 }

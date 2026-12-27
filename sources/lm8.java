@@ -1,49 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class lm8 implements ul9 {
-    public final /* synthetic */ fn8 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lm8 extends ij9 {
+    public static final String c;
+    public final float b;
 
-    public lm8(fn8 fn8Var) {
-        this.a = fn8Var;
+    static {
+        String str = ufe.a;
+        c = "1";
     }
 
-    @Override // ul9
-    public final boolean F0() {
-        return false;
+    public lm8(float f) {
+        v2h.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
     }
 
-    @Override // ul9
-    public final boolean S() {
-        ((vvb) this.a.u1).b(false);
-        return false;
+    @Override // ij9
+    public final boolean b() {
+        return this.b != -1.0f;
     }
 
-    @Override // ul9
-    public final void o(View view, jm9 jm9Var, boolean z, boolean z2) {
-        m98 m98Var = new m98(this, jm9Var, view, (byte) 10);
-        if (z) {
-            m98Var.run();
-        } else {
-            this.a.X(m98Var);
+    @Override // ij9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ij9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof lm8) {
+            return this.b == ((lm8) obj).b;
         }
+        return false;
     }
 
-    @Override // ul9
-    public final boolean v() {
-        return true;
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
     }
 
-    @Override // ul9
-    public final void x0() {
-    }
-
-    @Override // ul9
-    public final void s0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public lm8() {
+        this.b = -1.0f;
     }
 }

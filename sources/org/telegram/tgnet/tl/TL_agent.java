@@ -6,11 +6,11 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class TL_agent {
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     /* loaded from: classes3.dex */
     public static class agentProvider extends TLObject {
         public static final int constructor = 1194491015;
@@ -59,14 +59,14 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static class settings extends TLObject {
         public static final int constructor = 1107246551;
         public String active_provider;
         public String effort;
         public boolean effort_supported;
         public int flags;
-        public ArrayList<dic> keys = new ArrayList<>();
+        public ArrayList<vgc> keys = new ArrayList<>();
         public String model;
         public String model_name;
 
@@ -79,7 +79,7 @@ public class TL_agent {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.effort_supported = TLObject.hasFlag(readInt32, 16);
-            this.keys = Vector.deserialize(inputSerializedData, new cld((byte) 19), z);
+            this.keys = Vector.deserialize(inputSerializedData, new sjd((byte) 19), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.active_provider = inputSerializedData.readString(z);
             }

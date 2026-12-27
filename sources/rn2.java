@@ -1,110 +1,82 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rn2 extends Drawable {
-    public final Drawable a;
-    private Path b;
-    public final RectF c;
-    public final RectF d;
-    public boolean e;
-    public final float[] f;
+public final class rn2 implements v9a {
+    public final v9a a;
+    public final boolean b;
+    public boolean c;
+    public final /* synthetic */ sn2 d;
 
-    public rn2(Drawable drawable) {
-        jp jpVar = new jp(this, (byte) 3);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = false;
-        this.f = new float[8];
-        Drawable drawable2 = this.a;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.a = drawable;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.setCallback(jpVar);
-        }
+    public rn2(sn2 sn2Var, v9a v9aVar, boolean z) {
+        this.d = sn2Var;
+        this.a = v9aVar;
+        this.b = z;
     }
 
-    public final void a() {
-        if (this.e) {
-            Path path = this.b;
-            if (path == null) {
-                this.b = new Path();
-            } else {
-                path.rewind();
+    @Override // v9a
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.s != Long.MIN_VALUE) {
+            a |= 1;
+        }
+        return this.b ? (a & (-3)) | 4 : a;
+    }
+
+    @Override // v9a
+    public final void b() {
+        this.a.b();
+    }
+
+    @Override // v9a
+    public final boolean j() {
+        return !this.d.a() && this.a.j();
+    }
+
+    @Override // v9a
+    public final int n(long j) {
+        if (this.d.a()) {
+            return -3;
+        }
+        return this.a.n(j);
+    }
+
+    @Override // v9a
+    public final int u(si4 si4Var, se3 se3Var, int i) {
+        sn2 sn2Var = this.d;
+        if (sn2Var.a()) {
+            return -3;
+        }
+        boolean z = sn2Var.x;
+        v9a v9aVar = this.a;
+        if (z) {
+            int u = v9aVar.u(si4Var, se3Var, i);
+            if (u != -5) {
+                return u;
             }
-            Rect bounds = getBounds();
-            RectF rectF = this.c;
-            rectF.set(bounds);
-            float f = rectF.left;
-            RectF rectF2 = this.d;
-            rectF.left = f + rectF2.left;
-            rectF.top += rectF2.top;
-            rectF.right -= rectF2.right;
-            rectF.bottom -= rectF2.bottom;
-            this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
+            sn2.d(si4Var, sn2Var.r, sn2Var.s);
+            return -5;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            if (!this.e) {
-                canvas.save();
-                canvas.clipRect(getBounds());
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            canvas.save();
-            a();
-            canvas.clipPath(this.b);
-            drawable.draw(canvas);
-            canvas.restore();
+        if (this.c) {
+            se3Var.setFlags(4);
+            return -4;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Drawable drawable = this.a;
-        return drawable != null ? drawable.getIntrinsicHeight() : super.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        Drawable drawable = this.a;
-        return drawable != null ? drawable.getIntrinsicWidth() : super.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
+        long t = sn2Var.t();
+        int u2 = v9aVar.u(si4Var, se3Var, i);
+        if (sn2Var.n != -9223372036854775807L && u2 != -3) {
+            sn2Var.n = -9223372036854775807L;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
+        if (u2 == -5) {
+            sn2.d(si4Var, sn2Var.r, sn2Var.s);
+            return -5;
         }
+        long j = sn2Var.s;
+        if (j == Long.MIN_VALUE || ((u2 != -4 || se3Var.e < j) && !(u2 == -3 && t == Long.MIN_VALUE && !se3Var.d))) {
+            return u2;
+        }
+        se3Var.clear();
+        se3Var.setFlags(4);
+        this.c = true;
+        return -4;
     }
 }

@@ -1,182 +1,54 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class x39 implements yme {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ z39 c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class x39 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public lo2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new o50((byte) 4));
-
-    public x39(uz1 uz1Var, uz1 uz1Var2) {
+    public x39(z39 z39Var) {
+        this.c = z39Var;
     }
 
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
-        }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
-            default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // yme
+    public final void a(int i) {
+        int i2 = this.a;
+        z39 z39Var = this.c;
+        ?? r2 = z39Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                z39Var.n = (byte) 1;
+            } else {
+                z39Var.n = (byte) 2;
             }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        lo2 a = uz1.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            mk4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    mk4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    mk4.g(e, true);
-                    return false;
-                }
-            }
-            return false;
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new s39(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((w39) obj).a = null;
-                }
-            }
-        }
-    }
-
-    public final void d(v39 v39Var, us4 us4Var) {
-        t39 t39Var = new t39(v39Var, us4Var);
-        long j = t39Var.b;
-        if (j > 8388608) {
+            z39Var.b();
             return;
         }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(v39Var, t39Var);
-        this.e += j;
-        while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                return;
-            }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((t39) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
     }
 
-    public final w39 e(String str, String str2, u39 u39Var) {
-        if (str == null) {
-            throw null;
-        }
-        v39 v39Var = new v39(str, b(str2));
-        w39 w39Var = new w39();
-        w39Var.a = u39Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(v39Var);
-            if (arrayList != null) {
-                arrayList.add(w39Var);
-                return w39Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(w39Var);
-            this.d.put(v39Var, arrayList2);
-            this.b.execute(new wi8(this, v39Var, (byte) 28));
-            return w39Var;
+    @Override // yme
+    public final void b(float f, int i, int i2) {
+        z39 z39Var = this.c;
+        z39Var.y = i;
+        z39Var.x = f;
+        z39Var.d();
+    }
+
+    @Override // yme
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            z39 z39Var = this.c;
+            z39Var.n = b;
+            z39Var.b();
         }
     }
 }

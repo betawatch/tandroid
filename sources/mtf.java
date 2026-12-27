@@ -1,69 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class mtf {
-    public static final ig4 a;
-    public static final ig4 b;
-    public static final ig4[] c;
+public final class mtf implements uuf {
+    public final byte a;
 
-    static {
-        ig4 ig4Var = new ig4("EXECUTE", 1L);
-        a = ig4Var;
-        ig4 ig4Var2 = new ig4("INIT", 1L);
-        b = ig4Var2;
-        c = new ig4[]{ig4Var, ig4Var2};
+    /* JADX WARN: Multi-variable type inference failed */
+    public mtf(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(String str, Bundle bundle) {
-        ClassLoader classLoader = mtf.class.getClassLoader();
-        g4h.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            return null;
-        }
-        bundle2.setClassLoader(classLoader);
-        return bundle2.getParcelable(str);
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return uuf.class;
     }
 
-    public static void b(Bundle bundle, Bundle bundle2) {
-        if (bundle == null || bundle2 == null) {
-            return;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Parcelable a2 = a("MapOptions", bundle);
-        if (a2 != null) {
-            c(bundle2, "MapOptions", a2);
+        if (!(obj instanceof uuf)) {
+            return false;
         }
-        Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
-        if (a3 != null) {
-            c(bundle2, "StreetViewPanoramaOptions", a3);
-        }
-        Parcelable a4 = a("camera", bundle);
-        if (a4 != null) {
-            c(bundle2, "camera", a4);
-        }
-        if (bundle.containsKey("position")) {
-            bundle2.putString("position", bundle.getString("position"));
-        }
-        if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
-            bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
-        }
+        uuf uufVar = (uuf) obj;
+        return this.a == uufVar.zza() && ouf.a.equals(uufVar.zzb());
     }
 
-    public static void c(Bundle bundle, String str, Parcelable parcelable) {
-        ClassLoader classLoader = mtf.class.getClassLoader();
-        g4h.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            bundle2 = new Bundle();
-        }
-        bundle2.setClassLoader(classLoader);
-        bundle2.putParcelable(str, parcelable);
-        bundle.putBundle("map_state", bundle2);
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ouf.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ouf.a + ')';
+    }
+
+    @Override // uuf
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // uuf
+    public final ouf zzb() {
+        return ouf.a;
     }
 }

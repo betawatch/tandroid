@@ -1,71 +1,63 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class oa6 {
-    public final HashMap a = new HashMap();
-    public final short b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oa6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pb6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oa6(int i) {
-        this.b = i;
+    public /* synthetic */ oa6(pb6 pb6Var, byte b) {
+        this.a = b;
+        this.b = pb6Var;
     }
 
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
-            }
-        }
-        return str;
-    }
-
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
-    }
-
-    public final synchronized boolean c(String str, String str2) {
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
-        }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null ? b2 == null : str3.equals(b2)) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str == null) {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
-            }
-            String b = b(this.b, str);
-            if (this.a.size() < 64 || this.a.containsKey(b)) {
-                String str2 = (String) entry.getValue();
-                this.a.put(b, str2 == null ? "" : b(this.b, str2));
-            } else {
-                i++;
-            }
-        }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        pb6 pb6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!pb6Var.x0) {
+                    pb6Var.z0(0);
+                    break;
+                } else {
+                    pb6Var.o0(null, true);
+                    break;
+                }
+            case 1:
+                int i = pb6Var.K0;
+                pb6Var.z0(1);
+                pb6Var.postDelayed(new sa6(pb6Var, b3), 350L);
+                db6 db6Var = new db6(pb6Var, pb6Var.getContext(), pb6Var.v1);
+                pb6Var.F1 = db6Var;
+                db6Var.x1 = new va6(pb6Var);
+                db6Var.F0(new u42(pb6Var, (byte) 4));
+                db6Var.setOnDismissListener(new xa6(pb6Var, db6Var, i, b2));
+                db6Var.show();
+                pb6Var.l0(true);
+                break;
+            case 2:
+                pb6Var.a0();
+                o8 o8Var = pb6Var.w1;
+                if (o8Var != null && o8Var.isShowing()) {
+                    pb6Var.w1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                pb6Var.i0();
+                break;
+            default:
+                pb6Var.z0(2);
+                if (!(pb6Var.w0 instanceof ynd)) {
+                    pb6Var.Z(true);
+                    break;
+                }
+                break;
         }
     }
 }

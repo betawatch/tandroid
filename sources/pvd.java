@@ -1,42 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.content.ContextWrapper;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pvd implements uaa {
-    public final uaa a;
-    public final long b;
+public abstract class pvd extends ContextWrapper {
+    public static final Object a = null;
 
-    public pvd(uaa uaaVar, long j) {
-        this.a = uaaVar;
-        this.b = j;
-    }
-
-    @Override // uaa
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // uaa
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override // uaa
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override // uaa
-    public final int n(long j) {
-        return this.a.n(j - this.b);
-    }
-
-    @Override // uaa
-    public final int u(ti4 ti4Var, te3 te3Var, int i) {
-        int u = this.a.u(ti4Var, te3Var, i);
-        if (u == -4) {
-            te3Var.e += this.b;
+    public static void a(Context context) {
+        if (context.getResources() instanceof qvd) {
+            return;
         }
-        return u;
+        context.getResources();
+        int i = hhe.a;
     }
 }

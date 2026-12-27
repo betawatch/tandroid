@@ -1,183 +1,128 @@
 // default package
 
+import android.animation.TimeInterpolator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.HashSet;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class x6e extends View implements hrd {
-    public int a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public Drawable e;
-    public boolean f;
-    public int h;
-    public final RectF n;
-
-    public x6e(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.f = true;
-        this.h = 0;
-        this.n = new RectF();
-        int v0 = ord.v0(null, ord.J9, false);
-        this.a = v0;
-        paint.setColor(v0);
-        paint2.setStrokeWidth(an.M(2.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+public final class x6e extends yae {
+    static {
+        yae.h(new x6e());
     }
 
-    @Override // android.view.View
-    public final void drawableHotspotChanged(float f, float f2) {
-        super.drawableHotspotChanged(f, f2);
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setHotspot(f, f2);
-        }
+    public static zae i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, mj6 mj6Var, View.OnClickListener onClickListener2) {
+        zae M = zae.M(x6e.class);
+        M.d = i;
+        M.m = charSequence;
+        M.f = z;
+        M.u = false;
+        M.E = onClickListener;
+        M.H = mj6Var;
+        M.F = onClickListener2;
+        return M;
     }
 
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setState(getDrawableState());
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2 = canvas;
-        if (this.f) {
-            float M = an.M(((this.h == 0 ? this.b : 1.0f) * 26.0f) + 6.0f);
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.n;
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas2.drawRoundRect(rectF, M, M, this.c);
-        }
-        int i = this.h;
-        Paint paint = this.d;
-        if (i == 0) {
-            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
-            if (max != 0.0f) {
-                float width2 = ((getWidth() - (an.M(21.0f) << 1)) * max) + an.M(21.0f);
-                float height2 = getHeight() / 2.0f;
-                canvas.drawLine(an.M(21.0f), height2, width2, height2, paint);
-                double M2 = an.M(9.0f) * max;
-                float f = (float) (width2 - (0.7071067811865476d * M2));
-                float f2 = (float) (M2 * 0.7071067811865475d);
-                canvas2 = canvas;
-                canvas2.drawLine(width2, height2, f, height2 - f2, paint);
-                canvas2.drawLine(width2, height2, f, height2 + f2, paint);
-            } else {
-                canvas2 = canvas;
-            }
-        } else if (i == 1) {
-            float M3 = an.M(21.0f);
-            float width3 = getWidth() - an.M(21.0f);
-            float height3 = getHeight() / 2.0f;
-            canvas2.save();
-            canvas2.translate((-an.M(2.0f)) * this.b, 0.0f);
-            canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.drawLine(M3 + ((width3 - M3) * this.b), height3, width3, height3, paint);
-            int M4 = an.M((this.b * (-1.0f)) + 9.0f);
-            int M5 = an.M((this.b * 7.0f) + 9.0f);
-            double d = width3;
-            double d2 = M4;
-            double d3 = height3;
-            canvas.drawLine(width3, height3, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
-            double d4 = M5;
-            canvas2 = canvas;
-            canvas2.drawLine(width3, height3, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
-            canvas.restore();
-        }
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, getWidth(), getHeight());
-            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
-            this.e.draw(canvas2);
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.c.setColor(i);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.d.setColor(i);
-        invalidate();
-    }
-
-    public void setDrawBackground(boolean z) {
-        this.f = z;
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    public void setRippleDrawable(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    public void setTransformType(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        Paint paint = this.c;
-        try {
-            if (paint.getColor() == this.a) {
-                this.a = ord.v0(null, ord.J9, false);
-                int color = paint.getColor();
-                int i = this.a;
-                if (color != i) {
-                    paint.setColor(i);
-                    invalidate();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        int i;
+        ImageView imageView;
+        y6e y6eVar = (y6e) view;
+        CharSequence charSequence = zaeVar.m;
+        boolean z2 = zaeVar.f;
+        View.OnClickListener onClickListener = zaeVar.E;
+        Object obj = zaeVar.H;
+        mj6 mj6Var = obj != null ? (mj6) obj : null;
+        boolean z3 = zaeVar.u;
+        View.OnClickListener onClickListener2 = zaeVar.F;
+        ImageView imageView2 = y6eVar.n;
+        TextView textView = y6eVar.d;
+        v6e v6eVar = y6eVar.c;
+        w6e w6eVar = y6eVar.f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence == null ? "" : ao.cloneSpans(charSequence));
+        int i2 = 0;
+        xn6[] xn6VarArr = (xn6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), xn6.class);
+        if (xn6VarArr != null) {
+            while (i2 < xn6VarArr.length) {
+                int spanStart = spannableStringBuilder.getSpanStart(xn6VarArr[i2]);
+                int spanEnd = spannableStringBuilder.getSpanEnd(xn6VarArr[i2]);
+                boolean z4 = z3;
+                spannableStringBuilder.removeSpan(xn6VarArr[i2]);
+                int i3 = i2;
+                xn6 xn6Var = xn6VarArr[i3];
+                View.OnClickListener onClickListener3 = onClickListener2;
+                xn6 xn6Var2 = new xn6(w6eVar, xn6Var.a, xn6Var.d, null);
+                xn6 xn6Var3 = xn6VarArr[i3];
+                xn6Var2.f = xn6Var3.f;
+                xn6Var2.h = xn6Var3.h;
+                xn6Var2.n = xn6Var3.n;
+                if (!xn6Var3.n || fr2.h(fqd.u0(fqd.A6, y6eVar.a)) <= 0.5d) {
+                    imageView = imageView2;
+                } else {
+                    float max = Math.max(0.05f, xn6VarArr[i3].h);
+                    imageView = imageView2;
+                    xn6Var2.a(fqd.q1(Math.min(1.0f, 0.07f / max), -1), fqd.q1(Math.min(1.0f, 0.115f / max), -1));
                 }
+                spannableStringBuilder.setSpan(xn6Var2, spanStart, spanEnd, 33);
+                i2 = i3 + 1;
+                z3 = z4;
+                onClickListener2 = onClickListener3;
+                imageView2 = imageView;
             }
-        } catch (Exception e) {
-            mk4.g(e, true);
         }
+        View.OnClickListener onClickListener4 = onClickListener2;
+        boolean z5 = z3;
+        ImageView imageView3 = imageView2;
+        if (!y6eVar.h || z2) {
+            i = 0;
+            v6eVar.setVisibility(z2 ? 0 : 8);
+            w6eVar.setVisibility(!z2 ? 0 : 8);
+        } else {
+            i = 0;
+            v6eVar.setVisibility(0);
+            w6eVar.setVisibility(0);
+            ViewPropertyAnimator withEndAction = v6eVar.animate().alpha(0.0f).withEndAction(new u6e(y6eVar, (byte) 0));
+            TimeInterpolator timeInterpolator = c93.h;
+            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
+            w6eVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
+        }
+        y6eVar.h = z2;
+        textView.setVisibility(z2 ? i : 8);
+        textView.setOnClickListener(onClickListener);
+        y6eVar.setClipChildren(z2);
+        v6eVar.setText(spannableStringBuilder);
+        w6eVar.setText(spannableStringBuilder);
+        w6eVar.setTextIsSelectable((z5 || !(xn6VarArr == null || xn6VarArr.length == 0)) ? i : 1);
+        w6eVar.setOnLinkPressListener(mj6Var);
+        imageView3.setVisibility(onClickListener4 != null ? i : 8);
+        imageView3.setOnClickListener(onClickListener4);
+        y6eVar.b = z;
+        y6eVar.setWillNotDraw(!z);
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (super.verifyDrawable(drawable)) {
-            return true;
-        }
-        Drawable drawable2 = this.e;
-        return drawable2 != null && drawable == drawable2;
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return TextUtils.equals(zaeVar.m, zaeVar2.m) && zaeVar.f == zaeVar2.f;
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new y6e(context, bqdVar);
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d;
+    }
+
+    @Override // yae
+    public final boolean f() {
+        return false;
     }
 }

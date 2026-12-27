@@ -1,37 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pvg extends ydg {
-    private static final pvg zzb;
+public final class pvg implements f68 {
+    public static final pvg a = new pvg();
 
     static {
-        pvg pvgVar = new pvg();
-        zzb = pvgVar;
-        ydg.k(pvg.class, pvgVar);
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
     }
 
-    public static pvg n() {
-        return zzb;
-    }
-
-    @Override // ydg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new pmg(zzb, "\u0004\u0000", null);
-        }
-        if (i2 == 3) {
-            return new pvg();
-        }
-        if (i2 == 4) {
-            return new a1g(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

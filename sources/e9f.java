@@ -1,74 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class e9f extends WindowInsetsAnimation$Callback {
-    public final u8f a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+public final class e9f {
+    public static final e9f c;
+    public static final e9f d;
+    public static final e9f e;
+    public static final e9f f;
+    public static final /* synthetic */ e9f[] h;
+    public static final /* synthetic */ eb4 n;
+    public final char a;
+    public final char b;
 
-    public e9f(u8f u8fVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = u8fVar;
+    static {
+        e9f e9fVar = new e9f("OBJ", 0, '{', '}');
+        c = e9fVar;
+        e9f e9fVar2 = new e9f("LIST", 1, '[', ']');
+        d = e9fVar2;
+        e9f e9fVar3 = new e9f("MAP", 2, '{', '}');
+        e = e9fVar3;
+        e9f e9fVar4 = new e9f("POLY_OBJ", 3, '[', ']');
+        f = e9fVar4;
+        e9f[] e9fVarArr = {e9fVar, e9fVar2, e9fVar3, e9fVar4};
+        h = e9fVarArr;
+        n = new eb4(e9fVarArr);
     }
 
-    public final h9f a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        h9f h9fVar = (h9f) hashMap.get(windowInsetsAnimation);
-        if (h9fVar == null) {
-            h9fVar = new h9f(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                h9fVar.a = new f9f(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, h9fVar);
-        }
-        return h9fVar;
+    public e9f(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
+    public static e9f valueOf(String str) {
+        return (e9f) Enum.valueOf(e9f.class, str);
     }
 
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            h9f a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        w9f h = w9f.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        x5b e = this.a.e(a(windowInsetsAnimation), new x5b(bounds));
-        e.getClass();
-        ji3.d();
-        return ji3.a(((t26) e.b).d(), ((t26) e.c).d());
+    public static e9f[] values() {
+        return (e9f[]) h.clone();
     }
 }

@@ -1,70 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fie implements fha {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
+public final class fie {
+    public static final fie e = new fie(-1, -1, -1, -1);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public fie(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = y1h.a(j3 - j2, j);
+    public fie(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // fha
-    public final long a() {
-        return this.e;
-    }
-
-    @Override // fha
-    public final long b() {
-        return this.d;
-    }
-
-    @Override // aha
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // aha
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // aha
-    public final zga e(long j) {
-        long[] jArr = this.a;
-        int f = ghe.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        cha chaVar = new cha(j2, jArr2[f]);
-        if (j2 >= j || f == jArr.length - 1) {
-            return new zga(chaVar, chaVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i = f + 1;
-        return new zga(chaVar, new cha(jArr[i], jArr2[i]));
+        if (!(obj instanceof fie)) {
+            return false;
+        }
+        fie fieVar = (fie) obj;
+        return this.a == fieVar.a && this.b == fieVar.b && this.c == fieVar.c && this.d == fieVar.d;
     }
 
-    @Override // fha
-    public final long f(long j) {
-        return this.a[ghe.f(this.b, j, true)];
+    public final int hashCode() {
+        return ((((((((((((((((((q28.t3 + this.a) * 31) + 1) * 31) - 1) * 31) - 1) * 31) + 1065353216) * 31) - 1) * 31) - 1) * 961) + this.b) * 31) + this.c) * 31) + this.d;
     }
 
-    @Override // fha
-    public final int g() {
-        return this.f;
-    }
-
-    @Override // aha
-    public final long h() {
-        return this.c;
+    public final String toString() {
+        return "VideoEncoderSettings{bitrate=" + this.a + ", bitrateMode=1, profile=-1, level=-1, iFrameIntervalSeconds=1.0, operatingRate=-1, priority=-1, repeatPreviousFrameIntervalUs=-1, maxBFrames=" + this.b + ", numNonBidirectionalTemporalLayers=" + this.c + ", numBidirectionalTemporalLayers=" + this.d + '}';
     }
 }

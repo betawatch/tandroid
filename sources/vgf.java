@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vgf implements pof, jz3, ev2, sqh {
-    @Override // jz3
-    public final int a(Context context, String str, boolean z) {
-        return lz3.d(context, str, z);
+public final class vgf extends rb5 {
+    @Override // aj0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof xff ? (xff) queryLocalInterface : new xff(iBinder);
     }
 
-    @Override // jz3
-    public final int b(Context context, String str) {
-        return lz3.a(context, str);
+    @Override // aj0
+    public final int i() {
+        return 12600000;
     }
 
-    @Override // pof
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    @Override // ev2
-    public final Object x(jq2 jq2Var) {
-        return new hr9(jq2Var.c(yhg.class));
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // aj0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,231 +1,132 @@
 // default package
 
-import android.text.Editable;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class w0f implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class w0f {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public /* synthetic */ w0f(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
+    
+        if (r1 == false) goto L36;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(File file, File file2) {
+        boolean z = false;
+        if (file == null) {
+            return false;
+        }
+        if (file.equals(file2)) {
+            return true;
+        }
+        synchronized (b) {
+            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
+            try {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
+                    try {
+                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        fileInputStream.close();
+                        z = file3.renameTo(file2);
+                    } finally {
+                    }
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
+        return z;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        String str = null;
-        final byte b2 = 1;
-        Object obj = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ((c1f) obj).K0();
-                break;
-            case 1:
-                final k1f k1fVar = (k1f) obj;
-                ArrayList arrayList = k1fVar.w;
-                arrayList.clear();
-                final String trim = editable.toString().trim();
-                Runnable runnable = k1fVar.O;
-                if (runnable != null) {
-                    an.r(runnable);
-                    k1fVar.O = null;
-                }
-                if (k1fVar.I != 0) {
-                    k1fVar.getConnectionsManager().cancelRequest(k1fVar.I, true);
-                    k1fVar.I = 0;
-                }
-                String str2 = WalletEngine2.isValidRecipientAddress(trim) ? trim : null;
-                k1fVar.y = str2;
-                if (str2 == null && trim != null && trim.length() <= 126) {
-                    String lowerCase = trim.toLowerCase(Locale.ROOT);
-                    if (lowerCase.matches("[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*\\.ton")) {
-                        str = lowerCase;
-                    }
-                }
-                k1fVar.H = str;
-                final int i = k1fVar.N + 1;
-                k1fVar.N = i;
-                k1fVar.P = !TextUtils.isEmpty(trim) && k1fVar.y == null;
-                k1fVar.x.g(null, true, false, false, false, 0L, false, 0, i);
-                z71 z71Var = k1fVar.d0;
-                if (z71Var != null) {
-                    z71Var.setEnabled(k1fVar.y != null);
-                }
-                if (!TextUtils.isEmpty(trim) && k1fVar.y == null && k1fVar.H == null) {
-                    k1fVar.r0(trim);
-                    Runnable runnable2 = new Runnable() { // from class: j1f
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            k1f k1fVar2 = k1fVar;
-                            switch (b4) {
-                                case 0:
-                                    k1fVar2.o0(i, trim);
-                                    break;
-                                default:
-                                    k1fVar2.O = null;
-                                    oda odaVar = k1fVar2.x;
-                                    int i2 = i;
-                                    odaVar.h(trim, true, false, false, false, false, 0L, false, 0, i2, 0L, new hhe(k1fVar2, i2, (byte) 7));
-                                    break;
-                            }
-                        }
-                    };
-                    k1fVar.O = runnable2;
-                    an.i3(runnable2, 300L);
-                } else {
-                    arrayList.clear();
-                    k1fVar.a.j3.O(true);
-                    final String str3 = k1fVar.H;
-                    if (str3 != null) {
-                        Runnable runnable3 = new Runnable() { // from class: j1f
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b4 = b3;
-                                k1f k1fVar2 = k1fVar;
-                                switch (b4) {
-                                    case 0:
-                                        k1fVar2.o0(i, str3);
-                                        break;
-                                    default:
-                                        k1fVar2.O = null;
-                                        oda odaVar = k1fVar2.x;
-                                        int i2 = i;
-                                        odaVar.h(str3, true, false, false, false, false, 0L, false, 0, i2, 0L, new hhe(k1fVar2, i2, (byte) 7));
-                                        break;
-                                }
-                            }
-                        };
-                        k1fVar.O = runnable3;
-                        an.i3(runnable3, 300L);
-                    }
-                }
-                k1fVar.x0(true);
-                break;
-            case 2:
-                r1f r1fVar = (r1f) obj;
-                if (r1fVar.N && !TextUtils.equals(editable, r1fVar.O)) {
-                    r1fVar.N = false;
-                }
-                r1fVar.z0();
-                break;
-            case 3:
-                e2f e2fVar = (e2f) obj;
-                if (e2fVar.w && !editable.toString().trim().toLowerCase().matches(".*\\s+.*") && e2fVar.b()) {
-                    e2fVar.setError(false);
-                }
-                e2fVar.e();
-                e2fVar.d();
-                if (e2fVar.a.hasFocus()) {
-                    e2fVar.f(editable.toString().trim().toLowerCase());
-                }
-                Runnable runnable4 = e2fVar.f;
-                if (runnable4 != null) {
-                    runnable4.run();
-                    break;
-                }
-                break;
-            default:
-                tv tvVar = (tv) obj;
-                an.U3(tvVar.N, editable.length() > 0 && tvVar.a0, true);
-                String obj2 = editable.toString();
-                o oVar = tvVar.F0;
-                String lowerCase2 = obj2.toLowerCase();
-                ps7 ps7Var = oVar.a1;
-                if (ps7Var != null) {
-                    an.r(ps7Var);
-                    oVar.a1 = null;
-                }
-                byte b4 = 7;
-                if (!TextUtils.isEmpty(lowerCase2)) {
-                    int i2 = oVar.b1 + 1;
-                    oVar.b1 = i2;
-                    if (!oVar.y0[0].e()) {
-                        ps7 ps7Var2 = new ps7((Object) oVar, (Object) lowerCase2, i2, (byte) 3);
-                        oVar.a1 = ps7Var2;
-                        an.i3(ps7Var2, 400L);
-                        break;
-                    } else {
-                        oVar.b0(true);
-                        if (oVar.y0[0].getWebView() != null) {
-                            cy0 webView = oVar.y0[0].getWebView();
-                            webView.M = new xu(oVar, b4);
-                            webView.findAllAsync(lowerCase2);
-                            oVar.f0();
-                            break;
-                        }
-                    }
-                } else {
-                    oVar.I.clear();
-                    oVar.J = lowerCase2;
-                    oVar.y0[0].c.H.clear();
-                    oVar.b0(false);
-                    boolean e = oVar.y0[0].e();
-                    m[] mVarArr = oVar.y0;
-                    if (!e) {
-                        mVarArr[0].b.n1();
-                        oVar.U(0);
-                    } else if (mVarArr[0].getWebView() != null) {
-                        cy0 webView2 = oVar.y0[0].getWebView();
-                        webView2.M = new xu(oVar, b4);
-                        webView2.findAllAsync("");
-                        oVar.f0();
-                    }
-                    oVar.b1 = -1;
-                    break;
-                }
-                break;
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (file2.exists()) {
+            return file2;
+        }
+        synchronized (b) {
+            File file3 = new File(a.h(), str);
+            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
+    
+        if (r0 == false) goto L28;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        boolean z = false;
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                try {
+                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                        fileOutputStream.close();
+                        return false;
+                    }
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    z = file2.renameTo(file);
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void j(int i, int i2, int i3, CharSequence charSequence) {
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

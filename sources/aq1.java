@@ -1,102 +1,177 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aq1 implements qhe {
+public final /* synthetic */ class aq1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ qx1 b;
 
-    public /* synthetic */ aq1(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ aq1(qx1 qx1Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = qx1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // qhe
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        krd krdVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
-        int i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        c8 c8Var;
+        ls5 ls5Var;
         byte b = this.a;
-        Object obj2 = this.d;
+        byte b2 = 8;
+        qx1 qx1Var = this.b;
         switch (b) {
             case 0:
-                ((rx1) obj2).ea(this.b, this.c, (Long) obj);
-                break;
-            case 1:
-                it1 it1Var = (it1) obj2;
-                Long l = (Long) obj;
-                rx1 rx1Var = it1Var.b;
-                if (rx1Var.getParentActivity() != null) {
-                    Activity parentActivity = rx1Var.getParentActivity();
-                    String M0 = qo6.M0(2131745855, null);
-                    int i2 = yg2.p0(rx1Var.e) ? 2131745859 : 2131745860;
-                    long j = this.b;
-                    SpannableStringBuilder X2 = an.X2(qo6.a0(null, null, i2, dm3.s(j)));
-                    String H = l.longValue() > 0 ? qo6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = qo6.M0(2131751740, null);
-                    oq1 oq1Var = new oq1(it1Var, j, this.c, l, (byte) 1);
-                    krdVar = ((e) rx1Var).resourceProvider;
-                    dl.f0(parentActivity, M0, X2, H, M02, oq1Var, krdVar, true);
+                qx1Var.Za = null;
+                qx1Var.Ya = -1;
+                View view = qx1Var.fragmentView;
+                if (view != null) {
+                    view.requestLayout();
                     break;
                 }
                 break;
-            default:
-                fdb fdbVar = (fdb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                zn znVar = fdbVar.I;
-                if (this.b == this.c) {
-                    fdbVar.h0 = arrayList;
-                    znVar.animate().alpha(fdbVar.s ? 0.0f : fdbVar.h0 != null ? 1.0f : 0.25f).setInterpolator(d93.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof a9c)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new ao(((TL_stars.starGiftAttributeModel) obj3).document, znVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) an.J2(qo6.M0(2131749617, null), false, an.M(1.0f), an.M(1.0f)));
-                                znVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
+            case 1:
+                qx1Var.getClass();
+                df dfVar = new df(3, qx1Var.Na, qx1Var.getParentActivity());
+                qx1Var.zc = dfVar;
+                dfVar.setOnShowListener(new mo1(qx1Var, (byte) 1));
+                qx1Var.zc.setOnCancelListener(qx1Var.Va);
+                qx1Var.zc.r(500L);
+                break;
+            case 2:
+                qx1Var.K9();
+                break;
+            case 3:
+                qx1Var.C1.d(true);
+                break;
+            case 4:
+                qx1Var.fd(false);
+                break;
+            case 5:
+                qx1Var.g5();
+                break;
+            case 6:
+                qx1Var.d6 = null;
+                qx1Var.L6();
+                break;
+            case 7:
+                qx1Var.d6 = null;
+                qx1Var.L6();
+                break;
+            case 8:
+                qx1Var.a = (qx1Var.a + 1) % 3;
+                break;
+            case 9:
+                qx1Var.b = !qx1Var.b;
+                break;
+            case 10:
+                qx1Var.Xc(true);
+                qx1Var.Rd(true);
+                w51.z(qx1Var, 4, 0, qx1Var.Na).j();
+                break;
+            case 11:
+                qx1Var.pc = null;
+                break;
+            case 12:
+                du1 du1Var = qx1Var.e0;
+                if (du1Var != null && qx1Var.Wd != null) {
+                    boolean Z0 = du1Var.Z0();
+                    du1 du1Var2 = qx1Var.e0;
+                    if (!Z0) {
+                        du1Var2.M1(false, false, false);
+                        qx1Var.e0.n2();
+                        ((bp0) qx1Var.Wd.b.c).a(true, true);
+                        break;
+                    } else {
+                        du1Var2.Q0(false);
+                        an.J3(qx1Var.Wd.a);
+                        ((bp0) qx1Var.Wd.b.c).a(false, true);
+                        break;
                     }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) an.J2(qo6.M0(2131749617, null), false, an.M(1.0f), an.M(1.0f)));
-                    znVar.setText(spannableStringBuilder);
                 }
+                break;
+            case 13:
+                qx1Var.Ua();
+                break;
+            case 14:
+                qx1Var.T5(true);
+                break;
+            case 15:
+                qx1Var.T5(true);
+                break;
+            case 16:
+                qx1Var.T5(false);
+                w09 w09Var = new w09((e) qx1Var, 24, true);
+                w09Var.q0 = false;
+                w09Var.J0 = new do1(qx1Var, b2);
+                w09Var.show();
+                break;
+            case 17:
+                qx1Var.F6(false, true, 0.0f);
+                break;
+            case 18:
+                qx1Var.H0.Q.clear();
+                yv1 yv1Var = qx1Var.H0;
+                yv1Var.P = false;
+                yv1Var.J(true);
+                qx1Var.Hc(false);
+                break;
+            case 19:
+                qx1Var.W7();
+                qx1Var.Y7();
+                qx1Var.K5();
+                qx1Var.M5();
+                break;
+            case 20:
+                qx1Var.hb = false;
+                qx1Var.vd();
+                break;
+            case 21:
+                qx1Var.F6(false, true, 0.0f);
+                break;
+            case 22:
+                qx1Var.F6(false, true, 0.0f);
+                break;
+            case 23:
+                c8[] c8VarArr = qx1Var.t9;
+                if (c8VarArr != null && c8VarArr.length > 0 && (c8Var = c8VarArr[0]) != null) {
+                    c8Var.requestFocus();
+                    qx1Var.t9[0].performAccessibilityAction(64, null);
+                    qx1Var.t9[0].sendAccessibilityEvent(8);
+                    break;
+                }
+                break;
+            case 24:
+                qx1Var.T5(true);
+                rw2.v(null, 2131743419, w51.b0(qx1Var), R.raw.chats_infotip, 36);
+                break;
+            case 25:
+                qx1Var.H0.Q.clear();
+                yv1 yv1Var2 = qx1Var.H0;
+                yv1Var2.P = false;
+                yv1Var2.J(true);
+                qx1Var.Hc(false);
+                break;
+            case 26:
+                qx1Var.yd = 0;
+                qx1Var.zd = false;
+                qx1Var.E0.n1();
+                break;
+            case 27:
+                gu1 gu1Var = qx1Var.k3;
+                if ((gu1Var == null || gu1Var.getVisibility() != 0) && (ls5Var = qx1Var.P1) != null) {
+                    ls5Var.y();
+                    break;
+                }
+                break;
+            case 28:
+                qx1Var.D5();
+                break;
+            default:
+                qx1Var.zd(0, qx1Var.m6 != 0 && SystemClock.elapsedRealtime() >= qx1Var.m6 + 150);
                 break;
         }
     }

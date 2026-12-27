@@ -1,130 +1,193 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.Drawable;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import android.os.Build;
+import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.ImageView;
-import java.util.Arrays;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class pud extends ImageView {
-    public static final l02 x = new l02(Float.class, "radius", 4);
-    public final Paint a;
-    public final Matrix b;
-    public RadialGradient c;
-    public boolean d;
-    public float e;
-    public float f;
-    public float h;
-    public tj9 n;
-    public ColorFilter r;
-    public final int[] s;
-    public final int[] w;
+public final class pud {
+    public static jv3 q;
+    public final View a;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public volatile int j;
+    public float m;
+    public MediaMetadataRetriever n;
+    public ParcelFileDescriptor o;
+    public boolean p;
+    public final SparseArray g = new SparseArray();
+    public final SparseBooleanArray h = new SparseBooleanArray();
+    public int i = 64;
+    public int k = -1;
+    public long l = -1;
 
-    public pud(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
-        this.s = new int[2];
-        this.w = new int[2];
+    public pud(View view, String str, long j, int i, int i2, boolean z) {
+        this.a = view;
+        this.b = str;
+        this.c = j;
+        this.d = Math.max(1, i);
+        this.e = Math.max(1, i2);
+        this.f = z;
     }
 
-    public static void a(Bitmap bitmap, View view, tj9 tj9Var) {
-        Drawable drawable = tj9Var.getDrawable();
-        if (drawable != null && tj9Var.isAttachedToWindow() && bitmap.isMutable()) {
-            int[] iArr = new int[2];
-            RectF rectF = new RectF(drawable.getBounds());
-            tj9Var.getImageMatrix().mapRect(rectF);
-            tj9Var.getLocationInWindow(iArr);
-            rectF.offset(tj9Var.getPaddingLeft() + iArr[0], tj9Var.getPaddingTop() + iArr[1]);
-            if (view != null) {
-                view.getLocationInWindow(iArr);
-                rectF.offset(-iArr[0], -iArr[1]);
-            }
-            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
-            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
-            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
-            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
-            if (max >= min || max2 >= min2) {
+    public static Bitmap c(int i, int i2, Bitmap bitmap, boolean z) {
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float f = i;
+        float f2 = i2;
+        float max = Math.max(f / bitmap.getWidth(), f2 / bitmap.getHeight());
+        float width = bitmap.getWidth() * max;
+        float height = bitmap.getHeight() * max;
+        Rect rect = new Rect((int) ((f - width) / 2.0f), (int) ((f2 - height) / 2.0f), (int) ((width + f) / 2.0f), (int) ((height + f2) / 2.0f));
+        if (z) {
+            Path path = new Path();
+            path.addCircle(f / 2.0f, f2 / 2.0f, Math.min(i, i2) / 2.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+        }
+        canvas.drawBitmap(bitmap, (Rect) null, rect, new Paint(3));
+        return createBitmap;
+    }
+
+    public final void a() {
+        this.j++;
+        this.k = -1;
+        int i = 0;
+        while (true) {
+            int size = this.g.size();
+            SparseArray sparseArray = this.g;
+            if (i >= size) {
+                sparseArray.clear();
+                this.h.clear();
                 return;
-            }
-            int i = min - max;
-            int[] iArr2 = new int[i];
-            for (int i2 = max2; i2 < min2; i2++) {
-                Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
-                bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
+            } else {
+                Bitmap bitmap = ((oud) sparseArray.valueAt(i)).a;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+                i++;
             }
         }
     }
 
-    public final void b(float f, float f2, boolean z) {
-        this.e = f;
-        this.f = f2;
-        this.d = z;
-        RadialGradient radialGradient = this.c;
-        Paint paint = this.a;
-        if (radialGradient == null) {
-            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.c = radialGradient2;
-            paint.setShader(radialGradient2);
+    public final void b() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.n;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                lk4.g(e, true);
+            }
+            this.n = null;
         }
-        paint.setXfermode(new PorterDuffXfermode(z ? PorterDuff.Mode.DST_OUT : PorterDuff.Mode.DST_IN));
+        ParcelFileDescriptor parcelFileDescriptor = this.o;
+        if (parcelFileDescriptor != null) {
+            try {
+                parcelFileDescriptor.close();
+            } catch (Exception e2) {
+                lk4.g(e2, true);
+            }
+            this.o = null;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            super.onDraw(canvas);
-            return;
+    public final float d(int i) {
+        if (((oud) this.g.get(i)) == null) {
+            return 0.0f;
         }
-        if (this.h >= 1.0f || this.d) {
-            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-            super.onDraw(canvas);
-            tj9 tj9Var = this.n;
-            Drawable drawable = tj9Var != null ? tj9Var.getDrawable() : 0;
-            if (drawable != 0 && this.n.isAttachedToWindow()) {
-                this.n.getLocationInWindow(this.s);
-                getLocationInWindow(this.w);
-                ColorFilter colorFilter = drawable.getColorFilter();
-                canvas.save();
-                canvas.translate(this.n.getPaddingLeft() + (r4[0] - r3[0]), this.n.getPaddingTop() + (r4[1] - r3[1]));
-                canvas.concat(this.n.getImageMatrix());
-                drawable.setColorFilter(this.r);
-                drawable.draw(canvas);
-                drawable.setColorFilter(colorFilter);
-                canvas.restore();
-                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
-                    invalidate();
+        float min = Math.min(1.0f, (SystemClock.uptimeMillis() - r5.b) / 200.0f);
+        if (min < 1.0f) {
+            this.a.invalidate();
+        }
+        return c93.h.getInterpolation(min);
+    }
+
+    public final void e(int i, int i2, long j) {
+        Bitmap frameAtTime;
+        Bitmap bitmap = null;
+        if (i == this.j) {
+            int i3 = this.e;
+            int i4 = this.d;
+            String str = this.b;
+            long j2 = this.c;
+            if (!this.p) {
+                try {
+                    if (this.n == null) {
+                        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+                        this.n = mediaMetadataRetriever;
+                        if (j2 > 0) {
+                            File file = new File(str);
+                            ParcelFileDescriptor open = ParcelFileDescriptor.open(file, TLObject.FLAG_28);
+                            this.o = open;
+                            this.n.setDataSource(open.getFileDescriptor(), this.c, file.length() - j2);
+                        } else {
+                            mediaMetadataRetriever.setDataSource(str);
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 27) {
+                        int max = Math.max(i4, i3) << 2;
+                        frameAtTime = this.n.getScaledFrameAtTime(j, 3, max, max);
+                    } else {
+                        frameAtTime = this.n.getFrameAtTime(j, 3);
+                    }
+                    if (frameAtTime != null) {
+                        Bitmap c = c(i4, i3, frameAtTime, this.f);
+                        frameAtTime.recycle();
+                        bitmap = c;
+                    }
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    this.p = true;
+                    b();
                 }
             }
-            float f = this.h;
-            if (f >= 1.0f) {
-                float f2 = f / 100.0f;
-                Matrix matrix = this.b;
-                matrix.setScale(f2, f2);
-                matrix.postTranslate(this.e, this.f);
-                this.c.setLocalMatrix(matrix);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+        }
+        an.h3(new ts1((Object) this, i, i2, (Object) bitmap, (byte) 13));
+    }
+
+    public final void f(int i) {
+        if (i < 0 || this.k >= 0 || !h(i) || this.l < 0) {
+            return;
+        }
+        this.k = i;
+        int i2 = this.j;
+        long A = (long) uwb.A(i, this.m, this.l, 1000.0f);
+        jv3 jv3Var = q;
+        if (jv3Var == null) {
+            jv3Var = new jv3("timelineDetailFrames", true);
+            q = jv3Var;
+        }
+        jv3Var.postRunnable(new j07(this, i2, A, i, (byte) 2));
+    }
+
+    public final void g() {
+        if (this.g.size() != 0 || this.k >= 0 || this.l >= 0) {
+            a();
+            this.l = -1L;
+            jv3 jv3Var = q;
+            if (jv3Var == null) {
+                jv3Var = new jv3("timelineDetailFrames", true);
+                q = jv3Var;
             }
-            canvas.restoreToCount(saveLayer);
+            jv3Var.postRunnable(new ptb(this, (byte) 20));
         }
     }
 
-    public void setRadius(float f) {
-        this.h = f;
-        invalidate();
+    public final boolean h(int i) {
+        return this.g.get(i) == null && !this.h.get(i);
     }
 }

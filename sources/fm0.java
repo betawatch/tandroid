@@ -5,7 +5,7 @@ import java.util.Calendar;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class fm0 {
     public final String a;
@@ -17,7 +17,7 @@ public final class fm0 {
         this.a = str;
     }
 
-    public static fm0 b(djc djcVar) {
+    public static fm0 b(vhc vhcVar) {
         fm0 fm0Var;
         int i;
         Calendar calendar = Calendar.getInstance();
@@ -34,36 +34,36 @@ public final class fm0 {
         int i8 = calendar2.get(2) + 1;
         calendar2.get(1);
         fm0 fm0Var2 = new fm0(i2 + "_" + i3 + "_" + i4);
-        ArrayList<k2c> arrayList = djcVar.contacts;
+        ArrayList<d1c> arrayList = vhcVar.contacts;
         int size = arrayList.size();
         int i9 = 0;
         while (i9 < size) {
-            k2c k2cVar = arrayList.get(i9);
+            d1c d1cVar = arrayList.get(i9);
             i9++;
-            k2c k2cVar2 = k2cVar;
-            TL_account.TL_birthday tL_birthday = k2cVar2.birthday;
+            d1c d1cVar2 = d1cVar;
+            TL_account.TL_birthday tL_birthday = d1cVar2.birthday;
             int i10 = tL_birthday.day;
             TLRPC.User user = null;
             ArrayList arrayList2 = (i10 == i2 && tL_birthday.month == i3) ? fm0Var2.c : (i10 == i5 && tL_birthday.month == i6) ? fm0Var2.b : (i10 == i7 && tL_birthday.month == i8) ? fm0Var2.d : null;
             if (arrayList2 != null) {
                 int i11 = 0;
                 while (true) {
-                    if (i11 >= djcVar.users.size()) {
+                    if (i11 >= vhcVar.users.size()) {
                         fm0Var = fm0Var2;
                         i = i7;
                         break;
                     }
                     fm0Var = fm0Var2;
                     i = i7;
-                    if (djcVar.users.get(i11).id == k2cVar2.contact_id) {
-                        user = djcVar.users.get(i11);
+                    if (vhcVar.users.get(i11).id == d1cVar2.contact_id) {
+                        user = vhcVar.users.get(i11);
                         break;
                     }
                     i11++;
                     i7 = i;
                     fm0Var2 = fm0Var;
                 }
-                if (user != null && !zfe.D(user)) {
+                if (user != null && !nee.D(user)) {
                     arrayList2.add(user);
                 }
             } else {

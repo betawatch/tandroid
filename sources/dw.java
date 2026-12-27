@@ -5,22 +5,22 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dw extends zo9 {
+public final class dw extends ao9 {
     public final /* synthetic */ jw a;
 
     public dw(jw jwVar) {
         this.a = jwVar;
     }
 
-    @Override // zo9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+    @Override // ao9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
         iw iwVar = this.a.w;
         int i = 0;
         rect.bottom = 0;
-        nh7 nh7Var = view instanceof zw ? (nh7) iwVar.b.get(((zw) view).R) : view instanceof ux ? (nh7) iwVar.b.get(((ux) view).P) : null;
-        if (nh7Var == null || nh7Var.m == null) {
+        zg7 zg7Var = view instanceof zw ? (zg7) iwVar.b.get(((zw) view).R) : view instanceof ux ? (zg7) iwVar.b.get(((ux) view).P) : null;
+        if (zg7Var == null || zg7Var.m == null) {
             return;
         }
         Point point = an.q;
@@ -28,21 +28,21 @@ public final class dw extends zo9 {
         int i2 = 0;
         int i3 = 0;
         while (true) {
-            if (i2 >= nh7Var.m.length) {
+            if (i2 >= zg7Var.m.length) {
                 break;
             }
             i3 += (int) Math.ceil(r2[i2] * max);
             i2++;
         }
-        int N = (an.N(11.0f) * (nh7Var.d - nh7Var.c)) + i3;
+        int N = (an.N(11.0f) * (zg7Var.d - zg7Var.c)) + i3;
         int size = iwVar.a.size();
         while (true) {
             if (i < size) {
-                nh7 nh7Var2 = (nh7) iwVar.a.get(i);
-                byte b = nh7Var2.c;
-                byte b2 = nh7Var.c;
-                if (b == b2 && ((nh7Var2.a != nh7Var.a || nh7Var2.b != nh7Var.b || b != b2 || nh7Var2.d != nh7Var.d) && b == b2)) {
-                    N = de9.f(4.0f, (int) Math.ceil(max * nh7Var2.f), N);
+                zg7 zg7Var2 = (zg7) iwVar.a.get(i);
+                byte b = zg7Var2.c;
+                byte b2 = zg7Var.c;
+                if (b == b2 && ((zg7Var2.a != zg7Var.a || zg7Var2.b != zg7Var.b || b != b2 || zg7Var2.d != zg7Var.d) && b == b2)) {
+                    N = dd9.f(4.0f, (int) Math.ceil(max * zg7Var2.f), N);
                     break;
                 }
                 i++;

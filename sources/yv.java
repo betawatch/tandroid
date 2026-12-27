@@ -17,9 +17,9 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yv extends View implements ax3, ppd {
+public final class yv extends View implements zw3, god {
     public int H;
     public int I;
     public int J;
@@ -29,13 +29,13 @@ public final class yv extends View implements ax3, ppd {
     public final int N;
     public TL_iv.pageBlockAudio O;
     public TLRPC.Document P;
-    public vh7 Q;
-    public final zu5 a;
+    public hh7 Q;
+    public final xu5 a;
     public final bz b;
     public yx c;
     public yx d;
     public final RadialProgress2 e;
-    public final sga f;
+    public final tfa f;
     public boolean h;
     public int n;
     public final int r;
@@ -44,18 +44,18 @@ public final class yv extends View implements ax3, ppd {
     public yx x;
     public StaticLayout y;
 
-    public yv(Activity activity, zu5 zu5Var, bz bzVar) {
+    public yv(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
         this.r = an.M(58.0f);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.e = radialProgress2;
         radialProgress2.setCircleRadius(an.M(24.0f));
-        this.N = cx3.q(((o) zu5Var).b0).k();
-        sga sgaVar = new sga(this);
-        this.f = sgaVar;
-        sgaVar.h = new l0(this, (byte) 21);
+        this.N = bx3.q(((o) xu5Var).b0).k();
+        tfa tfaVar = new tfa(this);
+        this.f = tfaVar;
+        tfaVar.h = new l0(this, (byte) 21);
     }
 
     private int getIconForCurrentState() {
@@ -69,12 +69,12 @@ public final class yv extends View implements ax3, ppd {
         return b == 3 ? 3 : 0;
     }
 
-    @Override // ax3
+    @Override // zw3
     public final void F(boolean z) {
         a(true);
     }
 
-    @Override // ax3
+    @Override // zw3
     public final void S(String str) {
         this.e.n(true, 1.0f);
         a(true);
@@ -82,9 +82,9 @@ public final class yv extends View implements ax3, ppd {
 
     public final void a(boolean z) {
         int i = ((o) this.a).b0;
-        String t = hk4.t(null, this.P);
-        hk4.I(i);
-        boolean exists = hk4.M(this.P, null, true, true).exists();
+        String t = gk4.t(null, this.P);
+        gk4.I(i);
+        boolean exists = gk4.M(this.P, null, true, true).exists();
         boolean isEmpty = TextUtils.isEmpty(t);
         RadialProgress2 radialProgress2 = this.e;
         if (isEmpty) {
@@ -92,7 +92,7 @@ public final class yv extends View implements ax3, ppd {
             return;
         }
         if (exists) {
-            cx3.q(i).v(this);
+            bx3.q(i).v(this);
             boolean H = MediaController.x().H(this.Q);
             if (!H || (H && MediaController.x().G())) {
                 this.L = (byte) 0;
@@ -101,10 +101,10 @@ public final class yv extends View implements ax3, ppd {
             }
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            cx3.q(i).a(t, null, this);
-            if (hk4.I(i).V(t)) {
+            bx3.q(i).a(t, null, this);
+            if (gk4.I(i).V(t)) {
                 this.L = (byte) 3;
-                Float s = nz5.z().s(t);
+                Float s = lz5.z().s(t);
                 if (s != null) {
                     radialProgress2.n(z, s.floatValue());
                 } else {
@@ -121,14 +121,14 @@ public final class yv extends View implements ax3, ppd {
     }
 
     public final void b() {
-        vh7 vh7Var;
+        hh7 hh7Var;
         int i;
-        if (this.P == null || (vh7Var = this.Q) == null) {
+        if (this.P == null || (hh7Var = this.Q) == null) {
             return;
         }
-        sga sgaVar = this.f;
-        if (!sgaVar.e) {
-            sgaVar.g(vh7Var.b0);
+        tfa tfaVar = this.f;
+        if (!tfaVar.e) {
+            tfaVar.g(hh7Var.b0);
         }
         if (!MediaController.x().H(this.Q)) {
             int i2 = 0;
@@ -157,11 +157,11 @@ public final class yv extends View implements ax3, ppd {
         }
         TextPaint textPaint2 = o.j1;
         ((o) this.a).getClass();
-        textPaint2.setColor(ord.v0(null, ord.A6, false));
+        textPaint2.setColor(fqd.v0(null, fqd.A6, false));
         invalidate();
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.x;
         if (yxVar != null) {
@@ -177,16 +177,16 @@ public final class yv extends View implements ax3, ppd {
         }
     }
 
-    public vh7 getMessageObject() {
+    public hh7 getMessageObject() {
         return this.Q;
     }
 
-    @Override // ax3
+    @Override // zw3
     public int getObserverTag() {
         return this.N;
     }
 
-    @Override // ax3
+    @Override // zw3
     public final void i(long j, long j2) {
         this.e.n(true, Math.min(1.0f, j / j2));
         if (this.L != 3) {
@@ -215,7 +215,7 @@ public final class yv extends View implements ax3, ppd {
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        cx3.q(((o) this.a).b0).v(this);
+        bx3.q(((o) this.a).b0).v(this);
         yx yxVar = this.x;
         if (yxVar != null) {
             yxVar.h(this);
@@ -235,36 +235,36 @@ public final class yv extends View implements ax3, ppd {
         if (this.O == null) {
             return;
         }
-        int i = ord.Te;
-        int i2 = ord.Ue;
-        int i3 = ord.fd;
-        int i4 = ord.gd;
+        int i = fqd.Te;
+        int i2 = fqd.Ue;
+        int i3 = fqd.fd;
+        int i4 = fqd.gd;
         RadialProgress2 radialProgress2 = this.e;
         radialProgress2.f(i, i2, i3, i4);
-        int i5 = ord.me;
-        zu5 zu5Var = this.a;
-        ((o) zu5Var).getClass();
-        radialProgress2.d = ord.t0(i5);
+        int i5 = fqd.me;
+        xu5 xu5Var = this.a;
+        ((o) xu5Var).getClass();
+        radialProgress2.d = fqd.t0(i5);
         radialProgress2.draw(canvas);
         canvas.save();
         canvas.translate(this.H, this.I);
-        int i6 = ord.fe;
-        ((o) zu5Var).getClass();
-        int t0 = ord.t0(i6);
-        int i7 = ord.ge;
-        ((o) zu5Var).getClass();
-        int t02 = ord.t0(i7);
-        int i8 = ord.ie;
-        ((o) zu5Var).getClass();
-        int t03 = ord.t0(i8);
-        ((o) zu5Var).getClass();
-        int t04 = ord.t0(i8);
-        int i9 = ord.he;
-        ((o) zu5Var).getClass();
-        int t05 = ord.t0(i9);
-        sga sgaVar = this.f;
-        sgaVar.f(t0, t02, t03, t04, t05);
-        sgaVar.b(canvas);
+        int i6 = fqd.fe;
+        ((o) xu5Var).getClass();
+        int t0 = fqd.t0(i6);
+        int i7 = fqd.ge;
+        ((o) xu5Var).getClass();
+        int t02 = fqd.t0(i7);
+        int i8 = fqd.ie;
+        ((o) xu5Var).getClass();
+        int t03 = fqd.t0(i8);
+        ((o) xu5Var).getClass();
+        int t04 = fqd.t0(i8);
+        int i9 = fqd.he;
+        ((o) xu5Var).getClass();
+        int t05 = fqd.t0(i9);
+        tfa tfaVar = this.f;
+        tfaVar.f(t0, t02, t03, t04, t05);
+        tfaVar.b(canvas);
         canvas.restore();
         if (this.y != null) {
             canvas.save();
@@ -279,7 +279,7 @@ public final class yv extends View implements ax3, ppd {
             this.x.w = this.I - an.M(16.0f);
             yx yxVar = this.x;
             canvas.translate(yxVar.s, yxVar.w);
-            o.s(zu5Var, canvas, this, 0);
+            o.s(xu5Var, canvas, this, 0);
             this.x.d(canvas, this);
             canvas.restore();
             i10 = 1;
@@ -293,7 +293,7 @@ public final class yv extends View implements ax3, ppd {
             yxVar3.s = i12;
             yxVar3.w = i11;
             canvas.translate(i12, i11);
-            o.s(zu5Var, canvas, this, i10);
+            o.s(xu5Var, canvas, this, i10);
             this.c.d(canvas, this);
             canvas.restore();
             i10++;
@@ -305,18 +305,18 @@ public final class yv extends View implements ax3, ppd {
             yxVar4.s = i13;
             yxVar4.w = i11 + this.s;
             canvas.translate(i13, i11 + r5);
-            o.s(zu5Var, canvas, this, i10);
+            o.s(xu5Var, canvas, this, i10);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, zu5Var, this.O, getMeasuredHeight());
+        o.r(canvas, xu5Var, this.O, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754869, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754869, null));
         if (this.x != null) {
             sb.append(", ");
             sb.append(this.x.d.getText());
@@ -360,11 +360,11 @@ public final class yv extends View implements ax3, ppd {
             if (m != null) {
                 int height = this.c.d.getHeight() + an.M(8.0f);
                 this.s = height;
-                M2 = de9.v(8.0f, height, M2);
+                M2 = dd9.v(8.0f, height, M2);
             }
             i3 = M2;
             TL_iv.pageBlockAudio pageblockaudio3 = this.O;
-            yx n = o.n(this.a, this, null, pageblockaudio3.caption.credit, M3, this.r + this.s, pageblockaudio3, this.b.K ? xjb.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+            yx n = o.n(this.a, this, null, pageblockaudio3.caption.credit, M3, this.r + this.s, pageblockaudio3, this.b.K ? yib.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
             this.d = n;
             if (n != null) {
                 i3 += this.d.d.getHeight() + an.M(4.0f);
@@ -374,18 +374,18 @@ public final class yv extends View implements ax3, ppd {
             }
             String A1 = this.Q.A1(false);
             String C1 = this.Q.C1(false);
-            int v = de9.v(50.0f, this.J, M4);
+            int v = dd9.v(50.0f, this.J, M4);
             this.H = v;
             int M6 = (size - v) - an.M(18.0f);
             if (TextUtils.isEmpty(C1) && TextUtils.isEmpty(A1)) {
                 this.x = null;
                 this.I = ((M4 - an.M(30.0f)) / 2) + this.K;
             } else {
-                SpannableStringBuilder spannableStringBuilder = (TextUtils.isEmpty(C1) || TextUtils.isEmpty(A1)) ? !TextUtils.isEmpty(C1) ? new SpannableStringBuilder(C1) : new SpannableStringBuilder(A1) : new SpannableStringBuilder(kl4.r(A1, " - ", C1));
+                SpannableStringBuilder spannableStringBuilder = (TextUtils.isEmpty(C1) || TextUtils.isEmpty(A1)) ? !TextUtils.isEmpty(C1) ? new SpannableStringBuilder(C1) : new SpannableStringBuilder(A1) : new SpannableStringBuilder(jl4.r(A1, " - ", C1));
                 if (!TextUtils.isEmpty(A1)) {
-                    spannableStringBuilder.setSpan(new ice(an.o()), 0, A1.length(), 18);
+                    spannableStringBuilder.setSpan(new wae(an.o()), 0, A1.length(), 18);
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, ord.I2, M6, TextUtils.TruncateAt.END);
+                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, fqd.I2, M6, TextUtils.TruncateAt.END);
                 yx yxVar = new yx(this.a);
                 this.x = yxVar;
                 yxVar.d = new StaticLayout(ellipsize, o.j1, M6, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -456,12 +456,12 @@ public final class yv extends View implements ax3, ppd {
                     }
                 } else if (b == 2) {
                     radialProgress2.n(false, 0.0f);
-                    hk4.I(i).a0(this.P, bzVar == null ? null : bzVar.I, 1, 1);
+                    gk4.I(i).a0(this.P, bzVar == null ? null : bzVar.I, 1, 1);
                     this.L = (byte) 3;
                     radialProgress2.setIcon(getIconForCurrentState(), true, true);
                     invalidate();
                 } else if (b == 3) {
-                    hk4.I(i).g(this.P);
+                    gk4.I(i).g(this.P);
                     this.L = (byte) 2;
                     radialProgress2.setIcon(getIconForCurrentState(), false, true);
                     invalidate();
@@ -481,7 +481,7 @@ public final class yv extends View implements ax3, ppd {
         return true;
     }
 
-    @Override // ax3
+    @Override // zw3
     public final void n(long j, long j2) {
     }
 }

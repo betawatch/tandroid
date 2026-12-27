@@ -2,91 +2,32 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class je1 extends df7 {
-    public final /* synthetic */ byte c0;
-    public final /* synthetic */ KeyEvent.Callback d0;
+public final class je1 extends ImageView {
+    public final float a;
+    public final o71 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ je1(KeyEvent.Callback callback, Context context, long j, e eVar, krd krdVar, byte b) {
-        super(context, j, 0L, eVar, krdVar);
-        this.c0 = b;
-        this.d0 = callback;
+    public je1(Context context) {
+        super(context);
+        this.b = new o71(this);
+        this.a = 0.2f;
     }
 
-    @Override // df7
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.c0) {
-            case 0:
-                ne1 ne1Var = (ne1) this.d0;
-                Paint paint = ne1Var.e;
-                RectF rectF = ne1Var.C0;
-                rectF.set(rect);
-                boolean g = ne1Var.g();
-                to0 to0Var = ne1Var.a0;
-                if (!g) {
-                    Paint c = to0Var.c(1.0f);
-                    if (c != null) {
-                        canvas.drawRoundRect(rectF, f, f, c);
-                        paint.setAlpha(80);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    } else {
-                        paint.setAlpha(128);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    }
-                } else {
-                    ne1Var.h(to0Var, canvas, ne1Var.C0, f, false, -ne1Var.Q.getX(), -ne1Var.Q.getY(), false);
-                    break;
-                }
-            default:
-                super.f(canvas, rect, f);
-                break;
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // df7
-    public final boolean h() {
-        switch (this.c0) {
-            case 0:
-                return true;
-            default:
-                return super.h();
-        }
-    }
-
-    @Override // df7
-    public final void i() {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t42) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.m0();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // df7
-    public final void n(boolean z) {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t42) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.m0();
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

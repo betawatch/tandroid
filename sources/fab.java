@@ -1,84 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class fab extends kce {
-    static {
-        kce.h(new fab());
+public final /* synthetic */ class fab implements ege {
+    public final /* synthetic */ hdb a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e31 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique e;
+    public final /* synthetic */ TL_wallet.nftItem f;
+    public final /* synthetic */ a85 g;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ String i;
+
+    public /* synthetic */ fab(hdb hdbVar, long j, e31 e31Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, a85 a85Var, boolean z, String str) {
+        this.a = hdbVar;
+        this.b = j;
+        this.c = e31Var;
+        this.d = j2;
+        this.e = tL_starGiftUnique;
+        this.f = nftitem;
+        this.g = a85Var;
+        this.h = z;
+        this.i = str;
     }
 
-    public static lce i(int i, eab eabVar) {
-        lce M = lce.M(fab.class);
-        M.v = 1;
-        M.A = i;
-        M.H = eabVar;
-        return M;
-    }
-
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        String str;
-        gab gabVar = (gab) view;
-        eab eabVar = (eab) lceVar.H;
-        int i = lceVar.A;
-        Integer[] numArr = new Integer[1];
-        gabVar.s = i == 0;
-        vg0 vg0Var = gabVar.d;
-        TextView textView = gabVar.e;
-        o85 o85Var = gabVar.c;
-        gabVar.w = eabVar;
-        if (i == 0) {
-            o85Var.d(null);
-            o85Var.e(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = eabVar.c;
-            textView.setText(stargiftattributemodel.name);
-            gabVar.b(80, lceVar.H, stargiftattributemodel.document, true);
-            vg0Var.setColorFilter(null);
-            o85Var.A = ord.xi;
-            str = geb.y1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = eabVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = eabVar.b;
-            o85Var.d(stargiftattributebackdrop);
-            o85Var.e(stargiftattributepattern);
-            o85Var.A = ord.X5;
-            textView.setText(stargiftattributebackdrop.name);
-            gabVar.b(48, lceVar.H, stargiftattributepattern.document, false);
-            vg0Var.setColorFilter(new PorterDuffColorFilter(gr2.p(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = geb.y1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = eabVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = eabVar.b;
-            o85Var.d(stargiftattributebackdrop2);
-            o85Var.e(stargiftattributepattern2);
-            o85Var.A = ord.X5;
-            textView.setText(stargiftattributepattern2.name);
-            gabVar.b(64, lceVar.H, stargiftattributepattern2.document, false);
-            vg0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = geb.y1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
+    @Override // ege
+    public final void a(Object obj) {
+        inc incVar = (inc) obj;
+        long max = Math.max(0L, this.b) + incVar.amount;
+        hdb hdbVar = this.a;
+        long C = c.F(hdbVar.a).C();
+        e31 e31Var = this.c;
+        ege egeVar = null;
+        if (C < max) {
+            e31Var.b();
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hdbVar.K0, hdbVar.getContext());
+            String M0 = oo6.M0(2131742508, null);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = M0;
+            dfVar.X = oo6.V(null, null, 2131742507, c.t(max, false));
+            alertDialog$Builder.g(oo6.M0(2131742506, null), null);
+            alertDialog$Builder.j(oo6.M0(2131742350, null), new dab(hdbVar, (byte) 1));
+            alertDialog$Builder.o();
+            return;
         }
-        if (i == 0) {
-            qsd.X(textView, ord.d5, gabVar.a);
-        } else {
-            qsd.q(textView);
-            textView.setTextColor(-1);
+        final long j = this.d;
+        TLRPC.User b2 = j > 0 ? wp7.w1(hdbVar.a).b2(Long.valueOf(j)) : null;
+        final long e = aee.h(hdbVar.a).e();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
+        final TLRPC.Document document = tL_starGiftUnique.getDocument();
+        final int i = hdbVar.a;
+        c F = c.F(i);
+        xm7 xm7Var = new xm7((Object) hdbVar, (Object) e31Var, (Object) this.g, (byte) 13);
+        final boolean z = this.h;
+        final String str = this.i;
+        if (j == e) {
+            egeVar = new ege() { // from class: qab
+                @Override // ege
+                public final void a(Object obj2) {
+                    boolean booleanValue = ((Boolean) obj2).booleanValue();
+                    TLRPC.Document document2 = document;
+                    if (!booleanValue) {
+                        if (z) {
+                            return;
+                        }
+                        an.h3(new hxa((Object) null, (Object) document2, (Object) oo6.a0(null, null, 2131749484, str), (byte) 16));
+                    } else {
+                        int i2 = i;
+                        tfb v = tfb.v(i2, false);
+                        long j2 = e;
+                        v.M(j2);
+                        w88.z(i2, tL_starGiftUnique.slug, false, null);
+                        an.h3(new hxa((Object) new hc7((byte) 3, j2), (Object) document2, (Object) oo6.M0(2131749980, null), (byte) 16));
+                    }
+                }
+            };
+        } else if (!z) {
+            egeVar = new ege() { // from class: pab
+                @Override // ege
+                public final void a(Object obj2) {
+                    Boolean bool = (Boolean) obj2;
+                    if (bool.booleanValue()) {
+                        tfb.v(i, false).M(e);
+                    }
+                    boolean booleanValue = bool.booleanValue();
+                    String str2 = str;
+                    an.h3(new hxa((Object) null, document, booleanValue ? an.X2(oo6.a0(null, null, 2131749764, str2, cm3.s(j))) : oo6.a0(null, null, 2131749484, str2), (byte) 16));
+                }
+            };
         }
-        gabVar.f.setText(str);
-        gabVar.h = numArr[0];
-        gabVar.a();
-    }
-
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new gab(context, krdVar);
+        F.j(b2, this.f, incVar, xm7Var, egeVar);
     }
 }

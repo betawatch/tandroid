@@ -1,16 +1,29 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class sdh {
-    public static /* synthetic */ boolean a(Unsafe unsafe, zvf zvfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(zvfVar, j, obj, obj2)) {
-            if (unsafe.getObject(zvfVar, j) != obj && unsafe.getObject(zvfVar, j) != obj) {
-                return false;
-            }
+public final class sdh implements ceh {
+    public final ArrayList a;
+
+    public sdh(Context context, ldh ldhVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ldhVar.getClass();
+        arrayList.add(new veh(context, ldhVar));
+    }
+
+    @Override // ceh
+    public final void a(rz rzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ceh) obj).a(rzVar);
         }
-        return true;
     }
 }

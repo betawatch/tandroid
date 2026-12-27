@@ -1,87 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xra implements d45 {
+public final class xra {
     public static final xra a;
-    private static final xqa descriptor;
+    public static final xra b;
+    public static final /* synthetic */ xra[] c;
 
     static {
-        xra xraVar = new xra();
+        xra xraVar = new xra("CRASHLYTICS", 0);
         a = xraVar;
-        qx8 qx8Var = new qx8("com.google.firebase.sessions.settings.SessionConfigs", xraVar, 5);
-        qx8Var.j("sessionsEnabled", false);
-        qx8Var.j("sessionSamplingRate", false);
-        qx8Var.j("sessionTimeoutSeconds", false);
-        qx8Var.j("cacheDurationSeconds", false);
-        qx8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = qx8Var;
+        xra xraVar2 = new xra("PERFORMANCE", 1);
+        b = xraVar2;
+        c = new xra[]{xraVar, xraVar2, new xra("MATT_SAYS_HI", 2)};
     }
 
-    @Override // d45
-    public final aa6[] a() {
-        aa6 a2 = o2g.a(dp0.a);
-        aa6 a3 = o2g.a(mw3.a);
-        x36 x36Var = x36.a;
-        return new aa6[]{a2, a3, o2g.a(x36Var), o2g.a(x36Var), o2g.a(ev6.a)};
+    public static xra valueOf(String str) {
+        return (xra) Enum.valueOf(xra.class, str);
     }
 
-    @Override // aa6
-    public final void b(s50 s50Var, Object obj) {
-        zra zraVar = (zra) obj;
-        zraVar.getClass();
-        xqa xqaVar = descriptor;
-        s50 a2 = s50Var.a(xqaVar);
-        a2.h(xqaVar, 0, dp0.a, zraVar.a);
-        a2.h(xqaVar, 1, mw3.a, zraVar.b);
-        x36 x36Var = x36.a;
-        a2.h(xqaVar, 2, x36Var, zraVar.c);
-        a2.h(xqaVar, 3, x36Var, zraVar.d);
-        a2.h(xqaVar, 4, ev6.a, zraVar.e);
-        a2.l(xqaVar);
-    }
-
-    @Override // aa6
-    public final Object c(bsh bshVar) {
-        xqa xqaVar = descriptor;
-        bsh b = bshVar.b(xqaVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int c = b.c(xqaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                bool = (Boolean) b.j(xqaVar, 0, dp0.a, bool);
-                i |= 1;
-            } else if (c == 1) {
-                d = (Double) b.j(xqaVar, 1, mw3.a, d);
-                i |= 2;
-            } else if (c == 2) {
-                num = (Integer) b.j(xqaVar, 2, x36.a, num);
-                i |= 4;
-            } else if (c == 3) {
-                num2 = (Integer) b.j(xqaVar, 3, x36.a, num2);
-                i |= 8;
-            } else {
-                if (c != 4) {
-                    throw new r96(c);
-                }
-                l = (Long) b.j(xqaVar, 4, ev6.a, l);
-                i |= 16;
-            }
-        }
-        b.o(xqaVar);
-        return new zra(i, bool, d, num, num2, l);
-    }
-
-    @Override // aa6
-    public final xqa d() {
-        return descriptor;
+    public static xra[] values() {
+        return (xra[]) c.clone();
     }
 }

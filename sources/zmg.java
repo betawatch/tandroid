@@ -1,94 +1,77 @@
 // default package
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zmg extends uuf {
-    private static volatile x4g zzbg;
-    private static final zmg zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
-
-    static {
-        zmg zmgVar = new zmg();
-        zzbiv = zmgVar;
-        uuf.c(zmg.class, zmgVar);
-    }
-
-    public static ymg j() {
-        return (ymg) ((suf) zzbiv.a(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x4g] */
-    @Override // uuf
-    public final Object a(int i) {
-        x4g x4gVar;
-        switch (kng.a[i - 1]) {
-            case 1:
-                return new zmg();
-            case 2:
-                return new ymg(zzbiv);
-            case 3:
-                return new c6g(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
-            case 4:
-                return zzbiv;
-            case 5:
-                x4g x4gVar2 = zzbg;
-                if (x4gVar2 != null) {
-                    return x4gVar2;
+public abstract class zmg {
+    public static m53 a(String str, String str2) {
+        Exception a;
+        try {
+            j63 j63Var = new j63(new h1((byte) 26), null);
+            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
+                a = tpg.a(new h1((byte) 0), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
+                a = tpg.a(new h1((byte) 1), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
+                a = tpg.a(new h1((byte) 2), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
+                a = tpg.a(new h1((byte) 3), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
+                a = tpg.a(new h1((byte) 4), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
+                a = tpg.a(new h1((byte) 5), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
+                a = tpg.a(new h1((byte) 6), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
+                a = tpg.a(new h1((byte) 7), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
+                a = tpg.a(new h1((byte) 8), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
+                a = tpg.a(new h1((byte) 9), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
+                a = tpg.a(new h1((byte) 10), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
+                a = tpg.a(new h1((byte) 11), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
+                a = tpg.a(new h1((byte) 12), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
+                a = tpg.a(new h1((byte) 13), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
+                a = tpg.a(new h1((byte) 14), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
+                a = tpg.a(new h1((byte) 15), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
+                a = tpg.a(new h1((byte) 16), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
+                a = tpg.a(new h1((byte) 17), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
+                a = tpg.a(new h1((byte) 18), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
+                a = tpg.a(new h1((byte) 19), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
+                a = tpg.a(new h1((byte) 20), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
+                a = tpg.a(new h1((byte) 21), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
+                a = tpg.a(new h1((byte) 22), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
+                a = tpg.a(new h1((byte) 23), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
+                a = tpg.a(new h1((byte) 24), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
+                a = tpg.a(new h1((byte) 25), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
+                a = tpg.a(new h1((byte) 26), str2, j63Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
+                a = tpg.a(new h1((byte) 27), str2, j63Var);
+            } else {
+                if (!str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
+                    throw new n05();
                 }
-                synchronized (zmg.class) {
-                    x4g x4gVar3 = zzbg;
-                    x4gVar = x4gVar3;
-                    if (x4gVar3 == null) {
-                        ?? tufVar = new tuf();
-                        zzbg = tufVar;
-                        x4gVar = tufVar;
-                    }
-                }
-                return x4gVar;
-            case 6:
-                return (byte) 1;
-            default:
-                yaf.a();
-            case 7:
-                return null;
+                a = tpg.a(new h1((byte) 28), str2, j63Var);
+            }
+            return (m53) a;
+        } catch (n05 unused) {
+            return new l53(str2, str);
         }
-    }
-
-    public final int e() {
-        return this.zzya;
-    }
-
-    public final boolean f() {
-        return (this.zzbb & 1) == 1;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
     }
 }

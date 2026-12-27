@@ -1,135 +1,56 @@
 // default package
 
-import android.graphics.Typeface;
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mwa extends kb {
-    public final /* synthetic */ nwa x;
+public final class mwa extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mwa(nwa nwaVar, nwa nwaVar2) {
-        super(nwaVar2);
-        this.x = nwaVar;
+    static {
+        yae.h(new mwa());
     }
 
-    @Override // kb
-    public final boolean b() {
-        bxa bxaVar = this.x.k0;
-        if (bxaVar.L || !bxaVar.S1) {
-            return false;
-        }
-        return !bxaVar.m1.o();
+    public static zae i(w07 w07Var, fge fgeVar) {
+        zae M = zae.M(mwa.class);
+        M.H = w07Var;
+        M.I = fgeVar;
+        return M;
     }
 
-    @Override // kb
-    public final void e(float f, float f2, boolean z) {
-        nwa nwaVar = this.x;
-        bxa bxaVar = nwaVar.k0;
-        int i = bxa.S2;
-        for (int i2 = 0; i2 < bxaVar.b.getChildCount(); i2++) {
-            View childAt = bxaVar.b.getChildAt(i2);
-            if (childAt != bxaVar.p1 && childAt != bxaVar.u1 && childAt != bxaVar.M1[1] && childAt != bxaVar.w1 && childAt != bxaVar.l1 && childAt != bxaVar.W1 && childAt != bxaVar.o1) {
-                childAt.setTranslationY(f);
-            }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        nwa nwaVar = (nwa) view;
+        Object obj = zaeVar.H;
+        if (obj instanceof hh7) {
+            nwaVar.f((hh7) obj, z);
+        } else if (obj instanceof w07) {
+            w07 w07Var = (w07) obj;
+            nwaVar.setTag(w07Var);
+            nwaVar.f(w07Var.e, z);
         }
-        cwa cwaVar = bxaVar.z1;
-        bxaVar.n2 = f;
-        int i3 = nwaVar.f0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            bxaVar.j2 = (int) ((nwaVar.g0 * f2) + (i3 * f3));
-            float f4 = ((i3 - r5) * f3) + f;
-            cwaVar.setTranslationY(f4);
-            if (z) {
-                bxaVar.A1.setTranslationY(f4);
-            } else {
-                bxaVar.A1.setTranslationY(f4 + bxaVar.z1.getPaddingTop());
-            }
-        } else {
-            int i4 = nwaVar.h0;
-            if (i4 != -1) {
-                float f5 = 1.0f - f2;
-                bxaVar.j2 = (int) ((nwaVar.i0 * f2) + (i4 * f5));
-                if (!z) {
-                    f5 = f2;
-                }
-                if (z) {
-                    cwaVar.setTranslationY(f - ((i4 - r5) * f2));
-                } else {
-                    cwaVar.setTranslationY(((r5 - i4) * f5) + f);
-                }
-            }
+        Object obj2 = zaeVar.I;
+        if (obj2 instanceof fge) {
+            nwaVar.setNeedPlayMessageListener((fge) obj2);
         }
-        bxaVar.z1.setTopGlowOffset((int) (bxaVar.j2 + bxaVar.n2));
-        bxaVar.k1.setTranslationY(bxaVar.j2 + bxaVar.n2);
-        bxaVar.K1.setTranslationY(bxaVar.j2 + bxaVar.n2);
-        bxaVar.l1.invalidate();
-        bxaVar.G0 = bxaVar.n2;
-        bxaVar.c.invalidate();
-        bxaVar.P0();
-        nwaVar.invalidate();
+        nwaVar.e(zaeVar.e, false);
     }
 
-    @Override // kb
-    public final void f() {
-        bxa bxaVar = this.x.k0;
-        gwa gwaVar = bxaVar.m1;
-        if (gwaVar == null || !gwaVar.o()) {
-            Typeface typeface = an.a;
-        }
-        bxaVar.l2 = false;
-        int i = bxaVar.j2;
-        bxaVar.k2 = i;
-        bxaVar.z1.setTopGlowOffset(i);
-        bxaVar.k1.setTranslationY(bxaVar.j2);
-        bxaVar.K1.setTranslationY(bxaVar.j2);
-        bxaVar.z1.setTranslationY(0.0f);
-        bxaVar.A1.setTranslationY(0.0f);
-        bxaVar.P0();
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d && zaeVar.H == zaeVar2.H;
     }
 
-    @Override // kb
-    public final void g(boolean z) {
-        nwa nwaVar = this.x;
-        bxa bxaVar = nwaVar.k0;
-        int i = bxaVar.k2;
-        int i2 = bxaVar.j2;
-        if (i != i2) {
-            nwaVar.f0 = i;
-            nwaVar.g0 = i2;
-            bxaVar.l2 = true;
-            bxaVar.j2 = i;
-            i2 = i;
-        } else {
-            nwaVar.f0 = -1;
-            i = -1;
-        }
-        int i3 = nwaVar.d0;
-        int i4 = nwaVar.e0;
-        if (i3 != i4) {
-            nwaVar.h0 = 0;
-            nwaVar.i0 = 0;
-            bxaVar.l2 = true;
-            int i5 = i3 - i4;
-            if (z) {
-                nwaVar.i0 = i5;
-            } else {
-                nwaVar.i0 = 0 - i5;
-                i = nwaVar.g0;
-            }
-            bxaVar.j2 = i;
-            i2 = i;
-        } else {
-            nwaVar.h0 = -1;
-        }
-        bxaVar.z1.setTopGlowOffset((int) (bxaVar.n2 + i2));
-        bxaVar.k1.setTranslationY(bxaVar.n2 + bxaVar.j2);
-        bxaVar.K1.setTranslationY(bxaVar.n2 + bxaVar.j2);
-        nwaVar.invalidate();
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        nwa nwaVar = new nwa(0, bqdVar, context);
+        nwaVar.setCheckForButtonPress(true);
+        return nwaVar;
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d && zaeVar.H == zaeVar2.H;
     }
 }

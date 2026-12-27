@@ -2,7 +2,7 @@
 
 import java.util.function.ToLongFunction;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zi implements ToLongFunction {
     public final /* synthetic */ byte a;
@@ -15,22 +15,22 @@ public final /* synthetic */ class zi implements ToLongFunction {
     public final long applyAsLong(Object obj) {
         switch (this.a) {
             case 0:
-                return ((vh7) obj).d1();
+                return ((hh7) obj).d1();
             case 1:
                 return Long.parseLong((String) obj);
             case 2:
-                return ((b58) obj).e;
+                return ((n48) obj).e;
             case 3:
-                return ((b58) obj).e;
+                return ((n48) obj).e;
             case 4:
-                if (((clb) obj).b == null) {
+                if (((dkb) obj).b == null) {
                     return 0L;
                 }
                 return r0.k.date;
             case 5:
-                return ((tze) obj).I;
+                return ((fye) obj).I;
             default:
-                return ((tze) obj).J;
+                return ((fye) obj).J;
         }
     }
 }

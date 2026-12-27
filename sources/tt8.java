@@ -1,76 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class tt8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public rle e;
-    public final d93 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+public final /* synthetic */ class tt8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ut8 b;
+    public final /* synthetic */ Runnable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tt8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = d93.i;
-        setAlpha(0.0f);
+    public /* synthetic */ tt8(ut8 ut8Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ut8Var;
+        this.c = runnable;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        rle rleVar = photoViewer.J2;
-        if (rleVar == null || rleVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
-        }
-        long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
-        }
-        boolean c0 = photoViewer.J2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
-        }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new lg6(this, (byte) 21));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        ut8 ut8Var = this.b;
+        switch (b) {
+            case 0:
+                x3b x3bVar = ut8Var.d;
+                if (x3bVar.L) {
+                    ut8Var.L = runnable;
+                    x3bVar.a(true);
+                    break;
+                }
+                break;
+            default:
+                x3b x3bVar2 = ut8Var.d;
+                if (x3bVar2.L) {
+                    ut8Var.L = runnable;
+                    x3bVar2.a(true);
+                    break;
+                }
+                break;
         }
     }
 }

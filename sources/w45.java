@@ -1,28 +1,22 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class w45 implements vjb {
-    public final TaskCompletionSource a;
+public final class w45 extends q45 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    public w45(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override // vjb
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // vjb
-    public final boolean b(ad0 ad0Var) {
-        int i = ad0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public w45(h1 h1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
-        this.a.trySetResult(ad0Var.a);
-        return true;
+        no6.j("type must not be empty");
+        throw null;
     }
 }

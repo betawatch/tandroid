@@ -1,82 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lk1 extends FrameLayout implements hrd {
-    public final krd a;
-    public final esd b;
-    public final xh6 c;
-    public final int d;
-    public int e;
+public final class lk1 extends vj8 {
+    public final /* synthetic */ mk1 K;
 
-    public lk1(int i, krd krdVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = krdVar;
-        esd esdVar = new esd(activity, krdVar, (byte) 1);
-        this.b = esdVar;
-        esdVar.setPadding(an.M(6.0f), an.M(5.0f), an.M(6.0f), 0);
-        esdVar.setClipToPadding(false);
-        esdVar.setAdapter(new jk1(this, activity, krdVar, i));
-        xh6 xh6Var = new xh6();
-        this.c = xh6Var;
-        xh6Var.i1(0);
-        esdVar.setLayoutManager(xh6Var);
-        addView(esdVar, tzg.c(-1.0f, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lk1(mk1 mk1Var, Context context, int i, long j, bqd bqdVar) {
+        super(i, j, bqdVar, context);
+        this.K = mk1Var;
     }
 
-    public final void a(int i, boolean z) {
-        bq7 bq7Var = kq7.w1(this.d).K3;
-        int i2 = 0;
-        if (bq7Var != null) {
-            ArrayList arrayList = bq7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((aq7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+    @Override // vj8
+    public final void b(int i, boolean z) {
+        super.b(i, z);
+        mk1 mk1Var = this.K;
+        TextView textView = mk1Var.d;
+        if (textView != null) {
+            textView.setTextColor(mk1Var.b.h.getTextColor());
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (an.q.x - an.M(56.0f)) / 2);
-            }
-            an.e0(this.b, new va((byte) 1, this, z));
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        an.e0(this.b, new x0(this, kq7.w1(this.d).K3, (byte) 17));
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

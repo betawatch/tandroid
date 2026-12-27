@@ -1,26 +1,15 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface w96 extends v96 {
-    Object call(Object... objArr);
+public interface w96 extends u96, k15 {
+    boolean isExternal();
 
-    Object callBy(Map map);
+    boolean isInfix();
 
-    List getParameters();
+    boolean isInline();
 
-    ba6 getReturnType();
+    boolean isOperator();
 
-    List getTypeParameters();
-
-    ca6 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    boolean isSuspend();
 }

@@ -1,32 +1,70 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jk3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
+public final class jk3 extends d4b implements exb {
+    public final String r;
+    public final nxb s;
 
-    public jk3(ik3 ik3Var) {
-        this.n = ik3Var.b(new hk3((Object) this, (byte) 0));
+    public jk3(String str, nxb nxbVar) {
+        super(new jxb[2], new kxb[2]);
+        this.r = str;
+        q(1024);
+        this.s = nxbVar;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
+    @Override // d4b
+    public final se3 f() {
+        return new jxb();
     }
 
-    @Override // b4
-    public final void d() {
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
+    @Override // d4b
+    public final ue3 g() {
+        return new i4b(this);
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+    @Override // ne3
+    public final String getName() {
+        return this.r;
+    }
+
+    @Override // d4b
+    public final qe3 h(Throwable th) {
+        return new fxb("Unexpected decode error", th);
+    }
+
+    @Override // d4b
+    public final qe3 i(se3 se3Var, ue3 ue3Var, boolean z) {
+        jxb jxbVar = (jxb) se3Var;
+        kxb kxbVar = (kxb) ue3Var;
+        try {
+            ByteBuffer byteBuffer = jxbVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            nxb nxbVar = this.s;
+            if (z) {
+                nxbVar.reset();
+            }
+            dxb p = nxbVar.p(0, limit, array);
+            long j = jxbVar.e;
+            long j2 = jxbVar.r;
+            kxbVar.timeUs = j;
+            kxbVar.a = p;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
+            }
+            kxbVar.b = j;
+            kxbVar.shouldBeSkipped = false;
+            return null;
+        } catch (fxb e) {
+            return e;
+        }
+    }
+
+    @Override // exb
+    public final void b(long j) {
     }
 }

@@ -1,20 +1,36 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ajf {
-    public static final ajf a;
-    public static final /* synthetic */ ajf[] b;
+import java.util.Iterator;
 
-    static {
-        ajf ajfVar = new ajf("DEFAULT", 0);
-        a = ajfVar;
-        b = new ajf[]{ajfVar, new ajf("SIGNED", 1), new ajf("FIXED", 2)};
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ajf extends eif {
+    public final transient hjf r;
+    public final transient ejf s;
+
+    public ajf(hjf hjfVar, ejf ejfVar) {
+        super((byte) 2);
+        this.r = hjfVar;
+        this.s = ejfVar;
     }
 
-    public static ajf[] values() {
-        return (ajf[]) b.clone();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // v9f
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

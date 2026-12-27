@@ -1,206 +1,87 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class g6h {
-    public static void a(Parcel parcel, int i, Boolean bool) {
-        if (bool == null) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
+        boolean z;
+        int i = zzb.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
         }
-        q(parcel, i, 4);
-        parcel.writeInt(bool.booleanValue() ? 1 : 0);
-    }
-
-    public static void b(Parcel parcel, int i, Bundle bundle) {
-        if (bundle == null) {
-            return;
+        if (str2 == null) {
+            return j;
         }
-        int r = r(parcel, i);
-        parcel.writeBundle(bundle);
-        s(parcel, r);
-    }
-
-    public static void c(Parcel parcel, int i, byte[] bArr) {
-        if (bArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeByteArray(bArr);
-        s(parcel, r);
-    }
-
-    public static void d(Parcel parcel, int i, byte[][] bArr) {
-        if (bArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeInt(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            parcel.writeByteArray(bArr2);
-        }
-        s(parcel, r);
-    }
-
-    public static void e(Parcel parcel, int i, Float f) {
-        if (f == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeFloat(f.floatValue());
-    }
-
-    public static void f(Parcel parcel, int i, IBinder iBinder) {
-        if (iBinder == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStrongBinder(iBinder);
-        s(parcel, r);
-    }
-
-    public static void g(Parcel parcel, int i, int[] iArr) {
-        if (iArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeIntArray(iArr);
-        s(parcel, r);
-    }
-
-    public static void h(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            parcel.writeInt(((Integer) list.get(i2)).intValue());
-        }
-        s(parcel, r);
-    }
-
-    public static void i(Parcel parcel, int i, Integer num) {
-        if (num == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeInt(num.intValue());
-    }
-
-    public static void j(Parcel parcel, int i, long[] jArr) {
-        if (jArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeLongArray(jArr);
-        s(parcel, r);
-    }
-
-    public static void k(Parcel parcel, int i, Parcelable parcelable, int i2) {
-        if (parcelable == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcelable.writeToParcel(parcel, i2);
-        s(parcel, r);
-    }
-
-    public static void l(Parcel parcel, int i, String str) {
-        if (str == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeString(str);
-        s(parcel, r);
-    }
-
-    public static void m(Parcel parcel, int i, String[] strArr) {
-        if (strArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringArray(strArr);
-        s(parcel, r);
-    }
-
-    public static void n(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringList(list);
-        s(parcel, r);
-    }
-
-    public static void o(Parcel parcel, int i, Parcelable[] parcelableArr, int i2) {
-        if (parcelableArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeInt(parcelableArr.length);
-        for (Parcelable parcelable : parcelableArr) {
-            if (parcelable == null) {
-                parcel.writeInt(0);
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (g46.d(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
+                    }
+                }
             } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, i2);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
+                z = false;
             }
-        }
-        s(parcel, r);
-    }
-
-    public static void p(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            Parcelable parcelable = (Parcelable) list.get(i2);
-            if (parcelable == null) {
-                parcel.writeInt(0);
-            } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, 0);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
+                    }
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
+                    }
+                }
             }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
         }
-        s(parcel, r);
+        l = null;
+        if (l != null) {
+        }
     }
 
-    public static void q(Parcel parcel, int i, int i2) {
-        parcel.writeInt((i2 << 16) | i);
-    }
-
-    public static int r(Parcel parcel, int i) {
-        parcel.writeInt(i | (-65536));
-        parcel.writeInt(0);
-        return parcel.dataPosition();
-    }
-
-    public static void s(Parcel parcel, int i) {
-        int dataPosition = parcel.dataPosition();
-        parcel.setDataPosition(i - 4);
-        parcel.writeInt(dataPosition - i);
-        parcel.setDataPosition(dataPosition);
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

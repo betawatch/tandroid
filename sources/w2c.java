@@ -1,31 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w2c extends v2c {
-    public ArrayList<String> emoticons;
-    public String keyword;
+public final class w2c extends u2c {
+    public byte[] A;
+    public byte[] M1;
+    public long srp_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "emojiKeyword";
+        return "inputCheckPasswordSRP";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.keyword = inputSerializedData.readString(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+        this.srp_id = inputSerializedData.readInt64(z);
+        this.A = inputSerializedData.readByteArray(z);
+        this.M1 = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-709641735);
-        outputSerializedData.writeString(this.keyword);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+        outputSerializedData.writeInt32(-763367294);
+        outputSerializedData.writeInt64(this.srp_id);
+        outputSerializedData.writeByteArray(this.A);
+        outputSerializedData.writeByteArray(this.M1);
     }
 }

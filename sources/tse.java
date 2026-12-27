@@ -1,30 +1,19 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class tse extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ use b;
+public final class tse {
+    public final String a;
+    public final ArrayList b;
+    public final int c;
+    public final jt2 d;
 
-    public /* synthetic */ tse(use useVar, byte b) {
-        this.a = b;
-        this.b = useVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        use useVar = this.b;
-        switch (b) {
-            case 0:
-                useVar.b.setVisibility(8);
-                break;
-            default:
-                useVar.c.setVisibility(8);
-                break;
-        }
+    public tse(String str, ArrayList arrayList, int i, jt2 jt2Var) {
+        this.a = str;
+        this.b = arrayList;
+        this.c = i;
+        this.d = jt2Var;
     }
 }

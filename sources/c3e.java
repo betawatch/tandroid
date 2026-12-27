@@ -1,97 +1,60 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class c3e implements og2 {
-    public final /* synthetic */ TLRPC.TL_forumTopic a;
-    public final /* synthetic */ u3e b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c3e implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public c3e(u3e u3eVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = u3eVar;
-        this.a = tL_forumTopic;
+    public /* synthetic */ c3e(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    @Override // og2
-    public final void dismiss() {
-        this.b.finishPreviewFragment();
-    }
-
-    @Override // og2
-    public final void p() {
-        int i;
-        int i2;
-        u3e u3eVar = this.b;
-        u3eVar.finishPreviewFragment();
-        kq7 messagesController = u3eVar.getMessagesController();
-        long j = u3eVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        boolean t2 = messagesController.t2(-j, tL_forumTopic.id, null);
-        u3eVar.getNotificationsController().G(-j, tL_forumTopic.id, !t2);
-        if (x51.a(u3eVar)) {
-            if (t2) {
-                i = 4;
-                i2 = 0;
-            } else {
-                i = 3;
-                i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            }
-            x51.z(u3eVar, i, i2, u3eVar.getResourceProvider()).j();
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        b3e b3eVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                xs7 xs7Var = (xs7) this.d;
+                xq4 xq4Var = (xq4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                gr4 gr4Var = (gr4) this.g;
+                synchronized (b3e.class) {
+                    WeakReference weakReference = b3e.d;
+                    b3eVar = weakReference != null ? (b3e) weakReference.get() : null;
+                    if (b3eVar == null) {
+                        b3e b3eVar2 = new b3e(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        b3eVar2.b();
+                        b3e.d = new WeakReference(b3eVar2);
+                        b3eVar = b3eVar2;
+                    }
+                }
+                return new d3e(xs7Var, b3eVar, new sg8(xq4Var, firebaseMessaging, gr4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (xfe) this.g);
+                return lambda$emulateSendNFT$23;
         }
-    }
-
-    @Override // og2
-    public final void r() {
-        this.b.finishPreviewFragment();
-        an.i3(new rud(this, this.a, (byte) 6), 500L);
-    }
-
-    @Override // og2
-    public final void v() {
-        int i;
-        u3e u3eVar = this.b;
-        i = ((e) u3eVar).currentAccount;
-        SharedPreferences sharedPreferences = kq7.w1(i).c4;
-        StringBuilder sb = new StringBuilder("sound_enabled_");
-        long j = u3eVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        sb.append(c58.p(-j, tL_forumTopic.id, false));
-        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
-        boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + c58.p(-j, tL_forumTopic.id, false), z2).apply();
-        u3eVar.finishPreviewFragment();
-        if (x51.a(u3eVar)) {
-            x51.S(z ? 1 : 0, u3eVar.getResourceProvider(), u3eVar).j();
-        }
-    }
-
-    @Override // og2
-    public final void w(int i) {
-        u3e u3eVar = this.b;
-        long j = u3eVar.a;
-        u3eVar.finishPreviewFragment();
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (i != 0) {
-            u3eVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
-            if (x51.a(u3eVar)) {
-                x51.z(u3eVar, 5, i, u3eVar.getResourceProvider()).j();
-                return;
-            }
-            return;
-        }
-        if (u3eVar.getMessagesController().t2(-j, tL_forumTopic.id, null)) {
-            u3eVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
-        }
-        if (x51.a(u3eVar)) {
-            x51.z(u3eVar, 4, i, u3eVar.getResourceProvider()).j();
-        }
-    }
-
-    @Override // og2
-    public final void n() {
     }
 }

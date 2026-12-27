@@ -1,39 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ifh extends oqh {
-    private static final ifh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final /* synthetic */ class ifh implements m98 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hg4[] b;
 
-    static {
-        ifh ifhVar = new ifh();
-        zzb = ifhVar;
-        oqh.e(ifh.class, ifhVar);
+    public /* synthetic */ ifh(hg4[] hg4VarArr, byte b) {
+        this.a = b;
+        this.b = hg4VarArr;
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // m98
+    public final hg4[] a() {
+        byte b = this.a;
+        hg4[] hg4VarArr = this.b;
+        switch (b) {
+            case 0:
+                hg4[] hg4VarArr2 = n98.a;
+                break;
+            default:
+                hg4[] hg4VarArr3 = n98.a;
+                break;
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", ju7.r, "zzh"});
-        }
-        if (i2 == 3) {
-            return new ifh();
-        }
-        if (i2 == 4) {
-            return new pkg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return hg4VarArr;
     }
 }

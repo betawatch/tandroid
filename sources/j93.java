@@ -1,133 +1,93 @@
 // default package
 
+import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class j93 implements jyb {
-    public static final a81 c = new a81(new j61(3), ry7.b);
-    public final t06 a;
-    public final long[] b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j93 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k93 b;
+    public final /* synthetic */ umc c;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public j93(tq9 tq9Var) {
-        long j;
-        int i = tq9Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            vv4 listIterator = tq9Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
-                }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
-                }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
-            }
-            i93 i93Var = (i93) next;
-            long j3 = i93Var.b;
-            long j4 = i93Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            t06 t06Var = i93Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = t06.u(t06Var);
-                this.b = new long[]{j5};
-                return;
-            } else {
-                vv4 vv4Var = t06.b;
-                this.a = t06.v(t06Var, tq9.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
-            }
-        }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        tq9 x = t06.x(c, tq9Var);
-        int i3 = 0;
-        while (i2 < x.d) {
-            i93 i93Var2 = (i93) x.get(i2);
-            long j6 = i93Var2.b;
-            long j7 = i93Var2.c;
-            t06 t06Var2 = i93Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((t06) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, t06Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        rmf.g("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, t06Var2);
+    public /* synthetic */ j93(k93 k93Var, umc umcVar, byte b) {
+        this.a = b;
+        this.b = k93Var;
+        this.c = umcVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b;
+        switch (this.a) {
+            case 0:
+                k93 k93Var = this.b;
+                umc umcVar = this.c;
+                boolean z = true;
+                if (umcVar == null || umcVar.rates == null) {
+                    b = 1;
+                } else {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        try {
+                            String str = ufe.a;
+                            JSONObject jSONObject = new JSONObject(new String(f81.b(open), kn1.a));
+                            ArrayList<TL_wallet.currencyRate> arrayList = umcVar.rates;
+                            int size = arrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                                i++;
+                                TL_wallet.currencyRate currencyrate2 = currencyrate;
+                                if (currencyrate2 != null) {
+                                    JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                    if (optJSONObject == null) {
+                                        String str2 = currencyrate2.currency;
+                                        currencyrate2.title = str2;
+                                        currencyrate2.symbol = str2;
+                                        currencyrate2.thousandsSeparator = ",";
+                                        currencyrate2.decimalSeparator = ".";
+                                        currencyrate2.spaceBetween = z;
+                                        currencyrate2.exp = 2;
+                                    } else {
+                                        currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                        String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                        currencyrate2.symbol = "AED".equals(currencyrate2.currency) ? "\u20c3" : "GEL".equals(currencyrate2.currency) ? "₾" : ("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString) ? optJSONObject.optString("symbol", currencyrate2.currency) : optString;
+                                        currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                        currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                        currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                        currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                        currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                        currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                        if ("AED".equals(currencyrate2.currency)) {
+                                            currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                        } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                            currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                        }
+                                        z = true;
+                                    }
+                                }
+                            }
+                            open.close();
+                            b = 1;
+                        } finally {
+                        }
+                    } catch (Exception e) {
+                        b = 1;
+                        lk4.g(e, true);
                     }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(tq9.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
                 }
-            }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(t06Var2);
-            i3++;
-            if (j7 == j) {
-            }
-            i2++;
-            j2 = j;
+                an.h3(new j93(k93Var, umcVar, b));
+                return;
+            default:
+                k93 k93Var2 = this.b;
+                k93Var2.d = this.c;
+                k93Var2.c = false;
+                k93Var2.b.Z();
+                return;
         }
-        this.a = t06.q(arrayList);
-    }
-
-    @Override // jyb
-    public final List C(long j) {
-        int f = ghe.f(this.b, j, false);
-        if (f != -1) {
-            return (t06) this.a.get(f);
-        }
-        vv4 vv4Var = t06.b;
-        return tq9.e;
-    }
-
-    @Override // jyb
-    public final int Q() {
-        return this.a.size();
-    }
-
-    @Override // jyb
-    public final int d(long j) {
-        int b = ghe.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
-        }
-        return -1;
-    }
-
-    @Override // jyb
-    public final long u(int i) {
-        i4h.f(i < this.a.size());
-        return this.b[i];
     }
 }

@@ -1,29 +1,37 @@
 // default package
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class emd extends ArrayList {
-    public final Class a;
-    public final Class b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class emd {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final tfh f;
 
-    public emd(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final sh8 c() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance((Class<?>) this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance((Class<?>) this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
+    static {
+        String str;
+        int i = zzb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        return new sh8(objArr, objArr2);
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = g6h.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = zzb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = g6h.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = g6h.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(g6h.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = tfh.d;
     }
 }

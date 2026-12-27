@@ -1,297 +1,97 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-import org.telegram.ui.ContactsActivity;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class im3 extends e {
-    public static final fm3 y = new fm3((byte) 0);
-    public zp3 a;
-    public ContactsActivity b;
-    public t7 c;
-    public Paint d;
-    public ScrollSlidingTextTabStrip e;
-    public hm3[] f;
-    public AnimatorSet h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public int w;
-    public boolean x;
+public final class im3 extends FrameLayout {
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
+    public int f;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ord.n8));
-        hashSet.add(Integer.valueOf(ord.u8));
-        hashSet.add(Integer.valueOf(ord.p8));
-        hashSet.add(Integer.valueOf(ord.m8));
-        hashSet.add(Integer.valueOf(ord.X5));
-        zp3 zp3Var = this.a;
-        if (zp3Var != null) {
-            zp3Var.addThemeColorKeys(hashSet);
-        }
-        ContactsActivity contactsActivity = this.b;
-        if (contactsActivity != null) {
-            contactsActivity.addThemeColorKeys(hashSet);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        float f;
-        ContactsActivity contactsActivity = this.b;
-        zp3 zp3Var = this.a;
-        hm3[] hm3VarArr = this.f;
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setTitle(qo6.M0(2131753641, null));
-        yw5 yw5Var = this.parentLayout;
-        if (yw5Var != null && ((ActionBarLayout) yw5Var).W0) {
-            this.actionBar.setOccupyStatusBar(false);
-        }
-        float f2 = 44.0f;
-        this.actionBar.setExtraHeight(an.M(44.0f));
-        this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setClipContent(true);
-        this.actionBar.setActionBarMenuOnItemClick(new sk2(this, (byte) 12));
-        this.hasOwnBackground = true;
-        t7 a = this.actionBar.y().a(0, R.drawable.outline_header_search);
-        a.N();
-        a.L = new h40(this, (byte) 9);
-        this.c = a;
-        a.setSearchFieldHint(qo6.M0(2131745398, null));
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
-        this.e = scrollSlidingTextTabStrip;
-        scrollSlidingTextTabStrip.setUseSameWidth(true);
-        this.actionBar.addView(this.e, tzg.e(-1, 44, 83));
-        this.e.setDelegate(new hk3((Object) this, (byte) 1));
-        this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
-        gm3 gm3Var = new gm3(this, context);
-        this.fragmentView = gm3Var;
-        gm3Var.setWillNotDraw(false);
-        zp3Var.setParentFragment(this);
-        contactsActivity.setParentFragment(this);
-        int i = 0;
-        while (i < hm3VarArr.length) {
-            hm3 hm3Var = new hm3(this, context);
-            hm3VarArr[i] = hm3Var;
-            gm3Var.addView(hm3Var, tzg.c(-1.0f, -1));
-            if (i == 0) {
-                hm3 hm3Var2 = hm3VarArr[i];
-                hm3Var2.a = zp3Var;
-                f = f2;
-                hm3Var2.d = zp3Var.i0[0].a;
-                zp3Var.p3();
-                gp3 gp3Var = zp3Var.G0;
-                hm3Var2.e = gp3Var != null ? gp3Var.e0 : null;
-            } else {
-                f = f2;
-                if (i == 1) {
-                    hm3 hm3Var3 = hm3VarArr[i];
-                    hm3Var3.a = contactsActivity;
-                    hm3Var3.d = contactsActivity.d;
-                    hm3Var3.setVisibility(8);
-                }
-            }
-            hm3VarArr[i].d.setScrollingTouchSlop(1);
-            hm3 hm3Var4 = hm3VarArr[i];
-            hm3Var4.b = (FrameLayout) hm3Var4.a.getFragmentView();
-            hm3 hm3Var5 = hm3VarArr[i];
-            hm3Var5.c = hm3Var5.a.getActionBar() != null ? hm3VarArr[i].a.getActionBar() : hm3VarArr[i].a.getSimpleActionBar();
-            hm3 hm3Var6 = hm3VarArr[i];
-            hm3Var6.addView(hm3Var6.b, tzg.c(-1.0f, -1));
-            an.F2(hm3VarArr[i].c);
-            hm3 hm3Var7 = hm3VarArr[i];
-            hm3Var7.addView(hm3Var7.c, tzg.c(-2.0f, -1));
-            hm3VarArr[i].c.setVisibility(8);
-            int i2 = 0;
-            while (i2 < 2) {
-                oo9 oo9Var = i2 == 0 ? hm3VarArr[i].d : hm3VarArr[i].e;
-                if (oo9Var != null) {
-                    oo9Var.setClipToPadding(false);
-                    oo9Var.setOnScrollListener(new cm1(this, oo9Var.getOnScrollListener(), (byte) 3));
-                }
-                i2++;
-            }
-            i++;
-            f2 = f;
-        }
-        float f3 = f2;
-        gm3Var.addView(this.actionBar, tzg.c(-2.0f, -1));
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
-        if (scrollSlidingTextTabStrip2 != null) {
-            scrollSlidingTextTabStrip2.a(0, qo6.M0(2131753644, null), null);
-            this.e.a(1, qo6.M0(2131753643, null), null);
-            this.e.setVisibility(0);
-            this.actionBar.setExtraHeight(an.M(f3));
-            int currentTabId = this.e.getCurrentTabId();
-            if (currentTabId >= 0) {
-                hm3VarArr[0].f = currentTabId;
-            }
-            this.e.c();
-        }
-        z0(false);
-        this.x = this.e.getCurrentTabId() == this.e.getFirstTabId();
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new ssd(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.C8));
-        arrayList.add(new ssd(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.D8));
-        arrayList.add(new ssd(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.E8));
-        arrayList.add(new ssd((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (rsd) null, ord.F8));
-        arrayList.addAll(this.a.getThemeDescriptions());
-        arrayList.addAll(this.b.getThemeDescriptions());
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return this.x;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        zp3 zp3Var = this.a;
-        if (zp3Var != null) {
-            zp3Var.onFragmentDestroy();
-        }
-        ContactsActivity contactsActivity = this.b;
-        if (contactsActivity != null) {
-            contactsActivity.onFragmentDestroy();
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        zp3 zp3Var = this.a;
-        if (zp3Var != null) {
-            zp3Var.onPause();
-        }
-        ContactsActivity contactsActivity = this.b;
-        if (contactsActivity != null) {
-            contactsActivity.onPause();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        zp3 zp3Var = this.a;
-        if (zp3Var != null) {
-            zp3Var.onResume();
-        }
-        ContactsActivity contactsActivity = this.b;
-        if (contactsActivity != null) {
-            contactsActivity.onResume();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            zp3 zp3Var = this.a;
-            if (zp3Var != null && zp3Var.fragmentView != null) {
-                zp3Var.onThemeColorsChanged();
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-        try {
-            ContactsActivity contactsActivity = this.b;
-            if (contactsActivity == null || contactsActivity.fragmentView == null) {
-                return;
-            }
-            contactsActivity.onThemeColorsChanged();
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
-    }
-
-    public final void w0(TLRPC.User user) {
-        if (kq7.O2(user)) {
-            dl.t0(qo6.M0(2131751028, null), this);
+    public final void a(boolean z, boolean z2) {
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
         } else {
-            kq7.w1(this.currentAccount).u(user.id);
-            dl.t0(qo6.M0(2131743210, null), this);
-        }
-        finishFragment();
-    }
-
-    public final void x0(float f) {
-        hm3[] hm3VarArr = this.f;
-        this.actionBar.setTranslationY(f);
-        for (int i = 0; i < hm3VarArr.length; i++) {
-            int i2 = (int) f;
-            hm3VarArr[i].d.setPinnedSectionOffsetY(i2);
-            tda tdaVar = hm3VarArr[i].e;
-            if (tdaVar != null) {
-                tdaVar.setPinnedSectionOffsetY(i2);
-            }
-        }
-        this.fragmentView.invalidate();
-    }
-
-    public final void y0(TLRPC.User user) {
-        if (user != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qo6.M0(2131753646, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = M0;
-            dfVar.X = an.X2(qo6.a0("AreYouSureBlockContact2", null, 2131754072, b03.m(0, user.first_name, user.last_name)));
-            alertDialog$Builder.j(qo6.M0(2131753647, null), new eb2((Object) this, (Object) user, (byte) 25));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            showDialog(dfVar);
-            TextView textView = (TextView) dfVar.d(-1);
-            if (textView != null) {
-                qsd.X(textView, ord.k7, null);
-            }
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
         }
     }
 
-    public final void z0(boolean z) {
-        hm3[] hm3VarArr = this.f;
-        for (int i = 0; i < hm3VarArr.length; i++) {
-            hm3VarArr[i].d.I0();
-            tda tdaVar = hm3VarArr[i].e;
-            if (tdaVar != null) {
-                tdaVar.I0();
-            }
+    public final void b() {
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = oo6.a0;
+        if (visibility == 0) {
+            d = hyg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
+        } else {
+            d = hyg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
         }
-        int i2 = 0;
-        while (i2 < 2) {
-            oo9 oo9Var = i2 == 0 ? hm3VarArr[z ? 1 : 0].d : hm3VarArr[z ? 1 : 0].e;
-            if (oo9Var != null) {
-                oo9Var.getAdapter();
-                oo9Var.setPinnedHeaderShadowDrawable(null);
-                if (this.actionBar.getTranslationY() != 0.0f) {
-                    ((xh6) oo9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
-                }
-            }
-            i2++;
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = oo6.a0;
+        if (visibility2 == 0) {
+            d2 = hyg.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            d2 = hyg.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
         }
+        radioButton.setLayoutParams(d2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(an.M(oo6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - an.M(oo6.a0 ? this.f : 0.0f), getHeight() - 1, fqd.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i3 = this.f + 61;
+        TextView textView = this.c;
+        int M = measuredWidth - an.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(an.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(22.0f), TLObject.FLAG_30));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            M = g09.C(12.0f, textView.getMeasuredWidth(), M);
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = an.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = an.M(f);
+            b();
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

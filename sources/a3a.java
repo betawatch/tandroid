@@ -1,84 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class a3a extends kce {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class a3a extends y2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    static {
-        kce.h(new a3a());
-    }
-
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        c3a c3aVar = (c3a) view;
-        jn0 jn0Var = (jn0) lceVar.H;
-        cz9 cz9Var = (cz9) lceVar.I;
-        e3a e3aVar = c3aVar.w;
-        boolean z2 = true;
-        boolean z3 = c3aVar.a != jn0Var;
-        c3aVar.a = jn0Var;
-        c3aVar.I = cz9Var;
-        c3aVar.H = qo6.a0;
-        c3aVar.c(jn0Var);
-        TL_iv.PageBlock pageBlock = jn0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockTable) {
-            qmd qmdVar = new qmd((TL_iv.pageBlockTable) pageBlock);
-            c3aVar.J = qmdVar;
-            e3aVar.setModel(qmdVar);
-            LinkedHashSet linkedHashSet = c3aVar.L;
-            Objects.requireNonNull(linkedHashSet);
-            e3aVar.setSelectionProvider(new ui9((Object) linkedHashSet, (byte) 15));
-            c3aVar.A();
-            ix9 ix9Var = c3aVar.r;
-            jn0 jn0Var2 = c3aVar.a;
-            if (jn0Var2 != null) {
-                TL_iv.PageBlock pageBlock2 = jn0Var2.b;
-                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                    TL_iv.RichText richText = pageblocktable.title;
-                    if (richText == null) {
-                        richText = new TL_iv.textEmpty();
-                        pageblocktable.title = richText;
-                    }
-                    String l = r3a.l(richText);
-                    SpannableStringBuilder r = r3a.r(pageblocktable.title, null, true);
-                    jn0 jn0Var3 = c3aVar.a;
-                    if (!jn0Var3.s) {
-                        jn0Var3.s = true;
-                        if (r.length() != 0 && (r3a.q(0, r.length(), r) & 1) == 0) {
-                            z2 = false;
-                        }
-                        jn0Var3.r = z2;
-                    }
-                    ix9Var.setAutoBold(c3aVar.a.r);
-                    if (z3 || !String.valueOf(ix9Var.getText()).equals(l)) {
-                        ix9Var.setTextSilently(p24.m(r, ix9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                        ix9Var.f();
-                    }
-                }
-            }
-            c3aVar.updateColors();
-            c3aVar.x.requestLayout();
+    public a3a(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i < 0) {
+            pfa.p(uwb.i(i, "ring buffer filled size should not be negative but it is "));
+            throw null;
+        }
+        if (i <= objArr.length) {
+            this.b = objArr.length;
+            this.d = i;
+        } else {
+            StringBuilder l = uwb.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            l.append(objArr.length);
+            throw new IllegalArgumentException(l.toString().toString());
         }
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        c3a c3aVar = new c3a(context, krdVar);
-        c3aVar.setBackground(new by9(ord.u0(ord.X5, krdVar)));
-        return c3aVar;
+    @Override // y2
+    public final int c() {
+        return this.d;
     }
 
-    @Override // kce
-    public final boolean f() {
-        return false;
+    public final void g() {
+        if (20 > this.d) {
+            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        }
+        int i = this.c;
+        int i2 = this.b;
+        int i3 = (i + 20) % i2;
+        Object[] objArr = this.a;
+        if (i > i3) {
+            Arrays.fill(objArr, i, i2, (Object) null);
+            Arrays.fill(objArr, 0, i3, (Object) null);
+        } else {
+            Arrays.fill(objArr, i, i3, (Object) null);
+        }
+        this.c = i3;
+        this.d -= 20;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i < 0 || i >= i2) {
+            av3.f(w50.h(i, i2, "index: ", ", size: "));
+            return null;
+        }
+        return this.a[(this.c + i) % this.b];
+    }
+
+    @Override // y2, java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new z2a(this);
+    }
+
+    @Override // y2, java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override // y2, java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

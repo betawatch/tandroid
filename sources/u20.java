@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class u20 {
-    public final l14 a;
+    public final k14 a;
     public final long b;
-    public final cx4 c;
+    public final bx4 c;
     public final boolean d;
 
-    public u20(l14 l14Var, long j, cx4 cx4Var, boolean z) {
-        this.a = l14Var;
+    public u20(k14 k14Var, long j, bx4 bx4Var, boolean z) {
+        this.a = k14Var;
         this.b = j;
-        this.c = cx4Var;
+        this.c = bx4Var;
         this.d = z;
     }
 }

@@ -1,91 +1,104 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ry5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nz5 b;
-    public final /* synthetic */ String c;
+public final class ry5 extends hs {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ lz5 f;
 
-    public /* synthetic */ ry5(nz5 nz5Var, String str, byte b) {
-        this.a = b;
-        this.b = nz5Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ry5(lz5 lz5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = lz5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        nz5 nz5Var = this.b;
+    @Override // hs
+    public final void i(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        lz5 lz5Var = this.f;
         switch (b) {
             case 0:
-                bz5 bz5Var = (bz5) nz5Var.g.get(str);
-                if (bz5Var != null) {
-                    iz5 iz5Var = bz5Var.t;
-                    if (iz5Var != null) {
-                        iz5 iz5Var2 = new iz5(nz5Var, iz5Var.a, iz5Var.c);
-                        bz5Var.t = iz5Var2;
-                        nz5Var.n.add(iz5Var2);
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                String str2 = lz5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) lz5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            an.B2(arrayList);
+                            break;
+                        }
                     }
-                    nz5Var.R(false);
-                    break;
                 }
                 break;
             case 1:
-                bz5 bz5Var2 = (bz5) nz5Var.g.get(str);
-                if (bz5Var2 != null) {
-                    az5 az5Var = bz5Var2.s;
-                    if (az5Var != null) {
-                        az5 az5Var2 = new az5(nz5Var, az5Var.a);
-                        bz5Var2.s = az5Var2;
-                        nz5Var.o.add(az5Var2);
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
+                String str3 = lz5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) lz5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            an.B2(arrayList2);
+                            break;
+                        }
                     }
-                    nz5Var.Q(false);
-                    break;
                 }
-                break;
-            case 2:
-                bz5 bz5Var3 = (bz5) nz5Var.g.get(str);
-                if (bz5Var3 != null) {
-                    bz5Var3.c(null, null);
-                    break;
-                }
-                break;
-            case 3:
-                nz5Var.w.remove(str);
                 break;
             default:
-                String x = nz5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(hk4.B(4), str2);
-                if (!file.exists()) {
-                    oz5 g = oz5.g(str);
-                    bz5 bz5Var4 = new bz5(nz5Var);
-                    bz5Var4.m = 1;
-                    bz5Var4.d = Utilities.a(str);
-                    bz5Var4.f = null;
-                    bz5Var4.i = g;
-                    bz5Var4.g = x;
-                    bz5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        bz5Var4.l = b2;
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                Integer num3 = (Integer) lz5Var.a.get(str);
+                boolean z = bitmapDrawable3 instanceof fo;
+                if (z) {
+                    lz5Var.f.remove((fo) bitmapDrawable3);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((fo) bitmapDrawable3).u();
                     }
-                    bz5Var4.e = str2;
-                    nz5Var.g.put(str2, bz5Var4);
-                    bz5Var4.q = new File(hk4.B(4), kl4.q(Utilities.a(g.g), "_temp.jpg"));
-                    bz5Var4.p = file;
-                    az5 az5Var3 = new az5(nz5Var, bz5Var4);
-                    bz5Var4.s = az5Var3;
-                    nz5Var.o.add(az5Var3);
-                    nz5Var.Q(false);
-                    break;
+                    if (bitmapDrawable3 instanceof qi9) {
+                        ((qi9) bitmapDrawable3).y(false);
+                        break;
+                    }
                 }
                 break;
         }
+    }
+
+    @Override // hs
+    public final Object p(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof fo) {
+                    this.f.f.add((fo) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.p(str, bitmapDrawable);
+            default:
+                return super.p(str, obj);
+        }
+    }
+
+    @Override // hs
+    public final int v(Object obj) {
+        switch (this.e) {
+        }
+        return lz5.a0((BitmapDrawable) obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ry5(lz5 lz5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = lz5Var;
     }
 }

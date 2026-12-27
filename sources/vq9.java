@@ -1,59 +1,42 @@
 // default package
 
-import java.util.Map;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wq9 b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class vq9 extends f16 {
-    public final transient x06 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public vq9(x06 x06Var, Object[] objArr, int i, int i2) {
-        this.d = x06Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public /* synthetic */ vq9(wq9 wq9Var, byte b) {
+        this.a = b;
+        this.b = wq9Var;
     }
 
-    @Override // o06, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wq9 wq9Var = this.b;
+        switch (b) {
+            case 0:
+                yq9 yq9Var = wq9Var.b.d;
+                if (yq9Var != null) {
+                    yq9Var.postRunnable(yq9Var.x);
+                    break;
+                }
+                break;
+            case 1:
+                yq9 yq9Var2 = wq9Var.b.d;
+                if (yq9Var2 != null) {
+                    yq9Var2.postRunnable(yq9Var2.x);
+                    break;
+                }
+                break;
+            default:
+                ar9 ar9Var = wq9Var.b;
+                yq9 yq9Var3 = ar9Var.d;
+                yq9Var3.getClass();
+                yq9Var3.postRunnable(new xq9(yq9Var3, (byte) 1));
+                ar9Var.d = null;
+                break;
         }
-        return false;
-    }
-
-    @Override // o06
-    public final int g(int i, Object[] objArr) {
-        return c().g(i, objArr);
-    }
-
-    @Override // o06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final jee iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override // f16
-    public final t06 r() {
-        return new uq9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
     }
 }

@@ -3,43 +3,59 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class yec extends x9c {
+public final class yec extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public zec data;
     private int flags;
-    public boolean gasless;
-    public String msg_hash;
-    public TL_wallet.walletTransaction transaction;
+    public boolean instant;
+    public long pts;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateSentWalletTransaction";
+        return "videoMessageTrackEvent";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject cfcVar;
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.gasless = TLObject.hasFlag(readInt32, 1);
-        this.msg_hash = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.transaction = TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.instant = TLObject.hasFlag(readInt32, 1);
+        this.pts = inputSerializedData.readInt64(z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        switch (readInt322) {
+            case -789430660:
+                cfcVar = new cfc();
+                break;
+            case -324598041:
+                cfcVar = new efc();
+                break;
+            case 395493234:
+                cfcVar = new dfc();
+                break;
+            case 606318265:
+                cfcVar = new bfc();
+                break;
+            case 1444392330:
+                cfcVar = new afc();
+                break;
+            default:
+                cfcVar = null;
+                break;
         }
+        this.data = (zec) TLObject.TLdeserialize("VideoMessageTrackEventData", cfcVar, inputSerializedData, readInt322, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1320989366);
-        int flag = TLObject.setFlag(this.flags, 1, this.gasless);
+        outputSerializedData.writeInt32(-1083010565);
+        int flag = TLObject.setFlag(this.flags, 1, this.instant);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.transaction != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.msg_hash);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.transaction.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.pts);
+        this.data.serializeToStream(outputSerializedData);
     }
 }

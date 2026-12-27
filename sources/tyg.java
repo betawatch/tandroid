@@ -1,31 +1,12 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tyg extends sb5 {
-    @Override // aj0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class tyg {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        return queryLocalInterface instanceof dhh ? (dhh) queryLocalInterface : new dhh(iBinder);
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        pfa.p(uwb.i(i, "Expected positive parallelism level, but got "));
     }
 }

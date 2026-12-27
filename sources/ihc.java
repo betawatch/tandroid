@@ -1,26 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ihc extends hhc {
-    public int retry_date;
-
+public final class ihc extends ghc {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.resetPasswordFailedWait";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.retry_date = inputSerializedData.readInt32(z);
+        return "channels.channelParticipantsNotModified";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-478701471);
-        outputSerializedData.writeInt32(this.retry_date);
+        outputSerializedData.writeInt32(-266911767);
     }
 }

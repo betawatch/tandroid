@@ -1,29 +1,38 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class b6d extends TLMethod {
-    public int hash;
+    public TLRPC.InputPeer peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
+        glc glcVar;
+        if (1753266509 != i) {
+            glcVar = null;
+        } else {
+            glcVar = new glc();
+            glcVar.chats = new ArrayList<>();
+            glcVar.users = new ArrayList<>();
+        }
+        return (glc) TLObject.TLdeserialize("messages.peerSettings", glcVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getEmojiGroups";
+        return "messages.getPeerSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1955122779);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-270948702);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,190 +1,37 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.view.View;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class skb extends uqg {
-    public int a;
-    public final kkb b;
-    public final xh6 c;
-    public final SparseIntArray d = new SparseIntArray();
-    public int e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int k = -1;
-    public int l = -1;
-    public int m = -1;
-    public int n = -1;
-    public int o = -1;
-    public int p = -1;
-    public int q = -1;
-    public int r = -1;
-    public int s = -1;
-    public int t = -1;
-    public int u = -1;
-    public int v = -1;
-    public int w = -1;
-    public int x = -1;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class skb {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final r06 d;
+    public final r06 e;
 
-    public skb(kkb kkbVar, xh6 xh6Var) {
-        this.b = kkbVar;
-        this.c = xh6Var;
+    public skb(int i, long j, Uri uri, up9 up9Var, up9 up9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = r06.q(up9Var);
+        this.e = r06.q(up9Var2);
     }
 
-    @Override // uqg
-    public final boolean a(int i, int i2) {
-        return this.d.get(i) == this.b.d(i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof skb)) {
+            return false;
+        }
+        skb skbVar = (skb) obj;
+        return this.a == skbVar.a && this.b == skbVar.b && Objects.equals(this.c, skbVar.c) && Objects.equals(this.d, skbVar.d) && Objects.equals(this.e, skbVar.e);
     }
 
-    @Override // uqg
-    public final boolean b(int i, int i2) {
-        SparseIntArray sparseIntArray = this.d;
-        int i3 = sparseIntArray.get(i);
-        kkb kkbVar = this.b;
-        if (i3 == 13 && kkbVar.d(i2) == 13) {
-            return true;
-        }
-        if (sparseIntArray.get(i) == 10 && kkbVar.d(i2) == 10) {
-            return true;
-        }
-        int i4 = this.w;
-        if (i >= i4 && i <= this.x) {
-            return i - i4 == i2 - kkbVar.M;
-        }
-        if (i == this.e && i2 == kkbVar.e) {
-            return true;
-        }
-        if (i == this.f && i2 == kkbVar.h) {
-            return true;
-        }
-        if (i == this.g && i2 == kkbVar.r) {
-            return true;
-        }
-        if (i == this.h && i2 == kkbVar.s) {
-            return true;
-        }
-        if (i == this.i && i2 == kkbVar.w) {
-            return true;
-        }
-        if (i == this.j && i2 == kkbVar.x) {
-            return true;
-        }
-        if (i == this.k && i2 == kkbVar.y) {
-            return true;
-        }
-        if (i == this.l && i2 == kkbVar.n) {
-            return true;
-        }
-        if (i == this.m && i2 == kkbVar.H) {
-            return true;
-        }
-        if (i == this.q && i2 == kkbVar.O) {
-            return true;
-        }
-        if (i == this.r && i2 == kkbVar.P) {
-            return true;
-        }
-        if (i == this.s && i2 == kkbVar.Q) {
-            return true;
-        }
-        if (i == this.t && i2 == kkbVar.R) {
-            return true;
-        }
-        if (i == this.u && i2 == kkbVar.S) {
-            return true;
-        }
-        if (i == this.v && i2 == kkbVar.T) {
-            return true;
-        }
-        if (i == this.n && i2 == kkbVar.I) {
-            return true;
-        }
-        if (i == this.o && i2 == kkbVar.J) {
-            return true;
-        }
-        return i == this.p && i2 == kkbVar.K;
-    }
-
-    @Override // uqg
-    public final int c() {
-        return this.b.g0;
-    }
-
-    @Override // uqg
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e() {
-        int i;
-        long j;
-        View m;
-        SparseIntArray sparseIntArray = this.d;
-        sparseIntArray.clear();
-        kkb kkbVar = this.b;
-        this.a = kkbVar.g0;
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            sparseIntArray.put(i3, kkbVar.d(i3));
-        }
-        this.e = kkbVar.e;
-        this.f = kkbVar.h;
-        this.g = kkbVar.r;
-        this.h = kkbVar.s;
-        this.i = kkbVar.w;
-        this.j = kkbVar.x;
-        this.k = kkbVar.y;
-        this.l = kkbVar.n;
-        this.m = kkbVar.H;
-        this.w = kkbVar.M;
-        this.x = kkbVar.N;
-        this.n = kkbVar.I;
-        this.o = kkbVar.J;
-        this.p = kkbVar.K;
-        this.q = kkbVar.O;
-        this.r = kkbVar.P;
-        this.s = kkbVar.Q;
-        this.t = kkbVar.R;
-        this.u = kkbVar.S;
-        this.v = kkbVar.T;
-        kkbVar.E();
-        xh6 xh6Var = this.c;
-        int K0 = xh6Var.K0();
-        int M0 = xh6Var.M0();
-        while (true) {
-            if (K0 > M0) {
-                i = 0;
-                j = -1;
-                break;
-            } else {
-                if (kkbVar.c(K0) != -1 && (m = xh6Var.m(K0)) != null) {
-                    j = kkbVar.c(K0);
-                    i = m.getTop();
-                    break;
-                }
-                K0++;
-            }
-        }
-        re8.a(this, true).c(kkbVar);
-        if (j != -1) {
-            while (true) {
-                if (i2 >= kkbVar.g0) {
-                    i2 = -1;
-                    break;
-                } else if (kkbVar.c(i2) == j) {
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-            if (i2 > 0) {
-                xh6Var.g1(i2, i);
-            }
-        }
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

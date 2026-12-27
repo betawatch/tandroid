@@ -1,29 +1,21 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wz7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y08 b;
+public final /* synthetic */ class wz7 implements fge {
+    public final /* synthetic */ k08 a;
+    public final /* synthetic */ boolean b;
 
-    public /* synthetic */ wz7(y08 y08Var, byte b) {
-        this.a = b;
-        this.b = y08Var;
+    public /* synthetic */ wz7(k08 k08Var, boolean z) {
+        this.a = k08Var;
+        this.b = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        y08 y08Var = this.b;
-        switch (b) {
-            case 0:
-                y08Var.k1();
-                break;
-            default:
-                y08Var.finishPreviewFragment();
-                break;
-        }
+    @Override // fge
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
     }
 }

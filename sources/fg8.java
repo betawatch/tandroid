@@ -1,48 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class fg8 {
-    public static void a(Context context, int i, jhe jheVar) {
-        if (a41.i) {
-            context.getClass();
-            om0 om0Var = new om0(context, (byte) 1);
-            df dfVar = new df(3, null, context);
-            dfVar.r(500L);
-            ConnectionsManager.getInstance(i).sendRequestTyped(new asc((byte) 7), new oc((byte) 0), new dg5(dfVar, jheVar, om0Var, context, i));
+public final /* synthetic */ class fg8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hg8 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+
+    public /* synthetic */ fg8(hg8 hg8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 0;
+        this.b = hg8Var;
+        this.d = tLObject;
+        this.c = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hg8 hg8Var = this.b;
+                TLObject tLObject = this.d;
+                TLRPC.TL_error tL_error = this.c;
+                rg8 rg8Var = hg8Var.e;
+                if (tLObject instanceof Vector) {
+                    rg8Var.H = new TL_account.authorizationForm();
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    for (int i = 0; i < size; i++) {
+                        rg8Var.H.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
+                    }
+                    hg8Var.a();
+                    break;
+                } else {
+                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                        dl.u0(rg8Var.getParentActivity(), oo6.M0(2131743269, null), true);
+                    } else {
+                        rg8Var.X1(oo6.M0(R.string.AppName, null), tL_error.text);
+                    }
+                    rg8Var.Y1(true, false);
+                    break;
+                }
+            case 1:
+                hg8 hg8Var2 = this.b;
+                TLRPC.TL_error tL_error2 = this.c;
+                TLObject tLObject2 = this.d;
+                if (tL_error2 == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject2;
+                    hg8Var2.e.N = password;
+                    TwoStepVerificationActivity.n0(password);
+                    hg8Var2.b();
+                    break;
+                }
+                break;
+            default:
+                hg8 hg8Var3 = this.b;
+                TLRPC.TL_error tL_error3 = this.c;
+                TLObject tLObject3 = this.d;
+                if (tL_error3 == null) {
+                    TL_account.Password password2 = (TL_account.Password) tLObject3;
+                    hg8Var3.e.N = password2;
+                    TwoStepVerificationActivity.n0(password2);
+                    Utilities.e.b(new h98((Object) hg8Var3, (Object) hg8Var3.b, (Object) hg8Var3.d, (byte) 3));
+                    break;
+                }
+                break;
         }
     }
 
-    public static void b(boolean[] zArr, qu6 qu6Var, boolean z, om0 om0Var, Context context, int i, Runnable[] runnableArr, jic jicVar, TLRPC.TL_error tL_error) {
-        if (zArr[0]) {
-            return;
-        }
-        if (tL_error != null) {
-            qu6Var.a(0L, null, tL_error.text);
-            return;
-        }
-        try {
-            y45 y45Var = new y45(new JSONObject(jicVar.options.data).getJSONObject("publicKey").toString());
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(y45Var);
-            t45 t45Var = new t45(bq2.k(arrayList), !z);
-            try {
-                CancellationSignal cancellationSignal = new CancellationSignal();
-                om0Var.e(context, t45Var, cancellationSignal, context.getMainExecutor(), new dg8(qu6Var, context, i));
-                runnableArr[0] = new bp4(cancellationSignal, (byte) 4);
-            } catch (Exception e) {
-                qu6Var.a(0L, null, e.getMessage());
-            }
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-            qu6Var.a(0L, null, e2.getMessage());
-        }
+    public /* synthetic */ fg8(hg8 hg8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = hg8Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

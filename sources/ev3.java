@@ -1,36 +1,50 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ev3 implements Executor {
-    public static final ev3 a;
-    public static final /* synthetic */ ev3[] b;
+public final class ev3 implements m4e {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    static {
-        ev3 ev3Var = new ev3("INSTANCE", 0);
-        a = ev3Var;
-        b = new ev3[]{ev3Var};
+    @Override // m4e
+    public final void b(td8 td8Var, int i, int i2) {
+        td8Var.O(i);
     }
 
-    public static ev3 valueOf(String str) {
-        return (ev3) Enum.valueOf(ev3.class, str);
+    @Override // m4e
+    public final int c(vb3 vb3Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = vb3Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
     }
 
-    public static ev3[] values() {
-        return (ev3[]) b.clone();
+    @Override // m4e
+    public final /* synthetic */ void e(int i, td8 td8Var) {
+        uwb.e(this, td8Var, i);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // m4e
+    public final int f(vb3 vb3Var, int i, boolean z) {
+        return c(vb3Var, i, z);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+    @Override // m4e
+    public final void d(long j) {
+    }
+
+    @Override // m4e
+    public final void g(bx4 bx4Var) {
+    }
+
+    @Override // m4e
+    public final void a(long j, int i, int i2, int i3, l4e l4eVar) {
     }
 }

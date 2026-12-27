@@ -1,33 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class s8a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y8a b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class s8a extends p13 {
+    public jqa a;
+    public ex7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ jqa d;
+    public int e;
 
-    public /* synthetic */ s8a(y8a y8aVar, byte b) {
-        this.a = b;
-        this.b = y8aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s8a(jqa jqaVar, p13 p13Var) {
+        super(p13Var);
+        this.d = jqaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y8a y8aVar = this.b;
-        switch (b) {
-            case 0:
-                y8aVar.b0 = null;
-                break;
-            case 1:
-                y8aVar.Y = null;
-                break;
-            default:
-                y8aVar.s0 = null;
-                break;
-        }
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.E(this);
     }
 }

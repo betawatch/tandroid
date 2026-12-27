@@ -1,27 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fia extends lja {
-    public final /* synthetic */ View U;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique V;
-    public final /* synthetic */ gia W;
+public final /* synthetic */ class fia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gia b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fia(gia giaVar, Context context, fja fjaVar, View view, zia ziaVar, krd krdVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(giaVar.e, context, fjaVar, view, ziaVar, krdVar);
-        this.W = giaVar;
-        this.U = view2;
-        this.V = tL_starGiftUnique;
+    public /* synthetic */ fia(gia giaVar, byte b) {
+        this.a = b;
+        this.b = giaVar;
     }
 
-    @Override // lja, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.W.e.b1 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gia giaVar = this.b;
+        switch (b) {
+            case 0:
+                giaVar.dismiss();
+                break;
+            default:
+                giaVar.b();
+                break;
+        }
     }
 }

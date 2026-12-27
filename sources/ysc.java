@@ -4,27 +4,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ysc extends TLMethod {
-    public String format;
-    public long hash;
+    public int authorization_ttl_days;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return thc.a(inputSerializedData, i, z);
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getThemes";
+        return "account.setAuthorizationTTL";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1913054296);
-        outputSerializedData.writeString(this.format);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1081501024);
+        outputSerializedData.writeInt32(this.authorization_ttl_days);
     }
 }

@@ -11,20 +11,20 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y00 implements jhe {
+public final /* synthetic */ class y00 implements xfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ y00(kq7 kq7Var, long j, js0 js0Var) {
+    public /* synthetic */ y00(wp7 wp7Var, long j, js0 js0Var) {
         this.a = (byte) 4;
-        this.c = kq7Var;
+        this.c = wp7Var;
         this.b = j;
     }
 
-    @Override // jhe
+    @Override // xfe
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         long j = this.b;
@@ -39,27 +39,27 @@ public final /* synthetic */ class y00 implements jhe {
                 i10Var.t2 = false;
                 if (bool != null) {
                     boolean z = j > 0;
-                    m51 m51Var = new m51(i10Var.getContext(), i10Var.K0);
-                    m51Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = qo6.M0(z ? 2131750187 : 2131750186, null);
-                    TextView textView = m51Var.b;
+                    l51 l51Var = new l51(i10Var.getContext(), i10Var.K0);
+                    l51Var.a.setImageResource(R.drawable.filled_gift_sell_24);
+                    String M0 = oo6.M0(z ? 2131750187 : 2131750186, null);
+                    TextView textView = l51Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(an.o());
-                    String a0 = qo6.a0(null, null, 2131750222, Integer.valueOf(i10Var.f2.d.gifts_per_round));
-                    TextView textView2 = m51Var.c;
+                    String a0 = oo6.a0(null, null, 2131750222, Integer.valueOf(i10Var.f2.d.gifts_per_round));
+                    TextView textView2 = l51Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     i10Var.Y0();
-                    q51.f(frameLayout, m51Var, 2750).j();
-                    sgb.v(i10Var.a, false).n(null, false, true);
+                    p51.f(frameLayout, l51Var, 2750).j();
+                    tfb.v(i10Var.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     i10Var.Y0();
-                    new x51(frameLayout, i10Var.K0).Q(R.raw.error, 36, qo6.a0(null, null, 2131743327, str)).j();
+                    new w51(frameLayout, i10Var.K0).Q(R.raw.error, 36, oo6.a0(null, null, 2131743327, str)).j();
                     break;
                 }
                 break;
@@ -67,30 +67,30 @@ public final /* synthetic */ class y00 implements jhe {
                 e eVar = (e) obj3;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error == null) {
-                    rt2.d(1, -j, eVar);
+                    qt2.d(1, -j, eVar);
                     break;
                 } else if (!TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                    x51.b0(eVar).g0(tL_error, false);
+                    w51.b0(eVar).g0(tL_error, false);
                     break;
                 } else {
-                    rt2.d(2, -j, eVar);
+                    qt2.d(2, -j, eVar);
                     break;
                 }
             case 2:
-                h55 h55Var = (h55) obj3;
+                g55 g55Var = (g55) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                LongSparseArray longSparseArray = h55Var.e;
+                LongSparseArray longSparseArray = g55Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    h55Var.getMessagesController().q4(tL_StarGiftAuctionState.users, false);
-                    h55Var.getMessagesController().j4(tL_StarGiftAuctionState.chats, false);
+                    g55Var.getMessagesController().q4(tL_StarGiftAuctionState.users, false);
+                    g55Var.getMessagesController().j4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool2 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        h55Var.j(j2, new z8e((Object) h55Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
+                        g55Var.j(j2, new n7e((Object) g55Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
                         break;
                     } else {
-                        h55Var.f(j2, tL_StarGiftAuctionState);
+                        g55Var.f(j2, tL_StarGiftAuctionState);
                         break;
                     }
                 }
@@ -100,14 +100,14 @@ public final /* synthetic */ class y00 implements jhe {
                 Long l = (Long) obj2;
                 String str2 = LaunchActivity.I1;
                 if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    an.h3(new zi2((Object) launchActivity, (Object) l, this.b, (byte) 28));
+                    an.h3(new yi2((Object) launchActivity, (Object) l, this.b, (byte) 28));
                     break;
                 }
                 break;
             default:
-                kq7 kq7Var = (kq7) obj3;
+                wp7 wp7Var = (wp7) obj3;
                 if (((TLRPC.Bool) obj) != null) {
-                    kq7Var.j3(0, j, true);
+                    wp7Var.j3(0, j, true);
                     break;
                 }
                 break;

@@ -1,490 +1,69 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.os.HandlerThread;
-import android.text.Spanned;
-import android.view.Surface;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLParseException;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oub implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oub implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ gvb b;
 
-    public /* synthetic */ oub(Object obj, byte b) {
+    public /* synthetic */ oub(gvb gvbVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gvbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String[] H0;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i;
-        long j;
-        MediaCodec.BufferInfo bufferInfo;
-        int i2;
-        short s;
-        int i3 = 0;
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gvb gvbVar = this.b;
+        switch (b) {
             case 0:
-                lvb lvbVar = (lvb) ((k35) this.b).r0;
-                lvbVar.u(true);
-                lvbVar.E0.setCameraThumb(lvbVar.z());
-                return;
+                gvbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gvbVar.l();
+                uub uubVar = gvbVar.s;
+                if (uubVar != null) {
+                    uubVar.invalidate();
+                }
+                wm6 wm6Var = gvbVar.E0;
+                if (wm6Var != null) {
+                    wm6Var.F((1.0f - gvbVar.Z) * gvbVar.Y);
+                    break;
+                }
+                break;
             case 1:
-                rub rubVar = (rub) this.b;
-                lvb lvbVar2 = rubVar.f0;
-                if (lvbVar2.U1 || lvbVar2.T1 || lvbVar2.F0 == null || lvbVar2.j0 != 0 || lvbVar2.q1 == null) {
-                    return;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gvbVar.Y = floatValue;
+                vub vubVar = gvbVar.w;
+                if (vubVar != null && floatValue > 0.6f && su5.c && vubVar.a) {
+                    vubVar.a(false);
                 }
-                String M0 = qo6.M0(rubVar.isFrontface() ? 2131744163 : 2131744162, null);
-                ns5 ns5Var = lvbVar2.q1;
-                ns5Var.h = ns5.a(M0, ns5Var.getTextPaint());
-                lvbVar2.q1.v(M0);
-                lvbVar2.q1.y();
-                kq7.g1().edit().putInt("storysvddualhint", kq7.g1().getInt("storysvddualhint", 0) + 1).apply();
-                return;
+                wm6 wm6Var2 = gvbVar.E0;
+                if (wm6Var2 != null) {
+                    wm6Var2.F((1.0f - gvbVar.Z) * gvbVar.Y);
+                }
+                gvbVar.l();
+                uub uubVar2 = gvbVar.s;
+                if (uubVar2 != null) {
+                    uubVar2.invalidate();
+                    break;
+                }
+                break;
             case 2:
-                ((vg0) this.b).setVisibility(8);
-                return;
-            case 3:
-                ewb ewbVar = ((nvb) this.b).b;
-                try {
-                    svb svbVar = ewbVar.s;
-                    if (svbVar != null) {
-                        if (ewbVar.b) {
-                            an.F2(svbVar);
-                        } else {
-                            ewbVar.n.removeView(svbVar);
-                        }
-                        ewbVar.s = null;
-                        ewbVar.q();
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
+                gvbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gvbVar.h0 = Utilities.i(gvbVar.d0 / an.M(200.0f), 1.0f, 0.0f);
+                wub wubVar = gvbVar.r0;
+                fm8 currentPeerView = wubVar == null ? null : wubVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
                 }
-            case 4:
-                ((svb) this.b).m0.O(true);
-                return;
-            case 5:
-                czb czbVar = (czb) this.b;
-                int i4 = czbVar.a;
-                czbVar.L = null;
-                azb azbVar = czbVar.c;
-                if (azbVar == null || azbVar.getEditField() == null || czbVar.c.getFieldText() == null) {
-                    czbVar.s = false;
-                    czbVar.w = true;
-                    asb asbVar = czbVar.d;
-                    if (asbVar != null) {
-                        asbVar.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                if (czbVar.c.a()) {
-                    czbVar.s = false;
-                    asb asbVar2 = czbVar.d;
-                    if (asbVar2 != null) {
-                        asbVar2.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                int selectionStart = czbVar.c.getEditField().getSelectionStart();
-                int selectionEnd = czbVar.c.getEditField().getSelectionEnd();
-                if (selectionStart != selectionEnd) {
-                    czbVar.s = false;
-                    asb asbVar3 = czbVar.d;
-                    if (asbVar3 != null) {
-                        asbVar3.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                CharSequence fieldText = czbVar.c.getFieldText();
-                boolean z = fieldText instanceof Spanned;
-                m24[] m24VarArr = z ? (m24[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd - 24), selectionEnd, m24.class) : null;
-                if (m24VarArr == null || m24VarArr.length <= 0 || !pxa.D || !mfe.h(i4).p()) {
-                    ao[] aoVarArr = z ? (ao[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd), selectionEnd, ao.class) : null;
-                    if ((aoVarArr == null || aoVarArr.length == 0) && selectionEnd < 52) {
-                        czbVar.s = true;
-                        czbVar.b();
-                        czbVar.c0 = null;
-                        String substring = fieldText.toString().substring(0, selectionEnd);
-                        String str = czbVar.N;
-                        if (str == null || czbVar.M != 1 || !str.equals(substring) || czbVar.y || (arrayList = czbVar.x) == null || arrayList.isEmpty()) {
-                            int i5 = czbVar.O + 1;
-                            czbVar.O = i5;
-                            long currentTimeMillis = System.currentTimeMillis();
-                            if (czbVar.P == null || Math.abs(currentTimeMillis - czbVar.R) > 360) {
-                                czbVar.R = currentTimeMillis;
-                                H0 = an.H0();
-                            } else {
-                                czbVar.R = currentTimeMillis;
-                                H0 = czbVar.P;
-                            }
-                            String[] strArr = H0;
-                            String[] strArr2 = czbVar.P;
-                            if (strArr2 == null || !Arrays.equals(strArr, strArr2)) {
-                                q57.e0(i4).P(strArr, false);
-                            }
-                            czbVar.P = strArr;
-                            Runnable runnable = czbVar.Q;
-                            if (runnable != null) {
-                                an.r(runnable);
-                                czbVar.Q = null;
-                            }
-                            czbVar.Q = new ixa((Object) czbVar, (Object) strArr, (Object) substring, i5, (byte) 10);
-                            ArrayList arrayList3 = czbVar.x;
-                            if (arrayList3 == null || arrayList3.isEmpty()) {
-                                an.i3(czbVar.Q, 600L);
-                            } else {
-                                czbVar.Q.run();
-                            }
-                        } else {
-                            czbVar.w = false;
-                            czbVar.b();
-                            czbVar.d.setVisibility(0);
-                            czbVar.d0 = an.M(10.0f);
-                            czbVar.d.invalidate();
-                        }
-                        asb asbVar4 = czbVar.d;
-                        if (asbVar4 != null) {
-                            asbVar4.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                } else {
-                    m24 m24Var = m24VarArr[m24VarArr.length - 1];
-                    if (m24Var != null) {
-                        Spanned spanned = (Spanned) fieldText;
-                        int spanStart = spanned.getSpanStart(m24Var);
-                        int spanEnd = spanned.getSpanEnd(m24Var);
-                        if (selectionStart == spanEnd) {
-                            String substring2 = fieldText.toString().substring(spanStart, spanEnd);
-                            czbVar.s = true;
-                            czbVar.b();
-                            czbVar.c0 = m24Var;
-                            czbVar.f0 = null;
-                            czbVar.e0 = null;
-                            String str2 = czbVar.N;
-                            if (str2 == null || czbVar.M != 2 || !str2.equals(substring2) || czbVar.y || (arrayList2 = czbVar.x) == null || arrayList2.isEmpty()) {
-                                int i6 = czbVar.O + 1;
-                                czbVar.O = i6;
-                                Runnable runnable2 = czbVar.Q;
-                                if (runnable2 != null) {
-                                    an.r(runnable2);
-                                }
-                                czbVar.Q = new p89((Object) czbVar, (Object) substring2, i6, (byte) 27);
-                                ArrayList arrayList4 = czbVar.x;
-                                if (arrayList4 == null || arrayList4.isEmpty()) {
-                                    an.i3(czbVar.Q, 600L);
-                                } else {
-                                    czbVar.Q.run();
-                                }
-                            } else {
-                                czbVar.w = false;
-                                czbVar.b();
-                                asb asbVar5 = czbVar.d;
-                                if (asbVar5 != null) {
-                                    asbVar5.setVisibility(0);
-                                    czbVar.d.invalidate();
-                                }
-                            }
-                            asb asbVar6 = czbVar.d;
-                            if (asbVar6 != null) {
-                                asbVar6.invalidate();
-                                return;
-                            }
-                            return;
-                        }
-                    }
-                }
-                Runnable runnable3 = czbVar.Q;
-                if (runnable3 != null) {
-                    an.r(runnable3);
-                    czbVar.Q = null;
-                }
-                czbVar.s = false;
-                asb asbVar7 = czbVar.d;
-                if (asbVar7 != null) {
-                    asbVar7.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                o0c o0cVar = (o0c) this.b;
-                o0cVar.O = null;
-                o0cVar.b();
-                return;
-            case 7:
-                TLParseException.lambda$doThrowOrLog$0((TLParseException) this.b);
-                return;
-            case 8:
-                ild ildVar = (ild) this.b;
-                k3b k3bVar = ildVar.Y;
-                if (k3bVar == null || ildVar.e0 == -1) {
-                    return;
-                }
-                k3bVar.a();
-                return;
-            case 9:
-                qnd qndVar = (qnd) this.b;
-                ta7 ta7Var = qndVar.b;
-                int i7 = mfe.w0;
-                qndVar.c = i7;
-                qndVar.d = an.e1(kq7.w1(i7).c4, "auto_lastSelectedDialog", 0L);
-                qndVar.e = false;
-                qndVar.f = false;
-                qndVar.g.clear();
-                qndVar.h.b();
-                qndVar.i.b();
-                qndVar.j.b();
-                qndVar.k.b();
-                qndVar.l.b();
-                try {
-                    ta7Var.v0(null);
-                    ((ga7) ta7Var.b).a.setQueueTitle(null);
-                    return;
-                } catch (Throwable unused2) {
-                    return;
-                }
-            case 10:
-                e38.f(((pnd) this.b).g.c).k(e38.i2, 0);
-                return;
-            case 11:
-                an.J3(((hpd) this.b).v0);
-                return;
-            case 12:
-                cqd cqdVar = (cqd) this.b;
-                cqdVar.C.invalidate();
-                cqdVar.R();
-                return;
-            case 13:
-                ((cqd) ((l04) this.b).c).R();
-                return;
-            case 14:
-                ((eqd) this.b).a();
-                return;
-            case 15:
-                qqd qqdVar = (qqd) this.b;
-                qqdVar.S = true;
-                qqdVar.P.onFirstFrameRendered();
-                return;
-            case 16:
-                ArrayList arrayList5 = ((uqd) this.b).a;
-                for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                    ((View) arrayList5.get(i8)).setVisibility(8);
-                    if (arrayList5.get(i8) instanceof wf2) {
-                        ((wf2) arrayList5.get(i8)).z3(false, false);
-                        ((wf2) arrayList5.get(i8)).B3(false, false, false);
-                    }
-                }
-                return;
-            case 17:
-                Drawable drawable = (Drawable) this.b;
-                ord.d = null;
-                ord.M();
-                if (!ord.b) {
-                    ord.i(drawable);
-                    ord.g(drawable);
-                }
-                e38.e().k(e38.I4, new Object[0]);
-                return;
-            case 18:
-                oud oudVar = (oud) this.b;
-                oudVar.H = -1;
-                while (true) {
-                    wf2[] wf2VarArr = oudVar.r;
-                    if (i3 >= wf2VarArr.length) {
-                        return;
-                    }
-                    wf2 wf2Var = wf2VarArr[i3];
-                    if (wf2Var != null) {
-                        wf2Var.invalidate();
-                    }
-                    i3++;
-                }
-            case 19:
-                wud wudVar = (wud) this.b;
-                wudVar.N = null;
-                wudVar.L.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).setInterpolator(d93.f).start();
-                return;
-            case 20:
-                ((cwd) this.b).b();
-                return;
-            case 21:
-                gwd gwdVar = (gwd) this.b;
-                try {
-                    int round = Math.round(((gwdVar.h * gwdVar.g.getInteger("sample-rate")) / gwdVar.b) / 5.0f);
-                    MediaCodec createDecoderByType = MediaCodec.createDecoderByType(gwdVar.g.getString("mime"));
-                    if (createDecoderByType != null) {
-                        createDecoderByType.configure(gwdVar.g, (Surface) null, (MediaCrypto) null, 0);
-                        createDecoderByType.start();
-                        createDecoderByType.getInputBuffers();
-                        createDecoderByType.getOutputBuffers();
-                        short[] sArr = new short[32];
-                        boolean z2 = false;
-                        int i9 = 0;
-                        int i10 = 0;
-                        short s2 = 0;
-                        int i11 = -1;
-                        while (true) {
-                            MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                            int dequeueInputBuffer = createDecoderByType.dequeueInputBuffer(2500L);
-                            if (dequeueInputBuffer >= 0) {
-                                int readSampleData = gwdVar.f.readSampleData(createDecoderByType.getInputBuffer(dequeueInputBuffer), 0);
-                                if (readSampleData < 0) {
-                                    j = 2500;
-                                    i2 = 8;
-                                    createDecoderByType.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                                    bufferInfo = bufferInfo2;
-                                    z2 = true;
-                                } else {
-                                    j = 2500;
-                                    i2 = 8;
-                                    bufferInfo = bufferInfo2;
-                                    createDecoderByType.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, gwdVar.f.getSampleTime(), 0);
-                                    gwdVar.f.advance();
-                                }
-                            } else {
-                                j = 2500;
-                                bufferInfo = bufferInfo2;
-                                i2 = 8;
-                            }
-                            if (i11 >= 0) {
-                                createDecoderByType.getOutputBuffer(i11).position(0);
-                            }
-                            i11 = createDecoderByType.dequeueOutputBuffer(bufferInfo, j);
-                            while (true) {
-                                if (i11 != -1 && !z2) {
-                                    if (i11 >= 0) {
-                                        ByteBuffer outputBuffer = createDecoderByType.getOutputBuffer(i11);
-                                        if (outputBuffer != null && bufferInfo.size > 0) {
-                                            int i12 = i10;
-                                            while (outputBuffer.remaining() > 0) {
-                                                short s3 = (short) (((outputBuffer.get() & 255) << 8) | (outputBuffer.get() & 255));
-                                                if (i12 >= round) {
-                                                    sArr[i - i9] = s2;
-                                                    int i13 = i + 1;
-                                                    int i14 = i13 - i9;
-                                                    if (i14 >= sArr.length || i13 >= gwdVar.b) {
-                                                        short[] sArr2 = new short[sArr.length];
-                                                        an.h3(new uud((Object) gwdVar, (Object) sArr, i14, (byte) 1));
-                                                        i9 = i13;
-                                                        sArr = sArr2;
-                                                    }
-                                                    if (i13 >= gwdVar.d.length) {
-                                                        i10 = 0;
-                                                        s2 = 0;
-                                                        i = i13;
-                                                    } else {
-                                                        s = 0;
-                                                        i = i13;
-                                                        i12 = 0;
-                                                    }
-                                                } else {
-                                                    s = s2;
-                                                }
-                                                s2 = s < s3 ? s3 : s;
-                                                i12++;
-                                                int i15 = i2;
-                                                if (outputBuffer.remaining() >= i15) {
-                                                    outputBuffer.position(outputBuffer.position() + i15);
-                                                    i2 = 8;
-                                                } else {
-                                                    i10 = i12;
-                                                }
-                                            }
-                                            i10 = i12;
-                                        }
-                                        createDecoderByType.releaseOutputBuffer(i11, false);
-                                        if ((bufferInfo.flags & 4) != 0) {
-                                            z2 = true;
-                                        }
-                                    } else if (i11 == -3) {
-                                        createDecoderByType.getOutputBuffers();
-                                    }
-                                    i11 = createDecoderByType.dequeueOutputBuffer(bufferInfo, 2500L);
-                                    i2 = 8;
-                                }
-                            }
-                            int i16 = i;
-                            synchronized (gwdVar.i) {
-                                if (!gwdVar.j) {
-                                    i = (!z2 && i16 < gwdVar.b) ? i16 : 0;
-                                }
-                            }
-                        }
-                        createDecoderByType.stop();
-                        createDecoderByType.release();
-                        gwdVar.f.release();
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            case 22:
-                iwd iwdVar = (iwd) this.b;
-                mwd mwdVar = iwdVar.c;
-                if (mwdVar != null) {
-                    long j2 = mwdVar.a;
-                    if (j2 > 0) {
-                        iwdVar.e = j2;
-                        iwdVar.l.w();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 23:
-                n1e n1eVar = (n1e) this.b;
-                ViewPropertyAnimator duration = n1eVar.animate().alpha(0.0f).setListener(new wcb(n1eVar, (byte) 16)).setDuration(300L);
-                n1eVar.b = duration;
-                duration.start();
-                return;
-            case 24:
-                e2e e2eVar = (e2e) this.b;
-                qhe qheVar = e2eVar.b;
-                if (qheVar != null) {
-                    qheVar.a(Long.valueOf(e2eVar.a.u));
-                    return;
-                }
-                return;
-            case 25:
-                ((y2e) this.b).J.r.f();
-                return;
-            case 26:
-                ((g3e) this.b).b.L0();
-                return;
-            case 27:
-                m5e m5eVar = (m5e) ((sza) this.b).c;
-                if (m5eVar.i()) {
-                    m5eVar.j();
-                    return;
-                }
-                return;
-            case 28:
-                ((m6e) this.b).i();
-                return;
+                break;
             default:
-                ((HandlerThread) this.b).quitSafely();
-                return;
+                gvbVar.i0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gvbVar.w.invalidate();
+                break;
         }
     }
 }

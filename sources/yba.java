@@ -1,24 +1,15 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class yba {
-    public final String a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public interface yba {
+    void a(float f);
 
-    public yba(String str) {
-        this.a = str;
-    }
+    void d(int i, boolean z);
 
-    public String a() {
-        return qo6.M0(2131742992, null);
-    }
+    void f();
 
-    public abstract String b();
-
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
+    boolean o1(int i, View view);
 }

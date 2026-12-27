@@ -14,31 +14,31 @@ import j$.util.Objects;
 import java.math.RoundingMode;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class e70 implements j30 {
-    public static final ozb k = q7h.a(new d70(0));
+    public static final hyb k = e6h.a(new d70(0));
     public final Context a;
-    public final yhg b;
-    public final kf3 c;
-    public final xv6 d;
-    public el6 e;
-    public y0c f;
+    public final jgg b;
+    public final jf3 c;
+    public final vv6 d;
+    public cl6 e;
+    public rzb f;
     public f20 g;
     public i20 h;
     public Looper i;
     public Context j;
 
-    public e70(t5f t5fVar) {
-        Context context = (Context) t5fVar.b;
+    public e70(e4f e4fVar) {
+        Context context = (Context) e4fVar.b;
         this.a = context;
-        kf3 kf3Var = (kf3) t5fVar.c;
-        kf3Var.getClass();
-        this.c = kf3Var;
-        this.b = (yhg) t5fVar.d;
-        this.g = (f20) t5fVar.e;
-        this.d = context == null ? null : new xv6(this);
-        this.f = y0c.a;
+        jf3 jf3Var = (jf3) e4fVar.c;
+        jf3Var.getClass();
+        this.c = jf3Var;
+        this.b = (jgg) e4fVar.d;
+        this.g = (f20) e4fVar.e;
+        this.d = context == null ? null : new vv6(this);
+        this.f = rzb.a;
     }
 
     public final c70 a(i30 i30Var) {
@@ -81,15 +81,15 @@ public final class e70 implements j30 {
 
     public final f30 b(e30 e30Var) {
         e(e30Var);
-        cx4 cx4Var = (cx4) e30Var.a;
+        bx4 bx4Var = (bx4) e30Var.a;
         c20 c20Var = (c20) e30Var.b;
-        b30 a = this.c.a(c20Var, cx4Var);
+        b30 a = this.c.a(c20Var, bx4Var);
         f30 f30Var = new f30();
         byte b = 0;
         f30Var.d = (byte) 0;
-        String str = cx4Var.t;
-        int i = cx4Var.Q;
-        if (!Objects.equals(str, "audio/raw") ? this.g.c(c20Var, cx4Var) != null : i == 2) {
+        String str = bx4Var.t;
+        int i = bx4Var.Q;
+        if (!Objects.equals(str, "audio/raw") ? this.g.c(c20Var, bx4Var) != null : i == 2) {
             b = 2;
         }
         f30Var.d = b;
@@ -100,7 +100,7 @@ public final class e70 implements j30 {
         boolean z3 = a.c;
         f30Var.c = z3;
         if (!z && (z2 || z3)) {
-            dld.b("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+            ujd.b("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
             return null;
         }
         f30 f30Var2 = new f30();
@@ -132,30 +132,30 @@ public final class e70 implements j30 {
         boolean z3;
         int b;
         int i3;
-        cx4 cx4Var = (cx4) e30Var.a;
+        bx4 bx4Var = (bx4) e30Var.a;
         boolean z4 = e30Var.d;
         c20 c20Var = (c20) e30Var.b;
         e(e30Var);
-        String str = cx4Var.t;
-        int i4 = cx4Var.O;
-        int i5 = cx4Var.N;
-        int i6 = cx4Var.P;
-        int i7 = cx4Var.Q;
+        String str = bx4Var.t;
+        int i4 = bx4Var.O;
+        int i5 = bx4Var.N;
+        int i6 = bx4Var.P;
+        int i7 = bx4Var.Q;
         if (Objects.equals(str, "audio/raw")) {
-            i4h.f(ghe.P(i7));
+            v2h.f(ufe.P(i7));
             if (i4 == -1) {
-                i4 = ghe.v(i5);
+                i4 = ufe.v(i5);
             }
-            i = ghe.w(i7) * i5;
+            i = ufe.w(i7) * i5;
             z = false;
             c = 0;
         } else {
-            b30 a = z4 ? this.c.a(c20Var, cx4Var) : b30.d;
+            b30 a = z4 ? this.c.a(c20Var, bx4Var) : b30.d;
             if (z4 && a.a) {
                 str.getClass();
-                int c2 = vt7.c(str, cx4Var.l);
+                int c2 = ht7.c(str, bx4Var.l);
                 if (i4 == -1) {
-                    i4 = ghe.v(i5);
+                    i4 = ufe.v(i5);
                 }
                 if ((c2 == 11 || c2 == 12) && i6 >= 16000 && !((Boolean) k.get()).booleanValue()) {
                     if (c2 == 12 && i5 == 2) {
@@ -169,11 +169,11 @@ public final class e70 implements j30 {
                 i = -1;
                 c = 1;
                 z2 = true;
-                i2 = cx4Var.k;
+                i2 = bx4Var.k;
                 if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr") && i2 == -1) {
                     i2 = 768000;
                 }
-                i4h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+                v2h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
                 if (i == -1) {
                     i = 1;
                 }
@@ -181,28 +181,28 @@ public final class e70 implements j30 {
                 this.b.getClass();
                 if (c != 0) {
                     z3 = true;
-                    b = wxg.b(((500000 * i6) * i) / 1000000);
+                    b = lwg.b(((500000 * i6) * i) / 1000000);
                 } else if (c == 1) {
                     z3 = true;
-                    int b2 = etg.b(i7);
-                    i4h.q(b2 != -2147483647);
-                    b = wxg.b((50000000 * b2) / 1000000);
+                    int b2 = esg.b(i7);
+                    v2h.q(b2 != -2147483647);
+                    b = lwg.b((50000000 * b2) / 1000000);
                 } else {
                     if (c != 2) {
-                        lf8.d();
+                        le8.d();
                         return null;
                     }
                     int i8 = i7 == 5 ? 500000 : i7 == 8 ? 1000000 : 250000;
                     if (i2 != -1) {
                         RoundingMode roundingMode = RoundingMode.CEILING;
-                        i3 = pxg.b(i2, 8);
+                        i3 = fwg.b(i2, 8);
                     } else {
-                        int b3 = etg.b(i7);
-                        i4h.q(b3 != -2147483647);
+                        int b3 = esg.b(i7);
+                        v2h.q(b3 != -2147483647);
                         i3 = b3;
                     }
                     z3 = true;
-                    b = wxg.b((i8 * i3) / 1000000);
+                    b = lwg.b((i8 * i3) / 1000000);
                 }
                 int max = (((Math.max(r5, (int) (b * d)) + i) - 1) / i) * i;
                 h30 h30Var = new h30();
@@ -222,9 +222,9 @@ public final class e70 implements j30 {
                 h30Var.i = e30Var.f;
                 return new i30(h30Var);
             }
-            Pair c3 = this.g.c(c20Var, cx4Var);
+            Pair c3 = this.g.c(c20Var, bx4Var);
             if (c3 == null) {
-                throw new d30("Unable to configure passthrough for: " + cx4Var);
+                throw new d30("Unable to configure passthrough for: " + bx4Var);
             }
             i7 = ((Integer) c3.first).intValue();
             i4 = ((Integer) c3.second).intValue();
@@ -233,11 +233,11 @@ public final class e70 implements j30 {
             z = false;
         }
         z2 = false;
-        i2 = cx4Var.k;
+        i2 = bx4Var.k;
         if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr")) {
             i2 = 768000;
         }
-        i4h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+        v2h.q(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
         if (i == -1) {
         }
         if (!z2) {
@@ -265,10 +265,10 @@ public final class e70 implements j30 {
     }
 
     public final void d() {
-        q7b q7bVar;
-        el6 el6Var = this.e;
-        if (el6Var != null) {
-            el6Var.d();
+        r6b r6bVar;
+        cl6 cl6Var = this.e;
+        if (cl6Var != null) {
+            cl6Var.d();
         }
         i20 i20Var = this.h;
         if (i20Var != null) {
@@ -276,8 +276,8 @@ public final class e70 implements j30 {
             if (i20Var.a) {
                 i20Var.r = null;
                 z20.e(context).unregisterAudioDeviceCallback((g20) i20Var.e);
-                if (Build.VERSION.SDK_INT >= 32 && (q7bVar = (q7b) i20Var.n) != null) {
-                    q7bVar.e();
+                if (Build.VERSION.SDK_INT >= 32 && (r6bVar = (r6b) i20Var.n) != null) {
+                    r6bVar.e();
                     i20Var.n = null;
                 }
                 context.unregisterReceiver((tl) i20Var.f);
@@ -313,8 +313,8 @@ public final class e70 implements j30 {
                         h20Var.a.registerContentObserver(h20Var.b, false, h20Var);
                     }
                     z20.e(context2).registerAudioDeviceCallback((g20) i20Var2.e, handler);
-                    if (Build.VERSION.SDK_INT >= 32 && ((q7b) i20Var2.n) == null) {
-                        i20Var2.n = new q7b(context2, new f00(i20Var2, (byte) 6), Boolean.valueOf(ghe.T(context2)));
+                    if (Build.VERSION.SDK_INT >= 32 && ((r6b) i20Var2.n) == null) {
+                        i20Var2.n = new r6b(context2, new f00(i20Var2, (byte) 6), Boolean.valueOf(ufe.T(context2)));
                     }
                     b = f20.b(context2, context2.registerReceiver((tl) i20Var2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (c20) i20Var2.w, (AudioDeviceInfo) i20Var2.s, i20Var2.o());
                     i20Var2.r = b;
@@ -327,7 +327,7 @@ public final class e70 implements j30 {
                 Context context3 = (Context) i20Var.b;
                 c20 c20Var2 = (c20) i20Var.w;
                 List o = i20Var.o();
-                tq9 tq9Var = f20.e;
+                up9 up9Var = f20.e;
                 i20Var.p(f20.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), c20Var2, audioDeviceInfo, o));
             }
             i20 i20Var3 = this.h;
@@ -336,7 +336,7 @@ public final class e70 implements j30 {
                 Context context4 = (Context) i20Var3.b;
                 AudioDeviceInfo audioDeviceInfo2 = (AudioDeviceInfo) i20Var3.s;
                 List o2 = i20Var3.o();
-                tq9 tq9Var2 = f20.e;
+                up9 up9Var2 = f20.e;
                 i20Var3.p(f20.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), c20Var, audioDeviceInfo2, o2));
             }
         }
@@ -355,7 +355,7 @@ public final class e70 implements j30 {
         if (z) {
             this.i = myLooper;
         } else {
-            dld.b(h7h.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, name2));
+            ujd.b(t5h.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, name2));
         }
     }
 }

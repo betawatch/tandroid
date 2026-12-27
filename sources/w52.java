@@ -1,41 +1,12 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w52 {
-    public final int a;
-    public final long b;
+public interface w52 {
+    void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
 
-    public w52(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public static w52 a(Object obj) {
-        if (obj instanceof yz2) {
-            return new w52(2, ((yz2) obj).a);
-        }
-        if (obj instanceof TLRPC.User) {
-            return new w52(1, ((TLRPC.User) obj).id);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || w52.class != obj.getClass()) {
-            return false;
-        }
-        w52 w52Var = (w52) obj;
-        return this.b == w52Var.b && this.a == w52Var.a;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(g19.b(this.a), Long.valueOf(this.b));
-    }
+    void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
 }

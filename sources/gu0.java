@@ -12,7 +12,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class gu0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class gu0 implements Runnable {
 
     public gu0(FirebaseMessaging firebaseMessaging, long j) {
         this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new f68("firebase-iid-executor"));
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new r58("firebase-iid-executor"));
         this.d = firebaseMessaging;
         this.b = j;
         PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
@@ -72,21 +72,21 @@ public final class gu0 implements Runnable {
                 iu0 iu0Var = (iu0) this.e;
                 if (iu0Var.y == ((AnimatorSet) this.c)) {
                     ju0 ju0Var = iu0Var.d;
-                    b8f b8fVar = ju0Var.w;
-                    if (b8fVar != null && !b8fVar.e()) {
+                    m6f m6fVar = ju0Var.w;
+                    if (m6fVar != null && !m6fVar.e()) {
                         z zVar = ju0Var.w.e;
                         if ((zVar == null ? null : zVar.U) == null && System.currentTimeMillis() - this.b < 250) {
                             an.i3(this, 16L);
                             return;
                         }
                     }
-                    ((h57) this.d).run();
+                    ((t47) this.d).run();
                     return;
                 }
                 return;
             default:
                 PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                ira u = ira.u();
+                jqa u = jqa.u();
                 FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
                 if (u.x(firebaseMessaging.b)) {
                     wakeLock.acquire();
@@ -98,37 +98,37 @@ public final class gu0 implements Runnable {
                         }
                         if (!firebaseMessaging.i.e()) {
                             firebaseMessaging.f(false);
-                            if (!ira.u().x(firebaseMessaging.b)) {
+                            if (!jqa.u().x(firebaseMessaging.b)) {
                                 return;
                             }
-                        } else if (!ira.u().w(firebaseMessaging.b) || a()) {
+                        } else if (!jqa.u().w(firebaseMessaging.b) || a()) {
                             if (b()) {
                                 firebaseMessaging.f(false);
                             } else {
                                 firebaseMessaging.i(this.b);
                             }
-                            if (!ira.u().x(firebaseMessaging.b)) {
+                            if (!jqa.u().x(firebaseMessaging.b)) {
                                 return;
                             }
                         } else {
-                            t0c t0cVar = new t0c();
-                            t0cVar.c = this;
-                            t0cVar.a();
-                            if (!ira.u().x(firebaseMessaging.b)) {
+                            mzb mzbVar = new mzb();
+                            mzbVar.c = this;
+                            mzbVar.a();
+                            if (!jqa.u().x(firebaseMessaging.b)) {
                                 return;
                             }
                         }
                     } catch (IOException e) {
                         Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
                         firebaseMessaging.f(false);
-                        if (!ira.u().x(firebaseMessaging.b)) {
+                        if (!jqa.u().x(firebaseMessaging.b)) {
                             return;
                         }
                     }
                     wakeLock.release();
                     return;
                 } catch (Throwable th) {
-                    if (ira.u().x(firebaseMessaging.b)) {
+                    if (jqa.u().x(firebaseMessaging.b)) {
                         wakeLock.release();
                     }
                     throw th;
@@ -136,11 +136,11 @@ public final class gu0 implements Runnable {
         }
     }
 
-    public gu0(iu0 iu0Var, AnimatorSet animatorSet, long j, h57 h57Var) {
+    public gu0(iu0 iu0Var, AnimatorSet animatorSet, long j, t47 t47Var) {
         this.a = (byte) 0;
         this.e = iu0Var;
         this.c = animatorSet;
         this.b = j;
-        this.d = h57Var;
+        this.d = t47Var;
     }
 }

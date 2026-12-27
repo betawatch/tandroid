@@ -1,58 +1,15 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cy3 {
-    public final int a;
-    public final xc7 b;
-    public final CopyOnWriteArrayList c;
+public interface cy3 {
+    void J(int i, jc7 jc7Var);
 
-    public cy3(CopyOnWriteArrayList copyOnWriteArrayList, int i, xc7 xc7Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = xc7Var;
-    }
+    void a(int i, jc7 jc7Var, Exception exc);
 
-    public final void a(vqh vqhVar) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new p33(this, by3Var.b, vqhVar, (byte) 14));
-        }
-    }
+    void m(int i, jc7 jc7Var, gph gphVar);
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ay3(this, by3Var.b, (byte) 1));
-        }
-    }
+    void o(int i, jc7 jc7Var, int i2);
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ck4((Object) this, (Object) by3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new p33(this, by3Var.b, exc, (byte) 13));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ay3(this, by3Var.b, (byte) 0));
-        }
-    }
+    void z(int i, jc7 jc7Var);
 }

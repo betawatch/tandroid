@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rgg extends jee {
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class rgg implements f68 {
+    public static final rgg a = new rgg();
 
-    public rgg(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            ye5.p();
-            return null;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        this.b = true;
-        return this.c;
+        throw null;
     }
 }

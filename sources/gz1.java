@@ -1,57 +1,41 @@
 // default package
 
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gz1 implements nhe {
+public final /* synthetic */ class gz1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ m28 c;
 
-    public /* synthetic */ gz1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+    public /* synthetic */ gz1(m28 m28Var, boolean z, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
+        this.c = m28Var;
+        this.b = z;
     }
 
-    @Override // nhe
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.c;
+        boolean z = this.b;
+        m28 m28Var = this.c;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) m28Var;
                 float f = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.I1((r7c) obj);
-                if (!chatActivityEnterView.d() || num.intValue() != 0) {
-                    chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    break;
-                } else {
-                    dl.I(chatActivityEnterView.G3, j, new e02(chatActivityEnterView), chatActivityEnterView.N4);
+                boolean z2 = sd.b(chatActivityEnterView.U, chatActivityEnterView.n()) != null;
+                if (z2 || z) {
+                    an.i3(new oy1(chatActivityEnterView, z2, (byte) 0), 180L);
                     break;
                 }
-                break;
             default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                float f2 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.I0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.R2 == null) {
-                    if (!chatActivityEnterView2.d() || num3.intValue() != 0) {
-                        chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                        break;
-                    } else {
-                        dl.I(chatActivityEnterView2.G3, j, new b02(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
-                        break;
-                    }
-                } else {
-                    chatActivityEnterView2.x0();
+                nub nubVar = (nub) m28Var;
+                nubVar.E2 = false;
+                nubVar.b1.x(7, true);
+                if (z) {
+                    nubVar.p(true);
                     break;
                 }
                 break;

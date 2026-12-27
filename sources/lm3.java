@@ -1,35 +1,43 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lm3 implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lm3 implements ege {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xm3 b;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ lm3(xm3 xm3Var, byte b) {
+    public /* synthetic */ lm3(int i, byte b) {
         this.a = b;
-        this.b = xm3Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ege
+    public final void a(Object obj) {
+        ArrayList<TLRPC.EmojiGroup> arrayList;
         byte b = this.a;
-        xm3 xm3Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                xm3Var.p(true, false);
-                break;
-            case 1:
-                ns5 ns5Var = xm3Var.N;
-                if (ns5Var != null) {
-                    ns5Var.f(true);
-                }
-                xm3Var.i0.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                vm3 vm3Var = (vm3) ((View) obj);
+                vm3Var.invalidate();
+                vm3Var.H.setTextColor(i);
                 break;
             default:
-                xm3Var.c();
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
+                        i2++;
+                        pn.g(i).b(emojiGroup.icon_emoji_id, null);
+                    }
+                    break;
+                }
                 break;
         }
     }

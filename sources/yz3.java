@@ -1,42 +1,30 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yz3 extends xo9 {
-    public final xz3[] a = new xz3[4];
-    public final ArrayList b = new ArrayList();
+public final class yz3 {
+    public static final yz3 a;
+    public static final yz3 b;
+    public static final yz3 c;
+    public static final /* synthetic */ yz3[] d;
 
-    @Override // xo9
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        xz3[] xz3VarArr = this.a;
-        xz3 xz3Var = xz3VarArr[i];
-        byte b = 0;
-        if (xz3Var != null) {
-            xz3Var.c.removeCallbacks(xz3Var.d);
-            if (xz3Var.e) {
-                xz3Var.e = false;
-                wz3 wz3Var = xz3Var.b;
-                if (wz3Var != null) {
-                    wz3Var.a(xz3Var.a, false);
-                }
-            }
-            xz3Var.f = true;
-        }
-        xz3 xz3Var2 = new xz3(recyclerView, i, new wz3(this, b));
-        xz3VarArr[i] = xz3Var2;
-        return xz3Var2;
+    static {
+        yz3 yz3Var = new yz3("NONE", 0);
+        a = yz3Var;
+        yz3 yz3Var2 = new yz3("VERTICAL", 1);
+        b = yz3Var2;
+        yz3 yz3Var3 = new yz3("FULL", 2);
+        c = yz3Var3;
+        d = new yz3[]{yz3Var, yz3Var2, yz3Var3};
     }
 
-    public final float b(int i) {
-        xz3 xz3Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || xz3Var == null || xz3Var.isFinished()) {
-            return 0.0f;
-        }
-        return xz3Var.getDistance();
+    public static yz3 valueOf(String str) {
+        return (yz3) Enum.valueOf(yz3.class, str);
+    }
+
+    public static yz3[] values() {
+        return (yz3[]) d.clone();
     }
 }

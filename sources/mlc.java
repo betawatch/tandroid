@@ -1,12 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class mlc extends TLObject {
-    public int g;
-    public byte[] p;
-    public byte[] random;
-    public int version;
+public final class mlc extends llc {
+    public long hash;
+    public ArrayList<TLRPC.Reaction> reactions;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.reactions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.reactions = Vector.deserialize(inputSerializedData, new sjd((byte) 4), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-352454890);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.reactions);
+    }
 }

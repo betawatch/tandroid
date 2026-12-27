@@ -1,37 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class m73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o73 b;
+    public final /* synthetic */ n73 b;
+    public final /* synthetic */ m53 c;
 
-    public /* synthetic */ m73(o73 o73Var, byte b) {
+    public /* synthetic */ m73(n73 n73Var, m53 m53Var, byte b) {
         this.a = b;
-        this.b = o73Var;
+        this.b = n73Var;
+        this.c = m53Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        o73 o73Var = this.b;
+        m53 m53Var = this.c;
+        n73 n73Var = this.b;
         switch (b) {
             case 0:
-                a73 a73Var = o73Var.f;
-                if (a73Var != null) {
-                    a73Var.v(new m53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                z63 z63Var = n73Var.f;
+                if (z63Var != null) {
+                    z63Var.v(m53Var);
                     return;
                 } else {
-                    i46.f("callback");
+                    g46.f("callback");
+                    throw null;
+                }
+            case 1:
+                z63 z63Var2 = n73Var.f;
+                if (z63Var2 != null) {
+                    z63Var2.v(m53Var);
+                    return;
+                } else {
+                    g46.f("callback");
                     throw null;
                 }
             default:
-                a73 a73Var2 = o73Var.f;
-                if (a73Var2 != null) {
-                    a73Var2.v(new k63(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
+                z63 z63Var3 = n73Var.f;
+                if (z63Var3 != null) {
+                    z63Var3.v(m53Var);
                     return;
                 } else {
-                    i46.f("callback");
+                    g46.f("callback");
                     throw null;
                 }
         }

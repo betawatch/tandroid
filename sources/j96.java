@@ -1,62 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class j96 {
-    public static final j96 d = new j96();
-    public final t63 a = new t63((byte) 19);
-    public final wph b = yof.a;
-    public final bl3 c = new bl3((byte) 0);
+public final /* synthetic */ class j96 implements f68 {
+    public final /* synthetic */ byte a;
 
-    public final Object a(aa6 aa6Var, String str) {
-        byte b;
-        aa6Var.getClass();
-        wx6 wx6Var = new wx6(str);
-        Object l = new bsh(this, taf.c, wx6Var, aa6Var.d()).l(aa6Var);
-        String str2 = (String) wx6Var.f;
-        int i = wx6Var.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                wx6Var.b = i2;
-                b = mxf.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        wx6Var.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        wx6.m(wx6Var, "Expected EOF after parsing, but had " + str.charAt(wx6Var.b - 1) + " instead", 0, 6);
-        throw null;
-    }
-
-    public final String b(aa6 aa6Var, Object obj) {
-        char[] cArr;
-        aa6Var.getClass();
-        wm1 wm1Var = new wm1((byte) 1);
-        vm1 vm1Var = vm1.c;
-        synchronized (vm1Var) {
-            ju juVar = vm1Var.a;
-            cArr = null;
-            char[] cArr2 = (char[]) (juVar.isEmpty() ? null : juVar.removeLast());
-            if (cArr2 != null) {
-                vm1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
-        }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        wm1Var.b = cArr;
-        try {
-            new s50(new h61((Object) wm1Var, (byte) 3), this, taf.c, new s50[taf.n.c()]).j(aa6Var, obj);
-            return wm1Var.toString();
-        } finally {
-            wm1Var.b();
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                throw new la4("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                g68 g68Var = (g68) obj2;
+                g68Var.a(fd9.f, entry.getKey());
+                g68Var.a(fd9.g, entry.getValue());
+                return;
+            default:
+                throw new la4("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
     }
 }

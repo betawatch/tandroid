@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class pzf implements t68 {
-    public static final pzf a = new pzf();
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class pzf {
+    public static urg a;
+
+    public static mm0 a(Bitmap bitmap) {
+        try {
+            urg urgVar = a;
+            t2h.i(urgVar, "IBitmapDescriptorFactory is not initialized");
+            egg eggVar = (egg) urgVar;
+            Parcel R = eggVar.R();
+            brf.b(R, bitmap);
+            Parcel Q = eggVar.Q(R, 6);
+            ax5 T = h68.T(Q.readStrongBinder());
+            Q.recycle();
+            return new mm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            j9f.j(e);
+            return null;
+        }
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static mm0 b(int i) {
+        try {
+            urg urgVar = a;
+            t2h.i(urgVar, "IBitmapDescriptorFactory is not initialized");
+            egg eggVar = (egg) urgVar;
+            Parcel R = eggVar.R();
+            R.writeInt(i);
+            Parcel Q = eggVar.Q(R, 1);
+            ax5 T = h68.T(Q.readStrongBinder());
+            Q.recycle();
+            return new mm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            j9f.j(e);
+            return null;
         }
-        throw null;
     }
 }

@@ -1,78 +1,113 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yj8 implements qhe {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yj8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
 
-    public /* synthetic */ yj8(yk8 yk8Var, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, wj8 wj8Var) {
-        this.e = yk8Var;
-        this.b = ilVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = wj8Var;
+    public /* synthetic */ yj8(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                ((yk8) obj5).O0((il) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (wj8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                break;
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
             case 1:
-                tu9 tu9Var = (tu9) obj5;
-                il ilVar = (il) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((df) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    jdb jdbVar = new jdb(ilVar, tL_payments_paymentFormStarGift);
-                    Context context = tu9Var.getContext();
-                    krd krdVar = tu9Var.K0;
-                    int i = tu9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String l = qz6.l(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new ldb(context, krdVar, tL_starGiftUnique, jdbVar, i, j, l, true, new b55(tu9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    break;
-                }
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                break;
+            case 6:
+                peerConnection.lambda$close$45();
                 break;
             default:
-                long longValue = ((Long) obj3).longValue();
-                ((geb) obj5).i1(this.d, (qoc) obj4, longValue, (f31) obj, (b85) obj2);
+                peerConnection.lambda$restartIce$9();
                 break;
         }
     }
 
-    public /* synthetic */ yj8(tu9 tu9Var, df dfVar, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = tu9Var;
-        this.f = dfVar;
-        this.b = ilVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                break;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                break;
+        }
     }
 
-    public /* synthetic */ yj8(geb gebVar, long j, qoc qocVar, Long l, b85 b85Var) {
-        this.e = gebVar;
-        this.d = j;
-        this.b = qocVar;
-        this.c = l;
-        this.f = b85Var;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

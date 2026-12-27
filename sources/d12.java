@@ -1,120 +1,44 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d12 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
+public final class d12 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ o02 a;
     public final /* synthetic */ float b;
     public final /* synthetic */ float c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    public /* synthetic */ d12(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
+    public d12(ChatActivityEnterView chatActivityEnterView, o02 o02Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = o02Var;
         this.b = f;
         this.c = f2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = ((e12) obj).d;
-                chatActivityEnterView.K = f2 * floatValue;
-                chatActivityEnterView.I2();
-                chatActivityEnterView.U0.setTranslationX(f * floatValue);
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a25 a25Var = ((es3) obj).a;
-                a25Var.d = f2 * floatValue2;
-                a25Var.i = f * floatValue2;
-                break;
-            case 2:
-                u54 u54Var = (u54) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u54Var.O = floatValue3;
-                u54Var.N = an.V1(f2, f, floatValue3);
-                u54Var.b.invalidate();
-                break;
-            case 3:
-                bg4 bg4Var = (bg4) obj;
-                if (bg4Var.h) {
-                    DecelerateInterpolator decelerateInterpolator = up.a;
-                    float animatedFraction = valueAnimator.getAnimatedFraction();
-                    bg4Var.d((f * animatedFraction) + f2, animatedFraction);
-                    break;
-                }
-                break;
-            case 4:
-                ((n65) obj).w.a(an.V1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 5:
-                xh5 xh5Var = (xh5) obj;
-                if (xh5Var.e == 2) {
-                    xh5Var.o(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
-                    break;
-                }
-                break;
-            case 6:
-                ((l78) obj).g(((Float) valueAnimator.getAnimatedValue()).floatValue(), f2, f);
-                break;
-            case 7:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
-                float f3 = photoViewer.c6;
-                float f4 = ((photoViewer.g6 - f3) * photoViewer.n6) + f3;
-                cropAreaView.r0 = floatValue4;
-                cropAreaView.s0 = f4;
-                cropAreaView.t0 = 0.0f;
-                cropAreaView.u0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.G1.c.b(an.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                break;
-            case 8:
-                sqe sqeVar = (sqe) obj;
-                sqeVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f2 + an.M(28.0f);
-                float M2 = f + an.M(52.0f);
-                float f5 = sqeVar.H;
-                sqeVar.K = M - (M * f5);
-                sqeVar.L = M2 - (f5 * M2);
-                sqeVar.invalidate();
-                break;
-            case 9:
-                lvb lvbVar = (lvb) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lvbVar.r.setTranslationY(f2 * floatValue5);
-                lvbVar.r.b(f * floatValue5);
-                break;
-            case 10:
-                tve tveVar = (tve) obj;
-                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tveVar.A = (f2 * floatValue6) + tveVar.p();
-                tveVar.B = (f * floatValue6) + (tveVar.k.I * 0.14f);
-                tveVar.D = floatValue6 > 0.0f;
-                tveVar.a.invalidate();
-                break;
-            default:
-                vxe vxeVar = (vxe) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vxeVar.R = f2 * floatValue7;
-                vxeVar.S = f * floatValue7;
-                break;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        jpa jpaVar;
+        o02 o02Var = this.a;
+        o02Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        nz1 nz1Var = chatActivityEnterView.U0;
+        if (chatActivityEnterView.I0 == o02Var && (jpaVar = chatActivityEnterView.t0) != null && jpaVar.getVisibility() != 0) {
+            float left = (this.b - o02Var.getLeft()) - chatActivityEnterView.L;
+            float left2 = this.c - nz1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(c93.f);
+            duration.addUpdateListener(new c12(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 14));
+            chatActivityEnterView.t0.setTag(duration);
+            chatActivityEnterView.K = left;
+            chatActivityEnterView.I2();
+            nz1Var.setTranslationX(left2);
+            duration.start();
         }
+        return true;
     }
 }

@@ -1,58 +1,95 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lfa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tfa b;
-    public final /* synthetic */ long c;
+public final class lfa implements k9e {
+    public final kfa a;
+    public final td8 b = new td8(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ lfa(tfa tfaVar, long j, byte b) {
-        this.a = b;
-        this.b = tfaVar;
-        this.c = j;
+    public lfa(kfa kfaVar) {
+        this.a = kfaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        tfa tfaVar = this.b;
-        switch (b) {
-            case 0:
-                fv6 fv6Var = tfaVar.getMessagesController().W;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) fv6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    tfaVar.getMessagesController().X.l(dialog.id);
-                }
-                tfaVar.getMessagesStorage().a.b(new lfa(tfaVar, j2, b3));
-                at7 messagesStorage = tfaVar.getMessagesStorage();
-                messagesStorage.a.b(new cr7(messagesStorage, 1, j2, (byte) 0));
-                tfaVar.getNotificationCenter().k(3, new Object[0]);
-                tfaVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                an.h3(new lfa(tfaVar, j, b2));
-                break;
-            case 2:
-                c58 notificationsController = tfaVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                tfaVar.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                tfaVar.getMessagesController().V(0, j, false);
-                break;
+    @Override // k9e
+    public final void a(int i, td8 td8Var) {
+        boolean z = (i & 1) != 0;
+        int A = z ? td8Var.b + td8Var.A() : -1;
+        if (this.f) {
+            if (!z) {
+                return;
+            }
+            this.f = false;
+            td8Var.N(A);
+            this.d = 0;
         }
+        while (td8Var.a() > 0) {
+            int i2 = this.d;
+            td8 td8Var2 = this.b;
+            if (i2 < 3) {
+                if (i2 == 0) {
+                    int A2 = td8Var.A();
+                    td8Var.N(td8Var.b - 1);
+                    if (A2 == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(td8Var.a(), 3 - this.d);
+                td8Var.k(this.d, min, td8Var2.a);
+                int i3 = this.d + min;
+                this.d = i3;
+                if (i3 == 3) {
+                    td8Var2.N(0);
+                    td8Var2.M(3);
+                    td8Var2.O(1);
+                    int A3 = td8Var2.A();
+                    int A4 = td8Var2.A();
+                    this.e = (A3 & 128) != 0;
+                    int i4 = (((A3 & 15) << 8) | A4) + 3;
+                    this.c = i4;
+                    byte[] bArr = td8Var2.a;
+                    if (bArr.length < i4) {
+                        td8Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(td8Var.a(), this.c - this.d);
+                td8Var.k(this.d, min2, td8Var2.a);
+                int i5 = this.d + min2;
+                this.d = i5;
+                int i6 = this.c;
+                if (i5 != i6) {
+                    continue;
+                } else {
+                    if (!this.e) {
+                        td8Var2.M(i6);
+                    } else {
+                        if (ufe.q(0, i6, -1, td8Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        td8Var2.M(this.c - 4);
+                    }
+                    td8Var2.N(0);
+                    this.a.a(td8Var2);
+                    this.d = 0;
+                }
+            }
+        }
+    }
+
+    @Override // k9e
+    public final void b(lvd lvdVar, nf4 nf4Var, j9e j9eVar) {
+        this.a.b(lvdVar, nf4Var, j9eVar);
+        this.f = true;
+    }
+
+    @Override // k9e
+    public final void c() {
+        this.f = true;
     }
 }

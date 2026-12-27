@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -30,8 +30,8 @@ public final /* synthetic */ class u6 implements View.OnClickListener {
                 } else if (t7Var.s()) {
                     t7Var.e.m();
                     for (int i = 0; i < arrayList.size(); i++) {
-                        if (t7Var.L != null && ((eq4) arrayList.get(i)).h) {
-                            t7Var.L.j((eq4) arrayList.get(i));
+                        if (t7Var.L != null && ((dq4) arrayList.get(i)).h) {
+                            t7Var.L.j((dq4) arrayList.get(i));
                         }
                     }
                     t7Var.n();

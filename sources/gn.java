@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class gn extends ImageReceiver {
     public final /* synthetic */ byte Q1;
@@ -45,15 +45,15 @@ public final class gn extends ImageReceiver {
                 return super.g0(drawable, str, i, z, i2);
             case 3:
                 if (drawable != null && i != 1) {
-                    g19.u(((wp6) ((ee0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), d93.k, 250L);
+                    g09.u(((up6) ((ee0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), c93.k, 250L);
                 }
                 return super.g0(drawable, str, i, z, i2);
             case 4:
-                fn8 fn8Var = (fn8) obj;
+                fm8 fm8Var = (fm8) obj;
                 boolean g03 = super.g0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = fn8Var.M0) != null) {
+                if (i == 1 && (runnable = fm8Var.M0) != null) {
                     runnable.run();
-                    fn8Var.M0 = null;
+                    fm8Var.M0 = null;
                 }
                 return g03;
             case 5:
@@ -73,7 +73,7 @@ public final class gn extends ImageReceiver {
                 super.invalidate();
                 break;
             case 2:
-                View view = ((xb2) obj).b;
+                View view = ((wb2) obj).b;
                 if (view != null) {
                     view.invalidate();
                     break;
@@ -81,9 +81,9 @@ public final class gn extends ImageReceiver {
                 break;
             case 6:
                 super.invalidate();
-                uze uzeVar = ((tze) obj).d0;
-                int i = uze.M1;
-                uzeVar.h0();
+                gye gyeVar = ((fye) obj).d0;
+                int i = gye.M1;
+                gyeVar.h0();
                 break;
             default:
                 super.invalidate();

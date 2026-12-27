@@ -1,47 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class p1a extends i1a {
-    public final Paint c0;
+public final class p1a {
+    public final n1a a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final q1a e;
+    public int f;
+    public int g;
+    public q1a h;
 
-    public p1a(m2a m2aVar, Rect rect, int i) {
-        super(m2aVar, rect, i);
-        this.c0 = new Paint(1);
+    public p1a(n1a n1aVar, ArrayList arrayList, int i, int i2, q1a q1aVar, int i3, int i4, q1a q1aVar2) {
+        this.a = n1aVar;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = q1aVar;
+        this.f = i3;
+        this.g = i4;
+        this.h = q1aVar2;
     }
 
-    @Override // i1a
-    public final int J() {
-        Rect rect = this.b;
-        return de9.v(6.0f, rect.top, 1) + rect.bottom;
+    public final TL_iv.RichText a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
     }
 
-    @Override // i1a
-    public final int L() {
-        Rect rect = this.b;
-        return an.M(32.0f) + rect.left + rect.right;
-    }
-
-    @Override // i1a
-    public final void X(Canvas canvas) {
-        m2a m2aVar = this.a;
-        int u0 = ord.u0(m2aVar.D() ? ord.pl : ord.ol, m2aVar.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        float f = -m2aVar.S;
-        int i = m2aVar.C + m2aVar.T;
-        Rect rect = this.b;
-        float f2 = (i - rect.left) - rect.right;
-        if (m2aVar.s) {
-            r2 = an.V1(this.X ? 1.0f : 0.0f, this.W ? 1.0f : 0.0f, m2aVar.t);
-        } else if (this.W) {
-            r2 = 1.0f;
+    public final q1a b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-        float V1 = an.V1((-1.0f) - (this.R != null ? r8.b.bottom : 0), an.M(6.0f), r2);
-        canvas.drawRect(f, V1, f2, V1 + 1.0f, paint);
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        n1a n1aVar = this.a;
+        if (i != i2) {
+            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new q1a(richText, identityHashMap, n1aVar.o(richText, 0, identityHashMap).length(), 0);
+        }
+        q1a q1aVar = this.h;
+        if (q1aVar != null) {
+            return q1aVar;
+        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        q1a q1aVar2 = new q1a(richText2, identityHashMap2, n1aVar.o(richText2, 0, identityHashMap2).length(), 0);
+        this.h = q1aVar2;
+        return q1aVar2;
     }
 }

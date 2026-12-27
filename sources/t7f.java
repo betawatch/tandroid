@@ -1,96 +1,90 @@
 // default package
 
+import android.graphics.Rect;
 import android.util.Log;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.utils.twidget.x;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t7f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class t7f extends x7f {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public r26 d;
 
-    public /* synthetic */ t7f(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public t7f() {
+        this.c = k();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
-    
-        if (r1.l != false) goto L23;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00bf  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        r7f r7fVar;
-        u8d u8dVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                u7f u7fVar = (u7f) obj;
-                int i = u7fVar.a;
-                long j = u7fVar.c;
-                for (r7f r7fVar2 : v7f.a.values()) {
-                    if (r7fVar2.b == i && !r7fVar2.k && r7fVar2.z != 0) {
-                        if (j != 0) {
-                            r7fVar = (r7fVar2.o && r7fVar2.n == j) ? r7fVar2 : null;
-                        } else if (r7fVar2.l == u7fVar.b && r7fVar2.d > 0) {
-                        }
-                        if (r7fVar != null) {
-                            v7f.E();
-                            return;
-                        }
-                        int i2 = r7fVar.b;
-                        if (j != 0) {
-                            mxc mxcVar = new mxc();
-                            mxcVar.bot = kq7.w1(i2).s1(j);
-                            mxcVar.hash = u7fVar.d;
-                            u8dVar = mxcVar;
-                        } else {
-                            u8d u8dVar2 = new u8d();
-                            u8dVar2.peer = kq7.w1(i2).n1(r7fVar.c);
-                            u8dVar2.msg_id = r7fVar.d;
-                            u8dVar2.hash = u7fVar.d;
-                            u8dVar = u8dVar2;
-                        }
-                        u7fVar.f = ConnectionsManager.getInstance(i).sendRequest(u8dVar, new sja(u7fVar, (byte) 28));
-                        return;
-                    }
-                }
-                if (r7fVar != null) {
-                }
-                break;
-            case 1:
-                y7f y7fVar = (y7f) obj;
-                synchronized (y7fVar.H.a) {
-                    if (!y7fVar.n && y7fVar.e <= 0) {
-                        if (y7fVar.H.s() <= 1) {
-                            x xVar = y7fVar.H;
-                            if (xVar.k) {
-                                break;
-                            }
-                        }
-                        y7fVar.H.p(y7fVar);
-                        y7fVar.H.w();
-                        return;
-                    }
-                    return;
-                }
-            case 2:
-                maf mafVar = (maf) obj;
-                Log.w("FirebaseMessaging", "Service took too long to process intent: " + mafVar.a.getAction() + " finishing.");
-                mafVar.b.trySetResult(null);
-                return;
-            default:
-                ira iraVar = (ira) obj;
-                ((w9a) iraVar.e).i(new xxe(iraVar, (byte) 12));
-                return;
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
         }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // x7f
+    public h8f b() {
+        a();
+        h8f h2 = h8f.h(null, this.c);
+        r26[] r26VarArr = this.b;
+        e8f e8fVar = h2.a;
+        e8fVar.q(r26VarArr);
+        e8fVar.s(this.d);
+        return h2;
+    }
+
+    @Override // x7f
+    public void f(r26 r26Var) {
+        this.d = r26Var;
+    }
+
+    @Override // x7f
+    public void h(r26 r26Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(r26Var.a, r26Var.b, r26Var.c, r26Var.d);
+        }
+    }
+
+    public t7f(h8f h8fVar) {
+        super(h8fVar);
+        this.c = h8fVar.g();
     }
 }

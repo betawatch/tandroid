@@ -1,308 +1,149 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum jhh implements rtf {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(11),
-    n(12),
-    r(13),
-    s(14),
-    w(21),
-    x(22),
-    y(23),
-    H(24),
-    I(e38.W1),
-    J(e38.X1),
-    K(e38.Y1),
-    L(e38.Z1),
-    M(e38.g2),
-    N(e38.h2),
-    O(e38.i2),
-    P(e38.j2),
-    Q(e38.k2),
-    R(e38.q2),
-    S(e38.r2),
-    T(e38.t2),
-    U(e38.s2),
-    V(e38.A2),
-    W(e38.B2),
-    X(e38.C2),
-    Y(e38.D2),
-    Z(e38.E2),
-    a0(241),
-    b0(e38.Q3),
-    c0(e38.R3),
-    d0(e38.S3),
-    e0(e38.T3),
-    f0(e38.U2),
-    g0(e38.V2),
-    h0(e38.W2),
-    i0(e38.X2),
-    j0(e38.h5),
-    k0(e38.i5),
-    l0(e38.j5),
-    m0(e38.k5),
-    n0(e38.l5),
-    o0(e38.r5),
-    p0(e38.s5),
-    q0(e38.t5),
-    r0(e38.u5),
-    s0(e38.v5),
-    t0(e38.B5),
-    u0(e38.C5),
-    v0(e38.D5),
-    w0(e38.E5),
-    x0(e38.L5),
-    y0(e38.M5),
-    z0(e38.N5),
-    A0(e38.O5),
-    B0(e38.V5),
-    C0(e38.W5),
-    D0(e38.X5),
-    E0(e38.Y5),
-    F0(31),
-    G0(32),
-    H0(33),
-    I0(41),
-    J0(42),
-    K0(43),
-    L0(51),
-    M0(52),
-    N0(53),
-    O0(61),
-    P0(62),
-    Q0(63),
-    R0(71),
-    S0(72),
-    T0(73),
-    U0(81),
-    V0(82),
-    W0(83),
-    X0(91),
-    Y0(92),
-    Z0(93),
-    a1(e38.v1),
-    b1(e38.w1),
-    c1(e38.x1),
-    d1(e38.F1),
-    e1(e38.G1),
-    f1(123),
-    g1(e38.O1),
-    h1(e38.P1),
-    i1(e38.Q1),
-    j1(e38.m1),
-    k1(e38.n1),
-    l1(e38.o1),
-    m1(e38.p1),
-    n1(e38.K2),
-    o1(e38.L2),
-    p1(e38.M2),
-    q1(e38.N2),
-    r1(100),
-    s1(101),
-    t1(e38.Z3),
-    u1(e38.a4),
-    v1(e38.i4),
-    w1(e38.j4),
-    x1(e38.d3),
-    y1(e38.e3),
-    z1(e38.f3),
-    A1(203),
-    B1(e38.h3),
-    C1(e38.i3),
-    D1(e38.j3),
-    E1(e38.k3),
-    F1(e38.l3),
-    G1(e38.m3),
-    H1(e38.n3),
-    I1(e38.o3),
-    J1(e38.p3),
-    K1(e38.q3),
-    L1(e38.r3),
-    M1(215),
-    N1(e38.s3),
-    O1(e38.t3),
-    P1(e38.u3),
-    Q1(e38.v3),
-    R1(e38.w3),
-    S1(e38.t4),
-    T1(e38.u4),
-    U1(e38.v4),
-    V1(e38.D4),
-    W1(e38.N4),
-    X1(e38.O4),
-    Y1(e38.P4),
-    Z1(e38.X4),
-    a2(e38.Y4),
-    b2(361),
-    c2(371),
-    d2(381),
-    e2(391),
-    f2(401),
-    g2(402),
-    h2(403),
-    i2(404),
-    j2(405),
-    k2(411),
-    l2(412),
-    m2(413),
-    n2(414),
-    o2(415),
-    p2(421),
-    q2(422),
-    r2(423),
-    s2(424),
-    t2(441),
-    u2(461),
-    v2(462),
-    w2(463),
-    x2(464),
-    y2(431),
-    z2(432),
-    A2(442),
-    B2(443),
-    C2(471),
-    D2(472),
-    E2(473),
-    F2(474),
-    G2(475),
-    H2(451),
-    I2(452),
-    J2(453),
-    K2(454),
-    L2(481),
-    M2(482),
-    N2(483),
-    O2(484),
-    P2(491),
-    Q2(492),
-    R2(501),
-    S2(502),
-    T2(503),
-    U2(504),
-    V2(511),
-    W2(512),
-    X2(513),
-    Y2(514),
-    Z2(521),
-    a3(522),
-    b3(523),
-    c3(524),
-    d3(531),
-    e3(532),
-    f3(533),
-    g3(534),
-    h3(541),
-    i3(542),
-    j3(543),
-    k3(544),
-    l3(551),
-    m3(552),
-    n3(553),
-    o3(554),
-    p3(561),
-    q3(562),
-    r3(563),
-    s3(564),
-    t3(571),
-    u3(572),
-    v3(573),
-    w3(574),
-    x3(581),
-    y3(582),
-    z3(583),
-    A3(584),
-    B3(591),
-    C3(592),
-    D3(593),
-    E3(594),
-    F3(601),
-    G3(602),
-    H3(603),
-    I3(604),
-    J3(605),
-    K3(611),
-    L3(612),
-    M3(613),
-    N3(614),
-    O3(621),
-    P3(622),
-    Q3(623),
-    R3(624),
-    S3(631),
-    T3(632),
-    U3(633),
-    V3(634),
-    W3(641),
-    X3(642),
-    Y3(643),
-    Z3(644),
-    a4(651),
-    b4(652),
-    c4(659),
-    d4(653),
-    e4(654),
-    f4(655),
-    g4(656),
-    h4(657),
-    i4(658),
-    j4(671),
-    k4(672),
-    l4(673),
-    m4(681),
-    n4(682),
-    o4(683),
-    p4(684),
-    q4(691),
-    r4(692),
-    s4(693),
-    t4(694),
-    u4(701),
-    v4(702),
-    w4(703),
-    x4(704),
-    y4(711),
-    z4(712),
-    A4(713),
-    B4(714),
-    C4(721),
-    D4(722),
-    E4(723),
-    F4(724),
-    G4(725),
-    H4(731),
-    I4(732),
-    J4(733),
-    K4(734),
-    L4(735),
-    M4(741),
-    N4(742),
-    O4(743),
-    P4(744),
-    Q4(745),
-    R4(751),
-    S4(752),
-    T4(753),
-    U4(754),
-    V4(761),
-    W4(762),
-    X4(763),
-    Y4(764);
+public abstract class jhh extends jjf implements List, RandomAccess {
+    public static final ych f = new ych(oph.r, 0);
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    jhh(int i) {
-        this.a = i;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // rtf
-    public final int zza() {
-        return this.a;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // jjf
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                ych listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public jhh subList(int i, int i2) {
+        wch.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? oph.r : new cfh(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final ych listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new ych(this, i);
+        }
+        av3.f(wch.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

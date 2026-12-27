@@ -1,29 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class yu7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+    public final e4e a;
+    public final n4e b;
+    public final m4e c;
+    public final e9e d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public bx4 h;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        this.f = this.b <= f4 + 0.5f;
-        this.e = 0.0f;
-    }
-
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    public yu7(e4e e4eVar, n4e n4eVar, m4e m4eVar) {
+        this.a = e4eVar;
+        this.b = n4eVar;
+        this.c = m4eVar;
+        int i = e4eVar.b;
+        bx4 bx4Var = e4eVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(bx4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(bx4Var.t) ? new e9e() : null;
     }
 }

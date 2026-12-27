@@ -1,55 +1,68 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aa3 implements Runnable {
+public final class aa3 extends ImageView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ da3 b;
+    public Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ aa3(da3 da3Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ aa3(Object obj, Context context, Object obj2, byte b) {
+        super(context);
         this.a = b;
-        this.b = da3Var;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        da3 da3Var = this.b;
-        switch (b) {
-            case 0:
-                if (da3Var.b == null && (view = da3Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        da3Var.b = (EditText) findFocus;
-                    }
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), an.M(360.0f));
+                ay5 ay5Var = (ay5) this.c;
+                if (ay5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(an.M(120.0f), ((((ay5Var.a.getHeight() - ay5Var.a.getPaddingTop()) - ay5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - an.M(16.0f)));
                 }
-                EditText editText = da3Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || da3Var.e) {
-                        try {
-                            da3Var.performHapticFeedback(3, 2);
-                            da3Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        da3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        da3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (da3Var.f) {
-                            da3Var.postDelayed(da3Var.h, 50L);
-                            break;
-                        }
-                    }
-                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
                 break;
             default:
-                da3Var.n = false;
-                da3Var.f = true;
-                da3Var.h.run();
+                super.onMeasure(i, i2);
                 break;
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ca3 ca3Var = (ca3) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (ca3Var.n || ca3Var.f)) {
+                    ca3Var.n = false;
+                    ca3Var.f = false;
+                    removeCallbacks(ca3Var.r);
+                    removeCallbacks(ca3Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((gk3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aa3(wk9 wk9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = wk9Var;
     }
 }

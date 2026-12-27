@@ -1,41 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zqd implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
 
-    public /* synthetic */ zqd(boolean z, String str, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zqd extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ard b;
+
+    public /* synthetic */ zqd(ard ardVar, byte b) {
         this.a = b;
-        this.b = z;
-        this.c = str;
+        this.b = ardVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        f2f f2fVar = (f2f) obj;
+        ard ardVar = this.b;
         switch (b) {
             case 0:
-                if (f2fVar != null && z && ord.vm.add(str)) {
-                    nrd nrdVar = ord.I;
-                    mrd i = nrdVar != null ? nrdVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        ord.t1(true);
-                        break;
+                if (ardVar.H == animator) {
+                    ardVar.H = null;
+                    Bitmap bitmap = ardVar.n;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        ardVar.n = null;
                     }
+                    if (ardVar.w >= 0) {
+                        ardVar.w = -1;
+                        ardVar.requestLayout();
+                    }
+                    ardVar.invalidate();
+                    break;
                 }
                 break;
             default:
-                if (f2fVar != null && z && ord.vm.add(str)) {
-                    nrd nrdVar2 = ord.I;
-                    jrd jrdVar = nrdVar2 != null ? nrdVar2.m0 : null;
-                    if (jrdVar != null && str.equals(jrdVar.c)) {
-                        ord.t1(true);
+                if (ardVar.h == animator) {
+                    ardVar.h = null;
+                    ftd ftdVar = ardVar.a;
+                    if (ftdVar.J != null) {
+                        ftdVar.J = null;
+                        og0 og0Var = ftdVar.b;
+                        if (og0Var != null) {
+                            og0Var.dispose();
+                            ftdVar.b = null;
+                        }
+                        ftdVar.d = null;
+                        ftdVar.h = false;
+                        ftdVar.invalidate();
+                    }
+                    if (ardVar.w >= 0) {
+                        ardVar.w = -1;
+                        ardVar.requestLayout();
                         break;
                     }
                 }

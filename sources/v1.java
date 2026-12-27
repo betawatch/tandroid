@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class v1 implements Parcelable.ClassLoaderCreator {
     public final /* synthetic */ byte a;
@@ -19,16 +19,16 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(classLoader) == null) {
                     return w1.b;
                 }
-                dld.b("superState must be null");
+                ujd.b("superState must be null");
                 return null;
             case 1:
-                return new jp9(parcel, classLoader);
+                return new ko9(parcel, classLoader);
             case 2:
-                return new uea(parcel, classLoader);
+                return new vda(parcel, classLoader);
             case 3:
-                return new k1e(parcel, classLoader);
+                return new yzd(parcel, classLoader);
             default:
-                return new ooe(parcel, classLoader);
+                return new zme(parcel, classLoader);
         }
     }
 
@@ -38,13 +38,13 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
             case 0:
                 return new w1[i];
             case 1:
-                return new jp9[i];
+                return new ko9[i];
             case 2:
-                return new uea[i];
+                return new vda[i];
             case 3:
-                return new k1e[i];
+                return new yzd[i];
             default:
-                return new ooe[i];
+                return new zme[i];
         }
     }
 
@@ -55,16 +55,16 @@ public final class v1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(null) == null) {
                     return w1.b;
                 }
-                dld.b("superState must be null");
+                ujd.b("superState must be null");
                 return null;
             case 1:
-                return new jp9(parcel, null);
+                return new ko9(parcel, null);
             case 2:
-                return new uea(parcel, null);
+                return new vda(parcel, null);
             case 3:
-                return new k1e(parcel, null);
+                return new yzd(parcel, null);
             default:
-                return new ooe(parcel, null);
+                return new zme(parcel, null);
         }
     }
 }

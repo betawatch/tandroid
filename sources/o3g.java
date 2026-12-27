@@ -1,33 +1,28 @@
 // default package
 
-import java.io.IOException;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class o3g {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            ydg ydgVar = (ydg) this;
-            int e = ydgVar.e();
-            byte[] bArr = new byte[e];
-            y7g y7gVar = new y7g(e, bArr);
-            vmg a = dmg.c.a(ydgVar.getClass());
-            g9a g9aVar = y7gVar.a;
-            if (g9aVar == null) {
-                g9aVar = new g9a(y7gVar);
-            }
-            a.b(ydgVar, g9aVar);
-            if (e - y7gVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            zwd.h(qz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
+public final class o3g extends p9f implements fgg {
+    public final lxf Z(h68 h68Var, vwg vwgVar) {
+        lxf lxfVar;
+        Parcel R = R();
+        int i = erf.a;
+        R.writeStrongBinder(h68Var);
+        R.writeInt(1);
+        vwgVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            lxfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            lxfVar = queryLocalInterface instanceof lxf ? (lxf) queryLocalInterface : new lxf(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
         }
+        T.recycle();
+        return lxfVar;
     }
-
-    public abstract int b(vmg vmgVar);
 }

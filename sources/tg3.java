@@ -1,71 +1,55 @@
 // default package
 
-import android.util.Base64OutputStream;
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.Callable;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.content.Context;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tg3 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ug3 b;
+public final class tg3 implements rr5, sr5 {
+    public final df6 a;
+    public final Context b;
+    public final kd9 c;
+    public final Set d;
+    public final Executor e;
 
-    public /* synthetic */ tg3(ug3 ug3Var, byte b) {
-        this.a = b;
-        this.b = ug3Var;
+    public tg3(Context context, String str, Set set, kd9 kd9Var, Executor executor) {
+        this.a = new df6(new gv2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = kd9Var;
+        this.b = context;
     }
 
-    private final Object a() {
-        String byteArrayOutputStream;
-        ug3 ug3Var = this.b;
-        synchronized (ug3Var) {
-            wr5 wr5Var = (wr5) ug3Var.a.get();
-            ArrayList b = wr5Var.b();
-            wr5Var.a();
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < b.size(); i++) {
-                oc0 oc0Var = (oc0) b.get(i);
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("agent", oc0Var.a);
-                jSONObject.put("dates", new JSONArray((Collection) oc0Var.b));
-                jSONArray.put(jSONObject);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("heartbeats", jSONArray);
-            jSONObject2.put("version", "2");
-            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
-            try {
-                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
-                try {
-                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
-                    gZIPOutputStream.close();
-                    base64OutputStream.close();
-                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
-                } finally {
-                }
-            } finally {
-            }
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        ur5 ur5Var = (ur5) this.a.get();
+        if (!ur5Var.g(currentTimeMillis)) {
+            return 1;
         }
-        return byteArrayOutputStream;
+        ur5Var.e();
+        return 3;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return a();
-            default:
-                ug3 ug3Var = this.b;
-                synchronized (ug3Var) {
-                    ((wr5) ug3Var.a.get()).i(System.currentTimeMillis(), ((cj3) ug3Var.c.get()).a());
-                }
-                return null;
+    public final Task b() {
+        if (Build.VERSION.SDK_INT >= 24 ? dk0.k(this.b) : true) {
+            return Tasks.call(this.e, new sg3(this, (byte) 0));
+        }
+        return Tasks.forResult("");
+    }
+
+    public final void c() {
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 24 ? dk0.k(this.b) : true) {
+            Tasks.call(this.e, new sg3(this, (byte) 1));
+        } else {
+            Tasks.forResult(null);
         }
     }
 }

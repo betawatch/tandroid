@@ -9,7 +9,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ta extends ReplacementSpan {
     public final TextPaint a;
@@ -18,20 +18,20 @@ public final class ta extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final krd h;
+    public final bqd h;
 
-    public ta(krd krdVar) {
+    public ta(bqd bqdVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = krdVar;
+        this.h = bqdVar;
         textPaint.setTextSize(an.M(15.0f));
-        textPaint.setColor(ord.u0(ord.w6, krdVar));
+        textPaint.setColor(fqd.u0(fqd.w6, bqdVar));
     }
 
     public final void a() {
         if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(qo6.M0(2131745972, null), this.a, an.q.x, qo6.a0 ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout = new StaticLayout(oo6.M0(2131745972, null), this.a, an.q.x, oo6.a0 ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.c = staticLayout;
             this.d = staticLayout.getLineWidth(0);
             this.e = this.c.getHeight();
@@ -41,7 +41,7 @@ public final class ta extends ReplacementSpan {
     @Override // android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
-        this.a.setColor(ord.u0(ord.w6, this.h));
+        this.a.setColor(fqd.u0(fqd.w6, this.h));
         Rect clipBounds = canvas.getClipBounds();
         RectF rectF = this.b;
         rectF.set(clipBounds);

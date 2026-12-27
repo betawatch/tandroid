@@ -25,16 +25,16 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bw extends FrameLayout implements ppd, hrd {
+public final class bw extends FrameLayout implements god, ypd {
     public AnimatorSet H;
     public final boolean I;
     public TL_iv.pageBlockChannel J;
     public int a;
-    public final zu5 b;
+    public final xu5 b;
     public final bz c;
-    public final m13 d;
+    public final l13 d;
     public final TextView e;
     public final ImageView f;
     public byte h;
@@ -46,11 +46,11 @@ public final class bw extends FrameLayout implements ppd, hrd {
     public final Paint y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public bw(Context context, zu5 zu5Var, bz bzVar, int i) {
+    public bw(Context context, xu5 xu5Var, bz bzVar, int i) {
         super(context);
         this.s = an.M(18.0f);
         this.w = an.M(11.0f);
-        this.b = zu5Var;
+        this.b = xu5Var;
         this.c = bzVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -59,18 +59,18 @@ public final class bw extends FrameLayout implements ppd, hrd {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(an.o());
-        textView.setText(qo6.M0(2131752328, null));
+        textView.setText(oo6.M0(2131752328, null));
         textView.setGravity(19);
-        addView(textView, tzg.e(-2, 39, 53));
-        textView.setOnClickListener(new s(this, zu5Var, (byte) 18));
+        addView(textView, hyg.e(-2, 39, 53));
+        textView.setOnClickListener(new s(this, xu5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(R.drawable.list_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tzg.e(39, 39, 53));
-        m13 m13Var = new m13(context, 0);
-        this.d = m13Var;
-        addView(m13Var, tzg.e(39, 39, 53));
+        addView(imageView, hyg.e(39, 39, 53));
+        l13 l13Var = new l13(context, 0);
+        this.d = l13Var;
+        addView(l13Var, hyg.e(39, 39, 53));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -81,15 +81,15 @@ public final class bw extends FrameLayout implements ppd, hrd {
         }
         this.h = i;
         ImageView imageView = this.f;
-        m13 m13Var = this.d;
+        l13 l13Var = this.d;
         TextView textView = this.e;
         if (!z) {
             textView.setAlpha(i == 0 ? 1.0f : 0.0f);
             textView.setScaleX(i == 0 ? 1.0f : 0.1f);
             textView.setScaleY(i == 0 ? 1.0f : 0.1f);
-            m13Var.setAlpha(i == 1 ? 1.0f : 0.0f);
-            m13Var.setScaleX(i == 1 ? 1.0f : 0.1f);
-            m13Var.setScaleY(i == 1 ? 1.0f : 0.1f);
+            l13Var.setAlpha(i == 1 ? 1.0f : 0.0f);
+            l13Var.setScaleX(i == 1 ? 1.0f : 0.1f);
+            l13Var.setScaleY(i == 1 ? 1.0f : 0.1f);
             imageView.setAlpha(i == 2 ? 1.0f : 0.0f);
             imageView.setScaleX(i == 2 ? 1.0f : 0.1f);
             imageView.setScaleY(i == 2 ? 1.0f : 0.1f);
@@ -105,19 +105,19 @@ public final class bw extends FrameLayout implements ppd, hrd {
         ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr2);
         float f = i == 0 ? 1.0f : 0.1f;
         Property property3 = View.SCALE_Y;
-        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(m13Var, (Property<m13, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(m13Var, (Property<m13, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(m13Var, (Property<m13, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
+        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(l13Var, (Property<l13, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(l13Var, (Property<l13, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(l13Var, (Property<l13, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
         this.H.setDuration(150L);
         this.H.start();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.G6));
-        hashSet.add(Integer.valueOf(ord.D6));
-        hashSet.add(Integer.valueOf(ord.s6));
+        hashSet.add(Integer.valueOf(fqd.G6));
+        hashSet.add(Integer.valueOf(fqd.D6));
+        hashSet.add(Integer.valueOf(fqd.s6));
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.n;
         if (yxVar != null) {
@@ -204,7 +204,7 @@ public final class bw extends FrameLayout implements ppd, hrd {
             String str = pageblockchannel.channel.title;
             int M = (size - an.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.J;
-            Layout.Alignment[] alignmentArr = xjb.a;
+            Layout.Alignment[] alignmentArr = yib.a;
             this.n = o.n(this.b, this, str, null, M, this.w, pageblockchannel2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
             int i3 = this.s;
             bz bzVar = this.c;
@@ -236,42 +236,42 @@ public final class bw extends FrameLayout implements ppd, hrd {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        zu5 zu5Var = this.b;
+        xu5 xu5Var = this.b;
         if (z) {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         } else {
-            int i = ord.G6;
-            o oVar = (o) zu5Var;
+            int i = fqd.G6;
+            o oVar = (o) xu5Var;
             oVar.getClass();
-            int v0 = ord.v0(null, i, false);
+            int v0 = fqd.v0(null, i, false);
             int red = Color.red(v0);
             int green = Color.green(v0);
             int blue = Color.blue(v0);
             oVar.getClass();
-            textView.setTextColor(ord.v0(null, ord.D6, false));
+            textView.setTextColor(fqd.v0(null, fqd.D6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             oVar.getClass();
-            this.a = ord.v0(null, ord.s6, false);
+            this.a = fqd.v0(null, fqd.s6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         }
-        TLRPC.Chat O0 = kq7.w1(((o) zu5Var).b0).O0(Long.valueOf(pageblockchannel.channel.id));
+        TLRPC.Chat O0 = wp7.w1(((o) xu5Var).b0).O0(Long.valueOf(pageblockchannel.channel.id));
         if (O0 == null || O0.min) {
             TLRPC.Chat chat = pageblockchannel.channel;
-            if (zu5Var.r || !yg2.t0(chat)) {
+            if (xu5Var.r || !xg2.t0(chat)) {
                 bwVar = this;
             } else {
-                zu5Var.r = true;
-                int i2 = ((o) zu5Var).b0;
-                n1d n1dVar = new n1d();
-                n1dVar.username = chat.username;
+                xu5Var.r = true;
+                int i2 = ((o) xu5Var).b0;
+                f0d f0dVar = new f0d();
+                f0dVar.username = chat.username;
                 bwVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(n1dVar, new fj((Object) zu5Var, (Object) this.c, i2, (Object) bwVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(f0dVar, new fj((Object) xu5Var, (Object) this.c, i2, (Object) bwVar, (byte) 1));
             }
             bwVar.a(1, false);
         } else {
-            zu5Var.n = O0;
+            xu5Var.n = O0;
             if (!O0.left || O0.kicked) {
                 a(4, false);
             } else {
@@ -282,7 +282,7 @@ public final class bw extends FrameLayout implements ppd, hrd {
         bwVar.requestLayout();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         TextView textView;
         ImageView imageView;
@@ -291,17 +291,17 @@ public final class bw extends FrameLayout implements ppd, hrd {
             if (this.I || this.J == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
                 return;
             }
-            int v0 = ord.v0(null, ord.G6, false);
-            textView.setTextColor(ord.v0(null, ord.D6, false));
+            int v0 = fqd.v0(null, fqd.G6, false);
+            textView.setTextColor(fqd.v0(null, fqd.D6, false));
             paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-            int v02 = ord.v0(null, ord.s6, false);
+            int v02 = fqd.v0(null, fqd.s6, false);
             if (v02 != this.a) {
                 this.a = v02;
                 imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
             }
             invalidate();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 }

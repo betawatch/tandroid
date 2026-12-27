@@ -1,60 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xmb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ zmb c;
+public final class xmb extends glb {
+    public final /* synthetic */ ymb S;
 
-    public /* synthetic */ xmb(zmb zmbVar, boolean z, byte b) {
-        this.a = b;
-        this.c = zmbVar;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xmb(ymb ymbVar, Context context, bqd bqdVar) {
+        super(bqdVar, context, false);
+        this.S = ymbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zmb zmbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    zmbVar.h.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    zmbVar.y.setVisibility(4);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        zmb zmbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    zmbVar.h.setVisibility(0);
-                    break;
-                }
-                break;
-            default:
-                if (z) {
-                    zmbVar.y.setVisibility(0);
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        cnb cnbVar = this.S.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cnbVar.H1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cnbVar.H1, TLObject.FLAG_30));
     }
 }

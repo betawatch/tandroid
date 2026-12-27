@@ -3,42 +3,25 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class e8c extends d8c {
-    private int flags;
-    public boolean native_names;
-    public boolean selfie_required;
-    public boolean translation_required;
-    public TLRPC.SecureValueType type;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class e8c extends TLObject {
+    public String url;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "secureRequiredType";
+        return "statsURL";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.native_names = TLObject.hasFlag(readInt32, 1);
-        this.selfie_required = TLObject.hasFlag(this.flags, 2);
-        this.translation_required = TLObject.hasFlag(this.flags, 4);
-        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2103600678);
-        int flag = TLObject.setFlag(this.flags, 1, this.native_names);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.selfie_required);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.translation_required);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1202287072);
+        outputSerializedData.writeString(this.url);
     }
 }

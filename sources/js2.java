@@ -1,64 +1,110 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class js2 extends e11 {
-    public final zk2 R1;
-    public wde S1;
+public final class js2 extends FrameLayout implements ypd {
+    public final bqd a;
+    public final vg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public js2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super(2, 0, (krd) null, context, false);
-        this.D1 = an.M(30.0f);
-        oo9 oo9Var = this.m1;
-        int i = this.v0;
-        oo9Var.setPadding(i, 0, i, an.M(130.0f) + an.n);
-        this.m1.setClipToPadding(false);
-        z71 z71Var = new z71(this.K0, context, true);
-        z71Var.setText(qo6.M0(2131752532, null));
-        z71Var.e();
-        z71Var.f();
-        z71Var.setOnClickListener(new t91(this, (byte) 20));
-        boolean V = yg2.V(chat);
-        z71 z71Var2 = new z71(this.K0, context, true);
-        z71Var2.setText(qo6.M0(V ? 2131751847 : 2131751845, null));
-        z71Var2.f();
-        z71Var2.setOnClickListener(new pe1((Object) this, (Object) runnable, (byte) 23));
-        zk2 zk2Var = new zk2(context, (byte) 3);
-        TextView textView = (TextView) zk2Var.d;
-        TextView textView2 = (TextView) zk2Var.c;
-        this.R1 = zk2Var;
-        zk2Var.setPadding(an.M(20.0f), 0, an.M(20.0f), an.M(17.0f));
-        ((vg0) zk2Var.b).g(chat, new je0(chat));
-        textView2.setText(dm3.l(chat));
-        int i2 = ord.A6;
-        qsd.X(textView2, i2, this.K0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new hr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) qo6.M0(V ? 2131751848 : 2131751846, null));
-        qsd.X(textView, i2, this.K0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(z71Var2, tzg.f(48.0f, -1, 80, an.M(12.0f) + this.v0, 0, an.M(12.0f) + this.v0, an.M(70.0f) + an.n));
-        this.b.addView(z71Var, tzg.f(48.0f, -1, 80, an.M(12.0f) + this.v0, 0, an.M(12.0f) + this.v0, an.M(12.0f) + an.n));
-        this.S1.O(false);
+    public js2(Context context, bqd bqdVar) {
+        super(context);
+        this.a = bqdVar;
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(7.3125f));
+        addView(vg0Var, hyg.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, hyg.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, hyg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, hyg.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, hyg.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // e11
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(this.m1, getContext(), this.a, 0, true, new hc2(this, (byte) 8), this.K0);
-        this.S1 = wdeVar;
-        wdeVar.r = false;
-        return wdeVar;
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
+        }
+        TLRPC.ChatFull P0 = wp7.w1(i).P0(chat.id);
+        setTitle(cm3.t(chat));
+        setSubtitle(oo6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new je0(chat));
     }
 
-    @Override // e11
-    public final CharSequence F0() {
-        return null;
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(fqd.t6));
+        hashSet.add(Integer.valueOf(fqd.A6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = fqd.P0;
+        vg0 vg0Var = this.b;
+        rx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
+        super.dispatchDraw(canvas);
+        bqd bqdVar = this.a;
+        Paint c = bqdVar != null ? bqdVar.c("paintDivider") : null;
+        if (c == null) {
+            c = fqd.h0;
+        }
+        canvas.drawLine(an.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        int i = fqd.t6;
+        bqd bqdVar = this.a;
+        this.e.setColorFilter(fqd.u0(i, bqdVar));
+        this.c.setTextColor(fqd.u0(fqd.A6, bqdVar));
+        this.d.setTextColor(fqd.u0(i, bqdVar));
     }
 }

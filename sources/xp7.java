@@ -1,42 +1,42 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xp7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+public final class xp7 implements ql3 {
+    public final /* synthetic */ aq7 a;
 
-    public xp7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    public xp7(aq7 aq7Var) {
+        this.a = aq7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xp7) {
-            return this.a.equals(((xp7) obj).a);
+    @Override // ql3
+    public final void k(ul3 ul3Var) {
+        aq7 aq7Var = this.a;
+        qx1 qx1Var = aq7Var.f;
+        if (wp7.w1(aq7Var.r).S1().J(ul3Var.getDialogId())) {
+            qx1Var.getOrCreateStoryViewer().getClass();
+            qx1Var.getOrCreateStoryViewer().H(aq7Var.c, ul3Var.getDialogId(), vob.a((pn9) ul3Var.getParent()));
         }
+    }
+
+    @Override // ql3
+    public final boolean l() {
         return false;
     }
 
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
+    @Override // ql3
+    public final void r() {
+    }
+
+    @Override // ql3
+    public final void o(ul3 ul3Var) {
+    }
+
+    @Override // ql3
+    public final void u(ul3 ul3Var) {
+    }
+
+    @Override // ql3
+    public final void v(ul3 ul3Var) {
     }
 }

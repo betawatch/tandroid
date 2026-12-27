@@ -1,86 +1,67 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cm4 extends xk4 {
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(Object obj, q13 q13Var) {
-        bm4 bm4Var;
-        int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
-        if (q13Var instanceof bm4) {
-            bm4Var = (bm4) q13Var;
-            int i2 = bm4Var.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                bm4Var.e = i2 - TLObject.FLAG_31;
-                Object obj2 = bm4Var.c;
-                i = bm4Var.e;
-                rde rdeVar = rde.a;
-                if (i != 0) {
-                    q5h.b(obj2);
-                    if (this.c.get()) {
-                        dld.b("This scope has already been closed.");
-                        return null;
-                    }
-                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
-                    try {
-                        bra braVar = this.b;
-                        yce yceVar = new yce(fileOutputStream3);
-                        bm4Var.a = fileOutputStream3;
-                        bm4Var.b = fileOutputStream3;
-                        bm4Var.e = 1;
-                        braVar.f(obj, yceVar);
-                        l23 l23Var = l23.a;
-                        if (rdeVar == l23Var) {
-                            return l23Var;
-                        }
-                        fileOutputStream2 = fileOutputStream3;
-                        fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream3;
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        dld.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    fileOutputStream2 = bm4Var.b;
-                    fileOutputStream = bm4Var.a;
-                    try {
-                        q5h.b(obj2);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            throw th;
-                        } catch (Throwable th3) {
-                            w4g.a(fileOutputStream, th);
-                            throw th3;
+public final class cm4 extends Thread {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cm4(d4b d4bVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = d4bVar;
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(pwa.c0)) {
+                    ArrayList g1 = an.g1();
+                    int size = g1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) g1.get(i);
+                            if (file.getAbsolutePath().startsWith(pwa.c0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
                         }
                     }
                 }
-                fileOutputStream2.getFD().sync();
-                w4g.a(fileOutputStream, null);
-                return rdeVar;
-            }
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                lk4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                an.h3(new f24((Object) this, (byte) 25));
+                break;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        pfa.r(e);
+                    }
+                } while (((d4b) this.b).j());
         }
-        bm4Var = new bm4(this, q13Var);
-        Object obj22 = bm4Var.c;
-        i = bm4Var.e;
-        rde rdeVar2 = rde.a;
-        if (i != 0) {
-        }
-        fileOutputStream2.getFD().sync();
-        w4g.a(fileOutputStream, null);
-        return rdeVar2;
+    }
+
+    public cm4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

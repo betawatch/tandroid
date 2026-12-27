@@ -1,22 +1,38 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dka extends fp9 {
-    public final /* synthetic */ gka a;
+public final class dka implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ gka d;
 
-    public dka(gka gkaVar) {
-        this.a = gkaVar;
+    public dka(gka gkaVar, HashSet hashSet, Runnable runnable) {
+        this.d = gkaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        gka gkaVar = this.a;
-        if (gkaVar.m1.M1) {
-            an.x1(gkaVar.W1);
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        gka gkaVar = this.d;
+        ArrayList arrayList = gkaVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = gkaVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                gkaVar.a((ap5) w50.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
-        gkaVar.W0();
+        return false;
     }
 }

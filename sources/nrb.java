@@ -1,61 +1,44 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class nrb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+public final class nrb extends FrameLayout {
+    public final TL_stories.MediaArea a;
+    public final mq6 b;
 
-    public nrb(TL_stories.StoryItem storyItem) {
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
-        this.b = i;
-        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
-        this.b = i2;
-        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
+    public nrb(Context context, mq6 mq6Var, TL_stories.MediaArea mediaArea) {
+        super(context);
+        this.a = mediaArea;
+        this.b = mq6Var;
+        addView(mq6Var);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        boolean z2 = (readInt32 & 1) != 0;
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        mq6 mq6Var = this.b;
+        mq6Var.measure(i, i2);
+        int measuredWidth = (mq6Var.getMeasuredWidth() - mq6Var.getPaddingLeft()) - mq6Var.getPaddingRight();
+        int measuredHeight = (mq6Var.getMeasuredHeight() - mq6Var.getPaddingTop()) - mq6Var.getPaddingBottom();
+        float f = measuredWidth;
+        float f2 = f / 2.0f;
+        mq6Var.setPivotX(mq6Var.getPaddingLeft() + f2);
+        float f3 = measuredHeight;
+        float f4 = f3 / 2.0f;
+        mq6Var.setPivotY(mq6Var.getPaddingTop() + f4);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f5 = size;
+        float f6 = size2;
+        float min = Math.min(f5 / f, f6 / f3);
+        mq6Var.setTranslationX((f5 / 2.0f) - (f2 + mq6Var.getPaddingLeft()));
+        mq6Var.setTranslationY((f6 / 2.0f) - (f4 + mq6Var.getPaddingTop()));
+        mq6Var.setScaleX(min);
+        mq6Var.setScaleY(min);
     }
 }

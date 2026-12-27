@@ -1,74 +1,23 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class js1 implements noe {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ HorizontalScrollView d;
-    public final /* synthetic */ SparseIntArray e;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final /* synthetic */ int[] g;
+public final class js1 extends h54 {
+    public final /* synthetic */ qx1 P1;
 
-    public js1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public js1(qx1 qx1Var, e eVar, Activity activity, bqd bqdVar, ArrayList arrayList) {
+        super(eVar, activity, bqdVar, arrayList);
+        this.P1 = qx1Var;
     }
 
-    @Override // noe
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
-    }
-
-    @Override // noe
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        if (this.a.get()) {
-            return;
-        }
-        float f2 = -1.0f;
-        float f3 = -1.0f;
-        int i3 = 0;
-        while (true) {
-            LinearLayout linearLayout = this.b;
-            int childCount = linearLayout.getChildCount();
-            horizontalScrollView = this.d;
-            if (i3 >= childCount) {
-                break;
-            }
-            fl9 fl9Var = (fl9) linearLayout.getChildAt(i3);
-            fl9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
-            if (i3 == i) {
-                f2 = fl9Var.getX() - ((horizontalScrollView.getWidth() - fl9Var.getWidth()) / 2.0f);
-            }
-            if (i3 == i + 1) {
-                f3 = fl9Var.getX() - ((horizontalScrollView.getWidth() - fl9Var.getWidth()) / 2.0f);
-            }
-            i3++;
-        }
-        if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) kl4.z(f3, f2, f, f2));
-        }
-        SparseIntArray sparseIntArray = this.e;
-        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
-    }
-
-    @Override // noe
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
-        }
+    @Override // h54, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.F6(false, true, 0.0f);
     }
 }

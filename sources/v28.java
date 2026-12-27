@@ -1,32 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v28 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e38 b;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
 
-    public /* synthetic */ v28(e38 e38Var, byte b) {
-        this.a = b;
-        this.b = e38Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e38 e38Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                e38Var.c();
-                break;
-            case 1:
-                e38Var.getClass();
-                e38Var.i = new v28(e38Var, (byte) 2);
-                break;
-            default:
-                e38Var.o();
-                break;
-        }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class v28 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
     }
 }

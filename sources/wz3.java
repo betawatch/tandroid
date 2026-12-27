@@ -1,51 +1,95 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class wz3 extends EdgeEffect {
+    public final byte a;
+    public final vz3 b;
+    public final RecyclerView c;
+    public final ag3 d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ wz3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wz3(RecyclerView recyclerView, int i, vz3 vz3Var) {
+        super(recyclerView.getContext());
+        this.d = new ag3((Object) this, (byte) 21);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = vz3Var;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((yz3) obj).b;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ((wz3) obj2).a(i, z);
-                }
-                break;
-            case 1:
-                ea5 ea5Var = (ea5) obj;
-                ea5Var.h++;
-                ea5Var.j += z ? 1 : -1;
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            default:
-                pxe pxeVar = (pxe) obj;
-                d3b d3bVar = pxeVar.w;
-                if ((i == 1 || i == 3) && (zaVar = pxeVar.a) != null) {
-                    pxeVar.s = z;
-                    zaVar.removeCallbacks(d3bVar);
-                    d3bVar.run();
-                    break;
-                }
-                break;
+    public final void a() {
+        boolean b;
+        if (this.f || this.e == (b = b())) {
+            return;
         }
+        this.e = b;
+        vz3 vz3Var = this.b;
+        if (vz3Var != null) {
+            vz3Var.a(this.a, b);
+        }
+    }
+
+    public final boolean b() {
+        if (isFinished()) {
+            return false;
+        }
+        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

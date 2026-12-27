@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class xc extends ViewGroup {
     public final TextView a;
@@ -41,7 +41,7 @@ public final class xc extends ViewGroup {
         int M2 = an.M(6.83f);
         int i5 = i4 - i2;
         int i6 = i3 - i;
-        boolean z2 = qo6.a0;
+        boolean z2 = oo6.a0;
         TextView textView = this.a;
         int measuredWidth = textView.getMeasuredWidth();
         int i7 = z2 ? (i6 - M) - measuredWidth : M;

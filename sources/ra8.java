@@ -1,42 +1,36 @@
 // default package
 
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ra8 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = TLObject.FLAG_31;
+public final class ra8 extends un9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ ta8 d;
 
-    public ra8(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public ra8(ta8 ta8Var, Context context) {
+        this.d = ta8Var;
+        this.c = context;
     }
 
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
-        try {
-            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
-                int i = this.c;
-                if (i != Integer.MIN_VALUE) {
-                    launchActivity.setRequestedOrientation(i);
-                    this.c = TLObject.FLAG_31;
-                    return;
-                }
-                return;
-            }
-            if (this.c == Integer.MIN_VALUE) {
-                this.c = launchActivity.getRequestedOrientation();
-            }
-            if (launchActivity.getRequestedOrientation() != 1) {
-                launchActivity.setRequestedOrientation(1);
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        sa8 sa8Var = (sa8) qo9Var.a;
+        ViewGroup.LayoutParams layoutParams = sa8Var.getLayoutParams();
+        ta8 ta8Var = this.d;
+        layoutParams.height = ((ta8Var.getHeight() - ta8Var.getPaddingTop()) - ta8Var.getPaddingBottom()) / 2;
+        rm8 rm8Var = ta8Var.l3;
+        if (rm8Var != null) {
+            sa8Var.a = rm8Var.b(i);
+            sa8Var.invalidate();
+            sa8Var.b = ta8Var.k3 == i ? 1.0f : 0.0f;
+            sa8Var.invalidate();
         }
+    }
+
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        return new zm9(new sa8(this.d, this.c));
     }
 }

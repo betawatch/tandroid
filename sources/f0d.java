@@ -1,35 +1,36 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class f0d extends TLMethod {
-    public a4c chatlist;
-    public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-    public String title;
+    private int flags;
+    public String referer;
+    public String username;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (wic) TLObject.TLdeserialize("chatlists.exportedChatlistInvite", 283567014 != i ? null : new wic(), inputSerializedData, i, z);
+        return (aic) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new aic(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatlists.exportChatlistInvite";
+        return "contacts.resolveUsername";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2072885362);
-        this.chatlist.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(1918565308);
+        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.username);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.referer);
+        }
     }
 }

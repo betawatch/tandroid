@@ -1,47 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pc8 implements fz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sd8 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ pc8(sd8 sd8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = sd8Var;
-        this.c = z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class pc8 extends FrameLayout {
+    Path a;
+    public final /* synthetic */ qc8 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pc8(qc8 qc8Var, Context context) {
+        super(context);
+        this.b = qc8Var;
+        this.a = new Path();
     }
 
-    @Override // fz3
-    public final void a(z8b z8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        boolean z2 = this.c;
-        sd8 sd8Var = this.b;
-        switch (b) {
-            case 0:
-                dd8 dd8Var = sd8Var.c1;
-                if (z8bVar == sd8Var.i1) {
-                    sd8Var.i1 = null;
-                    if (!z2) {
-                        dd8Var.setVisibility(8);
-                        rn8.e(sd8Var.l1).g();
-                        dd8Var.getAdapter().f();
-                        break;
-                    }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        qc8 qc8Var = this.b;
+        if (qc8Var.h != null) {
+            if (qc8Var.f) {
+                if (view == qc8Var.d) {
+                    f = qc8Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
                 }
-                break;
-            default:
-                lc8 lc8Var = sd8Var.Q0;
-                if (z8bVar == sd8Var.b1) {
-                    sd8Var.b1 = null;
-                    if (!z2) {
-                        lc8Var.setVisibility(8);
-                    }
-                    lc8Var.setMaskProvider(null);
-                    break;
-                }
-                break;
+            } else if (view == qc8Var.c) {
+                f = 1.0f - qc8Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
+        return super.drawChild(canvas, view, j);
     }
 }

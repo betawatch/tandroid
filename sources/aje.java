@@ -1,19 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class aje {
-    public final byte a;
-    public final byte b;
+    public final Context a;
+    public boolean b;
+    public xie c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public aje(int i) {
-        this.a = (byte) (i & e38.A3);
-        this.b = (byte) (i & 31);
+    public aje(Context context) {
+        this.a = context;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aje(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
+            return;
+        }
+        this.g = 0.0f;
+        z1b.x(this.e, 0.0f);
+    }
+
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
+    }
+
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
+            return;
+        }
+        if (this.d) {
+            float f2 = this.f;
+            if (f2 != -1.0f) {
+                f = f2 * this.h;
+                if (z && this.g == f) {
+                    return;
+                }
+                this.g = f;
+                z1b.x(this.e, f);
+            }
+        }
+        f = 0.0f;
+        if (z) {
+        }
+        this.g = f;
+        z1b.x(this.e, f);
     }
 }

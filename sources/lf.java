@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lf implements ve, tf8 {
+public final /* synthetic */ class lf implements ve, te8 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class lf implements ve, tf8 {
         this.b = launchActivity;
     }
 
-    @Override // tf8
-    public final void b(vf8 vf8Var) {
+    @Override // te8
+    public final void b(ve8 ve8Var) {
         String str = LaunchActivity.I1;
-        pxa.A = false;
+        pwa.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.N0;
         if (intent != null) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class lf implements ve, tf8 {
                 launchActivity.u0.getView().setVisibility(0);
             }
         }
-        e38.e().k(e38.q0, vf8Var);
+        q28.e().k(q28.q0, ve8Var);
         try {
-            c58.n(mfe.w0).Y();
+            o48.n(aee.w0).Y();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
@@ -70,18 +70,18 @@ public final /* synthetic */ class lf implements ve, tf8 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    lk4.g(e, true);
                     return;
                 }
             case 1:
                 launchActivity.u0(new LanguageSelectActivity());
                 break;
             case 2:
-                launchActivity.u0(new x91());
+                launchActivity.u0(new w91());
                 break;
             default:
                 String str = LaunchActivity.I1;
-                kq7.w1(launchActivity.S).Q3(2);
+                wp7.w1(launchActivity.S).Q3(2);
                 break;
         }
     }

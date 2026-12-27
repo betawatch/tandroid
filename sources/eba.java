@@ -1,59 +1,118 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class eba extends dba {
-    public byte d;
+public final class eba extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new dba((byte) 0), new dba((byte) 1), new dba((byte) 2), new dba((byte) 3), new dba((byte) 4), new dba((byte) 5), new dba((byte) 6));
+    public final int a;
+    public boolean b;
 
-    public static eba d(String str, SharedPreferences sharedPreferences) {
-        eba ebaVar = new eba();
-        ebaVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        ebaVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        ebaVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return ebaVar;
+    public eba(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
     }
 
-    @Override // dba
-    public final void b() {
-        super.b();
-        i6h.f(this.d);
-    }
-
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(qo6.M0(2131745482, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(qo6.M0(2131745475, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(an.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
-        } else {
-            sb.append(qo6.M0(2131745483, null));
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 > list.size()) {
+            StringBuilder p = rw2.p("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+            p.append(list.size());
+            p.append(" migrations are provided");
+            throw new IllegalArgumentException(p.toString());
         }
-        LongSparseArray l = mfe.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
+        while (i < i2) {
+            switch (((dba) list.get(i)).a) {
+                case 0:
+                    sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                    sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                    sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                    sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                    break;
+                case 1:
+                    sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                    sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                    break;
+                case 2:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                    break;
+                case 3:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                    sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                    break;
+                case 4:
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                    sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                    sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                    sQLiteDatabase.execSQL(c);
+                    break;
+                case 5:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                    break;
+                default:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                    break;
             }
-            sb.append(qo6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+            i++;
         }
-        return sb;
     }
 
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, this.a);
+    }
+
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, i2);
+    }
+
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (this.b) {
+            return;
+        }
+        onConfigure(sQLiteDatabase);
+    }
+
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, i, i2);
     }
 }

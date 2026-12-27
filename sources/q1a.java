@@ -1,47 +1,120 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class q1a extends i1a {
-    public final Paint c0;
+public final class q1a {
+    public final TL_iv.RichText a;
+    public final IdentityHashMap b;
+    public final int c;
+    public final int d;
 
-    public q1a(m2a m2aVar, Rect rect, int i) {
-        super(m2aVar, rect, i);
-        this.c0 = new Paint(1);
+    public q1a(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
+        this.a = richText;
+        this.b = identityHashMap;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // i1a
-    public final int J() {
-        Rect rect = this.b;
-        return an.M(12.0f) + rect.top + rect.bottom;
+    public static q1a a(n1a n1aVar, hs hsVar) {
+        IdentityHashMap identityHashMap = new IdentityHashMap();
+        h0a h0aVar = (h0a) hsVar.c;
+        SpannableStringBuilder o = n1aVar.o(h0aVar.a, h0aVar.b, identityHashMap);
+        Spanned spanned = (Spanned) hsVar.d;
+        int spanEnd = spanned.getSpanEnd(h0aVar);
+        int i = hsVar.b;
+        int i2 = spanEnd - i;
+        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
+            return new q1a(h0aVar.a, identityHashMap, o.length(), h0aVar.b);
+        }
+        lk4.d("RichQuote: laid out text doesn't match the formatted one");
+        return null;
     }
 
-    @Override // i1a
-    public final int L() {
-        return an.M(32.0f);
+    public final TL_iv.RichText b(int i, int i2) {
+        int max = Math.max(0, i);
+        int i3 = this.c;
+        int min = Math.min(i3, i2);
+        if (max >= min) {
+            return null;
+        }
+        TL_iv.RichText richText = this.a;
+        return (max == 0 && min == i3) ? richText : c(richText, max, min);
     }
 
-    @Override // i1a
-    public final void X(Canvas canvas) {
-        m2a m2aVar = this.a;
-        int i = m2aVar.C;
-        int i2 = m2aVar.S;
-        int i3 = i + i2 + m2aVar.T;
-        Rect rect = this.b;
-        int i4 = rect.left;
-        int i5 = ((i3 - i4) - rect.right) / 2;
-        float f = (((r1 - i5) / 2.0f) - i2) + i4;
-        float M = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
-        int u0 = ord.u0(m2aVar.D() ? ord.fl : ord.el, m2aVar.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        RectF rectF = an.P;
-        rectF.set(f, M, i5 + f, an.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, an.M(0.5f), an.M(0.5f), paint);
+    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
+        int[] iArr;
+        int i3;
+        int i4;
+        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
+            if (i > i3 || i4 > i2) {
+                if (richText instanceof TL_iv.textPlain) {
+                    String str = ((TL_iv.textPlain) richText).text;
+                    if (str != null && str.length() == i4 - i3) {
+                        int max = Math.max(i, i3) - i3;
+                        int min = Math.min(i2, i4) - i3;
+                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
+                            max--;
+                        }
+                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
+                            min++;
+                        }
+                        TL_iv.textPlain textplain = new TL_iv.textPlain();
+                        textplain.text = str.substring(max, min);
+                        return textplain;
+                    }
+                } else {
+                    if (!(richText instanceof TL_iv.textConcat)) {
+                        if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
+                            TL_iv.RichText richText2 = richText.text;
+                            if (richText2 != null) {
+                                TL_iv.RichText c = c(richText2, i, i2);
+                                if (c != null) {
+                                    try {
+                                        richText = (TL_iv.RichText) TLObject.deepCopy(richText, new ku9((byte) 1));
+                                    } catch (Exception e) {
+                                        lk4.g(e, true);
+                                        richText = null;
+                                    }
+                                    if (richText != null) {
+                                        richText.text = c;
+                                    }
+                                }
+                            }
+                        }
+                        return richText;
+                    }
+                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        TL_iv.RichText richText3 = arrayList2.get(i5);
+                        i5++;
+                        TL_iv.RichText c2 = c(richText3, i, i2);
+                        if (c2 != null) {
+                            arrayList.add(c2);
+                        }
+                    }
+                    if (!arrayList.isEmpty()) {
+                        if (arrayList.size() == 1) {
+                            return arrayList.get(0);
+                        }
+                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+                        textconcat.texts = arrayList;
+                        return textconcat;
+                    }
+                }
+            }
+            return richText;
+        }
+        return null;
     }
 }

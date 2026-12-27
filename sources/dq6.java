@@ -1,46 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dq6 implements RequestDelegate {
+public final /* synthetic */ class dq6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lq6 b;
+    public final /* synthetic */ jq6 b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ dq6(lq6 lq6Var, byte b) {
+    public /* synthetic */ dq6(jq6 jq6Var, Integer num, byte b) {
         this.a = b;
-        this.b = lq6Var;
+        this.b = jq6Var;
+        this.c = num;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lq6 lq6Var = this.b;
+        byte b2 = 1;
+        Integer num = this.c;
+        jq6 jq6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    lq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 1:
-                if (tL_error == null) {
-                    lq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                if (!jq6Var.b.isEmpty()) {
+                    an.h3(new dq6(jq6Var, num, b2));
                     break;
                 }
                 break;
             default:
-                if (!(tLObject instanceof ukc)) {
-                    lq6Var.getClass();
-                    break;
-                } else {
-                    ukc ukcVar = (ukc) tLObject;
-                    lq6Var.getMessagesController().d4(ukcVar.pts, -1, ukcVar.pts_count);
-                    break;
-                }
+                jq6Var.getNotificationCenter().k(79, num);
+                break;
         }
     }
 }

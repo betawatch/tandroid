@@ -8,7 +8,7 @@ import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tn implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -44,21 +44,21 @@ public final /* synthetic */ class tn implements ValueAnimator.AnimatorUpdateLis
                 aoVar.lastDrawnCx = an.V1(f2, f, floatValue);
                 break;
             case 1:
-                un1 un1Var = (un1) obj;
+                tn1 tn1Var = (tn1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                un1Var.k = kl4.z(f3, f4, floatValue2, f4);
-                un1Var.l = kl4.z(f, f2, floatValue2, f2);
-                un1Var.a.a(f3, f, false);
+                tn1Var.k = jl4.z(f3, f4, floatValue2, f4);
+                tn1Var.l = jl4.z(f, f2, floatValue2, f2);
+                tn1Var.a.a(f3, f, false);
                 break;
             case 2:
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a25 a25Var = ((es3) ((ds3) obj).b).a;
-                a25Var.d = kl4.z(f3, f4, floatValue3, f4);
-                a25Var.i = kl4.z(f, f2, floatValue3, f2);
+                z15 z15Var = ((ds3) ((cs3) obj).b).a;
+                z15Var.d = jl4.z(f3, f4, floatValue3, f4);
+                z15Var.i = jl4.z(f, f2, floatValue3, f2);
                 break;
             case 3:
                 s sVar = (s) obj;
-                csd csdVar = sVar.K;
+                tqd tqdVar = sVar.K;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 View view = sVar.O2;
                 view.setAlpha(((f3 - f4) * floatValue4) + f4);
@@ -69,8 +69,8 @@ public final /* synthetic */ class tn implements ValueAnimator.AnimatorUpdateLis
                 if (chatActivityEnterView != null) {
                     chatActivityEnterView.U2();
                 }
-                for (int i = 0; i < csdVar.getChildCount(); i++) {
-                    View childAt = csdVar.getChildAt(i);
+                for (int i = 0; i < tqdVar.getChildCount(); i++) {
+                    View childAt = tqdVar.getChildAt(i);
                     if (childAt.getBackground() instanceof eo0) {
                         ((eo0) childAt.getBackground()).updateColors();
                     }
@@ -98,17 +98,17 @@ public final /* synthetic */ class tn implements ValueAnimator.AnimatorUpdateLis
                 }
                 break;
             default:
-                ve1 ve1Var = (ve1) obj;
+                ue1 ue1Var = (ue1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c6a c6aVar = ve1Var.a;
-                c6aVar.setScaleX(an.V1(f4, f3, floatValue5));
-                c6aVar.setScaleY(an.V1(f4, f3, floatValue5));
-                c6aVar.setTranslationX(f2 * floatValue5);
-                c6aVar.setTranslationY(f * floatValue5);
+                d5a d5aVar = ue1Var.a;
+                d5aVar.setScaleX(an.V1(f4, f3, floatValue5));
+                d5aVar.setScaleY(an.V1(f4, f3, floatValue5));
+                d5aVar.setTranslationX(f2 * floatValue5);
+                d5aVar.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                c6aVar.setAlpha(f5);
-                ve1Var.s = f5;
-                ve1Var.invalidate();
+                d5aVar.setAlpha(f5);
+                ue1Var.s = f5;
+                ue1Var.invalidate();
                 break;
         }
     }

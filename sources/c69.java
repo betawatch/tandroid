@@ -1,84 +1,52 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
 import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c69 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.User c;
+public final class c69 implements q7, r90 {
+    public final /* synthetic */ ProfileActivity a;
 
-    public /* synthetic */ c69(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+    public /* synthetic */ c69(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.presentFragment(rx1.ra(user.id));
-                break;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.o7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.z2;
-                    lre.m(user2, false, userFull != null && userFull.video_calls_available, profileActivity2.getParentActivity(), profileActivity2.z2, profileActivity2.getAccountInstance());
-                    break;
-                }
-                break;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.o7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.z2;
-                    lre.m(user3, true, userFull2 != null && userFull2.video_calls_available, profileActivity3.getParentActivity(), profileActivity3.z2, profileActivity3.getAccountInstance());
-                    break;
-                }
-                break;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.o7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(TLObject.FLAG_28);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    break;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.o7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (an.H3()) {
-                        x51.b0(profileActivity5).i(qo6.M0(2131746860, null)).j();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                }
-                break;
+    @Override // r90
+    public final void dismiss() {
+        this.a.W0.U(null, null);
+    }
+
+    @Override // q7
+    public final void f() {
+        RectF rectF = ProfileActivity.o7;
+        jba.d(new hy8(this.a, (byte) 5));
+    }
+
+    @Override // r90
+    public final void o(int i, int i2) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().c5(i, a);
+        if (profileActivity.z2 == null && profileActivity.y2 == null) {
+            return;
         }
+        UndoView undoView = profileActivity.P;
+        TLRPC.User b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.z2;
+        undoView.k(a, i2, b2, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.y2.ttl_period), null, null);
+    }
+
+    @Override // r90
+    public final void r() {
+        this.a.presentFragment(new o90());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void d() {
     }
 }

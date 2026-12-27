@@ -1,47 +1,20 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gc6 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class gc6 extends kh3 {
+    public final /* synthetic */ LanguageSelectActivity F;
 
-    public /* synthetic */ gc6(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public gc6(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
-        }
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        languageSelectActivity.b.G1();
     }
 }

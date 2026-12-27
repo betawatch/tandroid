@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ow extends WebChromeClient {
     public final /* synthetic */ byte a;
@@ -39,17 +39,17 @@ public final class ow extends WebChromeClient {
                 break;
             default:
                 super.onHideCustomView();
-                i24 i24Var = (i24) callback;
-                FrameLayout frameLayout = i24Var.n1;
-                if (i24Var.m1 != null) {
-                    i24Var.b.setVisibility(0);
+                h24 h24Var = (h24) callback;
+                FrameLayout frameLayout = h24Var.n1;
+                if (h24Var.m1 != null) {
+                    h24Var.b.setVisibility(0);
                     frameLayout.setVisibility(4);
-                    frameLayout.removeView(i24Var.m1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = i24Var.o1;
+                    frameLayout.removeView(h24Var.m1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = h24Var.o1;
                     if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        i24Var.o1.onCustomViewHidden();
+                        h24Var.o1.onCustomViewHidden();
                     }
-                    i24Var.m1 = null;
+                    h24Var.m1 = null;
                     break;
                 }
                 break;
@@ -73,15 +73,15 @@ public final class ow extends WebChromeClient {
                     break;
                 }
             default:
-                i24 i24Var = (i24) callback;
-                FrameLayout frameLayout = i24Var.n1;
-                if (i24Var.m1 == null && !i24Var.D0()) {
-                    i24Var.B0();
-                    i24Var.m1 = view;
-                    i24Var.b.setVisibility(4);
+                h24 h24Var = (h24) callback;
+                FrameLayout frameLayout = h24Var.n1;
+                if (h24Var.m1 == null && !h24Var.D0()) {
+                    h24Var.B0();
+                    h24Var.m1 = view;
+                    h24Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, tzg.c(-1.0f, -1));
-                    i24Var.o1 = customViewCallback;
+                    frameLayout.addView(view, hyg.c(-1.0f, -1));
+                    h24Var.o1 = customViewCallback;
                     break;
                 } else {
                     customViewCallback.onCustomViewHidden();

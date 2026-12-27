@@ -1,102 +1,98 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.MotionEvent;
-import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class g2a extends i1a implements Drawable.Callback {
-    public final uee c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public wph h0;
-    public Bitmap i0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class g2a extends FrameLayout {
+    public final jw9 a;
+    public TL_iv.pageTableCell b;
 
-    public g2a(m2a m2aVar, Rect rect, int i, int i2, int i3) {
-        super(m2aVar, rect, i);
-        this.f0 = i2;
-        this.g0 = i3;
-        uee ueeVar = new uee();
-        this.c0 = ueeVar;
-        ueeVar.setCallback(this);
-        ueeVar.n = qo6.M0(2131743280, null);
-        ueeVar.o = qo6.M0(2131743281, null);
-        ueeVar.p = qo6.M0(2131743275, null);
-        ueeVar.j = new ay9(m2aVar, (byte) 5);
-        int i4 = this.c;
-        this.d0 = i4;
-        this.e0 = ueeVar.a(i4);
+    public g2a(Context context, bqd bqdVar) {
+        super(context);
+        jw9 jw9Var = new jw9(context, bqdVar);
+        this.a = jw9Var;
+        jw9Var.setTextSize(1, Math.max(8, pwa.S0 - 2));
+        jw9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(jw9Var, hyg.e(-1, -2, 51));
     }
 
-    @Override // i1a
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.e0 + rect.bottom;
+    public final void a() {
+        jw9 jw9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) jw9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        int i = pagetablecell.align_right ? 5 : pagetablecell.align_center ? 1 : 3;
+        layoutParams.gravity = pagetablecell.valign_middle ? i | 16 : pagetablecell.valign_bottom ? i | 80 : i | 48;
+        jw9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        jw9Var.setGravity(pagetablecell2.align_right ? 53 : pagetablecell2.align_center ? 49 : 51);
+        jw9Var.setTypeface(null);
     }
 
-    @Override // i1a
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.b0;
-        if (view != null) {
-            return this.c0.i.a(view, motionEvent);
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x001e, code lost:
+    
+        if ((s2a.q(0, r0.length(), r0) & 1) == 0) goto L8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(TL_iv.pageTableCell pagetablecell) {
+        boolean z;
+        this.b = pagetablecell;
+        a();
+        CharSequence h = hld.h(pagetablecell);
+        if (pagetablecell.header) {
+            z = true;
+            if (h.length() != 0) {
+            }
+            jw9 jw9Var = this.a;
+            jw9Var.setAutoBold(z);
+            jw9Var.setTextSilently(o24.m(h, jw9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            jw9Var.f();
         }
-        return false;
+        z = false;
+        jw9 jw9Var2 = this.a;
+        jw9Var2.setAutoBold(z);
+        jw9Var2.setTextSilently(o24.m(h, jw9Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        jw9Var2.f();
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(dg2 dg2Var) {
-        int i;
-        if (dg2Var != null) {
-            m2a m2aVar = this.a;
-            if (m2aVar.s || m2aVar.u) {
-                i = an.Y1(Math.max(0.0f, Math.min(1.0f, dg2Var.N1)), this.V, this.T);
-                return i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        jw9 jw9Var = this.a;
+        if (jw9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z = x >= ((float) jw9Var.getLeft()) && x < ((float) jw9Var.getRight());
+            boolean z2 = y < ((float) jw9Var.getTop()) || y >= ((float) jw9Var.getBottom());
+            if (z && z2 && jw9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - jw9Var.getTop(), jw9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - jw9Var.getLeft(), max);
+                boolean onTouchEvent = jw9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
             }
         }
-        i = this.T;
-        return i;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final float k0(dg2 dg2Var) {
-        if (dg2Var != null) {
-            m2a m2aVar = this.a;
-            if (m2aVar.s || m2aVar.u) {
-                return an.V1(this.U, this.S, Math.max(0.0f, Math.min(1.0f, dg2Var.N1)));
-            }
+    public void setCompact(boolean z) {
+        jw9 jw9Var = this.a;
+        if (z) {
+            jw9Var.setPadding(an.M(5.0f), an.M(5.0f), an.M(5.0f), an.M(5.0f));
+            jw9Var.setMinHeight(an.M(18.0f));
+        } else {
+            jw9Var.setPadding(an.M(12.0f), an.M(8.0f), an.M(12.0f), an.M(9.0f));
+            jw9Var.setMinHeight(an.M(36.0f));
         }
-        return this.S;
     }
 
-    @Override // i1a
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        int i3 = this.d0 + i;
-        int i4 = this.e0 + i2;
-        uee ueeVar = this.c0;
-        ueeVar.setBounds(i, i2, i3, i4);
-        ueeVar.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

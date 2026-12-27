@@ -1,144 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class tk8 {
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    private Path i;
-    public Paint j;
-    public Drawable k;
-    public final p71 l;
-    public boolean m;
-    public final go n;
-    public int o;
-    public final /* synthetic */ uk8 r;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint(1);
-    private final Path d = new Path();
-    private final Path e = new Path();
-    public final RectF p = new RectF();
-    public final RectF q = new RectF();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class tk8 extends om6 {
+    public final /* synthetic */ gvb l0;
+    public final /* synthetic */ fm8 m0;
 
-    public tk8(uk8 uk8Var) {
-        this.r = uk8Var;
-        this.l = new p71(uk8Var);
-        this.n = new go(uk8Var, 0L, 320L, d93.h);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tk8(fm8 fm8Var, Context context, gvb gvbVar, vub vubVar, View view, FrameLayout frameLayout, gvb gvbVar2) {
+        super(context, gvbVar, vubVar, view, frameLayout);
+        this.m0 = fm8Var;
+        this.l0 = gvbVar2;
     }
 
-    public final void a(Canvas canvas) {
-        uk8 uk8Var = this.r;
-        Paint paint = uk8Var.b;
-        canvas.save();
-        float a = this.l.a(0.05f);
-        RectF rectF = this.p;
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.save();
-        this.d.rewind();
-        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.d);
-        canvas.drawPaint(this.a);
-        if (this.f) {
-            this.e.rewind();
-            this.e.moveTo(rectF.right, rectF.top);
-            this.e.lineTo(rectF.right, rectF.bottom);
-            this.e.lineTo(rectF.left, rectF.bottom);
-            this.e.close();
-            canvas.drawPath(this.e, this.b);
-        }
-        canvas.restore();
-        if (this.g) {
-            canvas.save();
-            float width = rectF.width() * 0.315f;
-            RectF rectF2 = an.P;
-            float f = width / 2.0f;
-            rectF2.set(rectF.centerX() - f, rectF.centerY() - f, rectF.centerX() + f, rectF.centerY() + f);
-            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
-            canvas.drawRoundRect(rectF2, an.M(2.33f), an.M(2.33f), this.c);
-            canvas.restore();
-        }
-        float e = this.n.e(this.m);
-        if (e > 0.0f) {
-            paint.setStrokeWidth(an.O(2.0f));
-            paint.setColor(ord.u0(ord.X5, uk8Var.a));
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (an.V1(0.5f, -2.0f, e) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
-        }
-        if (this.h) {
-            if (uk8Var.e) {
-                if (this.k == null) {
-                    Drawable drawable = uk8Var.getContext().getResources().getDrawable(R.drawable.msg_mini_lock3);
-                    this.k = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    @Override // om6
+    public final void g(long j) {
+        oa8 oa8Var = this.m0.C1;
+        if (oa8Var != null) {
+            ArrayList arrayList = oa8Var.h;
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((na8) arrayList.get(i)).a == j) {
+                    ((na8) arrayList.get(i)).h = true;
                 }
-                this.k.setBounds((int) ayb.x(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) ayb.x(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) w50.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) w50.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
-                this.k.draw(canvas);
-            } else {
-                if (this.i == null) {
-                    this.i = new Path();
-                }
-                if (this.j == null) {
-                    Paint paint2 = new Paint(1);
-                    this.j = paint2;
-                    paint2.setColor(-1);
-                    this.j.setStyle(Paint.Style.STROKE);
-                    this.j.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.j.setStrokeWidth(an.M(2.0f));
-                this.i.rewind();
-                float Y1 = an.Y1(e, an.M(5.0f), an.M(4.0f));
-                this.i.moveTo(rectF.centerX() - Y1, rectF.centerY() - Y1);
-                this.i.lineTo(rectF.centerX() + Y1, rectF.centerY() + Y1);
-                this.i.moveTo(rectF.centerX() + Y1, rectF.centerY() - Y1);
-                this.i.lineTo(rectF.centerX() - Y1, rectF.centerY() + Y1);
-                canvas.drawPath(this.i, this.j);
             }
         }
-        canvas.restore();
     }
 
-    public final void b(aq7 aq7Var) {
-        uk8 uk8Var = this.r;
-        krd krdVar = uk8Var.a;
-        if (aq7Var == null) {
+    @Override // om6
+    public final TLRPC.Peer getDefaultSendAs() {
+        wm6 wm6Var = this.l0.E0;
+        if (wm6Var != null) {
+            return wm6Var.l();
+        }
+        return null;
+    }
+
+    @Override // om6
+    public final void h(int i, int i2, long j) {
+        oa8 oa8Var = this.m0.C1;
+        if (oa8Var == null) {
             return;
         }
-        int[] iArr = aq7Var.g;
-        int[] iArr2 = aq7Var.h;
-        boolean o = krdVar == null ? ord.I.o() : krdVar.a();
-        byte b = uk8Var.c;
-        Paint paint = this.b;
-        Paint paint2 = this.a;
-        if (b != 1) {
-            paint2.setColor(aq7Var.e(0, krdVar));
-            paint.setColor(aq7Var.o(o) ? aq7Var.e(1, krdVar) : aq7Var.e(0, krdVar));
-            this.f = aq7Var.o(o);
-            this.g = false;
-            return;
+        int i3 = oa8Var.a;
+        ArrayList arrayList = oa8Var.h;
+        arrayList.add(new na8(oa8Var, oa8Var, i3, j, i2, arrayList.size() < 5));
+        oa8Var.invalidate();
+    }
+
+    @Override // om6
+    public final void i() {
+        fm8 fm8Var = this.m0;
+        fm8Var.D1.setCount((int) getStarsCount());
+        fm8Var.D1.setFilled(this.d0 != null);
+    }
+
+    @Override // om6
+    public final void p(boolean z, boolean z2) {
+        if (!z2 || this.j0 != z) {
+            this.j0 = z;
+            ValueAnimator valueAnimator = this.i0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.i0 = null;
+            }
+            cw cwVar = this.c;
+            cwVar.invalidate();
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(cwVar.getAlpha(), z ? 0.0f : 1.0f);
+                this.i0 = ofFloat;
+                ofFloat.addUpdateListener(new jg6(this, (byte) 2));
+                this.i0.addListener(new op4((byte) 10, this, z));
+                this.i0.setDuration(420L);
+                this.i0.setInterpolator(c93.h);
+                this.i0.start();
+            } else {
+                this.a.setAlpha(z ? 0.0f : 0.5f);
+                cwVar.setAlpha(z ? 0.0f : 1.0f);
+            }
+            invalidate();
         }
-        if (o && aq7Var.g() != aq7Var.f() && aq7Var.i() == aq7Var.f()) {
-            paint2.setColor(aq7Var.e(1, krdVar));
-            paint.setColor(aq7Var.e(0, krdVar));
-        } else {
-            paint2.setColor(aq7Var.e(0, krdVar));
-            paint.setColor(aq7Var.e(1, krdVar));
+        mr2 mr2Var = this.m0.B1;
+        if (mr2Var != null) {
+            mr2Var.a(z, z2);
         }
-        this.c.setColor(aq7Var.e(2, krdVar));
-        this.f = aq7Var.h(o) != (o ? iArr2 : iArr)[0];
-        int j = aq7Var.j(o);
-        if (o) {
-            iArr = iArr2;
-        }
-        this.g = j != iArr[0];
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.m0.q0.setVisibility(i);
     }
 }

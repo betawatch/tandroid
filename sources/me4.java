@@ -1,57 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class me4 extends LinearLayout {
-    public final ImageView a;
-    public final pj6 b;
-    public final pj6 c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class me4 extends vv6 {
+    public final /* synthetic */ ne4 e;
 
-    public me4(int i, krd krdVar, Context context) {
-        super(context);
-        setOrientation(0);
-        setPadding(an.M(i == 1 ? 11.0f : 32.0f), 0, an.M(i == 1 ? 11.0f : 32.0f), an.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = ord.A6;
-        qsd.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tzg.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        pj6 pj6Var = new pj6(context, null);
-        this.b = pj6Var;
-        pj6Var.setTypeface(an.o());
-        pj6Var.setTextSize(1, 14.0f);
-        qsd.X(pj6Var, i2, krdVar);
-        int i3 = ord.Rc;
-        qsd.G(pj6Var, i3, krdVar);
-        linearLayout.addView(pj6Var, tzg.t(-1, -2, 7, 0, 0, 0, 3));
-        pj6 pj6Var2 = new pj6(context, null);
-        this.c = pj6Var2;
-        pj6Var2.setTextSize(1, 14.0f);
-        qsd.X(pj6Var2, ord.t6, krdVar);
-        qsd.G(pj6Var2, i3, krdVar);
-        linearLayout.addView(pj6Var2, tzg.r(-1, -2, 7));
-        addView(linearLayout, tzg.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public me4(ne4 ne4Var) {
+        super((byte) 2);
+        this.e = ne4Var;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    @Override // vv6
+    public final v4 D(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    @Override // vv6
+    public final v4 E(int i) {
+        ne4 ne4Var = this.e;
+        int i2 = i == 2 ? ne4Var.k : ne4Var.l;
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
+        }
+        return D(i2);
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // vv6
+    public final boolean I(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        ne4 ne4Var = this.e;
+        View view = ne4Var.i;
+        if (i == -1) {
+            WeakHashMap weakHashMap = dme.a;
+            return view.performAccessibilityAction(i2, bundle);
+        }
+        if (i2 != 1) {
+            if (i2 == 2) {
+                if (ne4Var.l != i) {
+                    return false;
+                }
+                ne4Var.l = TLObject.FLAG_31;
+                ne4Var.m(i, 8);
+                return true;
+            }
+            if (i2 != 64) {
+                if (i2 != 128) {
+                    return ne4Var.k(i, i2);
+                }
+                if (ne4Var.k != i) {
+                    return false;
+                }
+                ne4Var.k = TLObject.FLAG_31;
+                view.invalidate();
+                ne4Var.m(i, 65536);
+                return true;
+            }
+            AccessibilityManager accessibilityManager = ne4Var.h;
+            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = ne4Var.k) != i) {
+                if (i4 != Integer.MIN_VALUE) {
+                    ne4Var.k = TLObject.FLAG_31;
+                    view.invalidate();
+                    ne4Var.m(i4, 65536);
+                }
+                ne4Var.k = i;
+                view.invalidate();
+                ne4Var.m(i, 32768);
+                return true;
+            }
+        } else if ((view.isFocused() || view.requestFocus()) && (i3 = ne4Var.l) != i) {
+            if (i3 != Integer.MIN_VALUE) {
+                ne4Var.l = TLObject.FLAG_31;
+                ne4Var.m(i3, 8);
+            }
+            ne4Var.l = i;
+            ne4Var.m(i, 8);
+            return true;
+        }
+        return false;
     }
 }

@@ -1,34 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class tq4 {
-    public static boolean a(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.hasEnrolledFingerprints();
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return false;
+public class tq4 extends n60 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tq4(int i, String str) {
+        super(str, r0);
+        String str2;
+        switch (i) {
+            case 55501:
+                str2 = "The carrier associated with this SIM is not supported.";
+                break;
+            case 55502:
+                str2 = "Invalid digital credential response.";
+                break;
+            case 55503:
+                str2 = "Integrity check failed in an unexpected place.";
+                break;
+            case 55504:
+                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
+                break;
+            case 55505:
+                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
+                break;
+            case 55506:
+                str2 = "The Android Credential Manager has failed unexpectedly.";
+                break;
+            case 55507:
+                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
+                break;
+            case 55508:
+                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
+                break;
+            case 55509:
+                str2 = "An Activity context is required to call this API.";
+                break;
+            default:
+                str2 = "An unexpected error has occurred.";
+                break;
         }
-    }
-
-    public static boolean b(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.isHardwareDetected();
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return false;
-        }
+        Throwable th = new Throwable(str2);
+        t2h.g(str, "Detail message must not be empty");
     }
 }

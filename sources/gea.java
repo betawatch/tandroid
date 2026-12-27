@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gea extends EditTextBoldCursor {
-    public final en Q1;
-    public int R1;
-    public final hp S1;
-    public final /* synthetic */ krd T1;
+public final class gea extends sq3 {
+    public final /* synthetic */ yp3 j0;
+    public final /* synthetic */ fp3 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gea(Context context, krd krdVar) {
-        super(context);
-        this.T1 = krdVar;
-        this.Q1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.S1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.setCallback(this);
-        hpVar.b = 5;
+    public gea(fp3 fp3Var, pn9 pn9Var, Activity activity, int i, int i2, yp3 yp3Var) {
+        super(pn9Var, activity, i, i2);
+        this.k0 = fp3Var;
+        this.j0 = yp3Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.Q1.a(ord.u0(this.R1 < 0 ? ord.j7 : ord.J5, this.T1), false);
-        hp hpVar = this.S1;
-        hpVar.u(a);
-        hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hpVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, s04, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hp hpVar = this.S1;
-        if (hpVar != null) {
-            this.R1 = 12 - charSequence.length();
-            hpVar.a();
-            hpVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
+    @Override // kce
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        yda ydaVar = this.k0.m0;
+        ydaVar.e(this.c0 || this.d0 || (arrayList = this.V) == null || !arrayList.isEmpty() || (arrayList2 = this.W) == null || !arrayList2.isEmpty() || (arrayList3 = this.Y) == null || !arrayList3.isEmpty() || (arrayList4 = this.X) == null || !arrayList4.isEmpty(), z);
+        if (!TextUtils.isEmpty(this.h0)) {
+            ydaVar.d.setText(oo6.M0(2131747736, null));
+            ydaVar.e.setVisibility(8);
+        } else {
+            ydaVar.d.setText(oo6.M0(2131747800, null));
+            ydaVar.e.setVisibility(0);
+            ydaVar.e.setText(oo6.M0(2131747801, null));
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

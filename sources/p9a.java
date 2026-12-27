@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class p9a {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-    static {
-        String str = ghe.a;
-        c = "0";
-        d = "1";
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class p9a extends a2 {
+    public p9a() {
+        super("stsd");
     }
 
-    public p9a(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override // a2, h11
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        swg.f(0, allocate);
+        swg.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
+    }
+
+    @Override // a2, h11
+    public final long getSize() {
+        long b = b();
+        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
     }
 }

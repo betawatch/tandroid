@@ -1,16 +1,19 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class rrf {
-    public static final hrf a = new hrf();
-    public static final hrf b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        hrf hrfVar = null;
-        try {
-            hrfVar = (hrf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = hrfVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class rrf implements j3g, IInterface {
+    public final IBinder a;
+
+    public rrf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

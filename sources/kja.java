@@ -1,59 +1,77 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kja extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ jja b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ jja e;
-    public final /* synthetic */ lja f;
+public final class kja extends d6 {
+    public final /* synthetic */ t7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ lja c;
 
-    public kja(lja ljaVar, boolean z, jja jjaVar, boolean[] zArr, boolean z2, jja jjaVar2) {
-        this.f = ljaVar;
-        this.a = z;
-        this.b = jjaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = jjaVar2;
+    public kja(lja ljaVar, t7 t7Var, long j) {
+        this.c = ljaVar;
+        this.a = t7Var;
+        this.b = j;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        jja jjaVar;
-        lja ljaVar = this.f;
-        af6 af6Var = ljaVar.s;
-        boolean z = this.a;
-        float f = z ? 1.0f : 0.0f;
-        ljaVar.M = f;
-        an.a2(ljaVar.c, ljaVar.d, f, ljaVar.e);
-        af6Var.invalidate();
-        if (!z) {
-            ljaVar.w.setAlpha(ljaVar.M);
-        }
-        if (ljaVar.M < 0.5f && !z && (jjaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                jjaVar.run();
+    @Override // d6
+    public final void b(int i) {
+        c8 c8Var;
+        c8 c8Var2;
+        lja ljaVar = this.c;
+        kfb kfbVar = ljaVar.S1;
+        if (i != 1) {
+            if (i == -1) {
+                ljaVar.dismiss();
+                return;
             }
+            return;
         }
-        if (!z) {
-            if (this.d) {
-                ljaVar.a.b = false;
-                ljaVar.T.l0.invalidate();
-            }
-            e38.e().k(e38.m1, 4);
+        w66 w66Var = ljaVar.X1;
+        if (w66Var != null) {
+            w66Var.v();
         }
-        ljaVar.O = null;
-        af6Var.invalidate();
-        jja jjaVar2 = this.e;
-        if (jjaVar2 != null) {
-            jjaVar2.run();
+        w66 I = w66.I(ljaVar.c, ljaVar.K0, this.a);
+        ljaVar.X1 = I;
+        long e = aee.h(ljaVar.a).e();
+        long j = this.b;
+        boolean w = j == e ? true : j >= 0 ? false : xg2.w(5, wp7.w1(ljaVar.a).O0(Long.valueOf(-j)));
+        c8 c8Var3 = new c8(0, I.d, I.e, false, false);
+        I.c(c8Var3);
+        I.k();
+        c8 g = I.g();
+        g.setText(oo6.M0(2131750073, null));
+        c8 g2 = I.g();
+        g2.setText(oo6.M0(2131750077, null));
+        c8 g3 = I.g();
+        g3.setText(oo6.M0(2131750072, null));
+        c8 g4 = I.g();
+        g4.setText(oo6.M0(2131750074, null));
+        if (w) {
+            I.k();
+            c8 g5 = I.g();
+            g5.setText(oo6.M0(2131750079, null));
+            c8 g6 = I.g();
+            g6.setText(oo6.M0(2131750078, null));
+            c8Var2 = g6;
+            c8Var = g5;
+        } else {
+            c8Var = null;
+            c8Var2 = null;
         }
+        jja jjaVar = new jja(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
+        jjaVar.run();
+        c8Var3.setOnClickListener(new o59(this, jjaVar, (byte) 11));
+        pa9.l(g, kfbVar, jjaVar, 1);
+        pa9.l(g2, kfbVar, jjaVar, 2);
+        pa9.l(g3, kfbVar, jjaVar, 4);
+        pa9.l(g4, kfbVar, jjaVar, 8);
+        if (w) {
+            pa9.l(c8Var, kfbVar, jjaVar, 256);
+            pa9.l(c8Var2, kfbVar, jjaVar, 512);
+        }
+        I.q0 = true;
+        I.Q = false;
+        I.s = (short) 0;
+        I.c0();
     }
 }

@@ -1,242 +1,67 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vu1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class vu1 extends wk9 {
+    public final int[] q1;
+    public ValueAnimator r1;
+    public boolean s1;
+    public final /* synthetic */ qx1 t1;
 
-    public /* synthetic */ vu1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vu1(qx1 qx1Var, qx1 qx1Var2, Activity activity, int i, bqd bqdVar) {
+        super(3, i, bqdVar, activity, qx1Var2);
+        this.t1 = qx1Var;
+        this.q1 = new int[2];
+        this.s1 = true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wu1 wu1Var = (wu1) obj;
-                wu1Var.setBubbleOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                wu1Var.invalidate();
-                break;
-            case 1:
-                y12 y12Var = (y12) obj;
-                y12Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float interpolation = d93.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
-                float i = Utilities.i((floatValue - 650.0f) / 200.0f, 1.0f, 0.0f);
-                y12Var.w = interpolation;
-                y12Var.x = i;
-                y12Var.invalidate();
-                break;
-            case 2:
-                ((z12) obj).j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 3:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t42 t42Var = ((s32) obj).e;
-                n32 n32Var = t42Var.E2;
-                n32Var.setAlpha(1.0f - floatValue2);
-                t42Var.L2.setAlpha(floatValue2);
-                float M = floatValue2 * an.M(36.0f);
-                t42Var.M2 = M;
-                n32Var.setTranslationY(M);
-                break;
-            case 4:
-                n32 n32Var2 = (n32) obj;
-                t42 t42Var2 = n32Var2.b;
-                t42Var2.c3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t42Var2.O1.invalidate();
-                t42Var2.P1.invalidate();
-                n32Var2.invalidate();
-                break;
-            case 5:
-                ((n52) obj).W.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 6:
-                ((m72) obj).m0(valueAnimator);
-                break;
-            case 7:
-                l92 l92Var = (l92) obj;
-                l92Var.getClass();
-                l92Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l92Var.O.z.invalidate();
-                break;
-            case 8:
-                ((ib2) obj).j0(valueAnimator);
-                break;
-            case 9:
-                ye2 ye2Var = (ye2) obj;
-                rx1 rx1Var = ye2Var.F;
-                if (rx1Var == null) {
-                    ye2Var.G.invalidate();
-                    break;
-                } else {
-                    rx1Var.Y7();
-                    if (rx1Var.i9 != null) {
-                        rx1Var.fragmentView.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 10:
-                wf2 wf2Var = (wf2) obj;
-                wf2Var.la = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wf2Var.invalidate();
-                break;
-            case 11:
-                uh2 uh2Var = (uh2) obj;
-                uh2Var.getClass();
-                uh2Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                FrameLayout frameLayout = uh2Var.e;
-                if (frameLayout != null) {
-                    frameLayout.invalidate();
-                    break;
-                }
-                break;
-            case 12:
-                xh2 xh2Var = (xh2) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xh2Var.d = floatValue3;
-                xh2Var.setShown(floatValue3);
-                xh2Var.a(false);
-                break;
-            case 13:
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zh2 zh2Var = ((ai2) obj).b;
-                if (zh2Var != null) {
-                    zh2Var.setAlpha(floatValue4);
-                    break;
-                }
-                break;
-            case 14:
-                ti2 ti2Var = (ti2) obj;
-                ti2Var.Y1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ti2Var.B1.setTranslationY((-an.M(7.0f)) * ti2Var.Y1);
-                break;
-            case 15:
-                wo2 wo2Var = (wo2) obj;
-                wo2Var.getClass();
-                wo2Var.a2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wo2Var.invalidate();
-                if (wo2Var.getParent() != null) {
-                    ((ViewGroup) wo2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 16:
-                ho2 ho2Var = (ho2) obj;
-                ho2Var.Z1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ho2Var.invalidate();
-                if (ho2Var.getParent() != null) {
-                    ((ViewGroup) ho2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 17:
-                np2 np2Var = (np2) obj;
-                np2Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                np2Var.a.invalidate();
-                break;
-            case 18:
-                nr2 nr2Var = (nr2) obj;
-                nr2Var.h = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                nr2Var.invalidate();
-                break;
-            case 19:
-                t23 t23Var = (t23) obj;
-                t23Var.k = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = t23Var.F;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 20:
-                wm3 wm3Var = (wm3) obj;
-                wm3Var.S.e = an.V1(0.0f, 1.0f - wm3Var.f0.h0, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                wm3Var.invalidate();
-                break;
-            case 21:
-                ((vp3) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 22:
-                ((es3) obj).a.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 23:
-                i54 i54Var = (i54) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i54Var.C1 = floatValue5;
-                i54Var.p1.setAlpha(floatValue5);
-                i54Var.t1.setAlpha(i54Var.C1);
-                i54Var.u1.setAlpha(i54Var.C1);
-                i54Var.b.invalidate();
-                break;
-            case 24:
-                b54 b54Var = (b54) obj;
-                b54Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (b54Var.getParent() instanceof View) {
-                    ((View) b54Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 25:
-                e54 e54Var = (e54) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e54Var.w = floatValue6;
-                TextView textView = e54Var.c;
-                textView.setScaleX(1.0f - floatValue6);
-                textView.setScaleY(1.0f - e54Var.w);
-                textView.setAlpha(1.0f - e54Var.w);
-                TextView textView2 = e54Var.d;
-                textView2.setScaleX(e54Var.w);
-                textView2.setScaleY(e54Var.w);
-                textView2.setAlpha(e54Var.w);
-                break;
-            case 26:
-                r54 r54Var = (r54) obj;
-                r54Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r54Var.d();
-                break;
-            case 27:
-                t54 t54Var = (t54) obj;
-                t54Var.getClass();
-                t54Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t54Var.invalidate();
-                t54Var.requestLayout();
-                t54Var.c();
-                t54Var.s.b.invalidate();
-                break;
-            case 28:
-                s84 s84Var = (s84) obj;
-                s84Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s84Var.invalidate();
-                break;
-            default:
-                x84 x84Var = (x84) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x84Var.x = floatValue7;
-                View view2 = x84Var.w;
-                if (view2 == null) {
-                    pga pgaVar = x84Var.s;
-                    if (pgaVar != null) {
-                        pgaVar.invalidate();
-                        break;
-                    }
-                } else {
-                    view2.setAlpha(floatValue7);
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.t1).actionBar;
+        t7 i5 = aVar.v(null).i(28);
+        if (i5 != null) {
+            int[] iArr = this.q1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            i5.getLocationInWindow(iArr);
+            float width2 = (i5.getWidth() / 2.0f) + iArr[0];
+            int M = an.M(20.0f);
+            boolean z2 = oo6.a0;
+            float f = width2 + (M * (z2 ? -1 : 1));
+            boolean z3 = this.s1;
+            if (z2) {
+                q(!z3, f - x);
+            } else {
+                q(!z3, f - width);
+            }
+            this.s1 = false;
         }
+    }
+
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.r1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r1 = null;
+        }
+        if (!z) {
+            setBubbleOffset(f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.Y0, f);
+        this.r1 = ofFloat;
+        ofFloat.addUpdateListener(new uu1(this, (byte) 0));
+        this.r1.setInterpolator(c93.h);
+        this.r1.setDuration(420L);
+        this.r1.start();
     }
 }

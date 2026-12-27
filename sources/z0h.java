@@ -1,19 +1,19 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class z0h extends IOException {
-    public static z0h a() {
-        return new z0h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+public final class z0h implements f68 {
+    public static final z0h a = new z0h();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
     }
 
-    public static z0h b() {
-        return new z0h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static z0h c() {
-        return new z0h("Protocol message had invalid UTF-8.");
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

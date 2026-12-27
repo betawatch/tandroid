@@ -1,57 +1,60 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayDeque;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ehh {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y57 b;
-
-    public /* synthetic */ ehh(y57 y57Var, byte b) {
-        this.a = b;
-        this.b = y57Var;
-    }
-
-    public final void a(qv9 qv9Var) {
-        byte b = this.a;
-        y57 y57Var = this.b;
-        vof vofVar = (vof) qv9Var;
-        switch (b) {
-            case 0:
-                Status a = vofVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    lr6 lr6Var = (lr6) y57Var.b;
-                    Log.w(lr6Var.a, lr6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
-                }
-                y57Var.l = null;
-                if (!((ArrayDeque) y57Var.h).isEmpty()) {
-                    lq9 lq9Var = (lq9) y57Var.i;
-                    u34 u34Var = (u34) y57Var.j;
-                    lq9Var.removeCallbacks(u34Var);
-                    lq9Var.postDelayed(u34Var, 500L);
-                    break;
-                }
+public abstract class ehh {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
                 break;
-            default:
-                Status a2 = vofVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    lr6 lr6Var2 = (lr6) y57Var.b;
-                    Log.w(lr6Var2.a, lr6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String n = cz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
+                    j = w50.j("<", n, " threw ", e.getClass().getName(), ">");
                 }
-                y57Var.k = null;
-                if (!((ArrayDeque) y57Var.h).isEmpty()) {
-                    lq9 lq9Var2 = (lq9) y57Var.i;
-                    u34 u34Var2 = (u34) y57Var.j;
-                    lq9Var2.removeCallbacks(u34Var2);
-                    lq9Var2.postDelayed(u34Var2, 500L);
-                    break;
-                }
-                break;
+            }
+            objArr[i2] = j;
+            i2++;
         }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

@@ -1,71 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class psa {
-    public static final lr6 c = new lr6("SessionManager", null);
-    public final omf a;
-    public final Context b;
+public final class psa implements Application.ActivityLifecycleCallbacks {
+    public final l1b a;
 
-    public psa(omf omfVar, Context context) {
-        this.a = omfVar;
-        this.b = context;
+    public psa(l1b l1bVar) {
+        l1bVar.getClass();
+        this.a = l1bVar;
     }
 
-    public final void a(qsa qsaVar) {
-        g4h.e("Must be called from the main thread.");
-        try {
-            omf omfVar = this.a;
-            hpf hpfVar = new hpf(qsaVar);
-            Parcel R = omfVar.R();
-            hsf.d(R, hpfVar);
-            omfVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", omf.class.getSimpleName());
-        }
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public final void b(boolean z) {
-        lr6 lr6Var = c;
-        g4h.e("Must be called from the main thread.");
-        try {
-            Log.i(lr6Var.a, lr6Var.d("End session for %s", this.b.getPackageName()));
-            omf omfVar = this.a;
-            Parcel R = omfVar.R();
-            int i = hsf.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            omfVar.V(R, 6);
-        } catch (RemoteException e) {
-            lr6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", omf.class.getSimpleName());
-        }
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
-    public final lg1 c() {
-        g4h.e("Must be called from the main thread.");
-        jra d = d();
-        if (d == null || !(d instanceof lg1)) {
-            return null;
-        }
-        return (lg1) d;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
     }
 
-    public final jra d() {
-        g4h.e("Must be called from the main thread.");
-        try {
-            omf omfVar = this.a;
-            Parcel T = omfVar.T(omfVar.R(), 1);
-            cx5 T2 = v68.T(T.readStrongBinder());
-            T.recycle();
-            return (jra) v68.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", omf.class.getSimpleName());
-            return null;
-        }
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

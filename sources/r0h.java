@@ -1,26 +1,30 @@
 // default package
 
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class r0h {
-    public static int a(int i) {
-        if (i >= 3) {
-            return i < 1073741824 ? (int) Math.ceil(i / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
+    
+        if (r0.b <= 4294967295L) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(ws7 ws7Var) {
+        if (!(ws7Var instanceof cv7) && !(ws7Var instanceof av7)) {
+            if (ws7Var instanceof dv7) {
+                dv7 dv7Var = (dv7) ws7Var;
+                if (dv7Var.a <= 4294967295L) {
+                }
+            }
+            if (!(ws7Var instanceof dz6)) {
+                return false;
+            }
+            int i = ((dz6) ws7Var).d;
+            if (i != 1 && i != 23) {
+                return false;
+            }
         }
-        u5g.b(i, "expectedSize");
-        return i + 1;
-    }
-
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
-        }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        return true;
     }
 }

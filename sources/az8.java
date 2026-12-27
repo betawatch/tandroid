@@ -1,30 +1,31 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class az8 implements View.OnClickListener {
+public final /* synthetic */ class az8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y66 b;
+    public final /* synthetic */ dz8 b;
 
-    public /* synthetic */ az8(y66 y66Var, byte b) {
+    public /* synthetic */ az8(dz8 dz8Var, byte b) {
         this.a = b;
-        this.b = y66Var;
+        this.b = dz8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        y66 y66Var = this.b;
+        dz8 dz8Var = this.b;
         switch (b) {
             case 0:
-                q51.e();
-                y66Var.s();
+                dz8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dz8Var.c(true);
                 break;
             default:
-                q51.e();
-                y66Var.s();
+                dz8Var.getClass();
+                dz8Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dz8Var.c(true);
                 break;
         }
     }

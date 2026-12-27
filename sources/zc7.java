@@ -1,34 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zc7 implements fy2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr b;
-    public final /* synthetic */ kn6 c;
-    public final /* synthetic */ p67 d;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-    public /* synthetic */ zc7(jr jrVar, kn6 kn6Var, p67 p67Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zc7 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ VideoTrack c;
+
+    public /* synthetic */ zc7(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.b = jrVar;
-        this.c = kn6Var;
-        this.d = p67Var;
+        this.b = mediaStream;
+        this.c = videoTrack;
     }
 
-    @Override // fy2
-    public final void accept(Object obj) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
         byte b = this.a;
-        p67 p67Var = this.d;
-        kn6 kn6Var = this.c;
-        jr jrVar = this.b;
-        bd7 bd7Var = (bd7) obj;
+        VideoTrack videoTrack = this.c;
+        MediaStream mediaStream = this.b;
         switch (b) {
             case 0:
-                bd7Var.v(jrVar.b, (xc7) jrVar.c, kn6Var, p67Var);
-                break;
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
             default:
-                bd7Var.t(jrVar.b, (xc7) jrVar.c, kn6Var, p67Var);
-                break;
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
         }
     }
 }

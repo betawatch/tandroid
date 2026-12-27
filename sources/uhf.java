@@ -1,62 +1,51 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uhf {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final m93 c = new m93(this, (byte) 2);
+public abstract class uhf implements apf {
+    public transient tff a;
+    public transient e3 b;
 
-    public uhf(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        whf whfVar = (whf) this;
+        e3 e3Var2 = new e3(whfVar, whfVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query == null) {
-                return hashMap;
-            }
-            while (query.moveToNext()) {
-                try {
-                    hashMap.put(query.getString(0), query.getString(1));
-                } finally {
-                    query.close();
-                }
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
+    public final Set b() {
+        tff tffVar = this.a;
+        if (tffVar != null) {
+            return tffVar;
         }
+        whf whfVar = (whf) this;
+        tff tffVar2 = new tff(whfVar, whfVar.c);
+        this.a = tffVar2;
+        return tffVar2;
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof apf) {
+            return a().equals(((uhf) ((apf) obj)).a());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((vt2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((vt2) ((e3) a()).d).toString();
     }
 }

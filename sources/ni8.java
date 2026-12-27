@@ -1,70 +1,67 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class ni8 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public a8b c;
+    public final /* synthetic */ p d;
 
-    public /* synthetic */ ni8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ni8(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final p pVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: vi8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b3) {
-                            case 0:
-                                pVar2.y0(tLObject2);
-                                break;
-                            default:
-                                pVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                an.h3(new ti8(pVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                an.h3(new y18(pVar, tL_error, (byte) 28));
-                break;
-            default:
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: vi8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b32) {
-                            case 0:
-                                pVar2.y0(tLObject2);
-                                break;
-                            default:
-                                pVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a(boolean z, boolean z2) {
+        a8b a8bVar = this.c;
+        if (a8bVar != null) {
+            a8bVar.d();
         }
+        float f = z ? 1.0f : 0.0f;
+        if (!z2) {
+            this.b = f;
+            TextView textView = this.d.Y;
+            if (textView != null) {
+                textView.setAlpha((f * 0.2f) + 0.8f);
+            }
+            invalidate();
+            return;
+        }
+        float f2 = this.b;
+        if (f2 == f) {
+            return;
+        }
+        a8b a8bVar2 = new a8b(new lt4(f2 * 100.0f));
+        b8b b8bVar = new b8b(f * 100.0f);
+        b8bVar.b(z ? 500.0f : 650.0f);
+        b8bVar.a(1.0f);
+        a8bVar2.m = b8bVar;
+        this.c = a8bVar2;
+        a8bVar2.b(new y30(this, (byte) 10));
+        this.c.a(new yy0(this, (byte) 7));
+        this.c.h();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = fqd.I6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(fqd.Ni);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        canvas.drawCircle(oo6.a0 ? getWidth() - an.M(28.0f) : an.M(28.0f), -an.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

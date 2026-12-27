@@ -1,19 +1,19 @@
 package com.google.android.gms.vision.internal;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final xs4 zza;
+    private static final ws4 zza;
 
     static {
-        u5b u5bVar;
-        ws4 ws4Var = new ws4();
-        u5b u5bVar2 = u5b.b;
-        synchronized (u5b.class) {
-            u5bVar = u5b.b;
+        v4b v4bVar;
+        vs4 vs4Var = new vs4();
+        v4b v4bVar2 = v4b.b;
+        synchronized (v4b.class) {
+            v4bVar = v4b.b;
         }
-        u5bVar.a.a.add(ws4Var);
-        zza = ws4Var;
+        v4bVar.a.a.add(vs4Var);
+        zza = vs4Var;
     }
 
     private Flags() {

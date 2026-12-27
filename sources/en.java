@@ -3,7 +3,7 @@
 import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class en {
     public final View a;
@@ -12,18 +12,18 @@ public final class en {
     public int d;
     public boolean e;
     public final short f;
-    public final d93 g;
+    public final c93 g;
     public boolean h;
     public long i;
     public int j;
 
     /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public en(View view, long j, d93 d93Var) {
+    public en(View view, long j, c93 c93Var) {
         this.f = (short) 200;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.a = view;
         this.f = (int) j;
-        this.g = d93Var;
+        this.g = c93Var;
         this.e = true;
     }
 
@@ -42,15 +42,15 @@ public final class en {
             this.i = elapsedRealtime;
         }
         if (this.h) {
-            float a = x0h.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
+            float a = lzg.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
             if (elapsedRealtime - this.i >= 0) {
                 int i2 = this.j;
                 int i3 = this.d;
-                d93 d93Var = this.g;
-                if (d93Var == null) {
-                    this.c = gr2.f(a, i2, i3);
+                c93 c93Var = this.g;
+                if (c93Var == null) {
+                    this.c = fr2.f(a, i2, i3);
                 } else {
-                    this.c = gr2.f(d93Var.getInterpolation(a), i2, i3);
+                    this.c = fr2.f(c93Var.getInterpolation(a), i2, i3);
                 }
             }
             if (a >= 1.0f) {
@@ -71,28 +71,28 @@ public final class en {
 
     public en(View view) {
         this.f = (short) 200;
-        this.g = d93.f;
+        this.g = c93.f;
         this.a = view;
         this.e = true;
     }
 
     /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public en(View view, long j, d93 d93Var, int i) {
+    public en(View view, long j, c93 c93Var, int i) {
         this.f = (short) 200;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.a = view;
         this.f = (int) j;
-        this.g = d93Var;
+        this.g = c93Var;
         this.e = true;
     }
 
     /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public en(Runnable runnable, long j, d93 d93Var) {
+    public en(Runnable runnable, long j, c93 c93Var) {
         this.f = (short) 200;
-        d93 d93Var2 = d93.f;
+        c93 c93Var2 = c93.f;
         this.b = runnable;
         this.f = (int) j;
-        this.g = d93Var;
+        this.g = c93Var;
         this.e = true;
     }
 }

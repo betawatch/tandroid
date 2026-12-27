@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ze implements krd {
+public final class ze implements bqd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class ze implements krd {
         this.b = obj;
     }
 
-    @Override // krd
+    @Override // bqd
     public final boolean a() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,56 +26,56 @@ public final class ze implements krd {
             case 1:
             case 2:
             default:
-                return ord.I.o();
+                return fqd.I.o();
             case 3:
-                return ((yk8) obj).W;
+                return ((xj8) obj).W;
             case 4:
-                return ((fud) obj).f.a.a();
+                return ((wsd) obj).f.a.a();
         }
     }
 
-    @Override // krd
+    @Override // bqd
     public final ColorFilter b() {
         byte b = this.a;
-        return ord.p3;
+        return fqd.p3;
     }
 
-    @Override // krd
+    @Override // bqd
     public final Paint c(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return ord.W0(str);
+                return fqd.W0(str);
             case 3:
-                return ord.W0(str);
+                return fqd.W0(str);
             case 4:
-                return ((fud) this.b).f.a.c(str);
+                return ((wsd) this.b).f.a.c(str);
         }
     }
 
-    @Override // krd
-    public final era d() {
+    @Override // bqd
+    public final fqa d() {
         switch (this.a) {
             case 4:
-                ktd ktdVar = ((fud) this.b).f.a;
-                if (ktdVar == null) {
+                bsd bsdVar = ((wsd) this.b).f.a;
+                if (bsdVar == null) {
                     break;
                 } else {
                     break;
                 }
         }
-        return ord.X;
+        return fqd.X;
     }
 
-    @Override // krd
+    @Override // bqd
     public final boolean e() {
         byte b = this.a;
-        return pxa.B0;
+        return pwa.B0;
     }
 
-    @Override // krd
+    @Override // bqd
     public final int f(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -85,17 +85,17 @@ public final class ze implements krd {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((rx1) obj).getThemedColor(i);
+                return ((qx1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((fud) obj).f.a.h(i);
+                return ((wsd) obj).f.a.h(i);
             default:
-                return ((wde) obj).I(i);
+                return ((kce) obj).I(i);
         }
     }
 
-    @Override // krd
+    @Override // bqd
     public final boolean g() {
         switch (this.a) {
             case 0:
@@ -104,13 +104,13 @@ public final class ze implements krd {
             case 3:
                 return false;
             case 4:
-                return ((fud) this.b).f.a.g();
+                return ((wsd) this.b).f.a.g();
             default:
                 return false;
         }
     }
 
-    @Override // krd
+    @Override // bqd
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -120,37 +120,37 @@ public final class ze implements krd {
             case 2:
                 return null;
             case 3:
-                yk8 yk8Var = (yk8) obj;
+                xj8 xj8Var = (xj8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return yk8Var.x;
+                    return xj8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return yk8Var.y;
+                    return xj8Var.y;
                 }
-                krd krdVar = yk8Var.s;
-                return krdVar != null ? krdVar.getDrawable(str) : ord.R0(str);
+                bqd bqdVar = xj8Var.s;
+                return bqdVar != null ? bqdVar.getDrawable(str) : fqd.R0(str);
             case 4:
-                jud judVar = ((fud) obj).f;
+                atd atdVar = ((wsd) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return judVar.W;
+                    return atdVar.W;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return judVar.X;
+                    return atdVar.X;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return judVar.Y;
+                    return atdVar.Y;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return judVar.Z;
+                    return atdVar.Z;
                 }
-                ktd ktdVar = judVar.a;
-                return ktdVar != null ? ktdVar.getDrawable(str) : ord.R0(str);
+                bsd bsdVar = atdVar.a;
+                return bsdVar != null ? bsdVar.getDrawable(str) : fqd.R0(str);
             default:
                 return null;
         }
     }
 
-    @Override // krd
+    @Override // bqd
     public final int h(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -160,29 +160,29 @@ public final class ze implements krd {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((rx1) obj).getThemedColor(i);
+                return ((qx1) obj).getThemedColor(i);
             case 3:
-                yk8 yk8Var = (yk8) obj;
-                SparseIntArray sparseIntArray = yk8Var.w;
+                xj8 xj8Var = (xj8) obj;
+                SparseIntArray sparseIntArray = xj8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                krd krdVar = yk8Var.s;
-                return krdVar != null ? krdVar.h(i) : ord.v0(null, i, false);
+                bqd bqdVar = xj8Var.s;
+                return bqdVar != null ? bqdVar.h(i) : fqd.v0(null, i, false);
             case 4:
-                return ((fud) obj).f.a.h(i);
+                return ((wsd) obj).f.a.h(i);
             default:
-                return ((wde) obj).I(i);
+                return ((kce) obj).I(i);
         }
     }
 
-    @Override // krd
+    @Override // bqd
     public final void i(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // krd
+    @Override // bqd
     public final int j(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -192,13 +192,13 @@ public final class ze implements krd {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((rx1) obj).getThemedColor(i);
+                return ((qx1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((fud) obj).f.a.j(i);
+                return ((wsd) obj).f.a.j(i);
             default:
-                return ((wde) obj).I(i);
+                return ((kce) obj).I(i);
         }
     }
 

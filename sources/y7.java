@@ -29,9 +29,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class y7 extends FrameLayout implements hrd {
+public abstract class y7 extends FrameLayout implements ypd {
     public final Paint H;
     public final Paint I;
     public final Paint J;
@@ -50,7 +50,7 @@ public abstract class y7 extends FrameLayout implements hrd {
     public int W;
     public float a;
     public ValueAnimator a0;
-    public jhe b;
+    public xfe b;
     public int b0;
     public final u7 c;
     public boolean c0;
@@ -70,13 +70,13 @@ public abstract class y7 extends FrameLayout implements hrd {
     public float s;
     public boolean w;
     public boolean x;
-    public final krd y;
+    public final bqd y;
 
-    public y7(Context context, krd krdVar) {
+    public y7(Context context, bqd bqdVar) {
         super(context);
         this.a = 0.5f;
-        d93 d93Var = d93.h;
-        this.e = new go(1.0f, this, 0L, 320L, d93Var);
+        c93 c93Var = c93.h;
+        this.e = new go(1.0f, this, 0L, 320L, c93Var);
         this.r = new int[2];
         this.s = 0.0f;
         Paint paint = new Paint(1);
@@ -96,45 +96,45 @@ public abstract class y7 extends FrameLayout implements hrd {
         this.R = true;
         this.d0 = false;
         this.e0 = new b1(this, (byte) 5);
-        this.y = krdVar;
+        this.y = bqdVar;
         setWillNotDraw(false);
         u7 u7Var = new u7(this, (byte) 0);
         this.c = u7Var;
         u7Var.setCallback(this);
         u7Var.x(an.o());
-        u7Var.n(0.3f, 165L, d93Var);
+        u7Var.n(0.3f, 165L, c93Var);
         u7Var.w(an.O(14.0f));
         Paint.Style style = Paint.Style.FILL_AND_STROKE;
         TextPaint textPaint = u7Var.a;
         textPaint.setStyle(style);
         textPaint.setStrokeWidth(an.O(0.3f));
-        u7Var.b = qo6.a0 ? 5 : 3;
+        u7Var.b = oo6.a0 ? 5 : 3;
         u7 u7Var2 = new u7(this, (byte) 1);
         this.d = u7Var2;
         u7Var2.setCallback(this);
         u7Var2.x(an.o());
-        u7Var2.n(0.3f, 165L, d93Var);
+        u7Var2.n(0.3f, 165L, c93Var);
         u7Var2.w(an.O(14.0f));
         TextPaint textPaint2 = u7Var2.a;
         textPaint2.setStyle(style);
         textPaint2.setStrokeWidth(an.O(0.3f));
-        u7Var2.b = qo6.a0 ? 3 : 5;
+        u7Var2.b = oo6.a0 ? 3 : 5;
         paint.setColor(0);
         paint.setShadowLayer(an.O(1.33f), 0.0f, an.O(0.33f), 1056964608);
         ColorMatrix colorMatrix = new ColorMatrix();
         an.i(colorMatrix, -0.4f);
         an.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int u0 = ord.u0(ord.A8, krdVar);
+        int u0 = fqd.u0(fqd.A8, bqdVar);
         this.b0 = u0;
         paint2.setColor(u0);
         boolean z = an.B(paint2.getColor()) <= 0.721f;
         this.P = z;
         u7Var.u(z ? -1 : -16777216);
         u7Var2.u(this.P ? -1 : -16777216);
-        paint4.setColor(ord.q1(0.025f, -16777216));
-        paint3.setColor(ord.q1(0.35f, -1));
-        paint6.setColor(ord.q1(0.2f, -1));
+        paint4.setColor(fqd.q1(0.025f, -16777216));
+        paint3.setColor(fqd.q1(0.35f, -1));
+        paint6.setColor(fqd.q1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
@@ -181,9 +181,9 @@ public abstract class y7 extends FrameLayout implements hrd {
     }
 
     public final int c(float f) {
-        int i = ord.bk;
-        krd krdVar = this.y;
-        return gr2.f(x0h.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), ord.u0(i, krdVar), ord.u0(ord.ck, krdVar));
+        int i = fqd.bk;
+        bqd bqdVar = this.y;
+        return fr2.f(lzg.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), fqd.u0(i, bqdVar), fqd.u0(fqd.ck, bqdVar));
     }
 
     public final void d(boolean z, float f) {
@@ -192,14 +192,14 @@ public abstract class y7 extends FrameLayout implements hrd {
             valueAnimator.cancel();
             this.a0 = null;
         }
-        float a = x0h.a(f, 0.0f, 1.0f);
+        float a = lzg.a(f, 0.0f, 1.0f);
         byte b = 1;
         if (z) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, a);
             this.a0 = ofFloat;
             ofFloat.addUpdateListener(new f0(this, b));
             this.a0.addListener(new v7(this, a, (byte) 0));
-            this.a0.setInterpolator(d93.h);
+            this.a0.setInterpolator(c93.h);
             this.a0.setDuration(220L);
             this.a0.start();
         } else {
@@ -209,14 +209,14 @@ public abstract class y7 extends FrameLayout implements hrd {
         x7 x7Var = (x7) this;
         String str = x7Var.l0;
         if (str == null) {
-            str = c8b.a((a * 2.8f) + 0.2f).concat("x");
+            str = d7b.a((a * 2.8f) + 0.2f).concat("x");
         }
         u7 u7Var = this.c;
         if (!TextUtils.equals(u7Var.i, str)) {
             u7Var.a();
             u7Var.t(str, true, true);
         }
-        String concat = x7Var.l0 != null ? c8b.a((2.8f * a) + 0.2f).concat("x") : null;
+        String concat = x7Var.l0 != null ? d7b.a((2.8f * a) + 0.2f).concat("x") : null;
         if (concat != null) {
             u7 u7Var2 = this.d;
             if (!TextUtils.equals(u7Var2.i, concat)) {
@@ -317,14 +317,14 @@ public abstract class y7 extends FrameLayout implements hrd {
             }
         }
         boolean z2 = this.R;
-        krd krdVar = this.y;
+        bqd bqdVar = this.y;
         if (z2) {
-            Drawable q0 = ord.q0();
+            Drawable q0 = fqd.q0();
             if (q0 instanceof ColorDrawable) {
                 u0 = ((ColorDrawable) q0).getColor();
             } else {
                 Pair pair = null;
-                Bitmap bitmap = q0 instanceof zu7 ? ((zu7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
+                Bitmap bitmap = q0 instanceof lu7 ? ((lu7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
                 if (bitmap != null) {
                     int i6 = iArr[0];
                     Point point = an.q;
@@ -348,12 +348,12 @@ public abstract class y7 extends FrameLayout implements hrd {
                     this.S = linearGradient;
                     this.M.setShader(linearGradient);
                 }
-                u0 = ord.q1(0.25f, ord.u0(ord.X5, krdVar));
+                u0 = fqd.q1(0.25f, fqd.u0(fqd.X5, bqdVar));
             }
         } else {
-            u0 = ord.u0(ord.X5, krdVar);
-            if (!ord.I.o()) {
-                u0 = ord.s(u0, ord.q1(0.18f, -16777216));
+            u0 = fqd.u0(fqd.X5, bqdVar);
+            if (!fqd.I.o()) {
+                u0 = fqd.s(u0, fqd.q1(0.18f, -16777216));
             }
         }
         i5 = u0;
@@ -372,7 +372,7 @@ public abstract class y7 extends FrameLayout implements hrd {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), TLObject.FLAG_30);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + an.M(44.0f), TLObject.FLAG_30));
-        boolean z = pxa.o() >= 2 && il6.e(256);
+        boolean z = pwa.o() >= 2 && gl6.e(256);
         if (this.x && this.f == null && !this.d0 && z) {
             this.e0.run();
         }
@@ -408,9 +408,9 @@ public abstract class y7 extends FrameLayout implements hrd {
                             i++;
                         }
                     }
-                    jhe jheVar = this.b;
-                    if (jheVar != null) {
-                        jheVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    xfe xfeVar = this.b;
+                    if (xfeVar != null) {
+                        xfeVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
@@ -432,9 +432,9 @@ public abstract class y7 extends FrameLayout implements hrd {
             }
             boolean z = !this.j0;
             d(false, max);
-            jhe jheVar2 = this.b;
-            if (jheVar2 != null) {
-                jheVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            xfe xfeVar2 = this.b;
+            if (xfeVar2 != null) {
+                xfeVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -462,8 +462,8 @@ public abstract class y7 extends FrameLayout implements hrd {
         invalidate();
     }
 
-    public void setOnValueChange(jhe jheVar) {
-        this.b = jheVar;
+    public void setOnValueChange(xfe xfeVar) {
+        this.b = xfeVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -481,13 +481,13 @@ public abstract class y7 extends FrameLayout implements hrd {
         this.d.u(i);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         int u0;
         Paint paint = this.I;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.b0 && (u0 = ord.u0(ord.A8, this.y)) != this.b0) {
+                if (paint.getColor() == this.b0 && (u0 = fqd.u0(fqd.A8, this.y)) != this.b0) {
                     this.b0 = u0;
                     paint.setColor(u0);
                     boolean z = an.B(u0) <= 0.721f;
@@ -504,7 +504,7 @@ public abstract class y7 extends FrameLayout implements hrd {
                     }
                 }
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
                 return;
             }
         }
@@ -515,7 +515,7 @@ public abstract class y7 extends FrameLayout implements hrd {
         invalidate();
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 }

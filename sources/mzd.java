@@ -1,65 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public enum mzd extends u0e {
-    public mzd() {
-        super("AttributeValue_unquoted", 39);
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mzd extends p7 {
+    public boolean a = false;
+    public final /* synthetic */ rzd b;
+
+    public mzd(rzd rzdVar) {
+        this.b = rzdVar;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        String h = in1Var.h(u0e.L0);
-        if (h.length() > 0) {
-            eydVar.i.w(h);
+    @Override // p7
+    public final void h() {
+        rzd rzdVar = this.b;
+        byte b = 0;
+        if (rzdVar.a.getVisibility() != 0) {
+            rzdVar.a.setVisibility(0);
+            rzdVar.a.setAlpha(0.0f);
         }
-        char d = in1Var.d();
-        if (d == 0) {
-            eydVar.m(this);
-            eydVar.i.v((char) 65533);
-            return;
+        rzdVar.r.setVisibility(8);
+        rzdVar.d.f();
+        rzdVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        rzdVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new lzd(this, b)).start();
+        this.a = false;
+    }
+
+    @Override // p7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        qzd qzdVar = this.b.e;
+        if (qzdVar.e != null) {
+            Utilities.g.a(qzdVar.e);
+            qzdVar.e = null;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '`') {
-                pyd pydVar = u0e.a;
-                if (d == 65535) {
-                    eydVar.l(this);
-                    eydVar.c = pydVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    if (d == '&') {
-                        int[] c = eydVar.c('>', true);
-                        zxd zxdVar = eydVar.i;
-                        if (c != null) {
-                            zxdVar.x(c);
-                            return;
-                        } else {
-                            zxdVar.v('&');
-                            return;
-                        }
-                    }
-                    if (d != '\'') {
-                        switch (d) {
-                            case e38.w0 /* 60 */:
-                            case e38.x0 /* 61 */:
-                                break;
-                            case e38.y0 /* 62 */:
-                                eydVar.k();
-                                eydVar.c = pydVar;
-                                break;
-                            default:
-                                eydVar.i.v(d);
-                                break;
-                        }
-                        return;
-                    }
-                }
+        byte b = 0;
+        byte b2 = 1;
+        if (TextUtils.isEmpty(obj)) {
+            qzdVar.c.clear();
+            qzdVar.d.clear();
+            qzdVar.f();
+            qzdVar.h.r.setVisibility(8);
+        } else {
+            int i = qzdVar.f + 1;
+            qzdVar.f = i;
+            iv3 iv3Var = Utilities.g;
+            pzd pzdVar = new pzd(qzdVar, obj, i, b);
+            qzdVar.e = pzdVar;
+            iv3Var.c(pzdVar, 300L);
+        }
+        if (this.a || TextUtils.isEmpty(obj)) {
+            if (this.a && TextUtils.isEmpty(obj)) {
+                h();
+                return;
             }
-            eydVar.m(this);
-            eydVar.i.v(d);
             return;
         }
-        eydVar.c = u0e.a0;
+        if (this.b.s.getVisibility() != 0) {
+            this.b.s.setVisibility(0);
+            this.b.s.setAlpha(0.0f);
+        }
+        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new lzd(this, b2)).start();
+        this.b.e.d.clear();
+        this.b.e.c.clear();
+        this.b.e.f();
+        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+        this.a = true;
     }
 }

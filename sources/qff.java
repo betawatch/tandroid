@@ -1,24 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qff implements ev2, sqh {
-    public final /* synthetic */ byte a;
+public final class qff extends c4 {
+    public static final Parcelable.Creator<qff> CREATOR = new vjf(16);
+    public final String a;
 
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    public qff(String str) {
+        this.a = str;
     }
 
-    @Override // ev2
-    public final Object x(jq2 jq2Var) {
-        switch (this.a) {
-            case 0:
-                return new yff();
-            default:
-                return new zn2((byte) 0);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof qff) {
+            return og1.d(this.a, ((qff) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.s(parcel, r);
     }
 }

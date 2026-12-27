@@ -1,37 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dza implements zo5 {
-    public final /* synthetic */ s1b a;
+public final class dza extends q0b {
+    public final /* synthetic */ t0b K;
 
-    public dza(s1b s1bVar) {
-        this.a = s1bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dza(t0b t0bVar, Context context) {
+        super(t0bVar, context, 0, false);
+        this.K = t0bVar;
     }
 
-    @Override // zo5
-    public final void a(ap5 ap5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        ap5Var.presentFragment(new rx1(bundle), true);
-        h0b h0bVar = this.a.I;
-        e eVar = h0bVar.r.k1;
-        if (h0bVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(h0bVar.n, true);
-            h0bVar.n = 0;
-        }
-        h0bVar.d.clear();
-        h0bVar.e = false;
-        h0bVar.h = false;
-        h0bVar.E(0L);
-        TLRPC.User b2 = eVar.getMessagesController().b2(Long.valueOf(h0bVar.F()));
-        if (b2 != null) {
-            eVar.getMessagesController().k3(b2, eVar.getClassGuid(), true, null);
+    @Override // q0b, un9
+    public final void f() {
+        super.f();
+        t0b t0bVar = this.K;
+        pza Q = t0bVar.Q(8);
+        if (Q != null) {
+            mya myaVar = Q.r;
+            gob gobVar = this.s;
+            myaVar.e(gobVar != null && (gobVar.k() || (t0bVar.f0() && this.s.g() > 0)), true);
         }
     }
 }

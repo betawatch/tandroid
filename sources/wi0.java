@@ -6,152 +6,152 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class wi0 {
-    public final ea5 a;
-    public final bb5 b;
+    public final da5 a;
+    public final ab5 b;
     public final go0 c;
     public final go0 d;
     public final go0 e;
-    public final cb5 f;
+    public final bb5 f;
     public final go0 g;
-    public final t95 h;
-    public final fb5 i;
-    public final fb5 j;
+    public final s95 h;
+    public final eb5 i;
+    public final eb5 j;
     public Runnable k;
-    public final wa5 l;
+    public final va5 l;
     public boolean m;
     public FrameLayout n;
     public ViewGroup o;
-    public av5 p;
+    public yu5 p;
 
-    public wi0(ea5 ea5Var, ba5 ba5Var) {
-        this.a = ea5Var;
-        ea5Var.a = new tg0(this, (byte) 2);
-        bb5 bb5Var = new bb5();
-        this.b = bb5Var;
-        bb5Var.a(ba5Var.c());
-        ea5Var.G.add(new ca5(bb5Var, ba5Var));
-        this.d = new go0(bb5Var, bb5Var, bb5Var);
+    public wi0(da5 da5Var, aa5 aa5Var) {
+        this.a = da5Var;
+        da5Var.a = new tg0(this, (byte) 2);
+        ab5 ab5Var = new ab5();
+        this.b = ab5Var;
+        ab5Var.a(aa5Var.h());
+        da5Var.G.add(new ba5(ab5Var, aa5Var));
+        this.d = new go0(ab5Var, ab5Var, ab5Var);
         if (Build.VERSION.SDK_INT < 31) {
-            this.l = db5.a;
+            this.l = cb5.a;
             this.h = null;
             this.i = null;
             this.j = null;
-            go0 go0Var = new go0(bb5Var, bb5Var, bb5Var);
+            go0 go0Var = new go0(ab5Var, ab5Var, ab5Var);
             this.c = go0Var;
-            go0Var.j = ea5Var;
+            go0Var.j = da5Var;
             this.f = null;
             this.e = go0Var;
             this.g = go0Var;
             return;
         }
-        t95 t95Var = new t95();
-        this.h = t95Var;
-        fb5 fb5Var = new fb5(bb5Var);
-        fb5Var.f = bb5Var;
-        fb5Var.h = t95Var.d(2);
-        this.i = fb5Var;
-        fb5 fb5Var2 = new fb5(bb5Var);
-        this.j = fb5Var2;
-        fb5Var2.f = bb5Var;
-        fb5Var2.h = t95Var.d(3);
-        go0 go0Var2 = new go0(fb5Var, fb5Var2, bb5Var);
+        s95 s95Var = new s95();
+        this.h = s95Var;
+        eb5 eb5Var = new eb5(ab5Var);
+        eb5Var.f = ab5Var;
+        eb5Var.h = s95Var.d(2);
+        this.i = eb5Var;
+        eb5 eb5Var2 = new eb5(ab5Var);
+        this.j = eb5Var2;
+        eb5Var2.f = ab5Var;
+        eb5Var2.h = s95Var.d(3);
+        go0 go0Var2 = new go0(eb5Var, eb5Var2, ab5Var);
         this.c = go0Var2;
-        go0Var2.j = ea5Var;
+        go0Var2.j = da5Var;
         go0Var2.k = true;
-        cb5 cb5Var = new cb5(fb5Var, fb5Var2);
-        this.f = cb5Var;
-        go0 go0Var3 = new go0(fb5Var2, fb5Var2, bb5Var);
+        bb5 bb5Var = new bb5(eb5Var, eb5Var2);
+        this.f = bb5Var;
+        go0 go0Var3 = new go0(eb5Var2, eb5Var2, ab5Var);
         this.g = go0Var3;
-        go0Var3.j = ea5Var;
-        go0 go0Var4 = new go0(cb5Var, fb5Var2, bb5Var);
+        go0Var3.j = da5Var;
+        go0 go0Var4 = new go0(bb5Var, eb5Var2, ab5Var);
         this.e = go0Var4;
-        go0Var4.j = ea5Var;
+        go0Var4.j = da5Var;
         go0Var4.k = true;
-        this.l = t95Var.d(1);
+        this.l = s95Var.d(1);
     }
 
-    public static ka5 a(ea5 ea5Var, wa5 wa5Var, bb5 bb5Var, View view) {
-        ka5 ka5Var = new ka5(wa5Var);
-        la5 la5Var = new la5(an.M(32.0f));
-        la5 la5Var2 = new la5(an.M(56.0f));
-        la5 la5Var3 = new la5(an.M(48.0f));
-        if (ka5Var.y != 1) {
-            ka5Var.y = 1;
-            ka5Var.w = true;
-            ka5Var.x = true;
-            ka5Var.invalidateSelf();
+    public static ja5 a(da5 da5Var, va5 va5Var, ab5 ab5Var, View view) {
+        ja5 ja5Var = new ja5(va5Var);
+        ka5 ka5Var = new ka5(an.M(32.0f));
+        ka5 ka5Var2 = new ka5(an.M(56.0f));
+        ka5 ka5Var3 = new ka5(an.M(48.0f));
+        if (ja5Var.y != 1) {
+            ja5Var.y = 1;
+            ja5Var.w = true;
+            ja5Var.x = true;
+            ja5Var.invalidateSelf();
         }
-        ka5Var.K = bb5Var;
-        ka5Var.w = true;
-        ka5Var.updateColors();
-        ka5Var.invalidateSelf();
-        ka5Var.M = (short) 160;
-        bb5 bb5Var2 = ka5Var.K;
-        if (bb5Var2 != null) {
-            ka5Var.L = ord.q1(0.627451f, bb5Var2.b);
+        ja5Var.K = ab5Var;
+        ja5Var.w = true;
+        ja5Var.updateColors();
+        ja5Var.invalidateSelf();
+        ja5Var.M = (short) 160;
+        ab5 ab5Var2 = ja5Var.K;
+        if (ab5Var2 != null) {
+            ja5Var.L = fqd.q1(0.627451f, ab5Var2.b);
         }
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.H = la5Var;
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.I = la5Var2;
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.O = (short) 210;
-        bb5 bb5Var3 = ka5Var.K;
-        if (bb5Var3 != null) {
-            ka5Var.N = ord.q1(0.8235294f, bb5Var3.b);
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.H = ka5Var;
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.I = ka5Var2;
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.O = (short) 210;
+        ab5 ab5Var3 = ja5Var.K;
+        if (ab5Var3 != null) {
+            ja5Var.N = fqd.q1(0.8235294f, ab5Var3.b);
         }
-        ka5Var.x = true;
-        ka5Var.invalidateSelf();
-        ka5Var.J = la5Var3;
-        ka5Var.x = true;
-        ka5Var.invalidateSelf();
-        ea5Var.c.add(new da5(view, ka5Var));
-        return ka5Var;
+        ja5Var.x = true;
+        ja5Var.invalidateSelf();
+        ja5Var.J = ka5Var3;
+        ja5Var.x = true;
+        ja5Var.invalidateSelf();
+        da5Var.c.add(new ca5(view, ja5Var));
+        return ja5Var;
     }
 
-    public static ka5 c(ea5 ea5Var, wa5 wa5Var, bb5 bb5Var, View view, int i, int i2, int i3) {
-        ka5 ka5Var = new ka5(wa5Var);
-        if (ka5Var.y != 4) {
-            ka5Var.y = 4;
-            ka5Var.w = true;
-            ka5Var.x = true;
-            ka5Var.invalidateSelf();
+    public static ja5 c(da5 da5Var, va5 va5Var, ab5 ab5Var, View view, int i, int i2, int i3) {
+        ja5 ja5Var = new ja5(va5Var);
+        if (ja5Var.y != 4) {
+            ja5Var.y = 4;
+            ja5Var.w = true;
+            ja5Var.x = true;
+            ja5Var.invalidateSelf();
         }
-        ka5Var.K = bb5Var;
-        ka5Var.w = true;
-        ka5Var.updateColors();
-        ka5Var.invalidateSelf();
-        ka5Var.M = (short) 160;
-        bb5 bb5Var2 = ka5Var.K;
-        if (bb5Var2 != null) {
-            ka5Var.L = ord.q1(0.627451f, bb5Var2.b);
+        ja5Var.K = ab5Var;
+        ja5Var.w = true;
+        ja5Var.updateColors();
+        ja5Var.invalidateSelf();
+        ja5Var.M = (short) 160;
+        ab5 ab5Var2 = ja5Var.K;
+        if (ab5Var2 != null) {
+            ja5Var.L = fqd.q1(0.627451f, ab5Var2.b);
         }
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.H = new la5(i);
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.I = new la5(i2);
-        ka5Var.w = true;
-        ka5Var.invalidateSelf();
-        ka5Var.O = (short) 210;
-        bb5 bb5Var3 = ka5Var.K;
-        if (bb5Var3 != null) {
-            ka5Var.N = ord.q1(0.8235294f, bb5Var3.b);
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.H = new ka5(i);
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.I = new ka5(i2);
+        ja5Var.w = true;
+        ja5Var.invalidateSelf();
+        ja5Var.O = (short) 210;
+        ab5 ab5Var3 = ja5Var.K;
+        if (ab5Var3 != null) {
+            ja5Var.N = fqd.q1(0.8235294f, ab5Var3.b);
         }
-        ka5Var.x = true;
-        ka5Var.invalidateSelf();
-        ka5Var.J = new la5(i3);
-        ka5Var.x = true;
-        ka5Var.invalidateSelf();
-        ea5Var.c.add(new da5(view, ka5Var));
-        return ka5Var;
+        ja5Var.x = true;
+        ja5Var.invalidateSelf();
+        ja5Var.J = new ka5(i3);
+        ja5Var.x = true;
+        ja5Var.invalidateSelf();
+        da5Var.c.add(new ca5(view, ja5Var));
+        return ja5Var;
     }
 
     public static int g(int i) {
@@ -171,59 +171,59 @@ public final class wi0 {
         viewGroup.setPadding(0, i6, 0, (i2 + i4) - i7);
     }
 
-    public final ka5 b(View view) {
+    public final ja5 b(View view) {
         return a(this.a, this.l, this.b, view);
     }
 
-    public final ka5 d(View view) {
+    public final ja5 d(View view) {
         return c(this.a, this.l, this.b, view, an.M(28.0f), an.M(40.0f), an.M(30.0f));
     }
 
-    public final fb5 e() {
-        if (ea5.f().a) {
+    public final eb5 e() {
+        if (da5.f().a) {
             return this.j;
         }
         return null;
     }
 
-    public final fb5 f() {
-        if (ea5.f().a) {
+    public final eb5 f() {
+        if (da5.f().a) {
             return this.i;
         }
         return null;
     }
 
-    public final void j(FrameLayout frameLayout, oo9 oo9Var, View view, krd krdVar) {
+    public final void j(FrameLayout frameLayout, pn9 pn9Var, View view, bqd bqdVar) {
         this.n = frameLayout;
-        this.o = oo9Var;
-        oo9Var.setCaptureSectionsDecoratorAllowed(true);
-        this.p = new vi0(oo9Var, frameLayout, (byte) 1);
-        this.a.b(oo9Var);
-        oo9Var.setClipToPadding(false);
-        l(frameLayout, view, krdVar);
+        this.o = pn9Var;
+        pn9Var.setCaptureSectionsDecoratorAllowed(true);
+        this.p = new vi0(pn9Var, frameLayout, (byte) 1);
+        this.a.b(pn9Var);
+        pn9Var.setClipToPadding(false);
+        l(frameLayout, view, bqdVar);
     }
 
-    public final void k(FrameLayout frameLayout, View view, krd krdVar) {
+    public final void k(FrameLayout frameLayout, View view, bqd bqdVar) {
         this.n = frameLayout;
         this.o = null;
-        l(frameLayout, view, krdVar);
+        l(frameLayout, view, bqdVar);
     }
 
-    public final void l(FrameLayout frameLayout, View view, krd krdVar) {
+    public final void l(FrameLayout frameLayout, View view, bqd bqdVar) {
         if (view != null) {
             an.F2(view);
-            frameLayout.addView(view, tzg.e(-1, -2, 48));
-            boolean z = view instanceof n4b;
+            frameLayout.addView(view, hyg.e(-1, -2, 48));
+            boolean z = view instanceof o3b;
             go0 go0Var = this.c;
             if (z) {
-                n4b n4bVar = (n4b) view;
-                n4bVar.setExtraHeight(an.M(6.0f));
-                jo0 m = r1g.m(krdVar);
-                n4bVar.d0 = go0Var;
-                n4bVar.e0 = m;
-                n4bVar.C();
-                n4bVar.E0 = this.e;
-                n4bVar.F0 = this.f;
+                o3b o3bVar = (o3b) view;
+                o3bVar.setExtraHeight(an.M(6.0f));
+                jo0 m = d0g.m(bqdVar);
+                o3bVar.d0 = go0Var;
+                o3bVar.e0 = m;
+                o3bVar.C();
+                o3bVar.E0 = this.e;
+                o3bVar.F0 = this.f;
                 return;
             }
             if (view instanceof a) {
@@ -232,7 +232,7 @@ public final class wi0 {
                 aVar.setCenterTitleAndGlass(true);
                 aVar.setExtraHeight(an.M(6.0f));
                 aVar.X0 = true;
-                aVar.U(go0Var, r1g.m(krdVar), false);
+                aVar.U(go0Var, d0g.m(bqdVar), false);
             }
         }
     }

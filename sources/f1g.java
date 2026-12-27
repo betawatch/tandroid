@@ -1,38 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class f1g extends ydg {
-    private static final f1g zzb;
-    private int zzd;
-    private j2g zze;
-    private j2g zzf;
-    private int zzg;
+public final class f1g {
+    public static final f1g b = new f1g(0);
+    public static final f1g c = new f1g(1);
+    public static final f1g d = new f1g(2);
+    public static final f1g e = new f1g(3);
+    public static final f1g f = new f1g(4);
+    public static final f1g g = new f1g(5);
+    public static final f1g h = new f1g(6);
+    public static final f1g i = new f1g(7);
+    public final /* synthetic */ byte a;
 
-    static {
-        f1g f1gVar = new f1g();
-        zzb = f1gVar;
-        ydg.k(f1g.class, f1gVar);
+    public /* synthetic */ f1g(byte b2) {
+        this.a = b2;
     }
 
-    @Override // ydg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean a(int i2) {
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                        }
+                }
+                break;
+            case 2:
+                if (vsf.b(i2) != 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : iug.e : iug.d : iug.c : iug.b) != null) {
+                    break;
+                }
+                break;
+            case 4:
+                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
+                    break;
+                }
+            case 5:
+                switch (i2) {
+                }
+            case 6:
+                switch (i2) {
+                }
+            default:
+                if (i2 == 0 || i2 == 1) {
+                    break;
+                }
         }
-        if (i2 == 2) {
-            return new pmg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", u2g.b});
-        }
-        if (i2 == 3) {
-            return new f1g();
-        }
-        if (i2 == 4) {
-            return new a1g(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return true;
     }
 }

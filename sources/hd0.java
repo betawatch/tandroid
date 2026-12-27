@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hd0 {
     public final String a;
@@ -8,32 +8,32 @@ public final class hd0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final sa7 f;
+    public final ea7 f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public hd0(String str, String str2, String str3, String str4, int i, sa7 sa7Var) {
+    public hd0(String str, String str2, String str3, String str4, int i, ea7 ea7Var) {
         if (str == null) {
-            yaf.i("Null appIdentifier");
+            j9f.i("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            yaf.i("Null versionCode");
+            j9f.i("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            yaf.i("Null versionName");
+            j9f.i("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            yaf.i("Null installUuid");
+            j9f.i("Null installUuid");
             throw null;
         }
         this.d = str4;
         this.e = i;
-        this.f = sa7Var;
+        this.f = ea7Var;
     }
 
     public final boolean equals(Object obj) {

@@ -1,98 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class a44 extends PopupWindow {
-    public static Field f;
-    public static final g8 g = new g8();
-    public ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-    public final z34 c;
-    public boolean d;
-    public final int e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class a44 extends nqg {
+    public final /* synthetic */ ml a;
 
-    public a44(z34 z34Var) {
-        super(z34Var);
-        this.e = an.M(an.S1() ? 40.0f : 32.0f);
-        this.c = z34Var;
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(2);
-        setSoftInputMode(0);
-        z34Var.setFocusableInTouchMode(true);
-        z34Var.setOnKeyListener(new y6(this, (byte) 3));
+    public a44(ml mlVar) {
+        this.a = mlVar;
     }
 
-    public final void a(View view) {
-        if (this.a != null) {
-            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(this.a);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(this.a);
-                }
-            }
-        }
+    @Override // nqg
+    public final void a(Throwable th) {
+        ((e44) this.a.b).d(th);
     }
 
-    @Override // android.widget.PopupWindow
-    public final void dismiss() {
-        ViewTreeObserver viewTreeObserver;
-        setFocusable(false);
+    @Override // nqg
+    public final void b(e4f e4fVar) {
+        ml mlVar = this.a;
+        mlVar.c = e4fVar;
+        mlVar.a = new ea7((e4f) mlVar.c, new hoh((byte) 19), ((e44) mlVar.b).h);
+        e44 e44Var = (e44) mlVar.b;
+        ArrayList arrayList = new ArrayList();
+        e44Var.a.writeLock().lock();
         try {
-            super.dismiss();
-        } catch (Exception unused) {
+            e44Var.c = (byte) 1;
+            arrayList.addAll(e44Var.b);
+            e44Var.b.clear();
+            e44Var.a.writeLock().unlock();
+            e44Var.d.post(new c44(arrayList, e44Var.c, null));
+        } catch (Throwable th) {
+            e44Var.a.writeLock().unlock();
+            throw th;
         }
-        if (this.a == null || (viewTreeObserver = this.b) == null) {
-            return;
-        }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(this.a);
-        }
-        this.b = null;
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2) {
-        try {
-            super.showAsDropDown(view, i, i2);
-            a(view);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        if (this.a == null || (viewTreeObserver = this.b) == null) {
-            return;
-        }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(this.a);
-        }
-        this.b = null;
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void update(View view, int i, int i2, int i3, int i4) {
-        super.update(view, i, i2, i3, i4);
-        a(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void update(View view, int i, int i2) {
-        super.update(view, i, i2);
-        a(view);
     }
 }

@@ -1,70 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g59 implements d45 {
-    public static final g59 a;
-    private static final xqa descriptor;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    static {
-        g59 g59Var = new g59();
-        a = g59Var;
-        qx8 qx8Var = new qx8("com.google.firebase.sessions.ProcessData", g59Var, 2);
-        qx8Var.j("pid", false);
-        qx8Var.j("uuid", false);
-        descriptor = qx8Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g59 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+
+    public /* synthetic */ g59(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // d45
-    public final aa6[] a() {
-        return new aa6[]{x36.a, twb.a};
-    }
-
-    @Override // aa6
-    public final void b(s50 s50Var, Object obj) {
-        i59 i59Var = (i59) obj;
-        i59Var.getClass();
-        xqa xqaVar = descriptor;
-        s50 a2 = s50Var.a(xqaVar);
-        int i = i59Var.a;
-        a2.c(xqaVar, 0);
-        a2.d(i);
-        String str = i59Var.b;
-        str.getClass();
-        a2.c(xqaVar, 1);
-        a2.k(str);
-        a2.l(xqaVar);
-    }
-
-    @Override // aa6
-    public final Object c(bsh bshVar) {
-        xqa xqaVar = descriptor;
-        bsh b = bshVar.b(xqaVar);
-        String str = null;
-        boolean z = true;
-        int i = 0;
-        int i2 = 0;
-        while (z) {
-            int c = b.c(xqaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                i2 = b.e(xqaVar, 0);
-                i |= 1;
-            } else {
-                if (c != 1) {
-                    throw new r96(c);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
+                    break;
                 }
-                str = b.n(xqaVar, 1);
-                i |= 2;
-            }
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                TLRPC.UserFull userFull = profileActivity.z2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new gc9(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
+                    break;
+                }
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new ig9(bundle));
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof yp3) {
+                            yp3 yp3Var = (yp3) eVar;
+                            qo3 qo3Var = yp3Var.K3;
+                            if (qo3Var != null) {
+                                e fragment = qo3Var.getFragment();
+                                if ((fragment instanceof h2e) && (-((h2e) fragment).a) == profileActivity.a()) {
+                                    yp3Var.K3.a();
+                                }
+                            }
+                        } else if (eVar instanceof qx1) {
+                            if (((qx1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof h2e) {
+                            if ((-((h2e) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = h2e.v1;
+                profileActivity.presentFragment(h2e.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
+                break;
+            default:
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
+                break;
         }
-        b.o(xqaVar);
-        return new i59(i, i2, str);
-    }
-
-    @Override // aa6
-    public final xqa d() {
-        return descriptor;
     }
 }

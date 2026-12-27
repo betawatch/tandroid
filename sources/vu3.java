@@ -1,80 +1,263 @@
 // default package
 
 import android.graphics.LinearGradient;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.view.inputmethod.BaseInputConnection;
+import android.widget.EditText;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class vu3 extends CharacterStyle implements UpdateAppearance {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class vu3 {
+    public final TextView a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean g;
+    public ft3 h;
+    public ru3 i;
+    public uu3 j;
+    public LinearGradient k;
+    public float m;
+    public float f = 0.5f;
+    public final Matrix l = new Matrix();
+    public final o1 n = new o1(this, 25);
 
-    public /* synthetic */ vu3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vu3(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        float z;
-        float z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wu3 wu3Var = (wu3) obj;
-                LinearGradient linearGradient = wu3Var.k;
-                if (linearGradient != null && wu3Var.m > 0.0f) {
-                    textPaint.setShader(linearGradient);
-                    textPaint.setColor(-1);
-                    break;
-                }
-                break;
-            case 1:
-                zte zteVar = (zte) obj;
-                float f = (bue.W3 - zteVar.c) / 360.0f;
-                if (f <= 0.0f) {
-                    z = zteVar.d;
-                } else if (f >= 1.0f) {
-                    z = 1.0f;
-                } else {
-                    float f2 = zteVar.d;
-                    z = kl4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
-                }
-                float max = Math.max(0.0f, Math.min(1.0f, (((bue.W3 - zteVar.c) / 1500.0f) - 0.2f) / 0.8f));
-                float B = ayb.B(max, 2.0f, 3.0f, max * max);
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(gr2.f(B, bue.X3, bue.Y3));
-                textPaint.setAlpha((int) (alpha * z));
-                float f3 = bue.Z3;
-                if (f3 > 0.0f && B < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, ord.q1((1.0f - B) * 0.55f * z, bue.X3));
-                    break;
-                }
-                break;
-            default:
-                nue nueVar = (nue) obj;
-                float f4 = (oue.h2 - nueVar.c) / 360.0f;
-                if (f4 <= 0.0f) {
-                    z2 = nueVar.d;
-                } else if (f4 >= 1.0f) {
-                    z2 = 1.0f;
-                } else {
-                    float f5 = nueVar.d;
-                    z2 = kl4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
-                }
-                float b2 = oue.b((((oue.h2 - nueVar.c) / 1900.0f) - 0.2f) / 0.8f);
-                float B2 = ayb.B(b2, 2.0f, 3.0f, b2 * b2);
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(gr2.f(B2, oue.d2, oue.e2));
-                textPaint.setAlpha((int) (alpha2 * z2));
-                if (B2 < 1.0f) {
-                    textPaint.setShadowLayer(oue.f2, 0.0f, 0.0f, ord.q1((1.0f - B2) * 0.55f * z2, oue.d2));
-                    break;
-                }
-                break;
+    public static float b(float f) {
+        return f < 0.5f ? uwb.C(f, 4.0f, f, f) : 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+    }
+
+    public final void a() {
+        Editable editableText = this.a.getEditableText();
+        if (editableText == null) {
+            return;
         }
+        for (su3 su3Var : (su3[]) editableText.getSpans(0, editableText.length(), su3.class)) {
+            editableText.removeSpan(su3Var);
+        }
+        for (tu3 tu3Var : (tu3[]) editableText.getSpans(0, editableText.length(), tu3.class)) {
+            editableText.removeSpan(tu3Var);
+        }
+        for (ru3 ru3Var : (ru3[]) editableText.getSpans(0, editableText.length(), ru3.class)) {
+            editableText.removeSpan(ru3Var);
+        }
+        this.i = null;
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        this.b = i;
+        this.c = i2;
+        this.d = qt3.e(z ? -10777345 : -15374904);
+        this.e = qt3.e(z ? -6128385 : -15823740);
+        this.f = z ? 0.6f : 0.75f;
+        this.k = null;
+    }
+
+    public final void d(Editable editable, int i) {
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        long uptimeMillis = SystemClock.uptimeMillis();
+        Object obj = this.i;
+        if (obj != null) {
+            int spanStart = editable.getSpanStart(obj);
+            if (spanStart >= 0 && spanStart < max) {
+                ru3 ru3Var = new ru3();
+                ru3Var.a = uptimeMillis;
+                editable.setSpan(ru3Var, spanStart, max, 33);
+            }
+            editable.removeSpan(this.i);
+            this.i = null;
+        }
+        for (Object obj2 : (ru3[]) editable.getSpans(0, length, ru3.class)) {
+            int spanStart2 = editable.getSpanStart(obj2);
+            int spanEnd = editable.getSpanEnd(obj2);
+            editable.removeSpan(obj2);
+            if (spanEnd > spanStart2) {
+                editable.setSpan(obj2, spanStart2, spanEnd, 33);
+            }
+        }
+        if (max < length) {
+            ru3 ru3Var2 = new ru3();
+            this.i = ru3Var2;
+            editable.setSpan(ru3Var2, max, length, 33);
+        }
+        g();
+    }
+
+    public final void e(int i, int i2, String str) {
+        long j;
+        TextView textView = this.a;
+        Editable editableText = textView.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        boolean z = false;
+        int max = Math.max(0, Math.min(i, editableText.length()));
+        String charSequence = editableText.subSequence(max, editableText.length()).toString();
+        if (charSequence.equals(str)) {
+            d(editableText, i2 < 0 ? editableText.length() : max + i2);
+            return;
+        }
+        int min = Math.min(charSequence.length(), str.length());
+        int i3 = 0;
+        while (i3 < min && charSequence.charAt(i3) == str.charAt(i3)) {
+            i3++;
+        }
+        String substring = str.substring(i3);
+        int i4 = 0;
+        for (String str2 : charSequence.substring(i3).trim().split("\\s+")) {
+            int length = str2.length();
+            int i5 = 0;
+            while (true) {
+                if (i5 >= length) {
+                    break;
+                }
+                if (Character.isLetterOrDigit(str2.charAt(i5))) {
+                    i4++;
+                    break;
+                }
+                i5++;
+            }
+        }
+        BaseInputConnection.removeComposingSpans(editableText);
+        int i6 = i3 + max;
+        boolean z2 = i6 == editableText.length();
+        if (z2) {
+            editableText.append((CharSequence) substring);
+        } else {
+            editableText.replace(i6, editableText.length(), substring);
+        }
+        int length2 = substring.length() + i6;
+        if (z2) {
+            i4 = 0;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i7 = 0;
+        int i8 = 0;
+        loop3: while (i6 < length2) {
+            while (i6 < length2) {
+                if (Character.isWhitespace(editableText.charAt(i6))) {
+                    i6++;
+                } else {
+                    int i9 = i6;
+                    while (i9 < length2 && !Character.isWhitespace(editableText.charAt(i9))) {
+                        i9++;
+                    }
+                    boolean z3 = i7 < i4 ? true : z;
+                    int i10 = i6;
+                    while (true) {
+                        if (i10 >= i9) {
+                            break;
+                        }
+                        if (Character.isLetterOrDigit(editableText.charAt(i10))) {
+                            i7++;
+                            break;
+                        }
+                        i10++;
+                    }
+                    int i11 = i7;
+                    long j2 = z3 ? 0L : (i8 * 22) + uptimeMillis;
+                    int i12 = i6;
+                    while (true) {
+                        if (i12 <= 0) {
+                            j = 0;
+                            break;
+                        }
+                        j = 0;
+                        if (Character.isWhitespace(editableText.charAt(i12 - 1))) {
+                            break;
+                        } else {
+                            i12--;
+                        }
+                    }
+                    int i13 = length2;
+                    int i14 = i9;
+                    while (i14 < editableText.length() && !Character.isWhitespace(editableText.charAt(i14))) {
+                        i14++;
+                    }
+                    Object[] objArr = (su3[]) editableText.getSpans(i12, i14, su3.class);
+                    int i15 = max;
+                    int length3 = objArr.length;
+                    int i16 = 0;
+                    while (i16 < length3) {
+                        int i17 = i16;
+                        Object obj = objArr[i17];
+                        int i18 = length3;
+                        if (editableText.getSpanStart(obj) < i14 && editableText.getSpanEnd(obj) > i12) {
+                            editableText.removeSpan(obj);
+                        }
+                        i16 = i17 + 1;
+                        length3 = i18;
+                    }
+                    if (j2 > j) {
+                        tu3 tu3Var = new tu3(j2, this.b);
+                        tu3Var.c = i9 - i6;
+                        editableText.setSpan(tu3Var, i6, i9, 33);
+                    }
+                    int i19 = i6;
+                    editableText.setSpan(new su3(Math.max(uptimeMillis, j2), this.b, this.c), i12, i14, 33);
+                    if (!z3) {
+                        i8 += i9 - i19;
+                    }
+                    i7 = i11;
+                    i6 = i9;
+                    length2 = i13;
+                    max = i15;
+                    z = false;
+                }
+            }
+            break loop3;
+        }
+        d(editableText, i2 < 0 ? editableText.length() : max + i2);
+        if (textView instanceof EditText) {
+            ((EditText) textView).setSelection(editableText.length());
+        }
+        g();
+    }
+
+    public final void f(boolean z) {
+        Editable editableText = this.a.getEditableText();
+        if (editableText != null) {
+            if (!z) {
+                uu3 uu3Var = this.j;
+                if (uu3Var != null) {
+                    this.m = 0.0f;
+                    editableText.removeSpan(uu3Var);
+                    return;
+                }
+                return;
+            }
+            if (this.k == null) {
+                float M = an.M(150.0f);
+                int f = fr2.f(this.f, this.c, this.d);
+                int f2 = fr2.f(this.f, this.c, this.e);
+                this.k = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{this.c, f, fr2.f(0.5f, f, f2), f2, this.c}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.MIRROR);
+            }
+            uu3 uu3Var2 = this.j;
+            byte b = 0;
+            if (uu3Var2 == null) {
+                uu3Var2 = new uu3(this, b);
+                this.j = uu3Var2;
+            }
+            this.m = 1.0f;
+            editableText.setSpan(uu3Var2, 0, editableText.length(), 18);
+            g();
+        }
+    }
+
+    public final void g() {
+        if (this.g) {
+            return;
+        }
+        this.g = true;
+        this.a.postOnAnimation(this.n);
     }
 }

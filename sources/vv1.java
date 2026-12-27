@@ -1,22 +1,28 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vv1 extends ir0 {
-    public final /* synthetic */ zv1 f;
+public final class vv1 extends ViewOutlineProvider {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vv1(zv1 zv1Var, Context context, int i, krd krdVar) {
-        super(i, krdVar, context);
-        this.f = zv1Var;
+    public vv1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // ir0
-    public final int getSideMenuWidth() {
-        rx1 rx1Var = this.f.U;
-        int i = rx1.Yd;
-        return rx1Var.x7();
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

@@ -4,7 +4,7 @@ import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ko implements Comparator {
     public final /* synthetic */ byte a;
@@ -25,16 +25,16 @@ public final /* synthetic */ class ko implements Comparator {
             case 0:
                 return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
             case 1:
-                spanStart = spanned.getSpanStart((ro2) obj2);
-                spanStart2 = spanned.getSpanStart((ro2) obj);
+                spanStart = spanned.getSpanStart((qo2) obj2);
+                spanStart2 = spanned.getSpanStart((qo2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((vpd) obj2);
-                spanStart2 = spanned.getSpanStart((vpd) obj);
+                spanStart = spanned.getSpanStart((mod) obj2);
+                spanStart2 = spanned.getSpanStart((mod) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((l1a) obj2);
-                spanStart2 = spanned.getSpanStart((l1a) obj);
+                spanStart = spanned.getSpanStart((m0a) obj2);
+                spanStart2 = spanned.getSpanStart((m0a) obj);
                 break;
         }
         return spanStart - spanStart2;

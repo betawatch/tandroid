@@ -1,143 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class by5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final dy2 a;
-    public final Context b;
-    public final String c;
-    public final hr4 d;
-    public final mb3 e;
-    public pc0 f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class by5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public by5(Context context, String str, hr4 hr4Var, mb3 mb3Var) {
-        if (context == null) {
-            po6.j("appContext must not be null");
-            throw null;
-        }
-        if (str == null) {
-            po6.j("appIdentifier must not be null");
-            throw null;
-        }
-        this.b = context;
-        this.c = str;
-        this.d = hr4Var;
-        this.e = mb3Var;
-        this.a = new dy2((byte) 1);
-    }
-
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(1:5))|6|(7:18|19|9|10|11|12|13)|8|9|10|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0072, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
-    
-        android.util.Log.w("FirebaseCrashlytics", "Error getting Firebase installation id.", r0);
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final dr4 b(boolean z) {
-        String str;
-        String str2 = null;
-        if (!((Boolean) new z43(0, ta7.s, a53.class, "isNotMainThread", "isNotMainThread()Z", 0, (byte) 2).invoke()).booleanValue()) {
-            String str3 = "Must not be called on a main thread, was called on " + Thread.currentThread().getName() + '.';
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str3, null);
-            }
-        }
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        hr4 hr4Var = this.d;
-        if (z) {
-            try {
-                str = ((rc0) Tasks.await(((gr4) hr4Var).f(), 10000L, timeUnit)).a;
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Error getting Firebase authentication token.", e);
-            }
-            str2 = (String) Tasks.await(((gr4) hr4Var).e(), 10000L, timeUnit);
-            return new dr4(str2, str);
-        }
-        str = null;
-        str2 = (String) Tasks.await(((gr4) hr4Var).e(), 10000L, timeUnit);
-        return new dr4(str2, str);
-    }
-
-    public final synchronized pc0 c() {
-        String str;
-        pc0 pc0Var = this.f;
-        if (pc0Var != null && (pc0Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        bbh bbhVar = bbh.d;
-        bbhVar.w4("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        bbhVar.w4("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            dr4 b = b(false);
-            bbhVar.w4("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
-                } else {
-                    str = string;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float C = rw2.C(getBounds().width(), f, 2.0f, 0.0f);
+                float C2 = rw2.C(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + C;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + C2, f2 + floor, f3 + floor + C2, paint);
+                        i3++;
+                        i = i4;
+                    }
                 }
-                b = new dr4(str, null);
+                return;
             }
-            if (Objects.equals(b.a, string)) {
-                this.f = new pc0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new pc0(a(b.a, sharedPreferences), b.a, b.b);
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float C3 = rw2.C(getBounds().width(), f4, 2.0f, 0.0f);
+            float C4 = rw2.C(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + C3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + C4, f5 + floor2, f6 + floor2 + C4, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
             }
-        } else if (string == null || !string.startsWith("SYN_")) {
-            this.f = new pc0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
-        } else {
-            this.f = new pc0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
         }
-        bbhVar.w4("Install IDs: " + this.f);
-        return this.f;
     }
 
-    public final String d() {
-        String str;
-        dy2 dy2Var = this.a;
-        Context context = this.b;
-        synchronized (dy2Var) {
-            String str2 = dy2Var.b;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
-                }
-                str2 = installerPackageName;
-                dy2Var.b = str2;
-            }
-            str = "".equals(str2) ? null : dy2Var.b;
-        }
-        return str;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

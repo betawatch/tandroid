@@ -35,11 +35,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class m00 extends Dialog {
     public static final DecelerateInterpolator t0 = new DecelerateInterpolator(1.5f);
-    public static final fg4 u0 = new fg4((byte) 0);
+    public static final eg4 u0 = new eg4((byte) 0);
     public byte H;
     public Interpolator I;
     public boolean J;
@@ -54,20 +54,20 @@ public abstract class m00 extends Dialog {
     public boolean S;
     public int T;
     public DialogInterface.OnDismissListener U;
-    public die V;
+    public rge V;
     public l00 W;
     public boolean X;
     public final c00 Y;
     public boolean Z;
-    public final krd a;
+    public final bqd a;
     public float a0;
     public final j00 b;
     public float b0;
     public final View c;
     public TimeAnimator c0;
-    public c42 d;
+    public b42 d;
     public float d0;
-    public final ea5 e;
+    public final da5 e;
     public int e0;
     public final ba f;
     public int f0;
@@ -89,18 +89,18 @@ public abstract class m00 extends Dialog {
     public final int s;
     public final int[] s0;
     public final int w;
-    public t42 x;
+    public s42 x;
     public AnimatorSet y;
 
-    public m00(Context context, krd krdVar) {
+    public m00(Context context, bqd bqdVar) {
         super(context, R.style.TransparentDialog);
-        this.e = new ea5();
+        this.e = new da5();
         byte b = 0;
         ba baVar = new ba(new c00(this, b));
         this.f = baVar;
         this.h = true;
         this.n = (byte) 51;
-        this.I = d93.h;
+        this.I = c93.h;
         d00 d00Var = new d00(this, new c00(this, (byte) 1), b);
         this.K = d00Var;
         this.M = true;
@@ -113,7 +113,7 @@ public abstract class m00 extends Dialog {
         this.m0 = new Rect();
         this.q0 = -1;
         this.s0 = new int[2];
-        this.a = krdVar;
+        this.a = bqdVar;
         Window window = getWindow();
         an.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -125,7 +125,7 @@ public abstract class m00 extends Dialog {
         Rect rect = new Rect();
         Drawable e = w50.e(context, R.drawable.sheet_shadow_round);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(ord.u0(ord.b5, krdVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(fqd.u0(fqd.b5, bqdVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -141,8 +141,8 @@ public abstract class m00 extends Dialog {
         }
         baVar.setAlpha(0);
         l0 l0Var = new l0(this, (byte) 24);
-        WeakHashMap weakHashMap = sne.a;
-        kne.i(j00Var, l0Var);
+        WeakHashMap weakHashMap = dme.a;
+        vle.i(j00Var, l0Var);
         e00 e00Var = new e00(this, j00Var);
         this.L = e00Var;
         d00Var.H = e00Var;
@@ -157,7 +157,7 @@ public abstract class m00 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            mk4.g(e, false);
+            lk4.g(e, false);
         }
     }
 
@@ -169,9 +169,9 @@ public abstract class m00 extends Dialog {
     public void dismiss() {
         long j;
         long j2;
-        q51 q51Var;
-        t42 t42Var;
-        final m72 m72Var;
+        p51 p51Var;
+        s42 s42Var;
+        final l72 l72Var;
         TL_wallet.walletTransaction wallettransaction;
         if (this.Q) {
             return;
@@ -186,88 +186,88 @@ public abstract class m00 extends Dialog {
         }
         c();
         p();
-        if (this.N && (m72Var = (t42Var = (t42) this).F1) != null && t42Var.K1 == m72Var) {
-            final pt0 pt0Var = new pt0(t42Var, (byte) 5);
-            int i = m72Var.M;
-            b1f b1fVar = m72Var.j0;
-            t42 t42Var2 = m72Var.d;
+        if (this.N && (l72Var = (s42Var = (s42) this).F1) != null && s42Var.K1 == l72Var) {
+            final pt0 pt0Var = new pt0(s42Var, (byte) 5);
+            int i = l72Var.M;
+            mze mzeVar = l72Var.j0;
+            s42 s42Var2 = l72Var.d;
             AnimatorSet animatorSet = null;
-            if (!m72Var.c0 && (wallettransaction = m72Var.d1) != null && m72Var.e1 == null && m72Var.f1 == null) {
-                if (m72Var.g1) {
-                    pxe pxeVar = new pxe();
-                    pxeVar.setCurrentAccount(i);
-                    e eVar = t42Var2.n1;
-                    if (eVar != null && eVar.presentFragment(pxeVar, false, true)) {
-                        o1f o1fVar = new o1f(t42Var2.b, t42Var2.d, b1fVar.getDiamondView(), pxeVar, m72Var.d1, new Runnable() { // from class: e72
+            if (!l72Var.c0 && (wallettransaction = l72Var.d1) != null && l72Var.e1 == null && l72Var.f1 == null) {
+                if (l72Var.g1) {
+                    bwe bweVar = new bwe();
+                    bweVar.setCurrentAccount(i);
+                    e eVar = s42Var2.n1;
+                    if (eVar != null && eVar.presentFragment(bweVar, false, true)) {
+                        zze zzeVar = new zze(s42Var2.b, s42Var2.d, mzeVar.getDiamondView(), bweVar, l72Var.d1, new Runnable() { // from class: d72
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b3 = b2;
                                 pt0 pt0Var2 = pt0Var;
-                                m72 m72Var2 = m72Var;
+                                l72 l72Var2 = l72Var;
                                 switch (b3) {
                                     case 0:
-                                        if (!m72Var2.c0) {
+                                        if (!l72Var2.c0) {
                                             pt0Var2.run();
                                             break;
                                         }
                                         break;
                                     default:
-                                        if (!m72Var2.c0) {
+                                        if (!l72Var2.c0) {
                                             pt0Var2.run();
                                             break;
                                         }
                                         break;
                                 }
                             }
-                        }, t42Var2);
-                        m72Var.f1 = o1fVar;
-                        animatorSet = o1fVar.m;
+                        }, s42Var2);
+                        l72Var.f1 = zzeVar;
+                        animatorSet = zzeVar.m;
                     }
                 } else if (wallettransaction.localMessageId != 0) {
-                    vye diamondView = b1fVar.getDiamondView();
+                    gxe diamondView = mzeVar.getDiamondView();
                     if (diamondView.f != null && diamondView.isShown() && diamondView.getAlpha() > 0.01f) {
-                        e eVar2 = t42Var2.n1;
-                        if (eVar2 instanceof rx1) {
-                            rx1 rx1Var = (rx1) eVar2;
-                            if (rx1Var.getCurrentAccount() == i) {
+                        e eVar2 = s42Var2.n1;
+                        if (eVar2 instanceof qx1) {
+                            qx1 qx1Var = (qx1) eVar2;
+                            if (qx1Var.getCurrentAccount() == i) {
                                 j = 0;
-                                if (rx1Var.a() == m72Var.N.id && rx1Var.k4 == 0 && rx1Var.getFragmentView() != null && rx1Var.getFragmentView().isAttachedToWindow()) {
-                                    kye kyeVar = new kye(t42Var2.b, t42Var2.d, b1fVar.getDiamondView(), rx1Var, m72Var.d1, new Runnable() { // from class: e72
+                                if (qx1Var.a() == l72Var.N.id && qx1Var.k4 == 0 && qx1Var.getFragmentView() != null && qx1Var.getFragmentView().isAttachedToWindow()) {
+                                    vwe vweVar = new vwe(s42Var2.b, s42Var2.d, mzeVar.getDiamondView(), qx1Var, l72Var.d1, new Runnable() { // from class: d72
                                         @Override // java.lang.Runnable
                                         public final void run() {
                                             byte b3 = b;
                                             pt0 pt0Var2 = pt0Var;
-                                            m72 m72Var2 = m72Var;
+                                            l72 l72Var2 = l72Var;
                                             switch (b3) {
                                                 case 0:
-                                                    if (!m72Var2.c0) {
+                                                    if (!l72Var2.c0) {
                                                         pt0Var2.run();
                                                         break;
                                                     }
                                                     break;
                                                 default:
-                                                    if (!m72Var2.c0) {
+                                                    if (!l72Var2.c0) {
                                                         pt0Var2.run();
                                                         break;
                                                     }
                                                     break;
                                             }
                                         }
-                                    }, t42Var2);
-                                    m72Var.e1 = kyeVar;
-                                    animatorSet = kyeVar.m;
+                                    }, s42Var2);
+                                    l72Var.e1 = vweVar;
+                                    animatorSet = vweVar.m;
                                 }
                                 if (animatorSet != null) {
-                                    t42Var.y = animatorSet;
-                                    t42Var.H = (byte) 2;
+                                    s42Var.y = animatorSet;
+                                    s42Var.H = (byte) 2;
                                     j2 = j;
-                                    q51Var = q51.x;
-                                    if (q51Var == null && q51Var.m && q51Var.s) {
+                                    p51Var = p51.x;
+                                    if (p51Var == null && p51Var.m && p51Var.s) {
                                         if (j2 > j) {
-                                            q51Var.c((long) (j2 * 0.6f), kq7.g1().getBoolean("view_animations", true));
+                                            p51Var.c((long) (j2 * 0.6f), wp7.g1().getBoolean("view_animations", true));
                                             return;
                                         } else {
-                                            q51Var.b();
+                                            p51Var.b();
                                             return;
                                         }
                                     }
@@ -292,20 +292,20 @@ public abstract class m00 extends Dialog {
         this.H = (byte) 2;
         this.y = new AnimatorSet();
         ArrayList arrayList = new ArrayList();
-        c42 c42Var = this.d;
-        if (c42Var != null) {
-            arrayList.add(ObjectAnimator.ofFloat(c42Var, (Property<c42, Float>) View.TRANSLATION_Y, an.M(10.0f) + (c42Var != null ? c42Var.getMeasuredHeight() : 0)));
+        b42 b42Var = this.d;
+        if (b42Var != null) {
+            arrayList.add(ObjectAnimator.ofFloat(b42Var, (Property<b42, Float>) View.TRANSLATION_Y, an.M(10.0f) + (b42Var != null ? b42Var.getMeasuredHeight() : 0)));
         }
         arrayList.add(ObjectAnimator.ofInt(this.f, sp.d, 0));
         this.y.playTogether(arrayList);
         j2 = 250;
         this.y.setDuration(250L);
-        this.y.setInterpolator(d93.g);
+        this.y.setInterpolator(c93.g);
         this.y.addListener(new g0(this, (byte) 16));
-        e38.e().k(e38.l1, 512);
+        q28.e().k(q28.l1, 512);
         this.y.start();
-        q51Var = q51.x;
-        if (q51Var == null) {
+        p51Var = p51.x;
+        if (p51Var == null) {
         }
     }
 
@@ -385,17 +385,17 @@ public abstract class m00 extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(w9f w9fVar) {
+    public final boolean i(h8f h8fVar) {
         if (!this.O) {
             return false;
         }
         if (Build.VERSION.SDK_INT >= 30) {
             return true;
         }
-        t9f t9fVar = w9fVar.a;
-        int i = t9fVar.f(8).d;
-        t26 g = t9fVar.g(2);
-        t26 f = t9fVar.f(519);
+        e8f e8fVar = h8fVar.a;
+        int i = e8fVar.f(8).d;
+        r26 g = e8fVar.g(2);
+        r26 f = e8fVar.f(519);
         return i > Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))));
     }
 
@@ -416,7 +416,7 @@ public abstract class m00 extends Dialog {
                 }
                 t();
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
     }
@@ -444,20 +444,20 @@ public abstract class m00 extends Dialog {
     }
 
     public final boolean n(float f, float f2) {
-        c42 c42Var = this.d;
-        if (c42Var == null) {
+        b42 b42Var = this.d;
+        if (b42Var == null) {
             return false;
         }
         if (!this.Q && (this.R != null || this.S || this.H == 1)) {
             return false;
         }
-        int left = c42Var.getLeft();
+        int left = b42Var.getLeft();
         int i = this.w;
         if (f >= left + i && f <= this.d.getRight() - i) {
             float y = this.d.getY();
-            t42 t42Var = (t42) this;
-            t42Var.S();
-            if (f2 >= y + t42Var.i3.u) {
+            s42 s42Var = (s42) this;
+            s42Var.S();
+            if (f2 >= y + s42Var.i3.u) {
                 return false;
             }
         }
@@ -476,11 +476,11 @@ public abstract class m00 extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         j00 j00Var = this.b;
         setContentView(j00Var, layoutParams);
-        if (ord.v0(null, ord.m8, true) == -1) {
+        if (fqd.v0(null, fqd.m8, true) == -1) {
             j00Var.setSystemUiVisibility(j00Var.getSystemUiVisibility() | TLObject.FLAG_13);
         }
         this.d.setVisibility(4);
-        j00Var.addView(this.d, 0, tzg.e(-1, -2, 80));
+        j00Var.addView(this.d, 0, hyg.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -501,10 +501,10 @@ public abstract class m00 extends Dialog {
     public abstract void q();
 
     public final boolean r(boolean z) {
-        t42 t42Var;
-        h42 h42Var;
-        h42 h42Var2;
-        if (Build.VERSION.SDK_INT >= 30 || this.e0 >= 0 || this.W.g <= 0 || !this.O || !(((h42Var = (t42Var = (t42) this).K1) == null || h42Var.b()) && ((h42Var2 = t42Var.L1) == null || h42Var2.b()))) {
+        s42 s42Var;
+        g42 g42Var;
+        g42 g42Var2;
+        if (Build.VERSION.SDK_INT >= 30 || this.e0 >= 0 || this.W.g <= 0 || !this.O || !(((g42Var = (s42Var = (s42) this).K1) == null || g42Var.b()) && ((g42Var2 = s42Var.L1) == null || g42Var2.b()))) {
             return false;
         }
         this.e0 = 0;
@@ -515,16 +515,16 @@ public abstract class m00 extends Dialog {
         c00 c00Var = this.h0;
         an.r(c00Var);
         an.i3(c00Var, j);
-        if (t42Var.d == null) {
+        if (s42Var.d == null) {
             return true;
         }
-        h42 h42Var3 = t42Var.K1;
-        if (h42Var3 == null || h42Var3.getImeMode() != 1) {
-            t42Var.h1(false);
+        g42 g42Var3 = s42Var.K1;
+        if (g42Var3 == null || g42Var3.getImeMode() != 1) {
+            s42Var.h1(false);
             return true;
         }
-        t42Var.y3 = true;
-        t42Var.d.requestLayout();
+        s42Var.y3 = true;
+        s42Var.d.requestLayout();
         return true;
     }
 
@@ -556,7 +556,7 @@ public abstract class m00 extends Dialog {
         d00Var.J = 0;
         d00Var.r = null;
         d00Var.k(null, false);
-        ((t42) this).Q0();
+        ((s42) this).Q0();
         if (j00Var.isAttachedToWindow()) {
             j00Var.requestApplyInsets();
         }
@@ -587,16 +587,16 @@ public abstract class m00 extends Dialog {
         if (this.e0 >= 0) {
             f();
             w(true, false);
-            t42 t42Var = (t42) this;
-            if (t42Var.d == null) {
+            s42 s42Var = (s42) this;
+            if (s42Var.d == null) {
                 return;
             }
-            h42 h42Var = t42Var.K1;
-            if (h42Var == null || h42Var.getImeMode() != 1) {
-                t42Var.h1(true);
+            g42 g42Var = s42Var.K1;
+            if (g42Var == null || g42Var.getImeMode() != 1) {
+                s42Var.h1(true);
             } else {
-                t42Var.y3 = true;
-                t42Var.d.requestLayout();
+                s42Var.y3 = true;
+                s42Var.d.requestLayout();
             }
         }
     }
@@ -682,7 +682,7 @@ public abstract class m00 extends Dialog {
                 float f4 = this.c;
                 float min2 = Math.min(f4, min);
                 fArr2[0] = min2;
-                m00Var.b0 = this.g.getInterpolation(x0h.a((((min2 / f4) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
+                m00Var.b0 = this.g.getInterpolation(lzg.a((((min2 / f4) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
                 if (fArr2[0] >= f4) {
                     m00Var.c0 = null;
                     m00Var.Z = false;

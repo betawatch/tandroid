@@ -1,12 +1,27 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class s1c extends TLObject {
-    public static s1c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (s1c) TLObject.TLdeserialize("BusinessAwayMessageSchedule", i != -1007487743 ? i != -910564679 ? i != -867328308 ? null : new u1c() : new t1c() : new v1c(), inputSerializedData, i, z);
+public final class s1c extends TLObject {
+    public String url;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "emojiURL";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1519029347);
+        outputSerializedData.writeString(this.url);
     }
 }

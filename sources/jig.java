@@ -1,134 +1,165 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jig {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+public final class jig implements f68 {
+    public static final jig a = new jig();
+    public static final bj4 b = new bj4("systemInfo", w50.o(vsf.i(uuf.class, new mtf(1))));
+    public static final bj4 c = new bj4("eventName", w50.o(vsf.i(uuf.class, new mtf(2))));
+    public static final bj4 d = new bj4("isThickClient", w50.o(vsf.i(uuf.class, new mtf(37))));
+    public static final bj4 e = new bj4("clientType", w50.o(vsf.i(uuf.class, new mtf(61))));
+    public static final bj4 f = new bj4("modelDownloadLogEvent", w50.o(vsf.i(uuf.class, new mtf(3))));
+    public static final bj4 g = new bj4("customModelLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(20))));
+    public static final bj4 h = new bj4("customModelInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(4))));
+    public static final bj4 i = new bj4("customModelCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(29))));
+    public static final bj4 j = new bj4("onDeviceFaceDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(5))));
+    public static final bj4 k = new bj4("onDeviceFaceLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(59))));
+    public static final bj4 l = new bj4("onDeviceTextDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(6))));
+    public static final bj4 m = new bj4("onDeviceTextDetectionLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(79))));
+    public static final bj4 n = new bj4("onDeviceBarcodeDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(7))));
+    public static final bj4 o = new bj4("onDeviceBarcodeLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(58))));
+    public static final bj4 p = new bj4("onDeviceImageLabelCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(48))));
+    public static final bj4 q = new bj4("onDeviceImageLabelLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(49))));
+    public static final bj4 r = new bj4("onDeviceImageLabelDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(18))));
+    public static final bj4 s = new bj4("onDeviceObjectCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(26))));
+    public static final bj4 t = new bj4("onDeviceObjectLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(27))));
+    public static final bj4 u = new bj4("onDeviceObjectInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(28))));
+    public static final bj4 v = new bj4("onDevicePoseDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(44))));
+    public static final bj4 w = new bj4("onDeviceSegmentationLogEvent", w50.o(vsf.i(uuf.class, new mtf(45))));
+    public static final bj4 x = new bj4("onDeviceSmartReplyLogEvent", w50.o(vsf.i(uuf.class, new mtf(19))));
+    public static final bj4 y = new bj4("onDeviceLanguageIdentificationLogEvent", w50.o(vsf.i(uuf.class, new mtf(21))));
+    public static final bj4 z = new bj4("onDeviceTranslationLogEvent", w50.o(vsf.i(uuf.class, new mtf(22))));
+    public static final bj4 A = new bj4("cloudFaceDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(8))));
+    public static final bj4 B = new bj4("cloudCropHintDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(9))));
+    public static final bj4 C = new bj4("cloudDocumentTextDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(10))));
+    public static final bj4 D = new bj4("cloudImagePropertiesDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(11))));
+    public static final bj4 E = new bj4("cloudImageLabelDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(12))));
+    public static final bj4 F = new bj4("cloudLandmarkDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(13))));
+    public static final bj4 G = new bj4("cloudLogoDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(14))));
+    public static final bj4 H = new bj4("cloudSafeSearchDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(15))));
+    public static final bj4 I = new bj4("cloudTextDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(16))));
+    public static final bj4 J = new bj4("cloudWebSearchDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(17))));
+    public static final bj4 K = new bj4("automlImageLabelingCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(23))));
+    public static final bj4 L = new bj4("automlImageLabelingLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(24))));
+    public static final bj4 M = new bj4("automlImageLabelingInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(25))));
+    public static final bj4 N = new bj4("isModelDownloadedLogEvent", w50.o(vsf.i(uuf.class, new mtf(39))));
+    public static final bj4 O = new bj4("deleteModelLogEvent", w50.o(vsf.i(uuf.class, new mtf(40))));
+    public static final bj4 P = new bj4("aggregatedAutomlImageLabelingInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(30))));
+    public static final bj4 Q = new bj4("aggregatedCustomModelInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(31))));
+    public static final bj4 R = new bj4("aggregatedOnDeviceFaceDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(32))));
+    public static final bj4 S = new bj4("aggregatedOnDeviceBarcodeDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(33))));
+    public static final bj4 T = new bj4("aggregatedOnDeviceImageLabelDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(34))));
+    public static final bj4 U = new bj4("aggregatedOnDeviceObjectInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(35))));
+    public static final bj4 V = new bj4("aggregatedOnDeviceTextDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(36))));
+    public static final bj4 W = new bj4("aggregatedOnDevicePoseDetectionLogEvent", w50.o(vsf.i(uuf.class, new mtf(46))));
+    public static final bj4 X = new bj4("aggregatedOnDeviceSegmentationLogEvent", w50.o(vsf.i(uuf.class, new mtf(47))));
+    public static final bj4 Y = new bj4("pipelineAccelerationInferenceEvents", w50.o(vsf.i(uuf.class, new mtf(69))));
+    public static final bj4 Z = new bj4("remoteConfigLogEvent", w50.o(vsf.i(uuf.class, new mtf(42))));
+    public static final bj4 a0 = new bj4("inputImageConstructionLogEvent", w50.o(vsf.i(uuf.class, new mtf(50))));
+    public static final bj4 b0 = new bj4("leakedHandleEvent", w50.o(vsf.i(uuf.class, new mtf(51))));
+    public static final bj4 c0 = new bj4("cameraSourceLogEvent", w50.o(vsf.i(uuf.class, new mtf(52))));
+    public static final bj4 d0 = new bj4("imageLabelOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(53))));
+    public static final bj4 e0 = new bj4("languageIdentificationOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(54))));
+    public static final bj4 f0 = new bj4("faceDetectionOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(60))));
+    public static final bj4 g0 = new bj4("nlClassifierOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(55))));
+    public static final bj4 h0 = new bj4("nlClassifierClientLibraryLogEvent", w50.o(vsf.i(uuf.class, new mtf(56))));
+    public static final bj4 i0 = new bj4("accelerationAllowlistLogEvent", w50.o(vsf.i(uuf.class, new mtf(57))));
+    public static final bj4 j0 = new bj4("toxicityDetectionCreateEvent", w50.o(vsf.i(uuf.class, new mtf(62))));
+    public static final bj4 k0 = new bj4("toxicityDetectionLoadEvent", w50.o(vsf.i(uuf.class, new mtf(63))));
+    public static final bj4 l0 = new bj4("toxicityDetectionInferenceEvent", w50.o(vsf.i(uuf.class, new mtf(64))));
+    public static final bj4 m0 = new bj4("barcodeDetectionOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(65))));
+    public static final bj4 n0 = new bj4("customImageLabelOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(66))));
+    public static final bj4 o0 = new bj4("codeScannerScanApiEvent", w50.o(vsf.i(uuf.class, new mtf(67))));
+    public static final bj4 p0 = new bj4("codeScannerOptionalModuleEvent", w50.o(vsf.i(uuf.class, new mtf(68))));
+    public static final bj4 q0 = new bj4("onDeviceExplicitContentCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(70))));
+    public static final bj4 r0 = new bj4("onDeviceExplicitContentLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(71))));
+    public static final bj4 s0 = new bj4("onDeviceExplicitContentInferenceLogEvent", w50.o(vsf.i(uuf.class, new mtf(72))));
+    public static final bj4 t0 = new bj4("aggregatedOnDeviceExplicitContentLogEvent", w50.o(vsf.i(uuf.class, new mtf(73))));
+    public static final bj4 u0 = new bj4("onDeviceSelfieFaceCreateLogEvent", w50.o(vsf.i(uuf.class, new mtf(74))));
+    public static final bj4 v0 = new bj4("onDeviceSelfieFaceLoadLogEvent", w50.o(vsf.i(uuf.class, new mtf(75))));
+    public static final bj4 w0 = new bj4("onDeviceSelfieFaceLogEvent", w50.o(vsf.i(uuf.class, new mtf(76))));
+    public static final bj4 x0 = new bj4("aggregatedOnDeviceSelfieFaceLogEvent", w50.o(vsf.i(uuf.class, new mtf(77))));
+    public static final bj4 y0 = new bj4("smartReplyOptionalModuleLogEvent", w50.o(vsf.i(uuf.class, new mtf(78))));
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public jig(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length <= 0) {
-                throw new IllegalArgumentException("x (0) must be > 0");
-            }
-            switch (njg.a[roundingMode.ordinal()]) {
-                case 1:
-                    if (((length - 1) & length) != 0) {
-                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                    }
-                case 2:
-                case 3:
-                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i2 = 1 << (3 - numberOfTrailingZeros);
-                    this.e = i2;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr = new boolean[i2];
-                    for (i = 0; i < this.f; i++) {
-                        int i3 = this.d;
-                        RoundingMode roundingMode2 = RoundingMode.CEILING;
-                        zArr[wfh.a(i << 3, i3)] = true;
-                    }
-                    this.h = z;
-                    return;
-                case 4:
-                case 5:
-                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i22 = 1 << (3 - numberOfTrailingZeros2);
-                    this.e = i22;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr2 = new boolean[i22];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                case 6:
-                case 7:
-                case 8:
-                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i222 = 1 << (3 - numberOfTrailingZeros22);
-                    this.e = i222;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr22 = new boolean[i222];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                default:
-                    throw new AssertionError();
-            }
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(ayb.i(cArr.length, "Illegal alphabet length "), e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jig)) {
-            return false;
-        }
-        jig jigVar = (jig) obj;
-        return this.h == jigVar.h && Arrays.equals(this.b, jigVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public jig(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                po6.j(hdh.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                po6.j(hdh.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        u3h u3hVar = (u3h) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, u3hVar.a);
+        g68Var.a(c, u3hVar.b);
+        g68Var.a(d, null);
+        g68Var.a(e, u3hVar.c);
+        g68Var.a(f, null);
+        g68Var.a(g, null);
+        g68Var.a(h, null);
+        g68Var.a(i, null);
+        g68Var.a(j, null);
+        g68Var.a(k, null);
+        g68Var.a(l, null);
+        g68Var.a(m, null);
+        g68Var.a(n, null);
+        g68Var.a(o, null);
+        g68Var.a(p, null);
+        g68Var.a(q, u3hVar.d);
+        g68Var.a(r, u3hVar.e);
+        g68Var.a(s, null);
+        g68Var.a(t, null);
+        g68Var.a(u, null);
+        g68Var.a(v, null);
+        g68Var.a(w, null);
+        g68Var.a(x, null);
+        g68Var.a(y, null);
+        g68Var.a(z, null);
+        g68Var.a(A, null);
+        g68Var.a(B, null);
+        g68Var.a(C, null);
+        g68Var.a(D, null);
+        g68Var.a(E, null);
+        g68Var.a(F, null);
+        g68Var.a(G, null);
+        g68Var.a(H, null);
+        g68Var.a(I, null);
+        g68Var.a(J, null);
+        g68Var.a(K, null);
+        g68Var.a(L, null);
+        g68Var.a(M, null);
+        g68Var.a(N, null);
+        g68Var.a(O, null);
+        g68Var.a(P, null);
+        g68Var.a(Q, null);
+        g68Var.a(R, null);
+        g68Var.a(S, null);
+        g68Var.a(T, u3hVar.f);
+        g68Var.a(U, null);
+        g68Var.a(V, null);
+        g68Var.a(W, null);
+        g68Var.a(X, null);
+        g68Var.a(Y, null);
+        g68Var.a(Z, null);
+        g68Var.a(a0, null);
+        g68Var.a(b0, null);
+        g68Var.a(c0, null);
+        g68Var.a(d0, null);
+        g68Var.a(e0, null);
+        g68Var.a(f0, null);
+        g68Var.a(g0, null);
+        g68Var.a(h0, null);
+        g68Var.a(i0, null);
+        g68Var.a(j0, null);
+        g68Var.a(k0, null);
+        g68Var.a(l0, null);
+        g68Var.a(m0, null);
+        g68Var.a(n0, null);
+        g68Var.a(o0, null);
+        g68Var.a(p0, null);
+        g68Var.a(q0, null);
+        g68Var.a(r0, null);
+        g68Var.a(s0, null);
+        g68Var.a(t0, null);
+        g68Var.a(u0, null);
+        g68Var.a(v0, null);
+        g68Var.a(w0, null);
+        g68Var.a(x0, null);
+        g68Var.a(y0, null);
     }
 }

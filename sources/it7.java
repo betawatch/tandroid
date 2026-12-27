@@ -1,244 +1,28 @@
 // default package
 
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.nio.charset.CharsetEncoder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class it7 {
-    public static final Charset b = Charset.forName("UTF-8");
-    public final tl4 a;
+    public final int a;
+    public final byte b;
+    public final boolean c;
+    public final int d;
+    public final it7 e;
+    public final int f;
 
-    public it7(tl4 tl4Var) {
-        this.a = tl4Var;
-    }
-
-    public static HashMap a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        HashMap hashMap = new HashMap();
-        Iterator<String> keys = jSONObject.keys();
-        while (keys.hasNext()) {
-            String next = keys.next();
-            String str2 = null;
-            if (!jSONObject.isNull(next)) {
-                str2 = jSONObject.optString(next, null);
-            }
-            hashMap.put(next, str2);
-        }
-        return hashMap;
-    }
-
-    public static ArrayList b(String str) {
-        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            String string = jSONArray.getString(i);
-            try {
-                arrayList.add(f4a.a(string));
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
-            }
-        }
-        return arrayList;
-    }
-
-    public static String e(List list) {
-        HashMap hashMap = new HashMap();
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                jSONArray.put(new JSONObject(f4a.a.m(list.get(i))));
-            } catch (JSONException e) {
-                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
-            }
-        }
-        hashMap.put("rolloutsState", jSONArray);
-        return new JSONObject(hashMap).toString();
-    }
-
-    public static void f(File file) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
-        }
-    }
-
-    public static void g(File file, String str) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", qz6.o("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
-        }
-    }
-
-    public final Map c(String str, boolean z) {
-        FileInputStream fileInputStream;
-        Exception e;
-        tl4 tl4Var = this.a;
-        File b2 = z ? tl4Var.b(str, "internal-keys") : tl4Var.b(str, "keys");
-        if (!b2.exists() || b2.length() == 0) {
-            g(b2, "The file has a length of zero for session: " + str);
-            return Collections.EMPTY_MAP;
-        }
-        FileInputStream fileInputStream2 = null;
-        try {
-            fileInputStream = new FileInputStream(b2);
-            try {
-                try {
-                    HashMap a = a(tr2.l(fileInputStream));
-                    tr2.b(fileInputStream, "Failed to close user metadata file.");
-                    return a;
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                    f(b2);
-                    tr2.b(fileInputStream, "Failed to close user metadata file.");
-                    return Collections.EMPTY_MAP;
-                }
-            } catch (Throwable th) {
-                th = th;
-                fileInputStream2 = fileInputStream;
-                tr2.b(fileInputStream2, "Failed to close user metadata file.");
-                throw th;
-            }
-        } catch (Exception e3) {
-            fileInputStream = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            tr2.b(fileInputStream2, "Failed to close user metadata file.");
-            throw th;
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v2, types: [int] */
-    public final String d(String str) {
-        FileInputStream fileInputStream;
-        File b2 = this.a.b(str, "user-data");
-        Closeable closeable = null;
-        if (b2.exists()) {
-            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
-            try {
-                if (r2 != 0) {
-                    try {
-                        fileInputStream = new FileInputStream(b2);
-                        try {
-                            JSONObject jSONObject = new JSONObject(tr2.l(fileInputStream));
-                            String optString = !jSONObject.isNull("userId") ? jSONObject.optString("userId", null) : null;
-                            String str2 = "Loaded userId " + optString + " for session " + str;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str2, null);
-                            }
-                            tr2.b(fileInputStream, "Failed to close user metadata file.");
-                            return optString;
-                        } catch (Exception e) {
-                            e = e;
-                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                            f(b2);
-                            tr2.b(fileInputStream, "Failed to close user metadata file.");
-                            return null;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        fileInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        tr2.b(closeable, "Failed to close user metadata file.");
-                        throw th;
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                closeable = r2;
-            }
-        }
-        String i = w50.i("No userId set for session ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i, null);
-        }
-        f(b2);
-        return null;
-    }
-
-    public final void h(String str, Map map, boolean z) {
-        BufferedWriter bufferedWriter;
-        Exception e;
-        tl4 tl4Var = this.a;
-        File b2 = z ? tl4Var.b(str, "internal-keys") : tl4Var.b(str, "keys");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            String jSONObject = new JSONObject(map).toString();
-            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            try {
-                try {
-                    bufferedWriter.write(jSONObject);
-                    bufferedWriter.flush();
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
-                    f(b2);
-                    tr2.b(bufferedWriter, "Failed to close key/value metadata file.");
-                }
-            } catch (Throwable th) {
-                th = th;
-                bufferedWriter2 = bufferedWriter;
-                tr2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-                throw th;
-            }
-        } catch (Exception e3) {
-            bufferedWriter = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            tr2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-            throw th;
-        }
-        tr2.b(bufferedWriter, "Failed to close key/value metadata file.");
-    }
-
-    public final void i(String str, String str2) {
-        String obj;
-        BufferedWriter bufferedWriter;
-        File b2 = this.a.b(str, "user-data");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            try {
-                ht7 ht7Var = new ht7();
-                ht7Var.put("userId", str2);
-                obj = ht7Var.toString();
-                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            bufferedWriter.write(obj);
-            bufferedWriter.flush();
-            tr2.b(bufferedWriter, "Failed to close user metadata file.");
-        } catch (Exception e2) {
-            e = e2;
-            bufferedWriter2 = bufferedWriter;
-            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
-            tr2.b(bufferedWriter2, "Failed to close user metadata file.");
-        } catch (Throwable th2) {
-            th = th2;
-            bufferedWriter2 = bufferedWriter;
-            tr2.b(bufferedWriter2, "Failed to close user metadata file.");
-            throw th;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public it7(String str, int i, int i2, mz3 mz3Var, int i3, it7 it7Var) {
+        CharsetEncoder[] charsetEncoderArr = mz3Var.a;
+        this.a = i;
+        this.b = i2;
+        boolean z = i2 == 1 && str.charAt(i) == 65535;
+        this.c = z;
+        this.d = i3;
+        this.e = it7Var;
+        int length = z ? 1 : i2 == 2 ? str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length : String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
+        length = (it7Var != null ? it7Var.d : 0) != i3 ? length + 3 : length;
+        this.f = it7Var != null ? length + it7Var.f : length;
     }
 }

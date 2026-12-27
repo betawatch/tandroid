@@ -1,20 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public abstract class e4h {
-    public static final void a(int i, int i2, xqa xqaVar) {
-        xqaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(xqaVar.g(i4));
-            }
-            i3 >>>= 1;
+    public static void a(nr9 nr9Var, bqd bqdVar) {
+        nr9Var.p(fqd.u0(fqd.xi, bqdVar), bqdVar != null ? bqdVar.a() : fqd.I.o());
+    }
+
+    public static int b(jn0 jn0Var) {
+        if (jn0Var == null) {
+            return 0;
         }
-        throw new au7(xqaVar.a(), arrayList);
+        return c(jn0Var) + (Math.max(0, jn0Var.c) > 0 ? an.M(wr1.i(r4, 1, 24, 28)) : 0);
+    }
+
+    public static int c(jn0 jn0Var) {
+        if ((jn0Var == null ? 0 : jn0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return an.M(((r1 - 1) << 4) + 12);
+    }
+
+    public static int d(jn0 jn0Var) {
+        if ((jn0Var == null ? 0 : jn0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return an.M(((r1 - 1) << 4) + 8);
     }
 }

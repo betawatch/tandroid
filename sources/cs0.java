@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class cs0 extends Drawable {
     public final Paint a = new Paint(1);
@@ -24,9 +24,9 @@ public final class cs0 extends Drawable {
         Path path = new Path();
         this.d = path;
         f00 f00Var = new f00(this, (byte) 22);
-        d93 d93Var = d93.h;
-        this.g = new go(f00Var, 320L, d93Var, 0);
-        this.h = new go(new f00(this, (byte) 22), 320L, d93Var, 0);
+        c93 c93Var = c93.h;
+        this.g = new go(f00Var, 320L, c93Var, 0);
+        this.h = new go(new f00(this, (byte) 22), 320L, c93Var, 0);
         this.c = i;
         path.moveTo(-an.M(6.5f), 0.0f);
         path.lineTo(an.M(6.5f), 0.0f);
@@ -47,7 +47,7 @@ public final class cs0 extends Drawable {
         float M = (rectF.right + an.M(8.0f)) - this.h.f(false, this.f);
         if (e > 0.0f) {
             canvas.save();
-            canvas.translate(M, kl4.z(1.0f, e, an.M(6.16f), an.M(8.0f)));
+            canvas.translate(M, jl4.z(1.0f, e, an.M(6.16f), an.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

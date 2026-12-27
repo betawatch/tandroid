@@ -1,29 +1,47 @@
 // default package
 
-import android.util.SparseArray;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class st7 {
-    public final SparseArray a;
-    public o44 b;
+public abstract class st7 implements Closeable, cg6 {
+    public static final j5 e = new j5("MobileVisionBase", "");
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final uv6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public st7(int i) {
-        this.a = new SparseArray(i);
+    public st7(uv6 uv6Var, Executor executor) {
+        this.b = uv6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) uv6Var.b).incrementAndGet();
+        uv6Var.a(executor, xlf.a, cancellationTokenSource.getToken()).addOnFailureListener(hoh.f);
     }
 
-    public final void a(o44 o44Var, int i, int i2) {
-        int a = o44Var.a(i);
-        SparseArray sparseArray = this.a;
-        st7 st7Var = (st7) sparseArray.get(a);
-        if (st7Var == null) {
-            st7Var = new st7(1);
-            sparseArray.put(o44Var.a(i), st7Var);
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @m78(tf6.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.t(this.d);
         }
-        if (i2 > i) {
-            st7Var.a(o44Var, i + 1, i2);
-        } else {
-            st7Var.b = o44Var;
+    }
+
+    public final synchronized Task d(n26 n26Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new ot7("This detector is already closed!", 14));
         }
+        if (n26Var.b < 32 || n26Var.c < 32) {
+            return Tasks.forException(new ot7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new y1b(this, n26Var), this.c.getToken());
     }
 }

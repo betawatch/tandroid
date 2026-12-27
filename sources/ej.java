@@ -11,9 +11,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ej implements ve, vf9, uk0 {
+public final /* synthetic */ class ej implements ve, ve9, uk0 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -22,21 +22,21 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ ej(vk0 vk0Var, Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, lrf lrfVar) {
+    public /* synthetic */ ej(vk0 vk0Var, Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, wpf wpfVar) {
         this.a = (byte) 1;
         this.c = vk0Var;
         this.d = activity;
         this.b = k5Var;
         this.e = inputStorePaymentPurpose;
         this.f = list;
-        this.h = lrfVar;
+        this.h = wpfVar;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0045, code lost:
     
         continue;
      */
-    @Override // vf9
+    @Override // ve9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -46,17 +46,17 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
         k5 k5Var = (k5) this.b;
         TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose = (TLRPC.InputStorePaymentPurpose) this.e;
         List list2 = (List) this.f;
-        lrf lrfVar = (lrf) this.h;
+        wpf wpfVar = (wpf) this.h;
         if (yk0Var.a != 0) {
             StringBuilder sb = new StringBuilder("BillingController.launchBillingFlow, checked consumables: ");
             sb.append(yk0Var.a);
             sb.append(" ");
-            de9.r(yk0Var.c, sb);
-            vk0Var.l(activity, k5Var, inputStorePaymentPurpose, list2, lrfVar, false);
+            dd9.r(yk0Var.c, sb);
+            vk0Var.l(activity, k5Var, inputStorePaymentPurpose, list2, wpfVar, false);
             return;
         }
-        mk4.b("BillingController.launchBillingFlow, checked consumables: OK");
-        ul7 ul7Var = new ul7((Object) vk0Var, (Object) activity, (Object) k5Var, (Object) inputStorePaymentPurpose, (Object) list2, (Object) lrfVar, (byte) 2);
+        lk4.b("BillingController.launchBillingFlow, checked consumables: OK");
+        fl7 fl7Var = new fl7((Object) vk0Var, (Object) activity, (Object) k5Var, (Object) inputStorePaymentPurpose, (Object) list2, (Object) wpfVar, (byte) 2);
         AtomicInteger atomicInteger = new AtomicInteger(0);
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
@@ -69,16 +69,16 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
                         String str = ((wk0) it2.next()).a.c;
                         if (purchase.c().contains(str)) {
                             atomicInteger.incrementAndGet();
-                            mk4.b("BillingController.launchBillingFlow, consuming " + purchase.b());
+                            lk4.b("BillingController.launchBillingFlow, consuming " + purchase.b());
                             nk0 nk0Var = vk0Var.d;
                             String b = purchase.b();
                             if (b == null) {
-                                po6.j("Purchase token must be set");
+                                no6.j("Purchase token must be set");
                                 return;
                             } else {
-                                dy2 dy2Var = new dy2((byte) 0);
-                                dy2Var.b = b;
-                                nk0Var.a(dy2Var, new ri(purchase, arrayList, str, atomicInteger, ul7Var));
+                                cy2 cy2Var = new cy2((byte) 0);
+                                cy2Var.b = b;
+                                nk0Var.a(cy2Var, new ri(purchase, arrayList, str, atomicInteger, fl7Var));
                             }
                         }
                     }
@@ -87,11 +87,11 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
                 atomicInteger.incrementAndGet();
                 g1 a = yk0.a();
                 a.a = 0;
-                vk0Var.m(a.a(), Collections.singletonList(purchase), new h57(arrayList, atomicInteger, ul7Var, (byte) 16));
+                vk0Var.m(a.a(), Collections.singletonList(purchase), new t47(arrayList, atomicInteger, fl7Var, (byte) 16));
             }
         }
         if (atomicInteger.get() == 0) {
-            ul7Var.run();
+            fl7Var.run();
         }
     }
 
@@ -107,19 +107,19 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
         switch (b) {
             case 2:
                 TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj6;
-                tL_inputStorePaymentPremiumGiftCode.currency = ((w59) list.get(0)).a().c;
+                tL_inputStorePaymentPremiumGiftCode.currency = ((x49) list.get(0)).a().c;
                 tL_inputStorePaymentPremiumGiftCode.amount = (long) (Math.pow(10.0d, vk0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (r0.b / 1000000.0d));
-                tcd tcdVar = new tcd();
-                tcdVar.purpose = tL_inputStorePaymentPremiumGiftCode;
-                ((ConnectionsManager) obj4).sendRequest(tcdVar, new hq0(obj3, (Object) list, (Object) yk0Var, obj2, obj, (Object) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+                jbd jbdVar = new jbd();
+                jbdVar.purpose = tL_inputStorePaymentPremiumGiftCode;
+                ((ConnectionsManager) obj4).sendRequest(jbdVar, new hq0(obj3, (Object) list, (Object) yk0Var, obj2, obj, (Object) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
                 break;
             default:
                 TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj6;
-                tL_inputStorePaymentPremiumGiveaway.currency = ((w59) list.get(0)).a().c;
+                tL_inputStorePaymentPremiumGiveaway.currency = ((x49) list.get(0)).a().c;
                 tL_inputStorePaymentPremiumGiveaway.amount = (long) (Math.pow(10.0d, vk0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (r0.b / 1000000.0d));
-                tcd tcdVar2 = new tcd();
-                tcdVar2.purpose = tL_inputStorePaymentPremiumGiveaway;
-                ((ConnectionsManager) obj4).sendRequest(tcdVar2, new hq0(obj3, (Object) list, (Object) yk0Var, obj2, obj, (Object) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
+                jbd jbdVar2 = new jbd();
+                jbdVar2.purpose = tL_inputStorePaymentPremiumGiveaway;
+                ((ConnectionsManager) obj4).sendRequest(jbdVar2, new hq0(obj3, (Object) list, (Object) yk0Var, obj2, obj, (Object) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
                 break;
         }
     }
@@ -138,41 +138,41 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
             case 0:
                 TLRPC.User user = (TLRPC.User) obj6;
                 k5 k5Var = (k5) obj5;
-                rx1 rx1Var = (rx1) obj4;
+                qx1 qx1Var = (qx1) obj4;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                vh7 vh7Var = (vh7) obj2;
-                al2[] al2VarArr = (al2[]) obj;
+                hh7 hh7Var = (hh7) obj2;
+                zk2[] zk2VarArr = (zk2[]) obj;
                 if (user != null) {
-                    at7 b0 = at7.b0(k5Var.a);
-                    b0.a.b(new er7(b0, rx1Var.a(), user.id, (byte) 3));
+                    ms7 b0 = ms7.b0(k5Var.a);
+                    b0.a.b(new pq7(b0, qx1Var.a(), user.id, (byte) 3));
                 } else {
-                    at7 b02 = at7.b0(k5Var.a);
-                    b02.a.b(new er7(b02, rx1Var.a(), -chat.id, (byte) 3));
+                    ms7 b02 = ms7.b0(k5Var.a);
+                    b02.a.b(new pq7(b02, qx1Var.a(), -chat.id, (byte) 3));
                 }
-                y0d y0dVar = new y0d();
-                y0dVar.msg_id = vh7Var.i1();
-                y0dVar.delete_message = true;
-                y0dVar.delete_history = true;
-                if (al2VarArr[0].b()) {
-                    y0dVar.report_spam = true;
-                    if (rx1Var.getParentActivity() != null) {
-                        rx1Var.o6();
-                        UndoView undoView = rx1Var.R3;
+                qzc qzcVar = new qzc();
+                qzcVar.msg_id = hh7Var.i1();
+                qzcVar.delete_message = true;
+                qzcVar.delete_history = true;
+                if (zk2VarArr[0].b()) {
+                    qzcVar.report_spam = true;
+                    if (qx1Var.getParentActivity() != null) {
+                        qx1Var.o6();
+                        UndoView undoView = qx1Var.R3;
                         if (undoView != null) {
                             undoView.j(74, 0L, null);
                         }
                     }
                 }
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(y0dVar, new sg(k5Var, b2));
+                ConnectionsManager.getInstance(k5Var.a).sendRequest(qzcVar, new sg(k5Var, b2));
                 break;
             default:
-                ch8 ch8Var = (ch8) obj6;
-                rh8 rh8Var = ch8Var.a;
-                rh8Var.c0[0].setText((String) obj5);
-                rh8Var.c0[1].setText((String) obj4);
-                rh8Var.c0[2].setText((String) obj3);
-                rh8Var.Y1(true, true);
-                ch8Var.c((s28) obj2, (us4) obj);
+                cg8 cg8Var = (cg8) obj6;
+                rg8 rg8Var = cg8Var.a;
+                rg8Var.c0[0].setText((String) obj5);
+                rg8Var.c0[1].setText((String) obj4);
+                rg8Var.c0[2].setText((String) obj3);
+                rg8Var.Y1(true, true);
+                cg8Var.c((e28) obj2, (ts4) obj);
                 break;
         }
     }
@@ -187,13 +187,13 @@ public final /* synthetic */ class ej implements ve, vf9, uk0 {
         this.h = obj6;
     }
 
-    public /* synthetic */ ej(TLRPC.User user, k5 k5Var, rx1 rx1Var, TLRPC.Chat chat, vh7 vh7Var, al2[] al2VarArr, krd krdVar) {
+    public /* synthetic */ ej(TLRPC.User user, k5 k5Var, qx1 qx1Var, TLRPC.Chat chat, hh7 hh7Var, zk2[] zk2VarArr, bqd bqdVar) {
         this.a = (byte) 0;
         this.c = user;
         this.b = k5Var;
-        this.d = rx1Var;
+        this.d = qx1Var;
         this.e = chat;
-        this.f = vh7Var;
-        this.h = al2VarArr;
+        this.f = hh7Var;
+        this.h = zk2VarArr;
     }
 }

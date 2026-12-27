@@ -1,39 +1,33 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ja6 {
+    public static final ja6 a;
+    public static final ja6 b;
+    public static final ja6 c;
+    public static final ja6 d;
+    public static final /* synthetic */ ja6[] e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class ja6 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ka6 c;
-
-    public ja6(ka6 ka6Var, boolean z, View view) {
-        this.c = ka6Var;
-        this.a = z;
-        this.b = view;
+    static {
+        ja6 ja6Var = new ja6("STATE_FULLY_HIDDEN", 0);
+        a = ja6Var;
+        ja6 ja6Var2 = new ja6("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = ja6Var2;
+        ja6 ja6Var3 = new ja6("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = ja6Var3;
+        ja6 ja6Var4 = new ja6("STATE_FULLY_VISIBLE", 3);
+        d = ja6Var4;
+        e = new ja6[]{ja6Var, ja6Var2, ja6Var3, ja6Var4};
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        ka6 ka6Var = this.c;
-        if (z) {
-            ka6Var.b = view.getRootView();
-        }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(ka6Var.j);
-        view2.addOnLayoutChangeListener(ka6Var.i);
+    public static ja6 valueOf(String str) {
+        return (ja6) Enum.valueOf(ja6.class, str);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        ka6 ka6Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(ka6Var.j);
-        view2.removeOnLayoutChangeListener(ka6Var.i);
+    public static ja6[] values() {
+        return (ja6[]) e.clone();
     }
 }

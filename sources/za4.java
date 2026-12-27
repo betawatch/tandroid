@@ -1,60 +1,55 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class za4 implements ValueAnimator.AnimatorUpdateListener {
+public final class za4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ db4 b;
+    public final /* synthetic */ cb4 b;
 
-    public /* synthetic */ za4(db4 db4Var, byte b) {
+    public /* synthetic */ za4(cb4 cb4Var, byte b) {
         this.a = b;
-        this.b = db4Var;
+        this.b = cb4Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        db4 db4Var = this.b;
+        cb4 cb4Var = this.b;
         switch (b) {
             case 0:
-                db4Var.g(an.d2(db4Var.Q, db4Var.n0, db4Var.V.getAnimatedFraction()));
+                if (animator == cb4Var.f0) {
+                    cb4Var.f0 = null;
+                    break;
+                }
                 break;
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                db4Var.s0 = floatValue;
-                db4Var.setAlpha(floatValue);
-                cb4 cb4Var = db4Var.M;
-                if (cb4Var != null) {
-                    cb4Var.setScaleX(Utilities.i(db4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, db4Var.o0));
-                    db4Var.M.setScaleY(Utilities.i(db4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, db4Var.o0));
-                    db4Var.M.setAlpha(Math.max(0.0f, db4Var.s0 - 0.8f) * db4Var.o0 * 5.0f);
+                if (animator == cb4Var.g0) {
+                    cb4Var.g0 = null;
+                    break;
                 }
-                db4Var.invalidate();
                 break;
             case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                db4Var.o0 = floatValue2;
-                cb4 cb4Var2 = db4Var.M;
-                if (cb4Var2 != null) {
-                    cb4Var2.setScaleX(Utilities.i(db4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, floatValue2));
-                    db4Var.M.setScaleY(Utilities.i(db4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, db4Var.o0));
-                    db4Var.M.setAlpha(Math.max(0.0f, db4Var.s0 - 0.8f) * db4Var.o0 * 5.0f);
+                if (animator == cb4Var.U) {
+                    cb4Var.U = null;
+                    cb4Var.T = 0.0f;
                     break;
                 }
                 break;
             case 3:
-                db4Var.k();
-                break;
-            case 4:
-                db4Var.k();
+                if (animator == cb4Var.V) {
+                    cb4Var.V = null;
+                    break;
+                }
                 break;
             default:
-                float d2 = an.d2(db4Var.n0, db4Var.Q, valueAnimator.getAnimatedFraction());
-                db4Var.T = d2;
-                db4Var.g(d2);
+                if (!cb4Var.q0) {
+                    an.F2(cb4Var.M);
+                    cb4Var.M = null;
+                    break;
+                }
                 break;
         }
     }

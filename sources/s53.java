@@ -1,43 +1,20 @@
 // default package
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class s53 extends c4 {
-    public static final Parcelable.Creator<s53> CREATOR = new a61((byte) 11);
-    public final String a;
+public abstract class s53 {
+    public final Bundle a;
     public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
+    public final q53 c;
 
-    public s53(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.b(parcel, 2, this.b);
-        g6h.b(parcel, 3, this.c);
-        g6h.l(parcel, 4, this.d);
-        g6h.l(parcel, 5, this.e);
-        g6h.k(parcel, 6, this.f, i);
-        g6h.s(parcel, r);
+    public s53(Bundle bundle, Bundle bundle2, q53 q53Var) {
+        this.a = bundle;
+        this.b = bundle2;
+        this.c = q53Var;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
     }
 }

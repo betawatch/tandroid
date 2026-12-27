@@ -1,175 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class bz6 implements c77, b77 {
-    public final xc7 a;
-    public final long b;
-    public final t63 c;
-    public kj0 d;
-    public c77 e;
-    public b77 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-    public bz6(xc7 xc7Var, t63 t63Var, long j) {
-        this.a = xc7Var;
-        this.c = t63Var;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class bz6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public t11 c;
+    public long d;
 
-    public final void a(xc7 xc7Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
-        }
-        kj0 kj0Var = this.d;
-        kj0Var.getClass();
-        c77 c = kj0Var.c(xc7Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.g();
-        }
-        if (this.f != null) {
-            this.e.q(this, j);
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.b;
+        t11 t11Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(t11Var, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            t11Var.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
         }
     }
 
-    @Override // qqa
-    public final void b0(rqa rqaVar) {
-        b77 b77Var = this.f;
-        String str = ghe.a;
-        b77Var.b0(this);
-    }
-
-    @Override // c77
-    public final long c(long j) {
-        c77 c77Var = this.e;
-        if (c77Var != null) {
-            return c77Var.c(j);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        return Long.MIN_VALUE;
+        return true;
     }
 
-    @Override // c77
-    public final long e(ge4[] ge4VarArr, boolean[] zArr, uaa[] uaaVarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(oo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        this.h = -9223372036854775807L;
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.e(ge4VarArr, zArr, uaaVarArr, zArr2, j);
+        return true;
     }
 
-    @Override // rqa
-    public final boolean f() {
-        c77 c77Var = this.e;
-        return c77Var != null && c77Var.f();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(80.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - an.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(w50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), an.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
+        this.c.measure(g09.g(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // c77
-    public final void g() {
-        this.n = true;
-        c77 c77Var = this.e;
-        if (c77Var != null) {
-            c77Var.g();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onTouchEvent(motionEvent);
         }
+        return true;
     }
 
-    @Override // rqa
-    public final long h() {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.h();
-    }
-
-    @Override // c77
-    public final long i(long j, bha bhaVar) {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.i(j, bhaVar);
-    }
-
-    @Override // c77
-    public final void k() {
-        c77 c77Var = this.e;
-        if (c77Var != null) {
-            c77Var.k();
-            return;
-        }
-        kj0 kj0Var = this.d;
-        if (kj0Var != null) {
-            kj0Var.k();
-        }
-    }
-
-    @Override // c77
-    public final long l(long j) {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.l(j);
-    }
-
-    @Override // c77
-    public final void m(long j) {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        c77Var.m(j);
-    }
-
-    @Override // c77
-    public final long o() {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.o();
-    }
-
-    @Override // c77
-    public final void q(b77 b77Var, long j) {
-        this.f = b77Var;
-        c77 c77Var = this.e;
-        if (c77Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(oo6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, an.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
             }
-            c77Var.q(this, j2);
         }
+        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    @Override // c77
-    public final w5e r() {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.r();
-    }
-
-    @Override // rqa
-    public final boolean s(yn6 yn6Var) {
-        c77 c77Var = this.e;
-        return c77Var != null && c77Var.s(yn6Var);
-    }
-
-    @Override // rqa
-    public final long t() {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        return c77Var.t();
-    }
-
-    @Override // rqa
-    public final void v(long j) {
-        c77 c77Var = this.e;
-        String str = ghe.a;
-        c77Var.v(j);
-    }
-
-    @Override // b77
-    public final void w(c77 c77Var) {
-        b77 b77Var = this.f;
-        String str = ghe.a;
-        b77Var.w(this);
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

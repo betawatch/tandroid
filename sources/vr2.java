@@ -1,55 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class vr2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final /* synthetic */ krd e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vr2 implements xfe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ as2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vr2(Context context, krd krdVar) {
-        super(context);
-        this.e = krdVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(ord.u0(ord.X5, krdVar));
-        paint3.setColor(ord.u0(ord.fk, krdVar));
+    public /* synthetic */ vr2(as2 as2Var, byte b) {
+        this.a = b;
+        this.b = as2Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = ord.X5;
-        krd krdVar = this.e;
-        int u0 = ord.u0(i, krdVar);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        int u02 = ord.u0(ord.fk, krdVar);
-        Paint paint2 = this.c;
-        paint2.setColor(u02);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(an.M(1.33f), an.M(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(an.O(4.67f), an.O(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    @Override // xfe
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        byte b = this.a;
+        as2 as2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.add(zae.l(0, as2Var.h));
+                zae c = zae.c(1, R.drawable.msg_groups_create, oo6.M0(2131751862, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(zae.G(2, an.M(14.0f)));
+                ArrayList arrayList2 = as2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(zae.u(3, oo6.M0(2131751892, null)));
+                    ArrayList arrayList3 = as2Var.n;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj3 = arrayList3.get(i);
+                        i++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull P0 = as2Var.getMessagesController().P0(chat.id);
+                        zae x = zae.x(chat);
+                        long j = chat.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (P0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = P0.linked_peers;
+                            M0 = oo6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                        } else {
+                            M0 = oo6.M0(2131748418, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    break;
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    qt2.d(0, as2Var.b, as2Var);
+                    break;
+                } else {
+                    w51.b0(as2Var).g0(tL_error, false);
+                    break;
+                }
+        }
     }
 }

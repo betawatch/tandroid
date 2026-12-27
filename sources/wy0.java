@@ -11,7 +11,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wy0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,13 +25,13 @@ public final /* synthetic */ class wy0 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         File R0;
-        b8f b8fVar;
+        m6f m6fVar;
         byte b = this.a;
         char c = 1;
         int i = this.b;
         switch (b) {
             case 0:
-                q57.e0(i).I0(false, true, null);
+                c57.e0(i).I0(false, true, null);
                 break;
             case 1:
                 ConnectionsManager.lambda$onUpdate$12(i);
@@ -44,10 +44,10 @@ public final /* synthetic */ class wy0 implements Runnable {
                 break;
             case 4:
                 try {
-                    at7.b0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    ms7.b0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     break;
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    lk4.g(e, true);
                     return;
                 }
             case 5:
@@ -55,16 +55,16 @@ public final /* synthetic */ class wy0 implements Runnable {
                 a.I = true;
                 a.K = 0L;
                 if (VoIPService.getSharedInstance() == null) {
-                    kq7.w1(i).f4 = false;
+                    wp7.w1(i).f4 = false;
                     break;
                 }
                 break;
             case 6:
-                e38.f(i).k(29, new Object[0]);
+                q28.f(i).k(29, new Object[0]);
                 break;
             case 7:
                 int i2 = NotificationRepeat.a;
-                c58.o0.b(new q48(c58.n(i), c == true ? 1 : 0));
+                o48.o0.b(new c48(o48.n(i), c == true ? 1 : 0));
                 break;
             case 8:
                 OpusDred.lambda$prefetch$5(i);
@@ -89,41 +89,41 @@ public final /* synthetic */ class wy0 implements Runnable {
                 try {
                     R0 = an.R0();
                 } catch (Throwable th) {
-                    mk4.g(th, true);
+                    lk4.g(th, true);
                 }
                 if (R0 != null) {
                     Utilities.clearDir(R0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = kq7.g1().edit();
-                    edit.putInt("lastLogsCheckTime", pxa.G);
+                    SharedPreferences.Editor edit = wp7.g1().edit();
+                    edit.putInt("lastLogsCheckTime", pwa.G);
                     edit.apply();
                     break;
                 }
                 break;
             case 15:
-                q57.e0(i).E(5);
+                c57.e0(i).E(5);
                 break;
             case 16:
-                boolean z = pxa.a;
-                pxa.B0 = i == 1;
-                kq7.g1().edit().putBoolean("compactMode", pxa.B0).apply();
-                ord.j(false, false);
-                e38.e().k(e38.I4, new Object[0]);
+                boolean z = pwa.a;
+                pwa.B0 = i == 1;
+                wp7.g1().edit().putBoolean("compactMode", pwa.B0).apply();
+                fqd.j(false, false);
+                q28.e().k(q28.I4, new Object[0]);
                 break;
             case 17:
-                String o = xr1.o(i, "/");
-                v7f.y(o, v7f.b.keySet());
-                v7f.y(o, v7f.c.keySet());
-                v7f.y(o, v7f.d.keySet());
+                String o = wr1.o(i, "/");
+                g6f.y(o, g6f.b.keySet());
+                g6f.y(o, g6f.c.keySet());
+                g6f.y(o, g6f.d.keySet());
                 break;
             default:
-                v7f.y(i + "/", v7f.b.keySet());
-                for (r7f r7fVar : v7f.a.values()) {
-                    if (r7fVar.b == i && r7fVar.x.isEmpty() && (b8fVar = r7fVar.v) != null) {
-                        b8fVar.n();
-                        b8fVar.f = null;
-                        b8fVar.h = 0;
-                        b8fVar.j = 0;
-                        b8fVar.k = false;
+                g6f.y(i + "/", g6f.b.keySet());
+                for (c6f c6fVar : g6f.a.values()) {
+                    if (c6fVar.b == i && c6fVar.x.isEmpty() && (m6fVar = c6fVar.v) != null) {
+                        m6fVar.n();
+                        m6fVar.f = null;
+                        m6fVar.h = 0;
+                        m6fVar.j = 0;
+                        m6fVar.k = false;
                     }
                 }
                 break;

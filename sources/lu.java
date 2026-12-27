@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class lu extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class lu extends AbstractSet {
                 if (contains(entry)) {
                     return false;
                 }
-                ((s6b) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                ((t5b) this.b).put((Comparable) entry.getKey(), entry.getValue());
                 return true;
             default:
                 return super.add(obj);
@@ -34,7 +34,7 @@ public final class lu extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((s6b) this.b).clear();
+                ((t5b) this.b).clear();
                 break;
             default:
                 super.clear();
@@ -47,7 +47,7 @@ public final class lu extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((s6b) this.b).get(entry.getKey());
+                Object obj2 = ((t5b) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
@@ -63,7 +63,7 @@ public final class lu extends AbstractSet {
             case 0:
                 return new ou((pu) map);
             default:
-                return new u6b((s6b) map);
+                return new v5b((t5b) map);
         }
     }
 
@@ -75,7 +75,7 @@ public final class lu extends AbstractSet {
                 if (!contains(entry)) {
                     return false;
                 }
-                ((s6b) this.b).remove(entry.getKey());
+                ((t5b) this.b).remove(entry.getKey());
                 return true;
             default:
                 return super.remove(obj);
@@ -90,7 +90,7 @@ public final class lu extends AbstractSet {
             case 0:
                 return ((pu) map).c;
             default:
-                return ((s6b) map).size();
+                return ((t5b) map).size();
         }
     }
 }

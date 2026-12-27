@@ -1,33 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class bi8 {
-    static {
-        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class bi8 implements pi8 {
+    public final /* synthetic */ p a;
+
+    public bi8(p pVar) {
+        this.a = pVar;
     }
 
-    public static String a(h11 h11Var, String str) {
-        g03 parent = h11Var.getParent();
-        ArrayList arrayList = ((rj0) parent).b;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            h11 h11Var2 = (h11) obj;
-            if (h11Var2.getType().equals(h11Var.getType())) {
-                if (h11Var2 == h11Var) {
-                    break;
-                }
-                i++;
-            }
-        }
-        String concat = String.format("/%s[%d]", h11Var.getType(), Integer.valueOf(i)).concat(str);
-        return parent instanceof h11 ? a((h11) parent, concat) : concat;
+    @Override // pi8
+    public final void c(zdd zddVar) {
+        p pVar = this.a;
+        pVar.M0 = zddVar;
+        pVar.P0(zddVar.info);
+    }
+
+    @Override // pi8
+    public final boolean d(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, k5c k5cVar) {
+        return false;
+    }
+
+    @Override // pi8
+    public final void b() {
+    }
+
+    @Override // pi8
+    public final void a(TL_account.Password password) {
     }
 }

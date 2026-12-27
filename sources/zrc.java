@@ -6,26 +6,24 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class zrc extends TLMethod {
-    public TL_account.TL_inputBusinessChatLink link;
-    public String slug;
+    public TL_account.inputPasskeyCredentialPublicKey credential;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+        return (e5c) TLObject.TLdeserialize("passkey", -1738457409 != i ? null : new e5c(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.editBusinessChatLink";
+        return "account.registerPasskey";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1942744913);
-        outputSerializedData.writeString(this.slug);
-        this.link.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1437867990);
+        this.credential.serializeToStream(outputSerializedData);
     }
 }

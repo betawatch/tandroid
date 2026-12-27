@@ -1,35 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum p0e extends u0e {
-    public p0e() {
-        super("CdataSection", 66);
+public final class p0e {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public p0e(String str, String str2) {
+        String str3;
+        if (str2 == null || !str2.startsWith("/topics/")) {
+            str3 = str2;
+        } else {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        }
+        if (str3 == null || !d.matcher(str3).matches()) {
+            no6.j(cz6.n("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+            throw null;
+        }
+        this.a = str3;
+        this.b = str;
+        this.c = jl4.r(str, "!", str2);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        String c;
-        StringBuilder sb = eydVar.h;
-        String[] strArr = in1Var.h;
-        char[] cArr = in1Var.a;
-        int p = in1Var.p("]]>");
-        if (p != -1) {
-            c = in1.c(cArr, strArr, in1Var.e, p);
-            in1Var.e += p;
-        } else {
-            in1Var.b();
-            int i = in1Var.e;
-            c = in1.c(cArr, strArr, i, in1Var.c - i);
-            in1Var.e = in1Var.c;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof p0e)) {
+            return false;
         }
-        sb.append(c);
-        if (in1Var.k("]]>") || in1Var.j()) {
-            String sb2 = sb.toString();
-            sxd sxdVar = new sxd(5, (byte) 2);
-            sxdVar.e = sb2;
-            eydVar.g(sxdVar);
-            eydVar.c = u0e.a;
-        }
+        p0e p0eVar = (p0e) obj;
+        return this.a.equals(p0eVar.a) && this.b.equals(p0eVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

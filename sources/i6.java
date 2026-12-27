@@ -10,9 +10,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i6 implements s78, ve, ba5 {
+public final /* synthetic */ class i6 implements v68, ve, aa5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -21,13 +21,13 @@ public final /* synthetic */ class i6 implements s78, ve, ba5 {
         this.b = eVar;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
-        return this.b.onInsetsInternal(view, w9fVar);
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        return this.b.onInsetsInternal(view, h8fVar);
     }
 
-    @Override // ba5
-    public final int c() {
+    @Override // aa5
+    public final int h() {
         e eVar = this.b;
         return eVar.getThemedColor(eVar.getSimpleGlassBackgroundColorKey());
     }
@@ -45,15 +45,15 @@ public final /* synthetic */ class i6 implements s78, ve, ba5 {
         e eVar = this.b;
         switch (b) {
             case 1:
-                kq7.w1(eVar.getCurrentAccount()).O3("spambot", eVar, 1, null);
+                wp7.w1(eVar.getCurrentAccount()).O3("spambot", eVar, 1, null);
                 break;
             case 2:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = kq7.w1(currentAccount).d4;
+                SharedPreferences sharedPreferences = wp7.w1(currentAccount).d4;
                 long e1 = an.e1(sharedPreferences, "support_id2", 0L);
                 if (e1 != 0) {
-                    user = kq7.w1(currentAccount).b2(Long.valueOf(e1));
+                    user = wp7.w1(currentAccount).b2(Long.valueOf(e1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -67,20 +67,20 @@ public final /* synthetic */ class i6 implements s78, ve, ba5 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            mk4.g(e, true);
+                            lk4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        kq7.w1(currentAccount).p4(user, true, false);
+                        wp7.w1(currentAccount).p4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new rx1(bundle));
+                        eVar2.presentFragment(new qx1(bundle));
                         break;
                     } else {
                         df dfVar2 = new df(3, null, eVar2.getParentActivity());
                         dfVar2.m0 = false;
                         dfVar2.show();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(new asc((byte) 19), new fj((Object) sharedPreferences, (Object) dfVar2, currentAccount, (Object) eVar2, (byte) 0));
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(new sqc((byte) 19), new fj((Object) sharedPreferences, (Object) dfVar2, currentAccount, (Object) eVar2, (byte) 0));
                         break;
                     }
                 }
@@ -90,14 +90,14 @@ public final /* synthetic */ class i6 implements s78, ve, ba5 {
                 break;
             case 3:
             default:
-                w3b.p0(eVar);
+                x2b.p0(eVar);
                 break;
             case 4:
                 String str = LaunchActivity.I1;
-                w3b.p0(eVar);
+                x2b.p0(eVar);
                 break;
             case 5:
-                eVar.presentFragment(new ybe(6, null));
+                eVar.presentFragment(new mae(6, null));
                 break;
         }
     }

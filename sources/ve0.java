@@ -15,9 +15,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class ve0 extends FrameLayout implements a38 {
+public abstract class ve0 extends FrameLayout implements m28 {
     public static final /* synthetic */ int J = 0;
     public se0 H;
     public boolean I;
@@ -26,8 +26,8 @@ public abstract class ve0 extends FrameLayout implements a38 {
     public final ne0 c;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
     public final oe0 e;
-    public final krd f;
-    public final ab5 h;
+    public final bqd f;
+    public final za5 h;
     public AnimatorSet n;
     public boolean r;
     public we0[] s;
@@ -35,44 +35,44 @@ public abstract class ve0 extends FrameLayout implements a38 {
     public boolean x;
     public String y;
 
-    public ve0(Context context, krd krdVar, oe0 oe0Var) {
+    public ve0(Context context, bqd bqdVar, oe0 oe0Var) {
         super(context);
         this.a = new OvershootInterpolator(1.02f);
-        ab5 ab5Var = new ab5();
-        this.h = ab5Var;
-        go0 go0Var = new go0(ab5Var, ab5Var, ab5Var);
+        za5 za5Var = new za5();
+        this.h = za5Var;
+        go0 go0Var = new go0(za5Var, za5Var, za5Var);
         this.e = oe0Var;
-        this.f = krdVar;
-        go0Var.h = new ipe(this);
+        this.f = bqdVar;
+        go0Var.h = new tne(this);
         go0Var.i = this;
         View view = new View(context);
         this.w = view;
         view.setOnClickListener(new j1(this, (byte) 17));
-        addView(view, tzg.c(-1.0f, -1));
+        addView(view, hyg.c(-1.0f, -1));
         me meVar = new me((byte) 2, context, (Object) this);
         this.b = meVar;
-        addView(meVar, tzg.c(-1.0f, -1));
-        ne0 ne0Var = new ne0(context, krdVar);
+        addView(meVar, hyg.c(-1.0f, -1));
+        ne0 ne0Var = new ne0(context, bqdVar);
         this.c = ne0Var;
         float M = an.M(12.0f);
-        sk skVar = joe.a;
-        ne0Var.setOutlineProvider(new hoe(0, M));
+        sk skVar = ume.a;
+        ne0Var.setOutlineProvider(new sme(0, M));
         ne0Var.setElevation(an.M(4.0f));
         ne0Var.setClipToOutline(true);
-        meVar.addView(ne0Var, tzg.e(0, 0, 1));
+        meVar.addView(ne0Var, hyg.e(0, 0, 1));
         if (Build.VERSION.SDK_INT >= 28) {
             ne0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
             ne0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, krdVar, context);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, bqdVar, context);
         this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
         eo0 c = go0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(r1g.k(krdVar));
+        c.q(d0g.k(bqdVar));
         c.r(an.M(8.0f));
         c.V.e = true;
         c.s(an.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        meVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, tzg.h(-2.0f, -2.0f, 8388611));
+        meVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, hyg.h(-2.0f, -2.0f, 8388611));
     }
 
     public final void a(qe0 qe0Var) {
@@ -102,17 +102,17 @@ public abstract class ve0 extends FrameLayout implements a38 {
                 se0Var2.a();
             }
         }
-        int i = mfe.w0;
-        oz5 oz5Var = qe0Var.c;
+        int i = aee.w0;
+        mz5 mz5Var = qe0Var.c;
         String str = qe0Var.e;
-        oz5 oz5Var2 = qe0Var.a;
-        oz5 oz5Var3 = qe0Var.b;
+        mz5 mz5Var2 = qe0Var.a;
+        mz5 mz5Var3 = qe0Var.b;
         String str2 = qe0Var.d;
         BitmapDrawable bitmapDrawable = qe0Var.g;
         Object obj = qe0Var.h;
         vg0 vg0Var = ne0Var.a;
         vg0Var.getImageReceiver().d = i;
-        vg0Var.getImageReceiver().X(oz5Var, str, oz5Var2, null, oz5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        vg0Var.getImageReceiver().X(mz5Var, str, mz5Var2, null, mz5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
         vg0Var.f();
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
         actionBarPopupWindow$ActionBarPopupWindowLayout.d();
@@ -125,7 +125,7 @@ public abstract class ve0 extends FrameLayout implements a38 {
             }
             we0 we0Var = we0VarArr[i2];
             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-            c8 c = t7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, we0Var.c, qo6.M0(we0Var.b, we0Var.a), false, this.f);
+            c8 c = t7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, we0Var.c, oo6.M0(we0Var.b, we0Var.a), false, this.f);
             c.setTag(Integer.valueOf(i2));
             c.setOnClickListener(new s(this, we0Var, (byte) 23));
             i2++;
@@ -139,7 +139,7 @@ public abstract class ve0 extends FrameLayout implements a38 {
         }
         this.r = z;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setInterpolator(z ? this.a : d93.h);
+        ofFloat.setInterpolator(z ? this.a : c93.h);
         final byte b = 0;
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: te0
             public final /* synthetic */ ve0 b;
@@ -161,7 +161,7 @@ public abstract class ve0 extends FrameLayout implements a38 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = x0h.a(floatValue, 0.0f, 1.0f);
+                        float a = lzg.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         meVar.setScaleX(f);
                         meVar.setScaleY(f);
@@ -206,7 +206,7 @@ public abstract class ve0 extends FrameLayout implements a38 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = x0h.a(floatValue, 0.0f, 1.0f);
+                        float a = lzg.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         meVar.setScaleX(f);
                         meVar.setScaleY(f);
@@ -241,7 +241,7 @@ public abstract class ve0 extends FrameLayout implements a38 {
         this.n.start();
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         ne0 ne0Var = this.c;
         boolean z = ne0Var.c;
@@ -249,11 +249,11 @@ public abstract class ve0 extends FrameLayout implements a38 {
         if (!z || TextUtils.isEmpty(this.y)) {
             return;
         }
-        if (i == e38.a2) {
+        if (i == q28.a2) {
             if (TextUtils.equals((String) objArr[0], this.y)) {
                 radialProgress2.n(true, 1.0f);
             }
-        } else if (i == e38.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
+        } else if (i == q28.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
             radialProgress2.n(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
         }
     }
@@ -284,15 +284,15 @@ public abstract class ve0 extends FrameLayout implements a38 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        e38.f(mfe.w0).b(this, e38.a2);
-        e38.f(mfe.w0).b(this, e38.Z1);
+        q28.f(aee.w0).b(this, q28.a2);
+        q28.f(aee.w0).b(this, q28.Z1);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        e38.f(mfe.w0).n(this, e38.a2);
-        e38.f(mfe.w0).n(this, e38.Z1);
+        q28.f(aee.w0).n(this, q28.a2);
+        q28.f(aee.w0).n(this, q28.Z1);
     }
 
     @Override // android.view.View

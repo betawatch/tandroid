@@ -1,16 +1,29 @@
 // default package
 
-import android.text.Spannable;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class d7h {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
+public final class d7h implements t7h {
+    public final ArrayList a;
+
+    public d7h(Context context, m6h m6hVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        m6hVar.getClass();
+        arrayList.add(new y8h(context, m6hVar));
+    }
+
+    @Override // t7h
+    public final void a(rz rzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((t7h) obj).a(rzVar);
         }
-        spannable.setSpan(obj, i, i2, 33);
     }
 }

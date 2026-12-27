@@ -1,438 +1,279 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Stack;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class u7b extends View {
-    public final String H;
-    public final dn0 I;
-    public final dn0 J;
-    public long K;
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final TextPaint e;
-    private final Path f;
-    public final Paint h;
-    public final Drawable n;
-    public final int r;
-    public final boolean s;
-    public LinearGradient w;
-    public LinearGradient x;
-    public int y;
+public final class u7b {
+    public static u7b l;
+    public final jv3 a = new jv3("SpoilerEffectBitmapFactory", 3);
+    public final re[] b = new re[s7b.C.length];
+    public final y4b[] c = new y4b[2];
+    public int d = 0;
+    public Bitmap e;
+    public Canvas f;
+    public Paint g;
+    public long h;
+    public ArrayList i;
+    public boolean j;
+    public final int k;
 
-    public u7b(int i, krd krdVar, Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        Paint paint3 = new Paint(1);
-        this.b = paint3;
-        Paint paint4 = new Paint(1);
-        this.c = paint4;
-        this.d = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        this.f = new Path();
-        this.h = new Paint(1);
-        this.H = qo6.M0(2131744751, null).concat(" · ");
-        this.I = new dn0(12, -1);
-        this.J = new dn0(11, -1);
-        int u0 = ord.u0(i, krdVar);
-        this.r = u0;
-        this.s = an.B(ord.u0(ord.X5, krdVar)) >= 0.5f;
-        ord.u0(ord.d5, krdVar);
-        paint.setColor(u0);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(an.O(1.6f));
-        paint3.setColor(u0);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setStrokeWidth(an.O(3.0f));
-        textPaint.setTextSize(an.M(17.0f));
-        Drawable mutate = activity.getResources().getDrawable(R.drawable.input_mic_pressed).mutate();
-        this.n = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        paint4.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-    }
-
-    public static float a(float f) {
-        return xr1.g((((float) Math.sin((f * 0.113f) + 0.4f)) * 0.5f) + 0.5f, 0.2f, (((((float) Math.sin((0.053f * f) + 1.7f)) * 0.5f) + 0.5f) * 0.35f) + (((((float) Math.sin(0.021f * f)) * 0.5f) + 0.5f) * 0.45f), 0.82f, 0.18f);
-    }
-
-    public final int b() {
-        boolean z = this.s;
-        int i = this.r;
-        return z ? gr2.f(0.18f, i, -16777216) : gr2.f(0.22f, i, -1);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        int i;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float f11;
-        float f12;
-        float f13;
-        float f14;
-        boolean z;
-        float f15;
-        float f16;
-        float f17;
-        int i2;
-        float M;
-        float M2;
-        float f18;
-        float f19;
-        float e;
-        float f20;
-        float f21;
-        int i3;
-        float f22;
-        float f23;
-        float f24;
-        float f25;
-        float f26;
-        float f27;
-        float f28;
-        int width = getWidth();
-        int height = getHeight();
-        if (width <= 0) {
-            return;
-        }
-        float uptimeMillis = (SystemClock.uptimeMillis() % 1000000) / 1000.0f;
-        float f29 = width;
-        float f30 = f29 / 2.0f;
-        float f31 = height;
-        float f32 = f31 / 2.0f;
-        float M3 = an.M(36.0f);
-        float M4 = uptimeMillis * an.M(36.3f);
-        float M5 = (f30 - M3) - an.M(6.0f);
-        float M6 = f30 + M3 + an.M(10.0f);
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f29, f31, null);
-        float M7 = an.M(6.0f);
-        float f33 = (M5 - M7) + (M4 % M7);
+    public u7b() {
+        boolean z = false;
+        int M = an.M(pwa.o() == 2 ? 150.0f : 100.0f);
+        Point point = an.q;
+        int min = (int) Math.min(Math.min(point.x, point.y) * 0.5f, M);
+        this.k = min < an.M(80.0f) ? an.M(80.0f) : min;
+        int i = 0;
         while (true) {
-            float f34 = f33;
-            f = f30;
-            f2 = M4;
-            float f35 = 0.5f;
-            if (f33 <= (-M7)) {
+            re[] reVarArr = this.b;
+            if (i >= reVarArr.length) {
+                return;
+            }
+            re reVar = new re((byte) 16, z);
+            reVar.c = new float[64];
+            reVar.b = 0;
+            reVarArr[i] = reVar;
+            i++;
+        }
+    }
+
+    public final void a(Canvas canvas) {
+        ArrayList arrayList;
+        int i;
+        int[] iArr;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        i9f i9fVar;
+        int i7;
+        int i8;
+        u7b u7bVar = this;
+        re[] reVarArr = u7bVar.b;
+        int i9 = 0;
+        for (re reVar : reVarArr) {
+            reVar.b = 0;
+        }
+        int i10 = 0;
+        while (true) {
+            arrayList = u7bVar.i;
+            if (i10 >= 100) {
                 break;
             }
-            float f36 = M5 - f34;
-            float y = qz6.y(f36, an.M(34.0f), 1.0f, 0.0f);
-            float A = ayb.A(y, 0.5f, 0.5f, (a(f34 - f2) * an.M(24.0f)) + an.M(5.0f));
-            int A2 = (int) ayb.A(y, 0.8f, 0.2f, 255.0f);
-            Paint paint = this.b;
-            paint.setAlpha(A2);
-            if (y > 0.35f) {
-                float max = Math.max(0.0f, Math.min(1.0f, 1.0f - (f36 / an.M(30.0f))));
-                float B = ayb.B(max, 2.0f, 3.0f, max * max);
-                if (B < 0.01f) {
-                    float f37 = A / 2.0f;
-                    f28 = M7;
-                    canvas.drawLine(f34, f32 - f37, f34, f32 + f37, paint);
-                    f27 = f34;
-                    f26 = uptimeMillis;
-                } else {
-                    f27 = f34;
-                    f28 = M7;
-                    float max2 = Math.max(an.M(8.0f), f - f27);
-                    this.f.rewind();
-                    int i4 = 0;
-                    while (i4 <= 8) {
-                        float f38 = ((i4 / 8.0f) - f35) * A;
-                        float f39 = f35;
-                        float f40 = uptimeMillis;
-                        double d = f38 / max2;
-                        float cos = f - (((float) Math.cos(d)) * max2);
-                        int i5 = i4;
-                        float sin = (((float) Math.sin(d)) * max2) + f32;
-                        float z2 = kl4.z(cos, f27, B, f27);
-                        float f41 = (((sin - f32) - f38) * B) + f32 + f38;
-                        Path path = this.f;
-                        if (i5 == 0) {
-                            path.moveTo(z2, f41);
-                        } else {
-                            path.lineTo(z2, f41);
+            s7b s7bVar = (s7b) arrayList.get(i10);
+            float[][] fArr = s7b.D;
+            int[] iArr2 = s7bVar.f;
+            float[] fArr2 = s7bVar.e;
+            int length = reVarArr.length;
+            float[] fArr3 = s7b.C;
+            if (length != fArr3.length) {
+                i = i10;
+                i2 = i9;
+            } else {
+                long currentTimeMillis = System.currentTimeMillis();
+                int min = (int) Math.min(currentTimeMillis - s7bVar.j, 34L);
+                s7bVar.j = currentTimeMillis;
+                ArrayList arrayList2 = s7bVar.h;
+                Stack stack = s7bVar.c;
+                int i11 = s7bVar.d;
+                int length2 = fArr3.length;
+                Rect bounds = s7bVar.getBounds();
+                float f = bounds.left;
+                float f2 = bounds.top;
+                float width = bounds.width();
+                float height = bounds.height();
+                RectF rectF = s7bVar.z;
+                i = i10;
+                float f3 = rectF.left;
+                float f4 = rectF.top;
+                float f5 = rectF.right;
+                float f6 = rectF.bottom;
+                float f7 = min;
+                float f8 = f7 / 500.0f;
+                int size = arrayList2.size();
+                int i12 = 0;
+                while (i12 < size) {
+                    int i13 = size;
+                    o7b o7bVar = (o7b) arrayList2.get(i12);
+                    float f9 = width;
+                    float[][] fArr4 = fArr;
+                    float min2 = Math.min(o7bVar.g + f7, o7bVar.f);
+                    o7bVar.g = min2;
+                    float f10 = o7bVar.a;
+                    float f11 = o7bVar.b;
+                    boolean z = f10 < f3 || f10 > f5 || f11 < f4 || f11 > f6;
+                    if (min2 >= o7bVar.f || z) {
+                        if (stack.size() < i11) {
+                            stack.push(o7bVar);
                         }
-                        i4 = i5 + 1;
-                        f35 = f39;
-                        uptimeMillis = f40;
+                        int i14 = i13 - 1;
+                        if (i12 != i14) {
+                            arrayList2.set(i12, (o7b) arrayList2.get(i14));
+                        }
+                        arrayList2.remove(i14);
+                        size = i13 - 1;
+                        i12--;
+                    } else {
+                        float f12 = o7bVar.e * f8;
+                        o7bVar.a = (o7bVar.c * f12) + f10;
+                        o7bVar.b = (o7bVar.d * f12) + f11;
+                        size = i13;
                     }
-                    f26 = uptimeMillis;
-                    Paint paint2 = this.h;
-                    paint2.set(paint);
-                    paint2.setStyle(Paint.Style.STROKE);
-                    paint2.setStrokeCap(Paint.Cap.ROUND);
-                    paint2.setStrokeJoin(Paint.Join.ROUND);
-                    canvas.drawPath(this.f, paint2);
+                    i12++;
+                    width = f9;
+                    fArr = fArr4;
                 }
-            } else {
-                f26 = uptimeMillis;
-                f27 = f34;
-                f28 = M7;
-                float f42 = 1.0f - (y / 0.35f);
-                float f43 = 2.0f;
-                float B2 = ayb.B(f42, 2.0f, 3.0f, f42 * f42);
-                float alpha = paint.getAlpha();
-                float max3 = Math.max(an.O(0.8f), (paint.getStrokeWidth() / 2.0f) * (1.0f - (B2 * 0.5f)));
-                int i6 = 0;
-                while (i6 < 5) {
-                    float f44 = ((i6 / 4.0f) * f43) - 1.0f;
-                    int i7 = i6;
-                    float f45 = A;
-                    float y2 = w50.y((float) Math.sin((r10 * 2.1f) + (0.37f * r22)), an.M(1.5f), B2, (((Math.abs(f44) * an.M(6.0f)) + an.M(10.0f)) * Math.signum(f44) * B2) + qz6.c(f44, A, 2.0f, f32));
-                    float abs = (((Math.abs(f44) * 0.4f) + 0.6f) * an.M(4.0f) * B2) + f27;
-                    paint.setAlpha((int) ((f44 == 0.0f ? 1.0f - B2 : 1.0f - (B2 * 0.6f)) * alpha));
-                    canvas.drawCircle(abs, y2, max3, paint);
-                    i6 = i7 + 1;
-                    A = f45;
-                    f43 = 2.0f;
+                float f13 = width;
+                float[][] fArr5 = fArr;
+                int size2 = arrayList2.size();
+                if (size2 < i11) {
+                    int i15 = i11 - size2;
+                    int i16 = 14;
+                    float f14 = -1.0f;
+                    Arrays.fill(fArr2, 0, Math.min(i15, 14), -1.0f);
+                    int i17 = 0;
+                    int i18 = 0;
+                    while (i17 < i15) {
+                        float f15 = fArr2[i18];
+                        if (f15 == f14) {
+                            f15 = Utilities.c.nextFloat();
+                            fArr2[i18] = f15;
+                        }
+                        int i19 = i18 + 1;
+                        if (i19 == i16) {
+                            i19 = 0;
+                        }
+                        o7b o7bVar2 = !stack.isEmpty() ? (o7b) stack.pop() : new o7b();
+                        int i20 = 0;
+                        while (true) {
+                            i9fVar = Utilities.c;
+                            i7 = i17;
+                            o7bVar2.a = (i9fVar.nextFloat() * f13) + f;
+                            float nextFloat = (i9fVar.nextFloat() * height) + f2;
+                            o7bVar2.b = nextFloat;
+                            int i21 = i20 + 1;
+                            i8 = i19;
+                            float f16 = o7bVar2.a;
+                            if ((f16 < f3 || f16 > f5 || nextFloat < f4 || nextFloat > f6) && i21 < 4) {
+                                i19 = i8;
+                                i20 = i21;
+                                i17 = i7;
+                            }
+                        }
+                        double d = ((f15 * 3.141592653589793d) * 2.0d) - 3.141592653589793d;
+                        o7bVar2.c = (float) Math.cos(d);
+                        o7bVar2.d = (float) Math.sin(d);
+                        o7bVar2.g = 0.0f;
+                        o7bVar2.f = i9fVar.nextInt(2000) + 1000;
+                        o7bVar2.e = (f15 * 6.0f) + 4.0f;
+                        o7bVar2.h = i9fVar.nextInt(length2);
+                        arrayList2.add(o7bVar2);
+                        i17 = i7 + 1;
+                        i18 = i8;
+                        iArr2 = iArr2;
+                        i16 = 14;
+                        f14 = -1.0f;
+                    }
+                    iArr = iArr2;
+                    size2 = arrayList2.size();
+                } else {
+                    iArr = iArr2;
                 }
-                paint.setAlpha((int) alpha);
-            }
-            f33 = f27 - f28;
-            M7 = f28;
-            f30 = f;
-            M4 = f2;
-            uptimeMillis = f26;
-        }
-        Canvas canvas2 = canvas;
-        float f46 = uptimeMillis;
-        LinearGradient linearGradient = this.x;
-        Paint paint3 = this.e;
-        if (linearGradient == null || this.y != width) {
-            LinearGradient linearGradient2 = new LinearGradient(M6, 0.0f, M6 + 1.0f, 0.0f, b(), b(), Shader.TileMode.CLAMP);
-            f3 = M6;
-            this.x = linearGradient2;
-            paint3.setShader(linearGradient2);
-        } else {
-            f3 = M6;
-        }
-        canvas2.save();
-        canvas2.clipRect(f3, 0.0f, f29, f31);
-        String str = this.H;
-        float measureText = paint3.measureText(str);
-        float descent = f32 - ((paint3.descent() + paint3.ascent()) / 2.0f);
-        for (float M8 = (f3 + an.M(4.0f)) - (measureText - ((an.M(55.0f) * f46) % measureText)); M8 < f29; M8 += measureText) {
-            canvas2.drawText(str, M8, descent, paint3);
-        }
-        canvas2.restore();
-        LinearGradient linearGradient3 = this.w;
-        Paint paint4 = this.c;
-        if (linearGradient3 == null || this.y != width) {
-            this.y = width;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            f4 = f31;
-            f5 = M3;
-            i = saveLayer;
-            f6 = f32;
-            f7 = f2;
-            f8 = 2.0f;
-            f9 = descent;
-            LinearGradient linearGradient4 = new LinearGradient(0.0f, 0.0f, f29, 0.0f, new int[]{0, -16777216, -16777216, 0}, new float[]{0.0f, 0.22f, 0.78f, 1.0f}, tileMode);
-            this.w = linearGradient4;
-            paint4.setShader(linearGradient4);
-            f10 = f3;
-            LinearGradient linearGradient5 = new LinearGradient(f10, 0.0f, f3 + 1.0f, 0.0f, b(), b(), tileMode);
-            this.x = linearGradient5;
-            paint3.setShader(linearGradient5);
-        } else {
-            f10 = f3;
-            f6 = f32;
-            i = saveLayer;
-            f4 = f31;
-            f5 = M3;
-            f7 = f2;
-            f8 = 2.0f;
-            f9 = descent;
-        }
-        float f47 = f6;
-        canvas2.drawRect(0.0f, 0.0f, f29, f4, paint4);
-        canvas2.restoreToCount(i);
-        long uptimeMillis2 = SystemClock.uptimeMillis();
-        long j = this.K;
-        long min = j == 0 ? 16L : Math.min(64L, uptimeMillis2 - j);
-        this.K = uptimeMillis2;
-        dn0 dn0Var = this.I;
-        float f48 = dn0Var.a;
-        Paint paint5 = dn0Var.d;
-        int i8 = this.r;
-        boolean z3 = this.s;
-        dn0 dn0Var2 = this.J;
-        if (f48 == 0.0f) {
-            dn0Var2.a = an.M(1.0f) + f5;
-            f11 = 1.0f;
-            f12 = 0.6f;
-            dn0Var2.b = (an.M(12.0f) * 0.6f) + an.M(1.0f) + f5;
-            dn0Var.a = an.M(7.0f) + f5;
-            dn0Var.b = (an.M(12.0f) * 0.6f) + an.M(7.0f) + f5;
-            dn0Var2.b();
-            dn0Var.b();
-            paint5.setColor(gr2.p(i8, z3 ? 20 : 48));
-            dn0Var2.d.setColor(gr2.p(i8, z3 ? 32 : 72));
-        } else {
-            f11 = 1.0f;
-            f12 = 0.6f;
-        }
-        float a = (a(-f7) * f12) + 0.25f;
-        dn0Var.d(true, a);
-        dn0Var2.d(false, a);
-        dn0Var.f(min);
-        dn0Var2.f(min);
-        float f49 = 0.5f;
-        dn0Var.e(dn0Var.t, 0.5f);
-        dn0Var2.e(dn0Var2.t, 0.5f);
-        canvas2.save();
-        float f50 = (dn0Var.t * 0.5f) + 0.878f;
-        canvas2.scale(f50, f50, f, f47);
-        dn0Var.a(f, f47, canvas2, paint5);
-        canvas2.restore();
-        canvas2.save();
-        float f51 = (dn0Var2.t * 0.5f) + 0.926f;
-        canvas2.scale(f51, f51, f, f47);
-        dn0Var2.a(f, f47, canvas2, dn0Var2.d);
-        canvas2.restore();
-        int i9 = 0;
-        while (i9 < 96) {
-            double d2 = i9;
-            float abs2 = (float) (Math.abs(Math.sin(78.233d * d2) * 43758.5453d) % 1.0d);
-            float abs3 = (float) (Math.abs(Math.sin((d2 * 12.9898d) + 4.1d) * 43758.5453d) % 1.0d);
-            float f52 = (((abs3 * 7.0f) + f46) / ((1.6f * abs2) + 2.4f)) % f11;
-            float f53 = abs3 > f49 ? f11 : -1.0f;
-            float f54 = f49;
-            if (f52 < 0.55f) {
-                float f55 = f52 / 0.55f;
-                f14 = 0.55f;
-                float f56 = f55 * f55;
-                f15 = 0.45f;
-                z = z3;
-                float g = xr1.g(abs2, 0.4f, f12, ((1.25f * f56) + 0.15f) * f53 * 3.1415927f, 3.1415927f);
-                float z4 = kl4.z(f11, f56, (an.M(18.0f) * abs2) + an.M(34.0f), an.M(4.0f) + f5);
-                float f57 = f5;
-                double d3 = g;
-                float cos2 = (((float) Math.cos(d3)) * z4) + f;
-                float sin2 = f47 - (((abs2 * 0.2f) + 0.62f) * (((float) Math.sin(d3)) * z4));
-                float M9 = (M5 - an.M(f8)) - (an.M(10.0f) * abs2);
-                float g2 = xr1.g(an.M(12.0f), abs3, an.M(f8), f53, f47);
-                float min2 = Math.min(1.0f, f55 / 0.35f);
-                float f58 = f8;
-                f16 = f57;
-                f13 = abs3;
-                float B3 = ayb.B(min2, f58, 3.0f, min2 * min2);
-                float z5 = kl4.z(cos2, M9, B3, M9);
-                M2 = kl4.z(sin2, g2, B3, g2);
-                M = z5;
-                f17 = f58;
-                i2 = i9;
-            } else {
-                f13 = abs3;
-                f14 = 0.55f;
-                z = z3;
-                float f59 = f8;
-                f15 = 0.45f;
-                f16 = f5;
-                float f60 = (f52 - 0.55f) / 0.45f;
-                float f61 = f11 - f60;
-                float f62 = f11 - (f61 * f61);
-                float M10 = (an.M(16.0f) * f62) + f16 + an.M(3.0f);
-                double d4 = (f11 - f62) * f53 * 0.55f * 3.1415927f;
-                f17 = f59;
-                i2 = i9;
-                float cos3 = (((float) Math.cos(d4)) * M10) + f;
-                float f63 = xr1.f((float) Math.sin(d4), M10, 0.7f, f47);
-                float f64 = f60 * f60;
-                M = cos3 + ((((an.M(26.0f) * abs2) + (f10 + an.M(8.0f))) - cos3) * f64);
-                M2 = (((((f13 - f54) * an.M(4.0f)) + (f9 - an.M(6.0f))) - f63) * f64) + f63;
-            }
-            float sin3 = (float) Math.sin(f52 * 3.141592653589793d);
-            if (f52 < 0.55f) {
-                f18 = 1.0f;
-                f11 = 1.0f;
-            } else {
-                f11 = 1.0f;
-                f18 = 1.0f - (((f52 - f14) / f15) * f54);
-            }
-            float f65 = sin3 * f18;
-            int f66 = z ? gr2.f(f13 * 0.15f, i8, -16777216) : gr2.f((f13 * 0.25f) + 0.12f, i8, -1);
-            Paint paint6 = this.d;
-            paint6.setColor(f66);
-            boolean z6 = abs2 > 0.87f;
-            if (z6) {
-                e = an.O(1.1f);
-                f19 = 0.6f;
-            } else {
-                f19 = 0.6f;
-                e = xr1.e(0.6f, abs2, an.O(f54));
-            }
-            if (z6) {
-                i3 = i2;
-                float sin4 = (((float) Math.sin((f46 * 6.0f) + i2)) * 0.4f) + f19;
-                if (!z) {
-                    paint6.setAlpha((int) (70.0f * f65 * sin4));
-                    canvas2.drawCircle(M, M2, 3.2f * e, paint6);
+                for (int i22 = 0; i22 < length2; i22++) {
+                    iArr[i22] = 0;
                 }
-                paint6.setAlpha((int) (f65 * 255.0f * sin4));
-                f21 = 0.6f;
-                paint6.setStrokeWidth(an.O(0.6f));
-                float f67 = e * 3.0f * sin4;
-                float f68 = f17;
-                f24 = e;
-                f25 = abs2;
-                f22 = f68;
-                canvas2.drawLine(M - f67, M2, M + f67, M2, paint6);
-                float f69 = M;
-                f20 = M;
-                f23 = M2;
-                canvas2 = canvas;
-                canvas2.drawLine(f20, M2 - f67, f69, M2 + f67, paint6);
-            } else {
-                f20 = M;
-                f21 = f19;
-                i3 = i2;
-                f22 = f17;
-                f23 = M2;
-                f24 = e;
-                f25 = abs2;
+                int i23 = s7bVar.x;
+                int i24 = 0;
+                while (i24 < size2) {
+                    o7b o7bVar3 = (o7b) arrayList2.get(i24);
+                    float f17 = o7bVar3.a;
+                    float f18 = o7bVar3.b;
+                    int i25 = o7bVar3.h;
+                    float[] fArr6 = fArr5[i25];
+                    int i26 = iArr[i25];
+                    int i27 = i26 + 1;
+                    if (i27 >= fArr6.length) {
+                        i3 = size2;
+                    } else {
+                        fArr6[i26] = f17;
+                        fArr6[i27] = f18;
+                        int i28 = i26 + 2;
+                        float f19 = s7bVar.b[i25];
+                        if (f17 < f19 && (i6 = i26 + 3) < fArr6.length) {
+                            fArr6[i28] = i23 + f17;
+                            fArr6[i6] = f18;
+                            i28 = i26 + 4;
+                        }
+                        float f20 = i23;
+                        float f21 = f20 - f19;
+                        if (f17 > f21) {
+                            int i29 = i28 + 1;
+                            i3 = size2;
+                            if (i29 < fArr6.length) {
+                                fArr6[i28] = f17 - f20;
+                                fArr6[i29] = f18;
+                                i28 += 2;
+                            }
+                        } else {
+                            i3 = size2;
+                        }
+                        if (f18 < f19 && (i5 = i28 + 1) < fArr6.length) {
+                            fArr6[i28] = f17;
+                            fArr6[i5] = f18 + f20;
+                            i28 += 2;
+                        }
+                        if (f18 > f21 && (i4 = i28 + 1) < fArr6.length) {
+                            fArr6[i28] = f17;
+                            fArr6[i4] = f18 - f20;
+                            i28 += 2;
+                        }
+                        iArr[i25] = i28;
+                    }
+                    i24++;
+                    size2 = i3;
+                }
+                for (int i30 = 0; i30 < length2; i30++) {
+                    re reVar2 = reVarArr[i30];
+                    float[] fArr7 = fArr5[i30];
+                    int i31 = iArr[i30];
+                    int i32 = reVar2.b + i31;
+                    float[] fArr8 = (float[]) reVar2.c;
+                    if (i32 > fArr8.length) {
+                        fArr8 = Arrays.copyOf((float[]) reVar2.c, Math.max(i32, fArr8.length << 1));
+                        reVar2.c = fArr8;
+                    }
+                    System.arraycopy(fArr7, 0, fArr8, reVar2.b, i31);
+                    reVar2.b += i31;
+                }
+                i2 = 0;
             }
-            paint6.setAlpha((int) ayb.A(f25, f14, f15, f65 * 255.0f));
-            canvas2.drawCircle(f20, f23, f24, paint6);
-            i9 = i3 + 1;
-            z3 = z;
-            f5 = f16;
-            f12 = f21;
-            f49 = f54;
-            f8 = f22;
+            i10 = i + 1;
+            u7bVar = this;
+            i9 = i2;
         }
-        canvas2.drawCircle(f, f47, f5, this.a);
-        float M11 = an.M(30.0f) / f8;
-        Drawable drawable = this.n;
-        drawable.setBounds((int) (f - M11), (int) (f47 - M11), (int) (f + M11), (int) (f47 + M11));
-        drawable.draw(canvas2);
-        invalidate();
+        s7b s7bVar2 = (s7b) arrayList.get(i9);
+        s7bVar2.getClass();
+        float[] fArr9 = s7b.C;
+        if (reVarArr.length == fArr9.length) {
+            for (int i33 = 0; i33 < fArr9.length; i33++) {
+                re reVar3 = reVarArr[i33];
+                Paint paint = s7bVar2.a[i33];
+                int i34 = reVar3.b;
+                if (i34 > 0) {
+                    canvas.drawPoints((float[]) reVar3.c, 0, i34, paint);
+                }
+            }
+        }
     }
 }

@@ -1,136 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.SpannableString;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class kib extends LinearLayout implements a38 {
-    public long a;
-    public final int b;
-    public final yk2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class kib extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ lib e;
 
-    public kib(int i, krd krdVar, Context context) {
-        super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = mfe.h(i).e();
-        setOrientation(1);
-        setGravity(21);
-        TextView textView = new TextView(context);
-        int i2 = ord.A6;
-        qsd.X(textView, i2, krdVar);
-        sw2.q(13.0f, 1, 2131744608, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(an.o());
-        addView(textView, tzg.r(-2, -2, 5));
-        yk2 yk2Var = new yk2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
-        this.c = yk2Var;
-        yk2Var.n = true;
-        yk2Var.getDrawable().r(false, true);
-        yk2Var.setTypeface(an.o());
-        qsd.U(yk2Var, i2, krdVar);
-        yk2Var.setTextSize(an.M(13.0f));
-        yk2Var.setGravity(5);
-        yk2Var.setPadding(an.M(19.0f), 0, 0, 0);
-        addView(yk2Var, tzg.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(an.M(15.0f), an.M(4.0f), an.M(15.0f), an.M(4.0f));
+    public kib(lib libVar, int i, int i2, int i3, int i4) {
+        this.e = libVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public final void a(boolean z) {
-        long j;
-        boolean z2;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        sgb v = sgb.v(i, false);
-        yk2 yk2Var = this.c;
-        yk2Var.a();
-        byte b = 1;
-        if (this.a == mfe.h(i).e()) {
-            z2 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = bw0.g(i).h(this.a, false);
-            boolean z3 = h == null || h.status == null;
-            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
-            z2 = z3;
-        }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new fga(this, (byte) 21));
-            this.f.addListener(new wcb(this, b));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (!z2) {
-            yk2Var.setText(qo6.E(j, ' '));
-            this.e = j;
-            return;
-        }
-        if (this.d == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.d = spannableString;
-            spannableString.setSpan(new zn6(an.M(48.0f), yk2Var), 0, this.d.length(), 33);
-        }
-        yk2Var.c(this.d, z, true);
-        this.e = -1L;
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.E3) {
-            a(true);
-        } else if (i == e38.I3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        e38.f(i).b(this, e38.E3);
-        e38.f(i).b(this, e38.I3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        e38.f(i).n(this, e38.E3);
-        e38.f(i).n(this, e38.I3);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = fr2.f(1.0f, this.a, this.b);
+        lib libVar = this.e;
+        libVar.r = f;
+        libVar.s = fr2.f(1.0f, this.c, this.d);
+        libVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{libVar.r, libVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        libVar.invalidate();
     }
 }

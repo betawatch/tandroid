@@ -2,16 +2,16 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class th implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qhe b;
+    public final /* synthetic */ ege b;
     public final /* synthetic */ HashMap c;
 
-    public /* synthetic */ th(qhe qheVar, HashMap hashMap, byte b) {
+    public /* synthetic */ th(ege egeVar, HashMap hashMap, byte b) {
         this.a = b;
-        this.b = qheVar;
+        this.b = egeVar;
         this.c = hashMap;
     }
 
@@ -19,13 +19,13 @@ public final /* synthetic */ class th implements Runnable {
     public final void run() {
         byte b = this.a;
         HashMap hashMap = this.c;
-        qhe qheVar = this.b;
+        ege egeVar = this.b;
         switch (b) {
             case 0:
-                qheVar.a(hashMap);
+                egeVar.a(hashMap);
                 break;
             default:
-                qheVar.a(hashMap);
+                egeVar.a(hashMap);
                 break;
         }
     }

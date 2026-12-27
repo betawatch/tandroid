@@ -14,11 +14,11 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class j extends FrameLayout implements ppd {
+public final class j extends FrameLayout implements god {
     public final i a;
-    public final p5f b;
+    public final a4f b;
     public yx c;
     public yx d;
     public int e;
@@ -43,9 +43,9 @@ public final class j extends FrameLayout implements ppd {
             this.a = null;
             return;
         }
-        p5f p5fVar = new p5f(activity, false, new nw(this));
-        this.b = p5fVar;
-        addView(p5fVar);
+        a4f a4fVar = new a4f(activity, false, new nw(this));
+        this.b = a4fVar;
+        addView(a4fVar);
         oVar.R.add(this);
         i iVar = new i(this, activity);
         this.a = iVar;
@@ -71,17 +71,17 @@ public final class j extends FrameLayout implements ppd {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
         this.w = null;
-        p5f p5fVar = this.b;
-        if (p5fVar != null) {
-            p5fVar.b();
+        a4f a4fVar = this.b;
+        if (a4fVar != null) {
+            a4fVar.b();
         }
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -150,7 +150,7 @@ public final class j extends FrameLayout implements ppd {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -169,12 +169,12 @@ public final class j extends FrameLayout implements ppd {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        p5f p5fVar = this.b;
-        if (p5fVar == null || p5fVar.getParent() != this) {
+        a4f a4fVar = this.b;
+        if (a4fVar == null || a4fVar.getParent() != this) {
             return;
         }
         int i6 = this.n;
-        p5fVar.layout(i6, 0, p5fVar.getMeasuredWidth() + i6, p5fVar.getMeasuredHeight());
+        a4fVar.layout(i6, 0, a4fVar.getMeasuredWidth() + i6, a4fVar.getMeasuredHeight());
     }
 
     /* JADX WARN: Removed duplicated region for block: B:40:0x013a  */
@@ -197,7 +197,7 @@ public final class j extends FrameLayout implements ppd {
                 int M2 = an.M(18.0f) + an.M(r15 * 14);
                 this.n = M2;
                 this.e = M2;
-                i4 = g19.C(18.0f, M2, size);
+                i4 = g09.C(18.0f, M2, size);
                 i5 = i4;
             } else {
                 this.n = 0;
@@ -232,9 +232,9 @@ public final class j extends FrameLayout implements ppd {
             if (iVar != null) {
                 iVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i9, TLObject.FLAG_30));
             }
-            p5f p5fVar = this.b;
-            if (p5fVar != null && p5fVar.getParent() == this) {
-                p5fVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(10.0f) + i9, TLObject.FLAG_30));
+            a4f a4fVar = this.b;
+            if (a4fVar != null && a4fVar.getParent() == this) {
+                a4fVar.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(10.0f) + i9, TLObject.FLAG_30));
             }
             int M4 = an.M(8.0f) + i9;
             this.f = M4;
@@ -249,14 +249,14 @@ public final class j extends FrameLayout implements ppd {
             if (n != null) {
                 int height = jVar.c.d.getHeight() + an.M(4.0f);
                 jVar.h = height;
-                i9 = de9.v(4.0f, height, i9);
+                i9 = dd9.v(4.0f, height, i9);
             } else {
                 jVar.h = 0;
             }
             TL_iv.pageBlockEmbed pageblockembed4 = jVar.w;
             TL_iv.RichText richText2 = pageblockembed4.caption.credit;
             if (jVar.x.K) {
-                alignment = xjb.a();
+                alignment = yib.a();
             }
             yx n2 = o.n(oVar, jVar, null, richText2, i5, 0, pageblockembed4, alignment, 0, jVar.x);
             jVar.d = n2;

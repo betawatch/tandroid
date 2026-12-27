@@ -14,7 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class cy0 extends WebView {
     public static final /* synthetic */ int c0 = 0;
@@ -33,14 +33,14 @@ public final class cy0 extends WebView {
     public final HashMap T;
     public hy0 U;
     public boolean V;
-    public g9a W;
+    public h8a W;
     public final int a;
     public gy0 a0;
     public boolean b;
     public Runnable b0;
     public final boolean c;
     public String d;
-    public h31 e;
+    public g31 e;
     public cy0 f;
     public boolean h;
     public String n;
@@ -69,40 +69,40 @@ public final class cy0 extends WebView {
         setDownloadListener(new by0(this));
     }
 
-    public final void a(e5f e5fVar) {
+    public final void a(p3f p3fVar) {
         kx0 kx0Var;
-        if (e5fVar != null) {
+        if (p3fVar != null) {
             hy0 hy0Var = this.U;
             boolean z = false;
             if (hy0Var != null && (kx0Var = hy0Var.c) != null) {
-                int i = e5fVar.e;
+                int i = p3fVar.e;
                 if (i != 0) {
                     kx0Var.o(i, true);
                     this.s = true;
                 }
-                int i2 = e5fVar.f;
+                int i2 = p3fVar.f;
                 if (i2 != 0) {
                     this.U.c.o(i2, false);
                     this.w = true;
                 } else {
                     i2 = -1;
                 }
-                Bitmap bitmap = e5fVar.i;
+                Bitmap bitmap = p3fVar.i;
                 if (bitmap != null) {
                     hy0 hy0Var2 = this.U;
                     this.S = bitmap;
                     hy0Var2.getClass();
                     this.Q = true;
                 }
-                if (!TextUtils.isEmpty(e5fVar.d)) {
-                    String str = e5fVar.d;
+                if (!TextUtils.isEmpty(p3fVar.d)) {
+                    String str = p3fVar.d;
                     this.r = str;
                     hy0 hy0Var3 = this.U;
                     this.O = str;
                     hy0Var3.F();
                     z = true;
                 }
-                if (pxa.q0) {
+                if (pwa.q0) {
                     setBackgroundColor(i2);
                 }
             }
@@ -118,7 +118,7 @@ public final class cy0 extends WebView {
     }
 
     public final void b(String str) {
-        mk4.b("[webview] #" + this.a + " " + str);
+        lk4.b("[webview] #" + this.a + " " + str);
     }
 
     public final void c(String str) {
@@ -131,13 +131,13 @@ public final class cy0 extends WebView {
         super.clearHistory();
     }
 
-    public final void d(String str, e5f e5fVar) {
+    public final void d(String str, p3f p3fVar) {
         d01 d01Var = this.J;
         if (d01Var != null) {
             d01Var.dismiss();
             this.J = null;
         }
-        a(e5fVar);
+        a(p3fVar);
         this.d = str;
         String X = hy0.X(str);
         b("loadUrl " + X + " with cached meta");
@@ -168,8 +168,8 @@ public final class cy0 extends WebView {
         if (this.c) {
             return;
         }
-        e5f a = e5f.a(this);
-        rf4 c = rf4.c();
+        p3f a = p3f.a(this);
+        qf4 c = qf4.c();
         if (a == null) {
             c.getClass();
         } else {
@@ -182,12 +182,12 @@ public final class cy0 extends WebView {
                 c.e();
             }
         }
-        h31 h31Var = this.e;
-        if (h31Var == null || a == null) {
+        g31 g31Var = this.e;
+        if (g31Var == null || a == null) {
             return;
         }
-        h31Var.d = a;
-        d2g.c(h31Var);
+        g31Var.d = a;
+        p0g.c(g31Var);
     }
 
     public final void f(hy0 hy0Var, gy0 gy0Var) {
@@ -254,7 +254,7 @@ public final class cy0 extends WebView {
     @Override // android.webkit.WebView
     public final void loadData(String str, String str2, String str3) {
         this.d = null;
-        StringBuilder m = ayb.m("loadData ", str, " ", str2, " ");
+        StringBuilder m = uwb.m("loadData ", str, " ", str2, " ");
         m.append(str3);
         b(m.toString());
         super.loadData(str, str2, str3);
@@ -263,8 +263,8 @@ public final class cy0 extends WebView {
     @Override // android.webkit.WebView
     public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
         this.d = null;
-        StringBuilder m = ayb.m("loadDataWithBaseURL ", str, " ", str2, " ");
-        qz6.w(m, str3, " ", str4, " ");
+        StringBuilder m = uwb.m("loadDataWithBaseURL ", str, " ", str2, " ");
+        cz6.w(m, str3, " ", str4, " ");
         m.append(str5);
         b(m.toString());
         super.loadDataWithBaseURL(str, str2, str3, str4, str5);
@@ -278,7 +278,7 @@ public final class cy0 extends WebView {
             this.J = null;
         }
         if (!this.c) {
-            a(rf4.c().b(an.L0(str, true)));
+            a(qf4.c().b(an.L0(str, true)));
         }
         this.d = str;
         String X = hy0.X(str);
@@ -345,7 +345,7 @@ public final class cy0 extends WebView {
         if (gy0Var != null) {
             getScrollX();
             getScrollY();
-            ((m) ((g4a) gy0Var).b).P.d0();
+            ((m) ((h3a) gy0Var).b).P.d0();
         }
         getScrollX();
         getScrollY();
@@ -453,7 +453,7 @@ public final class cy0 extends WebView {
             this.J = null;
         }
         if (!this.c) {
-            a(rf4.c().b(an.L0(str, true)));
+            a(qf4.c().b(an.L0(str, true)));
         }
         this.d = str;
         String X = hy0.X(str);

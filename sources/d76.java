@@ -1,14 +1,23 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.AbstractCollection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class d76 extends b76 {
-    public byte e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class d76 extends wv4 {
+    public final /* synthetic */ AbstractCollection a;
+    public final /* synthetic */ nz8 b;
 
-    @Override // b76
-    public final int f(RecyclerView recyclerView, pp9 pp9Var) {
-        return b76.m(pp9Var.f == 3 ? (byte) 0 : ((unb) this).e, 0);
+    public d76(AbstractCollection abstractCollection, nz8 nz8Var) {
+        this.a = abstractCollection;
+        this.b = nz8Var;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        return new e76(it, this.b);
     }
 }

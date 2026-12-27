@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d10 implements m41 {
+public final class d10 implements l41 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ d10(byte b) {
         this.a = b;
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean a() {
         byte b = this.a;
         return true;
     }
 
-    @Override // m41
+    @Override // l41
     public final void b(float f) {
         byte b = this.a;
     }
 
-    @Override // m41
-    public final void c(q51 q51Var) {
+    @Override // l41
+    public final void c(p51 p51Var) {
         byte b = this.a;
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean d() {
         byte b = this.a;
         return true;
     }
 
-    @Override // m41
+    @Override // l41
     public final int e(int i) {
         int i2;
         int M;
@@ -75,7 +75,7 @@ public final class d10 implements m41 {
         return M + i2;
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean f(int i) {
         switch (this.a) {
             case 0:
@@ -100,12 +100,12 @@ public final class d10 implements m41 {
         }
     }
 
-    @Override // m41
-    public final void g(q51 q51Var) {
+    @Override // l41
+    public final void g(p51 p51Var) {
         byte b = this.a;
     }
 
-    @Override // m41
+    @Override // l41
     public final int h(int i) {
         switch (this.a) {
             case 0:
@@ -134,103 +134,103 @@ public final class d10 implements m41 {
         }
     }
 
-    private final void A(q51 q51Var) {
+    private final void A(p51 p51Var) {
     }
 
-    private final void B(q51 q51Var) {
+    private final void B(p51 p51Var) {
     }
 
-    private final void C(q51 q51Var) {
+    private final void C(p51 p51Var) {
     }
 
-    private final void D(q51 q51Var) {
+    private final void D(p51 p51Var) {
     }
 
-    private final void E(q51 q51Var) {
+    private final void E(p51 p51Var) {
     }
 
-    private final void F(q51 q51Var) {
+    private final void F(p51 p51Var) {
     }
 
-    private final void G(q51 q51Var) {
+    private final void G(p51 p51Var) {
     }
 
-    private final void H(q51 q51Var) {
+    private final void H(p51 p51Var) {
     }
 
-    private final void I(q51 q51Var) {
+    private final void I(p51 p51Var) {
     }
 
-    private final void J(q51 q51Var) {
+    private final void J(p51 p51Var) {
     }
 
-    private final void K(q51 q51Var) {
+    private final void K(p51 p51Var) {
     }
 
-    private final void L(q51 q51Var) {
+    private final void L(p51 p51Var) {
     }
 
-    private final void M(q51 q51Var) {
+    private final void M(p51 p51Var) {
     }
 
-    private final void N(q51 q51Var) {
+    private final void N(p51 p51Var) {
     }
 
-    private final void O(q51 q51Var) {
+    private final void O(p51 p51Var) {
     }
 
-    private final void P(q51 q51Var) {
+    private final void P(p51 p51Var) {
     }
 
-    private final void Q(q51 q51Var) {
+    private final void Q(p51 p51Var) {
     }
 
-    private final void R(q51 q51Var) {
+    private final void R(p51 p51Var) {
     }
 
-    private final void S(q51 q51Var) {
+    private final void S(p51 p51Var) {
     }
 
-    private final void T(q51 q51Var) {
+    private final void T(p51 p51Var) {
     }
 
-    private final void U(q51 q51Var) {
+    private final void U(p51 p51Var) {
     }
 
-    private final void V(q51 q51Var) {
+    private final void V(p51 p51Var) {
     }
 
-    private final void W(q51 q51Var) {
+    private final void W(p51 p51Var) {
     }
 
-    private final void X(q51 q51Var) {
+    private final void X(p51 p51Var) {
     }
 
-    private final void Y(q51 q51Var) {
+    private final void Y(p51 p51Var) {
     }
 
-    private final void Z(q51 q51Var) {
+    private final void Z(p51 p51Var) {
     }
 
-    private final void a0(q51 q51Var) {
+    private final void a0(p51 p51Var) {
     }
 
-    private final void b0(q51 q51Var) {
+    private final void b0(p51 p51Var) {
     }
 
-    private final void c0(q51 q51Var) {
+    private final void c0(p51 p51Var) {
     }
 
-    private final void d0(q51 q51Var) {
+    private final void d0(p51 p51Var) {
     }
 
-    private final void e0(q51 q51Var) {
+    private final void e0(p51 p51Var) {
     }
 
-    private final void f0(q51 q51Var) {
+    private final void f0(p51 p51Var) {
     }
 
-    private final void g0(q51 q51Var) {
+    private final void g0(p51 p51Var) {
     }
 
     private final void i(float f) {
@@ -284,6 +284,6 @@ public final class d10 implements m41 {
     private final void y(float f) {
     }
 
-    private final void z(q51 q51Var) {
+    private final void z(p51 p51Var) {
     }
 }

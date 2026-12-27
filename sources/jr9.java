@@ -1,25 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jr9 extends q13 {
-    public sx7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ kr9 c;
-    public int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class jr9 implements Iterable {
+    public final zj6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jr9(kr9 kr9Var, q13 q13Var) {
-        super(q13Var);
-        this.c = kr9Var;
+    public jr9(ir9 ir9Var, Interpolator interpolator, long j) {
+        this.a = new zj6(new ts4(this, ir9Var, false, (byte) 25), interpolator, j);
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    public final void c(Object obj, boolean z) {
+        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

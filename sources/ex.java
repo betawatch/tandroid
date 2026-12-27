@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ex extends View implements ppd, ay {
-    public final zu5 a;
+public final class ex extends View implements god, ay {
+    public final xu5 a;
     public final bz b;
     public yx c;
     public yx d;
@@ -24,13 +24,13 @@ public final class ex extends View implements ppd, ay {
     public int h;
     public TL_iv.pageBlockPullquote n;
 
-    public ex(Activity activity, zu5 zu5Var, bz bzVar) {
+    public ex(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -58,7 +58,7 @@ public final class ex extends View implements ppd, ay {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return g19.i(this.a, 18.0f, i);
+        return g09.i(this.a, 18.0f, i);
     }
 
     @Override // ay
@@ -77,16 +77,16 @@ public final class ex extends View implements ppd, ay {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, i);
+        return g09.D(this.a, 18.0f, i);
     }
 
     @Override // ay
     public int getLastLineBoundRight() {
         yx yxVar = this.d;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         if (yxVar != null) {
             int o = yxVar.o() + yxVar.s;
-            zu5Var.getClass();
+            xu5Var.getClass();
             return an.M(18.0f) + o;
         }
         yx yxVar2 = this.c;
@@ -94,12 +94,12 @@ public final class ex extends View implements ppd, ay {
             return -1;
         }
         int o2 = yxVar2.o() + yxVar2.s;
-        zu5Var.getClass();
+        xu5Var.getClass();
         return an.M(18.0f) + o2;
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
     @Override // android.view.View
@@ -132,12 +132,12 @@ public final class ex extends View implements ppd, ay {
     public final void onDraw(Canvas canvas) {
         if (this.n != null) {
             yx yxVar = this.c;
-            zu5 zu5Var = this.a;
+            xu5 xu5Var = this.a;
             int i = 0;
             if (yxVar != null) {
                 canvas.save();
                 canvas.translate(this.f, this.h);
-                o.s(zu5Var, canvas, this, 0);
+                o.s(xu5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -145,7 +145,7 @@ public final class ex extends View implements ppd, ay {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.f, this.e);
-                o.s(zu5Var, canvas, this, i);
+                o.s(xu5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
@@ -164,12 +164,12 @@ public final class ex extends View implements ppd, ay {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         yx yxVar = this.c;
         bz bzVar = this.b;
-        zu5 zu5Var = this.a;
-        if (yxVar != null && (g2 = o.g(zu5Var, bzVar, yxVar)) != null) {
+        xu5 xu5Var = this.a;
+        if (yxVar != null && (g2 = o.g(xu5Var, bzVar, yxVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         yx yxVar2 = this.d;
-        if (yxVar2 != null && (g = o.g(zu5Var, bzVar, yxVar2)) != null) {
+        if (yxVar2 != null && (g = o.g(xu5Var, bzVar, yxVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -178,7 +178,7 @@ public final class ex extends View implements ppd, ay {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) qo6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) oo6.M0(2131754854, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -188,20 +188,20 @@ public final class ex extends View implements ppd, ay {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        zu5 zu5Var = this.a;
-        zu5Var.getClass();
+        xu5 xu5Var = this.a;
+        xu5Var.getClass();
         this.f = an.M(18.0f);
-        zu5Var.getClass();
+        xu5Var.getClass();
         this.h = an.M(8.0f);
         TL_iv.pageBlockPullquote pageblockpullquote = this.n;
         if (pageblockpullquote != null) {
             TL_iv.RichText richText = pageblockpullquote.text;
-            zu5 zu5Var2 = this.a;
+            xu5 xu5Var2 = this.a;
             exVar = this;
-            yx m = o.m(zu5Var2, exVar, null, richText, g19.i(zu5Var2, 36.0f, size), this.h, this.n, this.b);
+            yx m = o.m(xu5Var2, exVar, null, richText, g09.i(xu5Var2, 36.0f, size), this.h, this.n, this.b);
             exVar.c = m;
             if (m != null) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i4 = exVar.c.d.getHeight() + an.M(8.0f);
                 yx yxVar = exVar.c;
                 yxVar.s = exVar.f;
@@ -212,18 +212,18 @@ public final class ex extends View implements ppd, ay {
             i3 = i4;
             exVar.e = an.M(2.0f) + i3;
             TL_iv.RichText richText2 = exVar.n.caption;
-            zu5 zu5Var3 = exVar.a;
-            yx m2 = o.m(zu5Var3, exVar, null, richText2, g19.i(zu5Var3, 36.0f, size), exVar.e, exVar.n, exVar.b);
+            xu5 xu5Var3 = exVar.a;
+            yx m2 = o.m(xu5Var3, exVar, null, richText2, g09.i(xu5Var3, 36.0f, size), exVar.e, exVar.n, exVar.b);
             exVar.d = m2;
             if (m2 != null) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i3 += exVar.d.d.getHeight() + an.M(8.0f);
                 yx yxVar2 = exVar.d;
                 yxVar2.s = exVar.f;
                 yxVar2.w = exVar.e;
             }
             if (i3 != 0) {
-                i3 = g19.D(zu5Var, 8.0f, i3);
+                i3 = g09.D(xu5Var, 8.0f, i3);
             }
         } else {
             exVar = this;

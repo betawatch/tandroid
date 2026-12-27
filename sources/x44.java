@@ -1,46 +1,21 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class x44 extends xq {
-    public final /* synthetic */ i54 c;
+public final class x44 extends bwa {
+    public final /* synthetic */ h54 T2;
 
-    public x44(i54 i54Var) {
-        this.c = i54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x44(h54 h54Var, Context context, String str, String str2, bqd bqdVar) {
+        super(context, null, str, false, str2, false, bqdVar);
+        this.T2 = h54Var;
     }
 
-    @Override // xq
-    public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        i54 i54Var = this.c;
-        rh5 rh5Var = i54Var.w1;
-        v44 v44Var = i54Var.n1;
-        fy fyVar = i54Var.p1;
-        if (fyVar.getAdapter() == null || fyVar.getAdapter().d(i) != 1) {
-            return rh5Var.J;
-        }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = v44Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (v44Var.c.length > 1) {
-                size = Math.min(rh5Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
-        }
-        ArrayList arrayList = v44Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) v44Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
+    @Override // bwa
+    public final void H0(dv6 dv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        an.i3(new bs7((Object) this, (Object) dv6Var, i, (byte) 23), 100L);
     }
 }

@@ -1,142 +1,83 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class in3 implements Runnable {
+public final /* synthetic */ class in3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ yp3 b;
 
-    public /* synthetic */ in3(zp3 zp3Var, df dfVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, q3d q3dVar) {
-        this.a = (byte) 0;
-        this.c = zp3Var;
-        this.d = dfVar;
-        this.e = tLObject;
-        this.f = user;
-        this.h = chat;
-        this.b = j;
-        this.n = tL_error;
-        this.r = q3dVar;
+    public /* synthetic */ in3(yp3 yp3Var, byte b) {
+        this.a = b;
+        this.b = yp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
-        Object obj7 = this.c;
+        yp3 yp3Var = this.b;
         switch (b) {
             case 0:
-                ((zp3) obj7).a4((df) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (q3d) obj);
-                break;
-            case 1:
-                Context context = (Context) obj6;
-                krd krdVar = (krd) obj5;
-                zs9 zs9Var = new zs9(context, krdVar, this.b, (byte[]) obj4);
-                zs9Var.F0((tic) obj7);
-                zs9Var.t1 = new us9((Runnable) obj3, (x51) obj2, context, krdVar, (Runnable) obj);
-                zs9Var.show();
-                break;
-            case 2:
-                geb gebVar = (geb) obj7;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                gebVar.getClass();
-                ((f31) obj4).c(false);
-                ((df) obj6).dismiss();
-                if (!(((TLObject) obj5) instanceof hoc)) {
-                    if (tL_error != null) {
-                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
-                            gebVar.j().g0(tL_error, false);
-                            break;
-                        } else {
-                            new lib(gebVar.getContext(), gebVar.K0, this.b, 16, null, new jbb((Object) gebVar, (Object) charSequence, (byte) 10), 0L).show();
-                            break;
-                        }
-                    }
+                ArrayList arrayList = yp3Var.N2;
+                if (yp3Var.getParentActivity() == null) {
+                    break;
                 } else {
-                    int i = 0;
-                    while (i < tL_starGiftUnique.attributes.size()) {
-                        if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
-                            tL_starGiftUnique.attributes.remove(i);
-                            i--;
+                    boolean z = !arrayList.isEmpty();
+                    boolean z2 = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        long longValue = ((Long) arrayList.get(i)).longValue();
+                        if (z && longValue != yp3Var.getUserConfig().e()) {
+                            z = false;
                         }
-                        i++;
+                        if (cm3.B(longValue)) {
+                            z2 = false;
+                        }
+                        TLRPC.Chat O0 = yp3Var.getMessagesController().O0(Long.valueOf(-longValue));
+                        if (O0 != null && !xg2.B(O0)) {
+                            z2 = false;
+                        }
                     }
-                    TL_stars.SavedStarGift savedStarGift = gebVar.C2;
-                    gebVar.o2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
-                    an.h3(new jbb((Object) gebVar, (Object) tL_starGiftUnique, (byte) 9));
+                    boolean z3 = yp3Var.G3() && yp3Var.N2();
+                    if (z3) {
+                        ArrayList arrayList2 = yp3Var.I2;
+                        int size = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                Object obj = arrayList2.get(i2);
+                                i2++;
+                                if (((f17) obj).b()) {
+                                    z3 = false;
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList3 = yp3Var.I2;
+                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
+                    w66 K = w66.K(yp3Var, view);
+                    K.l(R.drawable.msg_sendfile, oo6.M0(z4 ? 2131745191 : 2131745192, null), new ym3(yp3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, oo6.M0(2131745139, null), new ym3(yp3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, oo6.M0(z ? 2131745070 : 2131745421, null), new zde((byte) 15, yp3Var, z), z2);
+                    K.c0();
                     break;
                 }
                 break;
-            case 3:
-                l9e l9eVar = (l9e) obj7;
-                vh7 vh7Var = (vh7) obj6;
-                q41 q41Var = (q41) obj2;
-                l9eVar.getClass();
-                TLRPC.Message message = vh7Var.k;
-                message.translatedToLanguage = (String) obj5;
-                message.translatedText = a8e.I0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                l9eVar.getMessagesStorage().d2(q41Var.a, vh7Var.k);
-                l9eVar.R.remove(q41Var);
-                an.i3((gr8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+            case 1:
+                yp3 yp3Var2 = this.b;
+                yp3Var2.S4(yp3Var2.N2, q28.o1, true, true, null);
+                break;
+            case 2:
+                yp3Var.M4(view);
                 break;
             default:
-                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (lhe) obj);
+                yp3Var.getContactsController().B();
+                yp3Var.n5();
                 break;
         }
-    }
-
-    public /* synthetic */ in3(geb gebVar, f31 f31Var, df dfVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
-        this.a = (byte) 2;
-        this.c = gebVar;
-        this.f = f31Var;
-        this.d = dfVar;
-        this.e = tLObject;
-        this.h = tL_starGiftUnique;
-        this.n = tL_error;
-        this.b = j;
-        this.r = charSequence;
-    }
-
-    public /* synthetic */ in3(l9e l9eVar, vh7 vh7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, q41 q41Var, gr8 gr8Var, long j) {
-        this.a = (byte) 3;
-        this.c = l9eVar;
-        this.d = vh7Var;
-        this.e = str;
-        this.f = tL_textWithEntities;
-        this.h = tL_textWithEntities2;
-        this.n = q41Var;
-        this.r = gr8Var;
-        this.b = j;
-    }
-
-    public /* synthetic */ in3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-        this.f = bArr;
-        this.h = obj4;
-        this.n = obj5;
-        this.r = obj6;
+        return true;
     }
 }

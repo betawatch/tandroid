@@ -1,44 +1,57 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zch {
-    public static drh j;
-    public static final tth k;
-    public final String a;
-    public final String b;
-    public final qch c;
-    public final x1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public final class zch extends Handler {
+    public boolean a;
+    public final fah b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new tth(objArr);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zch(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new fah();
     }
 
-    public zch(Context context, x1b x1bVar, qch qchVar) {
-        this.a = context.getPackageName();
-        this.b = sr2.a(context);
-        this.d = x1bVar;
-        this.c = qchVar;
-        ceh.I1();
-        this.g = "vision-common";
-        xv6.G();
-        this.e = xv6.K(new ku7(this, (byte) 6));
-        xv6.G();
-        x1bVar.getClass();
-        this.f = xv6.K(new b9h(x1bVar, (byte) 1));
-        tth tthVar = k;
-        this.h = tthVar.containsKey("vision-common") ? lz3.d(context, (String) tthVar.get("vision-common"), false) : -1;
+    public final synchronized void a(String str) {
+        if (this.a) {
+            if (Log.isLoggable("WearableLS", 2)) {
+                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
+            }
+            try {
+                this.c.unbindService(this.b);
+            } catch (RuntimeException e) {
+                Log.e("WearableLS", "Exception when unbinding from local service", e);
+            }
+            this.a = false;
+        }
+    }
+
+    @Override // android.os.Handler
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
+        }
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

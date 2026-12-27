@@ -1,45 +1,24 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rs9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ krd d;
-    public final /* synthetic */ wy9 e;
+public final /* synthetic */ class rs9 implements cge, qbb {
+    public final /* synthetic */ vt9 a;
 
-    public /* synthetic */ rs9(e eVar, Context context, krd krdVar, wy9 wy9Var, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = krdVar;
-        this.e = wy9Var;
+    public /* synthetic */ rs9(vt9 vt9Var) {
+        this.a = vt9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wy9 wy9Var = this.e;
-        krd krdVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                x51.b0(eVar).c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 11), krdVar)).j();
-                an.h3(wy9Var);
-                break;
-            case 1:
-                x51.b0(eVar).c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 9), krdVar)).j();
-                an.h3(wy9Var);
-                break;
-            default:
-                x51.b0(eVar).c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 14), krdVar)).j();
-                an.h3(wy9Var);
-                break;
-        }
+    @Override // qbb
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.q0(tL_starGiftUnique, j, z);
+    }
+
+    @Override // cge
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.u0((zae) obj);
     }
 }

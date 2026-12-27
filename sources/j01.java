@@ -2,15 +2,15 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class j01 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ qhe b;
+    public final /* synthetic */ ege b;
     public final /* synthetic */ boolean[] c;
 
-    public /* synthetic */ j01(qhe qheVar, boolean[] zArr) {
-        this.b = qheVar;
+    public /* synthetic */ j01(ege egeVar, boolean[] zArr) {
+        this.b = egeVar;
         this.c = zArr;
     }
 
@@ -18,26 +18,26 @@ public final /* synthetic */ class j01 implements DialogInterface.OnDismissListe
     public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         boolean[] zArr = this.c;
-        qhe qheVar = this.b;
+        ege egeVar = this.b;
         switch (b) {
             case 0:
                 if (!zArr[0]) {
-                    qheVar.a(Boolean.FALSE);
+                    egeVar.a(Boolean.FALSE);
                     zArr[0] = true;
                     break;
                 }
                 break;
             default:
                 if (!zArr[0]) {
-                    qheVar.a(Boolean.FALSE);
+                    egeVar.a(Boolean.FALSE);
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ j01(boolean[] zArr, qhe qheVar) {
+    public /* synthetic */ j01(boolean[] zArr, ege egeVar) {
         this.c = zArr;
-        this.b = qheVar;
+        this.b = egeVar;
     }
 }

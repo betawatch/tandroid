@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public enum nzd extends u0e {
-    public nzd() {
-        super("AfterAttributeValue_quoted", 40);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class nzd extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rzd b;
+
+    public /* synthetic */ nzd(rzd rzdVar, byte b) {
+        this.a = b;
+        this.b = rzdVar;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        fzd fzdVar = u0e.a0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            eydVar.c = fzdVar;
-            return;
-        }
-        if (d == '/') {
-            eydVar.c = u0e.i0;
-            return;
-        }
-        pyd pydVar = u0e.a;
-        if (d == '>') {
-            eydVar.k();
-            eydVar.c = pydVar;
-        } else if (d == 65535) {
-            eydVar.l(this);
-            eydVar.c = pydVar;
-        } else {
-            eydVar.m(this);
-            in1Var.q();
-            eydVar.c = fzdVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rzd rzdVar = this.b;
+        switch (b) {
+            case 0:
+                rzdVar.w = 0;
+                rzdVar.n.setVisibility(8);
+                break;
+            case 1:
+                rzdVar.w = 0;
+                break;
+            default:
+                rzdVar.J.setVisibility(8);
+                break;
         }
     }
 }

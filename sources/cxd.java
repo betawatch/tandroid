@@ -1,18 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class cxd extends ContextWrapper {
-    public static final Object a = null;
+public enum cxd extends izd {
+    public cxd() {
+        super("ScriptDataEndTagName", 18);
+    }
 
-    public static void a(Context context) {
-        if (context.getResources() instanceof dxd) {
-            return;
-        }
-        context.getResources();
-        int i = tie.a;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        izd.b(swdVar, hn1Var, izd.f);
     }
 }

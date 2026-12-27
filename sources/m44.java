@@ -1,50 +1,46 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.MetaKeyKeyListener;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class m44 implements InputFilter {
-    public final TextView a;
-    public l44 b;
+public final class m44 implements KeyListener {
+    public final KeyListener a;
 
-    public m44(TextView textView) {
-        this.a = textView;
+    public m44(KeyListener keyListener) {
+        this.a = keyListener;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = f44.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return f44.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            f44 a = f44.a();
-            l44 l44Var = this.b;
-            if (l44Var == null) {
-                l44Var = new l44(textView, this);
-                this.b = l44Var;
-            }
-            a.f(l44Var);
-            return charSequence;
+    @Override // android.text.method.KeyListener
+    public final void clearMetaKeyState(View view, Editable editable, int i) {
+        this.a.clearMetaKeyState(view, editable, i);
+    }
+
+    @Override // android.text.method.KeyListener
+    public final int getInputType() {
+        return this.a.getInputType();
+    }
+
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
+        if (!(i != 67 ? i != 112 ? false : ea7.e(editable, keyEvent, true) : ea7.e(editable, keyEvent, false))) {
+            return this.a.onKeyDown(view, editable, i, keyEvent);
         }
-        return charSequence;
+        MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
+        return true;
+    }
+
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
+        return this.a.onKeyOther(view, editable, keyEvent);
+    }
+
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
+        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

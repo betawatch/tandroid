@@ -1,268 +1,574 @@
 // default package
 
+import android.text.TextUtils;
+import j$.util.Comparator$-CC;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class zob extends fpb {
-    public boolean C;
-    public boolean D;
-    public final String E;
-    public int F;
-    public final ArrayList G;
-    public final ArrayList H;
-    public int I;
+public final class zob {
+    public int a;
+    public ms7 b;
 
-    public zob(int i, long j, String str, rob robVar) {
-        super(i, j, 4, -1, robVar);
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.I = 0;
-        this.E = str;
-    }
-
-    @Override // fpb
-    public final void C(ArrayList arrayList, boolean z) {
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        qxc qxcVar = new qxc();
-        qxcVar.order = new ArrayList<>();
-        int i = this.c;
-        qxcVar.bot = kq7.w1(i).s1(this.d);
-        qxcVar.lang_code = this.E;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            vh7 f = f(num.intValue());
-            if (f != null) {
-                qxcVar.order.add(kq7.u5(f.l.media));
-                arrayList2.add(f);
-                arrayList3.add(num);
-            }
+    public static void a(int i, long j, hh7 hh7Var, TL_stories.StoryItem storyItem) {
+        TLRPC.WebPage webPage;
+        TLRPC.Message message = hh7Var.k;
+        TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
+        if ((messageReplyHeader instanceof TLRPC.TL_messageReplyStoryHeader) && messageReplyHeader.story_id == storyItem.id) {
+            message.replyStory = b(i, j, storyItem);
         }
-        ConnectionsManager.getInstance(i).sendRequest(qxcVar, null);
-        ArrayList arrayList4 = this.H;
-        if (arrayList4.isEmpty()) {
-            arrayList4.add(new ArrayList());
+        int i2 = hh7Var.D;
+        if (i2 == 23 || i2 == 24) {
+            vg7 vg7Var = new vg7();
+            vg7Var.user_id = cm3.n(hh7Var.k.media.peer);
+            TLRPC.MessageMedia messageMedia = hh7Var.k.media;
+            vg7Var.peer = messageMedia.peer;
+            vg7Var.id = messageMedia.id;
+            vg7Var.storyItem = b(i, j, storyItem);
+            TLRPC.Message message2 = hh7Var.k;
+            vg7Var.via_mention = message2.media.via_mention;
+            message2.media = vg7Var;
         }
-        ((ArrayList) arrayList4.get(0)).clear();
-        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
-        ArrayList arrayList5 = this.i;
-        arrayList5.clear();
-        arrayList5.addAll(arrayList2);
-    }
-
-    public final void F(ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.i;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            vh7 vh7Var = (vh7) arrayList2.get(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                if (kq7.t0(vh7Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
-                    arrayList2.remove(i);
-                    ArrayList arrayList3 = this.H;
-                    if (!arrayList3.isEmpty() && vh7Var.i1() < ((ArrayList) arrayList3.get(0)).size()) {
-                        ((ArrayList) arrayList3.get(0)).remove(vh7Var.i1());
-                    }
-                    i--;
-                } else {
-                    i2++;
+        TLRPC.MessageMedia messageMedia2 = hh7Var.k.media;
+        if (messageMedia2 == null || (webPage = messageMedia2.webpage) == null || webPage.attributes == null) {
+            return;
+        }
+        for (int i3 = 0; i3 < hh7Var.k.media.webpage.attributes.size(); i3++) {
+            TLRPC.WebPageAttribute webPageAttribute = hh7Var.k.media.webpage.attributes.get(i3);
+            if (webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) {
+                TLRPC.TL_webPageAttributeStory tL_webPageAttributeStory = (TLRPC.TL_webPageAttributeStory) webPageAttribute;
+                if (tL_webPageAttributeStory.id == storyItem.id) {
+                    webPageAttribute.flags |= 1;
+                    tL_webPageAttributeStory.storyItem = b(i, j, storyItem);
                 }
             }
-            i++;
         }
-        fxc fxcVar = new fxc();
-        int i3 = this.c;
-        fxcVar.bot = kq7.w1(i3).s1(this.d);
-        fxcVar.lang_code = "";
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            fxcVar.media.add(kq7.u5((TLRPC.MessageMedia) arrayList.get(i4)));
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(fxcVar, null);
-        cpb cpbVar = this.q;
-        an.r(cpbVar);
-        an.h3(cpbVar);
     }
 
-    public final void G(TLRPC.InputMedia inputMedia, q1c q1cVar) {
-        ArrayList arrayList;
-        vh7 vh7Var;
-        int i1;
-        TL_stories.StoryItem storyItem;
-        TLRPC.MessageMedia messageMedia;
-        TLRPC.Document document;
-        int i = 0;
-        while (true) {
-            arrayList = this.i;
-            if (i >= arrayList.size()) {
-                vh7Var = null;
-                i = 0;
-                break;
-            }
-            vh7Var = (vh7) arrayList.get(i);
-            if (inputMedia != null && (storyItem = vh7Var.l) != null && (messageMedia = storyItem.media) != null) {
-                if (!(inputMedia instanceof TLRPC.TL_inputMediaPhoto)) {
-                    if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
-                        break;
-                    }
-                } else {
-                    TLRPC.Photo photo = messageMedia.photo;
-                    if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
-                        break;
-                    }
+    public static TL_stories.StoryItem b(int i, long j, TL_stories.StoryItem storyItem) {
+        if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+            return storyItem;
+        }
+        int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        int i2 = storyItem.expire_date;
+        boolean z = false;
+        if (i2 <= 0 ? currentTime - storyItem.date > 86400 : currentTime > i2) {
+            z = true;
+        }
+        if (storyItem.pinned || !z || j == 0 || j == aee.h(i).n) {
+            return storyItem;
+        }
+        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
+        tL_storyItemDeleted.id = storyItem.id;
+        return tL_storyItemDeleted;
+    }
+
+    public static int d(hh7 hh7Var) {
+        TLRPC.WebPage webPage;
+        int i = hh7Var.D;
+        if (i == 23 || i == 24) {
+            return hh7Var.k.media.id;
+        }
+        TLRPC.MessageMedia messageMedia = hh7Var.k.media;
+        if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
+            for (int i2 = 0; i2 < hh7Var.k.media.webpage.attributes.size(); i2++) {
+                TLRPC.WebPageAttribute webPageAttribute = hh7Var.k.media.webpage.attributes.get(i2);
+                if (webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) {
+                    return ((TLRPC.TL_webPageAttributeStory) webPageAttribute).id;
                 }
             }
-            i++;
         }
-        ArrayList arrayList2 = this.H;
-        if (vh7Var != null) {
-            arrayList.remove(vh7Var);
-            if (arrayList2.isEmpty()) {
-                arrayList2.add(new ArrayList());
+        return hh7Var.k.reply_to.story_id;
+    }
+
+    public final void c(dv6 dv6Var, Runnable runnable, int i, boolean z, hvd hvdVar) {
+        zob zobVar = this;
+        hvd hvdVar2 = hvdVar;
+        int i2 = zobVar.a;
+        if (dv6Var == null) {
+            runnable.run();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        gvd d = hvd.d(hvdVar2, "fillMessagesWithStories: applying stories for existing array");
+        int i3 = 0;
+        while (i3 < dv6Var.m()) {
+            long j = dv6Var.j(i3);
+            ArrayList arrayList2 = (ArrayList) dv6Var.n(i3);
+            int i4 = 0;
+            while (i4 < arrayList2.size()) {
+                hh7 hh7Var = (hh7) arrayList2.get(i4);
+                TL_stories.StoryItem e = zobVar.e(d(hh7Var), j);
+                if (e != null && !(e instanceof TL_stories.TL_storyItemSkipped)) {
+                    a(i2, j, hh7Var, e);
+                    arrayList.add(hh7Var);
+                    arrayList2.remove(i4);
+                    i4--;
+                    if (arrayList2.isEmpty()) {
+                        Object[] objArr = dv6Var.c;
+                        Object obj = objArr[i3];
+                        Object obj2 = glf.a;
+                        if (obj != obj2) {
+                            objArr[i3] = obj2;
+                            dv6Var.a = true;
+                        }
+                        i3--;
+                    }
+                }
+                i4++;
             }
-            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
-                ((ArrayList) arrayList2.get(0)).remove(i);
+            i3++;
+        }
+        hvd.a(d);
+        if (z) {
+            zobVar.j(arrayList);
+        }
+        if (dv6Var.i()) {
+            runnable.run();
+            return;
+        }
+        int[] iArr = {dv6Var.m()};
+        int i5 = 0;
+        while (i5 < dv6Var.m()) {
+            long j2 = dv6Var.j(i5);
+            ArrayList arrayList3 = (ArrayList) dv6Var.n(i5);
+            ghd ghdVar = new ghd();
+            ghdVar.peer = wp7.w1(i2).n1(j2);
+            for (int i6 = 0; i6 < arrayList3.size(); i6++) {
+                ghdVar.id.add(Integer.valueOf(d((hh7) arrayList3.get(i6))));
             }
+            StringBuilder o = g09.o(j2, "fillMessagesWithStories: getStoriesByID did=", " ids=");
+            o.append(TextUtils.join(",", ghdVar.id));
+            int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(ghdVar, new u27(zobVar, hvd.d(hvdVar2, o.toString()), arrayList3, j2, z, hvdVar2, iArr, runnable));
+            if (i != 0) {
+                ConnectionsManager.getInstance(i2).bindRequestToGuid(sendRequest, i);
+            }
+            i5++;
+            zobVar = this;
+            hvdVar2 = hvdVar;
         }
-        vh7 vh7Var2 = new vh7(this.c, new xob(this, this.d, q1cVar));
-        TLRPC.Message message = vh7Var2.k;
-        if (vh7Var == null) {
-            i1 = this.I;
-            this.I = i1 + 1;
-        } else {
-            i1 = vh7Var.i1();
+    }
+
+    public final TL_stories.StoryItem e(int i, long j) {
+        SQLiteDatabase sQLiteDatabase = this.b.b;
+        TL_stories.StoryItem storyItem = null;
+        try {
+            Locale locale = Locale.US;
+            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data, custom_params FROM stories WHERE dialog_id = " + j + " AND story_id = " + i, new Object[0]);
+            if (queryFinalized.next()) {
+                NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                if (byteBufferValue != null) {
+                    storyItem = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                    storyItem.dialogId = j;
+                    byteBufferValue.reuse();
+                }
+                if (storyItem != null) {
+                    pqb.a(storyItem, byteBufferValue2);
+                }
+                if (byteBufferValue2 != null) {
+                    byteBufferValue2.reuse();
+                }
+            }
+            queryFinalized.dispose();
+            return storyItem;
+        } catch (SQLiteException e) {
+            lk4.g(e, true);
+            return storyItem;
         }
-        message.id = i1;
-        vh7Var2.l.id = i1;
-        vh7Var2.j = this;
-        vh7Var2.s0(false);
-        if (arrayList2.isEmpty()) {
-            arrayList2.add(new ArrayList());
-        }
-        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(vh7Var2.i1()));
-        arrayList.add(i, vh7Var2);
-        cpb cpbVar = this.q;
-        an.r(cpbVar);
-        an.h3(cpbVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final boolean H(Runnable runnable) {
-        lxc lxcVar;
-        if (this.C || this.D) {
-            return false;
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0252 A[DONT_GENERATE] */
+    /* JADX WARN: Type inference failed for: r8v14 */
+    /* JADX WARN: Type inference failed for: r8v6, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r8v8 */
+    /* JADX WARN: Type inference failed for: r9v3 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void f(snb snbVar) {
+        boolean z;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        SQLiteDatabase sQLiteDatabase;
+        int i;
+        int i2;
+        int i3;
+        TLRPC.Peer peer;
+        ms7 ms7Var = this.b;
+        SQLiteDatabase sQLiteDatabase2 = ms7Var.b;
+        ArrayList<TL_stories.PeerStories> arrayList = new ArrayList<>();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        int i4 = this.a;
+        ConnectionsManager.getInstance(i4).getCurrentTime();
+        boolean z2 = true;
+        try {
+            int i5 = 0;
+            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT dialog_id, max_read FROM stories_counter", new Object[0]);
+            try {
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
+                while (queryFinalized.next()) {
+                    try {
+                        long longValue = queryFinalized.longValue(0);
+                        longSparseIntArray.put(longValue, queryFinalized.intValue(1));
+                        if (longValue > 0) {
+                            arrayList2.add(Long.valueOf(longValue));
+                        } else {
+                            arrayList3.add(Long.valueOf(longValue));
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        z = true;
+                        sQLiteCursor = queryFinalized;
+                        try {
+                            lk4.g(th, z);
+                            an.h3(new ubb((Object) snbVar, (byte) 20));
+                            return;
+                        } finally {
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                        }
+                    }
+                }
+                queryFinalized.dispose();
+                int i6 = 0;
+                while (i6 < longSparseIntArray.size()) {
+                    long keyAt = longSparseIntArray.keyAt(i6);
+                    int valueAt = longSparseIntArray.valueAt(i6);
+                    Locale locale = Locale.US;
+                    sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data, custom_params FROM stories WHERE dialog_id = " + keyAt, new Object[i5]);
+                    try {
+                        ArrayList<TL_stories.StoryItem> arrayList4 = new ArrayList<>();
+                        ?? r8 = z2;
+                        while (sQLiteCursor2.next()) {
+                            LongSparseIntArray longSparseIntArray2 = longSparseIntArray;
+                            NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(i5);
+                            NativeByteBuffer byteBufferValue2 = sQLiteCursor2.byteBufferValue(r8);
+                            if (byteBufferValue != 0) {
+                                sQLiteDatabase = sQLiteDatabase2;
+                                TL_stories.StoryItem TLdeserialize = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r8), r8);
+                                TLdeserialize.dialogId = keyAt;
+                                TL_stories.StoryFwdHeader storyFwdHeader = TLdeserialize.fwd_from;
+                                if (storyFwdHeader != null && (peer = storyFwdHeader.from) != null) {
+                                    ms7.b(peer, arrayList2, arrayList3);
+                                }
+                                int i7 = 0;
+                                while (i7 < TLdeserialize.media_areas.size()) {
+                                    if (TLdeserialize.media_areas.get(i7) instanceof TL_stories.TL_mediaAreaChannelPost) {
+                                        i2 = i4;
+                                        i3 = i7;
+                                        long j = ((TL_stories.TL_mediaAreaChannelPost) TLdeserialize.media_areas.get(i7)).channel_id;
+                                        if (!arrayList3.contains(Long.valueOf(j))) {
+                                            arrayList3.add(Long.valueOf(j));
+                                        }
+                                    } else {
+                                        i2 = i4;
+                                        i3 = i7;
+                                    }
+                                    i7 = i3 + 1;
+                                    i4 = i2;
+                                }
+                                i = i4;
+                                TLRPC.Peer peer2 = TLdeserialize.from_id;
+                                if (peer2 != null) {
+                                    ms7.b(peer2, arrayList2, arrayList3);
+                                }
+                                pqb.a(TLdeserialize, byteBufferValue2);
+                                arrayList4.add(TLdeserialize);
+                                byteBufferValue.reuse();
+                            } else {
+                                sQLiteDatabase = sQLiteDatabase2;
+                                i = i4;
+                            }
+                            if (byteBufferValue2 != null) {
+                                byteBufferValue2.reuse();
+                            }
+                            longSparseIntArray = longSparseIntArray2;
+                            sQLiteDatabase2 = sQLiteDatabase;
+                            i4 = i;
+                            r8 = 1;
+                            i5 = 0;
+                        }
+                        LongSparseIntArray longSparseIntArray3 = longSparseIntArray;
+                        SQLiteDatabase sQLiteDatabase3 = sQLiteDatabase2;
+                        int i8 = i4;
+                        sQLiteCursor2.dispose();
+                        TL_stories.TL_peerStories tL_peerStories = new TL_stories.TL_peerStories();
+                        tL_peerStories.stories = arrayList4;
+                        tL_peerStories.max_read_id = valueAt;
+                        tL_peerStories.peer = wp7.w1(i8).C1(keyAt);
+                        arrayList.add(tL_peerStories);
+                        i6++;
+                        longSparseIntArray = longSparseIntArray3;
+                        sQLiteDatabase2 = sQLiteDatabase3;
+                        i4 = i8;
+                        z2 = true;
+                        i5 = 0;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        z = true;
+                        sQLiteCursor = sQLiteCursor2;
+                        lk4.g(th, z);
+                        an.h3(new ubb((Object) snbVar, (byte) 20));
+                        return;
+                    }
+                }
+                int i9 = i4;
+                TL_stories.TL_stories_allStories tL_stories_allStories = new TL_stories.TL_stories_allStories();
+                tL_stories_allStories.peer_stories = arrayList;
+                tL_stories_allStories.users = ms7Var.l0(arrayList2);
+                ArrayList<TLRPC.Chat> arrayList5 = new ArrayList<>();
+                try {
+                    ms7Var.S(TextUtils.join(",", arrayList3), arrayList5);
+                } catch (Exception e) {
+                    arrayList5.clear();
+                    ms7Var.p(e, true);
+                }
+                tL_stories_allStories.chats = arrayList5;
+                int i10 = 0;
+                while (true) {
+                    int size = tL_stories_allStories.peer_stories.size();
+                    ArrayList<TL_stories.PeerStories> arrayList6 = tL_stories_allStories.peer_stories;
+                    if (i10 >= size) {
+                        Collections.sort(arrayList6, Comparator$-CC.comparingInt(new ho((byte) 21)));
+                        an.h3(new yob(snbVar, tL_stories_allStories, (byte) 2));
+                        return;
+                    }
+                    TL_stories.PeerStories peerStories = arrayList6.get(i10);
+                    long n = cm3.n(peerStories.peer);
+                    ArrayList<TL_stories.StoryItem> arrayList7 = peerStories.stories;
+                    int currentTime = ConnectionsManager.getInstance(i9).getCurrentTime();
+                    SQLiteDatabase sQLiteDatabase4 = ms7Var.b;
+                    int i11 = 0;
+                    ArrayList arrayList8 = null;
+                    ArrayList arrayList9 = null;
+                    while (i11 < arrayList7.size()) {
+                        TL_stories.StoryItem storyItem = arrayList7.get(i11);
+                        if (currentTime > arrayList7.get(i11).expire_date) {
+                            if (arrayList9 == null) {
+                                arrayList9 = new ArrayList();
+                                arrayList8 = new ArrayList();
+                            }
+                            arrayList9.add(Integer.valueOf(storyItem.id));
+                            arrayList8.add(storyItem);
+                            arrayList7.remove(i11);
+                            i11--;
+                        }
+                        i11++;
+                    }
+                    if (arrayList8 != null) {
+                        String join = TextUtils.join(", ", arrayList9);
+                        try {
+                            Locale locale2 = Locale.US;
+                            sQLiteDatabase4.executeFast("DELETE FROM stories WHERE dialog_id = " + n + " AND story_id IN (" + join + ")").stepThis().dispose();
+                        } catch (SQLiteException e2) {
+                            lk4.g(e2, true);
+                        }
+                    }
+                    if (peerStories.stories.isEmpty()) {
+                        tL_stories_allStories.peer_stories.remove(i10);
+                        i10--;
+                    }
+                    Collections.sort(peerStories.stories, nob.X);
+                    i10++;
+                }
+            } catch (Throwable th3) {
+                th = th3;
+                sQLiteCursor2 = queryFinalized;
+            }
+        } catch (Throwable th4) {
+            th = th4;
+            z = true;
+            sQLiteCursor = null;
         }
-        long j = this.d;
-        String str = this.E;
-        int i = this.c;
-        if (str != null) {
-            kxc kxcVar = new kxc();
-            kxcVar.bot = kq7.w1(i).s1(j);
-            kxcVar.lang_code = str;
-            lxcVar = kxcVar;
+    }
+
+    public final void g(long j, TL_stories.PeerStories peerStories) {
+        SQLiteDatabase sQLiteDatabase = this.b.b;
+        if (peerStories != null) {
+            try {
+                ArrayList<TL_stories.StoryItem> arrayList = peerStories.stories;
+                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
+                for (int i = 0; i < arrayList.size(); i++) {
+                    executeFast.requery();
+                    TL_stories.StoryItem storyItem = arrayList.get(i);
+                    if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                        lk4.d("try write deleted story");
+                    } else {
+                        executeFast.bindLong(1, j);
+                        executeFast.bindLong(2, storyItem.id);
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
+                        storyItem.serializeToStream(nativeByteBuffer);
+                        executeFast.bindByteBuffer(3, nativeByteBuffer);
+                        NativeByteBuffer b = pqb.b(storyItem);
+                        if (b != null) {
+                            executeFast.bindByteBuffer(4, b);
+                            b.reuse();
+                        } else {
+                            executeFast.bindNull(4);
+                        }
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                    }
+                }
+                executeFast.dispose();
+                Locale locale = Locale.US;
+                sQLiteDatabase.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + peerStories.max_read_id + ")").stepThis().dispose();
+            } catch (Exception e) {
+                lk4.g(e, true);
+            }
+        }
+    }
+
+    public final void h(long j, TL_stories.StoryItem storyItem) {
+        try {
+            SQLitePreparedStatement executeFast = this.b.b.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
+            if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                lk4.d("putStoryInternal: try write deleted story");
+                return;
+            }
+            executeFast.bindLong(1, j);
+            executeFast.bindLong(2, storyItem.id);
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
+            storyItem.serializeToStream(nativeByteBuffer);
+            executeFast.bindByteBuffer(3, nativeByteBuffer);
+            NativeByteBuffer b = pqb.b(storyItem);
+            if (b != null) {
+                executeFast.bindByteBuffer(4, b);
+                b.reuse();
+            } else {
+                executeFast.bindNull(4);
+            }
+            executeFast.step();
+            nativeByteBuffer.reuse();
+            executeFast.dispose();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    public final void i(int i, long j) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ms7 ms7Var = this.b;
+        int i2 = this.a;
+        if (j > 0) {
+            TLRPC.UserFull c2 = wp7.w1(i2).c2(j);
+            if (c2 != null && (peerStories2 = c2.stories) != null) {
+                peerStories2.max_read_id = i;
+                ms7Var.q2(c2, false);
+            }
         } else {
-            lxc lxcVar2 = new lxc();
-            lxcVar2.bot = kq7.w1(i).s1(j);
-            lxcVar = lxcVar2;
-        }
-        this.C = true;
-        this.F = ConnectionsManager.getInstance(i).sendRequest(lxcVar, new x3b(this, runnable, (byte) 13));
-        return true;
-    }
-
-    public final void I(q1c q1cVar) {
-        vh7 vh7Var = new vh7(this.c, new xob(this, this.d, q1cVar));
-        TLRPC.Message message = vh7Var.k;
-        int i = this.I;
-        this.I = i + 1;
-        message.id = i;
-        vh7Var.l.id = i;
-        vh7Var.j = this;
-        vh7Var.s0(false);
-        ArrayList arrayList = this.H;
-        if (arrayList.isEmpty()) {
-            arrayList.add(new ArrayList());
-        }
-        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(vh7Var.i1()));
-        this.i.add(0, vh7Var);
-        cpb cpbVar = this.q;
-        an.r(cpbVar);
-        an.h3(cpbVar);
-    }
-
-    @Override // fpb
-    public final vh7 f(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.i;
-            if (i2 >= arrayList.size()) {
-                return null;
+            TLRPC.ChatFull P0 = wp7.w1(i2).P0(-j);
+            if (P0 != null && (peerStories = P0.stories) != null) {
+                peerStories.max_read_id = i;
+                ms7Var.T1(P0, false);
             }
-            if (((vh7) arrayList.get(i2)).i1() == i) {
-                return (vh7) arrayList.get(i2);
+        }
+        ms7Var.a.b(new wob(this, j, i, (byte) 1));
+    }
+
+    public final void j(List list) {
+        ms7 ms7Var = this.b;
+        try {
+            SQLiteDatabase sQLiteDatabase = ms7Var.b;
+            if (list.isEmpty()) {
+                return;
             }
-            i2++;
+            SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("UPDATE messages_v2 SET replydata = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast2 = sQLiteDatabase.executeFast("UPDATE messages_topics SET replydata = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast3 = sQLiteDatabase.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast4 = sQLiteDatabase.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
+            for (int i = 0; i < list.size(); i++) {
+                hh7 hh7Var = (hh7) list.get(i);
+                int i2 = 0;
+                while (i2 < 2) {
+                    if (hh7Var.k.replyStory != null) {
+                        SQLitePreparedStatement sQLitePreparedStatement = i2 == 0 ? executeFast : executeFast2;
+                        if (sQLitePreparedStatement != null) {
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(hh7Var.k.replyStory.getObjectSize());
+                            hh7Var.k.replyStory.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.requery();
+                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                            sQLitePreparedStatement.bindInteger(2, hh7Var.i1());
+                            sQLitePreparedStatement.bindLong(3, hh7.E0(hh7Var.k));
+                            sQLitePreparedStatement.step();
+                        }
+                    } else {
+                        SQLitePreparedStatement sQLitePreparedStatement2 = i2 == 0 ? executeFast3 : executeFast4;
+                        if (sQLitePreparedStatement2 != null) {
+                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(hh7Var.k.getObjectSize());
+                            hh7Var.k.serializeToStream(nativeByteBuffer2);
+                            sQLitePreparedStatement2.requery();
+                            sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer2);
+                            sQLitePreparedStatement2.bindInteger(2, hh7Var.i1());
+                            sQLitePreparedStatement2.bindLong(3, hh7.E0(hh7Var.k));
+                            sQLitePreparedStatement2.step();
+                        }
+                    }
+                    i2++;
+                }
+            }
+            executeFast.dispose();
+            executeFast2.dispose();
+            executeFast3.dispose();
+            executeFast4.dispose();
+        } catch (Throwable th) {
+            ms7Var.p(th, true);
         }
     }
 
-    @Override // fpb
-    public final int g() {
-        return this.i.size();
+    public final void k(long j, TL_stories.StoryItem storyItem) {
+        if (j == 0) {
+            return;
+        }
+        this.b.a.b(new oxa((Object) this, j, (Object) storyItem, (byte) 7));
     }
 
-    @Override // fpb
-    public final ArrayList h() {
-        return this.H;
-    }
-
-    @Override // fpb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // fpb
-    public final boolean k() {
-        return this.C;
-    }
-
-    @Override // fpb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // fpb
-    public final boolean q(int i, List list, boolean z) {
-        return H(null);
-    }
-
-    @Override // fpb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // fpb
-    public final void j() {
-    }
-
-    @Override // fpb
-    public final void s() {
-    }
-
-    @Override // fpb
-    public final void x() {
+    public final void l(long j, TL_stories.StoryItem storyItem) {
+        if (j == 0 || storyItem == null) {
+            return;
+        }
+        if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+            lk4.d("StoriesStorage: try write deleted story");
+        }
+        if (epb.w(this.a, storyItem)) {
+            lk4.d("StoriesStorage: try write expired story");
+        }
+        try {
+            SQLitePreparedStatement executeFast = this.b.b.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindLong(2, storyItem.id);
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
+            storyItem.serializeToStream(nativeByteBuffer);
+            executeFast.bindByteBuffer(3, nativeByteBuffer);
+            NativeByteBuffer b = pqb.b(storyItem);
+            if (b != null) {
+                executeFast.bindByteBuffer(4, b);
+                b.reuse();
+            } else {
+                executeFast.bindNull(4);
+            }
+            executeFast.step();
+            nativeByteBuffer.reuse();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 }

@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class OpenChatReceiver extends Activity {
     @Override // android.app.Activity
@@ -33,7 +33,7 @@ public class OpenChatReceiver extends Activity {
             startActivity(intent2);
             finish();
         } catch (Throwable th) {
-            mk4.g(th, true);
+            lk4.g(th, true);
         }
     }
 }

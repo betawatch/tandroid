@@ -1,126 +1,187 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mn4 extends oa {
-    public final /* synthetic */ nn4 d;
+public final class mn4 extends e11 {
+    public int R1;
+    public final cp7 S1;
+    public final ArrayList T1;
+    public final FrameLayout U1;
+    public ln4 V1;
+    public final TextView W1;
+    public final ArrayList X1;
+    public final ArrayList Y1;
 
-    public mn4(nn4 nn4Var) {
-        this.d = nn4Var;
+    public mn4(e eVar, cp7 cp7Var, ArrayList arrayList) {
+        super(eVar, false);
+        ArrayList arrayList2 = new ArrayList();
+        this.T1 = arrayList2;
+        this.X1 = new ArrayList();
+        this.Y1 = new ArrayList();
+        this.S1 = cp7Var;
+        if (arrayList != null) {
+            arrayList2.addAll(arrayList);
+        }
+        Y0(false);
+        this.n1.setTitle(V0(null));
+        E(fqd.v0(null, fqd.b5, false));
+        this.R1 = this.I0;
+        TextView textView = new TextView(getContext());
+        this.W1 = textView;
+        textView.setTextSize(1, 14.0f);
+        hrd.X(textView, fqd.Bi, null);
+        textView.setTypeface(an.o());
+        textView.setBackground(xpd.f(fqd.xi, 8.0f));
+        textView.setText(oo6.M0(2131750564, null));
+        textView.setGravity(17);
+        textView.setOnClickListener(new ok3(this, (byte) 13));
+        FrameLayout.LayoutParams d = hyg.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        int i = d.leftMargin;
+        int i2 = this.v0;
+        d.leftMargin = i + i2;
+        d.rightMargin += i2;
+        this.b.addView(textView, d);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.U1 = frameLayout;
+        this.b.addView(frameLayout, hyg.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        X0();
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        int i = pp9Var.f;
-        return i == 8 || i == 7;
+    public static void W0(e eVar, cp7 cp7Var, ap4 ap4Var) {
+        long currentTimeMillis = System.currentTimeMillis();
+        zyc zycVar = new zyc();
+        t2c t2cVar = new t2c();
+        zycVar.chatlist = t2cVar;
+        t2cVar.filter_id = cp7Var.a;
+        eVar.getConnectionsManager().sendRequest(zycVar, new wv0((Object) eVar, (Object) cp7Var, (Object) ap4Var, currentTimeMillis, (byte) 1));
     }
 
-    public final to9 F() {
-        return this.d.m1.getAdapter();
+    @Override // e11
+    public final on9 C0(pn9 pn9Var) {
+        ln4 ln4Var = new ln4(this);
+        this.V1 = ln4Var;
+        return ln4Var;
     }
 
-    @Override // to9
-    public final int b() {
-        return this.d.Y1.size();
+    @Override // e11
+    public final CharSequence F0() {
+        return V0(null);
     }
 
-    @Override // to9
-    public final int d(int i) {
-        return ((rn4) this.d.Y1.get(i)).a;
+    @Override // e11
+    public final void L0(c5b c5bVar) {
+        pn9 pn9Var = this.m1;
+        pn9Var.setOverScrollMode(2);
+        pn9Var.setOnItemClickListener(new t(this, (byte) 29));
+        kh3 kh3Var = new kh3();
+        kh3Var.m = false;
+        kh3Var.C = false;
+        kh3Var.o(c93.h);
+        kh3Var.n(350L);
+        pn9Var.setItemAnimator(kh3Var);
     }
 
-    @Override // to9
-    public final void f() {
-        F().f();
-    }
-
-    @Override // to9
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override // to9
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override // to9
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override // to9
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override // to9
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override // to9
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        int i2;
-        int i3 = pp9Var.f;
-        View view = pp9Var.a;
-        ArrayList arrayList = this.d.Y1;
-        rn4 rn4Var = (rn4) arrayList.get(i);
-        int i4 = i + 1;
-        boolean z = (i4 >= arrayList.size() || (i2 = ((rn4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
-        if (i3 == 7) {
-            ((tn4) view).e(rn4Var.m, z);
+    public final void U0() {
+        cp7 cp7Var;
+        e eVar;
+        ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            cp7Var = this.S1;
+            int size = cp7Var.h.size();
+            eVar = this.q1;
+            if (i >= size) {
+                break;
+            }
+            long longValue = ((Long) cp7Var.h.get(i)).longValue();
+            if (longValue < 0 && yn4.r0(eVar.getMessagesController().O0(Long.valueOf(-longValue)))) {
+                arrayList.add(eVar.getMessagesController().n1(longValue));
+            }
+            i++;
+        }
+        if (arrayList.isEmpty()) {
+            dismiss();
+            eVar.presentFragment(new vm4(cp7Var, null));
             return;
         }
-        if (i3 == 6 || i3 == 3) {
-            xod xodVar = (xod) view;
-            if (i3 == 6) {
-                xodVar.setFixedSize(0);
-                xodVar.setText(rn4Var.d);
-                return;
-            } else {
-                xodVar.setFixedSize(12);
-                xodVar.setText("");
-                return;
+        xyc xycVar = new xyc();
+        t2c t2cVar = new t2c();
+        xycVar.chatlist = t2cVar;
+        t2cVar.filter_id = cp7Var.a;
+        xycVar.peers = arrayList;
+        xycVar.title = "";
+        eVar.getConnectionsManager().sendRequest(xycVar, new sg(this, (byte) 26));
+    }
+
+    public final CharSequence V0(y7b y7bVar) {
+        Object obj;
+        cp7 cp7Var = this.S1;
+        if (cp7Var != null) {
+            Paint.FontMetricsInt fontMetricsInt = y7bVar == null ? null : y7bVar.getPaint().getFontMetricsInt();
+            obj = hh7.O5(o24.m(new SpannableStringBuilder(cp7Var.b), fontMetricsInt, false, null, 0), cp7Var.c, fontMetricsInt, false);
+        } else {
+            obj = "";
+        }
+        return oo6.V(null, null, 2131750561, obj);
+    }
+
+    public final void X0() {
+        ArrayList arrayList = this.T1;
+        this.W1.setVisibility(arrayList.isEmpty() ? 0 : 8);
+        this.m1.setPadding(an.M(6.0f), 0, an.M(6.0f), arrayList.isEmpty() ? an.M(68.0f) : 0);
+    }
+
+    public final void Y0(boolean z) {
+        ArrayList arrayList = this.X1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.Y1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        qn4 qn4Var = new qn4(0, false);
+        qn4Var.d = null;
+        arrayList2.add(qn4Var);
+        ArrayList arrayList3 = this.T1;
+        if (!arrayList3.isEmpty()) {
+            arrayList2.add(qn4.d(null));
+            arrayList2.add(new qn4(8, false));
+            for (int i = 0; i < arrayList3.size(); i++) {
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = (TL_chatlists.TL_exportedChatlistInvite) arrayList3.get(i);
+                qn4 qn4Var2 = new qn4(7, false);
+                qn4Var2.m = tL_exportedChatlistInvite;
+                arrayList2.add(qn4Var2);
             }
         }
-        if (i3 == 0 || i3 != 8) {
-            return;
-        }
-        in4 in4Var = (in4) view;
-        in4Var.a.setText(qo6.M0(2131751637, null));
-        if (in4Var.c != z) {
-            in4Var.c = z;
-            in4Var.setWillNotDraw(!z);
+        ln4 ln4Var = this.V1;
+        if (ln4Var != null) {
+            if (z) {
+                ln4Var.E(arrayList, arrayList2);
+            } else {
+                this.m1.getAdapter().f();
+            }
         }
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View xodVar;
-        nn4 nn4Var = this.d;
-        if (i == 8) {
-            xodVar = new in4(nn4Var.getContext());
-            qsd.h(ord.b5, null, xodVar);
-        } else if (i == 7) {
-            ln4 ln4Var = new ln4(this, nn4Var.getContext(), nn4Var.a, nn4Var.S1.a);
-            qsd.h(ord.b5, null, ln4Var);
-            xodVar = ln4Var;
-        } else if (i == 6 || i == 3) {
-            xodVar = new xod(nn4Var.getContext());
-            qsd.h(ord.U6, null, xodVar);
-        } else {
-            xodVar = new me(nn4Var, nn4Var.getContext());
+    @Override // d01
+    public final void m0() {
+        int v0;
+        super.m0();
+        try {
+            if (this.I0 != this.R1 || (v0 = fqd.v0(null, fqd.b5, false)) == this.I0) {
+                return;
+            }
+            E(v0);
+            this.R1 = this.I0;
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
-        return new yn9(xodVar);
     }
 }

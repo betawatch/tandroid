@@ -1,15 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class xwg {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+public final class xwg extends o9f {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xwg(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override // o9f
+    public final void P(Status status, u16 u16Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                h7h.a(status, u16Var, this.c);
+                break;
         }
-        return null;
+    }
+
+    @Override // o9f
+    public final void f(Status status, hc4 hc4Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                h7h.a(status, hc4Var, this.c);
+                break;
+        }
+    }
+
+    private final void T(Status status, hc4 hc4Var) {
+    }
+
+    private final void U(Status status, u16 u16Var) {
     }
 }

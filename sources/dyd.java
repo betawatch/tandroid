@@ -1,48 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dyd extends c4 {
-    public static final Parcelable.Creator<dyd> CREATOR = new klf((byte) 9);
-    public final byd a;
-    public final String b;
-
-    static {
-        new dyd("supported", null);
-        new dyd("not-supported", null);
+public enum dyd extends izd {
+    public dyd() {
+        super("BogusComment", 42);
     }
 
-    public dyd(String str, String str2) {
-        g4h.h(str);
-        try {
-            this.a = byd.a(str);
-            this.b = str2;
-        } catch (cyd e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dyd)) {
-            return false;
-        }
-        dyd dydVar = (dyd) obj;
-        return ddh.a(this.a, dydVar.a) && ddh.a(this.b, dydVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.s(parcel, r);
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        hn1Var.q();
+        iwd iwdVar = new iwd();
+        iwdVar.e.append(hn1Var.f('>'));
+        swdVar.g(iwdVar);
+        swdVar.a(izd.a);
     }
 }

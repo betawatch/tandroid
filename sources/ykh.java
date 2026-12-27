@@ -1,25 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.widget.RemoteViews;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ykh extends c4 {
-    public static final Parcelable.Creator<ykh> CREATOR = new vbh((byte) 17);
-    public String[] a;
-    public int[] b;
-    public RemoteViews c;
-    public byte[] d;
+public final class ykh extends zoh {
+    private static final ykh zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private hph zzg;
+    private hph zzh;
+    private int zzi;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.m(parcel, 1, this.a);
-        g6h.g(parcel, 2, this.b);
-        g6h.k(parcel, 3, this.c, i);
-        g6h.c(parcel, 4, this.d);
-        g6h.s(parcel, r);
+    static {
+        ykh ykhVar = new ykh();
+        zzb = ykhVar;
+        zoh.e(ykh.class, ykhVar);
+    }
+
+    public ykh() {
+        vqh vqhVar = vqh.d;
+        this.zzg = vqhVar;
+        this.zzh = vqhVar;
+    }
+
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", vt7.x, "zzf", jgg.x, "zzg", mgh.class, "zzh", mgh.class, "zzi", vt7.n});
+        }
+        if (i2 == 3) {
+            return new ykh();
+        }
+        if (i2 == 4) {
+            return new zih(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

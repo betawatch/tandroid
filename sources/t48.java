@@ -1,124 +1,146 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c58 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class t48 implements ng2 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ c58 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ NotificationsCustomSettingsActivity h;
 
-    public /* synthetic */ t48(c58 c58Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = c58Var;
-        this.c = j;
-        this.d = i;
+    public t48(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, long j, boolean z, c58 c58Var, boolean z2, int i, ArrayList arrayList) {
+        this.h = notificationsCustomSettingsActivity;
+        this.a = j;
+        this.b = z;
+        this.c = c58Var;
+        this.d = z2;
+        this.e = i;
+        this.f = arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
-        byte b = this.a;
-        int i2 = this.d;
-        long j = this.c;
-        c58 c58Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                fv6 fv6Var = c58Var.c;
-                ArrayList arrayList = c58Var.a;
-                fv6 fv6Var2 = c58Var.I;
-                b58 b58Var = (b58) fv6Var2.f(j);
-                if (b58Var != null) {
-                    HashMap hashMap = b58Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        fv6Var2.l(j);
-                        c58Var.H.remove(b58Var);
-                        at7 messagesStorage = c58Var.getMessagesStorage();
-                        messagesStorage.a.b(new bs7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            vh7 vh7Var = (vh7) arrayList.get(i);
-                            if (vh7Var != null && vh7Var.N && vh7Var.i1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) fv6Var.f(vh7.E0(vh7Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(vh7Var.i1());
-                                    if (sparseArray.size() <= 0) {
-                                        fv6Var.l(vh7.E0(vh7Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            c58Var.Z(false);
-                            break;
-                        }
-                    } else {
-                        at7 messagesStorage2 = c58Var.getMessagesStorage();
-                        messagesStorage2.a.b(new vq7(messagesStorage2, b58Var, (byte) 13));
-                    }
-                }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
-                }
-                if (!z) {
-                }
-                break;
-            default:
-                fv6 fv6Var3 = c58Var.c;
-                ArrayList arrayList2 = c58Var.a;
-                fv6 fv6Var4 = c58Var.I;
-                b58 b58Var2 = (b58) fv6Var4.f(j);
-                if (b58Var2 != null) {
-                    fv6Var4.l(j);
-                    c58Var.H.remove(b58Var2);
-                    at7 messagesStorage3 = c58Var.getMessagesStorage();
-                    messagesStorage3.a.b(new bs7(messagesStorage3, j, b2));
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    vh7 vh7Var2 = (vh7) arrayList2.get(i3);
-                    if (vh7Var2 != null && vh7Var2.N && vh7Var2.i1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) fv6Var3.f(vh7.E0(vh7Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(vh7Var2.i1());
-                            if (sparseArray2.size() <= 0) {
-                                fv6Var3.l(vh7.E0(vh7Var2.k));
-                            }
-                        }
-                        z2 = true;
-                    }
-                    i3++;
-                }
-                if (z2) {
-                    c58Var.Z(false);
-                    c58Var.d0();
-                    break;
-                }
-                break;
+    public final void a() {
+        o3b o3bVar;
+        int indexOf;
+        if (this.d) {
+            return;
         }
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        ArrayList arrayList = notificationsCustomSettingsActivity.x;
+        c58 c58Var = this.c;
+        ArrayList arrayList2 = this.f;
+        if (arrayList2 != arrayList && (indexOf = arrayList.indexOf(c58Var)) >= 0) {
+            notificationsCustomSettingsActivity.x.remove(indexOf);
+            notificationsCustomSettingsActivity.y.remove(Long.valueOf(c58Var.d));
+        }
+        arrayList2.remove(c58Var);
+        if (arrayList2 == notificationsCustomSettingsActivity.x) {
+            notificationsCustomSettingsActivity.y0(true);
+            notificationsCustomSettingsActivity.m0();
+        } else {
+            notificationsCustomSettingsActivity.y0(true);
+            notificationsCustomSettingsActivity.d.g(this.e);
+        }
+        o3bVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
+        o3bVar.y(true);
+    }
+
+    public final void b() {
+        o3b o3bVar;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        if (notificationsCustomSettingsActivity.getMessagesController().t2(this.a, 0L, null) != this.b) {
+            a();
+            return;
+        }
+        SharedPreferences notificationsSettings = notificationsCustomSettingsActivity.getNotificationsSettings();
+        StringBuilder sb = new StringBuilder("custom_");
+        c58 c58Var = this.c;
+        sb.append(c58Var.d);
+        c58Var.b = notificationsSettings.getBoolean(sb.toString(), false);
+        int i = notificationsSettings.getInt("notify2_" + c58Var.d, 0);
+        c58Var.c = i;
+        if (i != 0) {
+            int i2 = notificationsSettings.getInt("notifyuntil_" + c58Var.d, -1);
+            if (i2 != -1) {
+                c58Var.a = i2;
+            }
+        }
+        if (this.d) {
+            notificationsCustomSettingsActivity.x.add(c58Var);
+            notificationsCustomSettingsActivity.y.put(Long.valueOf(c58Var.d), c58Var);
+            notificationsCustomSettingsActivity.y0(true);
+        } else {
+            notificationsCustomSettingsActivity.a.getAdapter().g(this.e);
+        }
+        o3bVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
+        o3bVar.y(true);
+    }
+
+    @Override // ng2
+    public final void p() {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        notificationsCustomSettingsActivity.getNotificationsController().G(this.a, 0L, !notificationsCustomSettingsActivity.getMessagesController().t2(this.a, 0L, null));
+        w51.A(notificationsCustomSettingsActivity, notificationsCustomSettingsActivity.getMessagesController().t2(this.a, 0L, null), null).j();
+        b();
+    }
+
+    @Override // ng2
+    public final void r() {
+        long j = this.a;
+        if (j != 0) {
+            ob9 ob9Var = new ob9(cz6.j(j, "dialog_id"), null);
+            ob9Var.s = new gk3(this, (byte) 28);
+            this.h.presentFragment(ob9Var);
+        }
+    }
+
+    @Override // ng2
+    public final void v() {
+        int i;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        notificationsCustomSettingsActivity.getClass();
+        String p = o48.p(this.a, 0L, false);
+        i = ((e) notificationsCustomSettingsActivity).currentAccount;
+        SharedPreferences sharedPreferences = wp7.w1(i).c4;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + p, true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + p, z2).apply();
+        if (w51.a(notificationsCustomSettingsActivity)) {
+            w51.S(z ? 1 : 0, notificationsCustomSettingsActivity.getResourceProvider(), notificationsCustomSettingsActivity).j();
+        }
+    }
+
+    @Override // ng2
+    public final void w(int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+        if (i == 0) {
+            if (notificationsCustomSettingsActivity.getMessagesController().t2(this.a, 0L, null)) {
+                p();
+            }
+            if (w51.a(notificationsCustomSettingsActivity)) {
+                w51.z(notificationsCustomSettingsActivity, 4, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
+            }
+        } else {
+            notificationsCustomSettingsActivity.getNotificationsController().H(this.a, i, 0L);
+            if (w51.a(notificationsCustomSettingsActivity)) {
+                w51.z(notificationsCustomSettingsActivity, 5, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
+            }
+        }
+        b();
+    }
+
+    @Override // ng2
+    public final void dismiss() {
+    }
+
+    @Override // ng2
+    public final void n() {
     }
 }

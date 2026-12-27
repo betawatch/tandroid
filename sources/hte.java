@@ -1,54 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hte extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
-
-    public hte(Context context, String str) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(an.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(an.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
+public final class hte extends dn0 {
+    public final void g(float f, float f2) {
+        if (!gl6.e(this.r)) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.b(new mre(this, (byte) 8));
+        int i = 0;
+        while (true) {
+            float f3 = i;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                return;
+            }
+            float[] fArr = this.i;
+            float f5 = fArr[i];
+            float[] fArr2 = this.j;
+            float f6 = fArr2[i];
+            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+            fArr[i] = f7;
+            if (f7 >= 1.0f) {
+                fArr[i] = 0.0f;
+                float[] fArr3 = this.g;
+                this.e[i] = fArr3[i];
+                float[] fArr4 = this.h;
+                this.f[i] = fArr4[i];
+                if (f2 < 1.0f) {
+                    float f8 = 360.0f / f4;
+                    float f9 = this.b;
+                    float f10 = this.a;
+                    Random random = this.m;
+                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                } else {
+                    c(fArr3, fArr4, i);
+                }
+            }
+            i++;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

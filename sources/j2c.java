@@ -3,56 +3,57 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class j2c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long bot_id;
-    public int commission_permille;
-    public int date;
-    public int duration_months;
+    public boolean emojify;
     private int flags;
-    public long participants;
-    public long revenue;
-    public boolean revoked;
-    public String url;
+    public boolean proofread;
+    public String to_lang;
+    public TL_aicompose.InputAiComposeTone tone;
+
+    public static j2c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (j2c) TLObject.TLdeserialize("inputAiComposeStyle", -1474231824 != i ? null : new j2c(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "connectedBotStarRef";
+        return "inputAiComposeStyle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.revoked = TLObject.hasFlag(readInt32, 2);
-        this.url = inputSerializedData.readString(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.commission_permille = inputSerializedData.readInt32(z);
+        this.emojify = TLObject.hasFlag(readInt32, 4);
+        this.proofread = TLObject.hasFlag(this.flags, 8);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.duration_months = inputSerializedData.readInt32(z);
+            this.tone = TL_aicompose.InputAiComposeTone.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.participants = inputSerializedData.readInt64(z);
-        this.revenue = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.to_lang = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(429997937);
-        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
+        outputSerializedData.writeInt32(-1474231824);
+        int flag = TLObject.setFlag(this.flags, 4, this.emojify);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt32(this.commission_permille);
+        int flag2 = TLObject.setFlag(flag, 8, this.proofread);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.tone != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.to_lang != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.duration_months);
+            this.tone.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeInt64(this.participants);
-        outputSerializedData.writeInt64(this.revenue);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.to_lang);
+        }
     }
 }

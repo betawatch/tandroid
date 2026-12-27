@@ -1,91 +1,175 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ip4 extends nxa {
-    public final /* synthetic */ byte p0;
-    public final /* synthetic */ no9 q0;
+public final class ip4 extends kn9 {
+    public final Context r;
+    public final byte s;
+    public final /* synthetic */ np4 w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ip4(jp4 jp4Var, Context context) {
-        super(1, null, context);
-        this.p0 = (byte) 0;
-        this.q0 = jp4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ip4(np4 np4Var, Context context, int i) {
+        this.w = np4Var;
+        this.r = context;
+        this.s = i;
     }
 
-    @Override // nxa
-    public final boolean d(vh7 vh7Var) {
-        long playlistTopicId;
-        long playlistTopicId2;
-        byte b = this.p0;
-        no9 no9Var = this.q0;
-        switch (b) {
-            case 0:
-                op4 op4Var = ((jp4) no9Var).w;
-                if (vh7.d5(vh7Var.k) || vh7Var.s4()) {
-                    boolean Q = MediaController.x().Q(vh7Var);
-                    MediaController.x().q0(Q ? op4Var.f : null, false);
-                    return Q;
-                }
-                if (!vh7Var.U3()) {
-                    return false;
-                }
-                String str = op4Var.U;
-                long j = op4Var.I;
-                long j2 = op4Var.L;
-                u17 u17Var = new u17(str, j, j2, j2, op4Var.H);
-                u17Var.g = op4Var.R;
-                u17Var.h = op4Var.w;
-                u17Var.f = op4Var.S;
-                u17Var.i = op4Var.N;
-                return MediaController.x().m0(op4Var.f, vh7Var, 0L, true, u17Var, 0L);
-            case 1:
-                p0b p0bVar = (p0b) no9Var;
-                if (vh7.d5(vh7Var.k) || vh7Var.s4()) {
-                    boolean Q2 = MediaController.x().Q(vh7Var);
-                    MediaController.x().q0(Q2 ? p0bVar.d : null, false);
-                    if (vh7Var.s4()) {
-                        MediaController.x().i0(false);
+    @Override // xm9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // xm9
+    public final void G(pn9 pn9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // kn9
+    public final int M(int i) {
+        np4 np4Var = this.w;
+        ArrayList arrayList = np4Var.n;
+        if (i < arrayList.size()) {
+            return ((ArrayList) np4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
+        }
+        return 1;
+    }
+
+    @Override // kn9
+    public final int P(int i, int i2) {
+        if (i >= this.w.n.size()) {
+            return 2;
+        }
+        if (i != 0 && i2 == 0) {
+            return 0;
+        }
+        byte b = this.s;
+        return (b == 2 || b == 4) ? 3 : 1;
+    }
+
+    @Override // kn9
+    public final int R() {
+        np4 np4Var = this.w;
+        ArrayList arrayList = np4Var.n;
+        int i = 0;
+        if (arrayList.isEmpty()) {
+            return 0;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !np4Var.R) {
+            i = 1;
+        }
+        return size + i;
+    }
+
+    @Override // kn9
+    public final View T(int i, View view) {
+        ArrayList arrayList = this.w.n;
+        if (view == null) {
+            view = new kh5(this.r, null);
+            view.setBackgroundColor(fqd.v0(null, fqd.Y6, false) & (-218103809));
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            ((kh5) view).setText(oo6.e0(((hh7) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // kn9
+    public final boolean V(int i, int i2, qo9 qo9Var) {
+        return i == 0 || i2 != 0;
+    }
+
+    @Override // kn9
+    public final void W(int i, int i2, qo9 qo9Var) {
+        boolean z;
+        np4 np4Var = this.w;
+        ArrayList arrayList = np4Var.n;
+        int i3 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) np4Var.r.get((String) arrayList.get(i));
+            int i4 = qo9Var.f;
+            boolean z2 = false;
+            if (i4 == 0) {
+                ((kh5) view).setText(oo6.e0(((hh7) arrayList2.get(0)).k.date, false));
+                return;
+            }
+            if (i4 != 1) {
+                if (i4 == 3) {
+                    if (i != 0) {
+                        i2--;
                     }
-                    return Q2;
+                    nwa nwaVar = (nwa) view;
+                    hh7 hh7Var = (hh7) arrayList2.get(i2);
+                    boolean z3 = nwaVar.getMessage() != null && nwaVar.getMessage().i1() == hh7Var.i1();
+                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && np4Var.Q)) {
+                        z2 = true;
+                    }
+                    nwaVar.f(hh7Var, z2);
+                    nwaVar.getViewTreeObserver().addOnPreDrawListener(new w62(this, nwaVar, hh7Var, z3, (byte) 3));
+                    return;
                 }
-                if (!vh7Var.U3()) {
-                    return false;
-                }
-                MediaController x = MediaController.x();
-                ArrayList arrayList = p0bVar.d;
-                s1b s1bVar = p0bVar.w;
-                long j3 = s1bVar.V0;
-                playlistTopicId = s1bVar.getPlaylistTopicId();
-                return x.m0(arrayList, vh7Var, j3, true, null, playlistTopicId);
-            default:
-                f1b f1bVar = (f1b) no9Var;
-                byte b2 = f1bVar.d;
-                s1b s1bVar2 = f1bVar.f;
-                if (vh7.d5(vh7Var.k) || vh7Var.s4()) {
-                    boolean Q3 = MediaController.x().Q(vh7Var);
-                    MediaController.x().q0(Q3 ? s1bVar2.i1[b2].a : null, false);
-                    return Q3;
-                }
-                if (!vh7Var.U3()) {
-                    return false;
-                }
-                MediaController x2 = MediaController.x();
-                ArrayList arrayList2 = s1bVar2.i1[b2].a;
-                long j4 = s1bVar2.V0;
-                playlistTopicId2 = s1bVar2.getPlaylistTopicId();
-                return x2.m0(arrayList2, vh7Var, j4, true, null, playlistTopicId2);
+                return;
+            }
+            if (i != 0) {
+                i2--;
+            }
+            rwa rwaVar = (rwa) view;
+            hh7 hh7Var2 = (hh7) arrayList2.get(i2);
+            if (rwaVar.getMessage() == null || rwaVar.getMessage().i1() != hh7Var2.i1()) {
+                z = false;
+            } else {
+                z = false;
+                z2 = true;
+            }
+            if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && np4Var.Q)) {
+                z = true;
+            }
+            rwaVar.c(hh7Var2, z);
+            rwaVar.getViewTreeObserver().addOnPreDrawListener(new w62(this, rwaVar, hh7Var2, z2, (byte) 2));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ip4(no9 no9Var, Context context, krd krdVar, byte b) {
-        super(0, krdVar, context);
-        this.p0 = b;
-        this.q0 = no9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        FrameLayout kh5Var;
+        FrameLayout frameLayout;
+        Context context = this.r;
+        if (i == 0) {
+            kh5Var = new kh5(context, null);
+        } else {
+            if (i != 1) {
+                if (i != 2) {
+                    frameLayout = new hp4(this, context);
+                } else {
+                    ht4 ht4Var = new ht4(context, null);
+                    byte b = this.s;
+                    if (b == 2 || b == 4) {
+                        ht4Var.setViewType(4);
+                    } else {
+                        ht4Var.setViewType(3);
+                    }
+                    ht4Var.setIsSingleCell(true);
+                    frameLayout = ht4Var;
+                }
+                return cz6.h(frameLayout, frameLayout, -1, -2);
+            }
+            kh5Var = new rwa(2, null, context);
+        }
+        frameLayout = kh5Var;
+        return cz6.h(frameLayout, frameLayout, -1, -2);
     }
 }

@@ -1,17 +1,38 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class x78 {
-    public static final x78 a = new x78();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x78 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ long c;
 
-    public final OnBackInvokedCallback a(w05 w05Var, w05 w05Var2, u05 u05Var, u05 u05Var2) {
-        w05Var.getClass();
-        w05Var2.getClass();
-        u05Var.getClass();
-        u05Var2.getClass();
-        return new w78(w05Var, w05Var2, u05Var, u05Var2);
+    public /* synthetic */ x78(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    e88.g(j);
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    e88.g(j);
+                    break;
+                }
+                break;
+        }
     }
 }

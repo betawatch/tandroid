@@ -1,32 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yi7 extends i5b {
-    public final Paint R0;
-    public final /* synthetic */ krd S0;
+public final class yi7 extends y12 {
+    public final /* synthetic */ y12 C0;
+    public final /* synthetic */ boolean D0;
+    public final /* synthetic */ hj7 E0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi7(Context context, krd krdVar) {
-        super(context);
-        this.S0 = krdVar;
-        this.R0 = new Paint(1);
+    public yi7(hj7 hj7Var, Context context, int i, bqd bqdVar, y12 y12Var, boolean z) {
+        super(i, bqdVar, context, false);
+        this.E0 = hj7Var;
+        this.C0 = y12Var;
+        this.D0 = z;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = ord.u0(ord.E5, this.S0);
-        Paint paint = this.R0;
-        paint.setColor(u0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - an.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + an.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    @Override // y12
+    public final boolean b() {
+        return this.C0.b();
+    }
+
+    @Override // y12
+    public final boolean c() {
+        return this.C0.c();
+    }
+
+    @Override // y12
+    public final boolean f() {
+        return (this.D0 && this.E0.x0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // y12
+    public final int getFillColor() {
+        return this.C0.getFillColor();
+    }
+
+    @Override // y12
+    public final boolean j() {
+        return this.C0.j();
     }
 }

@@ -1,88 +1,85 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.TextureView;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qp2 implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qp2 extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ qp2(Object obj, int i, int i2, int i3, byte b) {
+    public /* synthetic */ qp2(Object obj, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
+        switch (this.a) {
+            case 0:
+                return !((rp2) this.b).p.r0;
+            default:
+                return super.needRepeat();
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.e;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                sp2 sp2Var = (sp2) ((rp2) obj).b;
-                urb urbVar = sp2Var.n;
-                if (urbVar != null) {
-                    if (urbVar.k0 == i3 && urbVar.l0 == i2 && urbVar.Q == i) {
-                        return;
-                    }
-                    urbVar.k0 = i3;
-                    urbVar.l0 = i2;
-                    urbVar.Q = i;
-                    TextureView textureView = sp2Var.e;
-                    if (textureView != null) {
-                        textureView.requestLayout();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                at7 at7Var = (at7) obj;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = at7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindInteger(2, i2);
-                        sQLitePreparedStatement.bindInteger(3, i);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e) {
-                        at7Var.p(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            case 2:
-                uz9 uz9Var = (uz9) obj;
-                KeyEvent.Callback L4 = uz9Var.L4(i3);
-                if (L4 instanceof ppd) {
-                    uz9Var.y3.a0(i2, i, (ppd) L4);
-                    return;
-                }
-                return;
+                rp2 rp2Var = (rp2) obj;
+                rp2Var.f = true;
+                rp2Var.p.invalidate();
+                break;
             default:
-                ((kz9) obj).b.H4(i3, i2, i);
-                return;
+                tke tkeVar = (tke) obj;
+                TextureView textureView = tkeVar.R;
+                if (textureView != null && !tkeVar.N) {
+                    textureView.setAlpha(0.0f);
+                    textureView.animate().alpha(1.0f).setListener(new xbb(this, (byte) 27)).setDuration(200L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onStateChanged(boolean z, int i) {
+        switch (this.a) {
+            case 1:
+                tke tkeVar = (tke) this.b;
+                qp2 qp2Var = tkeVar.P;
+                if (qp2Var != null) {
+                    if (i != 4) {
+                        if (i == 1) {
+                            qp2Var.play();
+                            break;
+                        }
+                    } else {
+                        qp2Var.seekTo(0L);
+                        tkeVar.P.play();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onStateChanged(z, i);
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        switch (this.a) {
+            case 0:
+                an.h3(new pp2(this, i, i2, i3, (byte) 0));
+                break;
+            default:
+                super.onVideoSizeChanged(i, i2, i3, f);
+                break;
         }
     }
 }

@@ -1,196 +1,171 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.os.RemoteException;
 import android.util.Log;
-import j$.util.DesugarCollections;
 import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class q87 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final /* synthetic */ z87 d;
+public abstract class q87 {
+    public final Context a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public q87(z87 z87Var) {
-        this.d = z87Var;
-        MediaDescriptionCompat mediaDescriptionCompat = z87Var.f0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
+    public q87(Context context, jc5 jc5Var) {
+        byte b = 10;
+        this.e = new c1(this, b);
+        if (context == null) {
+            no6.j("context must not be null");
+            throw null;
         }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = z87Var.f0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.d.H.getContentResolver().openInputStream(uri);
+        this.a = context;
+        if (jc5Var == null) {
+            this.d = new jc5(new ComponentName(context, getClass()), b);
         } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
+            this.d = jc5Var;
         }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
     }
 
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00ab: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:172), block:B:61:0x00ab */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00f2  */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.d.H.getResources().getDimensionPixelSize(R.dimen.mr_cast_meta_art_size)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException unused3) {
-                                return null;
-                            }
-                        } catch (IOException e) {
-                            e = e;
-                            Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                            if (bufferedInputStream != null) {
-                                try {
-                                    bufferedInputStream.close();
-                                } catch (IOException unused4) {
-                                }
-                            }
-                            bitmap = null;
-                            if (bitmap == null) {
-                            }
-                            if (bitmap != null) {
-                                je8 je8Var = new je8(bitmap);
-                                je8Var.b = (byte) 1;
-                                ArrayList arrayList = (ArrayList) je8Var.a().b;
-                                this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((ke8) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                            }
-                            return bitmap;
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
-                    }
-                }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
+    public o87 c(String str) {
+        if (str != null) {
+            return null;
+        }
+        no6.j("initialMemberRouteId cannot be null.");
+        return null;
+    }
+
+    public abstract p87 d(String str);
+
+    public p87 e(String str, String str2) {
+        if (str == null) {
+            no6.j("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return d(str);
+        }
+        no6.j("routeGroupId cannot be null");
+        return null;
+    }
+
+    public abstract void f(v77 v77Var);
+
+    public final void g(ww4 ww4Var) {
+        z87.b();
+        if (((ww4) this.n) != ww4Var) {
+            this.n = ww4Var;
+            if (this.c) {
+                return;
             }
+            this.c = true;
+            ((c1) this.e).sendEmptyMessage(1);
         }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            je8 je8Var2 = new je8(bitmap);
-            je8Var2.b = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) je8Var2.a().b;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((ke8) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        z87 z87Var = this.d;
-        z87Var.g0 = null;
-        Bitmap bitmap2 = z87Var.h0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(z87Var.i0, uri)) {
+    public final void h(v77 v77Var) {
+        z87.b();
+        if (Objects.equals((v77) this.h, v77Var)) {
             return;
         }
-        z87Var.h0 = bitmap3;
-        z87Var.k0 = bitmap;
-        z87Var.i0 = uri;
-        z87Var.l0 = this.c;
-        z87Var.j0 = true;
-        z87Var.k();
+        this.h = v77Var;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        ((c1) this.e).sendEmptyMessage(2);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        z87 z87Var = this.d;
-        z87Var.j0 = false;
-        z87Var.k0 = null;
-        z87Var.l0 = 0;
+    public abstract Object i(kz3 kz3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        return m() != null;
+    }
+
+    public final void l() {
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
+            }
+        }
+    }
+
+    public final Object m() {
+        kz3 kz3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
+            }
+            try {
+                kz3Var = kz3.c(this.a, kz3.c, (String) this.f);
+            } catch (hz3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+                }
+                try {
+                    kz3Var = kz3.c(this.a, kz3.b, concat);
+                } catch (hz3 e) {
+                    yxg.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        String str2 = (String) this.h;
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
+                    }
+                    kz3Var = null;
+                }
+            }
+            if (kz3Var != null) {
+                try {
+                    this.n = i(kz3Var, this.a);
+                } catch (RemoteException | hz3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (z) {
+                if (obj2 != null) {
+                    Log.w((String) this.e, "Native handle is now available.");
+                }
+            } else if (obj2 == null) {
+                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                this.c = true;
+            }
+            return this.n;
+        }
+    }
+
+    public q87(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

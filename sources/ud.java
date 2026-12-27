@@ -13,7 +13,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ud extends Drawable {
     public final /* synthetic */ byte a;
@@ -21,13 +21,13 @@ public final class ud extends Drawable {
     public final Object c;
     public final Object d;
 
-    public ud(int i, krd krdVar, Context context, boolean z) {
+    public ud(int i, bqd bqdVar, Context context, boolean z) {
         this.a = (byte) 4;
-        this.c = new eod(qo6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, an.o());
+        this.c = new vmd(oo6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, an.o());
         Drawable e = w50.e(context, R.drawable.mini_switch_lock);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new z19(ord.uk, ord.vk, -1, -1, krdVar);
+        this.d = new z09(fqd.uk, fqd.vk, -1, -1, bqdVar);
     }
 
     public final void a() {
@@ -79,8 +79,8 @@ public final class ud extends Drawable {
                 break;
             case 2:
                 Paint paint2 = (Paint) obj3;
-                wf2 wf2Var = (wf2) obj2;
-                int s = ord.s(ord.u0(ord.la, wf2Var.pc), ord.q1(0.5f, ord.u0(ord.s6, wf2Var.pc)));
+                vf2 vf2Var = (vf2) obj2;
+                int s = fqd.s(fqd.u0(fqd.la, vf2Var.pc), fqd.q1(0.5f, fqd.u0(fqd.s6, vf2Var.pc)));
                 int[] iArr = (int[]) obj;
                 if (s != iArr[0]) {
                     int alpha = paint2.getAlpha();
@@ -94,23 +94,23 @@ public final class ud extends Drawable {
                 Rect rect2 = (Rect) obj;
                 s sVar = (s) obj3;
                 Paint paint3 = sVar.M2;
-                et4 et4Var = sVar.M;
+                dt4 dt4Var = sVar.M;
                 if (sVar.C2 > 0.001f) {
                     paint3.setColor(-419441142);
-                    krd krdVar = sVar.h;
-                    paint3.setAlpha((int) ((1.0f - ((krdVar == null || !krdVar.a()) ? sVar.O2.getAlpha() : 0.0f)) * sVar.C2 * 230.0f));
-                    canvas.drawCircle(et4Var.getWidth() / 2.0f, et4Var.getHeight() / 2.0f, an.O(0.5f) + ((Math.min(et4Var.getWidth(), et4Var.getHeight()) / 2.0f) - an.O(3.0f)), paint3);
-                    Drawable drawable3 = et4Var.getDrawable();
+                    bqd bqdVar = sVar.h;
+                    paint3.setAlpha((int) ((1.0f - ((bqdVar == null || !bqdVar.a()) ? sVar.O2.getAlpha() : 0.0f)) * sVar.C2 * 230.0f));
+                    canvas.drawCircle(dt4Var.getWidth() / 2.0f, dt4Var.getHeight() / 2.0f, an.O(0.5f) + ((Math.min(dt4Var.getWidth(), dt4Var.getHeight()) / 2.0f) - an.O(3.0f)), paint3);
+                    Drawable drawable3 = dt4Var.getDrawable();
                     if (drawable3 != null) {
                         int intrinsicWidth = drawable3.getIntrinsicWidth();
                         int intrinsicHeight = drawable3.getIntrinsicHeight();
                         rect2.set(drawable3.getBounds());
-                        drawable3.setBounds((et4Var.getWidth() - intrinsicWidth) / 2, (et4Var.getHeight() - intrinsicHeight) / 2, (et4Var.getWidth() + intrinsicWidth) / 2, (et4Var.getHeight() + intrinsicHeight) / 2);
+                        drawable3.setBounds((dt4Var.getWidth() - intrinsicWidth) / 2, (dt4Var.getHeight() - intrinsicHeight) / 2, (dt4Var.getWidth() + intrinsicWidth) / 2, (dt4Var.getHeight() + intrinsicHeight) / 2);
                         drawable3.setColorFilter((PorterDuffColorFilter) obj2);
                         drawable3.setAlpha((int) (sVar.C2 * 255.0f));
                         drawable3.draw(canvas);
-                        drawable3.setAlpha(e38.d4);
-                        drawable3.setColorFilter(et4Var.getColorFilter());
+                        drawable3.setAlpha(q28.d4);
+                        drawable3.setColorFilter(dt4Var.getColorFilter());
                         drawable3.setBounds(rect2);
                         break;
                     }
@@ -122,13 +122,13 @@ public final class ud extends Drawable {
                 RectF rectF = an.P;
                 float f2 = centerY;
                 rectF.set(i, f2 - (an.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (an.M(18.33f) / 2.0f) + f2);
-                z19 z19Var = (z19) obj3;
-                z19Var.e(rectF);
-                canvas.drawRoundRect(rectF, an.M(10.0f), an.M(10.0f), z19Var.f);
+                z09 z09Var = (z09) obj3;
+                z09Var.e(rectF);
+                canvas.drawRoundRect(rectF, an.M(10.0f), an.M(10.0f), z09Var.f);
                 Drawable drawable4 = (Drawable) obj2;
-                drawable4.setBounds(an.M(3.33f) + i, (int) (f2 - ((drawable4.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable4.getIntrinsicWidth() * 0.875f) + an.M(3.33f) + i), (int) qz6.c(drawable4.getIntrinsicHeight(), 0.875f, 2.0f, f2));
+                drawable4.setBounds(an.M(3.33f) + i, (int) (f2 - ((drawable4.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable4.getIntrinsicWidth() * 0.875f) + an.M(3.33f) + i), (int) cz6.c(drawable4.getIntrinsicHeight(), 0.875f, 2.0f, f2));
                 drawable4.draw(canvas);
-                ((eod) obj).c(an.M(3.66f) + i + (drawable4.getIntrinsicWidth() * 0.875f), f2, 1.0f, -1, canvas);
+                ((vmd) obj).c(an.M(3.66f) + i + (drawable4.getIntrinsicWidth() * 0.875f), f2, 1.0f, -1, canvas);
                 break;
         }
     }
@@ -161,7 +161,7 @@ public final class ud extends Drawable {
             case 0:
                 return ((Drawable) this.b).getIntrinsicWidth();
             case 4:
-                return (int) (((eod) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + an.M(9.66f));
+                return (int) (((vmd) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + an.M(9.66f));
             default:
                 return super.getIntrinsicWidth();
         }
@@ -216,7 +216,7 @@ public final class ud extends Drawable {
                 invalidateSelf();
                 break;
             case 2:
-                ((Paint) this.d).setAlpha(ord.q1(i / 255.0f, ((int[]) obj2)[0]));
+                ((Paint) this.d).setAlpha(fqd.q1(i / 255.0f, ((int[]) obj2)[0]));
                 break;
         }
     }
@@ -261,16 +261,16 @@ public final class ud extends Drawable {
         paint.setColor(-16777216);
     }
 
-    public ud(wf2 wf2Var, int[] iArr, Paint paint) {
+    public ud(vf2 vf2Var, int[] iArr, Paint paint) {
         this.a = (byte) 2;
-        this.b = wf2Var;
+        this.b = vf2Var;
         this.c = iArr;
         this.d = paint;
     }
 
     public ud(Context context) {
         this.a = (byte) 0;
-        this.d = new go(new td(this, (byte) 0), 1200L, d93.h, 0);
+        this.d = new go(new td(this, (byte) 0), 1200L, c93.h, 0);
         this.b = w50.e(context, R.drawable.input_ai);
         this.c = w50.e(context, R.drawable.input_ai_star);
     }

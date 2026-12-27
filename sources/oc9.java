@@ -1,52 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class oc9 extends hod {
-    public final hjb e0;
-    public final int f0;
-    public final d99 g0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class oc9 implements v9a {
+    public final int a;
+    public final boolean b;
+    public final /* synthetic */ qc9 c;
 
-    public oc9(int i, krd krdVar, Context context) {
-        super(context, krdVar);
-        this.e0 = new hjb(1, 15);
-        this.g0 = new d99(this, (byte) 4);
-        this.f0 = i == 1 ? ord.Ok : ord.vk;
+    public oc9(qc9 qc9Var, int i, boolean z) {
+        this.c = qc9Var;
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // hod, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = il6.e(131072);
-        d99 d99Var = this.g0;
-        if (e) {
-            hjb hjbVar = this.e0;
-            hjbVar.d();
-            hjbVar.a(canvas, ord.v0(null, this.f0, false));
-            ql2.e().a(15, d99Var);
-        } else {
-            ql2.e().h(d99Var);
+    @Override // v9a
+    public final int a() {
+        return this.b ? 4 : 0;
+    }
+
+    @Override // v9a
+    public final void b() {
+        int i = this.a;
+        qc9 qc9Var = this.c;
+        qc9Var.P[i].C();
+        fa7 fa7Var = qc9Var.y;
+        int f = qc9Var.d.f(qc9Var.Z);
+        IOException iOException = (IOException) fa7Var.d;
+        if (iOException != null) {
+            throw iOException;
         }
-        super.dispatchDraw(canvas);
+        mn6 mn6Var = (mn6) fa7Var.c;
+        if (mn6Var != null) {
+            if (f == Integer.MIN_VALUE) {
+                f = mn6Var.a;
+            }
+            IOException iOException2 = mn6Var.e;
+            if (iOException2 != null && mn6Var.f > f) {
+                throw iOException2;
+            }
+        }
     }
 
-    @Override // hod, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ql2.e().h(this.g0);
+    @Override // v9a
+    public final boolean j() {
+        qc9 qc9Var = this.c;
+        return !qc9Var.C() && qc9Var.P[this.a].A(qc9Var.m0);
     }
 
-    @Override // hod, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        tj9 tj9Var = this.e;
-        float width = (tj9Var.getWidth() / 2.0f) + tj9Var.getX();
-        float height = ((tj9Var.getHeight() / 2.0f) + (tj9Var.getY() + tj9Var.getPaddingTop())) - an.M(3.0f);
-        RectF rectF = an.P;
-        rectF.set(width - an.M(16.0f), height - an.M(16.0f), width + an.M(16.0f), height + an.M(16.0f));
-        this.e0.g(rectF);
+    @Override // v9a
+    public final int n(long j) {
+        qc9 qc9Var = this.c;
+        if (qc9Var.C()) {
+            return 0;
+        }
+        int i = this.a;
+        qc9Var.x(i);
+        t9a t9aVar = qc9Var.P[i];
+        int x = t9aVar.x(j, qc9Var.m0);
+        t9aVar.L(x);
+        if (x == 0) {
+            qc9Var.y(i);
+        }
+        return x;
+    }
+
+    @Override // v9a
+    public final int u(si4 si4Var, se3 se3Var, int i) {
+        qc9 qc9Var = this.c;
+        if (qc9Var.C()) {
+            return -3;
+        }
+        int i2 = this.a;
+        qc9Var.x(i2);
+        int F = qc9Var.P[i2].F(si4Var, se3Var, i, qc9Var.m0);
+        if (F == -3) {
+            qc9Var.y(i2);
+        }
+        return F;
     }
 }

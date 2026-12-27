@@ -1,24 +1,30 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class xka extends gla {
-    public final /* synthetic */ yka O;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class xka {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xka(yka ykaVar, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.O = ykaVar;
+    public xka(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = an.M(78.0f) + getMeasuredHeight();
-        yka ykaVar = this.O;
-        ykaVar.j2 = M;
-        ykaVar.i2.G();
+    /* JADX WARN: Multi-variable type inference failed */
+    public xka(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public xka(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

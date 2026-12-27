@@ -1,35 +1,34 @@
 // default package
 
-import java.util.Comparator;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ms3 implements Comparator {
+public final /* synthetic */ class ms3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float[] b;
+    public final /* synthetic */ s63 b;
 
-    public /* synthetic */ ms3(float[] fArr, byte b) {
+    public /* synthetic */ ms3(s63 s63Var, byte b) {
         this.a = b;
-        this.b = fArr;
+        this.b = s63Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float[] fArr = this.b;
-        Integer num = (Integer) obj;
-        Integer num2 = (Integer) obj2;
+        s63 s63Var = this.b;
         switch (b) {
             case 0:
-                ys3[] ys3VarArr = DictationAsr.a;
+                xs3[] xs3VarArr = DictationAsr.a;
+                xs3 xs3Var = (xs3) s63Var.b;
+                if (DictationAsr.o(xs3Var) != 0) {
+                    DictationAsr.s0(xs3Var);
+                    break;
+                }
                 break;
-            case 3:
-                float f = fArr[num.intValue()];
-                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
-                float f2 = fArr[num2.intValue()];
+            default:
+                DictationAsr.O0((xs3) s63Var.b, false, new ql6());
                 break;
         }
-        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

@@ -1,44 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class idf implements yb5, zb5 {
-    public final /* synthetic */ jdf a;
+public abstract class idf {
+    public final byte a;
 
-    public /* synthetic */ idf(jdf jdfVar) {
-        this.a = jdfVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public idf(int i) {
+        this.a = i;
     }
 
-    @Override // yb5
-    public final void onConnected(Bundle bundle) {
-        jdf jdfVar = this.a;
-        g4h.h(jdfVar.L);
-        l3b l3bVar = jdfVar.w;
-        g4h.h(l3bVar);
-        l3bVar.B(new hdf(jdfVar));
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override // zb5
-    public final void onConnectionFailed(nx2 nx2Var) {
-        jdf jdfVar = this.a;
-        ReentrantLock reentrantLock = jdfVar.b;
-        reentrantLock.lock();
-        try {
-            if (jdfVar.x && !nx2Var.b()) {
-                jdfVar.g();
-                jdfVar.c();
-            } else {
-                jdfVar.h(nx2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
+    public abstract void a(Status status);
 
-    @Override // yb5
-    public final void onConnectionSuspended(int i) {
-    }
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(m7b m7bVar, boolean z);
+
+    public abstract void d(fcf fcfVar);
 }

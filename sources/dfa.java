@@ -1,35 +1,66 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dfa extends yr3 {
-    public final /* synthetic */ zp3 M0;
-    public final /* synthetic */ Activity N0;
-    public final /* synthetic */ gp3 O0;
+public final /* synthetic */ class dfa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jfa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dfa(gp3 gp3Var, Activity activity, zp3 zp3Var, int i, int i2, lh3 lh3Var, boolean z, zp3 zp3Var2, Activity activity2) {
-        super(activity, zp3Var, i, i2, lh3Var, z);
-        this.O0 = gp3Var;
-        this.M0 = zp3Var2;
-        this.N0 = activity2;
+    public /* synthetic */ dfa(jfa jfaVar, byte b) {
+        this.a = b;
+        this.b = jfaVar;
     }
 
-    @Override // to9
-    public final void f() {
-        tda tdaVar;
-        int i = this.F0;
-        super.f();
-        gp3 gp3Var = this.O0;
-        if (!gp3Var.O0 && (tdaVar = gp3Var.e0) != null) {
-            tdaVar.B0(0);
-            gp3Var.O0 = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jfa jfaVar = this.b;
+        switch (b) {
+            case 0:
+                dfa dfaVar = jfaVar.e0;
+                if (jfaVar.x != null) {
+                    jfaVar.f0 = r1.S() / jfaVar.x.U();
+                    ifa ifaVar = jfaVar.R;
+                    if (ifaVar != null) {
+                        ifaVar.Zc = (jfaVar.x.U() - jfaVar.x.S()) / 1000;
+                        jfaVar.R.o4();
+                        zfa seekBarWaveform = jfaVar.R.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = jfaVar.f0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            vf2 vf2Var = seekBarWaveform.n;
+                            if (vf2Var != null) {
+                                vf2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (jfaVar.x.c0()) {
+                        an.r(dfaVar);
+                        an.i3(dfaVar, 16L);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                jfaVar.c();
+                break;
+            case 2:
+                jfaVar.b();
+                break;
+            default:
+                if (jfaVar.d == null) {
+                    an.h3(new dfa(jfaVar, (byte) 2));
+                    vf2 vf2Var2 = jfaVar.S;
+                    if (vf2Var2 != null) {
+                        vf2Var2.setVisibility(0);
+                        jfaVar.S.invalidate();
+                    }
+                }
+                MediaController.x().D0();
+                break;
         }
-        if (b() != 0 || i == 0 || this.H0 > 0) {
-            return;
-        }
-        gp3Var.f0.e(false, false);
     }
 }

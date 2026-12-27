@@ -1,34 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class wh7 extends vh7 {
-    public final /* synthetic */ byte C3;
-    public final /* synthetic */ zh7 D3;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class wh7 extends c8 {
+    public final /* synthetic */ byte e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public wh7(zh7 zh7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.D3 = zh7Var;
-        this.C3 = i2;
+    public /* synthetic */ wh7(Context context, int i, boolean z, boolean z2, bqd bqdVar, byte b) {
+        super(i, bqdVar, context, z, z2);
+        this.e0 = b;
     }
 
-    @Override // vh7
-    public final boolean B5() {
-        if (this.D3.k) {
-            return false;
+    @Override // c8
+    public final void m() {
+        switch (this.e0) {
+            case 0:
+                setBackground(null);
+                break;
+            default:
+                setBackground(null);
+                break;
         }
-        return super.B5();
     }
 
-    @Override // vh7
-    public final void o0(TLRPC.User user) {
-        super.o0(user);
-        if (this.C3 == 2) {
-            this.D3.b(this);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.e0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

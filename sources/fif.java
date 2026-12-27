@@ -1,77 +1,59 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fif extends jee implements ListIterator {
-    public final int b;
-    public int c;
-    public final tif d;
+public final /* synthetic */ class fif implements f68 {
+    public static final /* synthetic */ fif b = new fif(0);
+    public static final /* synthetic */ fif c = new fif(1);
+    public static final /* synthetic */ fif d = new fif(2);
+    public static final /* synthetic */ fif e = new fif(3);
+    public static final /* synthetic */ fif f = new fif(4);
+    public static final /* synthetic */ fif g = new fif(5);
+    public static final /* synthetic */ fif h = new fif(6);
+    public static final /* synthetic */ fif i = new fif(7);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fif(tif tifVar, int i) {
-        super((byte) 6);
-        int size = tifVar.size();
-        pih.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = tifVar;
+    public /* synthetic */ fif(byte b2) {
+        this.a = b2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ye5.p();
-            return null;
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                g68 g68Var = (g68) obj2;
+                g68Var.a(lif.f, entry.getKey());
+                g68Var.a(lif.g, entry.getValue());
+                return;
+            case 1:
+                throw new la4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                g68 g68Var2 = (g68) obj2;
+                g68Var2.a(bjf.f, entry2.getKey());
+                g68Var2.a(bjf.g, entry2.getValue());
+                return;
+            case 3:
+                throw new la4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                g68 g68Var3 = (g68) obj2;
+                g68Var3.a(zsf.f, entry3.getKey());
+                g68Var3.a(zsf.g, entry3.getValue());
+                return;
+            case 5:
+                throw new la4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                g68 g68Var4 = (g68) obj2;
+                g68Var4.a(dvf.f, entry4.getKey());
+                g68Var4.a(dvf.g, entry4.getValue());
+                return;
+            default:
+                throw new la4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ye5.p();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

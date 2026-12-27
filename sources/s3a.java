@@ -1,642 +1,239 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.utils.twidget.z;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.os.Handler;
+import android.util.Size;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class s3a extends i1a implements f8f {
-    public static final AtomicInteger y0 = new AtomicInteger();
-    public final TL_iv.pageBlockEmbed c0;
-    public b8f d0;
-    public final boolean e0;
-    public int f0;
-    private final Path g0;
-    public final float[] h0;
-    public final int i0;
-    public g8f j0;
-    public boolean k0;
-    public long l0;
-    public boolean m0;
-    public final ay9 n0;
-    public int o0;
-    public int p0;
-    public String q0;
-    public r8f r0;
-    public aqd[] s0;
-    public boolean t0;
-    public long u0;
-    public boolean v0;
-    public boolean w0;
-    public float x0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class s3a extends CameraCaptureSession.StateCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x3a b;
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0118  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s3a(m2a m2aVar, Rect rect, int i, TL_iv.pageBlockEmbed pageblockembed, boolean z) {
-        super(m2aVar, rect, i);
-        boolean z2;
-        Paint paint;
-        int ceil;
-        TLRPC.Message message;
-        this.g0 = new Path();
-        this.h0 = new float[8];
-        this.i0 = y0.incrementAndGet();
-        this.n0 = new ay9(this, (byte) 7);
-        this.c0 = pageblockembed;
-        this.e0 = z;
-        this.d0 = v7f.h(pageblockembed.url);
-        this.o0 = l0();
-        String j = v7f.j(pageblockembed.url, this.d0, v0());
-        this.q0 = j;
-        if (j.equals("placeholder") || this.q0.startsWith("cache of width")) {
-            an.h3(new wy5(pageblockembed.url, v0(), m2aVar.D()));
-        }
-        String str = pageblockembed.url;
-        ConcurrentHashMap concurrentHashMap = v7f.a;
-        r7f r7fVar = (r7f) concurrentHashMap.get(str);
-        s3a s3aVar = r7fVar == null ? null : r7fVar.w;
-        if (s3aVar != null && s3aVar != this && s3aVar.o0 != this.o0) {
-            p0(s3aVar.o0, "new layout, width " + Math.round(s3aVar.v0() / an.p) + " -> " + Math.round(v0() / an.p), s3aVar.q0, false);
-        }
-        r7f r7fVar2 = (r7f) concurrentHashMap.get(pageblockembed.url);
-        if (r7fVar2 != null) {
-            r7fVar2.w = this;
-        }
-        vh7 vh7Var = this.a.b;
-        if (this.d0 == null || vh7Var == null || vh7Var.k == null) {
-            return;
-        }
-        if ((pxa.B0 && !vh7Var.a4()) || (!TextUtils.isEmpty(vh7Var.k.message) && !vh7Var.k.invert_media)) {
-            this.d0.j(0.0f, 0.0f, false);
-            return;
-        }
-        if (!vh7Var.r1) {
-            TLRPC.Message message2 = vh7Var.k;
-            if (!message2.edit_hide && ((message2.flags & 32768) != 0 || vh7Var.k3())) {
-                z2 = true;
-                String e4 = wf2.e4(vh7Var, vh7Var, z2, vh7Var.k.edit_date);
-                paint = ord.N2;
-                if (paint == null) {
-                    paint = new Paint(1);
-                    paint.setTextSize(an.M(12.0f));
+    public /* synthetic */ s3a(x3a x3aVar, byte b) {
+        this.a = b;
+        this.b = x3aVar;
+    }
+
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
+        byte b = this.a;
+        x3a x3aVar = this.b;
+        switch (b) {
+            case 0:
+                if (x3aVar.A == cameraCaptureSession) {
+                    x3aVar.A = null;
+                    x3aVar.C = null;
+                    x3aVar.q0 = false;
+                    break;
                 }
-                ceil = (int) Math.ceil(paint.measureText(e4));
-                message = vh7Var.k;
-                if ((message.flags & 1024) != 0 && ord.G3 != null) {
-                    String S = qo6.S(null, Math.max(1, message.views));
-                    Drawable drawable = ord.G3;
-                    ceil = (int) ((((paint.getTextSize() - an.M(2.0f)) * drawable.getIntrinsicWidth()) / drawable.getIntrinsicHeight()) + ((int) Math.ceil(paint.measureText(S))) + an.M(10.0f) + ceil);
+                break;
+            default:
+                if (x3aVar.z == cameraCaptureSession) {
+                    x3aVar.z = null;
+                    x3aVar.B = null;
+                    x3aVar.Q = false;
+                    x3aVar.j.b("capture session closed");
+                    break;
                 }
-                this.d0.j(m0(an.M(23.0f)), m0(u0(ceil, vh7Var.a4())), false);
-            }
-        }
-        z2 = false;
-        String e42 = wf2.e4(vh7Var, vh7Var, z2, vh7Var.k.edit_date);
-        paint = ord.N2;
-        if (paint == null) {
-        }
-        ceil = (int) Math.ceil(paint.measureText(e42));
-        message = vh7Var.k;
-        if ((message.flags & 1024) != 0) {
-            String S2 = qo6.S(null, Math.max(1, message.views));
-            Drawable drawable2 = ord.G3;
-            ceil = (int) ((((paint.getTextSize() - an.M(2.0f)) * drawable2.getIntrinsicWidth()) / drawable2.getIntrinsicHeight()) + ((int) Math.ceil(paint.measureText(S2))) + an.M(10.0f) + ceil);
-        }
-        this.d0.j(m0(an.M(23.0f)), m0(u0(ceil, vh7Var.a4())), false);
-    }
-
-    public static int k0() {
-        int i = pxa.U0;
-        return (an.M(9.0f) + (i >= 15 ? an.M(2.0f) : i >= 11 ? an.M(1.0f) : 0)) - an.M(2.0f);
-    }
-
-    public static float m0(int i) {
-        return (float) Math.ceil((i / an.p) - 0.01f);
-    }
-
-    public static int u0(int i, boolean z) {
-        return an.M(4.0f) + an.M(6.0f) + i + (an.M(pxa.U0 < 10 ? 4.0f : 6.0f) << 1) + (z ? an.M(20.0f) : 0);
-    }
-
-    @Override // i1a
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.o0 + rect.bottom;
-    }
-
-    @Override // i1a
-    public final aqd[] M() {
-        return this.s0;
-    }
-
-    @Override // i1a
-    public final boolean Q() {
-        g8f g8fVar = this.j0;
-        if (g8fVar == null || !this.k0 || !g8fVar.w || (g8fVar.L & 3) == 2) {
-            return false;
-        }
-        return g8fVar.z || g8fVar.o();
-    }
-
-    @Override // i1a
-    public final void U() {
-        b8f b8fVar = this.d0;
-        TL_iv.pageBlockEmbed pageblockembed = this.c0;
-        if (b8fVar == null) {
-            b8fVar = v7f.h(pageblockembed.url);
-            this.d0 = b8fVar;
-        }
-        if (b8fVar == null) {
-            return;
-        }
-        if (this.j0 == null) {
-            this.j0 = new g8f(this, an.p);
-        }
-        r7f r7fVar = (r7f) v7f.a.get(pageblockembed.url);
-        if (r7fVar != null) {
-            ArrayList arrayList = r7fVar.x;
-            if (!arrayList.contains(this)) {
-                arrayList.add(this);
-            }
-            if (v7f.p(arrayList) != this) {
-                g8f g8fVar = this.j0;
-                b8f b8fVar2 = this.d0;
-                g8fVar.r();
-                g8fVar.p = b8fVar2;
-                g8fVar.r = b8fVar2 != null;
-                return;
-            }
-            s3a s3aVar = r7fVar.y;
-            r7fVar.y = this;
-            if (s3aVar != null && s3aVar != this && s3aVar.k0 && s3aVar.j0 != null) {
-                s3aVar.t0();
-                g8f g8fVar2 = s3aVar.j0;
-                b8f b8fVar3 = s3aVar.d0;
-                g8fVar2.r();
-                g8fVar2.p = b8fVar3;
-                g8fVar2.r = b8fVar3 != null;
-                View view = s3aVar.b0;
-                if (view != null) {
-                    view.invalidate();
-                }
-            }
-        }
-        s0();
-    }
-
-    @Override // i1a
-    public final void W() {
-        g8f g8fVar;
-        if (this.j0 != null) {
-            t0();
-            this.j0.r();
-            r7f r7fVar = (r7f) v7f.a.get(this.c0.url);
-            if (r7fVar != null) {
-                ArrayList arrayList = r7fVar.x;
-                arrayList.remove(this);
-                if (r7fVar.y == this) {
-                    s3a p = v7f.p(arrayList);
-                    r7fVar.y = p;
-                    if (p == null || p.k0 || p.b0 == null || (g8fVar = p.j0) == null || p.d0 == null) {
-                        return;
-                    }
-                    g8fVar.r();
-                    p.s0();
-                    p.b0.invalidate();
-                }
-            }
+                break;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ce  */
-    @Override // i1a
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void X(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        View view;
-        wf2 wf2Var;
-        if (this.j0 == null) {
-            return;
-        }
-        int i2 = this.f0;
-        m2a m2aVar = this.a;
-        wf2 wf2Var2 = m2aVar.E;
-        dg2 dg2Var = null;
-        if (i2 != m8f.e(wf2Var2 != null ? wf2Var2.getResourcesProvider() : null, m2aVar.D())) {
-            wf2 wf2Var3 = m2aVar.E;
-            krd resourcesProvider = wf2Var3 != null ? wf2Var3.getResourcesProvider() : null;
-            this.f0 = m8f.e(resourcesProvider, m2aVar.D());
-            this.d0.k(m8f.a(resourcesProvider, m2aVar.D()));
-        }
-        this.p0 = R() ? 0 : Math.max(0, Math.min(k0(), m2aVar.S - an.M(2.0f)));
-        int v0 = v0();
-        float f3 = this.o0;
-        if (this.u0 != 0 && (wf2Var = m2aVar.E) != null) {
-            dg2Var = wf2Var.getTransitionParams();
-        }
-        if (dg2Var != null) {
-            if (dg2Var.x0) {
-                this.v0 = true;
-                f2 = dg2Var.k0 + 0.0f;
-                f3 += dg2Var.j0;
-                f = j0() ? dg2Var.j0 : dg2Var.k0;
-                if (j0()) {
-                    f += this.o0 - l0();
-                }
-                this.x0 = f3;
-                canvas.save();
-                canvas.translate(-this.p0, 0.0f);
-                this.g0.rewind();
-                i = pxa.U0;
-                if (i > 2) {
-                    i -= 2;
-                }
-                int M = an.M(i);
-                int min = Math.min(an.M(3.0f), M);
-                boolean z = this.e0;
-                float f4 = (z || m2aVar.A() || (!m2aVar.D() && m2aVar.F())) ? min : M;
-                float f5 = (z || (m2aVar.D() && m2aVar.F())) ? min : M;
-                float[] fArr = this.h0;
-                fArr[1] = f4;
-                fArr[0] = f4;
-                fArr[3] = f5;
-                fArr[2] = f5;
-                float f6 = (this.w0 || !m2aVar.D()) ? min : M;
-                float f7 = (this.w0 || m2aVar.D()) ? min : M;
-                fArr[5] = f7;
-                fArr[4] = f7;
-                fArr[7] = f6;
-                fArr[6] = f6;
-                RectF rectF = an.P;
-                rectF.set(0.0f, f2, v0, f3);
-                this.g0.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.clipPath(this.g0);
-                canvas.translate(0.0f, f);
-                if (this.j0.c(canvas, v0) && (view = this.b0) != null) {
-                    view.postInvalidateOnAnimation();
-                }
-                canvas.restore();
-            }
-            if (this.v0 || SystemClock.uptimeMillis() - this.u0 > 250) {
-                this.u0 = 0L;
-                this.v0 = false;
-            }
-        }
-        f = 0.0f;
-        f2 = 0.0f;
-        if (j0()) {
-        }
-        this.x0 = f3;
-        canvas.save();
-        canvas.translate(-this.p0, 0.0f);
-        this.g0.rewind();
-        i = pxa.U0;
-        if (i > 2) {
-        }
-        int M2 = an.M(i);
-        int min2 = Math.min(an.M(3.0f), M2);
-        boolean z2 = this.e0;
-        if (z2) {
-        }
-        if (z2) {
-        }
-        float[] fArr2 = this.h0;
-        fArr2[1] = f4;
-        fArr2[0] = f4;
-        fArr2[3] = f5;
-        fArr2[2] = f5;
-        if (this.w0) {
-        }
-        if (this.w0) {
-        }
-        fArr2[5] = f7;
-        fArr2[4] = f7;
-        fArr2[7] = f6;
-        fArr2[6] = f6;
-        RectF rectF2 = an.P;
-        rectF2.set(0.0f, f2, v0, f3);
-        this.g0.addRoundRect(rectF2, fArr2, Path.Direction.CW);
-        canvas.clipPath(this.g0);
-        canvas.translate(0.0f, f);
-        if (this.j0.c(canvas, v0)) {
-            view.postInvalidateOnAnimation();
-        }
-        canvas.restore();
-    }
-
-    @Override // i1a
-    public final boolean Z(MotionEvent motionEvent) {
-        if (this.j0 == null || !this.k0) {
-            return false;
-        }
-        String str = this.c0.url;
-        r7f r7fVar = v7f.m(str) ? (r7f) v7f.a.get(str) : null;
-        if (r7fVar != null && r7fVar.k) {
-            return false;
-        }
-        motionEvent.offsetLocation(this.p0, 0.0f);
-        try {
-            return this.j0.n(motionEvent);
-        } finally {
-            motionEvent.offsetLocation(-this.p0, 0.0f);
-        }
-    }
-
-    @Override // f8f
-    public final void d() {
-        wf2 wf2Var = this.a.E;
-        if (wf2Var == null || wf2Var.rb == null) {
-            return;
-        }
-        try {
-            wf2Var.performHapticFeedback(0);
-        } catch (Exception unused) {
-        }
-        wf2Var.rb.w(wf2Var, wf2Var.k1, wf2Var.l1);
-    }
-
-    @Override // f8f
-    public final void h() {
-        b8f b8fVar = this.d0;
-        k8f d = b8fVar == null ? null : b8fVar.d();
-        r8f r8fVar = d == null ? null : d.g;
-        if (r8fVar != this.r0) {
-            this.r0 = r8fVar;
-            if (r8fVar != null) {
-                ArrayList arrayList = r8fVar.a;
-                this.s0 = new aqd[arrayList.size()];
-                int i = 0;
-                while (true) {
-                    aqd[] aqdVarArr = this.s0;
-                    if (i >= aqdVarArr.length) {
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
+        switch (this.a) {
+            case 0:
+                cameraCaptureSession.close();
+                if (this.b.n0 && this.b.s0 != null) {
+                    CameraDevice device = cameraCaptureSession.getDevice();
+                    x3a x3aVar = this.b;
+                    if (device == x3aVar.s0) {
+                        x3aVar.z("standby session configuration failed", null, true);
                         break;
                     }
-                    aqdVarArr[i] = new gw9(this, (p8f) arrayList.get(i));
-                    i++;
                 }
-            } else {
-                this.s0 = null;
-            }
-            this.a.P();
-        }
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final boolean j0() {
-        boolean z;
-        String str = this.c0.url;
-        b8f b8fVar = this.d0;
-        ConcurrentHashMap concurrentHashMap = v7f.a;
-        if (b8fVar != null && b8fVar.h > 0) {
-            return b8fVar.k;
-        }
-        r7f r7fVar = v7f.m(str) ? (r7f) v7f.a.get(str) : null;
-        s7f s7fVar = r7fVar != null ? (s7f) v7f.b.get(r7fVar.a()) : null;
-        if (s7fVar != null) {
-            synchronized (s7fVar) {
-                if (!s7fVar.a.isEmpty() && ((int[]) s7fVar.a.get(0)).length > 2) {
-                    if (((int[]) s7fVar.a.get(0))[2] != 0) {
-                        z = true;
+                break;
+            default:
+                cameraCaptureSession.close();
+                x3a x3aVar2 = this.b;
+                if (x3aVar2.y != null) {
+                    CameraDevice device2 = cameraCaptureSession.getDevice();
+                    x3a x3aVar3 = this.b;
+                    if (device2 == x3aVar3.y) {
+                        if (x3aVar3.z == cameraCaptureSession) {
+                            x3aVar3.z = null;
+                            x3aVar3.B = null;
+                        }
+                        if (x3aVar3.V) {
+                            x3a x3aVar4 = this.b;
+                            if (x3aVar4.y != null && !x3aVar4.Z) {
+                                boolean z = this.b.n0;
+                                x3a x3aVar5 = this.b;
+                                if (!z) {
+                                    if (x3aVar5.I != t5a.c) {
+                                        x3aVar5.R(new IllegalStateException("Camera capture session configuration failed"));
+                                        break;
+                                    } else {
+                                        x3aVar5.A("60 fps session configuration failed", null);
+                                        break;
+                                    }
+                                } else {
+                                    x3aVar5.z("active session configuration failed", null, false);
+                                    break;
+                                }
+                            }
+                        }
+                        this.b.j.b("stale capture session configuration failure ignored");
+                        break;
+                    } else {
+                        x3aVar2 = x3aVar3;
                     }
                 }
-                z = false;
-            }
-            if (z) {
-                return true;
-            }
+                x3aVar2.j.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
+                break;
         }
-        return false;
     }
 
-    @Override // f8f
-    public final void k() {
-        ay9 ay9Var = this.n0;
-        an.r(ay9Var);
-        if (this.m0) {
-            if (SystemClock.uptimeMillis() - this.l0 < 1500) {
-                an.i3(ay9Var, 200L);
-                return;
-            } else {
-                if (l0() != this.o0) {
-                    r0("on screen", true);
-                    return;
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
+        Surface surface;
+        v3a v3aVar;
+        String str;
+        switch (this.a) {
+            case 0:
+                if (this.b.V && this.b.n0 && this.b.s0 != null) {
+                    CameraDevice device = cameraCaptureSession.getDevice();
+                    x3a x3aVar = this.b;
+                    CameraDevice cameraDevice = x3aVar.s0;
+                    if (device == cameraDevice && (surface = x3aVar.u) != null && (v3aVar = x3aVar.t0) != null) {
+                        try {
+                            x3aVar.A = cameraCaptureSession;
+                            x3aVar.C = x3aVar.v(cameraDevice, surface, v3aVar, false, true);
+                            CaptureRequest build = this.b.C.build();
+                            x3a x3aVar2 = this.b;
+                            cameraCaptureSession.setRepeatingRequest(build, x3aVar2.B1, x3aVar2.n);
+                            x3a x3aVar3 = this.b;
+                            x3aVar3.q0 = true;
+                            x3aVar3.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + x3a.y(this.b.I0));
+                            this.b.o();
+                            return;
+                        } catch (Exception e) {
+                            this.b.z("standby request submission failed", e, true);
+                            return;
+                        }
+                    }
                 }
+                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
                 return;
-            }
-        }
-        if (!this.d0.e()) {
-            an.i3(ay9Var, 1500L);
-            return;
-        }
-        this.m0 = true;
-        this.l0 = SystemClock.uptimeMillis();
-        if (l0() != this.o0) {
-            r0("on screen, loaded", true);
-        }
-    }
-
-    public final int l0() {
-        return v7f.c(this.c0.url, this.d0, v0());
-    }
-
-    public final float n0() {
-        return this.b.top + this.x0;
-    }
-
-    public final float o0() {
-        return v0() + (this.b.left - this.p0);
-    }
-
-    public final void p0(int i, String str, String str2, boolean z) {
-        String str3;
-        if (a41.a) {
-            long j = -1;
-            long uptimeMillis = this.k0 ? SystemClock.uptimeMillis() - this.l0 : -1L;
-            g8f g8fVar = this.j0;
-            if (g8fVar != null && g8fVar.s != 0) {
-                j = SystemClock.uptimeMillis() - g8fVar.s;
-            }
-            StringBuilder sb = new StringBuilder("widget height ");
-            sb.append(this.c0.url.substring(10));
-            sb.append(": ");
-            sb.append(str);
-            sb.append(", ");
-            sb.append(Math.round(i / an.p));
-            sb.append(" (");
-            sb.append(str2);
-            sb.append(") -> ");
-            sb.append(Math.round(this.o0 / an.p));
-            sb.append(" (");
-            sb.append(this.q0);
-            sb.append("), width ");
-            sb.append(Math.round(v0() / an.p));
-            String str4 = "";
-            sb.append(z ? ", animated" : "");
-            sb.append(this.b0 != null ? ", on screen" : ", off screen");
-            sb.append(uptimeMillis >= 0 ? g19.n(uptimeMillis, ", running ", " ms") : ", not running");
-            if (this.d0 != null) {
-                StringBuilder sb2 = new StringBuilder(", session ");
-                sb2.append(this.d0.p);
-                sb2.append(this.d0.f != null ? " (snapshot)" : "");
-                z zVar = this.d0.e;
-                sb2.append((zVar == null || !zVar.I) ? ", scripts held" : "");
-                str3 = sb2.toString();
-            } else {
-                str3 = ", no widget yet";
-            }
-            sb.append(str3);
-            if (j >= 0 && j < 5000) {
-                str4 = g19.n(j, ", touched ", " ms ago");
-            }
-            de9.r(str4, sb);
-        }
-    }
-
-    public final void q0(String str) {
-        if (this.b0 != null) {
-            b8f b8fVar = this.d0;
-            if ((b8fVar == null || b8fVar.h <= 0) && l0() != this.o0) {
-                r0("on screen: ".concat(str), false);
+            default:
+                if (this.b.V && this.b.y != null) {
+                    CameraDevice device2 = cameraCaptureSession.getDevice();
+                    x3a x3aVar4 = this.b;
+                    CameraDevice cameraDevice2 = x3aVar4.y;
+                    if (device2 == cameraDevice2) {
+                        x3aVar4.z = cameraCaptureSession;
+                        try {
+                            x3aVar4.F = x3aVar4.G;
+                            if (cameraDevice2 == null || x3aVar4.t == null) {
+                                throw new IllegalStateException("Camera request surfaces are unavailable");
+                            }
+                            x3aVar4.B = x3aVar4.v(cameraDevice2, x3aVar4.t, x3aVar4.g(), true, true);
+                            n4a n4aVar = this.b.v;
+                            if (n4aVar != null) {
+                                Handler handler = n4aVar.E;
+                                if (n4aVar.W0 && handler != null) {
+                                    handler.post(new j4a(n4aVar, (byte) 5));
+                                }
+                            }
+                            boolean z = this.b.n0 && this.b.u0 != null;
+                            x3a x3aVar5 = this.b;
+                            boolean z2 = x3aVar5.X && !z;
+                            CameraCaptureSession cameraCaptureSession2 = x3aVar5.z;
+                            CaptureRequest.Builder builder = x3aVar5.B;
+                            if (cameraCaptureSession2 != null && builder != null) {
+                                cameraCaptureSession2.setRepeatingRequest(builder.build(), x3aVar5.B1, x3aVar5.n);
+                            }
+                            boolean z3 = this.b.e0;
+                            x3a x3aVar6 = this.b;
+                            if (z3) {
+                                x3aVar6.Z();
+                            } else {
+                                x3aVar6.n.removeCallbacks(x3aVar6.p1);
+                                x3a x3aVar7 = this.b;
+                                x3aVar7.n.postDelayed(x3aVar7.p1, 2000L);
+                            }
+                            if (this.b.n0) {
+                                this.b.p0 = true;
+                            }
+                            if (!z) {
+                                this.b.X = false;
+                            }
+                            if (z2) {
+                                this.b.W = false;
+                            }
+                            this.b.Y = z2;
+                            a4a a4aVar = this.b.j;
+                            StringBuilder sb = new StringBuilder("capture session configured: facing=");
+                            sb.append(this.b.F);
+                            sb.append(", fpsRange=");
+                            sb.append(this.b.J);
+                            sb.append(", elapsedMs=");
+                            sb.append(x3a.y(this.b.I0));
+                            sb.append(", segmentElapsedMs=");
+                            sb.append(x3a.y(this.b.G0));
+                            if (z2) {
+                                str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + x3a.y(this.b.J0);
+                            } else {
+                                str = "";
+                            }
+                            sb.append(str);
+                            a4aVar.b(sb.toString());
+                            x3a x3aVar8 = this.b;
+                            x3aVar8.c.post(new l3a(x3aVar8, (byte) 4));
+                            x3a x3aVar9 = this.b;
+                            qr8 qr8Var = x3aVar9.k;
+                            r5a r5aVar = x3aVar9.F;
+                            s5a s5aVar = x3aVar9.H;
+                            t5a t5aVar = x3aVar9.I;
+                            Size size = x3aVar9.q;
+                            x3a x3aVar10 = this.b;
+                            ((y5a) qr8Var.b).i.post(new k47((Object) qr8Var, (Object) new u3a(r5aVar, s5aVar, t5aVar, size, x3aVar10.N, x3aVar10.I()), z2, (byte) 22));
+                            x3a x3aVar11 = this.b;
+                            if (z) {
+                                x3aVar11.o();
+                                return;
+                            }
+                            r5a r5aVar2 = x3aVar11.E;
+                            x3a x3aVar12 = this.b;
+                            if (r5aVar2 != x3aVar12.F) {
+                                x3aVar12.d0(x3aVar12.E);
+                                return;
+                            }
+                            return;
+                        } catch (Exception e2) {
+                            boolean z4 = this.b.n0;
+                            x3a x3aVar13 = this.b;
+                            if (z4) {
+                                x3aVar13.z("active request submission failed", e2, false);
+                                return;
+                            } else if (x3aVar13.I == t5a.c) {
+                                x3aVar13.A("60 fps request submission rejected", e2);
+                                return;
+                            } else {
+                                x3aVar13.R(e2);
+                                return;
+                            }
+                        }
+                    }
+                }
+                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
                 return;
-            }
-            return;
         }
-        int l0 = l0();
-        int i = this.o0;
-        if (l0 == i) {
-            return;
-        }
-        String str2 = this.q0;
-        this.o0 = l0;
-        this.q0 = v7f.j(this.c0.url, this.d0, v0());
-        p0(i, "away: ".concat(str), str2, false);
-        m2a m2aVar = this.a;
-        m2aVar.P();
-        vh7 vh7Var = m2aVar.b;
-        if (vh7Var != null) {
-            vh7Var.M1 = true;
-        }
-        this.t0 = true;
-    }
-
-    public final void r0(String str, boolean z) {
-        int l0 = l0();
-        int i = this.o0;
-        boolean z2 = false;
-        boolean z3 = l0 != i;
-        String str2 = this.q0;
-        this.o0 = l0;
-        this.q0 = v7f.j(this.c0.url, this.d0, v0());
-        m2a m2aVar = this.a;
-        if (z3) {
-            p0(i, str, str2, z);
-            m2aVar.P();
-            if (z) {
-                this.u0 = SystemClock.uptimeMillis();
-                this.v0 = false;
-            }
-        }
-        vh7 vh7Var = m2aVar.b;
-        if (vh7Var != null) {
-            vh7Var.M1 = true;
-        }
-        wf2 wf2Var = m2aVar.E;
-        pf2 pf2Var = m2aVar.F;
-        View view = this.b0;
-        if (view == null || wf2Var == null || pf2Var == null) {
-            if (view != null) {
-                view.requestLayout();
-                return;
-            }
-            return;
-        }
-        if (z3 && !j0() && (wf2Var.getParent() instanceof RecyclerView)) {
-            View view2 = (View) wf2Var.getParent();
-            if (wf2Var.getBottom() > view2.getPaddingTop() && wf2Var.getTop() < view2.getHeight() - view2.getPaddingBottom()) {
-                z2 = true;
-            }
-        }
-        if (z) {
-            pf2Var.s1(wf2Var, z2, z2);
-        } else {
-            pf2Var.h2(wf2Var, z2, z2);
-        }
-    }
-
-    public final void s0() {
-        vh7 vh7Var;
-        this.k0 = true;
-        this.l0 = SystemClock.uptimeMillis();
-        this.m0 = this.d0.e();
-        this.d0.m(v0());
-        m2a m2aVar = this.a;
-        wf2 wf2Var = m2aVar.E;
-        krd resourcesProvider = wf2Var != null ? wf2Var.getResourcesProvider() : null;
-        this.f0 = m8f.e(resourcesProvider, m2aVar.D());
-        this.d0.k(m8f.a(resourcesProvider, m2aVar.D()));
-        this.j0.b(this.d0);
-        this.j0.q(true);
-        r7f r7fVar = (r7f) v7f.a.get(this.c0.url);
-        if (r7fVar != null) {
-            r7fVar.w = this;
-        }
-        v7f.u(this.d0);
-        boolean z = this.t0 && (vh7Var = m2aVar.b) != null && vh7Var.M1;
-        this.t0 = false;
-        if (z || l0() != this.o0) {
-            an.h3(new vc8((byte) 7, (Object) this, z));
-        }
-    }
-
-    @Override // f8f
-    public final void setCursor(String str) {
-        View view = this.b0;
-        if (view == null || Build.VERSION.SDK_INT < 24) {
-            return;
-        }
-        dk0.m(view, str);
-    }
-
-    public final void t0() {
-        if (this.k0) {
-            this.k0 = false;
-            an.r(this.n0);
-            this.j0.q(false);
-            this.j0.r();
-            b8f b8fVar = this.d0;
-            if (b8fVar != null) {
-                v7f.r(b8fVar);
-            }
-        }
-    }
-
-    public final int v0() {
-        return this.c + (k0() << 1);
     }
 }

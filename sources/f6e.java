@@ -1,54 +1,22 @@
 // default package
 
-import java.util.Arrays;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class f6e {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final v5e b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class f6e extends o6e {
+    public final /* synthetic */ aq1 S1;
 
-    static {
-        String str = ghe.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f6e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, j6c j6cVar, aq1 aq1Var) {
+        super(activity, str, str2, null, inputPeer, i, false, j6cVar);
+        this.S1 = aq1Var;
     }
 
-    public f6e(v5e v5eVar, boolean z, int[] iArr, boolean[] zArr) {
-        int i2 = v5eVar.a;
-        this.a = i2;
-        boolean z2 = false;
-        i4h.f(i2 == iArr.length && i2 == zArr.length);
-        this.b = v5eVar;
-        if (z && i2 > 1) {
-            z2 = true;
-        }
-        this.c = z2;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || f6e.class != obj.getClass()) {
-            return false;
-        }
-        f6e f6eVar = (f6e) obj;
-        return this.c == f6eVar.c && this.b.equals(f6eVar.b) && Arrays.equals(this.d, f6eVar.d) && Arrays.equals(this.e, f6eVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    @Override // o6e, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        this.S1.run();
     }
 }

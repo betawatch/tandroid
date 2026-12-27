@@ -1,75 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class q84 extends FrameLayout implements hrd {
-    public final ImageView a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public boolean d;
-    public final /* synthetic */ j94 e;
+public final class q84 {
+    public final ArrayList a = new ArrayList();
+    public final /* synthetic */ i94 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q84(j94 j94Var, Context context) {
-        super(context);
-        this.e = j94Var;
-        psd psdVar = qsd.a;
-        ImageView imageView = new ImageView(getContext());
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.gif_empty);
-        int i = ord.xf;
-        krd krdVar = j94Var.d2;
-        qsd.s(imageView, i, krdVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, tzg.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        kl4.u(16.0f, 2131747776, 1, textView, null);
-        qsd.X(textView, i, krdVar);
-        addView(textView, tzg.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, krdVar);
-        this.c = radialProgressView;
-        radialProgressView.setVisibility(8);
-        radialProgressView.setProgressColor(j94Var.x(ord.b6));
-        addView(radialProgressView, tzg.e(-2, -2, 17));
+    public q84(i94 i94Var) {
+        this.b = i94Var;
     }
 
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            this.a.setVisibility(z ? 8 : 0);
-            this.b.setVisibility(z ? 8 : 0);
-            this.c.setVisibility(z ? 0 : 8);
+    public final void a(String str, boolean z) {
+        i94 i94Var = this.b;
+        int i = i94Var.g1;
+        String n = cz6.n("gif_search_", str, "_");
+        if (z && i94Var.p0.containsKey(n)) {
+            return;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(!this.d ? (int) (g19.E(8.0f, r0 - r4.f1, 3) * 1.7f) : this.e.l0.getMeasuredHeight() - an.M(80.0f), TLObject.FLAG_30));
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(this.e.x(ord.b6));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+        String str2 = str;
+        sl1 sl1Var = new sl1((Object) this, (Object) str2, z, (Object) n, (byte) 5);
+        ArrayList arrayList = this.a;
+        if (z) {
+            arrayList.add(n);
+            ms7.b0(i).O(n, sl1Var);
+            return;
         }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+        wp7 w1 = wp7.w1(i);
+        TLObject g2 = w1.g2(w1.u3);
+        if (g2 instanceof TLRPC.User) {
+            arrayList.add(n);
+            n5d n5dVar = new n5d();
+            if (str2 == null) {
+                str2 = "";
+            }
+            n5dVar.query = str2;
+            n5dVar.bot = w1.u1((TLRPC.User) g2);
+            n5dVar.offset = "";
+            n5dVar.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(n5dVar, sl1Var, 2);
+        }
     }
 }

@@ -21,7 +21,7 @@ import java.io.File;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class dk0 {
     public static boolean a(NotificationManager notificationManager) {
@@ -57,7 +57,7 @@ public abstract class dk0 {
             }
             return null;
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
             return null;
         }
     }
@@ -199,17 +199,17 @@ public abstract class dk0 {
         builder.setRemoteInputHistory(null);
     }
 
-    public static void p(Window window, k36 k36Var) {
-        window.removeOnFrameMetricsAvailableListener(k36Var);
+    public static void p(Window window, i36 i36Var) {
+        window.removeOnFrameMetricsAvailableListener(i36Var);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [android.view.Window$OnFrameMetricsAvailableListener, k36] */
-    public static k36 q(Window window, final eq3 eq3Var) {
-        ?? r0 = new Window.OnFrameMetricsAvailableListener() { // from class: k36
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.view.Window$OnFrameMetricsAvailableListener, i36] */
+    public static i36 q(Window window, final dq3 dq3Var) {
+        ?? r0 = new Window.OnFrameMetricsAvailableListener() { // from class: i36
             @Override // android.view.Window.OnFrameMetricsAvailableListener
             public final void onFrameMetricsAvailable(Window window2, FrameMetrics frameMetrics, int i) {
-                eq3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
+                dq3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
             }
         };
         window.addOnFrameMetricsAvailableListener(r0, new Handler(Looper.getMainLooper()));

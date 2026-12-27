@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class mi0 extends oi0 {
     public final char[] e;
@@ -9,7 +9,7 @@ public final class mi0 extends oi0 {
         super(li0Var, (Character) null);
         this.e = new char[512];
         char[] cArr = li0Var.b;
-        i4h.f(cArr.length == 16);
+        v2h.f(cArr.length == 16);
         for (int i = 0; i < 256; i++) {
             char[] cArr2 = this.e;
             cArr2[i] = cArr[i >>> 4];
@@ -19,7 +19,7 @@ public final class mi0 extends oi0 {
 
     @Override // oi0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        i4h.n(0, i, bArr.length);
+        v2h.n(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

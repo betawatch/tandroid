@@ -1,60 +1,41 @@
 // default package
 
-import android.view.WindowInsets;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class q9f extends p9f {
-    public t26 o;
-    public t26 p;
-    public t26 q;
+public final class q9f extends dbf {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ gqa n;
 
-    public q9f(w9f w9fVar, WindowInsets windowInsets) {
-        super(w9fVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public q9f(gqa gqaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = gqaVar;
     }
 
-    @Override // t9f
-    public t26 h() {
-        t26 t26Var = this.p;
-        if (t26Var != null) {
-            return t26Var;
+    @Override // dbf
+    public final void b() {
+        s9f s9fVar = (s9f) this.n.b;
+        s9fVar.n = (IInterface) s9fVar.i.a(this.h);
+        bbf bbfVar = s9fVar.b;
+        int i = 0;
+        bbfVar.b("linkToDeath", new Object[0]);
+        try {
+            s9fVar.n.asBinder().linkToDeath(s9fVar.k, 0);
+        } catch (RemoteException e) {
+            bbfVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        t26 c = t26.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
-    }
-
-    @Override // t9f
-    public t26 j() {
-        t26 t26Var = this.o;
-        if (t26Var != null) {
-            return t26Var;
+        s9fVar.g = false;
+        ArrayList arrayList = s9fVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        t26 c = t26.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
-    }
-
-    @Override // t9f
-    public t26 l() {
-        t26 t26Var = this.q;
-        if (t26Var != null) {
-            return t26Var;
-        }
-        t26 c = t26.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
-    }
-
-    @Override // n9f, t9f
-    public w9f m(int i, int i2, int i3, int i4) {
-        return w9f.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override // o9f, t9f
-    public void s(t26 t26Var) {
+        s9fVar.d.clear();
     }
 }

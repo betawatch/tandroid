@@ -1,33 +1,40 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vb1 extends fp9 {
-    public boolean a;
-    public final /* synthetic */ gc1 b;
+public final class vb1 extends FragmentContextView {
+    public final /* synthetic */ byte a1 = 0;
+    public final /* synthetic */ e b1;
 
-    public vb1(gc1 gc1Var) {
-        this.b = gc1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb1(h2e h2eVar, Context context, h2e h2eVar2) {
+        super(context, h2eVar2, null, false, null);
+        this.b1 = h2eVar;
     }
 
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        gc1 gc1Var = this.b;
-        ArrayList arrayList = gc1Var.x;
-        int K0 = gc1Var.b.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(gc1Var.b.M0() - K0) + 1;
-        if (abs > 0) {
-            int size = gc1Var.c.j3.H.size();
-            if (!gc1Var.I && !gc1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                an.h3(new b31(this, (dc1) w50.g(1, arrayList), (byte) 9));
-            }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        e eVar = this.b1;
+        switch (b) {
+            case 0:
+                fc1 fc1Var = (fc1) eVar;
+                fc1Var.L.j(fc1Var.M, i == 0, true);
+                break;
+            default:
+                h2e h2eVar = (h2e) eVar;
+                h2eVar.Y0.j(h2eVar.J0, i == 0, true);
+                break;
         }
-        if (i2 != 0 && this.a) {
-            gc1Var.f.e(i2 < 0, true);
-        }
-        this.a = true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb1(fc1 fc1Var, Context context, fc1 fc1Var2, tb1 tb1Var, bqd bqdVar) {
+        super(context, fc1Var2, tb1Var, false, bqdVar);
+        this.b1 = fc1Var;
     }
 }

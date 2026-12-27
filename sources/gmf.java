@@ -1,7 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class gmf {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+public final class gmf {
+    public static final jr6 c = new jr6("MediaRouterOPTListener", null);
+    public final hof a;
+    public final mp9 b;
+
+    public gmf(hof hofVar) {
+        t2h.h(hofVar);
+        this.a = hofVar;
+        this.b = new mp9(Looper.getMainLooper(), (byte) 3);
+    }
 }

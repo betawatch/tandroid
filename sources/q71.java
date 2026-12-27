@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s71 b;
-    public final /* synthetic */ r71 c;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
-    public /* synthetic */ q71(s71 s71Var, r71 r71Var, byte b) {
-        this.a = b;
-        this.b = s71Var;
-        this.c = r71Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class q71 {
+    public float a;
+    public float b;
+    public int c;
+    public StaticLayout d;
+    public TextPaint e;
+    public final ArrayList f = new ArrayList();
+    public final AtomicReference g = new AtomicReference();
+    public wn h;
+    public final /* synthetic */ r71 i;
+
+    public q71(r71 r71Var) {
+        this.i = r71Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        r71 r71Var = this.c;
-        s71 s71Var = this.b;
-        switch (b) {
-            case 0:
-                s71Var.a.post(new q71(s71Var, r71Var, b2));
-                break;
-            default:
-                s71Var.f0 = false;
-                ac2 ac2Var = s71Var.a;
-                ac2Var.getMessageObject().N0 = true;
-                r71Var.f.clear();
-                ac2Var.invalidate();
-                break;
+    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.e = textPaint;
+        this.c = i;
+        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+        this.d = staticLayout;
+        r71 r71Var = this.i;
+        hh7 hh7Var = r71Var.i;
+        ArrayList arrayList = this.f;
+        if (hh7Var == null || !hh7Var.N0) {
+            s7b.b(r71Var.a, staticLayout, -1, i, null, arrayList);
+        } else {
+            arrayList.clear();
         }
+        this.h = ao.update(0, (View) r71Var.a, false, this.h, this.d);
     }
 }

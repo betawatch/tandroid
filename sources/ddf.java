@@ -1,80 +1,138 @@
 // default package
 
-import android.os.Bundle;
 import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import java.util.Set;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ddf implements pdf {
-    public final rdf a;
+public final class ddf extends ncf {
+    public final TaskCompletionSource b;
+    public final /* synthetic */ byte c;
+    public final Object d;
 
-    public ddf(rdf rdfVar) {
-        this.a = rdfVar;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public ddf(wk6 wk6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = wk6Var;
     }
 
-    @Override // pdf
-    public final cj0 b(cj0 cj0Var) {
-        rdf rdfVar = this.a;
+    @Override // idf
+    public final void a(Status status) {
+        this.b.trySetException(new aq(status));
+    }
+
+    @Override // idf
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override // idf
+    public final /* bridge */ /* synthetic */ void c(m7b m7bVar, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override // idf
+    public final void d(fcf fcfVar) {
         try {
-            mdf mdfVar = rdfVar.o;
-            sa7 sa7Var = mdfVar.Q;
-            ((Set) sa7Var.b).add(cj0Var);
-            cj0Var.g.set((kef) sa7Var.c);
-            xp xpVar = cj0Var.o;
-            sb5 sb5Var = (sb5) mdfVar.I.get(xpVar);
-            g4h.i(sb5Var, "Appropriate Api was not requested.");
-            if (!sb5Var.q() && rdfVar.i.containsKey(xpVar)) {
-                cj0Var.o(new Status(17, null, null, null));
-                return cj0Var;
-            }
-            try {
-                cj0Var.n(sb5Var);
-            } catch (DeadObjectException e) {
-                cj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                cj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-            return cj0Var;
-        } catch (DeadObjectException unused) {
-            cdf cdfVar = new cdf(this, this);
-            kdf kdfVar = rdfVar.e;
-            kdfVar.sendMessage(kdfVar.obtainMessage(1, cdfVar));
-            return cj0Var;
+            k(fcfVar);
+        } catch (DeadObjectException e) {
+            a(idf.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(idf.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
         }
     }
 
-    @Override // pdf
-    public final void j(int i) {
-        rdf rdfVar = this.a;
-        rdfVar.h();
-        rdfVar.p.s(i);
+    @Override // ncf
+    public final hg4[] f(fcf fcfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((rcf) obj).a.b;
+            default:
+                rcf rcfVar = (rcf) fcfVar.f.get((wk6) obj);
+                if (rcfVar == null) {
+                    return null;
+                }
+                return rcfVar.a.b;
+        }
     }
 
-    @Override // pdf
-    public final boolean z() {
-        rdf rdfVar = this.a;
-        rdfVar.o.getClass();
-        rdfVar.h();
-        return true;
+    @Override // ncf
+    public final boolean g(fcf fcfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((rcf) obj).a.c;
+            default:
+                rcf rcfVar = (rcf) fcfVar.f.get((wk6) obj);
+                return rcfVar != null && rcfVar.a.c;
+        }
     }
 
-    @Override // pdf
-    public final void B() {
+    @Override // ncf
+    public final int h(fcf fcfVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((rcf) obj).a.d;
+            default:
+                rcf rcfVar = (rcf) fcfVar.f.get((wk6) obj);
+                if (rcfVar != null) {
+                    return rcfVar.a.d;
+                }
+                return -1;
+        }
     }
 
-    @Override // pdf
-    public final void a() {
+    public final void k(fcf fcfVar) {
+        switch (this.c) {
+            case 0:
+                rcf rcfVar = (rcf) this.d;
+                scf scfVar = rcfVar.a;
+                scfVar.e.a.accept(fcfVar.b, this.b);
+                wk6 wk6Var = scfVar.a.b;
+                if (wk6Var != null) {
+                    fcfVar.f.put(wk6Var, rcfVar);
+                    break;
+                }
+                break;
+            default:
+                rcf rcfVar2 = (rcf) fcfVar.f.remove((wk6) this.d);
+                if (rcfVar2 == null) {
+                    this.b.trySetResult(Boolean.FALSE);
+                    break;
+                } else {
+                    ((rp9) rcfVar2.b.c).b.accept(fcfVar.b, this.b);
+                    rcfVar2.a.a.b = null;
+                    break;
+                }
+        }
     }
 
-    @Override // pdf
-    public final void f(Bundle bundle) {
+    public ddf(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
     }
 
-    @Override // pdf
-    public final void A(nx2 nx2Var, zp zpVar, boolean z) {
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public ddf(rcf rcfVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = rcfVar;
+    }
+
+    private final /* bridge */ /* synthetic */ void i(m7b m7bVar, boolean z) {
+    }
+
+    private final /* bridge */ /* synthetic */ void j(m7b m7bVar, boolean z) {
     }
 }

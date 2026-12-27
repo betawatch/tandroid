@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.s;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class dp extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -76,31 +76,31 @@ public final class dp extends AnimatorListenerAdapter {
                     }
                     an.h3(new lu0(this, (byte) 8));
                 }
-                e38.e().k(e38.m1, 512);
+                q28.e().k(q28.m1, 512);
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                b6b b6bVar = chatActivityEnterView.e2;
+                c5b c5bVar = chatActivityEnterView.e2;
                 chatActivityEnterView.s4 = false;
                 chatActivityEnterView.t4 = null;
-                j12 j12Var = chatActivityEnterView.Y0;
-                if (j12Var != null) {
+                i12 i12Var = chatActivityEnterView.Y0;
+                if (i12Var != null) {
                     if (chatActivityEnterView.d9 == null) {
-                        j12Var.getLayoutParams().height = i;
+                        i12Var.getLayoutParams().height = i;
                     }
                     chatActivityEnterView.Y0.setLayerType(0, null);
                 }
-                if (b6bVar != null) {
-                    b6bVar.requestLayout();
-                    b6bVar.setForeground(null);
-                    b6bVar.setWillNotDraw(false);
+                if (c5bVar != null) {
+                    c5bVar.requestLayout();
+                    c5bVar.setForeground(null);
+                    c5bVar.setWillNotDraw(false);
                 }
                 if (chatActivityEnterView.r3 && chatActivityEnterView.Z0()) {
                     chatActivityEnterView.o2(0, chatActivityEnterView.X2, true, true);
                 }
-                fy1 fy1Var = chatActivityEnterView.v0;
-                if (fy1Var != null) {
-                    fy1Var.run();
+                ey1 ey1Var = chatActivityEnterView.v0;
+                if (ey1Var != null) {
+                    ey1Var.run();
                     chatActivityEnterView.v0 = null;
                 }
                 chatActivityEnterView.C4.e();
@@ -113,7 +113,7 @@ public final class dp extends AnimatorListenerAdapter {
                     StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
                     cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
                     sb.append(cameraFlipElapsedMs);
-                    mk4.b(sb.toString());
+                    lk4.b(sb.toString());
                     sVar.B();
                     break;
                 }
@@ -122,45 +122,45 @@ public final class dp extends AnimatorListenerAdapter {
                 ((LaunchActivity) obj).E0(i);
                 break;
             case 6:
-                f59 f59Var = (f59) obj;
-                f59Var.y = -1;
-                f59Var.w = i;
-                f59Var.s = 0.0f;
-                f59Var.b0 = null;
-                f59Var.e();
+                g49 g49Var = (g49) obj;
+                g49Var.y = -1;
+                g49Var.w = i;
+                g49Var.s = 0.0f;
+                g49Var.b0 = null;
+                g49Var.e();
                 break;
             case 7:
-                ga9 ga9Var = (ga9) obj;
-                ga9Var.L = null;
-                ga9Var.T.h1.delete(i);
+                h99 h99Var = (h99) obj;
+                h99Var.L = null;
+                h99Var.T.h1.delete(i);
                 break;
             case 8:
-                tn9 tn9Var = (tn9) ((w62) obj).d;
-                tn9Var.b.remove(i);
-                tn9Var.d = true;
-                tn9Var.a.invalidate();
+                um9 um9Var = (um9) ((v62) obj).d;
+                um9Var.b.remove(i);
+                um9Var.d = true;
+                um9Var.a.invalidate();
                 break;
             case 9:
-                r0a r0aVar = (r0a) obj;
-                r0aVar.d0 = i;
-                r0aVar.e0 = 0.0f;
-                r0aVar.requestLayout();
-                r0aVar.invalidate();
+                rz9 rz9Var = (rz9) obj;
+                rz9Var.d0 = i;
+                rz9Var.e0 = 0.0f;
+                rz9Var.requestLayout();
+                rz9Var.invalidate();
                 break;
             case 10:
-                z1a z1aVar = (z1a) obj;
-                z1aVar.g0 = i;
-                z1aVar.h0 = 0.0f;
-                View view = z1aVar.b0;
+                a1a a1aVar = (a1a) obj;
+                a1aVar.g0 = i;
+                a1aVar.h0 = 0.0f;
+                View view = a1aVar.b0;
                 if (view != null) {
                     view.invalidate();
                     break;
                 }
                 break;
             default:
-                uza uzaVar = (uza) obj;
-                uzaVar.e.F1.remove(i);
-                uzaVar.a.invalidate();
+                vya vyaVar = (vya) obj;
+                vyaVar.e.F1.remove(i);
+                vyaVar.a.invalidate();
                 break;
         }
     }

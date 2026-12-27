@@ -1,37 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class kyg extends c4 {
-    public static final Parcelable.Creator<kyg> CREATOR = new ltg((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
+public final class kyg extends jcg {
+    private static final kyg zzb;
+    private int zzd;
+    private hdg zze = ukg.e;
+    private String zzf = "";
+    private boolean zzg;
 
-    public kyg(int i, int i2, float f, int i3) {
-        if (i != 1) {
-            po6.j("Unknown language.");
-            throw null;
-        }
-        this.a = i2;
-        this.b = f;
-        this.c = i3;
+    static {
+        kyg kygVar = new kyg();
+        zzb = kygVar;
+        jcg.k(kyg.class, kygVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        g6h.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        g6h.s(parcel, r);
+    public static /* synthetic */ void n(kyg kygVar, boolean z) {
+        kygVar.zzd |= 2;
+        kygVar.zzg = z;
+    }
+
+    public static kyg o() {
+        return zzb;
+    }
+
+    @Override // jcg
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new alg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", ayg.class, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new kyg();
+        }
+        if (i2 == 4) {
+            return new kxg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

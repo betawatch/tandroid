@@ -1,45 +1,32 @@
 // default package
 
-import android.graphics.BlendMode;
-import android.graphics.Paint;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class d7f {
-    public static final BlendMode[] a;
-
-    static {
-        BlendMode blendMode;
-        BlendMode blendMode2;
-        BlendMode blendMode3;
-        BlendMode blendMode4;
-        BlendMode blendMode5;
-        BlendMode blendMode6;
-        BlendMode blendMode7;
-        BlendMode blendMode8;
-        BlendMode blendMode9;
-        blendMode = BlendMode.SRC_OVER;
-        blendMode2 = BlendMode.SRC_IN;
-        blendMode3 = BlendMode.DST_IN;
-        blendMode4 = BlendMode.PLUS;
-        blendMode5 = BlendMode.SCREEN;
-        blendMode6 = BlendMode.OVERLAY;
-        blendMode7 = BlendMode.COLOR_DODGE;
-        blendMode8 = BlendMode.COLOR_BURN;
-        blendMode9 = BlendMode.SOFT_LIGHT;
-        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class d7f implements dv2, jz3 {
+    public /* synthetic */ d7f(Context context) {
     }
 
-    public static void a(int i, Paint paint) {
-        BlendMode blendMode;
-        if (i > 0) {
-            BlendMode[] blendModeArr = a;
-            if (i < blendModeArr.length) {
-                blendMode = blendModeArr[i];
-                paint.setBlendMode(blendMode);
-            }
+    @Override // jz3
+    public final jf0 a(Context context, String str, iz3 iz3Var) {
+        jf0 jf0Var = new jf0();
+        int a = iz3Var.a(context, str, true);
+        jf0Var.b = a;
+        if (a != 0) {
+            jf0Var.c = 1;
+            return jf0Var;
         }
-        blendMode = null;
-        paint.setBlendMode(blendMode);
+        int b = iz3Var.b(context, str);
+        jf0Var.a = b;
+        if (b != 0) {
+            jf0Var.c = -1;
+        }
+        return jf0Var;
+    }
+
+    @Override // dv2
+    public final Object x(iq2 iq2Var) {
+        return new kc4(iq2Var.c(pt7.class));
     }
 }

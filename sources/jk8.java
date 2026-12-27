@@ -1,71 +1,196 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jk8 implements qhe {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jk8 implements ve, s71 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kk8 b;
+    public final /* synthetic */ fm8 b;
 
-    public /* synthetic */ jk8(kk8 kk8Var, byte b) {
+    public /* synthetic */ jk8(fm8 fm8Var, byte b) {
         this.a = b;
-        this.b = kk8Var;
+        this.b = fm8Var;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        int i;
-        wk8 wk8Var;
-        rk8 rk8Var;
+    @Override // s71
+    public final void d(int i) {
+        if (i == 0) {
+            this.b.D0();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v10 */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    /* JADX WARN: Type inference failed for: r14v4 */
+    /* JADX WARN: Type inference failed for: r14v6 */
+    /* JADX WARN: Type inference failed for: r14v7, types: [org.telegram.tgnet.TLRPC$UserFull] */
+    /* JADX WARN: Type inference failed for: r14v9 */
+    /* JADX WARN: Type inference failed for: r5v20, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v21, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v8, types: [ms7] */
+    /* JADX WARN: Type inference failed for: r8v10 */
+    /* JADX WARN: Type inference failed for: r8v11 */
+    /* JADX WARN: Type inference failed for: r8v12, types: [java.lang.Object, org.telegram.tgnet.tl.TL_stories$PeerStories] */
+    /* JADX WARN: Type inference failed for: r8v17 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    /* JADX WARN: Type inference failed for: r8v7 */
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        TLRPC.ChatFull chatFull;
+        ?? r8;
+        ?? r14;
+        TL_stories.StoryItem storyItem;
         byte b = this.a;
-        kk8 kk8Var = this.b;
+        fm8 fm8Var = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                rk8 rk8Var2 = kk8Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) rk8Var2.Q.get(num);
-                rk8Var2.O = starGift;
-                yk8 yk8Var = rk8Var2.t0;
-                ju9 ju9Var = rk8Var2.N;
-                if (starGift == null) {
-                    if (ju9Var != null) {
-                        ju9Var.i();
-                        rk8Var2.N = null;
+                em8 em8Var = fm8Var.s1;
+                TLRPC.ChatFull chatFull2 = null;
+                if (em8Var.f && (storyItem = em8Var.a) != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        wm6 wm6Var = wm6.Q;
+                        if (wm6Var != null && wm6Var.i(inputGroupCall)) {
+                            wm6.Q.h();
+                            if (wm6.Q != null) {
+                                wm6.Q = null;
+                                q28.f(fm8Var.g2).k(q28.H2, Long.valueOf(wm6.Q.j()));
+                            }
+                        }
                     }
-                } else if (ju9Var == null || !ju9Var.k(starGift.id)) {
-                    i = ((e) yk8Var).currentAccount;
-                    ju9 ju9Var2 = new ju9(i, rk8Var2.O.id, new jk8(kk8Var, (byte) 2));
-                    ju9Var2.x = true;
-                    rk8Var2.N = ju9Var2;
-                    ju9Var2.q(false);
                 }
-                rk8Var2.e();
-                (yk8Var.M.getCurrentPosition() == 1 ? yk8Var.n : yk8Var.h).d();
-                break;
-            case 1:
-                rk8 rk8Var3 = kk8Var.e;
-                rk8Var3.h = ((Integer) obj).intValue();
-                rk8Var3.r = null;
-                rk8Var3.s = null;
-                rk8Var3.M = null;
-                rk8Var3.j(true);
-                rk8Var3.i();
-                rk8Var3.f(true);
-                qk8 qk8Var = rk8Var3.H;
-                if (qk8Var != null) {
-                    qk8Var.invalidate();
+                TL_stories.StoryItem storyItem2 = em8Var.a;
+                if (storyItem2 instanceof ynb) {
+                    aob aobVar = ((ynb) storyItem2).a;
+                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
+                    aobVar.getClass();
+                    aobVar.F(new ArrayList(Arrays.asList(messageMedia2)));
+                } else if (storyItem2 != null) {
+                    fm8 fm8Var2 = em8Var.k;
+                    nob nobVar = fm8Var2.w1;
+                    long j = fm8Var2.f1;
+                    dv6 dv6Var = nobVar.i;
+                    int i2 = nobVar.a;
+                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            if (i3 == 0) {
+                                TLRPC.ChatFull chatFull3 = chatFull2;
+                                chatFull = chatFull3;
+                                r8 = (TL_stories.PeerStories) dv6Var.f(j);
+                                r14 = chatFull3;
+                            } else if (j >= 0) {
+                                TLRPC.UserFull c2 = wp7.w1(i2).c2(j);
+                                if (c2 != null) {
+                                    r14 = c2;
+                                    r8 = c2.stories;
+                                    chatFull = chatFull2;
+                                } else {
+                                    chatFull = chatFull2;
+                                    r14 = c2;
+                                    r8 = chatFull;
+                                }
+                            } else {
+                                TLRPC.ChatFull P0 = wp7.w1(i2).P0(-j);
+                                if (P0 != null) {
+                                    chatFull = P0;
+                                    r8 = P0.stories;
+                                    r14 = chatFull2;
+                                } else {
+                                    TLRPC.ChatFull chatFull4 = chatFull2;
+                                    chatFull = P0;
+                                    r8 = chatFull4;
+                                    r14 = chatFull4;
+                                }
+                            }
+                            if (r8 != 0) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < r8.stories.size()) {
+                                        if (r8.stories.get(i4).id == storyItem2.id) {
+                                            r8.stories.remove(i4);
+                                            if (r8.stories.size() == 0) {
+                                                if (!nobVar.L(j)) {
+                                                    dv6Var.l(j);
+                                                    nobVar.g.remove(r8);
+                                                    nobVar.h.remove(r8);
+                                                }
+                                                if (j > 0) {
+                                                    TLRPC.User b2 = wp7.w1(i2).b2(Long.valueOf(j));
+                                                    if (b2 != null) {
+                                                        b2.stories_unavailable = true;
+                                                    }
+                                                } else {
+                                                    TLRPC.Chat O0 = wp7.w1(i2).O0(Long.valueOf(-j));
+                                                    if (O0 != null) {
+                                                        O0.stories_unavailable = true;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (chatFull != null) {
+                                ms7.b0(i2).T1(chatFull, false);
+                            }
+                            if (r14 != 0) {
+                                ms7.b0(i2).q2(r14, false);
+                            }
+                            i3++;
+                            chatFull2 = null;
+                        }
+                        vgd vgdVar = new vgd();
+                        vgdVar.peer = wp7.w1(i2).n1(j);
+                        vgdVar.id.add(Integer.valueOf(storyItem2.id));
+                        ConnectionsManager.getInstance(i2).sendRequest(vgdVar, new rnb(nobVar, (byte) 3));
+                        zob zobVar = nobVar.k;
+                        zobVar.b.a.b(new wob(zobVar, j, storyItem2.id, (byte) 0));
+                        q28.f(i2).k(q28.E5, new Object[0]);
+                        wp7.w1(i2).B();
+                        nobVar.n0(j, Arrays.asList(storyItem2));
+                    }
+                } else {
+                    mob mobVar = em8Var.b;
+                    if (mobVar != null) {
+                        mobVar.a();
+                    }
                 }
-                yk8 yk8Var2 = rk8Var3.t0;
-                rk8 rk8Var4 = yk8Var2.n;
-                if (rk8Var4 != null && (wk8Var = rk8Var4.a) != null && (rk8Var = yk8Var2.h) != null) {
-                    wk8Var.a(rk8Var.h);
+                fm8Var.b1();
+                if (!fm8Var.o1 || fm8Var.e1 != 0) {
+                    int i5 = fm8Var.n1;
+                    int i6 = fm8Var.e1;
+                    if (i5 >= i6) {
+                        fm8Var.n1 = i6 - 1;
+                    } else if (i5 < 0) {
+                        fm8Var.n1 = 0;
+                    }
+                    fm8Var.W0(false);
+                    gvb gvbVar = fm8Var.n0;
+                    if (gvbVar != null) {
+                        gvbVar.n();
+                        break;
+                    }
+                } else {
+                    ((xub) fm8Var.u1).j();
                     break;
                 }
                 break;
             default:
-                kk8Var.e.d();
+                yk8 yk8Var = fm8Var.F1;
+                if (yk8Var != null) {
+                    yk8Var.H();
+                    break;
+                }
                 break;
         }
     }

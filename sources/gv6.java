@@ -1,78 +1,61 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class gv6 extends ox4 {
+    public final /* synthetic */ byte f;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public abstract class gv6 extends pw2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
-
-    public gv6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gv6(nud nudVar, byte b) {
+        super(nudVar);
+        this.f = b;
     }
 
-    @Override // pw2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
-            return false;
-        }
-        long max = Math.max(this.e, Math.min(this.f, (long) d));
-        if (max == f()) {
-            return false;
-        }
-        this.i = max;
-        this.h = true;
-        editor.putLong(e(), max);
-        return true;
-    }
-
-    @Override // pw2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // pw2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.h = false;
-                return;
-            }
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-            this.h = true;
-        } catch (ClassCastException e) {
-            mk4.g(e, true);
-            this.h = false;
+    @Override // ox4, nud
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                nud nudVar = this.e;
+                int e = nudVar.e(i, i2, z);
+                return e == -1 ? nudVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
         }
     }
 
-    public final long f() {
-        if (this.h) {
-            return this.i;
+    @Override // ox4, nud
+    public final kud f(int i, kud kudVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, kudVar, z);
+                kudVar.f = true;
+                return kudVar;
+            default:
+                return super.f(i, kudVar, z);
         }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
+    }
+
+    @Override // ox4, nud
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                nud nudVar = this.e;
+                int k = nudVar.k(i, i2, z);
+                return k == -1 ? nudVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // ox4, nud
+    public final mud m(int i, mud mudVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, mudVar, j);
+                mudVar.j = true;
+                return mudVar;
+            default:
+                return super.m(i, mudVar, j);
+        }
     }
 }

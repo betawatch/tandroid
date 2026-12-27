@@ -1,128 +1,61 @@
 // default package
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zxa implements oy4, ys7, tp3 {
-    public final /* synthetic */ s1b a;
+public final class zxa extends pza {
+    public final /* synthetic */ t0b U;
 
-    public /* synthetic */ zxa(s1b s1bVar) {
-        this.a = s1bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zxa(t0b t0bVar, Context context) {
+        super(context);
+        this.U = t0bVar;
     }
 
-    @Override // tp3
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // ys7
-    public final void a(String str) {
-        this.a.C0(str);
-    }
-
-    public final void b(boolean z) {
-        s1b s1bVar = this.a;
-        if (!z) {
-            s1bVar.requestLayout();
-        }
-        s1bVar.setVisibleHeight(s1bVar.D1);
-    }
-
-    @Override // tp3
-    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
-        s1b s1bVar = this.a;
-        SparseArray[] sparseArrayArr = s1bVar.S0;
-        e eVar = s1bVar.k1;
-        ArrayList arrayList2 = new ArrayList();
-        boolean z3 = true;
-        int i3 = 1;
-        while (true) {
-            int i4 = 0;
-            if (i3 < 0) {
-                break;
-            }
-            ArrayList arrayList3 = new ArrayList();
-            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
-                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
-            }
-            Collections.sort(arrayList3);
-            int size = arrayList3.size();
-            while (i4 < size) {
-                Object obj = arrayList3.get(i4);
-                i4++;
-                Integer num = (Integer) obj;
-                if (num.intValue() > 0) {
-                    arrayList2.add((vh7) sparseArrayArr[i3].get(num.intValue()));
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        pza pzaVar;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        t0b t0bVar = this.U;
+        pza[] pzaVarArr = t0bVar.b0;
+        if (pzaVarArr[0] == this) {
+            float f2 = translationX - f;
+            da5 da5Var = t0bVar.W1;
+            if (da5Var != null) {
+                float f3 = t0bVar.X1 + f2;
+                t0bVar.X1 = f3;
+                int i = (int) f3;
+                if (i != 0) {
+                    t0bVar.X1 = f3 - i;
+                    da5Var.h(i, 0);
                 }
             }
-            sparseArrayArr[i3].clear();
-            i3--;
         }
-        s1bVar.T0 = 0;
-        s1bVar.r1(false);
-        d1b d1bVar = s1bVar.K;
-        if (d1bVar != null) {
-            d1bVar.x.clear();
-        }
-        UndoView undoView = null;
-        if (arrayList.size() <= 1 && ((zs7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
-            long j = ((zs7) arrayList.get(0)).a;
-            Bundle m = sw2.m("scrollToTopOnResume", true);
-            if (dm3.B(j)) {
-                m.putInt("enc_id", (int) (j & 4294967295L));
+        if (t0bVar.Z0 && (pzaVar = pzaVarArr[0]) == this) {
+            float abs = Math.abs(pzaVar.getTranslationX()) / pzaVarArr[0].getMeasuredWidth();
+            t0bVar.m1(abs, pzaVarArr[1].y);
+            if (t0bVar.q()) {
+                byte b = t0bVar.o0;
+                if (b == 2) {
+                    t0bVar.f0 = 1.0f - abs;
+                } else if (b == 1) {
+                    t0bVar.f0 = abs;
+                }
+                t0bVar.P1(abs);
+                float V = t0bVar.V(abs);
+                t0bVar.g0 = V;
+                t0bVar.i0.setVisibility((V == 0.0f || !t0bVar.q() || t0bVar.n0()) ? 4 : 0);
             } else {
-                if (dm3.D(j)) {
-                    m.putLong("user_id", j);
-                } else {
-                    m.putLong("chat_id", -j);
-                }
-                if (!eVar.getMessagesController().C(m, zp3Var, null, null)) {
-                    return true;
-                }
+                t0bVar.f0 = 0.0f;
             }
-            eVar.getNotificationCenter().k(e38.s, new Object[0]);
-            rx1 rx1Var = new rx1(m);
-            jx4.a(rx1Var, (zs7) arrayList.get(0));
-            zp3Var.presentFragment(rx1Var, true);
-            rx1Var.rc(arrayList2);
-            return true;
+            t0bVar.L1(false);
         }
-        s1bVar.O1(true);
-        int i6 = 0;
-        while (i6 < arrayList.size()) {
-            long j2 = ((zs7) arrayList.get(i6)).a;
-            if (charSequence != null) {
-                eVar.getSendMessagesHelper().q0(upa.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-            i6++;
-            z3 = z3;
-            undoView = undoView;
+        t0bVar.C();
+        bq3 bq3Var = t0bVar.G0;
+        if (bq3Var != null) {
+            bq3Var.setTranslationY(t0bVar.B1);
         }
-        boolean z4 = z3;
-        UndoView undoView2 = undoView;
-        zp3Var.finishFragment();
-        UndoView undoView3 = eVar instanceof ProfileActivity ? ((ProfileActivity) eVar).P : undoView2;
-        if (undoView3 == null) {
-            return z4;
-        }
-        if (arrayList.size() == z4) {
-            undoView3.m(((zs7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
-            return z4;
-        }
-        undoView3.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
-        return z4;
-    }
-
-    @Override // tp3
-    public final boolean w(zp3 zp3Var) {
-        return false;
     }
 }

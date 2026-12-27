@@ -1,180 +1,110 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseArray;
-import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class w62 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ it4 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ hh7 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ViewGroup d;
+    public final /* synthetic */ on9 e;
 
-    public /* synthetic */ w62(Object obj, it4 it4Var, int i, byte b) {
+    public /* synthetic */ w62(on9 on9Var, ViewGroup viewGroup, hh7 hh7Var, boolean z, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = it4Var;
-        this.c = i;
+        this.e = on9Var;
+        this.d = viewGroup;
+        this.b = hh7Var;
+        this.c = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r9v0 */
-    /* JADX WARN: Type inference failed for: r9v29 */
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
     public final boolean onPreDraw() {
-        int i;
         byte b = this.a;
-        int i2 = this.c;
-        it4 it4Var = this.b;
-        Object obj = this.d;
-        int i3 = 2;
+        on9 on9Var = this.e;
+        ViewGroup viewGroup = this.d;
+        hh7 hh7Var = this.b;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                y62 y62Var = (y62) obj;
-                z62 z62Var = y62Var.b0;
-                z62Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = z62Var.N.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (0; i < childCount; i + 1) {
-                    View childAt = z62Var.N.getChildAt(i);
-                    if (it4Var != null) {
-                        z62Var.N.getClass();
-                        i = RecyclerView.U(childAt) < i2 ? i + 1 : 0;
-                    }
-                    childAt.setAlpha(0.0f);
-                    int min = (int) ((Math.min(z62Var.N.getMeasuredHeight(), Math.max(0, childAt.getTop())) / z62Var.N.getMeasuredHeight()) * 100.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay(min);
-                    ofFloat.setDuration(200L);
-                    animatorSet.playTogether(ofFloat);
+                rwa rwaVar = (rwa) viewGroup;
+                rwaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                x62 x62Var = (x62) on9Var;
+                fp4 fp4Var = x62Var.L;
+                y62 y62Var = x62Var.b0;
+                if (!y62Var.d.k2.M()) {
+                    rwaVar.b(false, z);
+                    break;
+                } else {
+                    int i1 = hh7Var.i1();
+                    fp4Var.a = hh7.E0(hh7Var.k);
+                    fp4Var.b = i1;
+                    rwaVar.b(y62Var.l0.containsKey(fp4Var), z);
+                    break;
                 }
-                animatorSet.addListener(new v62(this));
-                y62Var.Y.d();
-                animatorSet.start();
-                if (it4Var != null && it4Var.getParent() == null) {
-                    z62Var.N.addView(it4Var);
-                    ap9 layoutManager = z62Var.N.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(it4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(it4Var, (Property<it4, Float>) View.ALPHA, it4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new v62(this, layoutManager));
-                        ofFloat2.start();
-                    }
-                }
-                return true;
             case 1:
-                hk2 hk2Var = (hk2) obj;
-                hk2Var.c.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount2 = hk2Var.c.getChildCount();
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                for (int i4 = 0; i4 < childCount2; i4++) {
-                    View childAt2 = hk2Var.c.getChildAt(i4);
-                    if (childAt2 != it4Var) {
-                        hk2Var.c.getClass();
-                        if (RecyclerView.U(childAt2) >= i2) {
-                            childAt2.setAlpha(0.0f);
-                            int min2 = (int) ((Math.min(hk2Var.c.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / hk2Var.c.getMeasuredHeight()) * 100.0f);
-                            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(childAt2, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                            ofFloat3.setStartDelay(min2);
-                            ofFloat3.setDuration(200L);
-                            animatorSet2.playTogether(ofFloat3);
-                        }
-                    }
+                ul3 ul3Var = (ul3) viewGroup;
+                ul3Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                np4 np4Var = ((gp4) on9Var).c;
+                if (!np4Var.s0.z()) {
+                    ul3Var.a0(false, z);
+                    break;
+                } else {
+                    fp4 fp4Var2 = np4Var.W;
+                    int i12 = hh7Var.i1();
+                    fp4Var2.a = hh7.E0(hh7Var.k);
+                    fp4Var2.b = i12;
+                    ul3Var.a0(np4Var.s0.b(np4Var.W), z);
+                    break;
                 }
-                if (it4Var != null && it4Var.getParent() == null) {
-                    hk2Var.c.addView(it4Var);
-                    ap9 layoutManager2 = hk2Var.c.getLayoutManager();
-                    if (layoutManager2 != null) {
-                        layoutManager2.L(it4Var);
-                        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(it4Var, (Property<it4, Float>) View.ALPHA, it4Var.getAlpha(), 0.0f);
-                        ofFloat4.addListener(new qi2(this, layoutManager2));
-                        ofFloat4.start();
-                    }
-                }
-                animatorSet2.start();
-                return true;
             case 2:
-                float f = 0.0f;
-                op4 op4Var = (op4) obj;
-                op4Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                cw cwVar = op4Var.b;
-                int childCount3 = cwVar.getChildCount();
-                AnimatorSet animatorSet3 = new AnimatorSet();
-                int i5 = 0;
-                while (i5 < childCount3) {
-                    View childAt3 = cwVar.getChildAt(i5);
-                    if (it4Var != null) {
-                        cwVar.getClass();
-                        if (RecyclerView.U(childAt3) < i2) {
-                            i5++;
-                            f = 0.0f;
-                        }
-                    }
-                    childAt3.setAlpha(f);
-                    int min3 = (int) ((Math.min(cwVar.getMeasuredHeight(), Math.max(0, childAt3.getTop())) / cwVar.getMeasuredHeight()) * 100.0f);
-                    ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(childAt3, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                    ofFloat5.setStartDelay(min3);
-                    ofFloat5.setDuration(200L);
-                    animatorSet3.playTogether(ofFloat5);
-                    i5++;
-                    f = 0.0f;
+                rwa rwaVar2 = (rwa) viewGroup;
+                rwaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
+                np4 np4Var2 = ((ip4) on9Var).w;
+                if (!np4Var2.s0.z()) {
+                    rwaVar2.b(false, z);
+                    break;
+                } else {
+                    fp4 fp4Var3 = np4Var2.W;
+                    int i13 = hh7Var.i1();
+                    fp4Var3.a = hh7.E0(hh7Var.k);
+                    fp4Var3.b = i13;
+                    rwaVar2.b(np4Var2.s0.b(np4Var2.W), z);
+                    break;
                 }
-                animatorSet3.addListener(new dp4(this));
-                op4Var.p0.d();
-                animatorSet3.start();
-                if (it4Var != null && it4Var.getParent() == null) {
-                    cwVar.addView(it4Var);
-                    ap9 layoutManager3 = cwVar.getLayoutManager();
-                    if (layoutManager3 != null) {
-                        layoutManager3.L(it4Var);
-                        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(it4Var, (Property<it4, Float>) View.ALPHA, it4Var.getAlpha(), 0.0f);
-                        ofFloat6.addListener(new dp4(this, layoutManager3));
-                        ofFloat6.start();
-                    }
+            case 3:
+                nwa nwaVar = (nwa) viewGroup;
+                nwaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                np4 np4Var3 = ((ip4) on9Var).w;
+                if (!np4Var3.s0.z()) {
+                    nwaVar.e(false, z);
+                    break;
+                } else {
+                    fp4 fp4Var4 = np4Var3.W;
+                    int i14 = hh7Var.i1();
+                    fp4Var4.a = hh7.E0(hh7Var.k);
+                    fp4Var4.b = i14;
+                    nwaVar.e(np4Var3.s0.b(np4Var3.W), z);
+                    break;
                 }
-                return true;
             default:
-                tn9 tn9Var = (tn9) obj;
-                SparseArray sparseArray = tn9Var.b;
-                oo9 oo9Var = tn9Var.a;
-                oo9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                tn9Var.h.remove(this);
-                int childCount4 = oo9Var.getChildCount();
-                AnimatorSet animatorSet4 = new AnimatorSet();
-                int i6 = 0;
-                while (i6 < childCount4) {
-                    View childAt4 = oo9Var.getChildAt(i6);
-                    oo9Var.getClass();
-                    int U = RecyclerView.U(childAt4);
-                    if (childAt4 != it4Var && U >= i2 - 1 && sparseArray.get(U, null) == null) {
-                        sparseArray.put(U, Float.valueOf(0.0f));
-                        tn9Var.d = true;
-                        oo9Var.invalidate();
-                        float[] fArr = new float[i3];
-                        // fill-array-data instruction
-                        fArr[0] = 0.0f;
-                        fArr[1] = 1.0f;
-                        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(fArr);
-                        ofFloat7.addUpdateListener(new tz0(this, U, i3));
-                        ofFloat7.addListener(new dp(this, U, (byte) 8));
-                        ofFloat7.setStartDelay((int) ((Math.min(oo9Var.getMeasuredHeight(), Math.max(0, childAt4.getTop())) / oo9Var.getMeasuredHeight()) * 100.0f));
-                        ofFloat7.setDuration(200L);
-                        animatorSet4.playTogether(ofFloat7);
-                    }
-                    i6++;
-                    i3 = 2;
+                uwa uwaVar = (uwa) viewGroup;
+                uwaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                np4 np4Var4 = ((kp4) on9Var).w;
+                if (!np4Var4.s0.z()) {
+                    uwaVar.f(false, z);
+                    break;
+                } else {
+                    fp4 fp4Var5 = np4Var4.W;
+                    int i15 = hh7Var.i1();
+                    fp4Var5.a = hh7.E0(hh7Var.k);
+                    fp4Var5.b = i15;
+                    uwaVar.f(np4Var4.s0.b(np4Var4.W), z);
+                    break;
                 }
-                tn9Var.g.add(animatorSet4);
-                animatorSet4.start();
-                animatorSet4.addListener(new ah8(this, animatorSet4, (byte) 10));
-                return false;
         }
+        return true;
     }
 }

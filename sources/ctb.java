@@ -1,67 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ctb implements qhe {
+public final /* synthetic */ class ctb implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ktb b;
+    public final /* synthetic */ nub b;
 
-    public /* synthetic */ ctb(ktb ktbVar, byte b) {
+    public /* synthetic */ ctb(nub nubVar, byte b) {
         this.a = b;
-        this.b = ktbVar;
+        this.b = nubVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 1;
-        ktb ktbVar = this.b;
+        nub nubVar = this.b;
         switch (b) {
             case 0:
-                ptb ptbVar = ktbVar.d0;
-                ptbVar.l1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = ptbVar.t1;
-                hashSet.clear();
-                if (ptbVar.D1 && ptbVar.z1) {
-                    ptbVar.z1 = false;
-                }
-                qhe qheVar = ptbVar.P1;
-                if (qheVar != null) {
-                    qheVar.a(ptbVar.l1);
-                }
-                vtb vtbVar = ptbVar.Q1;
-                if (vtbVar != null) {
-                    vtbVar.a(new HashSet(hashSet));
-                }
-                ktbVar.h(true);
+                nubVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                ptb ptbVar2 = ktbVar.d0;
-                int i = ptb.W1;
-                ptbVar2.C0(new ntb(5, ptbVar2.a, (ArrayList) obj), new tm8(ptbVar2, b2), false);
+                nubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 2:
-                ptb ptbVar3 = ktbVar.d0;
-                HashSet hashSet2 = ptbVar3.t1;
-                hashSet2.add(Integer.valueOf(((gpb) obj).a));
-                ktbVar.h(true);
-                vtb vtbVar2 = ptbVar3.Q1;
-                if (vtbVar2 != null) {
-                    vtbVar2.a(new HashSet(hashSet2));
-                    break;
-                }
+                nubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                nubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                nubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                ktbVar.M = str;
-                ktbVar.h(false);
+                nubVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nubVar.m();
+                nubVar.r.invalidate();
+                nubVar.n.invalidate();
                 break;
         }
     }

@@ -1,50 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class adb extends View {
-    public final Paint a;
-    public final go b;
-    public final go c;
-    public float d;
-    public float e;
+public final /* synthetic */ class adb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ddb b;
 
-    public adb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        byte b = 3;
-        tcb tcbVar = new tcb(this, b);
-        d93 d93Var = d93.h;
-        this.b = new go(tcbVar, 420L, d93Var, 0);
-        this.c = new go(new tcb(this, b), 420L, d93Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ adb(ddb ddbVar, byte b) {
+        this.a = b;
+        this.b = ddbVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.b.f(false, this.d);
-        float e = this.c.e(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f2 = this.e;
-        RectF rectF = an.P;
-        rectF.set(width - f2, height - f2, width + f2, height + f2);
-        int q1 = ord.q1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (e > 0.0f) {
-            paint.setColor(ord.q1(e, -1));
-            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ddb ddbVar = this.b;
+        switch (b) {
+            case 0:
+                ddbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ddbVar.d(ddbVar.f0);
+                break;
+            case 1:
+                float y = w50.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                ddbVar.E0 = y;
+                FrameLayout frameLayout = ddbVar.b;
+                frameLayout.setScaleX(y);
+                frameLayout.setScaleY(ddbVar.E0);
+                ddbVar.invalidate();
+                break;
+            default:
+                ddbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ddbVar.d(ddbVar.f0);
+                break;
         }
     }
 }

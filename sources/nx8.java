@@ -1,304 +1,55 @@
 // default package
 
-import android.util.Pair;
+import android.content.Context;
+import android.view.ActionMode;
 import java.util.ArrayList;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class nx8 extends awd {
-    public static final /* synthetic */ int n = 0;
-    public final int e;
-    public final c3b f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final awd[] k;
-    public final Object[] l;
-    public final HashMap m;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class nx8 extends vx8 {
+    public final /* synthetic */ qx8 J;
 
-    public nx8(awd[] awdVarArr, Object[] objArr, c3b c3bVar) {
-        this.f = c3bVar;
-        this.e = c3bVar.c();
-        int length = awdVarArr.length;
-        this.k = awdVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = awdVarArr.length;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nx8(qx8 qx8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.J = qx8Var;
+    }
+
+    @Override // vx8
+    public final void j(boolean z) {
+        this.J.d.w0(this, z);
+    }
+
+    @Override // vx8
+    public final void k(vx8 vx8Var) {
+        this.J.d.x0(vx8Var);
+    }
+
+    @Override // vx8
+    public final boolean m(ArrayList arrayList) {
+        sx8 sx8Var = this.J.d;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        e10 e10Var = this.d;
+        e10Var.getText().replace(e10Var.getSelectionStart(), e10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
         int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            awd awdVar = awdVarArr[i];
-            this.k[i4] = awdVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += awdVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
-    }
-
-    @Override // awd
-    public final int a(boolean z) {
-        if (this.e != 0) {
-            int i = 0;
-            if (z) {
-                int[] iArr = this.f.b;
-                i = iArr.length > 0 ? iArr[0] : -1;
+        while (!arrayList.isEmpty() && i < sx8Var.n) {
+            for (int length = sx8Var.w.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = sx8Var.w;
+                charSequenceArr[length] = charSequenceArr[length - 1];
             }
-            while (x(i).p()) {
-                i = w(i, z);
-                if (i == -1) {
-                }
-            }
-            return x(i).a(z) + v(i);
-        }
-        return -1;
-    }
-
-    @Override // awd
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
-    }
-
-    @Override // awd
-    public final int c(boolean z) {
-        int i;
-        int i2 = this.e;
-        if (i2 != 0) {
-            c3b c3bVar = this.f;
-            if (z) {
-                int[] iArr = c3bVar.b;
-                i = iArr.length > 0 ? iArr[iArr.length - 1] : -1;
-            } else {
-                i = i2 - 1;
-            }
-            while (x(i).p()) {
-                i = z ? c3bVar.d(i) : i > 0 ? i - 1 : -1;
-                if (i == -1) {
-                }
-            }
-            return x(i).c(z) + v(i);
-        }
-        return -1;
-    }
-
-    @Override // awd
-    public final int e(int i, int i2, boolean z) {
-        int s = s(i);
-        int v = v(s);
-        int e = x(s).e(i - v, i2 == 2 ? 0 : i2, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (!x(w).p()) {
-                return x(w).a(z) + v(w);
-            }
-            w = w(w, z);
-        }
-        if (i2 == 2) {
-            return a(z);
-        }
-        return -1;
-    }
-
-    @Override // awd
-    public final xvd f(int i, xvd xvdVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), xvdVar, z);
-        xvdVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = xvdVar.b;
-            obj.getClass();
-            xvdVar.b = Pair.create(t, obj);
-        }
-        return xvdVar;
-    }
-
-    @Override // awd
-    public final xvd g(Object obj, xvd xvdVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, xvdVar);
-        xvdVar.c += v;
-        xvdVar.b = obj;
-        return xvdVar;
-    }
-
-    @Override // awd
-    public final int h() {
-        return this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0025, code lost:
-    
-        if (r0 > 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0028, code lost:
-    
-        r0 = r0 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0028, code lost:
-    
-        r0 = -1;
-     */
-    @Override // awd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int k(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);
-        if (k != -1) {
-            return v + k;
-        }
-        c3b c3bVar = this.f;
-        if (z) {
-            i3 = c3bVar.d(s);
-        }
-        while (i3 != -1) {
-            if (!x(i3).p()) {
-                return x(i3).c(z) + v(i3);
-            }
-            i3 = z ? c3bVar.d(i3) : i3 > 0 ? i3 - 1 : -1;
-        }
-        if (i2 == 2) {
-            return c(z);
-        }
-        return -1;
-    }
-
-    @Override // awd
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override // awd
-    public final zvd m(int i, zvd zvdVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, zvdVar, j);
-        Object t = t(s);
-        Object obj = zvd.p;
-        Object obj2 = zvdVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        zvdVar.a = t;
-        zvdVar.m += u;
-        zvdVar.n += u;
-        return zvdVar;
-    }
-
-    @Override // awd
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return ghe.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return ghe.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (!z) {
-            if (i < this.e - 1) {
-                return i + 1;
-            }
-            return -1;
-        }
-        c3b c3bVar = this.f;
-        int i2 = c3bVar.c[i] + 1;
-        int[] iArr = c3bVar.b;
-        if (i2 < iArr.length) {
-            return iArr[i2];
-        }
-        return -1;
-    }
-
-    public final awd x(int i) {
-        return this.k[i];
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public nx8(ArrayList arrayList, c3b c3bVar) {
-        this(r0, r1, c3bVar);
-        awd[] awdVarArr = new awd[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            awdVarArr[i2] = ((cd7) obj).b();
-            i2++;
-        }
-        Object[] objArr = new Object[arrayList.size()];
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            objArr[i] = ((cd7) obj2).a();
+            sx8Var.w[i] = (CharSequence) arrayList.remove(0);
+            sx8Var.H++;
             i++;
         }
+        sx8Var.D0();
+        sx8Var.k0 = (sx8Var.r0 + i) - 1;
+        sx8Var.b.f();
+        return true;
+    }
+
+    @Override // vx8
+    public final void h(e10 e10Var, ActionMode actionMode) {
     }
 }

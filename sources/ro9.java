@@ -1,147 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.os.Bundle;
 import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public class ro9 extends fpe {
-    public final k3b c0;
-    public boolean d0;
-    public View e0;
-    public View f0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ro9 extends r4 {
+    public final /* synthetic */ byte d = 1;
+    public final Object e;
 
-    public ro9(Context context, krd krdVar, k3b k3bVar) {
-        super(context, krdVar);
-        this.c0 = k3bVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public ro9(so9 so9Var) {
+        this.e = so9Var;
     }
 
-    @Override // fpe
-    public final void A(int i) {
-        k3b k3bVar = this.c0;
-        k3bVar.g("PAGER_TAB_END");
-        k3bVar.s();
-    }
-
-    @Override // fpe
-    public final boolean B(MotionEvent motionEvent) {
-        boolean z = this.L;
-        boolean B = super.B(motionEvent);
-        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.e0 = view;
-                this.f0 = view2;
-                k3b k3bVar = this.c0;
-                k3bVar.g("PAGER_DRAG_ABORTED");
-                k3bVar.s();
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
+    
+        if (r1.b() <= 1) goto L10;
+     */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        boolean z;
+        ia8 ia8Var;
+        switch (this.d) {
+            case 1:
+                ane aneVar = (ane) this.e;
+                super.b(view, accessibilityEvent);
+                accessibilityEvent.setClassName(ane.class.getName());
+                ia8 ia8Var2 = aneVar.e;
+                if (ia8Var2 != null) {
+                    z = true;
+                    break;
+                }
+                z = false;
+                accessibilityEvent.setScrollable(z);
+                if (accessibilityEvent.getEventType() == 4096 && (ia8Var = aneVar.e) != null) {
+                    accessibilityEvent.setItemCount(ia8Var.b());
+                    accessibilityEvent.setFromIndex(aneVar.f);
+                    accessibilityEvent.setToIndex(aneVar.f);
+                    break;
+                }
+                break;
+            default:
+                super.b(view, accessibilityEvent);
+                break;
         }
-        return B;
     }
 
-    @Override // fpe
-    public final void F(View view, float f) {
-        if (view.getTranslationX() == f) {
-            return;
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                so9 so9Var = (so9) obj;
+                boolean e = so9Var.e();
+                RecyclerView recyclerView = so9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    break;
+                }
+                break;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(ane.class.getName());
+                ane aneVar = (ane) obj;
+                ia8 ia8Var = aneVar.e;
+                accessibilityNodeInfo.setScrollable(ia8Var != null && ia8Var.b() > 1);
+                if (aneVar.canScrollHorizontally(1)) {
+                    v4Var.a(TLObject.FLAG_12);
+                }
+                if (aneVar.canScrollHorizontally(-1)) {
+                    v4Var.a(TLObject.FLAG_13);
+                    break;
+                }
+                break;
         }
-        super.F(view, f);
-        invalidate();
     }
 
-    public final void L(View view) {
-        this.e0 = null;
-        this.f0 = null;
-        k3b k3bVar = this.c0;
-        k3bVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (k3bVar.S == null) {
-            return;
+    @Override // r4
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                so9 so9Var = (so9) obj;
+                if (!super.d(view, i, bundle)) {
+                    boolean e = so9Var.e();
+                    RecyclerView recyclerView = so9Var.d;
+                    if (!e && recyclerView.getLayoutManager() != null) {
+                        ul2 ul2Var = recyclerView.getLayoutManager().b.b;
+                    }
+                    break;
+                }
+                break;
+            default:
+                ane aneVar = (ane) obj;
+                if (!super.d(view, i, bundle)) {
+                    if (i == 4096) {
+                        if (aneVar.canScrollHorizontally(1)) {
+                            aneVar.setCurrentItem(aneVar.f + 1);
+                            break;
+                        }
+                    } else if (i == 8192 && aneVar.canScrollHorizontally(-1)) {
+                        aneVar.setCurrentItem(aneVar.f - 1);
+                        break;
+                    }
+                    break;
+                }
+                break;
         }
-        if (k3bVar.h0) {
-            k3bVar.i("page_bound");
-        }
-        RecyclerView i = k3bVar.S.i(view);
-        k3bVar.b(i);
-        k3bVar.S.n(i);
-        k3bVar.s();
+        return false;
     }
 
-    public final void M(MotionEvent motionEvent) {
-        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
-            return;
-        }
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        k3b k3bVar = this.c0;
-        boolean o = k3bVar.o(x, y);
-        this.d0 = o;
-        k3bVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        k3b k3bVar = this.c0;
-        canvas.clipRect(x, -k3bVar.getTopBleed(), view.getX() + view.getWidth(), k3bVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override // fpe
-    public final boolean f(MotionEvent motionEvent) {
-        return !this.d0 && this.c0.c();
-    }
-
-    @Override // fpe
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override // fpe, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        M(motionEvent);
-        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // fpe, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        k3b k3bVar = this.c0;
-        if (motionEvent == null) {
-            k3bVar.g("PAGER_CANCEL_NULL");
-            this.d0 = false;
-            return B(null);
-        }
-        M(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            k3bVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
-        }
-        return !this.d0 && B(motionEvent);
-    }
-
-    @Override // fpe
-    public final void t() {
-        k3b k3bVar = this.c0;
-        k3bVar.g("PAGER_SCROLL_END");
-        k3bVar.s();
-    }
-
-    @Override // fpe
-    public final void u() {
-        this.e0 = null;
-        this.f0 = null;
-    }
-
-    @Override // fpe
-    public final void v(boolean z) {
-        this.c0.s();
+    public ro9(ane aneVar) {
+        this.e = aneVar;
     }
 }

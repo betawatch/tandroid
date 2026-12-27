@@ -1,34 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ qhe c;
+public final class kt3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
 
-    public /* synthetic */ kt3(qhe qheVar, String str) {
-        this.c = qheVar;
-        this.b = str;
+    public kt3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        wr1.r(paint, Paint.Style.STROKE, 1.25f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qhe qheVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                qheVar.a(str);
-                break;
-            default:
-                an.h3(new wg9(qheVar, gg9.c(str, an.M(240.0f), nb4.c, 0.75f, null), (byte) 7));
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + an.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - an.M(f2));
+        this.b.lineTo(an.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + an.M(f2));
+        canvas.drawPath(this.b, paint2);
     }
 
-    public /* synthetic */ kt3(String str, qhe qheVar) {
-        this.b = str;
-        this.c = qheVar;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.c + 3.0f + 1.0f);
     }
 }

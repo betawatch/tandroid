@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class c6g {
-    public final uuf a;
-    public final d6g b;
+public final class c6g implements f68 {
+    public static final c6g a = new c6g();
 
-    public c6g(uuf uufVar, String str, Object[] objArr) {
-        this.a = uufVar;
-        this.b = new d6g(uufVar.getClass(), str, objArr);
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

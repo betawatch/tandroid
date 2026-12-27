@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements hrd {
+public class RadialProgressView extends View implements ypd {
     public float H;
     public float I;
     public int J;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements hrd {
     public boolean L;
     public float M;
     public boolean N;
-    public final krd O;
+    public final bqd O;
     public int P;
     public int Q;
     public long a;
@@ -37,15 +37,15 @@ public class RadialProgressView extends View implements hrd {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, krd krdVar) {
+    public RadialProgressView(Context context, bqd bqdVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = ord.b6;
+        int i = fqd.b6;
         this.P = i;
-        this.O = krdVar;
+        this.O = bqdVar;
         this.y = an.M(40.0f);
-        this.r = ord.u0(i, krdVar);
+        this.r = fqd.u0(i, bqdVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements hrd {
         b(j);
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.P));
     }
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements hrd {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(ord.u0(i, this.O));
+        setProgressColor(fqd.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -238,13 +238,13 @@ public class RadialProgressView extends View implements hrd {
         this.h = z;
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = ord.u0(this.P, this.O);
+                    int u0 = fqd.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements hrd {
                     }
                 }
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
     }

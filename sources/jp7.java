@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jp7 extends z91 {
-    public final /* synthetic */ kq7 e;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-    public jp7(kq7 kq7Var) {
-        this.e = kq7Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class jp7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
+
+    public jp7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override // z91
-    public final boolean b(Object obj) {
-        return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof jp7) {
+            return this.a.equals(((jp7) obj).a);
+        }
+        return false;
     }
 
-    @Override // z91
-    public final void e(int i, Object obj, jhe jheVar) {
-        this.e.getMessagesStorage().a.b(new fp7(i, (e) jheVar, (byte) 1));
-    }
-
-    @Override // z91
-    public final void f(int i, Object obj, long j, y91 y91Var) {
-        m5d m5dVar = new m5d();
-        m5dVar.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(m5dVar, new gp7(y91Var, (byte) 1));
-    }
-
-    @Override // z91
-    public final void g(int i, Object obj, Object obj2) {
-        at7.b0(i).a.b(new f53(i, obj2, (byte) 27));
-    }
-
-    @Override // z91
-    public final void h(int i, long j) {
-        this.e.d4.edit().putLong("effects_last_" + i, j).apply();
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        serializedData.writeInt32(strArr != null ? strArr.length : 0);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

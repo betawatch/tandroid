@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.view.MotionEvent;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ag0 extends ImageView {
     public long a;
@@ -19,7 +19,7 @@ public final class ag0 extends ImageView {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qhe qheVar;
+        ege egeVar;
         int action = motionEvent.getAction();
         bg0 bg0Var = this.b;
         if (action == 0) {
@@ -29,11 +29,11 @@ public final class ag0 extends ImageView {
             this.a = System.currentTimeMillis();
             bg0Var.b = true;
             bg0Var.c = false;
-            an.i3(new bf(bg0Var, e38.U5, (byte) 9), 350L);
+            an.i3(new bf(bg0Var, q28.U5, (byte) 9), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             bg0Var.b = false;
-            if (!bg0Var.c && (qheVar = bg0Var.d) != null) {
-                qheVar.a(Boolean.FALSE);
+            if (!bg0Var.c && (egeVar = bg0Var.d) != null) {
+                egeVar.a(Boolean.FALSE);
                 try {
                     bg0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

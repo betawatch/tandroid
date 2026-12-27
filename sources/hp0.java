@@ -12,7 +12,7 @@ import android.text.style.ReplacementSpan;
 import android.util.Pair;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class hp0 extends ReplacementSpan {
     public final Drawable a;
@@ -23,19 +23,19 @@ public final class hp0 extends ReplacementSpan {
     public final TextPaint f;
     public final int h;
 
-    public hp0(wf2 wf2Var, TextPaint textPaint, int i) {
+    public hp0(vf2 vf2Var, TextPaint textPaint, int i) {
         this.f = textPaint;
         hp hpVar = new hp(false, false, true);
         this.e = hpVar;
-        hpVar.n(0.3f, 250L, d93.h);
-        hpVar.setCallback(wf2Var);
+        hpVar.n(0.3f, 250L, c93.h);
+        hpVar.setCallback(vf2Var);
         hpVar.w(an.M(11.5f));
         hpVar.x(an.o());
         hpVar.t("", true, true);
         hpVar.b = 17;
-        Drawable mutate = wf2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
+        Drawable mutate = vf2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
         this.a = mutate;
-        Drawable mutate2 = wf2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
+        Drawable mutate2 = vf2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
         this.b = mutate2;
         mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
         mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
@@ -43,9 +43,9 @@ public final class hp0 extends ReplacementSpan {
         hpVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    public static Pair a(wf2 wf2Var, TextPaint textPaint, int i) {
+    public static Pair a(vf2 vf2Var, TextPaint textPaint, int i) {
         SpannableString spannableString = new SpannableString("d");
-        hp0 hp0Var = new hp0(wf2Var, textPaint, i);
+        hp0 hp0Var = new hp0(vf2Var, textPaint, i);
         spannableString.setSpan(hp0Var, 0, 1, 33);
         return new Pair(spannableString, hp0Var);
     }

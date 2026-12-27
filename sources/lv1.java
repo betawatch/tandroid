@@ -1,48 +1,66 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lv1 extends st8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ rx1 c;
+public final class lv1 extends ss8 {
+    public final /* synthetic */ hh7 a;
+    public final /* synthetic */ f17 b;
+    public final /* synthetic */ qx1 c;
 
-    public lv1(rx1 rx1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = rx1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public lv1(qx1 qx1Var, hh7 hh7Var, f17 f17Var) {
+        this.c = qx1Var;
+        this.a = hh7Var;
+        this.b = f17Var;
     }
 
-    @Override // st8, yt8
-    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
+    @Override // ss8, ys8
+    public final void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2) {
+        qx1 qx1Var = this.c;
+        if (qx1Var.M5 != this.a) {
+            return;
         }
-        this.c.Nb(i2, arrayList, z, z2);
+        f17 f17Var = this.b;
+        if (f17Var.w || f17Var.v || f17Var.u || dieVar != null) {
+            qx1Var.K(f17Var, dieVar, z, i2, z2, 0L);
+        } else {
+            qx1Var.e0.x0();
+        }
     }
 
-    @Override // st8, yt8
-    public final boolean T() {
-        return false;
+    @Override // ss8, ys8
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.m7(this.a, null, i, z, true);
     }
 
-    @Override // st8, yt8
-    public final qz5 k(int i) {
+    @Override // ss8, ys8
+    public final boolean P() {
+        qx1 qx1Var = this.c;
+        if (qx1Var.e0 == null || !qx1Var.g8()) {
+            return false;
+        }
+        qx1Var.e0.W();
+        return true;
+    }
+
+    @Override // ss8, ys8
+    public final hh7 V() {
+        hh7 hh7Var = this.c.M5;
+        hh7 hh7Var2 = this.a;
+        if (hh7Var == hh7Var2) {
+            return hh7Var2;
+        }
         return null;
     }
 
-    @Override // st8, yt8
-    public final boolean w(int i) {
-        return this.b[i];
+    @Override // ss8, ys8
+    public final void f(CharSequence charSequence) {
+        this.c.e0.W1(charSequence, false);
     }
 
-    @Override // st8, yt8
-    public final int D(int i, sje sjeVar) {
-        return i;
+    @Override // ss8, ys8
+    public final boolean h() {
+        return false;
     }
 }

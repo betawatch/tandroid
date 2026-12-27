@@ -1,175 +1,112 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Debug;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.telegram.utils.twidget.z;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wbb implements Runnable {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class wbb extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final go d;
+    private final Path e;
+    public final iib f;
+    public int g;
+    public int h;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    pxe pxeVar = new pxe();
-                    k0f k0fVar = pxeVar.r0;
-                    if (k0fVar != null) {
-                        k0fVar.b(false);
-                    }
-                    if (pxeVar.o0) {
-                        pxeVar.Q0 = false;
-                        pxeVar.n0 = 1;
-                        zt1 zt1Var = pxeVar.A0;
-                        if (zt1Var != null) {
-                            zt1Var.setPosition(1);
-                        }
-                    } else {
-                        pxeVar.Q0 = true;
-                    }
-                    T.presentFragment(pxeVar);
-                    return;
-                }
-                return;
-            case 1:
-                oz0.H.a();
-                return;
-            case 2:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new wib());
-                    return;
-                }
-                return;
-            case 3:
-                e38.f(mfe.w0).m(e38.y3, new Object[0]);
-                return;
-            case 4:
-                kq7.g1().edit().putInt("storydualhint", kq7.g1().getInt("storydualhint", 0) + 1).apply();
-                return;
-            case 5:
-                j0c.x = null;
-                return;
-            case 6:
-                SharedPreferences.Editor edit = kq7.g1().edit();
-                xqd.f = Boolean.TRUE;
-                edit.putBoolean("nothanos", true).apply();
-                return;
-            case 7:
-                SharedPreferences.Editor edit2 = kq7.g1().edit();
-                xqd.f = Boolean.TRUE;
-                edit2.putBoolean("nothanos", true).apply();
-                return;
-            case 8:
-                ord.N = false;
-                ord.B(false);
-                return;
-            case 9:
-                v6e.X = null;
-                HashMap hashMap = v6e.W;
-                ArrayList arrayList = new ArrayList(hashMap.values());
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    v6e.B((vh7) obj);
-                }
-                hashMap.clear();
-                return;
-            case 10:
-                if (VoIPService.getSharedState() != null) {
-                    VoIPService.getSharedState().acceptIncomingCall();
-                    return;
-                }
-                return;
-            case 11:
-                sre.b();
-                return;
-            case 12:
-                tre.d();
-                return;
-            case 13:
-                VoIPPreNotificationService.lambda$dismiss$5();
-                return;
-            case 14:
-                VoIPService.lambda$startConferenceGroupCall$38();
-                return;
-            case 15:
-                VoIPService.lambda$startOutgoingCall$6();
-                return;
-            case 16:
-                VoIPService.lambda$startGroupCall$27();
-                return;
-            case 17:
-                VoIPService.lambda$onDestroy$94();
-                return;
-            case 18:
-                VoIPService.lambda$acceptIncomingCall$97();
-                return;
-            case 19:
-                VoIPService.lambda$configureDeviceForCall$107();
-                return;
-            case 20:
-                PhotoViewer.s0().B(false, false);
-                return;
-            case 21:
-                return;
-            case 22:
-                break;
-            case 23:
-                v7f.i();
-                return;
-            default:
-                if (z.a()) {
-                    v7f.f.clear();
-                    Iterator it = v7f.a.values().iterator();
-                    while (it.hasNext()) {
-                        b8f b8fVar = ((r7f) it.next()).v;
-                        if (b8fVar != null && b8fVar.e != null) {
-                            b8fVar.n();
-                        }
-                    }
-                    return;
-                }
-                return;
+    public wbb() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new go(1.0f, new ubb((Object) this, (byte) 1), 0L, 420L, c93.h);
+        this.e = new Path();
+        this.f = new iib(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(an.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(an.O(0.6666667f));
+    }
+
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
         }
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.f(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        an.P.set(getBounds());
+        float M = an.M(24.0f);
+        int i = 0;
+        float f = this.d.f(false, 1.0f);
         while (true) {
-            try {
-                synchronized (tpf.a) {
-                    while (tpf.b == 0) {
-                        tpf.a.wait();
-                    }
-                }
-                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
-                if (nativeHeapAllocatedSize > 419430400) {
-                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
-                    WidgetEngineService.exitNow(1);
-                }
-                Thread.sleep(500L);
-            } catch (InterruptedException unused) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = an.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                iib iibVar = this.f;
+                iibVar.g(rectF);
+                iibVar.h = 30.0f;
+                iibVar.d();
+                iibVar.a(canvas, fqd.q1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                an.Q(canvas, rectF, M);
                 return;
             }
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = an.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
         }
     }
 
-    public /* synthetic */ wbb(byte b) {
-        this.a = b;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    private final void a() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

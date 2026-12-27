@@ -1,67 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ky1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ky1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
 
-    public /* synthetic */ ky1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+    public /* synthetic */ ky1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                float f5 = ChatActivityEnterView.s9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.I7 = kl4.z(1.0f, f4, floatValue, f4);
-                chatActivityEnterView.J7 = kl4.z(1.0f, f3, floatValue, f3);
-                chatActivityEnterView.K7 = kl4.z(1.0f, f2, floatValue, f2);
-                chatActivityEnterView.L7 = kl4.z(1.0f, f, floatValue, f);
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
+                float f = ChatActivityEnterView.s9;
+                o02 o02Var = chatActivityEnterView.I0;
+                if (o02Var != null && o02Var.length() > 0) {
+                    break;
                 }
-                l lVar = chatActivityEnterView.G2;
-                if (lVar != null) {
-                    lVar.invalidate();
-                }
-                chatActivityEnterView.invalidate();
                 break;
             default:
-                float f6 = ChatActivityEnterView.s9;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float z = kl4.z(f3, f4, floatValue2, f4);
-                iqa iqaVar = chatActivityEnterView.t0;
-                if (iqaVar != null) {
-                    iqaVar.setAlpha(((f - f2) * floatValue2) + f2);
-                    chatActivityEnterView.t0.setTranslationX(z);
-                }
-                chatActivityEnterView.U0.setTranslationX(z);
-                chatActivityEnterView.K = z;
-                chatActivityEnterView.I2();
+                float f2 = ChatActivityEnterView.s9;
                 break;
         }
+        return chatActivityEnterView.q1(view);
     }
 }

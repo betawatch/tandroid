@@ -1,44 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum zzd extends u0e {
-    public zzd() {
-        super("BeforeDoctypeName", 51);
+public final class zzd extends yne {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ a0e c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public zzd(a0e a0eVar, int i) {
+        this.c = a0eVar;
+        this.b = i;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        vxd vxdVar = eydVar.m;
-        boolean o = in1Var.o();
-        a0e a0eVar = u0e.t0;
-        if (o) {
-            vxdVar.s();
-            eydVar.c = a0eVar;
+    @Override // yne, xne
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // yne, xne
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // xne
+    public final void c() {
+        if (this.a) {
             return;
         }
-        char d = in1Var.d();
-        if (d == 0) {
-            eydVar.m(this);
-            vxdVar.s();
-            vxdVar.e.append((char) 65533);
-            eydVar.c = a0eVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == 65535) {
-                eydVar.l(this);
-                vxdVar.s();
-                eydVar.j();
-                eydVar.c = u0e.a;
-                return;
-            }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
-            }
-            vxdVar.s();
-            vxdVar.e.append(d);
-            eydVar.c = a0eVar;
-        }
+        this.c.a.setVisibility(this.b);
     }
 }

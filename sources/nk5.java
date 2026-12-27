@@ -1,36 +1,33 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class nk5 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pl5 b;
+public final class nk5 implements m28 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    public /* synthetic */ nk5(pl5 pl5Var, byte b) {
-        this.a = b;
-        this.b = pl5Var;
+    public nk5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        pl5 pl5Var = this.b;
-        switch (b) {
-            case 0:
-                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                pl5Var.S3.h(null);
-                an.a4(pl5Var.d4);
-                pl5Var.b.requestLayout();
-                break;
-            default:
-                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                pl5Var.S3.h(null);
-                an.a4(pl5Var.d4);
-                pl5Var.b.requestLayout();
-                break;
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        vg2 vg2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            q28.e().n(this, q28.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (vg2Var = sharedInstance.groupCall) == null || (groupCall = vg2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            nl5.O0(this.b, this.c, null, null, false, null);
         }
-        return false;
     }
 }

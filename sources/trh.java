@@ -1,33 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.Parcelable;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Matcher;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class trh implements wrh {
-    public final wrh[] a;
+public final class trh extends mp9 {
+    public final /* synthetic */ q6a a;
 
-    public trh(wrh... wrhVarArr) {
-        this.a = wrhVarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public trh(q6a q6aVar, Looper looper) {
+        super(looper);
+        this.a = q6aVar;
+        Looper.getMainLooper();
     }
 
-    @Override // wrh
-    public final lsh zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            wrh wrhVar = this.a[i];
-            if (wrhVar.zzc(cls)) {
-                return wrhVar.zzb(cls);
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        q6a q6aVar = this.a;
+        q6aVar.getClass();
+        if (message != null) {
+            Object obj = message.obj;
+            if (obj instanceof Intent) {
+                Intent intent = (Intent) obj;
+                intent.setExtrasClassLoader(new lrf());
+                if (intent.hasExtra("google.messenger")) {
+                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
+                    if (parcelableExtra instanceof qxf) {
+                        q6aVar.g = (qxf) parcelableExtra;
+                    }
+                    if (parcelableExtra instanceof Messenger) {
+                        q6aVar.f = (Messenger) parcelableExtra;
+                    }
+                }
+                Intent intent2 = (Intent) message.obj;
+                String action = intent2.getAction();
+                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
+                    if (Log.isLoggable("Rpc", 3)) {
+                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
+                        return;
+                    }
+                    return;
+                }
+                String stringExtra = intent2.getStringExtra("registration_id");
+                if (stringExtra == null) {
+                    stringExtra = intent2.getStringExtra("unregistered");
+                }
+                if (stringExtra != null) {
+                    Matcher matcher = q6a.j.matcher(stringExtra);
+                    if (!matcher.matches()) {
+                        if (Log.isLoggable("Rpc", 3)) {
+                            Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
+                            return;
+                        }
+                        return;
+                    }
+                    String group = matcher.group(1);
+                    String group2 = matcher.group(2);
+                    if (group != null) {
+                        Bundle extras = intent2.getExtras();
+                        extras.putString("registration_id", group2);
+                        q6aVar.b(group, extras);
+                        return;
+                    }
+                    return;
+                }
+                String stringExtra2 = intent2.getStringExtra("error");
+                if (stringExtra2 == null) {
+                    Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
+                    return;
+                }
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
+                }
+                if (!stringExtra2.startsWith("|")) {
+                    y3b y3bVar = q6aVar.a;
+                    synchronized (y3bVar) {
+                        for (int i = 0; i < y3bVar.c; i++) {
+                            q6aVar.b((String) y3bVar.f(i), intent2.getExtras());
+                        }
+                    }
+                    return;
+                }
+                String[] split = stringExtra2.split("\\|");
+                if (split.length <= 2 || !Objects.equals(split[1], "ID")) {
+                    Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
+                    return;
+                }
+                String str = split[2];
+                String str2 = split[3];
+                if (str2.startsWith(":")) {
+                    str2 = str2.substring(1);
+                }
+                q6aVar.b(str, intent2.putExtra("error", str2).getExtras());
+                return;
             }
         }
-        y5f.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // wrh
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        Log.w("Rpc", "Dropping invalid message");
     }
 }

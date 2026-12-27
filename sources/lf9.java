@@ -1,66 +1,69 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class lf9 extends c4 {
-    public static final Parcelable.Creator<lf9> CREATOR;
-    public final pf9 a;
-    public final kmg b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class lf9 extends un9 {
+    public final /* synthetic */ gg9 c;
 
-    static {
-        luf.y(2, kwf.a, kwf.b);
-        CREATOR = new zgf((byte) 27);
+    public lf9(gg9 gg9Var) {
+        this.c = gg9Var;
     }
 
-    public lf9(String str, byte[] bArr, ArrayList arrayList) {
-        kmg kmgVar = kmg.c;
-        kmg o = kmg.o(bArr.length, bArr);
-        g4h.h(str);
-        try {
-            this.a = pf9.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (of9 e) {
-            throw new IllegalArgumentException(e);
+    @Override // un9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        gg9 gg9Var = this.c;
+        pf9 pf9Var = (pf9) gg9Var.n.get(gg9Var.f(i));
+        return (pf9Var.b == null || i != pf9Var.d) ? 1 : 0;
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        gg9 gg9Var = this.c;
+        pf9 pf9Var = (pf9) gg9Var.n.get(gg9Var.f(i));
+        int i2 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i2 != 0) {
+            ((mf9) view).set((TLRPC.Document) pf9Var.c.get((i - pf9Var.d) - (pf9Var.b == null ? 0 : 1)));
+            return;
+        }
+        of9 of9Var = (of9) view;
+        String str = pf9Var.b;
+        int i3 = (gg9Var.x || pf9Var.a != 2) ? 0 : 1;
+        TextView textView = of9Var.b;
+        TextView textView2 = of9Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(of9Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = an.M(15.0f) + (i3 != 0 ? an.M(6.0f) + an.M(20.0f) + an.M(12.0f) + ((int) Math.ceil(g09.e(textView, textView.getPaint()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lf9)) {
-            return false;
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        View mf9Var;
+        gg9 gg9Var = this.c;
+        if (i == 0) {
+            mf9Var = new of9(gg9Var, viewGroup.getContext());
+            mf9Var.setLayoutParams(new co9(-1, an.M(44.0f)));
+        } else {
+            mf9Var = new mf9(viewGroup.getContext(), gg9Var.a);
+            mf9Var.setLayoutParams(new co9(-1, -2));
         }
-        lf9 lf9Var = (lf9) obj;
-        ArrayList arrayList = lf9Var.c;
-        if (!this.a.equals(lf9Var.a) || !a3h.a(this.b, lf9Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = o0g.b(this.b.p());
-        return w50.k(ayb.m("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        this.a.getClass();
-        g6h.l(parcel, 2, "public-key");
-        g6h.c(parcel, 3, this.b.p());
-        g6h.p(parcel, 4, this.c);
-        g6h.s(parcel, r);
+        return new kf9(mf9Var);
     }
 }

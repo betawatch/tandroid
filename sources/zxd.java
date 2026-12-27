@@ -1,159 +1,31 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class zxd extends b76 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public u00 m;
-
-    public zxd(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+public enum zxd extends izd {
+    public zxd() {
+        super("Rcdata", 2);
     }
 
-    public final void A() {
-        if (this.m == null) {
-            this.m = new u00();
-        }
-        String str = this.g;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            String trim = str.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
-                u00 u00Var = this.m;
-                String str2 = this.g;
-                int c = u00Var.c(str2);
-                if (c != -1) {
-                    u00Var.c[c] = sb2;
-                } else {
-                    int i = u00Var.a;
-                    int i2 = i + 1;
-                    if (i2 < i) {
-                        po6.j("Must be true");
-                        return;
-                    }
-                    String[] strArr = u00Var.b;
-                    int length = strArr.length;
-                    if (length < i2) {
-                        int i3 = length >= 4 ? i << 1 : 4;
-                        if (i2 <= i3) {
-                            i2 = i3;
-                        }
-                        String[] strArr2 = new String[i2];
-                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                        u00Var.b = strArr2;
-                        String[] strArr3 = u00Var.c;
-                        String[] strArr4 = new String[i2];
-                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                        u00Var.c = strArr4;
-                    }
-                    String[] strArr5 = u00Var.b;
-                    int i4 = u00Var.a;
-                    strArr5[i4] = str2;
-                    u00Var.c[i4] = sb2;
-                    u00Var.a = i4 + 1;
-                }
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        char i = hn1Var.i();
+        if (i == 0) {
+            swdVar.m(this);
+            hn1Var.a();
+            swdVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                swdVar.a(izd.d);
+                return;
+            }
+            if (i == '<') {
+                swdVar.a(izd.s);
+            } else if (i != 65535) {
+                swdVar.h(hn1Var.g('&', '<', 0));
+            } else {
+                swdVar.g(new kwd());
             }
         }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        b76.t(sb);
-        this.i = null;
-    }
-
-    @Override // b76
-    /* renamed from: B, reason: merged with bridge method [inline-methods] */
-    public zxd s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        b76.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
-        } else {
-            sb.append(str);
-        }
-    }
-
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
-        }
-    }
-
-    public final void y(String str) {
-        String str2 = this.e;
-        if (str2 != null) {
-            str = str2.concat(str);
-        }
-        this.e = str;
-        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        po6.j("Must be false");
-        return null;
     }
 }

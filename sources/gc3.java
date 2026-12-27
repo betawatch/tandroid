@@ -1,49 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gc3 implements qm0 {
-    public static final ozb e = q7h.a(new d70((byte) 1));
-    public final ru7 a;
-    public final sa7 b;
-    public final BitmapFactory.Options c;
-    public final int d;
+public class gc3 extends IOException {
+    public final int a;
 
-    public gc3(bsh bshVar) {
-        this.b = new sa7((Context) bshVar.b, (byte) 20);
-        ru7 ru7Var = (ru7) bshVar.c;
-        if (ru7Var == null) {
-            ru7Var = (ru7) e.get();
-            ru7Var.getClass();
-        }
-        this.a = ru7Var;
-        this.c = (BitmapFactory.Options) bshVar.d;
-        this.d = bshVar.a;
+    public gc3(int i) {
+        this.a = i;
     }
 
-    @Override // qm0
-    public final xk6 M(t67 t67Var) {
-        byte[] bArr = t67Var.k;
-        if (bArr != null) {
-            return S(bArr);
-        }
-        Uri uri = t67Var.n;
-        if (uri != null) {
-            return a(uri);
-        }
-        return null;
+    public gc3(Exception exc, int i) {
+        super(exc);
+        this.a = i;
     }
 
-    @Override // qm0
-    public final xk6 S(byte[] bArr) {
-        return this.a.a(new fc3(this, bArr, (byte) 0));
+    public gc3(String str, int i) {
+        super(str);
+        this.a = i;
     }
 
-    public final xk6 a(Uri uri) {
-        return this.a.a(new fc3(this, uri, (byte) 1));
+    public gc3(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

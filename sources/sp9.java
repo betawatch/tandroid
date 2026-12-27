@@ -1,15 +1,16 @@
 // default package
 
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public interface sp9 {
-    boolean B(int i);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class sp9 extends c4 {
+    public static final Parcelable.Creator<sp9> CREATOR = new aa7((byte) 16);
 
-    void e(boolean z);
-
-    boolean m(int i);
-
-    void v(View view, boolean z);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        s4h.s(parcel, s4h.r(parcel, 20293));
+    }
 }

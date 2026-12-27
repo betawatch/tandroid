@@ -1,64 +1,32 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mt7 {
-    public final kt7[] a;
-    public final long b;
+public final class mt7 extends bqa {
+    public final ArrayList a;
 
-    public mt7(List list) {
-        this((kt7[]) list.toArray(new kt7[0]));
-    }
-
-    public final mt7 a(kt7... kt7VarArr) {
-        if (kt7VarArr.length == 0) {
-            return this;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public mt7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
         }
-        String str = ghe.a;
-        kt7[] kt7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(kt7VarArr2, kt7VarArr2.length + kt7VarArr.length);
-        System.arraycopy(kt7VarArr, 0, copyOf, kt7VarArr2.length, kt7VarArr.length);
-        return new mt7(this.b, (kt7[]) copyOf);
+        this.a = arrayList;
     }
 
-    public final mt7 b(mt7 mt7Var) {
-        return mt7Var == null ? this : a(mt7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mt7.class == obj.getClass()) {
-            mt7 mt7Var = (mt7) obj;
-            if (Arrays.equals(this.a, mt7Var.a) && this.b == mt7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return q0h.b(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        sb.append(j == -9223372036854775807L ? "" : qz6.m(j, ", presentationTimeUs="));
-        return sb.toString();
-    }
-
-    public mt7(long j, kt7... kt7VarArr) {
-        this.b = j;
-        this.a = kt7VarArr;
-    }
-
-    public mt7(kt7... kt7VarArr) {
-        this(-9223372036854775807L, kt7VarArr);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mt7(ArrayList arrayList, String str, mt7 mt7Var) {
+        super(str, mt7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

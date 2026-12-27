@@ -1,23 +1,9 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public interface jn6 {
+    boolean a();
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jn6 {
-    public long a;
-    public kc3 b;
-    public long c;
-    public Uri d;
-    public Map e = yq9.h;
-    public long f;
-    public long g;
-
-    public jn6(long j, kc3 kc3Var, long j2) {
-        this.a = j;
-        this.b = kc3Var;
-        this.d = kc3Var.a;
-        this.c = j2;
-    }
+    void setLoading(boolean z);
 }

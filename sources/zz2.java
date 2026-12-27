@@ -1,35 +1,10 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class zz2 extends ContentObserver {
-    public final wd a;
-    public final /* synthetic */ b03 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zz2(b03 b03Var) {
-        super(null);
-        this.b = b03Var;
-        this.a = new wd((byte) 25);
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
-        }
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zz2 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

@@ -1,161 +1,209 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.RectF;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b69 implements zs4, ve, s78, z59, eo9, ag4, reb, po5, rs7, qb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class b69 extends t0b {
+    public boolean n2;
+    public final /* synthetic */ ProfileActivity o2;
 
-    public /* synthetic */ b69(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b69(ProfileActivity profileActivity, Context context, long j, l0b l0bVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, bqd bqdVar, go0 go0Var) {
+        super(context, j, l0bVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, bqdVar, go0Var);
+        this.o2 = profileActivity;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
-        RectF rectF = ProfileActivity.o7;
-        int i = w9fVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.e7 = i;
-        FrameLayout frameLayout = profileActivity.H5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.e7 + profileActivity.d7;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.H5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.R != null) {
-            profileActivity.M1();
-            uya uyaVar = profileActivity.R.O;
-            if (uyaVar != null) {
-                uyaVar.setButtonOffset(profileActivity.e7 + profileActivity.d7);
-            }
-        }
-        return w9f.b;
-    }
-
-    @Override // ag4
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        RectF rectF = ProfileActivity.o7;
-        this.b.g4();
-    }
-
-    @Override // eo9
-    public final boolean e(int i, View view) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        m99 m99Var = profileActivity.e;
-        if (m99Var.x || m99Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.D0, profileActivity.getParentActivity());
-        String M0 = qo6.M0(2131751979, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        dfVar.X = qo6.M0(2131751984, null);
-        alertDialog$Builder.j(qo6.M0(2131752022, null), new b69(profileActivity, (byte) 1));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-        profileActivity.showDialog(dfVar);
-        TextView textView = (TextView) dfVar.d(-1);
-        if (textView != null) {
-            qsd.X(textView, ord.k7, null);
-        }
-        return true;
-    }
-
-    @Override // po5
-    public final void h(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.o7;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.y2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.y2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.y2.participants.participants.get(i2).user_id));
-            }
-        }
-        profileActivity.getMessagesController().l(profileActivity.I2, profileActivity, arrayList, i, new ey(arrayList2, (byte) 13), new ey(profileActivity, (byte) 14), new m98((Object) profileActivity, (Object) arrayList2, (Object) hashSet, (byte) 23));
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                m99 m99Var = profileActivity.e;
-                m99Var.w.clear();
-                kq7.g1().edit().remove("settingsSearchRecent2").commit();
-                m99Var.f();
-                break;
-            case 2:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.getClass();
-                pxa.k = null;
-                pxa.l = null;
-                pxa.z();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                break;
-            case 6:
-                RectF rectF3 = ProfileActivity.o7;
-                a79 a79Var = profileActivity.R;
-                if (a79Var != null) {
-                    a79Var.J();
-                    break;
+    @Override // t0b
+    public final void P0(SparseArray sparseArray) {
+        ProfileActivity profileActivity = this.o2;
+        if (profileActivity.v1) {
+            int size = sparseArray.size();
+            int selectedTab = getSelectedTab();
+            char c = (t0b.z0(selectedTab) || selectedTab == 8) ? (char) 0 : selectedTab == 9 ? (char) 1 : (char) 65535;
+            if (c >= 0) {
+                if (c == 0) {
+                    profileActivity.X1(size);
                 }
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.getMessagesController().u(profileActivity.h1);
-                if (x51.a(profileActivity)) {
-                    x51.d(profileActivity, true).j();
-                    break;
-                }
-                break;
+                profileActivity.L5[c].c(size, true);
+            }
         }
     }
 
-    @Override // rs7
-    public final void p(boolean z) {
+    @Override // t0b
+    public final void Q0() {
+        FrameLayout frameLayout;
+        b69 b69Var;
+        ProfileActivity profileActivity = this.o2;
+        if (!profileActivity.v1 || (frameLayout = profileActivity.I5[0]) == null || (b69Var = profileActivity.R) == null) {
+            return;
+        }
+        ProfileActivity.M3(frameLayout, 1.0f - b69Var.getBottomButtonStoriesVisibility());
+    }
+
+    @Override // t0b
+    public final void S1(boolean z) {
+        int i;
+        int i2;
+        super.S1(z);
+        ProfileActivity profileActivity = this.o2;
+        boolean z2 = profileActivity.w1;
+        vxa vxaVar = this.O;
+        if (z2 && !profileActivity.z1 && this.z0.e(14)) {
+            if (!this.n2 && (i2 = profileActivity.x1) > 0 && vxaVar != null) {
+                this.n2 = true;
+                vxaVar.U = i2;
+                vxaVar.e();
+            }
+            profileActivity.z1 = true;
+            l1(14);
+            return;
+        }
+        if (!profileActivity.w1 || !profileActivity.z1 || this.n2 || (i = profileActivity.x1) <= 0 || vxaVar == null) {
+            return;
+        }
+        this.n2 = true;
+        vxaVar.U = i;
+        vxaVar.e();
+    }
+
+    @Override // t0b
+    public final boolean U0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
+        return this.o2.h(chatParticipant, z, false, view);
+    }
+
+    @Override // t0b
+    public final void W0() {
         RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.M1 = (byte) 0;
-        e38 notificationCenter = profileActivity.getNotificationCenter();
-        int i = e38.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(e38.L2, Long.valueOf(-profileActivity.I2.id), null, profileActivity.I2, Boolean.valueOf(z));
+        ProfileActivity profileActivity = this.o2;
+        profileActivity.u4(true);
+        b69 b69Var = profileActivity.R;
+        boolean z = b69Var != null && b69Var.q0();
+        if (profileActivity.I6 != z) {
+            profileActivity.I6 = z;
+            if (z) {
+                profileActivity.H3(false);
+                an.h3(new xi6(profileActivity, (byte) 4));
+            }
+        }
     }
 
-    @Override // zs4
-    public final boolean run() {
+    @Override // t0b
+    public final void X0(boolean z) {
+        int i;
+        ProfileActivity profileActivity = this.o2;
+        Activity parentActivity = profileActivity.getParentActivity();
+        i = ((e) profileActivity).classGuid;
+        an.C2(parentActivity, i);
+        profileActivity.a.I0();
+        profileActivity.c0.setPivotY((profileActivity.b0.getMeasuredHeight() / 2.0f) + profileActivity.b0.getPivotY());
+        profileActivity.c0.setPivotX(r0.getMeasuredWidth() / 2.0f);
+        an.Y3(profileActivity.c0, !z, 0.95f, true, true);
+        profileActivity.F4(false);
+    }
+
+    @Override // t0b
+    public final void Y0() {
+        this.o2.c0();
+    }
+
+    @Override // t0b
+    public final void Z0(float f) {
+        Q0();
+        ProfileActivity profileActivity = this.o2;
+        b69 b69Var = profileActivity.R;
+        if (b69Var == null || !profileActivity.v1) {
+            return;
+        }
+        if (profileActivity.I5[0] != null) {
+            profileActivity.I5[0].setTranslationX(b69Var.b0(8, true));
+        }
+        if (profileActivity.I5[1] != null) {
+            profileActivity.I5[1].setTranslationX(profileActivity.R.b0(9, false));
+        }
+        profileActivity.X1(profileActivity.a7);
+        profileActivity.g4();
+    }
+
+    @Override // t0b
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // t0b
+    public final int i1(int i) {
         RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        return profileActivity.H2 != null || profileActivity.K2();
+        return i;
     }
 
-    @Override // po5
-    public final void g(TLRPC.User user) {
+    @Override // t0b
+    public final boolean k0() {
+        ProfileActivity profileActivity = this.o2;
+        return profileActivity.l1 == profileActivity.getUserConfig().e() && !profileActivity.k1;
     }
 
-    @Override // ag4
-    public final void e0(float f, int i) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        an.h3(new vo8(this, (byte) 26));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0031, code lost:
+    
+        if (wp7.w1(r6).r5() != false) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0042  */
+    @Override // t0b
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void r1(boolean z) {
+        int i;
+        super.r1(z);
+        ProfileActivity profileActivity = this.o2;
+        if (profileActivity.v1) {
+            if (z) {
+                x1(null);
+            }
+            this.C1 = z;
+            int selectedTab = getSelectedTab() - 8;
+            if (selectedTab >= 0) {
+                boolean z2 = true;
+                if (selectedTab <= 1) {
+                    FrameLayout frameLayout = profileActivity.I5[selectedTab];
+                    if (!z) {
+                        if (selectedTab == 0) {
+                            i = ((e) profileActivity).currentAccount;
+                        }
+                        frameLayout.setVisibility(0);
+                        frameLayout.animate().translationY(!z2 ? ProfileActivity.p7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(c93.h).setUpdateListener(new jg6(this, (byte) 29)).withEndAction(new hj8((byte) 3, (Object) frameLayout, z2)).start();
+                    }
+                    z2 = false;
+                    frameLayout.setVisibility(0);
+                    frameLayout.animate().translationY(!z2 ? ProfileActivity.p7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(c93.h).setUpdateListener(new jg6(this, (byte) 29)).withEndAction(new hj8((byte) 3, (Object) frameLayout, z2)).start();
+                }
+            }
+        }
+    }
+
+    @Override // t0b
+    public final boolean x0() {
+        return this.o2.v1;
+    }
+
+    @Override // t0b
+    public final boolean y0() {
+        return this.o2.v1;
     }
 }

@@ -1,190 +1,179 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class aq7 {
-    public boolean b;
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int a = 0;
-    public final int[] g = new int[6];
-    public final int[] h = new int[6];
+public final class aq7 extends on9 implements m28 {
+    public bob H;
+    public final Context c;
+    public final qx1 f;
+    public int h;
+    public int n;
+    public final bqd s;
+    public final int w;
+    public final boolean x;
+    public String y;
+    public final HashSet d = new HashSet();
+    public final ArrayList e = new ArrayList();
+    public final int r = aee.w0;
+    public final o47 I = new o47(this, 11);
 
-    public static aq7 a(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return null;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        aq7 aq7Var = new aq7();
-        aq7Var.c = -1;
-        aq7Var.d = true;
-        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
-        int[] iArr = aq7Var.g;
-        iArr[0] = i;
-        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
-        iArr[1] = i2;
-        iArr[2] = i;
-        iArr[3] = i2;
-        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
-        iArr[4] = i3;
-        iArr[5] = i3;
-        System.arraycopy(iArr, 0, aq7Var.h, 0, 6);
-        aq7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
-        return aq7Var;
+    public aq7(Context context, qx1 qx1Var, bqd bqdVar, int i, boolean z) {
+        this.s = bqdVar;
+        this.c = context;
+        this.f = qx1Var;
+        this.w = i;
+        this.x = z;
     }
 
-    public static aq7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
-        if (tL_help_peerColorOption == null) {
-            return null;
-        }
-        aq7 aq7Var = new aq7();
-        aq7Var.c = tL_help_peerColorOption.color_id;
-        aq7Var.d = tL_help_peerColorOption.hidden;
-        int i = tL_help_peerColorOption.flags;
-        if ((i & 8) != 0) {
-            aq7Var.e = tL_help_peerColorOption.channel_min_level;
-        }
-        if ((i & 16) != 0) {
-            aq7Var.f = tL_help_peerColorOption.group_min_level;
-        }
-        System.arraycopy(p(tL_help_peerColorOption.colors), 0, aq7Var.g, 0, 6);
-        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, aq7Var.h, 0, 6);
-        return aq7Var;
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        int i = qo9Var.f;
+        return i == 0 || i == 2;
     }
 
-    public static int[] p(ikc ikcVar) {
-        ArrayList<Integer> arrayList;
-        int[] iArr = new int[6];
-        iArr[0] = 0;
-        iArr[1] = 0;
-        iArr[2] = 0;
-        iArr[3] = 0;
-        iArr[4] = 0;
-        iArr[5] = 0;
-        if (ikcVar instanceof kkc) {
-            arrayList = ((kkc) ikcVar).colors;
-        } else if (ikcVar instanceof jkc) {
-            jkc jkcVar = (jkc) ikcVar;
-            ArrayList<Integer> arrayList2 = jkcVar.palette_colors;
-            ArrayList<Integer> arrayList3 = jkcVar.bg_colors;
-            ArrayList<Integer> arrayList4 = jkcVar.story_colors;
-            ArrayList<Integer> arrayList5 = new ArrayList<>();
-            if (arrayList2 != null) {
-                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
-                    arrayList5.add(arrayList2.get(i));
-                }
+    public final Object E(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // un9
+    public final int b() {
+        return this.e.size() + this.n;
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        return i < this.e.size() ? 0 : 1;
+    }
+
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == q28.G5 && objArr[0] == this.H) {
+            f();
+        }
+    }
+
+    @Override // un9
+    public final void f() {
+        int b = b();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        HashSet hashSet = this.d;
+        hashSet.clear();
+        int i = this.w;
+        int i2 = this.r;
+        ArrayList arrayList2 = i == 0 ? c57.e0(i2).c1 : dr5.a(i2).b(i).a;
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            hh7 hh7Var = (hh7) arrayList2.get(i4);
+            if ((!hh7Var.J2() || hh7Var.V2) && !hashSet.contains(Integer.valueOf(hh7Var.i1()))) {
+                arrayList.add(hh7Var);
+                hashSet.add(Integer.valueOf(hh7Var.i1()));
             }
-            if (arrayList3 != null) {
-                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
-                    arrayList5.add(arrayList3.get(i2));
-                }
+        }
+        int i5 = this.n;
+        this.h = arrayList.size();
+        if (i != 0) {
+            if (!dr5.a(i2).b(i).n && this.h != 0) {
+                i3 = Utilities.j(dr5.a(i2).b(i).m - this.h, 3, 0);
             }
-            if (arrayList4 != null) {
-                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
-                    arrayList5.add(arrayList4.get(i3));
-                }
-            }
-            arrayList = arrayList5;
+            this.n = i3;
         } else {
-            arrayList = null;
-        }
-        if (arrayList != null) {
-            if (arrayList.size() > 0) {
-                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            if (!c57.e0(i2).a2() && this.h != 0) {
+                i3 = Utilities.j(c57.e0(i2).l0() - this.h, 3, 0);
             }
-            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
-                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
-            }
+            this.n = i3;
         }
-        return iArr;
-    }
-
-    public final int c(boolean z) {
-        return o(z) ? j(z) : h(z);
-    }
-
-    public final int d(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[3];
+        int b2 = b();
+        if (b >= b2) {
+            super.f();
+            return;
         }
-        return h(z);
+        if (i5 > 0) {
+            m(b - i5, i5);
+        }
+        p(b, b2 - b);
     }
 
-    public final int e(int i, krd krdVar) {
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        boolean z;
         int i2;
-        if (i < 0 || i > 5) {
-            return 0;
-        }
-        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
-            return (krdVar != null ? krdVar.a() : ord.I.o() ? this.h : this.g)[i];
-        }
-        return ord.u0(ord.l8[i2], krdVar);
-    }
-
-    public final int f() {
-        return (ord.I.o() ? this.h : this.g)[0];
-    }
-
-    public final int g() {
-        return (ord.I.o() ? this.h : this.g)[1];
-    }
-
-    public final int h(boolean z) {
-        return (z ? this.h : this.g)[1];
-    }
-
-    public final int i() {
-        return (ord.I.o() ? this.h : this.g)[2];
-    }
-
-    public final int j(boolean z) {
-        return (z ? this.h : this.g)[2];
-    }
-
-    public final int k() {
-        return (ord.I.o() ? this.h : this.g)[4];
-    }
-
-    public final int l(boolean z) {
-        return z ? this.f : this.e;
-    }
-
-    public final int m(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[4];
-        }
-        return j(z);
-    }
-
-    public final int n(boolean z) {
-        boolean o = o(z);
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        if (o) {
-            if (z) {
-                iArr = iArr2;
+        int i3 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i3 != 0) {
+            if (i3 == 2) {
+                ((zp7) view).a(this.H);
+                return;
             }
-            return iArr[5];
+            return;
         }
-        if (z) {
-            iArr = iArr2;
+        ul3 ul3Var = (ul3) view;
+        ul3Var.w2 = true;
+        hh7 hh7Var = (hh7) E(i);
+        long E0 = hh7.E0(hh7Var.k);
+        int i4 = hh7Var.k.date;
+        if (this.x) {
+            ul3Var.u0 = true;
+            long W1 = hh7Var.W1();
+            TLRPC.Message message = hh7Var.k;
+            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+            if (messageFwdHeader != null) {
+                i2 = messageFwdHeader.date;
+                if (i2 == 0) {
+                    int i5 = messageFwdHeader.saved_date;
+                    if (i5 != 0) {
+                        i2 = i5;
+                    }
+                }
+                z = false;
+                E0 = W1;
+            }
+            i2 = message.date;
+            z = false;
+            E0 = W1;
+        } else {
+            if (hh7Var.a4() || xg2.o0(this.r, E0)) {
+                E0 = hh7Var.d1();
+            }
+            z = true;
+            i2 = i4;
         }
-        return iArr[3];
+        ul3Var.b0(E0, hh7Var, i2, z, false);
+        ul3Var.setDialogCellDelegate(new xp7(this));
     }
 
-    public final boolean o(boolean z) {
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        int i = (z ? iArr2 : iArr)[5];
-        if (z) {
-            iArr = iArr2;
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        View ul3Var;
+        Context context = this.c;
+        if (i != 0) {
+            bqd bqdVar = this.s;
+            if (i != 1) {
+                ul3Var = i != 2 ? null : new zp7(context, bqdVar);
+            } else {
+                ht4 ht4Var = new ht4(context, bqdVar);
+                ht4Var.setIsSingleCell(true);
+                ht4Var.setViewType(7);
+                ul3Var = ht4Var;
+            }
+        } else {
+            ul3Var = new ul3(null, context, true, this.r, this.s);
         }
-        return i != iArr[0];
+        return cz6.h(ul3Var, ul3Var, -1, -2);
     }
 }

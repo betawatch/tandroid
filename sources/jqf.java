@@ -1,9 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class jqf {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+public final class jqf extends wmf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public jqf(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        ahh.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
+    }
 }

@@ -1,65 +1,136 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.view.SurfaceView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class fvb extends hvb {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+public final class fvb extends VideoPlayerHolderBase {
+    public boolean a;
+    public final /* synthetic */ gvb b;
 
-    public /* synthetic */ fvb(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
-    }
-
-    @Override // hvb
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                n79 n79Var = (n79) obj;
-                n79Var.U = false;
-                n79Var.invalidate();
-                break;
-            case 1:
-                fn8 x = ((ewb) obj).x();
-                if (x != null) {
-                    x.W(true);
-                    break;
-                }
-                break;
-            default:
-                vg0 vg0Var = (vg0) obj;
-                vg0Var.post(new oub(vg0Var, (byte) 2));
-                break;
+    public fvb(gvb gvbVar, SurfaceView surfaceView, yub yubVar) {
+        this.b = gvbVar;
+        if (gvbVar.a) {
+            with(surfaceView);
+        } else {
+            with(yubVar);
         }
     }
 
-    @Override // hvb
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                n79 n79Var = (n79) obj;
-                n79Var.U = true;
-                n79Var.invalidate();
-                break;
-            case 1:
-                fn8 x = ((ewb) obj).x();
-                if (x != null) {
-                    x.W(false);
-                }
-                mm8 mm8Var = this.f;
-                if (mm8Var != null) {
-                    mm8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                ((vg0) obj).setVisibility(0);
-                break;
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
+        return this.b.p1;
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
+        gvb gvbVar = this.b;
+        s50 s50Var = gvbVar.J0;
+        if (s50Var != null) {
+            s50Var.a = true;
+            this.firstFrameRendered = true;
+            s50Var.m();
+            if (!this.paused || gvbVar.G0 == null) {
+                return;
+            }
+            prepareStub();
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onStateChanged(boolean z, int i) {
+        if (i == 3 || i == 2) {
+            if (this.firstFrameRendered && i == 2) {
+                this.a = true;
+                final byte b = 0;
+                an.h3(new Runnable(this) { // from class: evb
+                    public final /* synthetic */ fvb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        fvb fvbVar = this.b;
+                        switch (b2) {
+                            case 0:
+                                fm8 x = fvbVar.b.x();
+                                if (x != null) {
+                                    em8 em8Var = x.s1;
+                                    if (em8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(x.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        w50.q(em8Var.a.id, sb);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                fm8 x2 = fvbVar.b.x();
+                                if (x2 != null) {
+                                    em8 em8Var2 = x2.s1;
+                                    if (em8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(x2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        w50.q(em8Var2.a.id, sb2);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+            }
+            if (this.a && i == 3) {
+                this.a = false;
+                final byte b2 = 1;
+                an.h3(new Runnable(this) { // from class: evb
+                    public final /* synthetic */ fvb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        fvb fvbVar = this.b;
+                        switch (b22) {
+                            case 0:
+                                fm8 x = fvbVar.b.x();
+                                if (x != null) {
+                                    em8 em8Var = x.s1;
+                                    if (em8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(x.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        w50.q(em8Var.a.id, sb);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                fm8 x2 = fvbVar.b.x();
+                                if (x2 != null) {
+                                    em8 em8Var2 = x2.s1;
+                                    if (em8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(x2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        w50.q(em8Var2.a.id, sb2);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+            }
         }
     }
 }

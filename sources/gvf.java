@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class gvf implements t68 {
-    public static final gvf a = new gvf();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class gvf extends fxg {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ owf c;
+
+    public gvf(TaskCompletionSource taskCompletionSource, owf owfVar) {
+        this.b = taskCompletionSource;
+        this.c = owfVar;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // l2h
+    public final void t(dgg dggVar) {
+        h7h.a(dggVar.a, null, this.b);
+    }
+
+    @Override // l2h
+    public final void zze() {
+        this.c.T();
     }
 }

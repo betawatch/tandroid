@@ -2,27 +2,47 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ila extends kce {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class ila extends ia8 {
+    public final /* synthetic */ gvb c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ lla e;
 
-    static {
-        kce.h(new ila());
+    public ila(lla llaVar, gvb gvbVar, Context context) {
+        this.e = llaVar;
+        this.c = gvbVar;
+        this.d = context;
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        jla jlaVar = (jla) view;
-        jlaVar.setUser((TLRPC.User) lceVar.H);
-        jlaVar.c(lceVar.e, false);
-        jlaVar.setDivider(z);
+    @Override // ia8
+    public final void a(ane aneVar, Object obj) {
+        aneVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new jla(context, true, false, krdVar, false);
+    @Override // ia8
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override // ia8
+    public final Object e(ane aneVar, int i) {
+        lla llaVar = this.e;
+        hla hlaVar = new hla(this, this.c, this.d, llaVar.L, new sw9(this, (byte) 6));
+        hlaVar.setTag(Integer.valueOf(i));
+        hlaVar.setShadowDrawable(llaVar.s);
+        hlaVar.setPadding(0, an.M(16.0f), 0, 0);
+        hlaVar.f(llaVar.H, (kla) llaVar.J.get(i));
+        hlaVar.setListBottomPadding(llaVar.d);
+        aneVar.addView(hlaVar);
+        llaVar.K.add(hlaVar);
+        return hlaVar;
+    }
+
+    @Override // ia8
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

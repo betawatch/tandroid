@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jwd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mwd b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class jwd extends z66 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
 
-    public /* synthetic */ jwd(mwd mwdVar, byte b) {
-        this.a = b;
-        this.b = mwdVar;
+    public jwd() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.c();
+    @Override // z66
+    public final z66 s() {
+        z66.t(this.e);
+        z66.t(this.f);
+        z66.t(this.g);
+        return this;
     }
 }

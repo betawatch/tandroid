@@ -1,118 +1,118 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import android.content.Context;
+import android.os.Looper;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cd4 extends Exception {
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final int a;
-    public final long b;
-    public final Bundle c;
-    public final byte d;
-    public final String e;
-    public final int f;
-    public final cx4 h;
-    public final int n;
-    public final xc7 r;
-    public final boolean s;
+public final class cd4 {
+    public static final short E;
+    public static final boolean F;
+    public boolean A;
+    public final String B;
+    public boolean C;
+    public final boolean D;
+    public final Context a;
+    public final rzb b;
+    public hyb c;
+    public hyb d;
+    public hyb e;
+    public hyb f;
+    public final m20 g;
+    public final i61 h;
+    public Looper i;
+    public final int j;
+    public final c20 k;
+    public final boolean l;
+    public final boolean m;
+    public final cga n;
+    public final cca o;
+    public final short p;
+    public final short q;
+    public final short r;
+    public final nh3 s;
+    public final short t;
+    public final short u;
+    public int v;
+    public int w;
+    public int x;
+    public final int y;
+    public boolean z;
 
     static {
-        String str = ghe.a;
-        w = "0";
-        x = "1";
-        y = "2";
-        H = "3";
-        I = "4";
-        J = "5";
+        E = ufe.S() ? (short) 30000 : (short) 10000;
+        F = true;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public cd4(int i, Throwable th, int i2, String str, int i3, cx4 cx4Var, int i4, xc7 xc7Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, xc7Var, SystemClock.elapsedRealtime(), z);
-        String str2;
-        int i5;
-        cx4 cx4Var2;
-        String str3;
-        String str4;
-        if (i == 0) {
-            str2 = str;
-            i5 = i3;
-            cx4Var2 = cx4Var;
-            str3 = "Source error";
-        } else if (i != 1) {
-            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
-            str2 = str;
-            i5 = i3;
-            cx4Var2 = cx4Var;
-        } else {
-            StringBuilder sb = new StringBuilder();
-            str2 = str;
-            sb.append(str2);
-            sb.append(" error, index=");
-            i5 = i3;
-            sb.append(i5);
-            sb.append(", format=");
-            cx4Var2 = cx4Var;
-            sb.append(cx4Var2);
-            sb.append(", format_supported=");
-            String str5 = ghe.a;
-            if (i4 == 0) {
-                str4 = "NO";
-            } else if (i4 == 1) {
-                str4 = "NO_UNSUPPORTED_SUBTYPE";
-            } else if (i4 == 2) {
-                str4 = "NO_UNSUPPORTED_DRM";
-            } else if (i4 == 3) {
-                str4 = "NO_EXCEEDS_CAPABILITIES";
-            } else {
-                if (i4 != 4) {
-                    dld.a();
-                    throw null;
-                }
-                str4 = "YES";
-            }
-            sb.append(str4);
-            str3 = sb.toString();
-        }
+    public cd4(Context context, hyb hybVar, hyb hybVar2) {
+        m20 m20Var = new m20(context, (byte) 4);
+        d70 d70Var = new d70((byte) 3);
+        m20 m20Var2 = new m20(context, (byte) 5);
+        i61 i61Var = new i61((byte) 6);
+        context.getClass();
+        this.a = context;
+        this.c = hybVar;
+        this.d = hybVar2;
+        this.e = m20Var;
+        this.f = d70Var;
+        this.g = m20Var2;
+        this.h = i61Var;
+        this.i = ufe.B();
+        this.k = c20.i;
+        this.l = true;
+        this.m = true;
+        this.n = cga.f;
+        this.p = (short) 5000;
+        this.q = (short) 15000;
+        this.r = (short) 3000;
+        this.o = cca.b;
+        this.s = new nh3(ufe.X(20L), ufe.X(500L));
+        this.b = rzb.a;
+        this.t = (short) 500;
+        this.u = (short) 2000;
+        this.v = 600000;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        boolean z = F;
+        this.w = z ? E : (short) 2147483647;
+        this.x = z ? 60000 : i;
+        this.y = 600000;
+        this.z = true;
+        this.B = "";
+        this.j = -1000;
+        new hoh();
+        this.C = true;
+        this.D = true;
     }
 
-    public final cd4 a(xc7 xc7Var) {
-        String message = getMessage();
-        String str = ghe.a;
-        return new cd4(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, xc7Var, this.b, this.s);
+    public final sd4 a() {
+        v2h.q(!this.A);
+        this.A = true;
+        return new sd4(this);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public cd4(String str, Throwable th, int i, int i2, String str2, int i3, cx4 cx4Var, int i4, xc7 xc7Var, long j, boolean z) {
-        super(str, th);
-        Bundle bundle = Bundle.EMPTY;
-        Bundle bundle2 = Bundle.EMPTY;
-        this.a = i;
-        this.c = bundle2;
-        this.b = j;
-        i4h.f(!z || i2 == 1);
-        i4h.f(th != null || i2 == 3);
-        this.d = i2;
-        this.e = str2;
-        this.f = i3;
-        this.h = cx4Var;
-        this.n = i4;
-        this.r = xc7Var;
-        this.s = z;
+    public final void b() {
+        v2h.q(!this.A);
+        this.C = false;
     }
 
-    public cd4(int i, Exception exc, int i2) {
-        this(i, exc, i2, null, -1, null, 4, null, false);
+    public final void c(ph3 ph3Var) {
+        v2h.q(!this.A);
+        ph3Var.getClass();
+        this.f = new sh3(ph3Var, (byte) 1);
+    }
+
+    public final void d(aj3 aj3Var) {
+        v2h.q(!this.A);
+        aj3Var.getClass();
+        this.e = new sh3(aj3Var, (byte) 3);
+    }
+
+    public cd4(Context context, dr9 dr9Var) {
+        this(context, new sh3(dr9Var, (byte) 5), new m20(context, (byte) 1));
+    }
+
+    public cd4(Context context) {
+        this(context, new m20(context, (byte) 2), new m20(context, (byte) 3));
     }
 }

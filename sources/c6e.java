@@ -1,43 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class c6e {
-    public static final c6e d = new c6e(new t22());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c6e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xfe b;
+    public final /* synthetic */ String c;
 
-    static {
-        String str = ghe.a;
-        e = "1";
-        f = "2";
-        g = "3";
+    public /* synthetic */ c6e(xfe xfeVar, String str, byte b) {
+        this.a = b;
+        this.b = xfeVar;
+        this.c = str;
     }
 
-    public c6e(t22 t22Var) {
-        this.a = t22Var.a;
-        this.b = t22Var.b;
-        this.c = t22Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        xfe xfeVar = this.b;
+        switch (b) {
+            case 0:
+                xfeVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                xfeVar.a(null, str);
+                break;
+            case 2:
+                xfeVar.a(null, str);
+                break;
+            default:
+                xfeVar.a(null, str);
+                break;
         }
-        if (obj != null && c6e.class == obj.getClass()) {
-            c6e c6eVar = (c6e) obj;
-            if (this.a == c6eVar.a && this.b == c6eVar.b && this.c == c6eVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

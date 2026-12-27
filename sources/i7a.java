@@ -1,13 +1,41 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public interface i7a {
-    void B(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i7a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z7a b;
 
-    void D(MediaFormat mediaFormat);
+    public /* synthetic */ i7a(z7a z7aVar, byte b) {
+        this.a = b;
+        this.b = z7aVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        z7a z7aVar = this.b;
+        switch (b) {
+            case 0:
+                z7aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                z7aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                z7aVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z7aVar.f.requestLayout();
+                break;
+            default:
+                z7aVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o3b o3bVar = z7aVar.I;
+                if (o3bVar.getTitleTextView() != null) {
+                    o3bVar.getTitleTextView().invalidate();
+                    break;
+                }
+                break;
+        }
+    }
 }

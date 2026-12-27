@@ -1,93 +1,91 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import android.util.Pair;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c17 implements Runnable {
-    public final /* synthetic */ MediaController a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ y17 d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ long r;
+public final class c17 {
+    public final int a;
+    public TLRPC.TL_inputDocument b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final k46 e = new k46(this, (byte) 26);
 
-    public /* synthetic */ c17(MediaController mediaController, boolean z, boolean z2, y17 y17Var, File file, float f, long j, boolean z3, long j2) {
-        this.a = mediaController;
-        this.b = z;
-        this.c = z2;
-        this.d = y17Var;
-        this.e = file;
-        this.f = f;
-        this.h = j;
-        this.n = z3;
-        this.r = j2;
+    public c17(int i) {
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VideoEncodingService videoEncodingService;
-        char c;
-        MediaController mediaController = this.a;
-        boolean z = this.b;
-        boolean z2 = this.c;
-        y17 y17Var = this.d;
-        File file = this.e;
-        float f = this.f;
-        long j = this.h;
-        boolean z3 = this.n;
-        long j2 = this.r;
-        ConcurrentHashMap concurrentHashMap = MediaController.N1;
-        if (z || z2) {
-            boolean z4 = y17Var.b.W;
-            synchronized (mediaController.b) {
-                y17Var.b.W = false;
-            }
-            mediaController.f0.remove(y17Var);
-            mediaController.d0.remove(y17Var);
-            mediaController.e(z4 || z);
-            if (y17Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == y17Var) {
-                y17 y17Var2 = MediaController.x().e0;
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                if (y17Var2 != null) {
-                    videoEncodingService2.a(y17Var2);
-                } else {
-                    videoEncodingService2.stopSelf();
-                }
-            }
-            mediaController.x0();
-        }
-        if (z) {
-            e38.f(y17Var.c).k(e38.e2, y17Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
+    public final void a() {
+        if (this.b == null) {
             return;
         }
-        if (z3) {
-            c = 1;
-            e38.f(y17Var.c).k(e38.c2, y17Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
-        } else {
-            c = 1;
+        d();
+        this.b = null;
+    }
+
+    public final long b() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
         }
-        e38 f2 = e38.f(y17Var.c);
-        int i = e38.d2;
-        vh7 vh7Var = y17Var.a;
-        String file2 = file.toString();
-        Long valueOf = Long.valueOf(j2);
-        Long valueOf2 = Long.valueOf(z2 ? file.length() : 0L);
-        Float valueOf3 = Float.valueOf(f);
-        Long valueOf4 = Long.valueOf(j);
-        Object[] objArr = new Object[6];
-        objArr[0] = vh7Var;
-        objArr[c] = file2;
-        objArr[2] = valueOf;
-        objArr[3] = valueOf2;
-        objArr[4] = valueOf3;
-        objArr[5] = valueOf4;
-        f2.k(i, objArr);
+        return j;
+    }
+
+    public final void c(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
+        }
+    }
+
+    public final void d() {
+        an.r(this.e);
+        if (this.b == null || b() < 3000) {
+            return;
+        }
+        o8d o8dVar = new o8d();
+        o8dVar.id = this.b;
+        o8dVar.listened_duration = (int) Math.round(b() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(o8dVar, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
+    }
+
+    public final void e(TLRPC.TL_inputDocument tL_inputDocument) {
+        an.r(this.e);
+        if (tL_inputDocument.id == 0) {
+            tL_inputDocument = null;
+        }
+        this.b = tL_inputDocument;
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

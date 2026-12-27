@@ -1,84 +1,88 @@
 // default package
 
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ry9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uz9 b;
-    public final /* synthetic */ jn0 c;
-    public final /* synthetic */ int d;
+public final class ry9 {
+    public final jn0 a;
+    public final int b;
+    public final /* synthetic */ uy9 c;
 
-    public /* synthetic */ ry9(uz9 uz9Var, jn0 jn0Var, int i, byte b) {
-        this.a = b;
-        this.b = uz9Var;
-        this.c = jn0Var;
-        this.d = i;
+    public ry9(uy9 uy9Var, jn0 jn0Var, int i) {
+        this.c = uy9Var;
+        this.a = jn0Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View L1;
-        byte b = this.a;
-        int i = this.d;
-        jn0 jn0Var = this.c;
-        uz9 uz9Var = this.b;
-        switch (b) {
-            case 0:
-                L1 = jn0Var != null ? uz9Var.L1(jn0Var) : null;
-                if (L1 instanceof p3a) {
-                    p3a p3aVar = (p3a) L1;
-                    p3aVar.A();
-                    p3aVar.getEditText().setSelection(Math.min(i, p3aVar.getEditText().length()));
-                    break;
-                }
-                break;
-            case 1:
-                L1 = jn0Var != null ? uz9Var.L1(jn0Var) : null;
-                if (L1 instanceof p3a) {
-                    p3a p3aVar2 = (p3a) L1;
-                    p3aVar2.A();
-                    p3aVar2.getEditText().setSelection(Math.min(i, p3aVar2.getEditText().length()));
-                    break;
-                }
-                break;
-            case 2:
-                View L12 = uz9Var.L1(jn0Var);
-                if (L12 instanceof p3a) {
-                    p3a p3aVar3 = (p3a) L12;
-                    p3aVar3.A();
-                    p3aVar3.getEditText().setSelection(Math.max(0, Math.min(i, p3aVar3.getEditText().length())));
-                    break;
-                }
-                break;
-            case 3:
-                View L13 = uz9Var.L1(jn0Var);
-                if (L13 instanceof p3a) {
-                    p3a p3aVar4 = (p3a) L13;
-                    p3aVar4.A();
-                    p3aVar4.getEditText().setSelection(Math.max(0, Math.min(i, p3aVar4.getEditText().length())));
-                    break;
-                }
-                break;
-            case 4:
-                View L14 = uz9Var.L1(jn0Var);
-                if (L14 instanceof p3a) {
-                    p3a p3aVar5 = (p3a) L14;
-                    p3aVar5.A();
-                    p3aVar5.getEditText().setSelection(Math.max(0, Math.min(i, p3aVar5.getEditText().length())));
-                    break;
-                }
-                break;
-            default:
-                View L15 = uz9Var.L1(jn0Var);
-                if (L15 instanceof p3a) {
-                    p3a p3aVar6 = (p3a) L15;
-                    p3aVar6.A();
-                    p3aVar6.getEditText().setSelection(Math.max(0, Math.min(i, p3aVar6.getEditText().length())));
-                    break;
-                }
-                break;
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        if (TextUtils.isEmpty(str) || !iz9.c(inlineButtonType) || (d = d()) == null) {
+            return;
         }
+        int i = this.b;
+        boolean z = i >= 0 && i < d.buttons.size();
+        if (z || d.buttons.size() < 8) {
+            uy9 uy9Var = this.c;
+            jx9 jx9Var = uy9Var.U3;
+            if (jx9Var != null) {
+                jx9Var.d();
+            }
+            TL_keyboard.PageButton pageButton = z ? d.buttons.get(i) : new TL_keyboard.PageButton();
+            pageButton.text = s2a.f(str);
+            pageButton.type = inlineButtonType;
+            if (pageButton.style == null) {
+                pageButton.style = new TL_keyboard.RichButtonStyle();
+            }
+            if (!z) {
+                d.buttons.add(pageButton);
+            }
+            uy9Var.j3.O(false);
+            jx9 jx9Var2 = uy9Var.U3;
+            if (jx9Var2 != null) {
+                jx9Var2.h();
+            }
+            uy9Var.s3.onContentChanged();
+        }
+    }
+
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d == null || (i = this.b) < 0 || i >= d.buttons.size()) {
+            return;
+        }
+        uy9 uy9Var = this.c;
+        jx9 jx9Var = uy9Var.U3;
+        if (jx9Var != null) {
+            jx9Var.d();
+        }
+        d.buttons.remove(i);
+        uy9Var.j3.O(false);
+        jx9 jx9Var2 = uy9Var.U3;
+        if (jx9Var2 != null) {
+            jx9Var2.h();
+        }
+        uy9Var.s3.onContentChanged();
+    }
+
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        return d != null && (i = this.b) >= 0 && i < d.buttons.size();
+    }
+
+    public final TL_iv.pageBlockButtonRow d() {
+        jn0 jn0Var = this.a;
+        if (jn0Var == null) {
+            return null;
+        }
+        TL_iv.PageBlock pageBlock = jn0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+            return (TL_iv.pageBlockButtonRow) pageBlock;
+        }
+        return null;
     }
 }

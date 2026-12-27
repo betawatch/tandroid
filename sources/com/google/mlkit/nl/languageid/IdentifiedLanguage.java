@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        nof nofVar = new nof("IdentifiedLanguage", (byte) 11);
-        nof nofVar2 = new nof((byte) 5);
-        ((nof) nofVar.d).d = nofVar2;
-        nofVar.d = nofVar2;
-        nofVar2.c = this.a;
-        nofVar2.b = "languageTag";
+        ymf ymfVar = new ymf("IdentifiedLanguage", (byte) 11);
+        ymf ymfVar2 = new ymf((byte) 5);
+        ((ymf) ymfVar.d).d = ymfVar2;
+        ymfVar.d = ymfVar2;
+        ymfVar2.c = this.a;
+        ymfVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        ssf ssfVar = new ssf((byte) 5);
-        ((nof) nofVar.d).d = ssfVar;
-        nofVar.d = ssfVar;
-        ssfVar.c = valueOf;
-        ssfVar.b = "confidence";
-        return nofVar.toString();
+        drf drfVar = new drf((byte) 5);
+        ((ymf) ymfVar.d).d = drfVar;
+        ymfVar.d = drfVar;
+        drfVar.c = valueOf;
+        drfVar.b = "confidence";
+        return ymfVar.toString();
     }
 }

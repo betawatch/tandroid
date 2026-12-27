@@ -1,304 +1,125 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import j$.util.Comparator$-CC;
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Bitmap;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class h55 extends ii0 {
-    public static volatile h55[] h = new h55[4];
-    public final ti4 a;
-    public final LongSparseArray b;
-    public final ArrayList c;
-    public boolean d;
-    public final LongSparseArray e;
-    public final bq9 f;
+public final /* synthetic */ class h55 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qi9 b;
 
-    public h55(int i) {
-        super(i);
-        this.a = new ti4((byte) 24);
-        this.b = new LongSparseArray();
-        this.c = new ArrayList();
-        this.e = new LongSparseArray();
-        this.f = new bq9(0, false);
+    public /* synthetic */ h55(qi9 qi9Var, byte b) {
+        this.a = b;
+        this.b = qi9Var;
     }
 
-    public static h55 c(int i) {
-        h55 h55Var;
-        h55 h55Var2 = h[i];
-        if (h55Var2 != null) {
-            return h55Var2;
-        }
-        synchronized (h55.class) {
-            h55Var = h[i];
-            if (h55Var == null) {
-                h55[] h55VarArr = h;
-                h55 h55Var3 = new h55(i);
-                h55VarArr[i] = h55Var3;
-                h55Var = h55Var3;
-            }
-        }
-        return h55Var;
-    }
-
-    public final void a(TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
-        e55 d = d(starGift.id);
-        d55 d55Var = d.b;
-        if (d55Var == null) {
-            d55 d55Var2 = new d55(this.currentAccount, starGift, starGiftAuctionState, tL_StarGiftAuctionUserState);
-            d.b = d55Var2;
-            d55Var2.h = d.c;
-        } else {
-            d55Var.d = starGift;
-            d55Var.a(starGiftAuctionState);
-            d55 d55Var3 = d.b;
-            d55Var3.e = tL_StarGiftAuctionUserState;
-            d55Var3.h();
-        }
-        o();
-        g(starGift.id);
-    }
-
-    public final d55 b(long j) {
-        e55 e55Var = (e55) this.b.get(j);
-        if (e55Var != null) {
-            return e55Var.b;
-        }
-        return null;
-    }
-
-    public final e55 d(long j) {
-        LongSparseArray longSparseArray = this.b;
-        e55 e55Var = (e55) longSparseArray.get(j);
-        if (e55Var != null) {
-            return e55Var;
-        }
-        e55 e55Var2 = new e55(j);
-        longSparseArray.put(j, e55Var2);
-        return e55Var2;
-    }
-
-    public final void e(long j, qhe qheVar) {
-        d55 d55Var;
-        e55 e55Var = (e55) this.b.get(j);
-        if (e55Var == null || (d55Var = e55Var.b) == null) {
-            qheVar.a(null);
-            return;
-        }
-        ArrayList arrayList = e55Var.g;
-        if (arrayList != null && d55Var.e.acquired_count == arrayList.size()) {
-            qheVar.a(e55Var.g);
-            return;
-        }
-        aed aedVar = new aed();
-        aedVar.gift_id = j;
-        getConnectionsManager().sendRequestTyped(aedVar, new oc((byte) 0), new o((Object) this, (Object) qheVar, (Object) e55Var, (byte) 9));
-    }
-
-    public final void f(long j, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState) {
-        a(tL_StarGiftAuctionState.gift, tL_StarGiftAuctionState.state, tL_StarGiftAuctionState.user_state);
-        e55 e55Var = (e55) this.b.get(j);
-        if (e55Var == null || !e55Var.e) {
-            return;
-        }
-        zi2 zi2Var = new zi2((Object) this, (Object) e55Var, j, (byte) 24);
-        e55Var.d = zi2Var;
-        an.i3(zi2Var, tL_StarGiftAuctionState.timeout * 1000);
-    }
-
-    public final void g(long j) {
-        Iterator it;
-        d55 b = b(j);
-        ti4 ti4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) ti4Var.c)) {
-            bq9 bq9Var = (bq9) ((HashMap) ti4Var.c).get(valueOf);
-            it = bq9Var != null ? bq9Var.iterator() : null;
-        }
-        if (b == null || it == null) {
-            return;
-        }
-        while (it.hasNext()) {
-            ((g55) it.next()).q(b);
-        }
-    }
-
-    public final void h(cfc cfcVar) {
-        d55 d55Var;
-        e55 e55Var = (e55) this.b.get(cfcVar.gift_id);
-        if (e55Var == null || (d55Var = e55Var.b) == null || !d55Var.a(cfcVar.state)) {
-            return;
-        }
-        o();
-        g(e55Var.a);
-    }
-
-    public final void i(dfc dfcVar) {
-        d55 d55Var;
-        e55 e55Var = (e55) this.b.get(dfcVar.gift_id);
-        if (e55Var == null || (d55Var = e55Var.b) == null) {
-            return;
-        }
-        d55Var.e = dfcVar.user_state;
-        d55Var.h();
-        o();
-        g(e55Var.a);
-    }
-
-    public final void j(long j, qhe qheVar) {
-        ded dedVar = new ded();
-        dedVar.gift_id = j;
-        byte b = 0;
-        getConnectionsManager().sendRequestTyped(dedVar, new oc(b), new c55(qheVar, b));
-    }
-
-    public final void k(long j, h10 h10Var, long j2, y00 y00Var) {
-        e55 e55Var = (e55) this.b.get(j);
-        if (e55Var == null || e55Var.f) {
-            y00Var.a(Boolean.FALSE, null);
-            return;
-        }
-        byte b = 0;
-        if (!sgb.v(this.currentAccount, false).e) {
-            sgb.v(this.currentAccount, false).o(new a55(this, y00Var, j, h10Var, j2));
-            return;
-        }
-        d55 d55Var = e55Var.b;
-        boolean z = d55Var != null && d55Var.e.bid_amount > 0;
-        e55Var.f = true;
-        sdd sddVar = new sdd();
-        TLRPC.TL_inputInvoiceStarGiftAuctionBid tL_inputInvoiceStarGiftAuctionBid = new TLRPC.TL_inputInvoiceStarGiftAuctionBid();
-        tL_inputInvoiceStarGiftAuctionBid.gift_id = j;
-        tL_inputInvoiceStarGiftAuctionBid.bid_amount = j2;
-        tL_inputInvoiceStarGiftAuctionBid.update_bid = z;
-        if (h10Var != null) {
-            long j3 = h10Var.a;
-            if (j3 == 0) {
-                tL_inputInvoiceStarGiftAuctionBid.peer = new TLRPC.TL_inputPeerSelf();
-            } else {
-                tL_inputInvoiceStarGiftAuctionBid.peer = getMessagesController().n1(j3);
-            }
-            tL_inputInvoiceStarGiftAuctionBid.message = h10Var.c;
-            tL_inputInvoiceStarGiftAuctionBid.hide_name = h10Var.b;
-        } else if (!z) {
-            tL_inputInvoiceStarGiftAuctionBid.peer = new TLRPC.TL_inputPeerSelf();
-            tL_inputInvoiceStarGiftAuctionBid.hide_name = false;
-        }
-        sddVar.invoice = tL_inputInvoiceStarGiftAuctionBid;
-        getConnectionsManager().sendRequestTyped(sddVar, new oc(b), new ex0((Object) this, (Object) y00Var, (Object) e55Var, (Object) sddVar, (byte) 1));
-    }
-
-    public final d55 l(long j, g55 g55Var) {
-        ti4 ti4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) ti4Var.c)) {
-            bq9 bq9Var = (bq9) ((HashMap) ti4Var.c).get(valueOf);
-            if (bq9Var == null) {
-                bq9Var = (bq9) ti4Var.b;
-                if (bq9Var != null) {
-                    ti4Var.b = bq9Var.h;
-                    bq9Var.h = null;
-                } else {
-                    bq9Var = new bq9(0, false);
-                }
-                ((HashMap) ti4Var.c).put(valueOf, bq9Var);
-            }
-            bq9Var.add(g55Var);
-        }
-        m(j);
-        return b(j);
-    }
-
-    public final void m(long j) {
+    @Override // java.lang.Runnable
+    public final void run() {
         int i;
-        e55 d = d(j);
-        d.e = true;
-        zi2 zi2Var = d.d;
-        if (zi2Var != null) {
-            an.r(zi2Var);
-            d.d = null;
-        }
-        bed bedVar = new bed();
-        c5c c5cVar = new c5c();
-        c5cVar.gift_id = d.a;
-        bedVar.auction = c5cVar;
-        d55 d55Var = d.b;
-        byte b = 0;
-        if (d55Var != null) {
-            if (d55Var.f()) {
-                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = d55Var.f;
-                if (tL_starGiftAuctionState != null) {
-                    i = tL_starGiftAuctionState.version;
+        Bitmap createBitmap;
+        boolean z;
+        byte b = this.a;
+        byte b2 = 1;
+        qi9 qi9Var = this.b;
+        switch (b) {
+            case 0:
+                qi9Var.D(false);
+                break;
+            case 1:
+                qi9Var.getClass();
+                try {
+                    bn0 bn0Var = qi9Var.D0;
+                    if (bn0Var != null) {
+                        bn0Var.c();
+                    }
+                } catch (Throwable unused) {
                 }
-            }
-            bedVar.version = i;
-            getConnectionsManager().sendRequestTyped(bedVar, new oc(b), new y00((Object) this, j, (byte) 2));
-        }
-        i = 0;
-        bedVar.version = i;
-        getConnectionsManager().sendRequestTyped(bedVar, new oc(b), new y00((Object) this, j, (byte) 2));
-    }
-
-    public final void n(long j, g55 g55Var) {
-        ti4 ti4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) ti4Var.c)) {
-            bq9 bq9Var = (bq9) ((HashMap) ti4Var.c).get(valueOf);
-            if (bq9Var != null) {
-                bq9Var.remove(g55Var);
-                if (bq9Var.isEmpty()) {
-                    ((HashMap) ti4Var.c).remove(valueOf);
-                    bq9Var.h = (bq9) ti4Var.b;
-                    ti4Var.b = bq9Var;
+                an.h3(qi9Var.B0);
+                break;
+            case 2:
+                qi9Var.T = null;
+                qi9Var.l();
+                break;
+            case 3:
+                qi9Var.b0 = true;
+                if ((!qi9Var.m0 && qi9Var.a0) || (qi9Var.U == null && qi9Var.V != null)) {
+                    qi9Var.t();
                 }
-            }
-        }
-        e55 e55Var = (e55) this.b.get(j);
-        if (e55Var != null) {
-            e55Var.e = this.a.p(Long.valueOf(j));
-            zi2 zi2Var = e55Var.d;
-            if (zi2Var != null) {
-                an.r(zi2Var);
-                e55Var.d = null;
-            }
-        }
-    }
-
-    public final void o() {
-        SharedPreferences sharedPreferences = getMessagesController().d4;
-        if (sharedPreferences != null) {
-            sharedPreferences.edit().putLong("lastGiftAuctionTimeUpdate", System.currentTimeMillis()).apply();
-        }
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        LongSparseArray longSparseArray = this.b;
-        int size = longSparseArray.size();
-        for (int i = 0; i < size; i++) {
-            e55 e55Var = (e55) longSparseArray.valueAt(i);
-            d55 d55Var = e55Var.b;
-            if (d55Var != null && !d55Var.f()) {
-                d55 d55Var2 = e55Var.b;
-                if (d55Var2.e.bid_amount > 0) {
-                    arrayList.add(d55Var2);
+                qi9Var.l();
+                break;
+            case 4:
+                if (!qi9Var.n0 && !qi9Var.Z && qi9Var.f() && qi9Var.S == null) {
+                    qi9Var.z0 = true;
+                    if (qi9.V0 == null) {
+                        qi9.k();
+                    }
+                    bn0.A++;
+                    jv3 jv3Var = qi9.V0;
+                    h55 h55Var = new h55(qi9Var, b2);
+                    qi9Var.S = h55Var;
+                    jv3Var.postRunnable(h55Var);
+                    break;
                 }
-            }
+                break;
+            case 5:
+                if (qi9Var.S != null) {
+                    bn0.d();
+                    qi9Var.S = null;
+                }
+                qi9Var.z0 = false;
+                qi9Var.l();
+                Runnable runnable = qi9Var.C0;
+                if (runnable != null) {
+                    runnable.run();
+                    qi9Var.C0 = null;
+                    break;
+                }
+                break;
+            case 6:
+                try {
+                    i = qi9Var.e();
+                    if (i == 1) {
+                        if (qi9Var.W != null) {
+                            createBitmap = qi9Var.W;
+                            z = true;
+                        } else {
+                            createBitmap = Bitmap.createBitmap(qi9Var.b, qi9Var.c, qi9Var.K ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
+                            qi9Var.W = createBitmap;
+                            z = false;
+                        }
+                        int x = qi9Var.x(createBitmap, z);
+                        if (x == 1) {
+                            qi9Var.V = createBitmap;
+                            qi9Var.d();
+                        }
+                        i = x;
+                    }
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    i = 2;
+                }
+                if (i == 1) {
+                    qi9Var.I0 = 0;
+                    an.h3(qi9Var.y0);
+                } else if (i == 2) {
+                    an.i3(qi9Var.x0, qi9Var.I0);
+                    qi9Var.I0 = Math.min((Math.max(qi9Var.I0, 2) * 3) / 2, 2000);
+                } else if (i == 3) {
+                    an.h3(qi9Var.x0);
+                }
+                CountDownLatch countDownLatch = qi9Var.Y;
+                if (countDownLatch != null) {
+                    countDownLatch.countDown();
+                    break;
+                }
+                break;
+            case 7:
+                qi9Var.h();
+                break;
+            default:
+                qi9Var.start();
+                break;
         }
-        List.-EL.sort(arrayList, Comparator$-CC.comparingInt(new ho((byte) 5)));
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((f55) it.next()).c(arrayList);
-        }
-        e38.f(this.currentAccount).k(e38.X3, new Object[0]);
     }
 }

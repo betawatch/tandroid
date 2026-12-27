@@ -1,40 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bhf extends c4 {
-    public static final Parcelable.Creator<bhf> CREATOR = new klf(15);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public boolean s;
-    public String w;
+public final class bhf extends Exception {
+    public final mx2 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.l(parcel, 5, this.d);
-        g6h.l(parcel, 6, this.e);
-        g6h.l(parcel, 7, this.f);
-        g6h.l(parcel, 8, this.h);
-        g6h.l(parcel, 9, this.n);
-        g6h.l(parcel, 10, this.r);
-        boolean z = this.s;
-        g6h.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        g6h.l(parcel, 12, this.w);
-        g6h.s(parcel, r);
+    public bhf(mx2 mx2Var) {
+        t2h.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", mx2Var.b());
+        this.a = mx2Var;
     }
 }

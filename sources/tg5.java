@@ -1,48 +1,56 @@
 // default package
 
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class tg5 {
-    public final TL_wallet.tonConnectSession a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final vg5 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+    public final long a;
+    public final List b;
+    public final long c;
 
-    public tg5(arc arcVar, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
-        this.a = arcVar.session;
-        this.b = tonconnectrequest.msg_id;
-        this.c = tonconnectrequest.expires;
-        tonconnectrequest.body.clone();
-        this.i = tonconnectrequest.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new vg5(jSONObject.getJSONObject("transaction"));
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
+    public tg5(JSONObject jSONObject) {
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
+            throw new JSONException("Invalid transaction");
         }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
+        ArrayList arrayList = new ArrayList();
+        long j = 0;
+        int i = 0;
+        while (i < jSONArray.length()) {
+            sg5 sg5Var = new sg5(jSONArray.getJSONObject(i));
+            long j2 = sg5Var.e;
+            long j3 = j + j2;
+            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
+                throw new ArithmeticException();
+            }
+            arrayList.add(sg5Var);
+            i++;
+            j = j3;
+        }
+        this.c = j;
+        this.b = DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public final String[] a() {
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            sg5 sg5Var = (sg5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = sg5Var.a;
+            strArr[i2 + 1] = Long.toString(sg5Var.e);
+            strArr[i2 + 2] = sg5Var.b;
+            strArr[i2 + 3] = sg5Var.c;
+            strArr[i2 + 4] = sg5Var.f ? "1" : "0";
+        }
+        return strArr;
     }
 }

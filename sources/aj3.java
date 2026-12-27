@@ -1,433 +1,299 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class aj3 extends zi3 {
-    public final int H;
-    public final int I;
-    public final int J;
-    public final boolean K;
-    public final int L;
-    public final boolean M;
-    public final byte N;
-    public final boolean O;
-    public final boolean P;
-    public final boolean Q;
-    public final byte R;
-    public final boolean S;
-    public final String T;
-    public final boolean e;
-    public final wi3 f;
-    public final boolean h;
-    public final boolean n;
-    public final boolean r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+public final class aj3 {
+    public static final s98 l = new wt2(new u43((byte) 4));
+    public ce4 a;
+    public pf3 b;
+    public s35 c;
+    public final Context d;
+    public final gph e;
+    public vi3 f;
+    public vi3 g;
+    public volatile Thread h;
+    public r6b i;
+    public c20 j;
+    public Boolean k;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:146:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x012d  */
-    /* JADX WARN: Removed duplicated region for block: B:152:0x0112 A[EDGE_INSN: B:152:0x0112->B:79:0x0112 BREAK  A[LOOP:1: B:72:0x00fd->B:150:0x010f], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x00e2  */
-    /* JADX WARN: Removed duplicated region for block: B:156:0x00b1 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00a0  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00c1 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00e0  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0101  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0122 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x012b  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0136  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0140  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public aj3(int i, v5e v5eVar, int i2, wi3 wi3Var, int i3, String str, int i4, boolean z) {
-        super(i, v5eVar, i2);
-        boolean z2;
-        boolean z3;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        String str2;
-        int i9;
-        int i10;
-        byte b;
-        boolean z4;
-        wi3 wi3Var2;
-        cx4 cx4Var;
-        boolean z5;
-        String c;
-        cx4 cx4Var2;
-        int i11;
-        int i12;
-        float f;
-        int i13;
-        cx4 cx4Var3;
-        int i14;
-        int i15;
-        int i16;
-        this.f = wi3Var;
-        boolean z6 = wi3Var.x0;
-        tq9 tq9Var = wi3Var.m;
-        tq9 tq9Var2 = wi3Var.o;
-        int i17 = z6 ? 24 : 16;
-        byte b2 = 0;
-        this.M = false;
-        if (z && (((i14 = (cx4Var3 = this.d).A) == -1 || i14 <= wi3Var.a) && ((i15 = cx4Var3.B) == -1 || i15 <= wi3Var.b))) {
-            float f2 = cx4Var3.F;
-            if ((f2 == -1.0f || f2 <= wi3Var.c) && ((i16 = cx4Var3.k) == -1 || i16 <= wi3Var.d)) {
-                z2 = true;
-                this.e = z2;
-                if (z && (((i11 = (cx4Var2 = this.d).A) == -1 || i11 >= wi3Var.e) && ((i12 = cx4Var2.B) == -1 || i12 >= wi3Var.f))) {
-                    f = cx4Var2.F;
-                    if ((f != -1.0f || f >= wi3Var.g) && ((i13 = cx4Var2.k) == -1 || i13 >= wi3Var.h)) {
-                        z3 = true;
-                        this.h = z3;
-                        this.n = de9.c(i3, false);
-                        cx4 cx4Var4 = this.d;
-                        float f3 = cx4Var4.F;
-                        this.r = f3 == -1.0f && f3 >= 10.0f;
-                        this.s = cx4Var4.k;
-                        this.w = cx4Var4.b();
-                        i5 = 0;
-                        while (true) {
-                            i6 = tq9Var2.d;
-                            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            if (i5 < i6) {
-                                i8 = 0;
-                                i5 = Integer.MAX_VALUE;
-                                break;
-                            } else {
-                                i8 = bj3.g(this.d, (String) tq9Var2.get(i5), false);
-                                if (i8 > 0) {
-                                    break;
-                                } else {
-                                    i5++;
-                                }
-                            }
-                        }
-                        this.y = i5;
-                        this.H = i8;
-                        int i18 = this.d.f;
-                        int i19 = wi3Var.p;
-                        qa8 qa8Var = bj3.l;
-                        this.I = (i18 == 0 && i18 == i19) ? Integer.MAX_VALUE : Integer.bitCount(i18 & i19);
-                        int i20 = this.d.f;
-                        this.K = (i20 == 0 && (i20 & 1) == 0) ? false : true;
-                        this.L = bj3.g(this.d, str, bj3.h(str) != null);
-                        cx4 cx4Var5 = this.d;
-                        str2 = cx4Var5.t;
-                        i9 = i3 & 384;
-                        if (i9 == 256 && (c = p07.c(cx4Var5)) != null) {
-                            str2 = c;
-                        }
-                        i10 = 0;
-                        while (true) {
-                            if (i10 < tq9Var.d) {
-                                if (str2 != null && str2.equals(tq9Var.get(i10))) {
-                                    i7 = i10;
-                                    break;
-                                }
-                                i10++;
-                            } else {
-                                break;
-                            }
-                        }
-                        this.x = i7;
-                        this.J = bj3.f(this.d, wi3Var.n);
-                        this.O = i9 != 128 || i9 == 256;
-                        boolean z7 = i9 != 128;
-                        this.P = z7;
-                        this.Q = (i3 & 64) != 64;
-                        this.T = str2;
-                        if (str2 != null) {
-                            b = 4;
-                            switch (str2.hashCode()) {
-                                case -1851077871:
-                                    if (str2.equals("video/dolby-vision")) {
-                                        z5 = false;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case -1662735862:
-                                    if (str2.equals("video/av01")) {
-                                        z5 = true;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case -1662541442:
-                                    if (str2.equals("video/hevc")) {
-                                        z5 = 2;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case 1331836730:
-                                    if (str2.equals("video/avc")) {
-                                        z5 = 3;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                case 1599127257:
-                                    if (str2.equals("video/x-vnd.on2.vp9")) {
-                                        z5 = 4;
-                                        break;
-                                    }
-                                    z5 = -1;
-                                    break;
-                                default:
-                                    z5 = -1;
-                                    break;
-                            }
-                            switch (z5) {
-                                case false:
-                                    b = 5;
-                                    break;
-                                case true:
-                                    b = 3;
-                                    break;
-                                case true:
-                                    b = 1;
-                                    break;
-                                case true:
-                                    b = 2;
-                                    break;
-                            }
-                            this.R = b;
-                            this.S = !z7 && lq2.h(this.d.L);
-                            z4 = this.e;
-                            wi3Var2 = this.f;
-                            cx4Var = this.d;
-                            if ((cx4Var.f & TLObject.FLAG_14) == 0 && de9.c(i3, wi3Var2.B0) && (z4 || wi3Var2.w0)) {
-                                b2 = (de9.c(i3, false) || !this.h || !z4 || cx4Var.k == -1 || wi3Var2.G || wi3Var2.F || (i3 & i17) == 0) ? (byte) 1 : (byte) 2;
-                            }
-                            this.N = b2;
-                        }
-                        b = 0;
-                        this.R = b;
-                        this.S = !z7 && lq2.h(this.d.L);
-                        z4 = this.e;
-                        wi3Var2 = this.f;
-                        cx4Var = this.d;
-                        if ((cx4Var.f & TLObject.FLAG_14) == 0) {
-                            if (de9.c(i3, false)) {
-                            }
-                        }
-                        this.N = b2;
-                    }
-                }
-                z3 = false;
-                this.h = z3;
-                this.n = de9.c(i3, false);
-                cx4 cx4Var42 = this.d;
-                float f32 = cx4Var42.F;
-                this.r = f32 == -1.0f && f32 >= 10.0f;
-                this.s = cx4Var42.k;
-                this.w = cx4Var42.b();
-                i5 = 0;
-                while (true) {
-                    i6 = tq9Var2.d;
-                    i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    if (i5 < i6) {
-                    }
-                    i5++;
-                }
-                this.y = i5;
-                this.H = i8;
-                int i182 = this.d.f;
-                int i192 = wi3Var.p;
-                qa8 qa8Var2 = bj3.l;
-                this.I = (i182 == 0 && i182 == i192) ? Integer.MAX_VALUE : Integer.bitCount(i182 & i192);
-                int i202 = this.d.f;
-                this.K = (i202 == 0 && (i202 & 1) == 0) ? false : true;
-                this.L = bj3.g(this.d, str, bj3.h(str) != null);
-                cx4 cx4Var52 = this.d;
-                str2 = cx4Var52.t;
-                i9 = i3 & 384;
-                if (i9 == 256) {
-                    str2 = c;
-                }
-                i10 = 0;
-                while (true) {
-                    if (i10 < tq9Var.d) {
-                    }
-                    i10++;
-                }
-                this.x = i7;
-                this.J = bj3.f(this.d, wi3Var.n);
-                this.O = i9 != 128 || i9 == 256;
-                if (i9 != 128) {
-                }
-                this.P = z7;
-                this.Q = (i3 & 64) != 64;
-                this.T = str2;
-                if (str2 != null) {
-                }
-                b = 0;
-                this.R = b;
-                this.S = !z7 && lq2.h(this.d.L);
-                z4 = this.e;
-                wi3Var2 = this.f;
-                cx4Var = this.d;
-                if ((cx4Var.f & TLObject.FLAG_14) == 0) {
-                }
-                this.N = b2;
-            }
+    public aj3(Context context, gph gphVar) {
+        vi3 vi3Var = vi3.F0;
+        this.d = context != null ? context.getApplicationContext() : null;
+        this.e = gphVar;
+        if (vi3Var == null) {
+            vi3Var.getClass();
+            ui3 ui3Var = new ui3(vi3Var);
+            ui3Var.d(vi3Var);
+            vi3Var = new vi3(ui3Var);
         }
-        z2 = false;
-        this.e = z2;
-        if (z) {
-            f = cx4Var2.F;
-            if (f != -1.0f) {
-            }
-            z3 = true;
-            this.h = z3;
-            this.n = de9.c(i3, false);
-            cx4 cx4Var422 = this.d;
-            float f322 = cx4Var422.F;
-            this.r = f322 == -1.0f && f322 >= 10.0f;
-            this.s = cx4Var422.k;
-            this.w = cx4Var422.b();
-            i5 = 0;
-            while (true) {
-                i6 = tq9Var2.d;
-                i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                if (i5 < i6) {
-                }
-                i5++;
-            }
-            this.y = i5;
-            this.H = i8;
-            int i1822 = this.d.f;
-            int i1922 = wi3Var.p;
-            qa8 qa8Var22 = bj3.l;
-            this.I = (i1822 == 0 && i1822 == i1922) ? Integer.MAX_VALUE : Integer.bitCount(i1822 & i1922);
-            int i2022 = this.d.f;
-            this.K = (i2022 == 0 && (i2022 & 1) == 0) ? false : true;
-            this.L = bj3.g(this.d, str, bj3.h(str) != null);
-            cx4 cx4Var522 = this.d;
-            str2 = cx4Var522.t;
-            i9 = i3 & 384;
-            if (i9 == 256) {
-            }
-            i10 = 0;
-            while (true) {
-                if (i10 < tq9Var.d) {
-                }
-                i10++;
-            }
-            this.x = i7;
-            this.J = bj3.f(this.d, wi3Var.n);
-            this.O = i9 != 128 || i9 == 256;
-            if (i9 != 128) {
-            }
-            this.P = z7;
-            this.Q = (i3 & 64) != 64;
-            this.T = str2;
-            if (str2 != null) {
-            }
-            b = 0;
-            this.R = b;
-            this.S = !z7 && lq2.h(this.d.L);
-            z4 = this.e;
-            wi3Var2 = this.f;
-            cx4Var = this.d;
-            if ((cx4Var.f & TLObject.FLAG_14) == 0) {
-            }
-            this.N = b2;
+        this.f = vi3Var;
+        this.g = vi3Var;
+        this.j = c20.i;
+        if (vi3Var.A0 && context == null) {
+            flf.g("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
         }
-        z3 = false;
-        this.h = z3;
-        this.n = de9.c(i3, false);
-        cx4 cx4Var4222 = this.d;
-        float f3222 = cx4Var4222.F;
-        this.r = f3222 == -1.0f && f3222 >= 10.0f;
-        this.s = cx4Var4222.k;
-        this.w = cx4Var4222.b();
-        i5 = 0;
-        while (true) {
-            i6 = tq9Var2.d;
-            i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            if (i5 < i6) {
-            }
-            i5++;
-        }
-        this.y = i5;
-        this.H = i8;
-        int i18222 = this.d.f;
-        int i19222 = wi3Var.p;
-        qa8 qa8Var222 = bj3.l;
-        this.I = (i18222 == 0 && i18222 == i19222) ? Integer.MAX_VALUE : Integer.bitCount(i18222 & i19222);
-        int i20222 = this.d.f;
-        this.K = (i20222 == 0 && (i20222 & 1) == 0) ? false : true;
-        this.L = bj3.g(this.d, str, bj3.h(str) != null);
-        cx4 cx4Var5222 = this.d;
-        str2 = cx4Var5222.t;
-        i9 = i3 & 384;
-        if (i9 == 256) {
-        }
-        i10 = 0;
-        while (true) {
-            if (i10 < tq9Var.d) {
-            }
-            i10++;
-        }
-        this.x = i7;
-        this.J = bj3.f(this.d, wi3Var.n);
-        this.O = i9 != 128 || i9 == 256;
-        if (i9 != 128) {
-        }
-        this.P = z7;
-        this.Q = (i3 & 64) != 64;
-        this.T = str2;
-        if (str2 != null) {
-        }
-        b = 0;
-        this.R = b;
-        this.S = !z7 && lq2.h(this.d.L);
-        z4 = this.e;
-        wi3Var2 = this.f;
-        cx4Var = this.d;
-        if ((cx4Var.f & TLObject.FLAG_14) == 0) {
-        }
-        this.N = b2;
     }
 
-    public static int c(aj3 aj3Var, aj3 aj3Var2) {
-        au2 d = au2.a.d(aj3Var.n, aj3Var2.n);
-        Integer valueOf = Integer.valueOf(aj3Var.y);
-        Integer valueOf2 = Integer.valueOf(aj3Var2.y);
-        ry7 ry7Var = ry7.c;
-        return d.c(valueOf, valueOf2, ry7Var).a(aj3Var.H, aj3Var2.H).a(aj3Var.I, aj3Var2.I).c(Integer.valueOf(aj3Var.J), Integer.valueOf(aj3Var2.J), ry7Var).d(aj3Var.K, aj3Var2.K).a(aj3Var.L, aj3Var2.L).d(aj3Var.r, aj3Var2.r).d(aj3Var.e, aj3Var2.e).d(aj3Var.h, aj3Var2.h).c(Integer.valueOf(aj3Var.x), Integer.valueOf(aj3Var2.x), ry7Var).d(aj3Var.O, aj3Var2.O).d(aj3Var.Q, aj3Var2.Q).f();
+    public static void a(s35 s35Var, vi3 vi3Var, ee4[] ee4VarArr) {
+        int i = s35Var.a;
+        for (int i2 = 0; i2 < i; i2++) {
+            j4e j4eVar = ((j4e[]) s35Var.c)[i2];
+            Map map = (Map) vi3Var.D0.get(i2);
+            if (map != null && map.containsKey(j4eVar)) {
+                Map map2 = (Map) vi3Var.D0.get(i2);
+                if (map2 != null && map2.get(j4eVar) != null) {
+                    mvd.f();
+                    return;
+                }
+                ee4VarArr[i2] = null;
+            }
+        }
     }
 
-    @Override // zi3
-    public final int a() {
-        return this.N;
+    public static void b(s35 s35Var, vi3 vi3Var, ee4[] ee4VarArr) {
+        for (int i = 0; i < s35Var.a; i++) {
+            int i2 = ((int[]) s35Var.b)[i];
+            if (vi3Var.E0.get(i) || vi3Var.I.contains(Integer.valueOf(i2))) {
+                ee4VarArr[i] = null;
+            }
+        }
     }
 
-    @Override // zi3
-    public final boolean b(zi3 zi3Var) {
-        aj3 aj3Var = (aj3) zi3Var;
-        if (!this.M && !Objects.equals(this.T, aj3Var.T)) {
+    public static void c(s35 s35Var, vi3 vi3Var, ee4[] ee4VarArr) {
+        int i = s35Var.a;
+        j4e[] j4eVarArr = (j4e[]) s35Var.c;
+        HashMap hashMap = new HashMap();
+        for (int i2 = 0; i2 < i; i2++) {
+            d(j4eVarArr[i2], vi3Var, hashMap);
+        }
+        d((j4e) s35Var.f, vi3Var, hashMap);
+        for (int i3 = 0; i3 < i; i3++) {
+            o4e o4eVar = (o4e) hashMap.get(Integer.valueOf(((int[]) s35Var.b)[i3]));
+            if (o4eVar != null) {
+                i4e i4eVar = o4eVar.a;
+                r06 r06Var = o4eVar.b;
+                ee4VarArr[i3] = (r06Var.isEmpty() || j4eVarArr[i3].b(i4eVar) == -1) ? null : new ee4(i4eVar, lwg.f(r06Var));
+            }
+        }
+    }
+
+    public static void d(j4e j4eVar, vi3 vi3Var, HashMap hashMap) {
+        for (int i = 0; i < j4eVar.a; i++) {
+            o4e o4eVar = (o4e) vi3Var.H.get(j4eVar.a(i));
+            if (o4eVar != null) {
+                i4e i4eVar = o4eVar.a;
+                o4e o4eVar2 = (o4e) hashMap.get(Integer.valueOf(i4eVar.c));
+                if (o4eVar2 == null || (o4eVar2.b.isEmpty() && !o4eVar.b.isEmpty())) {
+                    hashMap.put(Integer.valueOf(i4eVar.c), o4eVar);
+                }
+            }
+        }
+    }
+
+    public static Pair e(ee4[] ee4VarArr, int i) {
+        for (int i2 = 0; i2 < ee4VarArr.length; i2++) {
+            ee4 ee4Var = ee4VarArr[i2];
+            if (ee4Var != null && ee4Var.a.c == i) {
+                return Pair.create(ee4Var, Integer.valueOf(i2));
+            }
+        }
+        return null;
+    }
+
+    public static int f(bx4 bx4Var, up9 up9Var) {
+        for (int i = 0; i < up9Var.d; i++) {
+            for (int i2 = 0; i2 < bx4Var.c.size(); i2++) {
+                if (((qb6) bx4Var.c.get(i2)).b.equals(up9Var.get(i))) {
+                    return i;
+                }
+            }
+        }
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public static int g(bx4 bx4Var, String str, boolean z) {
+        if (!TextUtils.isEmpty(str) && str.equals(bx4Var.d)) {
+            return 4;
+        }
+        String h = h(str);
+        String h2 = h(bx4Var.d);
+        if (h2 == null || h == null) {
+            return (z && h2 == null) ? 1 : 0;
+        }
+        if (h2.startsWith(h) || h.startsWith(h2)) {
+            return 3;
+        }
+        String str2 = ufe.a;
+        return h2.split("-", 2)[0].equals(h.split("-", 2)[0]) ? 2 : 0;
+    }
+
+    public static String h(String str) {
+        if (TextUtils.isEmpty(str) || TextUtils.equals(str, "und")) {
+            return null;
+        }
+        return str;
+    }
+
+    public static boolean j(vi3 vi3Var, int i, bx4 bx4Var) {
+        if ((i & 3584) == 0) {
             return false;
         }
-        this.f.getClass();
-        return this.O == aj3Var.O && this.Q == aj3Var.Q;
+        p4e p4eVar = vi3Var.w;
+        if (p4eVar.c && (i & 2048) == 0) {
+            return false;
+        }
+        if (p4eVar.b) {
+            boolean z = (bx4Var.R == 0 && bx4Var.S == 0) ? false : true;
+            boolean z2 = (i & 1024) != 0;
+            if (z && !z2) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static ee4 k(j4e j4eVar, int[][] iArr, vi3 vi3Var) {
+        if (vi3Var.w.a != 2) {
+            int i = 0;
+            i4e i4eVar = null;
+            ti3 ti3Var = null;
+            for (int i2 = 0; i2 < j4eVar.a; i2++) {
+                i4e a = j4eVar.a(i2);
+                int[] iArr2 = iArr[i2];
+                for (int i3 = 0; i3 < a.a; i3++) {
+                    if (dd9.c(iArr2[i3], vi3Var.B0)) {
+                        ti3 ti3Var2 = new ti3(iArr2[i3], a.d[i3]);
+                        if (ti3Var != null) {
+                            if (zt2.a.d(ti3Var2.b, ti3Var.b).d(ti3Var2.a, ti3Var.a).f() <= 0) {
+                            }
+                        }
+                        i4eVar = a;
+                        i = i3;
+                        ti3Var = ti3Var2;
+                    }
+                }
+            }
+            if (i4eVar != null) {
+                return new ee4(i4eVar, i);
+            }
+        }
+        return null;
+    }
+
+    public static Pair l(int i, s35 s35Var, int[][][] iArr, xi3 xi3Var, Comparator comparator) {
+        int i2;
+        RandomAccess randomAccess;
+        s35 s35Var2 = s35Var;
+        ArrayList arrayList = new ArrayList();
+        int i3 = s35Var2.a;
+        int i4 = 0;
+        while (i4 < i3) {
+            if (i == ((int[]) s35Var2.b)[i4]) {
+                j4e j4eVar = ((j4e[]) s35Var2.c)[i4];
+                for (int i5 = 0; i5 < j4eVar.a; i5++) {
+                    i4e a = j4eVar.a(i5);
+                    up9 e = xi3Var.e(i4, a, iArr[i4][i5]);
+                    int i6 = a.a;
+                    boolean[] zArr = new boolean[i6];
+                    int i7 = 0;
+                    while (i7 < i6) {
+                        yi3 yi3Var = (yi3) e.get(i7);
+                        int a2 = yi3Var.a();
+                        if (zArr[i7] || a2 == 0) {
+                            i2 = i3;
+                        } else {
+                            if (a2 == 1) {
+                                randomAccess = r06.u(yi3Var);
+                            } else {
+                                ArrayList arrayList2 = new ArrayList();
+                                arrayList2.add(yi3Var);
+                                int i8 = i7 + 1;
+                                while (i8 < i6) {
+                                    yi3 yi3Var2 = (yi3) e.get(i8);
+                                    int i9 = i3;
+                                    if (yi3Var2.a() == 2 && yi3Var.b(yi3Var2)) {
+                                        arrayList2.add(yi3Var2);
+                                        zArr[i8] = true;
+                                    }
+                                    i8++;
+                                    i3 = i9;
+                                }
+                                randomAccess = arrayList2;
+                            }
+                            i2 = i3;
+                            arrayList.add(randomAccess);
+                        }
+                        i7++;
+                        i3 = i2;
+                    }
+                }
+            }
+            i4++;
+            s35Var2 = s35Var;
+            i3 = i3;
+        }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        List list = (List) Collections.max(arrayList, comparator);
+        int[] iArr2 = new int[list.size()];
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            iArr2[i10] = ((yi3) list.get(i10)).c;
+        }
+        yi3 yi3Var3 = (yi3) list.get(0);
+        return Pair.create(new ee4(yi3Var3.b, iArr2), Integer.valueOf(yi3Var3.a));
+    }
+
+    public final void i(r4e r4eVar) {
+        if (r4eVar == null) {
+            return;
+        }
+        if (r4eVar instanceof vi3) {
+            this.g = (vi3) r4eVar;
+            return;
+        }
+        ui3 ui3Var = new ui3(this.g);
+        ui3Var.d(r4eVar);
+        this.g = new vi3(ui3Var);
+    }
+
+    public final void m(r4e r4eVar) {
+        if (r4eVar instanceof vi3) {
+            n((vi3) r4eVar);
+        }
+        ui3 ui3Var = new ui3(this.f);
+        ui3Var.d(r4eVar);
+        n(new vi3(ui3Var));
+    }
+
+    public final void n(vi3 vi3Var) {
+        boolean equals = this.f.equals(vi3Var);
+        this.f = vi3Var;
+        if (equals) {
+            return;
+        }
+        if (vi3Var.A0 && this.d == null) {
+            flf.g("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        }
+        ce4 ce4Var = this.a;
+        if (ce4Var != null) {
+            ce4Var.h.c(10, vi3Var).b();
+        }
+    }
+
+    public aj3(Context context) {
+        this(context, new gph((byte) 13));
     }
 }

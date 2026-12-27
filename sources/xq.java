@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class xq {
     public Object a;
@@ -32,22 +32,22 @@ public abstract class xq {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof wzb)) {
+        if (!(menuItem instanceof pyb)) {
             return menuItem;
         }
-        wzb wzbVar = (wzb) menuItem;
-        x4b x4bVar = (x4b) this.b;
-        if (x4bVar == null) {
-            x4bVar = new x4b(0);
-            this.b = x4bVar;
+        pyb pybVar = (pyb) menuItem;
+        y3b y3bVar = (y3b) this.b;
+        if (y3bVar == null) {
+            y3bVar = new y3b(0);
+            this.b = y3bVar;
         }
-        MenuItem menuItem2 = (MenuItem) x4bVar.get(wzbVar);
+        MenuItem menuItem2 = (MenuItem) y3bVar.get(pybVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        pf7 pf7Var = new pf7((Context) this.a, wzbVar);
-        ((x4b) this.b).put(wzbVar, pf7Var);
-        return pf7Var;
+        bf7 bf7Var = new bf7((Context) this.a, pybVar);
+        ((y3b) this.b).put(pybVar, bf7Var);
+        return bf7Var;
     }
 
     public final int g(int i, int i2) {

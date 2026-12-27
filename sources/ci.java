@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.DatePicker;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ci implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
@@ -32,14 +32,14 @@ public final /* synthetic */ class ci implements DialogInterface.OnShowListener 
                 an.J3(e10Var);
                 break;
             case 2:
-                e71 e71Var = (e71) view;
-                e71Var.requestFocus();
-                an.J3(e71Var);
+                d71 d71Var = (d71) view;
+                d71Var.requestFocus();
+                an.J3(d71Var);
                 break;
             case 3:
-                k72 k72Var = (k72) view;
-                k72Var.requestFocus();
-                an.J3(k72Var);
+                j72 j72Var = (j72) view;
+                j72Var.requestFocus();
+                an.J3(j72Var);
                 break;
             case 4:
                 DatePicker datePicker = (DatePicker) view;
@@ -52,9 +52,9 @@ public final /* synthetic */ class ci implements DialogInterface.OnShowListener 
                 }
                 break;
             default:
-                k72 k72Var2 = (k72) view;
-                k72Var2.requestFocus();
-                an.J3(k72Var2);
+                j72 j72Var2 = (j72) view;
+                j72Var2.requestFocus();
+                an.J3(j72Var2);
                 break;
         }
     }

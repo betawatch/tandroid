@@ -1,115 +1,169 @@
 // default package
 
-import java.io.Serializable;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jr2 implements c23, Serializable {
-    public final c23 a;
-    public final a23 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public class jr2 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public final Drawable b;
+    public final int c;
+    public final int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    public jr2(a23 a23Var, c23 c23Var) {
-        c23Var.getClass();
-        this.a = c23Var;
-        this.b = a23Var;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof jr2) {
-            jr2 jr2Var = (jr2) obj;
-            int i = 2;
-            jr2 jr2Var2 = jr2Var;
-            int i2 = 2;
-            while (true) {
-                c23 c23Var = jr2Var2.a;
-                jr2Var2 = c23Var instanceof jr2 ? (jr2) c23Var : null;
-                if (jr2Var2 == null) {
-                    break;
-                }
-                i2++;
-            }
-            jr2 jr2Var3 = this;
-            while (true) {
-                c23 c23Var2 = jr2Var3.a;
-                jr2Var3 = c23Var2 instanceof jr2 ? (jr2) c23Var2 : null;
-                if (jr2Var3 == null) {
-                    break;
-                }
-                i++;
-            }
-            if (i2 == i) {
-                while (true) {
-                    a23 a23Var = this.b;
-                    if (!i46.a(jr2Var.get(a23Var.getKey()), a23Var)) {
-                        z = false;
-                        break;
-                    }
-                    c23 c23Var3 = this.a;
-                    if (!(c23Var3 instanceof jr2)) {
-                        c23Var3.getClass();
-                        a23 a23Var2 = (a23) c23Var3;
-                        z = i46.a(jr2Var.get(a23Var2.getKey()), a23Var2);
-                        break;
-                    }
-                    this = (jr2) c23Var3;
-                }
-                if (z) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // c23
-    public final Object fold(Object obj, k15 k15Var) {
-        return k15Var.invoke(this.a.fold(obj, k15Var), this.b);
-    }
-
-    @Override // c23
-    public final a23 get(b23 b23Var) {
-        b23Var.getClass();
-        while (true) {
-            a23 a23Var = this.b.get(b23Var);
-            if (a23Var != null) {
-                return a23Var;
-            }
-            c23 c23Var = this.a;
-            if (!(c23Var instanceof jr2)) {
-                return c23Var.get(b23Var);
-            }
-            this = (jr2) c23Var;
+    public jr2(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.a = drawable;
+        this.b = drawable2;
+        this.c = i;
+        this.d = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
         }
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override // c23
-    public final c23 minusKey(b23 b23Var) {
-        b23Var.getClass();
-        a23 a23Var = this.b;
-        a23 a23Var2 = a23Var.get(b23Var);
-        c23 c23Var = this.a;
-        if (a23Var2 != null) {
-            return c23Var;
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.y, 0.0f);
+        if (this.r) {
+            Rect bounds = getBounds();
+            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
         }
-        c23 minusKey = c23Var.minusKey(b23Var);
-        return minusKey == c23Var ? this : minusKey == p94.a ? a23Var : new jr2(a23Var, minusKey);
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.draw(canvas);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 != null) {
+            boolean z = this.x;
+            int i = this.d;
+            int i2 = this.c;
+            if (z) {
+                Rect bounds2 = getBounds();
+                if (i2 != 0) {
+                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
+                } else {
+                    drawable2.setBounds(bounds2);
+                }
+            } else if (this.e != 0) {
+                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
+                int centerY = getBounds().centerY();
+                int i3 = this.f;
+                int i4 = (centerY - (i3 / 2)) + i + this.w;
+                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
+            } else {
+                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
+                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
+                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+            }
+            drawable2.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    @Override // c23
-    public final c23 plus(c23 c23Var) {
-        c23Var.getClass();
-        return c23Var == p94.a ? this : (c23) c23Var.fold(this, new ir2((byte) 1));
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        return this.b.getConstantState();
     }
 
-    public final String toString() {
-        return "[" + ((String) fold("", new ir2((byte) 0))) + ']';
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int[] getState() {
+        return this.b.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.b.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.b.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setState(int[] iArr) {
+        this.b.setState(iArr);
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    public jr2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 }

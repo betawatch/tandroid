@@ -1,50 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tab implements lhe {
+public final /* synthetic */ class tab implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ geb b;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ qx1 c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ tab(geb gebVar, byte b) {
+    public /* synthetic */ tab(hdb hdbVar, qx1 qx1Var, long j, byte b) {
         this.a = b;
-        this.b = gebVar;
+        this.b = hdbVar;
+        this.c = qx1Var;
+        this.d = j;
     }
 
-    @Override // lhe
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        qx1 qx1Var = this.c;
+        hdb hdbVar = this.b;
+        switch (b) {
             case 0:
-                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
+                p51 I = w51.b0(qx1Var).I(R.raw.forward, oo6.M0(2131749763, null), an.X2(oo6.a0(null, null, 2131749764, hdbVar.r1(), cm3.s(j))));
+                I.u = true;
+                I.j();
                 break;
             default:
-                ArrayList arrayList = (ArrayList) obj;
-                geb gebVar = this.b;
-                bx0 bx0Var = new bx0((Object) gebVar, obj3, (Object) arrayList, obj2, (byte) 23);
-                ArrayList arrayList2 = new ArrayList();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !gebVar.V2.contains(starGift.slug) && (gebVar.W2.contains(starGift.slug) || gebVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(gebVar.a).D().c(starGift.gift_address)))) {
-                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
-                    }
-                }
-                if (!arrayList2.isEmpty()) {
-                    gebVar.g2(arrayList2, 0, new mn7((Object) new boolean[]{false}, (Object) bx0Var, (Object) new int[]{arrayList2.size()}, (byte) 11));
-                    break;
-                } else {
-                    bx0Var.a(Boolean.TRUE);
-                    break;
-                }
+                p51 I2 = w51.b0(qx1Var).I(R.raw.forward, oo6.M0(2131749763, null), an.X2(oo6.a0(null, null, 2131749764, hdbVar.r1(), cm3.s(j))));
+                I2.u = true;
+                I2.j();
                 break;
         }
     }

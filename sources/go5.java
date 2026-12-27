@@ -1,26 +1,48 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class go5 extends kh6 {
-    public final /* synthetic */ ho5 R2;
+public final /* synthetic */ class go5 implements iz4, ve, v68 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ to5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public go5(ho5 ho5Var, ho5 ho5Var2, Activity activity, int i, int i2, krd krdVar) {
-        super(i, i2, krdVar, activity, ho5Var2);
-        this.R2 = ho5Var;
+    public /* synthetic */ go5(to5 to5Var, byte b) {
+        this.a = b;
+        this.b = to5Var;
     }
 
-    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        super.dismiss();
-        this.R2.F0 = false;
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        int i = an.J0(h8fVar, false).d;
+        to5 to5Var = this.b;
+        to5Var.q0 = i;
+        ya1 ya1Var = to5Var.J;
+        if (ya1Var != null) {
+            ya1Var.setPadding(0, 0, 0, i);
+        }
+        to5Var.t0();
+        to5Var.r0();
+        return h8f.b;
     }
 
-    @Override // d01
-    public final void j0() {
-        this.R2.F0 = false;
+    @Override // iz4
+    public final void c(int i) {
+        this.b.b.a(Math.min(i, r1.g0));
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        to5 to5Var = this.b;
+        switch (b) {
+            case 1:
+                to5Var.A0();
+                break;
+            default:
+                to5Var.finishFragment();
+                break;
+        }
     }
 }

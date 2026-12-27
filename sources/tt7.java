@@ -1,53 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tt7 extends c4 {
-    public static final Parcelable.Creator<tt7> CREATOR = new bdf(13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+public enum tt7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-    public tt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public final int[] a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    tt7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        g6h.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        g6h.l(parcel, 6, this.f);
-        g6h.l(parcel, 7, this.h);
-        g6h.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        g6h.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        g6h.s(parcel, r);
+    public final int a(mhe mheVar) {
+        byte b = mheVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

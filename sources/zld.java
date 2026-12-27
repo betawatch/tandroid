@@ -1,56 +1,68 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class zld {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
+    public static final zld d;
+    public static final zld e;
+    public static final zld f;
+    public static final zld g;
+    public static final zld h;
+    public static final zld i;
+    public final float[] a = {0.0f, 0.5f, 1.0f};
+    public final float[] b = {0.0f, 0.5f, 1.0f};
+    public final float[] c = {0.24f, 0.52f, 0.24f};
 
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
-    }
-
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
-        }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+    static {
+        zld zldVar = new zld();
+        d = zldVar;
+        float[] fArr = zldVar.b;
+        fArr[0] = 0.55f;
+        fArr[1] = 0.74f;
+        float[] fArr2 = zldVar.a;
+        fArr2[0] = 0.35f;
+        fArr2[1] = 1.0f;
+        zld zldVar2 = new zld();
+        e = zldVar2;
+        float[] fArr3 = zldVar2.b;
+        fArr3[0] = 0.3f;
+        fArr3[1] = 0.5f;
+        fArr3[2] = 0.7f;
+        float[] fArr4 = zldVar2.a;
+        fArr4[0] = 0.35f;
+        fArr4[1] = 1.0f;
+        zld zldVar3 = new zld();
+        f = zldVar3;
+        float[] fArr5 = zldVar3.b;
+        fArr5[1] = 0.26f;
+        fArr5[2] = 0.45f;
+        float[] fArr6 = zldVar3.a;
+        fArr6[0] = 0.35f;
+        fArr6[1] = 1.0f;
+        zld zldVar4 = new zld();
+        g = zldVar4;
+        float[] fArr7 = zldVar4.b;
+        fArr7[0] = 0.55f;
+        fArr7[1] = 0.74f;
+        float[] fArr8 = zldVar4.a;
+        fArr8[1] = 0.3f;
+        fArr8[2] = 0.4f;
+        zld zldVar5 = new zld();
+        h = zldVar5;
+        float[] fArr9 = zldVar5.b;
+        fArr9[0] = 0.3f;
+        fArr9[1] = 0.5f;
+        fArr9[2] = 0.7f;
+        float[] fArr10 = zldVar5.a;
+        fArr10[1] = 0.3f;
+        fArr10[2] = 0.4f;
+        zld zldVar6 = new zld();
+        i = zldVar6;
+        float[] fArr11 = zldVar6.b;
+        fArr11[1] = 0.26f;
+        fArr11[2] = 0.45f;
+        float[] fArr12 = zldVar6.a;
+        fArr12[1] = 0.3f;
+        fArr12[2] = 0.4f;
     }
 }

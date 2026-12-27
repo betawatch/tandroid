@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ae0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ float a;
@@ -20,13 +20,13 @@ public final class ae0 implements ValueAnimator.AnimatorUpdateListener {
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        n4b n4bVar;
+        o3b o3bVar;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         ge0 ge0Var = this.d;
         ge0Var.Q = floatValue;
         float V1 = an.V1(this.a, this.b, floatValue);
-        n4bVar = ((e) ge0Var).simpleActionBar;
-        n4bVar.setTitlesAlpha(ge0Var.Q);
+        o3bVar = ((e) ge0Var).simpleActionBar;
+        o3bVar.setTitlesAlpha(ge0Var.Q);
         if (ge0Var.J && !this.c) {
             ge0Var.x0(false, 1.0f - ge0Var.Q);
         }

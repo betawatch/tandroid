@@ -1,9 +1,19 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface lwf extends List, RandomAccess {
-    lwf i(int i);
+public final class lwf implements f68 {
+    public static final lwf a = new lwf();
+
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

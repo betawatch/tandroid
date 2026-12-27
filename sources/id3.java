@@ -1,37 +1,25 @@
 // default package
 
-import java.io.File;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class id3 extends vb6 implements w05 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class id3 extends p13 {
+    public yo9 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ kd3 c;
+    public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ id3(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public id3(kd3 kd3Var, p13 p13Var) {
+        super(p13Var);
+        this.c = kd3Var;
     }
 
-    @Override // w05
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                ld3 ld3Var = (ld3) this.c;
-                if (th != null) {
-                    ld3Var.h.d1(new hq4(th));
-                }
-                if (ld3Var.j.b != yhg.c) {
-                    ((rl4) ld3Var.j.getValue()).close();
-                }
-                return rde.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new rw7(((n13) this.c).a, file);
-        }
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.i(null, false, this);
     }
 }

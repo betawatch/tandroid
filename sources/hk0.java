@@ -6,8 +6,8 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class hk0 {
     public static hk0 m;
     public String a;
@@ -44,7 +44,7 @@ public final class hk0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
             return "";
         }
     }
@@ -53,7 +53,7 @@ public final class hk0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
             return 0;
         }
     }
@@ -81,7 +81,7 @@ public final class hk0 {
             if (a.x) {
                 j = 86400000;
             } else {
-                boolean z2 = a41.a;
+                boolean z2 = z31.a;
                 j = 1200000;
             }
             if (currentTimeMillis < j) {
@@ -94,7 +94,7 @@ public final class hk0 {
         }
         this.h = true;
         this.g = false;
-        new qu5(new x0(this, runnable, (byte) 5)).execute("null");
+        new ou5(new x0(this, runnable, (byte) 5)).execute("null");
     }
 
     public final void b(boolean z) {
@@ -105,16 +105,16 @@ public final class hk0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        e38.e().k(e38.a5, new Object[0]);
+        q28.e().k(q28.a5, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qhe(this) { // from class: gk0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ege(this) { // from class: gk0
                 public final /* synthetic */ hk0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // qhe
+                @Override // ege
                 public final void a(Object obj) {
                     byte b3 = b2;
                     hk0 hk0Var = this.b;
@@ -124,18 +124,18 @@ public final class hk0 {
                             break;
                         default:
                             hk0Var.k = ((Float) obj).floatValue();
-                            e38.e().k(e38.a5, new Object[0]);
+                            q28.e().k(q28.a5, new Object[0]);
                             break;
                     }
                 }
-            }, new qhe(this) { // from class: gk0
+            }, new ege(this) { // from class: gk0
                 public final /* synthetic */ hk0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // qhe
+                @Override // ege
                 public final void a(Object obj) {
                     byte b3 = b;
                     hk0 hk0Var = this.b;
@@ -145,7 +145,7 @@ public final class hk0 {
                             break;
                         default:
                             hk0Var.k = ((Float) obj).floatValue();
-                            e38.e().k(e38.a5, new Object[0]);
+                            q28.e().k(q28.a5, new Object[0]);
                             break;
                     }
                 }

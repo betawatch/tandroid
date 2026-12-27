@@ -3,9 +3,9 @@
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ho0 implements io0, bl6, za7, fy2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class ho0 implements io0, zk6, la7, ey2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -16,14 +16,14 @@ public final /* synthetic */ class ho0 implements io0, bl6, za7, fy2, NativeLife
         this.c = i2;
     }
 
-    @Override // fy2
+    @Override // ey2
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((kx8) obj).J(this.b, this.c);
+                ((kw8) obj).J(this.b, this.c);
                 break;
             default:
-                ((kx8) obj).s0(this.b, this.c);
+                ((kw8) obj).s0(this.b, this.c);
                 break;
         }
     }
@@ -35,24 +35,24 @@ public final /* synthetic */ class ho0 implements io0, bl6, za7, fy2, NativeLife
         return lambda$startAecDump$10;
     }
 
-    @Override // za7
-    public final void d(y97 y97Var, int i) {
-        y97Var.c(i, this.b, this.c);
+    @Override // la7
+    public final void d(k97 k97Var, int i) {
+        k97Var.c(i, this.b, this.c);
     }
 
     @Override // io0
-    public final int f(krd krdVar, boolean z) {
+    public final int f(bqd bqdVar, boolean z) {
         return z ? this.b : this.c;
     }
 
-    @Override // bl6
+    @Override // zk6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((xw8) obj).N(this.b, this.c);
+                ((xv8) obj).N(this.b, this.c);
                 break;
             default:
-                ((xw8) obj).N(this.b, this.c);
+                ((xv8) obj).N(this.b, this.c);
                 break;
         }
     }

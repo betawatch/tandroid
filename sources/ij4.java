@@ -1,51 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ij4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rj4 b;
-    public final /* synthetic */ sj4 c;
+    public final /* synthetic */ qj4 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ij4(rj4 rj4Var, sj4 sj4Var, byte b) {
+    public /* synthetic */ ij4(qj4 qj4Var, int i, byte b) {
         this.a = b;
-        this.b = rj4Var;
-        this.c = sj4Var;
+        this.b = qj4Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        qj4 qj4Var = this.b;
+        switch (b) {
             case 0:
-                rj4 rj4Var = this.b;
-                sj4 sj4Var = this.c;
-                ArrayList arrayList = rj4Var.n;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    rj4Var.n = arrayList;
+                ek4 ek4Var = qj4Var.h0;
+                if (ek4Var != null) {
+                    ek4Var.b(qj4Var, i);
                 }
-                if (sj4Var != null && !arrayList.contains(sj4Var)) {
-                    rj4Var.n.add(sj4Var);
-                }
-                if (!rj4Var.n.isEmpty()) {
-                    Utilities.d.a(rj4Var.g1);
-                }
-                if (sj4Var != null && rj4Var.Z != 1 && rj4Var.Z != 0) {
-                    sj4Var.a();
-                    break;
-                }
+                qj4Var.g();
+                break;
+            case 1:
+                qj4Var.G0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                qj4Var.G0.remove(Integer.valueOf(i));
                 break;
             default:
-                rj4 rj4Var2 = this.b;
-                sj4 sj4Var2 = this.c;
-                if (rj4Var2.n != null) {
-                    mk4.d("FileLoadOperation " + rj4Var2.s + " removing stream listener " + sj4Var2);
-                    rj4Var2.n.remove(sj4Var2);
-                    break;
-                }
+                qj4Var.G0.remove(Integer.valueOf(i));
                 break;
         }
     }

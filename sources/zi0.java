@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zi0 implements yi0 {
-    public final /* synthetic */ l3b a;
+    public final /* synthetic */ m2b a;
 
-    public zi0(l3b l3bVar) {
-        this.a = l3bVar;
+    public zi0(m2b m2bVar) {
+        this.a = m2bVar;
     }
 
     @Override // yi0
-    public final void a(nx2 nx2Var) {
-        boolean d = nx2Var.d();
-        l3b l3bVar = this.a;
+    public final void a(mx2 mx2Var) {
+        boolean d = mx2Var.d();
+        m2b m2bVar = this.a;
         if (d) {
-            l3bVar.j(null, l3bVar.E);
+            m2bVar.j(null, m2bVar.E);
             return;
         }
-        tee teeVar = l3bVar.u;
-        if (teeVar != null) {
-            ((zb5) teeVar.b).onConnectionFailed(nx2Var);
+        hde hdeVar = m2bVar.u;
+        if (hdeVar != null) {
+            ((yb5) hdeVar.b).onConnectionFailed(mx2Var);
         }
     }
 }

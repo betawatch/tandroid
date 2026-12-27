@@ -1,70 +1,141 @@
 // default package
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class h9b extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class h9b extends FrameLayout implements zf4, ypd {
+    public final bqd a;
+    public final FrameLayout b;
+    public final n85 c;
+    public final vg0 d;
+    public final TextView e;
+    public final TextView f;
+    public Integer h;
+    public TLRPC.Document n;
+    public final bp0 r;
+    public boolean s;
+    public f9b w;
 
-    @Override // android.animation.ValueAnimator
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    public h9b(Context context, bqd bqdVar) {
+        super(context);
+        this.r = new bp0(0, this, c93.h, 320L, false);
+        this.a = bqdVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        n85 n85Var = new n85(bqdVar, frameLayout, true);
+        this.c = n85Var;
+        frameLayout.setBackground(n85Var);
+        n85Var.x = true;
+        addView(frameLayout, hyg.e(-1, -1, q28.D1));
+        vg0 vg0Var = new vg0(context);
+        this.d = vg0Var;
+        vg0Var.getImageReceiver().L(0);
+        addView(vg0Var, hyg.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTypeface(an.o());
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextColor(-1);
+        addView(textView, hyg.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setClickable(false);
+        textView2.setTypeface(an.o());
+        textView2.setTextSize(1, 11.0f);
+        textView2.setPadding(an.M(5.0f), an.M(1.0f), an.M(5.0f), an.M(1.0f));
+        textView2.setBackground(fqd.Z(an.M(10.0f), 285212671));
+        addView(textView2, hyg.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
-    public final void end() {
-        this.c = null;
-        super.end();
+    @Override // zf4
+    public final void P(int i, float f, float f2, ag4 ag4Var) {
+        a();
     }
 
-    @Override // android.animation.ValueAnimator
-    public final Object getAnimatedValue() {
-        return this.d;
+    public final void a() {
+        int f;
+        n85 n85Var = this.c;
+        n85Var.B = null;
+        Integer num = this.h;
+        bp0 bp0Var = this.r;
+        TextView textView = this.f;
+        if (num != null) {
+            f = fqd.s(fqd.v0(null, fqd.X5, false), fqd.q1(an.V1(0.15f, 1.0f, bp0Var.e), this.h.intValue()));
+            n85Var.B = this.h;
+            this.b.invalidate();
+            textView.setTextColor(fr2.f(bp0Var.e, this.h.intValue(), -1));
+        } else if (this.s) {
+            int i = fqd.X5;
+            int v0 = fqd.v0(null, i, false);
+            int i2 = fqd.A6;
+            int f2 = fr2.f(bp0Var.e, fr2.f(0.05f, v0, fqd.v0(null, i2, false)), fqd.v0(null, fqd.xi, false));
+            textView.setTextColor(fr2.f(bp0Var.e, fr2.f(0.5f, fqd.v0(null, i, false), fqd.v0(null, i2, false)), -1));
+            f = f2;
+        } else {
+            f = fr2.f(0.5f, fr2.p(this.w.a.center_color, q28.d4), fr2.p(this.w.a.pattern_color, q28.d4));
+            textView.setTextColor(-1);
+        }
+        if (textView.getBackground() instanceof ShapeDrawable) {
+            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
+            textView.invalidate();
+        } else if (fqd.G1(textView.getBackground(), f, false)) {
+            textView.invalidate();
+        }
     }
 
-    @Override // android.animation.ValueAnimator
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
+    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
+        vg0 vg0Var = this.d;
+        if (document == null) {
+            vg0Var.c();
+            this.n = null;
+            return;
+        }
+        if (this.n == document) {
+            return;
+        }
+        this.n = document;
+        TLRPC.PhotoSize y = gk4.y(document.thumbs, an.M(100.0f), false, null, false);
+        czb f = aw3.f(document, fqd.U6, 0.3f, null);
+        StringBuilder sb = new StringBuilder();
+        sb.append(i);
+        sb.append("_");
+        sb.append(i);
+        sb.append(z ? "_nolimit_pcache" : "");
+        String sb2 = sb.toString();
+        vg0Var.setLayoutParams(hyg.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
+        vg0Var.k(mz5.b(document), sb2, mz5.c(y, document), sb2, f, obj);
     }
 
-    @Override // android.animation.TimeAnimator, android.animation.ValueAnimator, android.animation.Animator
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() { // from class: g9b
-            @Override // android.animation.TimeAnimator.TimeListener
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                h9b h9bVar = h9b.this;
-                int i2 = h9bVar.a;
-                if (i2 <= 0 || (i = h9bVar.b) <= 0) {
-                    h9bVar.end();
-                    return;
-                }
-                int i3 = i2 - 1;
-                h9bVar.a = i3;
-                if (h9bVar.c != null) {
-                    float[] fArr = h9bVar.e;
-                    if (fArr == null || fArr.length != 2) {
-                        h9bVar.end();
-                        return;
-                    }
-                    float interpolation = h9bVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                    float[] fArr2 = h9bVar.e;
-                    float f = fArr2[0];
-                    h9bVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                    h9bVar.c.onAnimationUpdate(h9bVar);
-                }
+    @Override // ypd
+    public final void updateColors() {
+        f9b f9bVar;
+        try {
+            if (this.f == null || this.b == null || this.c == null) {
+                return;
             }
-        });
-        int duration = (int) (getDuration() / an.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            if (this.h == null && !this.s && ((f9bVar = this.w) == null || f9bVar.a == null)) {
+                return;
+            }
+            a();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // zf4
+    public final void e0(float f, int i) {
     }
 }

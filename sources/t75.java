@@ -1,279 +1,58 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.View;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t75 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class t75 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public /* synthetic */ t75(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public t75(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(an.r1("fonts/rmono.ttf"));
+        textPaint.setTextSize(an.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(fqd.q1(0.08f, i));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 2;
-        Object[] objArr = 0;
-        char c = 1;
-        char c2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                b85 b85Var = (b85) obj;
-                LinkedHashMap linkedHashMap = b85Var.Y1;
-                if (!linkedHashMap.isEmpty()) {
-                    ArrayList arrayList = new ArrayList(linkedHashMap.values());
-                    b85Var.dismiss();
-                    b85Var.T1.c.a(arrayList);
-                    break;
-                }
-                break;
-            case 1:
-                a95 a95Var = (a95) obj;
-                a95Var.z0();
-                a95Var.dismiss();
-                break;
-            case 2:
-                ((cl5) obj).dismiss();
-                break;
-            case 3:
-                pm5 pm5Var = (pm5) obj;
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().stopScreenCapture();
-                }
-                pm5Var.R.animate().alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setDuration(180L).start();
-                break;
-            case 4:
-                ((wm5) obj).f(false);
-                break;
-            case 5:
-                zm5 zm5Var = (zm5) obj;
-                if (VoIPService.getSharedInstance() != null) {
-                    Intent action = new Intent(zm5Var.getContext(), (Class<?>) LaunchActivity.class).setAction("voip_chat");
-                    action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());
-                    zm5Var.getContext().startActivity(action);
-                    break;
-                }
-                break;
-            case 6:
-                mk5 mk5Var = (mk5) obj;
-                mk5Var.A0(mk5Var.p1);
-                mk5Var.dismiss();
-                break;
-            case 7:
-                wk2 wk2Var = (wk2) obj;
-                CheckBoxBase checkBoxBase = wk2Var.a;
-                wk2Var.a(!checkBoxBase.q, true);
-                kq7.g1().edit().putBoolean("callmiconstart", checkBoxBase.q).apply();
-                break;
-            case 8:
-                do5 do5Var = (do5) obj;
-                do5Var.d(do5Var);
-                break;
-            case 9:
-                ((fo5) obj).b.i1(19);
-                break;
-            case 10:
-                vo5 vo5Var = ((to5) obj).M;
-                vo5Var.b0 = null;
-                vo5Var.d0.b();
-                vo5Var.h.b();
-                vo5Var.u0();
-                vo5Var.E0();
-                break;
-            case 11:
-                ap5 ap5Var = (ap5) obj;
-                ap5Var.P.n(ap5Var.x != null, new lb5(ap5Var, (byte) 17), new n1(ap5Var, (byte) 24), 0);
-                ap5Var.T.I(0);
-                ap5Var.T.L(43);
-                ap5Var.f.d();
-                break;
-            case 12:
-                ((np5) obj).d.q0(null);
-                break;
-            case 13:
-                ((zp5) obj).dismiss();
-                break;
-            case 14:
-                wq5 wq5Var = (wq5) obj;
-                wq5Var.i0(!wq5Var.H, true);
-                nq7 nq7Var = wq5Var.r;
-                boolean z = wq5Var.H;
-                ValueAnimator valueAnimator = nq7Var.f;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(nq7Var.e, z ? 1.0f : 0.0f);
-                nq7Var.f = ofFloat;
-                ofFloat.addUpdateListener(new ug0(nq7Var, (byte) 8));
-                nq7Var.f.addListener(new pp4((byte) 14, nq7Var, z));
-                nq7Var.f.setDuration(320L);
-                nq7Var.f.setInterpolator(d93.h);
-                nq7Var.f.start();
-                break;
-            case 15:
-                ((i16) obj).dismiss();
-                break;
-            case 16:
-                ((y46) obj).n0();
-                break;
-            case 17:
-                ((d66) obj).performClick();
-                break;
-            case 18:
-                v86 v86Var = (v86) obj;
-                v86Var.x1 = kq7.w1(v86Var.a).n1(vh7.F1(v86Var.v1));
-                v86Var.y1 = true;
-                v86Var.dismiss();
-                break;
-            case 19:
-                x86 x86Var = (x86) obj;
-                x86Var.k1 = true;
-                x86Var.dismiss();
-                break;
-            case 20:
-                ((d96) obj).dismiss();
-                break;
-            case 21:
-                ((pf5) obj).run();
-                break;
-            case 22:
-                LaunchActivity launchActivity = (LaunchActivity) obj;
-                String str = LaunchActivity.I1;
-                ArrayList arrayList2 = launchActivity.G0;
-                launchActivity.J0 = null;
-                launchActivity.u0(new LanguageSelectActivity());
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    if (((Dialog) arrayList2.get(i)).isShowing()) {
-                        ((Dialog) arrayList2.get(i)).dismiss();
-                    }
-                }
-                arrayList2.clear();
-                break;
-            case 23:
-                ((pj6) obj).performClick();
-                break;
-            case 24:
-                wi6 wi6Var = (wi6) obj;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wi6Var.getParentActivity());
-                String M0 = qo6.M0(2131745587, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.X = M0;
-                dfVar.V = qo6.M0(2131745584, null);
-                alertDialog$Builder.j(qo6.M0(2131745585, null), new mi6(wi6Var, c == true ? 1 : 0));
-                alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                wi6Var.showDialog(dfVar);
-                break;
-            case 25:
-                ((tl8) obj).p(!r12.j0, true);
-                break;
-            case 26:
-                ((yp6) obj).J();
-                break;
-            case 27:
-                final bt6 bt6Var = (bt6) obj;
-                xu6 xu6Var = bt6Var.H;
-                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(xu6Var.getParentActivity());
-                String M02 = qo6.M0(2131745632, "RestorePasswordNoEmailTitle");
-                df dfVar2 = alertDialog$Builder2.a;
-                dfVar2.V = M02;
-                dfVar2.X = qo6.M0(2131745636, "RestoreEmailTroubleText");
-                String M03 = qo6.M0(2131747396, null);
-                final Object[] objArr2 = objArr == true ? 1 : 0;
-                alertDialog$Builder2.j(M03, new ve() { // from class: at6
-                    @Override // ve
-                    public final void o(df dfVar3, int i2) {
-                        byte b3 = objArr2;
-                        bt6 bt6Var2 = bt6Var;
-                        switch (b3) {
-                            case 0:
-                                bt6Var2.H.a2(6, true, new Bundle(), true);
-                                break;
-                            default:
-                                bt6Var2.H.f2(bt6Var2.r, bt6Var2.s, bt6Var2.w);
-                                break;
-                        }
-                    }
-                });
-                String M04 = qo6.M0(2131745678, null);
-                final char c3 = c2 == true ? 1 : 0;
-                alertDialog$Builder2.g(M04, new ve() { // from class: at6
-                    @Override // ve
-                    public final void o(df dfVar3, int i2) {
-                        byte b3 = c3;
-                        bt6 bt6Var2 = bt6Var;
-                        switch (b3) {
-                            case 0:
-                                bt6Var2.H.a2(6, true, new Bundle(), true);
-                                break;
-                            default:
-                                bt6Var2.H.f2(bt6Var2.r, bt6Var2.s, bt6Var2.w);
-                                break;
-                        }
-                    }
-                });
-                Dialog showDialog = xu6Var.showDialog(dfVar2);
-                if (showDialog != null) {
-                    showDialog.setCanceledOnTouchOutside(false);
-                    showDialog.setCancelable(false);
-                    break;
-                }
-                break;
-            case 28:
-                kt6 kt6Var = (kt6) obj;
-                xu6 xu6Var2 = kt6Var.K;
-                if (xu6Var2.Z.getTag() == null) {
-                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(xu6Var2.getParentActivity());
-                    String M05 = qo6.M0(2131745660, "ResetMyAccountWarning");
-                    df dfVar3 = alertDialog$Builder3.a;
-                    dfVar3.V = M05;
-                    dfVar3.X = qo6.M0(2131745658, "ResetMyAccountWarningText");
-                    alertDialog$Builder3.j(qo6.M0(2131745659, "ResetMyAccountWarningReset"), new cs6(kt6Var, b2));
-                    alertDialog$Builder3.g(qo6.M0(2131752532, "Cancel"), null);
-                    xu6Var2.showDialog(dfVar3);
-                    break;
-                }
-                break;
-            default:
-                mt6 mt6Var = (mt6) obj;
-                e38.e().a(new re0(mt6Var, b2), e38.l5);
-                Context context = mt6Var.getContext();
-                HashSet hashSet = new HashSet();
-                HashMap hashMap = new HashMap();
-                String str2 = a41.h;
-                g4h.f(str2);
-                hashSet.add(GoogleSignInOptions.x);
-                if (hashSet.contains(GoogleSignInOptions.I)) {
-                    Scope scope = GoogleSignInOptions.H;
-                    if (hashSet.contains(scope)) {
-                        hashSet.remove(scope);
-                    }
-                }
-                hashSet.add(GoogleSignInOptions.y);
-                aj4 a = yvg.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str2, null, hashMap, null));
-                a.k().addOnCompleteListener(new j04(mt6Var, a, (byte) 29));
-                break;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - an.M(9.5f), f + measureText + an.M(8.0f), an.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int q1 = fqd.q1(0.0f, color);
+            float M = f + an.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
         }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + an.M(4.0f), rw2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return an.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

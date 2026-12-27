@@ -1,23 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rwd extends fca implements Runnable {
-    public final long f;
+public final class rwd extends c4 {
+    public static final Parcelable.Creator<rwd> CREATOR = new vjf(9);
+    public final pwd a;
+    public final String b;
 
-    public rwd(long j, p13 p13Var) {
-        super(p13Var, p13Var.getContext());
-        this.f = j;
+    static {
+        new rwd("supported", null);
+        new rwd("not-supported", null);
     }
 
-    @Override // b2, n86
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public rwd(String str, String str2) {
+        t2h.h(str);
+        try {
+            this.a = pwd.a(str);
+            this.b = str2;
+        } catch (qwd e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        eqg.b(this.d);
-        i(new qwd("Timed out waiting for " + this.f + " ms", this));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rwd)) {
+            return false;
+        }
+        rwd rwdVar = (rwd) obj;
+        return qbh.a(this.a, rwdVar.a) && qbh.a(this.b, rwdVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a.a);
+        s4h.l(parcel, 3, this.b);
+        s4h.s(parcel, r);
     }
 }

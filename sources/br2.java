@@ -1,94 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.regex.Pattern;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class br2 extends FrameLayout {
-    public final TextView a;
-    public final yq2 b;
-    public final EditTextBoldCursor c;
-    public byte d;
-    public boolean e;
-    public final /* synthetic */ er2 f;
+public final class br2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public Object c;
+    public final /* synthetic */ ViewGroup d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public br2(er2 er2Var, Context context) {
-        super(context);
-        this.f = er2Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(an.o());
-        addView(textView, tzg.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
-        yq2 yq2Var = new yq2(er2Var, context);
-        this.b = yq2Var;
-        addView(yq2Var, tzg.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(ord.Z(an.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(qo6.M0(2131751277, null), 6);
-        byte b = 2;
-        editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(an.o());
-        editTextBoldCursor.addTextChangedListener(new f10(this));
-        editTextBoldCursor.setOnFocusChangeListener(new lv0(this, b));
-        editTextBoldCursor.setOnEditorActionListener(new gj(b));
-        addView(editTextBoldCursor, tzg.e(72, 36, 85));
+    public br2(cr2 cr2Var) {
+        this.a = (byte) 0;
+        this.d = cr2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        this.b.c = i;
-        TextView textView = this.a;
-        if (i == 0) {
-            textView.setText(qo6.M0(2131747229, null).toUpperCase());
-        } else if (i == 1) {
-            textView.setText(qo6.M0(2131747231, null).toUpperCase());
-        } else if (i == 2) {
-            textView.setText(qo6.M0(2131747232, null).toUpperCase());
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
+        byte b = this.a;
+        ViewGroup viewGroup = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cr2 cr2Var = (cr2) viewGroup;
+                dr2 dr2Var = cr2Var.f;
+                EditTextBoldCursor editTextBoldCursor = cr2Var.d;
+                if (!cr2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
+                    String obj2 = editable.toString();
+                    if (obj2.length() > 8) {
+                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
+                        editTextBoldCursor.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj2.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = dr2Var.o1;
+                            } else {
+                                parseLong = Long.parseLong(obj2, 16);
+                            }
+                            if (i == dr2Var.o1) {
+                                dr2Var.A0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
+                        }
+                        i = (int) parseLong;
+                        if (i == dr2Var.o1) {
+                        }
+                    }
+                }
+                break;
+            default:
+                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
+                ((c37) this.c).run();
+                ((yo3) viewGroup).scrollTo(0, 0);
+                break;
         }
-        b();
     }
 
-    public final void b() {
-        this.e = true;
-        yq2 yq2Var = this.b;
-        yq2Var.d = gr2.p(yq2Var.e.o1, e38.d4);
-        yq2Var.a();
-        yq2Var.invalidate();
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        int selectionEnd = editTextBoldCursor.getSelectionEnd();
-        byte b = this.d;
-        er2 er2Var = this.f;
-        if (b == 0) {
-            editTextBoldCursor.setText(String.valueOf(Color.red(er2Var.o1)));
-        } else if (b == 1) {
-            editTextBoldCursor.setText(String.valueOf(Color.green(er2Var.o1)));
-        } else if (b == 2) {
-            editTextBoldCursor.setText(String.valueOf(Color.blue(er2Var.o1)));
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                break;
         }
-        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        this.e = false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(52.0f), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public br2(ImageView imageView, c37 c37Var, yo3 yo3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = c37Var;
+        this.d = yo3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

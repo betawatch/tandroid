@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class exg implements t68 {
-    public static final exg a = new exg();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
+/* loaded from: classes.dex */
+public final class exg extends rb5 {
+    @Override // aj0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof ofh ? (ofh) queryLocalInterface : new ofh(iBinder);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // aj0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

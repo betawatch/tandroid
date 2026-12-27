@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class c {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -27,9 +27,9 @@ public final class c {
 
     public final boolean b(float[] fArr) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        jn9 jn9Var = chatActivityEnterView.l1;
+        km9 km9Var = chatActivityEnterView.l1;
         boolean z = false;
-        if (jn9Var != null && chatActivityEnterView.T3 != null && jn9Var.getVisibility() == 0) {
+        if (km9Var != null && chatActivityEnterView.T3 != null && km9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.l1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.l1.getAudioRight();
@@ -52,8 +52,8 @@ public final class c {
         if ((chatActivityEnterView.W2 && chatActivityEnterView.g1) || !chatActivityEnterView.C0 || chatActivityEnterView.o1 || chatActivityEnterView.H3 == null || chatActivityEnterView.I0 == null || MediaController.x().J()) {
             return false;
         }
-        nt3 nt3Var = chatActivityEnterView.m1;
-        return (nt3Var == null || !nt3Var.q()) && !chatActivityEnterView.W1;
+        mt3 mt3Var = chatActivityEnterView.m1;
+        return (mt3Var == null || !mt3Var.q()) && !chatActivityEnterView.W1;
     }
 
     public final void e() {
@@ -66,23 +66,23 @@ public final class c {
             chatActivityEnterView.A4 = true;
         }
         MediaController.x().B0(chatActivityEnterView.S);
-        chatActivityEnterView.R3.m0(0);
+        chatActivityEnterView.R3.l0(0);
         ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
         if (slideTextView != null) {
             slideTextView.setEnabled(false);
         }
     }
 
-    public final void f(Object obj, String str, qhe qheVar) {
-        if (!(obj instanceof hs3)) {
-            qheVar.a(null);
+    public final void f(Object obj, String str, ege egeVar) {
+        if (!(obj instanceof gs3)) {
+            egeVar.a(null);
             return;
         }
         float f = ChatActivityEnterView.s9;
-        nt3 F0 = this.a.F0();
+        mt3 F0 = this.a.F0();
         F0.n();
         long uptimeMillis = SystemClock.uptimeMillis();
-        F0.K.a((hs3) obj, str, new e32(F0, uptimeMillis, qheVar));
+        F0.K.a((gs3) obj, str, new d32(F0, uptimeMillis, egeVar));
     }
 
     public final void g(float f, float f2) {
@@ -91,17 +91,17 @@ public final class c {
         float f5;
         float f6 = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        b6b b6bVar = chatActivityEnterView.e2;
+        c5b c5bVar = chatActivityEnterView.e2;
         RectF rectF = chatActivityEnterView.J4;
         if (chatActivityEnterView.G2 != null) {
             boolean z = true;
-            if (Float.isNaN(f) || rectF.isEmpty() || b6bVar == null) {
+            if (Float.isNaN(f) || rectF.isEmpty() || c5bVar == null) {
                 f3 = 0.0f;
                 f4 = 1.0f;
                 f5 = 1.0f;
             } else {
                 chatActivityEnterView.G2.getLocationInWindow(new int[2]);
-                b6bVar.getLocationInWindow(new int[2]);
+                c5bVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((r6[1] - r2[1]) - chatActivityEnterView.G2.getTranslationY()) + chatActivityEnterView.f6)));
                 float i = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {
@@ -118,7 +118,7 @@ public final class c {
                     } else {
                         float f9 = (i - 0.42f) / 0.58000004f;
                         float f10 = 1.0f - f9;
-                        float f11 = (xr1.f(f10, f10, f10, 1.0f) * 0.25f) + 0.75f;
+                        float f11 = (wr1.f(f10, f10, f10, 1.0f) * 0.25f) + 0.75f;
                         f5 = Math.min(1.0f, f9 * 1.4f);
                         f4 = f11;
                     }

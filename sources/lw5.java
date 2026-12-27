@@ -1,13 +1,14 @@
 // default package
 
-import android.os.IInterface;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface lw5 extends IInterface {
-    void g(int i);
+public final class lw5 implements nw5 {
+    public IBinder a;
 
-    void i(int i);
-
-    void j(nw8 nw8Var);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

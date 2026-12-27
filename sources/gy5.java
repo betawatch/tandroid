@@ -1,40 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Bitmap;
+import android.os.Build;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gy5 extends ew6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class gy5 implements x15 {
+    public final /* synthetic */ hy5 a;
 
-    public /* synthetic */ gy5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public gy5(hy5 hy5Var) {
+        this.a = hy5Var;
     }
 
-    @Override // ew6
-    public final void a(wxf wxfVar) {
-        switch (this.g) {
-            case 0:
-                wxfVar.i(this);
-                break;
-            default:
-                wxfVar.s(this);
-                break;
+    @Override // x15
+    public final void g(Throwable th) {
+        this.a.d.a(pe4.a(2000, th));
+    }
+
+    @Override // x15
+    public final void onSuccess(Object obj) {
+        bx4 bx4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        ax4 ax4Var = new ax4();
+        ax4Var.A = bitmap.getHeight();
+        ax4Var.z = bitmap.getWidth();
+        ax4Var.s = ht7.n("image/raw");
+        ax4Var.K = kq2.i;
+        bx4 bx4Var2 = new bx4(ax4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            ax4 a = bx4Var2.a();
+            a.s = ht7.n("image/jpeg_r");
+            bx4Var = new bx4(a);
+        } else {
+            bx4Var = bx4Var2;
         }
-    }
-
-    @Override // ew6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
+        try {
+            this.a.d.g(2, bx4Var2);
+            this.a.f.submit(new in4((Object) this, (Object) bitmap, (Object) bx4Var, (byte) 25));
+        } catch (RuntimeException e) {
+            this.a.d.a(pe4.a(1000, e));
         }
     }
 }

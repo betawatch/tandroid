@@ -1,113 +1,34 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.Map;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c19 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j19 b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class c19 extends c45 {
-    private static final c19 DEFAULT_INSTANCE;
-    private static volatile ve8 PARSER = null;
-    public static final int PREFERENCES_FIELD_NUMBER = 1;
-    private ox6 preferences_ = ox6.b;
-
-    static {
-        c19 c19Var = new c19();
-        DEFAULT_INSTANCE = c19Var;
-        c45.j(c19.class, c19Var);
+    public /* synthetic */ c19(j19 j19Var, byte b) {
+        this.a = b;
+        this.b = j19Var;
     }
 
-    public static a19 n() {
-        return (a19) ((a45) DEFAULT_INSTANCE.c(5));
-    }
-
-    public static c19 o(FileInputStream fileInputStream) {
-        c19 c19Var = DEFAULT_INSTANCE;
-        dp2 dp2Var = new dp2(fileInputStream);
-        bf4 a = bf4.a();
-        c45 i = c19Var.i();
-        try {
-            ce9 ce9Var = ce9.c;
-            ce9Var.getClass();
-            bca a2 = ce9Var.a(i.getClass());
-            uh0 uh0Var = dp2Var.b;
-            if (uh0Var == null) {
-                uh0Var = new uh0(dp2Var);
-            }
-            a2.i(i, uh0Var, a);
-            a2.c(i);
-            if (c45.f(i, true)) {
-                return (c19) i;
-            }
-            throw new r46(new qde().getMessage());
-        } catch (IOException e) {
-            if (e.getCause() instanceof r46) {
-                throw ((r46) e.getCause());
-            }
-            throw new r46(e.getMessage(), e);
-        } catch (qde e2) {
-            throw new r46(e2.getMessage());
-        } catch (RuntimeException e3) {
-            if (e3.getCause() instanceof r46) {
-                throw ((r46) e3.getCause());
-            }
-            throw e3;
-        } catch (r46 e4) {
-            if (e4.a) {
-                throw new r46(e4.getMessage(), e4);
-            }
-            throw e4;
-        }
-    }
-
-    @Override // c45
-    public final Object c(int i) {
-        ve8 ve8Var;
-        switch (g19.F(i)) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j19 j19Var = this.b;
+        switch (b) {
             case 0:
-                return (byte) 1;
+                f31.u(j19Var.getContext(), "https://" + wp7.w1(j19Var.S1).S2 + "/nft/" + j19Var.x2.slug);
+                break;
             case 1:
-                return null;
-            case 2:
-                return new lk9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", b19.a});
-            case 3:
-                return new c19();
-            case 4:
-                return new a19(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                ve8 ve8Var2 = PARSER;
-                if (ve8Var2 != null) {
-                    return ve8Var2;
+                try {
+                    j19Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                synchronized (c19.class) {
-                    ve8Var = PARSER;
-                    if (ve8Var == null) {
-                        ve8Var = new b45();
-                        PARSER = ve8Var;
-                    }
-                }
-                return ve8Var;
+                j19Var.i2.c(j19Var.E2);
+                break;
             default:
-                yaf.a();
-                return null;
+                j19Var.I2[0].setVisibility(8);
+                break;
         }
-    }
-
-    public final Map l() {
-        return DesugarCollections.unmodifiableMap(this.preferences_);
-    }
-
-    public final ox6 m() {
-        ox6 ox6Var = this.preferences_;
-        if (ox6Var.a) {
-            return ox6Var;
-        }
-        ox6 c = ox6Var.c();
-        this.preferences_ = c;
-        return c;
     }
 }

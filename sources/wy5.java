@@ -1,55 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wy5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class wy5 {
+    public static final /* synthetic */ int[] a;
 
-    public /* synthetic */ wy5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                e38.f(i).k(e38.X1, str, Boolean.valueOf(z));
-                break;
-            default:
-                r7f r7fVar = (r7f) v7f.a.get(str);
-                if (r7fVar != null && r7fVar.v != null) {
-                    if (!v7f.g.contains(r7fVar)) {
-                        r7fVar.M = i;
-                        r7fVar.N = z;
-                        ArrayList arrayList = v7f.f;
-                        arrayList.remove(r7fVar);
-                        arrayList.add(r7fVar);
-                        v7f.o();
-                        break;
-                    } else {
-                        r7fVar.M = i;
-                        r7fVar.v.m(i);
-                        break;
-                    }
-                }
-                break;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    public /* synthetic */ wy5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

@@ -1,58 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ot9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uu9 b;
-    public final /* synthetic */ d65 c;
+    public final /* synthetic */ tt9 b;
 
-    public /* synthetic */ ot9(uu9 uu9Var, d65 d65Var, byte b) {
+    public /* synthetic */ ot9(tt9 tt9Var, byte b) {
         this.a = b;
-        this.b = uu9Var;
-        this.c = d65Var;
+        this.b = tt9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        d65 d65Var = this.c;
-        uu9 uu9Var = this.b;
+        tt9 tt9Var = this.b;
         switch (b) {
             case 0:
-                uu9Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ju9 ju9Var = uu9Var.d;
-                ArrayList arrayList2 = ju9Var.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj;
-                    TLRPC.Document document = stargiftattributemodel.document;
-                    if (document != null) {
-                        z55 z55Var = new z55();
-                        long j = document.id;
-                        z55Var.a = j;
-                        z55Var.b = stargiftattributemodel.name;
-                        z55Var.e = document;
-                        Integer num = (Integer) ju9Var.o.get(Long.valueOf(j));
-                        z55Var.c = num == null ? -1 : num.intValue();
-                        Integer[] numArr = new Integer[1];
-                        z55Var.g = geb.y1(stargiftattributemodel.rarity, numArr);
-                        z55Var.h = numArr[0];
-                        arrayList.add(z55Var);
-                    }
+                kt9 kt9Var = tt9Var.d;
+                if (!kt9Var.l.isEmpty()) {
+                    kt9Var.l.clear();
+                    kt9Var.r();
+                    break;
                 }
-                d65Var.D0(arrayList);
+                break;
+            case 1:
+                kt9 kt9Var2 = tt9Var.d;
+                if (!kt9Var2.m.isEmpty()) {
+                    kt9Var2.m.clear();
+                    kt9Var2.r();
+                    break;
+                }
+                break;
+            case 2:
+                kt9 kt9Var3 = tt9Var.d;
+                if (!kt9Var3.n.isEmpty()) {
+                    kt9Var3.n.clear();
+                    kt9Var3.r();
+                    break;
+                }
+                break;
+            case 3:
+                tt9Var.d.w(jt9.b);
+                break;
+            case 4:
+                tt9Var.d.w(jt9.d);
+                break;
+            case 5:
+                tt9Var.d.w(jt9.e);
                 break;
             default:
-                d65Var.D0(uu9Var.k0());
+                le5 le5Var = tt9Var.e;
+                if (le5Var != null && !le5Var.g && !le5Var.i) {
+                    le5Var.f();
+                }
+                pt9 pt9Var = tt9Var.h;
+                if (pt9Var != null) {
+                    pt9Var.run();
+                    break;
+                }
                 break;
         }
     }

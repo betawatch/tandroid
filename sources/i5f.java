@@ -1,95 +1,18 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class i5f implements Comparable {
+    public final int a;
+    public final e5f b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class i5f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p5f b;
-
-    public /* synthetic */ i5f(p5f p5fVar, byte b) {
-        this.a = b;
-        this.b = p5fVar;
+    public i5f(int i, e5f e5fVar) {
+        this.a = i;
+        this.b = e5fVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p5f p5fVar = this.b;
-        switch (b) {
-            case 0:
-                l5f l5fVar = p5fVar.j0;
-                rle rleVar = p5fVar.a;
-                if (rleVar != null && rleVar.c0()) {
-                    l5fVar.c((int) (rleVar.S() / 1000));
-                    l5fVar.x = (int) (rleVar.J() / 1000);
-                    l5fVar.invalidate();
-                    an.i3(p5fVar.m0, 1000L);
-                    break;
-                }
-                break;
-            default:
-                l5f l5fVar2 = p5fVar.j0;
-                ImageView imageView = p5fVar.e;
-                TextureView textureView = p5fVar.d;
-                p5fVar.d0 = false;
-                Bitmap bitmap = p5fVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    p5fVar.h = null;
-                }
-                p5fVar.W = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = y33.a(width, height);
-                        p5fVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = p5fVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            p5fVar.h = null;
-                        }
-                        mk4.g(th, true);
-                    }
-                    if (p5fVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(p5fVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                p5fVar.b0 = true;
-                p5fVar.n();
-                p5fVar.o();
-                p5fVar.k();
-                p5fVar.m();
-                ViewGroup viewGroup = (ViewGroup) l5fVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(l5fVar2);
-                }
-                m5f m5fVar = p5fVar.w;
-                l5f l5fVar3 = p5fVar.j0;
-                boolean z = p5fVar.b0;
-                int i = p5fVar.k0;
-                int i2 = p5fVar.l0;
-                p5fVar.c.getVideoRotation();
-                TextureView f = m5fVar.f(l5fVar3, z, i, i2, p5fVar.M);
-                p5fVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                l5fVar2.d(false, false);
-                break;
-        }
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((i5f) obj).a);
     }
 }

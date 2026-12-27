@@ -1,44 +1,16 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bub implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lvb b;
+public final class bub extends sp2 {
+    public final /* synthetic */ nub B0;
 
-    public /* synthetic */ bub(lvb lvbVar, byte b) {
-        this.a = b;
-        this.b = lvbVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                lvbVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                lvbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                lvbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                lvbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                lvbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                lvbVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lvbVar.m();
-                lvbVar.r.invalidate();
-                lvbVar.n.invalidate();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bub(nub nubVar, Activity activity, po0 po0Var, FrameLayout frameLayout, ta3 ta3Var) {
+        super(activity, po0Var, frameLayout, ta3Var);
+        this.B0 = nubVar;
     }
 }

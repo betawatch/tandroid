@@ -1,61 +1,50 @@
 // default package
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class dy1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+public abstract class dy1 extends FrameLayout {
+    public me a;
+    public by1 b;
+    public boolean c;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
-    }
-
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+    public final void a(by1 by1Var, FrameLayout.LayoutParams layoutParams) {
         if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
+            this.b = by1Var;
+            by1Var.setVisibility(8);
+            addView(by1Var, layoutParams);
         }
     }
 
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
+    public final void b(me meVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = meVar;
+            addView(meVar, layoutParams);
+        }
     }
 
-    public TextView getTextView() {
+    public by1 getEditView() {
         return this.b;
     }
 
-    public void setEditButton(boolean z) {
-        this.d = z;
+    public View getReplyView() {
+        return this.a;
     }
 
-    public void setOnlyIconMode(boolean z) {
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.setVisibility(z ? 8 : 0);
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
         }
-        Space space = this.c;
-        if (space != null) {
-            space.setVisibility(z ? 8 : 0);
-        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

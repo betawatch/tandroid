@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class hpg {
-    public static kc3 a(gt9 gt9Var, String str, dk9 dk9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = oah.d(str, dk9Var.c);
-        long j = dk9Var.a;
-        long j2 = dk9Var.b;
-        String a = gt9Var.a();
-        if (a == null) {
-            a = oah.d(((pj0) gt9Var.b.get(0)).a, dk9Var.c).toString();
+public final class hpg implements f68 {
+    public static final hpg a = new hpg();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        i4h.l(d, "The uri must be set.");
-        return new kc3(d, 1, null, yq9.h, j, j2, str2, i);
+        throw null;
     }
 }

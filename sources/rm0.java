@@ -15,9 +15,9 @@ import android.graphics.Typeface;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rm0 extends zo9 implements av5 {
+public final class rm0 extends ao9 implements yu5 {
     public final Rect H;
     public final RectF I;
     public Bitmap J;
@@ -26,7 +26,7 @@ public final class rm0 extends zo9 implements av5 {
     public int M;
     public float N;
     public boolean O;
-    public mo9 P;
+    public nn9 P;
     public float[] Q;
     public int[] R;
     public short[] S;
@@ -37,13 +37,13 @@ public final class rm0 extends zo9 implements av5 {
     public boolean X;
     public boolean Y;
     public boolean Z;
-    public final oo9 a;
+    public final pn9 a;
     public float a0;
-    public final rhe b;
+    public final fge b;
     public float b0;
-    public final rhe c;
+    public final fge c;
     public float[] c0;
-    public final ui9 d;
+    public final uj9 d;
     public float[] d0;
     public final int e;
     public short[] e0;
@@ -63,7 +63,7 @@ public final class rm0 extends zo9 implements av5 {
     public final Paint x;
     public final RectF y;
 
-    public rm0(oo9 oo9Var, rhe rheVar, rhe rheVar2, int i, float f, ui9 ui9Var, boolean z, boolean z2, mo9 mo9Var) {
+    public rm0(pn9 pn9Var, fge fgeVar, fge fgeVar2, int i, float f, uj9 uj9Var, boolean z, boolean z2, nn9 nn9Var) {
         Paint paint = new Paint();
         this.x = paint;
         this.y = new RectF();
@@ -79,32 +79,32 @@ public final class rm0 extends zo9 implements av5 {
         this.e0 = new short[96];
         this.i0 = new float[48];
         this.k0 = new float[32];
-        this.a = oo9Var;
-        this.b = rheVar;
-        this.c = rheVar2;
+        this.a = pn9Var;
+        this.b = fgeVar;
+        this.c = fgeVar2;
         this.e = i;
         this.f = f;
-        this.d = ui9Var;
+        this.d = uj9Var;
         this.h = z;
         this.O = z2;
-        this.P = mo9Var;
+        this.P = nn9Var;
         paint.setColor(-1);
     }
 
-    @Override // av5
-    public final void a(tyb tybVar, RectF rectF) {
-        tybVar.b = true;
+    @Override // yu5
+    public final void a(mxb mxbVar, RectF rectF) {
+        mxbVar.b = true;
     }
 
-    @Override // zo9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+    @Override // ao9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
         int b;
         if (t(view)) {
             int i = this.e;
             rect.right = i;
             rect.left = i;
-            pp9 W = recyclerView.W(view);
-            to9 adapter = recyclerView.getAdapter();
+            qo9 W = recyclerView.W(view);
+            un9 adapter = recyclerView.getAdapter();
             if (W == null || adapter == null || (b = W.b()) == -1) {
                 return;
             }
@@ -117,7 +117,7 @@ public final class rm0 extends zo9 implements av5 {
         }
     }
 
-    @Override // av5
+    @Override // yu5
     public final void e(Canvas canvas, RectF rectF) {
         canvas.save();
         try {
@@ -130,11 +130,11 @@ public final class rm0 extends zo9 implements av5 {
         }
     }
 
-    @Override // zo9
+    @Override // ao9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
-        oo9 oo9Var = this.a;
-        if (recyclerView == oo9Var) {
-            int sectionsBackgroundColorForDecoration = oo9Var.getSectionsBackgroundColorForDecoration();
+        pn9 pn9Var = this.a;
+        if (recyclerView == pn9Var) {
+            int sectionsBackgroundColorForDecoration = pn9Var.getSectionsBackgroundColorForDecoration();
             Paint paint = this.s;
             if (paint.getColor() != sectionsBackgroundColorForDecoration) {
                 paint.setColor(sectionsBackgroundColorForDecoration);
@@ -147,7 +147,7 @@ public final class rm0 extends zo9 implements av5 {
             }
             int ordinal = this.P.ordinal();
             if (ordinal == 0) {
-                canvas.drawRect(0.0f, 0.0f, oo9Var.getWidth(), oo9Var.getHeight(), paint);
+                canvas.drawRect(0.0f, 0.0f, pn9Var.getWidth(), pn9Var.getHeight(), paint);
                 o(canvas);
                 return;
             }
@@ -155,7 +155,7 @@ public final class rm0 extends zo9 implements av5 {
                 int q = q(1.0f);
                 Paint paint2 = this.w;
                 paint2.setColor(q);
-                canvas.drawRect(0.0f, 0.0f, oo9Var.getWidth(), oo9Var.getHeight(), paint2);
+                canvas.drawRect(0.0f, 0.0f, pn9Var.getWidth(), pn9Var.getHeight(), paint2);
                 l(canvas, 0.0f);
                 this.X = true;
                 o(canvas);
@@ -185,7 +185,7 @@ public final class rm0 extends zo9 implements av5 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:101:0x02d0  */
     /* JADX WARN: Removed duplicated region for block: B:104:? A[RETURN, SYNTHETIC] */
-    @Override // zo9
+    @Override // ao9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -198,8 +198,8 @@ public final class rm0 extends zo9 implements av5 {
         int i2;
         int i3;
         rm0 rm0Var2 = this;
-        oo9 oo9Var = rm0Var2.a;
-        if (recyclerView != oo9Var) {
+        pn9 pn9Var = rm0Var2.a;
+        if (recyclerView != pn9Var) {
             return;
         }
         float f3 = rm0Var2.f;
@@ -207,7 +207,7 @@ public final class rm0 extends zo9 implements av5 {
         if (f3 <= 0.0f) {
             return;
         }
-        int sectionsBackgroundColorForDecoration = oo9Var.getSectionsBackgroundColorForDecoration();
+        int sectionsBackgroundColorForDecoration = pn9Var.getSectionsBackgroundColorForDecoration();
         Paint paint = rm0Var2.s;
         if (paint.getColor() != sectionsBackgroundColorForDecoration) {
             paint.setColor(sectionsBackgroundColorForDecoration);
@@ -233,28 +233,28 @@ public final class rm0 extends zo9 implements av5 {
             paint2.setShader(new BitmapShader(bitmap2, tileMode, tileMode));
         }
         int i5 = -1;
-        for (int i6 = 0; i6 < oo9Var.getChildCount(); i6++) {
-            View childAt = oo9Var.getChildAt(i6);
-            int max2 = ((childAt instanceof io9) && childAt.getVisibility() == 0) ? Math.max(0, ((s1b) ((io9) childAt)).getSectionContentAboveTop()) : 0;
+        for (int i6 = 0; i6 < pn9Var.getChildCount(); i6++) {
+            View childAt = pn9Var.getChildAt(i6);
+            int max2 = ((childAt instanceof jn9) && childAt.getVisibility() == 0) ? Math.max(0, ((t0b) ((jn9) childAt)).getSectionContentAboveTop()) : 0;
             if (max2 > 0) {
                 if (i5 < 0) {
                     i5 = canvas.save();
                 }
-                float D1 = oo9.D1(childAt);
-                canvas.clipRect(0.0f, D1 - max2, oo9Var.getWidth(), D1, Region.Op.DIFFERENCE);
+                float D1 = pn9.D1(childAt);
+                canvas.clipRect(0.0f, D1 - max2, pn9Var.getWidth(), D1, Region.Op.DIFFERENCE);
             }
         }
-        boolean z = rm0Var2.O && rm0Var2.P == mo9.b;
+        boolean z = rm0Var2.O && rm0Var2.P == nn9.b;
         rm0Var2.h0 = z;
         if (z) {
             rm0Var2.f0 = 0;
             rm0Var2.g0 = 0;
         }
-        if (oo9Var.f0()) {
-            int paddingLeft = oo9Var.getPaddingLeft();
+        if (pn9Var.f0()) {
+            int paddingLeft = pn9Var.getPaddingLeft();
             int i7 = rm0Var2.e;
             float f6 = paddingLeft + i7;
-            float width = (oo9Var.getWidth() - oo9Var.getPaddingRight()) - i7;
+            float width = (pn9Var.getWidth() - pn9Var.getPaddingRight()) - i7;
             float f7 = f3 * 0.2f;
             int i8 = 0;
             for (rm0 rm0Var3 = rm0Var2; i8 < rm0Var3.l0; rm0Var3 = rm0Var) {
@@ -267,31 +267,31 @@ public final class rm0 extends zo9 implements av5 {
                 float f13 = fArr[i8 + 3];
                 float f14 = 1.0f;
                 if (f7 > f4 && i8 > 0) {
-                    f12 = Math.min(f12, sw2.j(f10, fArr[i8 - 3], f7, 1.0f, f4));
+                    f12 = Math.min(f12, rw2.j(f10, fArr[i8 - 3], f7, 1.0f, f4));
                 }
                 float f15 = f12;
                 if (f7 > f4 && (i3 = i8 + 4) < rm0Var3.l0) {
-                    f13 = Math.min(f13, sw2.j(rm0Var3.k0[i3], f11, f7, 1.0f, f4));
+                    f13 = Math.min(f13, rw2.j(rm0Var3.k0[i3], f11, f7, 1.0f, f4));
                 }
                 int i9 = 0;
                 while (true) {
-                    if (i9 >= oo9Var.getChildCount()) {
+                    if (i9 >= pn9Var.getChildCount()) {
                         canvas2 = canvas;
                         f = f4;
                         rm0Var3.p(f8, f9, f10, f15, canvas2);
                         rm0Var = this;
                         break;
                     }
-                    View childAt2 = oo9Var.getChildAt(i9);
+                    View childAt2 = pn9Var.getChildAt(i9);
                     f = f4;
-                    if ((childAt2 instanceof io9) && childAt2.getVisibility() == 0) {
+                    if ((childAt2 instanceof jn9) && childAt2.getVisibility() == 0) {
                         f2 = f14;
-                        i2 = Math.max(0, ((s1b) ((io9) childAt2)).getSectionContentAboveTop());
+                        i2 = Math.max(0, ((t0b) ((jn9) childAt2)).getSectionContentAboveTop());
                     } else {
                         f2 = f14;
                         i2 = 0;
                     }
-                    if (i2 > 0 && Math.abs(oo9.D1(childAt2) - f10) < f2) {
+                    if (i2 > 0 && Math.abs(pn9.D1(childAt2) - f10) < f2) {
                         canvas2 = canvas;
                         rm0Var = rm0Var3;
                         break;
@@ -310,39 +310,39 @@ public final class rm0 extends zo9 implements av5 {
         } else {
             int i10 = 0;
             rm0 rm0Var4 = rm0Var2;
-            while (i10 < oo9Var.getChildCount()) {
-                View childAt3 = oo9Var.getChildAt(i10);
-                pp9 W = oo9Var.W(childAt3);
+            while (i10 < pn9Var.getChildCount()) {
+                View childAt3 = pn9Var.getChildAt(i10);
+                qo9 W = pn9Var.W(childAt3);
                 int U = RecyclerView.U(childAt3);
-                if (childAt3 != oo9Var.getEmptyView() && childAt3.getVisibility() == 0 && childAt3.getAlpha() > 0.0f && U != -1 && ((W == null || !W.j()) && rm0Var4.t(childAt3) && !oo9Var.o1(U))) {
+                if (childAt3 != pn9Var.getEmptyView() && childAt3.getVisibility() == 0 && childAt3.getAlpha() > 0.0f && U != -1 && ((W == null || !W.j()) && rm0Var4.t(childAt3) && !pn9Var.o1(U))) {
                     float x = childAt3.getX();
                     float width2 = childAt3.getWidth() + x;
                     if (!rm0Var4.u(U - 1)) {
-                        if ((((childAt3 instanceof io9) && childAt3.getVisibility() == 0) ? Math.max(0, ((s1b) ((io9) childAt3)).getSectionContentAboveTop()) : 0) <= 0) {
-                            rm0Var4.p(x, width2, oo9.D1(childAt3), 1.0f, canvas);
+                        if ((((childAt3 instanceof jn9) && childAt3.getVisibility() == 0) ? Math.max(0, ((t0b) ((jn9) childAt3)).getSectionContentAboveTop()) : 0) <= 0) {
+                            rm0Var4.p(x, width2, pn9.D1(childAt3), 1.0f, canvas);
                         }
                     }
                     if (!rm0Var4.u(U + 1)) {
-                        rm0Var4.j(x, width2, oo9.N0(childAt3), 1.0f, canvas);
+                        rm0Var4.j(x, width2, pn9.N0(childAt3), 1.0f, canvas);
                     }
                 }
                 i10++;
                 rm0Var4 = this;
             }
         }
-        if (oo9Var.O2 != null) {
-            for (int i11 = 0; i11 < oo9Var.O2.size(); i11++) {
-                long longValue = ((Long) oo9Var.O2.get(i11)).longValue();
+        if (pn9Var.O2 != null) {
+            for (int i11 = 0; i11 < pn9Var.O2.size(); i11++) {
+                long longValue = ((Long) pn9Var.O2.get(i11)).longValue();
                 Typeface typeface = an.a;
-                View b1 = oo9Var.b1((int) (longValue >> 32));
-                View b12 = oo9Var.b1((int) longValue);
+                View b1 = pn9Var.b1((int) (longValue >> 32));
+                View b12 = pn9Var.b1((int) longValue);
                 if (b1 != 0) {
-                    if ((((b1 instanceof io9) && b1.getVisibility() == 0) ? Math.max(0, ((s1b) ((io9) b1)).getSectionContentAboveTop()) : 0) <= 0) {
-                        p(b1.getX(), b1.getX() + b1.getWidth(), oo9.D1(b1), 1.0f, canvas);
+                    if ((((b1 instanceof jn9) && b1.getVisibility() == 0) ? Math.max(0, ((t0b) ((jn9) b1)).getSectionContentAboveTop()) : 0) <= 0) {
+                        p(b1.getX(), b1.getX() + b1.getWidth(), pn9.D1(b1), 1.0f, canvas);
                     }
                 }
                 if (b12 != null) {
-                    j(b12.getX(), b12.getWidth() + b12.getX(), oo9.N0(b12), 1.0f, canvas);
+                    j(b12.getX(), b12.getWidth() + b12.getX(), pn9.N0(b12), 1.0f, canvas);
                 }
             }
         }
@@ -575,13 +575,13 @@ public final class rm0 extends zo9 implements av5 {
         rm0 rm0Var;
         float f2;
         float f3;
-        oo9 oo9Var = this.a;
-        float width = oo9Var.getWidth();
-        float height = oo9Var.getHeight();
-        int paddingLeft = oo9Var.getPaddingLeft();
+        pn9 pn9Var = this.a;
+        float width = pn9Var.getWidth();
+        float height = pn9Var.getHeight();
+        int paddingLeft = pn9Var.getPaddingLeft();
         int i = this.e;
         float max = Math.max(0.0f, Math.min(width, paddingLeft + i));
-        float z = ayb.z(width - oo9Var.getPaddingRight(), i, width, max);
+        float z = uwb.z(width - pn9Var.getPaddingRight(), i, width, max);
         if (max >= z) {
             i(0.0f, 0.0f, width, height, canvas);
             return;
@@ -683,13 +683,13 @@ public final class rm0 extends zo9 implements av5 {
         if (view == null || view2 == null) {
             return;
         }
-        float bottomInfoMargin = view2 instanceof h96 ? ((h96) view2).getBottomInfoMargin() : 0.0f;
+        float bottomInfoMargin = view2 instanceof f96 ? ((f96) view2).getBottomInfoMargin() : 0.0f;
         float left = view.getLeft();
         float f = this.f;
-        oo9 oo9Var = this.a;
-        float max = Math.max((-f) - oo9Var.getSectionsOverscanTop(), oo9.D1(view) - (z ? f : 0.0f));
+        pn9 pn9Var = this.a;
+        float max = Math.max((-f) - pn9Var.getSectionsOverscanTop(), pn9.D1(view) - (z ? f : 0.0f));
         float right = view.getRight();
-        float min = Math.min(oo9Var.getHeight() - (-f), (oo9.N0(view2) + (z2 ? f : 0.0f)) - bottomInfoMargin);
+        float min = Math.min(pn9Var.getHeight() - (-f), (pn9.N0(view2) + (z2 ? f : 0.0f)) - bottomInfoMargin);
         RectF rectF = this.y;
         rectF.set(left, max, right, min);
         if (rectF.bottom >= rectF.top) {
@@ -703,7 +703,7 @@ public final class rm0 extends zo9 implements av5 {
             boolean z = this.Y;
             Paint paint = this.w;
             if (z) {
-                paint.setColor(gr2.p(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r1))));
+                paint.setColor(fr2.p(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r1))));
                 float f2 = this.f;
                 canvas.drawRoundRect(rectF, f2, f2, paint);
                 return;
@@ -759,10 +759,10 @@ public final class rm0 extends zo9 implements av5 {
         int i3;
         float[] fArr;
         View b1;
-        pp9 W;
+        qo9 W;
         Canvas canvas2 = canvas;
-        oo9 oo9Var = this.a;
-        boolean f0 = oo9Var.f0();
+        pn9 pn9Var = this.a;
+        boolean f0 = pn9Var.f0();
         RectF rectF = this.y;
         int i4 = this.e;
         float f2 = 0.0f;
@@ -770,14 +770,14 @@ public final class rm0 extends zo9 implements av5 {
         if (f0) {
             this.j0 = 0;
             this.l0 = 0;
-            for (int i6 = 0; i6 < oo9Var.getChildCount(); i6++) {
-                View childAt = oo9Var.getChildAt(i6);
-                if (childAt != oo9Var.getEmptyView() && childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f && t(childAt)) {
-                    float D1 = oo9.D1(childAt);
-                    float N0 = oo9.N0(childAt);
-                    pp9 W2 = oo9Var.W(childAt);
+            for (int i6 = 0; i6 < pn9Var.getChildCount(); i6++) {
+                View childAt = pn9Var.getChildAt(i6);
+                if (childAt != pn9Var.getEmptyView() && childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f && t(childAt)) {
+                    float D1 = pn9.D1(childAt);
+                    float N0 = pn9.N0(childAt);
+                    qo9 W2 = pn9Var.W(childAt);
                     if (W2 == null || !W2.j() || childAt.getAlpha() >= 1.0f) {
-                        if (oo9Var.o1(RecyclerView.U(childAt))) {
+                        if (pn9Var.o1(RecyclerView.U(childAt))) {
                         }
                         float alpha = childAt.getAlpha();
                         int i7 = this.j0;
@@ -800,7 +800,7 @@ public final class rm0 extends zo9 implements av5 {
                         fArr[i10] = alpha;
                     } else {
                         int i11 = W2.i;
-                        if (i11 >= 0 && (b1 = oo9Var.b1(((int) Math.ceil(i11 / 1000.0d)) + 1)) != null && N0 > b1.getY() && t(b1) && (W = oo9Var.W(b1)) != null && !W.j()) {
+                        if (i11 >= 0 && (b1 = pn9Var.b1(((int) Math.ceil(i11 / 1000.0d)) + 1)) != null && N0 > b1.getY() && t(b1) && (W = pn9Var.W(b1)) != null && !W.j()) {
                             D1 -= 1.0f;
                             N0 = b1.getY();
                             if (N0 < D1) {
@@ -906,7 +906,7 @@ public final class rm0 extends zo9 implements av5 {
                         f10 = 1.0f;
                     }
                     if (f8 > f12) {
-                        rectF.set(oo9Var.getPaddingLeft() + i4, f12, (oo9Var.getWidth() - oo9Var.getPaddingRight()) - i4, f8);
+                        rectF.set(pn9Var.getPaddingLeft() + i4, f12, (pn9Var.getWidth() - pn9Var.getPaddingRight()) - i4, f8);
                         n(canvas2, rectF, f10);
                         if (!this.Z) {
                             int i17 = this.l0;
@@ -952,9 +952,9 @@ public final class rm0 extends zo9 implements av5 {
             int i25 = 0;
             View view = null;
             View view2 = null;
-            while (i25 < oo9Var.getChildCount()) {
-                View childAt2 = oo9Var.getChildAt(i25);
-                if (childAt2 == oo9Var.getEmptyView() || childAt2.getVisibility() != 0 || childAt2.getAlpha() <= 0.0f || !t(childAt2) || oo9Var.o1(RecyclerView.U(childAt2))) {
+            while (i25 < pn9Var.getChildCount()) {
+                View childAt2 = pn9Var.getChildAt(i25);
+                if (childAt2 == pn9Var.getEmptyView() || childAt2.getVisibility() != 0 || childAt2.getAlpha() <= 0.0f || !t(childAt2) || pn9Var.o1(RecyclerView.U(childAt2))) {
                     m(canvas, view, view2, r(i23, view), s(i24, view2));
                     i23 = -1;
                     i24 = -1;
@@ -979,26 +979,26 @@ public final class rm0 extends zo9 implements av5 {
             canvas2 = canvas;
             m(canvas2, view, view2, r(i23, view), s(i24, view2));
         }
-        if (oo9Var.O2 != null) {
-            for (int i26 = i; i26 < oo9Var.O2.size(); i26++) {
-                long longValue = ((Long) oo9Var.O2.get(i26)).longValue();
+        if (pn9Var.O2 != null) {
+            for (int i26 = i; i26 < pn9Var.O2.size(); i26++) {
+                long longValue = ((Long) pn9Var.O2.get(i26)).longValue();
                 Typeface typeface = an.a;
                 int i27 = (int) (longValue >> 32);
                 int i28 = (int) longValue;
-                float height = oo9Var.getHeight();
+                float height = pn9Var.getHeight();
                 float f21 = this.f;
                 float f22 = height + f21;
                 float f23 = -f21;
-                for (int i29 = i; i29 < oo9Var.getChildCount(); i29++) {
-                    View childAt3 = oo9Var.getChildAt(i29);
+                for (int i29 = i; i29 < pn9Var.getChildCount(); i29++) {
+                    View childAt3 = pn9Var.getChildAt(i29);
                     int U = RecyclerView.U(childAt3);
                     if (U >= i27 && U <= i28) {
-                        f22 = Math.min(f22, oo9.D1(childAt3));
-                        f23 = Math.max(f23, oo9.N0(childAt3));
+                        f22 = Math.min(f22, pn9.D1(childAt3));
+                        f23 = Math.max(f23, pn9.N0(childAt3));
                     }
                 }
                 if (f22 < f23) {
-                    rectF.set(oo9Var.getPaddingLeft() + i4, f22, (oo9Var.getWidth() - oo9Var.getPaddingRight()) - i4, f23);
+                    rectF.set(pn9Var.getPaddingLeft() + i4, f22, (pn9Var.getWidth() - pn9Var.getPaddingRight()) - i4, f23);
                     n(canvas2, rectF, 1.0f);
                 }
             }
@@ -1016,14 +1016,14 @@ public final class rm0 extends zo9 implements av5 {
     }
 
     public final int q(float f) {
-        return gr2.l(gr2.p(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r0))), this.s.getColor());
+        return fr2.l(fr2.p(this.a.getSectionColorForDecoration(), Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(r0))), this.s.getColor());
     }
 
     public final boolean r(int i, View view) {
         if (view == null || i > 0) {
             return false;
         }
-        to9 adapter = this.a.getAdapter();
+        un9 adapter = this.a.getAdapter();
         int U = RecyclerView.U(view);
         if (adapter == null || U <= 0) {
             return false;
@@ -1035,11 +1035,11 @@ public final class rm0 extends zo9 implements av5 {
         if (view == null) {
             return false;
         }
-        oo9 oo9Var = this.a;
-        if (i < oo9Var.getChildCount() - 1) {
+        pn9 pn9Var = this.a;
+        if (i < pn9Var.getChildCount() - 1) {
             return false;
         }
-        to9 adapter = oo9Var.getAdapter();
+        un9 adapter = pn9Var.getAdapter();
         int U = RecyclerView.U(view);
         if (adapter == null || U < 0 || U >= adapter.b() - 1) {
             return false;
@@ -1052,15 +1052,15 @@ public final class rm0 extends zo9 implements av5 {
     }
 
     public final boolean u(int i) {
-        oo9 oo9Var = this.a;
-        to9 adapter = oo9Var.getAdapter();
+        pn9 pn9Var = this.a;
+        un9 adapter = pn9Var.getAdapter();
         if (i < 0 || adapter == null || i >= adapter.b()) {
             return false;
         }
-        View b1 = oo9Var.b1(i);
+        View b1 = pn9Var.b1(i);
         if (b1 != null) {
-            return t(b1) && !oo9Var.o1(i);
+            return t(b1) && !pn9Var.o1(i);
         }
-        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !oo9Var.o1(i);
+        return ((Boolean) this.c.a(Integer.valueOf(adapter.d(i)))).booleanValue() && !pn9Var.o1(i);
     }
 }

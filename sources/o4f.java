@@ -1,71 +1,155 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class o4f extends kce {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class o4f {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    static {
-        kce.h(new o4f());
+    public static o4f a(int i, String str) {
+        o4f o4fVar = new o4f();
+        o4fVar.a = true;
+        o4fVar.e = 8;
+        byte[] bArr = {3, (byte) (i & q28.d4)};
+        if (str == null || str.length() == 0) {
+            o4fVar.c(bArr);
+            return o4fVar;
+        }
+        byte[] a = lt7.a(str);
+        byte[] bArr2 = new byte[a.length + 2];
+        System.arraycopy(bArr, 0, bArr2, 0, 2);
+        System.arraycopy(a, 0, bArr2, 2, a.length);
+        o4fVar.c(bArr2);
+        return o4fVar;
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        p4f p4fVar = (p4f) view;
-        String str = lceVar.o;
-        String str2 = (String) lceVar.m;
-        long j = lceVar.C;
-        ImageView imageView = p4fVar.a;
-        p4fVar.b.setText(str);
-        vz0 vz0Var = p4fVar.c;
-        vz0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            vz0Var.setTranslationY(-an.M(14.0f));
-            vz0Var.setScaleX(1.3f);
-            vz0Var.setScaleY(1.3f);
-        } else {
-            vz0Var.setTranslationY(0.0f);
-            vz0Var.setScaleX(1.0f);
-            vz0Var.setScaleY(1.0f);
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr == null || bArr.length < 2) {
+            return 1005;
         }
-        p4fVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
-        }
-        String charSequence = str.toString();
-        pn pnVar = p4fVar.d;
-        if (pnVar != null) {
-            pnVar.o(imageView);
-            p4fVar.d = null;
-        }
-        p4fVar.h = null;
-        if (j != 0) {
-            pn m = pn.m(mfe.w0, j, null, 1);
-            p4fVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(p4fVar.d);
-        } else {
-            ShapeDrawable Z = ord.Z(an.M(6.0f), ord.q1(0.1f, ord.v0(null, ord.A6, false)));
-            p4fVar.h = Z;
-            kr2 kr2Var = new kr2(Z, new ms5(charSequence));
-            int M = an.M(28.0f);
-            int M2 = an.M(28.0f);
-            kr2Var.h = M;
-            kr2Var.n = M2;
-            imageView.setImageDrawable(kr2Var);
-        }
-        p4fVar.f = z;
-        p4fVar.invalidate();
+        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new p4f(context);
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
+        }
+        this.g = bArr;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder s = jl4.s("WebSocketFrame(FIN=");
+        s.append(this.a ? "1" : "0");
+        s.append(",RSV1=");
+        s.append(this.b ? "1" : "0");
+        s.append(",RSV2=");
+        s.append(this.c ? "1" : "0");
+        s.append(",RSV3=");
+        s.append(this.d ? "1" : "0");
+        s.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = lt7.a;
+        if (i == 0) {
+            str = "CONTINUATION";
+        } else if (i == 1) {
+            str = "TEXT";
+        } else if (i != 2) {
+            switch (i) {
+                case 8:
+                    str = "CLOSE";
+                    break;
+                case 9:
+                    str = "PING";
+                    break;
+                case 10:
+                    str = "PONG";
+                    break;
+                default:
+                    if (1 <= i && i <= 7) {
+                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else if (8 <= i && i <= 15) {
+                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                        break;
+                    } else {
+                        str = String.format("0x%X", Integer.valueOf(i));
+                        break;
+                    }
+                    break;
+            }
+        } else {
+            str = "BINARY";
+        }
+        s.append(str);
+        s.append(",Length=");
+        byte[] bArr = this.g;
+        s.append(bArr == null ? 0 : bArr.length);
+        int i2 = this.e;
+        String str2 = null;
+        if (i2 == 1) {
+            s.append(",Payload=");
+            if (this.g == null) {
+                s.append("null");
+            } else if (this.b) {
+                s.append("compressed");
+            } else {
+                s.append("\"");
+                byte[] bArr2 = this.g;
+                if (bArr2 != null) {
+                    try {
+                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                    }
+                }
+                s.append(str2);
+                s.append("\"");
+            }
+        } else if (i2 == 2) {
+            s.append(",Payload=");
+            if (this.g == null) {
+                s.append("null");
+            } else if (this.b) {
+                s.append("compressed");
+            } else {
+                int i3 = 0;
+                while (true) {
+                    byte[] bArr3 = this.g;
+                    if (i3 < bArr3.length) {
+                        s.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                        i3++;
+                    } else if (bArr3.length != 0) {
+                        s.setLength(s.length() - 1);
+                    }
+                }
+            }
+        } else if (i2 == 8) {
+            s.append(",CloseCode=");
+            s.append(b());
+            s.append(",Reason=");
+            byte[] bArr4 = this.g;
+            if (bArr4 != null && bArr4.length >= 3) {
+                try {
+                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
+                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                }
+            }
+            if (str2 == null) {
+                s.append("null");
+            } else {
+                g09.A("\"", str2, "\"", s);
+            }
+        }
+        s.append(")");
+        return s.toString();
     }
 }

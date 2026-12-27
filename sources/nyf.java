@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class nyf implements t68 {
-    public static final nyf a = new nyf();
+import android.os.Build;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public abstract class nyf {
+    public static int a(am0 am0Var, zl0 zl0Var) {
+        byte b = am0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (zl0Var != null) {
+            return 15;
+        }
+        return q28.d4;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        throw null;
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

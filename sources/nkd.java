@@ -1,33 +1,30 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class nkd {
+    public static final nkd a;
+    public static final nkd b;
+    public static final nkd c;
+    public static final /* synthetic */ nkd[] d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class nkd extends TLMethod {
-    public long amount;
-    private int flags;
-    public boolean stake_all;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (yqc) TLObject.TLdeserialize("walletStakingPrepared", 1050820527 != i ? null : new yqc(), inputSerializedData, i, z);
+    static {
+        nkd nkdVar = new nkd("LEFT", 0);
+        a = nkdVar;
+        nkd nkdVar2 = new nkd("CENTER", 1);
+        b = nkdVar2;
+        nkd nkdVar3 = new nkd("RIGHT", 2);
+        c = nkdVar3;
+        d = new nkd[]{nkdVar, nkdVar2, nkdVar3};
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "wallet.stake";
+    public static nkd valueOf(String str) {
+        return (nkd) Enum.valueOf(nkd.class, str);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(840788815);
-        int flag = TLObject.setFlag(this.flags, 1, this.stake_all);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.amount);
+    public static nkd[] values() {
+        return (nkd[]) d.clone();
     }
 }

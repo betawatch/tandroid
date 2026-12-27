@@ -1,142 +1,67 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ype implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bqe b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ype extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final foe e;
+    public final RectF f;
 
-    public /* synthetic */ ype(bqe bqeVar, byte b) {
-        this.a = b;
-        this.b = bqeVar;
+    public ype(Context context, foe foeVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = foeVar;
+        foeVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, hyg.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, hyg.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        bqe bqeVar = this.b;
-        switch (b) {
-            case 0:
-                synchronized (bqeVar.y) {
-                    VideoFrame videoFrame = bqeVar.H;
-                    if (videoFrame == null) {
-                        return;
-                    }
-                    bqeVar.H = null;
-                    xpe xpeVar = bqeVar.r;
-                    if (xpeVar == null || !xpeVar.hasSurface()) {
-                        bqeVar.c("Dropping frame - No surface");
-                        return;
-                    }
-                    synchronized (bqeVar.f) {
-                        long j = bqeVar.n;
-                        if (j != Long.MAX_VALUE) {
-                            if (j > 0) {
-                                long nanoTime = System.nanoTime();
-                                long j2 = bqeVar.h;
-                                if (nanoTime >= j2) {
-                                    long j3 = j2 + bqeVar.n;
-                                    bqeVar.h = j3;
-                                    bqeVar.h = Math.max(j3, nanoTime);
-                                }
-                            }
-                            z = true;
-                        }
-                        z = false;
-                    }
-                    System.nanoTime();
-                    boolean z2 = Math.abs(bqeVar.L) == 90 || Math.abs(bqeVar.L) == 270;
-                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
-                    synchronized (bqeVar.I) {
-                        f = bqeVar.J;
-                        if (f == 0.0f) {
-                            f = rotatedHeight;
-                        }
-                    }
-                    if (rotatedHeight > f) {
-                        f3 = f / rotatedHeight;
-                        f2 = 1.0f;
-                    } else {
-                        f2 = rotatedHeight / f;
-                        f3 = 1.0f;
-                    }
-                    bqeVar.x.reset();
-                    bqeVar.x.preTranslate(0.5f, 0.5f);
-                    bqeVar.x.preRotate(bqeVar.L);
-                    bqeVar.x.preScale(bqeVar.K ? -1.0f : 1.0f, 1.0f);
-                    bqeVar.x.preScale(f3, f2);
-                    bqeVar.x.preTranslate(-0.5f, -0.5f);
-                    if (z) {
-                        try {
-                            try {
-                                bqeVar.s.a(videoFrame, bqeVar.w, bqeVar.x, bqeVar.r.surfaceWidth(), bqeVar.r.surfaceHeight(), z2, false);
-                                xpe xpeVar2 = bqeVar.r;
-                                EGLSurface eGLSurface2 = xpeVar2.e;
-                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                                    xpeVar2.c(eGLSurface2);
-                                    bqeVar.s.a(videoFrame, bqeVar.w, bqeVar.x, bqeVar.r.surfaceWidth(), bqeVar.r.surfaceHeight(), z2, true);
-                                    bqeVar.r.e(true);
-                                    bqeVar.r.makeCurrent();
-                                }
-                                System.nanoTime();
-                                bqeVar.r.e(false);
-                                if (!bqeVar.a) {
-                                    bqeVar.a = true;
-                                    an.h3(new oub((qqd) bqeVar, (byte) 15));
-                                }
-                            } catch (GlUtil.GlOutOfMemoryException e) {
-                                Logging.e("VoIPEglRenderer", bqeVar.b + "Error while drawing frame", e);
-                                bqeVar.w.d();
-                                dte dteVar = bqeVar.s;
-                                cte cteVar = dteVar.d;
-                                cteVar.a = null;
-                                int[] iArr = cteVar.b;
-                                if (iArr != null) {
-                                    GLES20.glDeleteTextures(3, iArr, 0);
-                                    cteVar.b = null;
-                                }
-                                dteVar.e = null;
-                                bqeVar.M.release();
-                            }
-                        } finally {
-                            videoFrame.release();
-                        }
-                    }
-                    bqeVar.d(z);
-                    return;
-                }
-            default:
-                xpe xpeVar3 = bqeVar.r;
-                if (xpeVar3 != null && xpeVar3.hasSurface()) {
-                    bqeVar.c("clearSurface");
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glClear(TLObject.FLAG_14);
-                    bqeVar.r.e(false);
-                }
-                xpe xpeVar4 = bqeVar.r;
-                if (xpeVar4 == null || (eGLSurface = xpeVar4.e) == EGL14.EGL_NO_SURFACE) {
-                    return;
-                }
-                xpeVar4.c(eGLSurface);
-                bqeVar.c("clearSurface in background");
-                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                GLES20.glClear(TLObject.FLAG_14);
-                bqeVar.r.e(true);
-                bqeVar.r.makeCurrent();
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        foe foeVar = this.e;
+        foeVar.d(x, y);
+        Paint paint = foeVar.l;
+        int alpha = (this.d ? paint : foeVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : foeVar.b()).setAlpha(q28.d4);
+        canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), this.d ? paint : foeVar.b());
+        if (!this.d) {
+            paint = foeVar.b();
         }
+        paint.setAlpha(alpha);
+        if (foeVar.e) {
+            int alpha2 = ((Paint) foeVar.d.a).getAlpha();
+            ((Paint) foeVar.d.a).setAlpha(q28.d4);
+            canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), (Paint) foeVar.d.a);
+            ((Paint) foeVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

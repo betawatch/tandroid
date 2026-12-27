@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
@@ -32,16 +32,16 @@ public class WidgetEngineService extends Service {
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(xxe xxeVar, String str) {
+    public static byte[] c(eye eyeVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            po6.j("Invalid bundle path");
+            no6.j("Invalid bundle path");
             return null;
         }
-        InputStream b2 = xxeVar.b("WidgetJS/".concat(str));
+        InputStream b2 = eyeVar.b("WidgetJS/".concat(str));
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[TLObject.FLAG_14];
@@ -104,12 +104,12 @@ public class WidgetEngineService extends Service {
     public static void f(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            dld.b("libtwidget is missing");
+            ujd.b("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            g(new xxe(zipFile, (byte) 6));
+            g(new eye(zipFile, (byte) 4));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -125,10 +125,10 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(xxe xxeVar) {
+    public static synchronized String g(eye eyeVar) {
         String[] strArr;
         int i;
-        xxe xxeVar2 = xxeVar;
+        eye eyeVar2 = eyeVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -136,9 +136,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream b2 = xxeVar2.b("manifest.txt");
+                    InputStream b2 = eyeVar2.b("manifest.txt");
                     try {
-                        String a = h8f.a(b2);
+                        String a = s6f.a(b2);
                         b2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -153,7 +153,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(xxeVar2, split2[1]);
+                                byte[] c2 = c(eyeVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -184,7 +184,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            xxeVar2 = xxeVar;
+                            eyeVar2 = eyeVar;
                             split = strArr;
                             length = i;
                         }
@@ -225,10 +225,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                tpf.a();
+                fof.a();
                 d.prestartCoreThread();
                 try {
-                    g(new xxe(assets, (byte) 7));
+                    g(new eye(assets, (byte) 5));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

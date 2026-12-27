@@ -12,11 +12,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class qw extends View implements ppd {
+public final class qw extends View implements god {
     public TL_iv.pageBlockEmbedPost H;
-    public final zu5 a;
+    public final xu5 a;
     public final bz b;
     public final ImageReceiver c;
     public final je0 d;
@@ -30,18 +30,18 @@ public final class qw extends View implements ppd {
     public int x;
     public int y;
 
-    public qw(Activity activity, zu5 zu5Var, bz bzVar) {
+    public qw(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.p0(an.M(20.0f));
         imageReceiver.h0(an.M(32.0f), an.M(8.0f), an.M(40.0f), an.M(40.0f));
-        this.d = new je0((krd) null);
+        this.d = new je0((bqd) null);
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.f;
         if (yxVar != null) {
@@ -110,7 +110,7 @@ public final class qw extends View implements ppd {
         TL_iv.pageBlockEmbedPost pageblockembedpost = this.H;
         if (pageblockembedpost != null) {
             boolean z = pageblockembedpost instanceof sy;
-            zu5 zu5Var = this.a;
+            xu5 xu5Var = this.a;
             if (z) {
                 canvas2 = canvas;
             } else {
@@ -120,7 +120,7 @@ public final class qw extends View implements ppd {
                 if (this.f != null) {
                     canvas.save();
                     canvas.translate(an.M((this.r ? 54 : 0) + 32), an.M(this.e != null ? 10.0f : 19.0f));
-                    o.s(zu5Var, canvas, this, 0);
+                    o.s(xu5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -130,7 +130,7 @@ public final class qw extends View implements ppd {
                 if (this.e != null) {
                     canvas.save();
                     canvas.translate(an.M((this.r ? 54 : 0) + 32), an.M(29.0f));
-                    o.s(zu5Var, canvas, this, i);
+                    o.s(xu5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
@@ -142,7 +142,7 @@ public final class qw extends View implements ppd {
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                o.s(zu5Var, canvas2, this, r2);
+                o.s(xu5Var, canvas2, this, r2);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 r2++;
@@ -150,7 +150,7 @@ public final class qw extends View implements ppd {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                o.s(zu5Var, canvas2, this, r2);
+                o.s(xu5Var, canvas2, this, r2);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -161,7 +161,7 @@ public final class qw extends View implements ppd {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(oo6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -220,7 +220,7 @@ public final class qw extends View implements ppd {
                     r14 = an.M(4.0f) + height;
                 }
                 TL_iv.pageBlockEmbedPost pageblockembedpost3 = this.H;
-                yx n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, bzVar.K ? xjb.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+                yx n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, bzVar.K ? yib.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
                 this.n = n2;
                 if (n2 != null) {
                     r14 += this.n.d.getHeight() + an.M(4.0f);
@@ -239,7 +239,7 @@ public final class qw extends View implements ppd {
                         je0 je0Var = this.d;
                         je0Var.j(0L, str, null, null);
                         yxVar = null;
-                        this.c.b0(oz5.i(hk4.y(f.sizes, an.M(40.0f), true, null, false), f), "40_40", je0Var, 0L, null, bzVar.I, 1);
+                        this.c.b0(mz5.i(gk4.y(f.sizes, an.M(40.0f), true, null, false), f), "40_40", je0Var, 0L, null, bzVar.I, 1);
                         String str2 = this.H.author;
                         int M2 = size - an.M((!this.r ? 54 : 0) + 50);
                         TL_iv.pageBlockEmbedPost pageblockembedpost4 = this.H;
@@ -252,7 +252,7 @@ public final class qw extends View implements ppd {
                             this.f.w = an.M(this.e != null ? 10.0f : 19.0f);
                         }
                         if (this.H.date == 0) {
-                            this.e = o.m(this.a, this, qo6.D0().h0().format(this.H.date * 1000), null, size - an.M((this.r ? 54 : 0) + 50), an.M(29.0f), this.H, this.b);
+                            this.e = o.m(this.a, this, oo6.D0().h0().format(this.H.date * 1000), null, size - an.M((this.r ? 54 : 0) + 50), an.M(29.0f), this.H, this.b);
                         } else {
                             this.e = yxVar5;
                         }
@@ -270,11 +270,11 @@ public final class qw extends View implements ppd {
                             if (m2 != null) {
                                 int height2 = this.h.d.getHeight() + an.M(4.0f);
                                 this.x = height2;
-                                M3 = de9.v(4.0f, height2, M3);
+                                M3 = dd9.v(4.0f, height2, M3);
                             }
                             int i4 = M3;
                             TL_iv.pageBlockEmbedPost pageblockembedpost6 = this.H;
-                            yx n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, bzVar.K ? xjb.a() : alignment, 0, this.b);
+                            yx n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, bzVar.K ? yib.a() : alignment, 0, this.b);
                             this.n = n3;
                             M3 = n3 != null ? this.n.d.getHeight() + an.M(4.0f) + i4 : i4;
                         }

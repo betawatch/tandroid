@@ -1,55 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ug3 implements tr5, ur5 {
-    public final ff6 a;
-    public final Context b;
-    public final ke9 c;
-    public final Set d;
-    public final Executor e;
+public final class ug3 implements xne {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public ug3(Context context, String str, Set set, ke9 ke9Var, Executor executor) {
-        this.a = new ff6(new hv2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = ke9Var;
-        this.b = context;
-    }
-
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        wr5 wr5Var = (wr5) this.a.get();
-        if (!wr5Var.g(currentTimeMillis)) {
-            return 1;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 7) {
+                i2 = -1;
+                break;
+            } else if (d[i2] == i) {
+                break;
+            } else {
+                i2++;
+            }
         }
-        wr5Var.e();
-        return 3;
-    }
-
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? dk0.k(this.b) : true) {
-            return Tasks.call(this.e, new tg3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
+        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
             return;
         }
-        if (Build.VERSION.SDK_INT >= 24 ? dk0.k(this.b) : true) {
-            Tasks.call(this.e, new tg3(this, (byte) 1));
-        } else {
-            Tasks.forResult(null);
+        arrayList.add(Integer.valueOf(i));
+    }
+
+    @Override // xne
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // xne
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override // xne
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final bx4 e(bx4 bx4Var) {
+        if (!this.a || !((nch) this.c).t(bx4Var)) {
+            return bx4Var;
+        }
+        ax4 a = bx4Var.a();
+        String str = bx4Var.l;
+        a.s = ht7.n("application/x-media3-cues");
+        a.T = ((nch) this.c).U0(bx4Var);
+        StringBuilder sb = new StringBuilder();
+        sb.append(bx4Var.t);
+        sb.append(str != null ? " ".concat(str) : "");
+        a.k = sb.toString();
+        a.x = Long.MAX_VALUE;
+        return new bx4(a);
     }
 }

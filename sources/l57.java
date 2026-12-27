@@ -1,15 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class l57 {
-    public String a;
-    public long b;
+    public long a;
+    public long b = Long.MIN_VALUE;
     public boolean c;
-    public float d = 0.0f;
-    public float e = 1.0f;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public final String toString() {
-        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    public final void a(long j) {
+        v2h.f(j == Long.MIN_VALUE || j >= 0);
+        this.b = j;
     }
 }

@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class o5h {
-    public static final c5h a;
-    public static final c5h b;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-    static {
-        c5h c5hVar = null;
-        try {
-            c5hVar = (c5h) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class o5h {
+    public static ArrayList a(ird irdVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new jrd((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, irdVar, i));
         }
-        a = c5hVar;
-        b = new c5h();
+        return arrayList;
     }
 }

@@ -1,76 +1,263 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.provider.Settings;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class qp8 extends View {
-    public boolean H;
-    public long I;
-    public float J;
-    public float K;
-    public float L;
-    public s28 M;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public go s;
-    public boolean w;
-    public sp8 x;
-    public utb y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float e = this.s.e(this.r);
-        if (e <= 0.0f || this.c == null || this.f == null) {
-            return;
+    public /* synthetic */ qp8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                PhotoViewer photoViewer = this.b;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.O2();
+                break;
+            case 1:
+                PhotoViewer photoViewer2 = this.b;
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer2.p2(0);
+                break;
+            case 2:
+                PhotoViewer photoViewer3 = this.b;
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer3.H1.b(photoViewer3.M2, photoViewer3.N2, photoViewer3.O2, photoViewer3.S2, photoViewer3.U2, photoViewer3.R2, photoViewer3.A1(true), photoViewer3.A1(true), photoViewer3.P2, photoViewer3.Q2, 0.0f, 0.0f, photoViewer3.T2);
+                photoViewer3.p2(0);
+                break;
+            case 3:
+                PhotoViewer photoViewer4 = this.b;
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                if (!photoViewer4.W4.isPopupShown()) {
+                    cke ckeVar = photoViewer4.J2;
+                    if (ckeVar != null && photoViewer4.W4.videoWasPlaying) {
+                        ckeVar.g0();
+                        break;
+                    }
+                } else {
+                    VideoAds videoAds = photoViewer4.W4;
+                    cke ckeVar2 = photoViewer4.J2;
+                    videoAds.videoWasPlaying = ckeVar2 != null ? ckeVar2.c0() : true;
+                    cke ckeVar3 = photoViewer4.J2;
+                    if (ckeVar3 != null) {
+                        ckeVar3.f0();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                PhotoViewer photoViewer5 = this.b;
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer5.s5.b.setLoading(false);
+                photoViewer5.p2(0);
+                break;
+            case 5:
+                PhotoViewer photoViewer6 = this.b;
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer6.s5.b.setLoading(false);
+                photoViewer6.p2(0);
+                break;
+            case 6:
+                PhotoViewer photoViewer7 = this.b;
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer7.e();
+                break;
+            case 7:
+                PhotoViewer photoViewer8 = this.b;
+                Drawable[] drawableArr8 = PhotoViewer.i9;
+                photoViewer8.q2(1, false);
+                break;
+            case 8:
+                PhotoViewer photoViewer9 = this.b;
+                Drawable[] drawableArr9 = PhotoViewer.i9;
+                photoViewer9.q2(-1, false);
+                break;
+            case 9:
+                PhotoViewer photoViewer10 = this.b;
+                Drawable[] drawableArr10 = PhotoViewer.i9;
+                photoViewer10.r5.c0 = false;
+                break;
+            case 10:
+                PhotoViewer photoViewer11 = this.b;
+                Drawable[] drawableArr11 = PhotoViewer.i9;
+                photoViewer11.J0();
+                break;
+            case 11:
+                PhotoViewer photoViewer12 = this.b;
+                Drawable[] drawableArr12 = PhotoViewer.i9;
+                photoViewer12.A4.setBackground(null);
+                break;
+            case 12:
+                PhotoViewer photoViewer13 = this.b;
+                Drawable[] drawableArr13 = PhotoViewer.i9;
+                photoViewer13.l7 = null;
+                photoViewer13.e();
+                photoViewer13.p2(0);
+                break;
+            case 13:
+                PhotoViewer photoViewer14 = this.b;
+                Drawable[] drawableArr14 = PhotoViewer.i9;
+                photoViewer14.p2(0);
+                break;
+            case 14:
+                PhotoViewer photoViewer15 = this.b;
+                Drawable[] drawableArr15 = PhotoViewer.i9;
+                photoViewer15.r(false);
+                break;
+            case 15:
+                PhotoViewer photoViewer16 = this.b;
+                Drawable[] drawableArr16 = PhotoViewer.i9;
+                photoViewer16.s5.b.setLoading(false);
+                photoViewer16.p2(0);
+                break;
+            case 16:
+                PhotoViewer photoViewer17 = this.b;
+                Drawable[] drawableArr17 = PhotoViewer.i9;
+                photoViewer17.s5.b.setLoading(false);
+                photoViewer17.p2(0);
+                break;
+            case 17:
+                PhotoViewer photoViewer18 = this.b;
+                Drawable[] drawableArr18 = PhotoViewer.i9;
+                if (photoViewer18.J3 == 2) {
+                    photoViewer18.r(false);
+                    break;
+                }
+                break;
+            case 18:
+                PhotoViewer photoViewer19 = this.b;
+                Drawable[] drawableArr19 = PhotoViewer.i9;
+                photoViewer19.c();
+                break;
+            case 19:
+                PhotoViewer photoViewer20 = this.b;
+                Drawable[] drawableArr20 = PhotoViewer.i9;
+                photoViewer20.E2();
+                break;
+            case 20:
+                PhotoViewer photoViewer21 = this.b;
+                Drawable[] drawableArr21 = PhotoViewer.i9;
+                photoViewer21.z2(true);
+                break;
+            case 21:
+                PhotoViewer photoViewer22 = this.b;
+                Drawable[] drawableArr22 = PhotoViewer.i9;
+                if (photoViewer22.z0.isEnabled()) {
+                    Activity activity = photoViewer22.H;
+                    Typeface typeface = an.a;
+                    if (Settings.canDrawOverlays(activity) && qh3.c().b() == null && photoViewer22.S3) {
+                        if (!photoViewer22.v4) {
+                            photoViewer22.N3 = false;
+                            photoViewer22.s2();
+                            break;
+                        } else {
+                            hs8 hs8Var = photoViewer22.j0;
+                            if (hs8Var != null && !hs8Var.c() && photoViewer22.j0.d()) {
+                                photoViewer22.N3 = false;
+                                if (PhotoViewer.p9 != null) {
+                                    PhotoViewer.p9.L();
+                                }
+                                photoViewer22.M3 = true;
+                                PhotoViewer.p9 = PhotoViewer.o9;
+                                PhotoViewer.o9 = null;
+                                photoViewer22.e = false;
+                                zs8 zs8Var = photoViewer22.f5;
+                                if (zs8Var != null) {
+                                    ImageReceiver imageReceiver = zs8Var.a;
+                                    if (!imageReceiver.U0) {
+                                        imageReceiver.u0(true, true);
+                                    }
+                                }
+                                photoViewer22.o6 = 1.0f;
+                                photoViewer22.i0.invalidate();
+                                photoViewer22.O();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 22:
+                PhotoViewer photoViewer23 = this.b;
+                Drawable[] drawableArr23 = PhotoViewer.i9;
+                if (photoViewer23.e && photoViewer23.p4 == 0) {
+                    photoViewer23.I2(photoViewer23.N);
+                    break;
+                }
+                break;
+            case 23:
+                PhotoViewer photoViewer24 = this.b;
+                Drawable[] drawableArr24 = PhotoViewer.i9;
+                photoViewer24.I0();
+                break;
+            case 24:
+                PhotoViewer photoViewer25 = this.b;
+                Drawable[] drawableArr25 = PhotoViewer.i9;
+                photoViewer25.M2();
+                break;
+            case 25:
+                PhotoViewer photoViewer26 = this.b;
+                cke ckeVar4 = photoViewer26.J2;
+                if (ckeVar4 != null && photoViewer26.c6 <= 1.35f) {
+                    long S = ckeVar4.S();
+                    long U = photoViewer26.J2.U();
+                    if (S != -9223372036854775807L && U >= 8000) {
+                        float f = photoViewer26.O7;
+                        int j0 = photoViewer26.j0(photoViewer26.w4);
+                        if (U <= 180000) {
+                            photoViewer26.f4.startRewind(photoViewer26.J2, f > ((float) (j0 / 3)), photoViewer26.O7, photoViewer26.x1, photoViewer26.E1);
+                            break;
+                        } else {
+                            int i = j0 / 3;
+                            if (f < (i << 1)) {
+                                z = f >= ((float) i);
+                            }
+                            photoViewer26.d4.startRewind(photoViewer26.J2, z, photoViewer26.x1);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 26:
+                PhotoViewer photoViewer27 = this.b;
+                Drawable[] drawableArr26 = PhotoViewer.i9;
+                photoViewer27.f9 = false;
+                photoViewer27.J0();
+                break;
+            case 27:
+                PhotoViewer photoViewer28 = this.b;
+                Drawable[] drawableArr27 = PhotoViewer.i9;
+                bo8 bo8Var = photoViewer28.G1;
+                l83 l83Var = bo8Var.c;
+                l83Var.b(0.0f);
+                l83Var.setMirrored(false);
+                l83Var.setRotated(false);
+                bo8Var.b.l(true);
+                break;
+            case 28:
+                PhotoViewer photoViewer29 = this.b;
+                Drawable[] drawableArr28 = PhotoViewer.i9;
+                photoViewer29.G1(true, 0, 0, false, true, false);
+                break;
+            default:
+                PhotoViewer photoViewer30 = this.b;
+                Drawable[] drawableArr29 = PhotoViewer.i9;
+                photoViewer30.G1(true, 0, 0, false, false, false);
+                break;
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-        canvas.save();
-        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-        this.c.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + an.M(60.0f));
-        this.f.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(an.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(an.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(an.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(an.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(qo6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
-        }
-    }
-
-    public void setAllowTouch(boolean z) {
-        this.w = z;
-    }
-
-    public void setFilterView(sp8 sp8Var) {
-        this.x = sp8Var;
     }
 }

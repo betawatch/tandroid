@@ -1,91 +1,44 @@
 // default package
 
-import android.os.Handler;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class bx8 implements z5e {
-    public final saa a;
-    public final ti4 b = new ti4((byte) 5, false);
-    public final ot7 c = new ot7();
-    public long d = -9223372036854775807L;
-    public final /* synthetic */ cx8 e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class bx8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ImageReceiver b;
 
-    public bx8(cx8 cx8Var, t63 t63Var) {
-        this.e = cx8Var;
-        this.a = new saa(t63Var, null, null);
+    public /* synthetic */ bx8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
     }
 
-    @Override // z5e
-    public final void a(long j, int i, int i2, int i3, y5e y5eVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, y5eVar);
-        while (this.a.A(false)) {
-            ot7 ot7Var = this.c;
-            ot7Var.clear();
-            if (this.a.F(this.b, ot7Var, 0, false) == -4) {
-                ot7Var.c();
-            } else {
-                ot7Var = null;
-            }
-            if (ot7Var != null) {
-                long j4 = ot7Var.e;
-                mt7 a = this.e.c.a(ot7Var);
-                if (a != null) {
-                    ac4 ac4Var = (ac4) a.a[0];
-                    String str = ac4Var.a;
-                    String str2 = ac4Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = ghe.a0(ghe.t(ac4Var.e));
-                        } catch (we8 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            ax8 ax8Var = new ax8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, ax8Var));
-                        }
-                    }
-                }
-            }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.H();
+                break;
+            default:
+                imageReceiver.H();
+                break;
         }
-        saa saaVar = this.a;
-        naa naaVar = saaVar.a;
-        synchronized (saaVar) {
-            int i4 = saaVar.s;
-            j2 = i4 == 0 ? -1L : saaVar.j(i4);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.J();
+                break;
+            default:
+                imageReceiver.J();
+                break;
         }
-        naaVar.b(j2);
-    }
-
-    @Override // z5e
-    public final void b(te8 te8Var, int i, int i2) {
-        this.a.b(te8Var, i, 0);
-    }
-
-    @Override // z5e
-    public final int c(wb3 wb3Var, int i, boolean z) {
-        return this.a.c(wb3Var, i, z);
-    }
-
-    @Override // z5e
-    public final void e(int i, te8 te8Var) {
-        b(te8Var, i, 0);
-    }
-
-    @Override // z5e
-    public final int f(wb3 wb3Var, int i, boolean z) {
-        return c(wb3Var, i, z);
-    }
-
-    @Override // z5e
-    public final void g(cx4 cx4Var) {
-        this.a.g(cx4Var);
-    }
-
-    @Override // z5e
-    public final void d(long j) {
     }
 }

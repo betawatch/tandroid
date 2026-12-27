@@ -1,42 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class ob4 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class ob4 implements yx3 {
+    public final xx3 a;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public ob4(xx3 xx3Var) {
+        this.a = xx3Var;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        g4h.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    @Override // yx3
+    public final UUID a() {
+        return k81.b;
+    }
+
+    @Override // yx3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // yx3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // yx3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // yx3
+    public final xx3 g() {
+        return this.a;
+    }
+
+    @Override // yx3
+    public final o05 h() {
+        return null;
+    }
+
+    @Override // yx3
+    public final void c(by3 by3Var) {
+    }
+
+    @Override // yx3
+    public final void d(by3 by3Var) {
     }
 }

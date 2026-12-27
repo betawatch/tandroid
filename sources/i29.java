@@ -1,78 +1,152 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class i29 extends x19 {
-    public final /* synthetic */ byte r = 1;
-    public final /* synthetic */ no9 s;
+public final class i29 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final go r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ j29 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i29(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
-    }
-
-    @Override // x19, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        krd krdVar;
-        boolean o;
-        krd krdVar2;
-        byte b = this.r;
-        no9 no9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = an.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                j29 j29Var = (j29) ((zc) no9Var).d;
-                j29Var.j2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, j29Var.Y1);
-                canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), j29Var.j2.f);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                float M = an.M(10.0f);
-                RectF rectF2 = an.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) no9Var).c;
-                premiumPreviewFragment.W.reset();
-                premiumPreviewFragment.W.postScale(1.0f, premiumPreviewFragment.R / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.W.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.V.setLocalMatrix(premiumPreviewFragment.W);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.X);
-                krdVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (krdVar != null) {
-                    krdVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = krdVar2.a();
-                } else {
-                    o = ord.I.o();
-                }
-                if (o) {
-                    float M2 = an.M(1.0f);
-                    premiumPreviewFragment.U.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
+    public i29(j29 j29Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        this.y = j29Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new go(this, 0L, 220L, c93.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(an.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(an.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, an.M(12.0f), an.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            upperCase = oo6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
+        } else {
+            upperCase = str.toUpperCase();
         }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, an.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = an.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(an.M(80.0f), M);
+        }
+        this.h = an.M(40.0f);
+        setOnClickListener(new py8(this, (byte) 5));
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i29(zc zcVar, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.s = zcVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / an.r) / 80.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float f2 = this.r.f(false, this.s ? 1.0f : 0.5f);
+        int saveCount = canvas.getSaveCount();
+        if (f2 < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f2 * 255.0f), 31);
+        }
+        float f3 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f3, f3, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(an.M(25.0f), an.M(4.0f), getWidth() - an.M(25.0f), getHeight() - an.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), q28.d4, 31);
+        RectF rectF = an.P;
+        rectF.set(an.M(10.0f), an.M(4.0f), getWidth() - an.M(10.0f), getHeight() - an.M(4.0f));
+        canvas.drawRoundRect(rectF, an.M(20.0f), an.M(20.0f), this.a);
+        canvas.save();
+        float M = (((this.f - this.e) / 2.0f) + an.M(this.n ? 3.0f : 0.0f)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new jg6(this, (byte) 27));
+                this.x.addListener(new v48(this, (byte) 28));
+                w50.p(1.5f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
+            }
+        }
     }
 }

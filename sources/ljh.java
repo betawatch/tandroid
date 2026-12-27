@@ -1,41 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ljh extends oqh {
-    private static final ljh zzb;
-    private int zzd;
-    private wqh zze = ksh.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        ljh ljhVar = new ljh();
-        zzb = ljhVar;
-        oqh.e(ljh.class, ljhVar);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ljh extends cmd implements dj0 {
+    public TaskCompletionSource d;
+    public final /* synthetic */ orf[] e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ljh(orf[] orfVarArr) {
+        super(null, false, 9004);
+        this.e = orfVarArr;
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // dj0
+    public final void a(ru9 ru9Var) {
+        Exception yq4Var;
+        Status status = (Status) ru9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", oih.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        String str = status.b;
+        if (str == null || str.isEmpty()) {
+            str = "User Action indexing error, please try again.";
         }
-        if (i2 == 3) {
-            return new ljh();
+        switch (status.a) {
+            case 17510:
+                yq4Var = new yq4(str);
+                break;
+            case 17511:
+                yq4Var = new yq4(str);
+                break;
+            case 17512:
+            default:
+                yq4Var = new tq4(str);
+                break;
+            case 17513:
+                yq4Var = new yq4(str);
+                break;
+            case 17514:
+                yq4Var = new pff(str);
+                break;
         }
-        if (i2 == 4) {
-            return new pkg(zzb);
+        taskCompletionSource.setException(yq4Var);
+    }
+
+    @Override // cmd
+    public final void c(rb5 rb5Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        xff xffVar = (xff) ((vgf) rb5Var).k();
+        ha3 ha3Var = new ha3(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = yqf.a;
+        obtain.writeStrongBinder(ha3Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            xffVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

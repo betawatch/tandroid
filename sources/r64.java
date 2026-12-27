@@ -1,64 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class r64 extends FrameLayout {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ j94 b;
+public final /* synthetic */ class r64 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c94 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r64(j94 j94Var, Context context, boolean z) {
-        super(context);
-        this.b = j94Var;
-        this.a = z;
+    public /* synthetic */ r64(c94 c94Var, byte b) {
+        this.a = b;
+        this.b = c94Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        j94 j94Var = this.b;
-        x64 x64Var = j94Var.F0;
-        t64 t64Var = j94Var.H0;
-        w64 w64Var = j94Var.K0;
-        if (this.a || !(view == t64Var || view == w64Var)) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float y = x64Var.getY() + x64Var.getMeasuredHeight() + 1.0f;
-        if (view == t64Var) {
-            y = Math.max(y, w64Var.getY() + w64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (an.M(16.0f) * j94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        j94 j94Var = this.b;
-        j94Var.O0 = true;
-        j94Var.Y();
-        d74 d74Var = j94Var.X0;
-        if (d74Var != null) {
-            d74Var.a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        j94 j94Var = this.b;
-        j94Var.O0 = false;
-        j94Var.Y();
-        d74 d74Var = j94Var.X0;
-        if (d74Var != null) {
-            d74Var.a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c94 c94Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                v64 v64Var = c94Var.x.U.K0;
+                if (!v64Var.J) {
+                    v64Var.d(true);
+                    Utilities.B(new r64(c94Var, (byte) 1), new b94(c94Var, b2));
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList = c94Var.r;
+                ArrayList arrayList2 = c94Var.h;
+                d94 d94Var = c94Var.x;
+                i94 i94Var = d94Var.U;
+                if (d94Var.Q == c94Var.b) {
+                    arrayList2.remove(arrayList);
+                    d94Var.I = c94Var.c;
+                    d94Var.J = c94Var.d;
+                    d94Var.K = c94Var.e;
+                    d94Var.L = c94Var.f;
+                    d94Var.M = arrayList2;
+                    d94Var.N = c94Var.n;
+                    d94Var.O = new ArrayList(arrayList);
+                    i94Var.K0.d(false);
+                    un9 adapter = i94Var.H0.getAdapter();
+                    d94 d94Var2 = i94Var.D0;
+                    if (adapter != d94Var2) {
+                        i94Var.H0.setAdapter(d94Var2);
+                    }
+                    d94Var.f();
+                    break;
+                }
+                break;
         }
     }
 }

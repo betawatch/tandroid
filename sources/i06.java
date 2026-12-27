@@ -1,57 +1,27 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class i06 implements xk6 {
-    public static final i06 b = new i06(null);
-    public static final gf6 c = new gf6(i06.class, (byte) 0);
-    public final Object a;
-
-    public i06(Object obj) {
-        this.a = obj;
+public abstract class i06 extends v06 {
+    public static i06 j(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        h06 h06Var = new h06(entrySet != null ? entrySet.size() : 4);
+        h06Var.G(entrySet);
+        return h06Var.E();
     }
 
-    @Override // xk6
-    public final void b(Runnable runnable, Executor executor) {
-        i4h.l(executor, "Executor was null.");
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
-        }
+    @Override // v06
+    /* renamed from: i */
+    public final m06 values() {
+        return ((tp9) this).n.keySet();
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    @Override // v06, java.util.Map
+    public final Collection values() {
+        return ((tp9) this).n.keySet();
     }
 }

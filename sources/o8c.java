@@ -1,33 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class o8c extends h8c {
-    public byte[] file_hash;
-    public String text;
-    public TLRPC.SecureValueType type;
+public final class o8c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public TLRPC.Document document;
+    public ArrayList<String> languages = new ArrayList<>();
+    public int version;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "secureValueErrorSelfie";
+        return "transcriptionModel";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.languages = Vector.deserializeString(inputSerializedData, z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-449327402);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(12676885);
+        this.document.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.languages);
+        outputSerializedData.writeInt32(this.version);
     }
 }

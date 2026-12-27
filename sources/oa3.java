@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class oa3 {
-    public final yh9 a;
-    public final boolean b;
-
-    public oa3(yh9 yh9Var, boolean z) {
-        this.a = yh9Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof oa3) {
-            oa3 oa3Var = (oa3) obj;
-            if (oa3Var.a.equals(this.a) && oa3Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
-    }
+public final class oa3 implements xr4 {
+    public yo4 a;
+    public yo4 b;
+    public id9 c;
+    public id9 d;
+    public yo4 e;
+    public id9 f;
+    public yo4 g;
+    public id9 h;
+    public yo4 i;
+    public id9 j;
+    public id9 k;
+    public id9 l;
+    public id9 m;
+    public id9 n;
+    public id9 o;
+    public id9 p;
 }

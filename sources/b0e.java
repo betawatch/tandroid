@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public enum b0e extends u0e {
-    public b0e() {
-        super("AfterDoctypeName", 53);
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class b0e extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public ptb d;
+
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i2 += view2.getTop();
+            i += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
+        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - an.M(16.0f) : width : 0);
+        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        boolean j = in1Var.j();
-        pyd pydVar = u0e.a;
-        if (j) {
-            eydVar.l(this);
-            eydVar.j();
-            eydVar.c = pydVar;
-            return;
-        }
-        if (in1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            in1Var.a();
-            return;
-        }
-        if (in1Var.m('>')) {
-            eydVar.j();
-            eydVar.a(pydVar);
-        } else if (in1Var.l("PUBLIC")) {
-            eydVar.c = u0e.v0;
-        } else if (in1Var.l("SYSTEM")) {
-            eydVar.c = u0e.B0;
-        } else {
-            eydVar.m(this);
-            eydVar.a(u0e.G0);
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

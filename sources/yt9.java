@@ -1,41 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class yt9 extends LinearLayout {
-    public final TextView a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class yt9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    public yt9(Context context, krd krdVar) {
-        super(context);
-        setOrientation(1);
-        vg0 vg0Var = new vg0(context);
-        vg0Var.setImageDrawable(new qj9(R.raw.utyan_empty, an.M(130.0f), an.M(130.0f)));
-        addView(vg0Var, tzg.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qsd.X(textView, ord.u6, krdVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, tzg.t(-1, -2, 7, 12, 12, 12, 24));
+    public yt9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = an.M(250.0f);
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        return null;
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    public final void c(int i, g23 g23Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, g23Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, g23Var);
+        this.array = atomicReferenceArray2;
     }
 }

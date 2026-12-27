@@ -1,37 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class z36 {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public interface z36 {
+    Object a(jd3 jd3Var);
 
-    public z36(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    Object b(o13 o13Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && z36.class == obj.getClass()) {
-            z36 z36Var = (z36) obj;
-            if (this.a == z36Var.a && this.b == z36Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    Object c(v05 v05Var, o13 o13Var);
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
+    bv4 d();
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return ayb.j(sb, this.b, ")");
-    }
+    Object e(j15 j15Var, o13 o13Var);
 }

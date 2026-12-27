@@ -1,21 +1,54 @@
 // default package
 
-import org.json.JSONObject;
+import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class u59 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u59 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public u59(JSONObject jSONObject) {
-        this.d = jSONObject.optString("billingPeriod");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        jSONObject.optInt("recurrenceMode");
-        jSONObject.optInt("billingCycleCount");
+    public /* synthetic */ u59(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.o7;
+                HashSet hashSet = profileActivity.w5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().m4.g(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.y4(true);
+                break;
+            default:
+                an.h3(new uab(obj2, obj, (byte) 22));
+                break;
+        }
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

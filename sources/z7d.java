@@ -1,37 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class z7d extends TLMethod {
-    public long hash;
+    public int flags;
+    public TLRPC.InputPeer peer;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        dnc dncVar;
-        if (i != -2069878259) {
-            dncVar = i != -402498398 ? null : new fnc();
-        } else {
-            enc encVar = new enc();
-            encVar.gifs = new ArrayList<>();
-            dncVar = encVar;
-        }
-        return (dnc) TLObject.TLdeserialize("messages.SavedGifs", dncVar, inputSerializedData, i, z);
+        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getSavedGifs";
+        return "messages.readMentions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1559270965);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(921026381);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
     }
 }

@@ -1,37 +1,37 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class u93 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final /* synthetic */ x93 d;
+public final class u93 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w93 b;
 
-    public u93(x93 x93Var) {
-        this.d = x93Var;
+    public /* synthetic */ u93(w93 w93Var, byte b) {
+        this.a = b;
+        this.b = w93Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        x93 x93Var = this.d;
-        float V1 = an.V1(x93Var.e, an.M(8.0f), x93Var.j);
-        float measuredWidth = view.getMeasuredWidth();
-        float measuredHeight = view.getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        RectF rectF2 = x93Var.f;
-        float f = x93Var.j;
-        RectF rectF3 = this.c;
-        an.Z1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, V1);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        w93 w93Var = this.b;
+        switch (b) {
+            case 0:
+                w93Var.f();
+                break;
+            default:
+                w93Var.a(false);
+                w93Var.j = 0.0f;
+                wk9 wk9Var = w93Var.n;
+                wk9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                wk9Var.setSkipDraw(false);
+                w93Var.c.setVisibility(8);
+                w93Var.f();
+                break;
+        }
     }
 }

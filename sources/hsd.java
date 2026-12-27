@@ -1,36 +1,22 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hsd implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jsd b;
+public final class hsd extends AnimatorListenerAdapter {
+    public final /* synthetic */ atd a;
 
-    public /* synthetic */ hsd(jsd jsdVar, byte b) {
-        this.a = b;
-        this.b = jsdVar;
+    public hsd(atd atdVar) {
+        this.a = atdVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jsd jsdVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jsdVar.a.setStyleMorphProgress(floatValue);
-                jsdVar.x = floatValue;
-                jsdVar.requestLayout();
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jsdVar.s = floatValue2;
-                jsdVar.x = floatValue2;
-                jsdVar.requestLayout();
-                jsdVar.invalidate();
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        atd atdVar = this.a;
+        if (atdVar.b1 == null) {
+            atdVar.O0[0].setVisibility(4);
         }
     }
 }

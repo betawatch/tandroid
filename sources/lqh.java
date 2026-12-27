@@ -1,72 +1,156 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lqh {
-    public static spf k;
-    public static final kqf l;
-    public final String a;
-    public final String b;
-    public final gqh c;
-    public final x1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class lqh extends ygf {
+    public final AtomicReference c;
+    public final mp9 d;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new kqf(objArr);
+    public lqh(crh crhVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(crhVar);
+        this.d = new mp9(crhVar.i, (byte) 3);
     }
 
-    public lqh(Context context, x1b x1bVar, gqh gqhVar) {
-        this.a = context.getPackageName();
-        this.b = sr2.a(context);
-        this.d = x1bVar;
-        this.c = gqhVar;
-        vqh.e();
-        this.g = "subject-segmentation";
-        xv6.G();
-        this.e = xv6.K(new ku7(this, (byte) 9));
-        xv6.G();
-        x1bVar.getClass();
-        this.f = xv6.K(new b9h(x1bVar, (byte) 4));
-        kqf kqfVar = l;
-        this.h = kqfVar.containsKey("subject-segmentation") ? lz3.d(context, (String) kqfVar.get("subject-segmentation"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(jqh jqhVar, jhh jhhVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(jhhVar, elapsedRealtime)) {
-            this.i.put(jhhVar, Long.valueOf(elapsedRealtime));
-            kuf.a(1, new cg1(this, jqhVar.zza(), jhhVar, c(), (byte) 5));
+    @Override // ygf
+    public final void T(vt vtVar, String str, String str2, boolean z) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crhVar.F = vtVar;
+        crhVar.T = vtVar.a;
+        crhVar.U = str2;
+        crhVar.L = str;
+        synchronized (crh.Y) {
         }
     }
 
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+    @Override // ygf
+    public final void V(int i) {
+        if (((crh) this.c.get()) == null) {
+            return;
         }
-        return sf6.c.a(this.g);
+        synchronized (crh.Y) {
+        }
     }
 
-    public final boolean d(jhh jhhVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(jhhVar) == null || j - ((Long) hashMap.get(jhhVar)).longValue() > 30000;
+    @Override // ygf
+    public final void W(int i) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar != null) {
+            crhVar.T = null;
+            crhVar.U = null;
+            crhVar.D(i);
+            if (crhVar.H != null) {
+                this.d.post(new yh0(crhVar, i, (byte) 6));
+            }
+        }
+    }
+
+    @Override // ygf
+    public final void X(int i) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crhVar.D(i);
+    }
+
+    @Override // ygf
+    public final void Y(qff qffVar) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crh.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new y15((Object) crhVar, (Object) qffVar, (byte) 25));
+    }
+
+    @Override // ygf
+    public final void Z(int i) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crhVar.D(i);
+    }
+
+    @Override // ygf
+    public final void a0(String str, byte[] bArr) {
+        if (((crh) this.c.get()) == null) {
+            return;
+        }
+        crh.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override // ygf
+    public final void c0(cgf cgfVar) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crh.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new y15((Object) crhVar, (Object) cgfVar, (byte) 24));
+    }
+
+    @Override // ygf
+    public final void d0(int i) {
+        crh crhVar = null;
+        crh crhVar2 = (crh) this.c.getAndSet(null);
+        if (crhVar2 != null) {
+            crhVar2.R = -1;
+            crhVar2.S = -1;
+            crhVar2.F = null;
+            crhVar2.L = null;
+            crhVar2.P = 0.0d;
+            crhVar2.E();
+            crhVar2.M = false;
+            crhVar2.Q = null;
+            crhVar = crhVar2;
+        }
+        if (crhVar != null) {
+            crh.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = crhVar.C.get();
+                amf amfVar = crhVar.k;
+                amfVar.sendMessage(amfVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override // ygf
+    public final void e0(long j) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crhVar.C(0, j);
+    }
+
+    @Override // ygf
+    public final void f0(int i, long j) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crhVar.C(i, j);
+    }
+
+    @Override // ygf
+    public final void g0() {
+        crh.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override // ygf
+    public final void i0(String str, String str2) {
+        crh crhVar = (crh) this.c.get();
+        if (crhVar == null) {
+            return;
+        }
+        crh.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new p12(crhVar, str, str2, false, (byte) 10));
     }
 }

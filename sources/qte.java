@@ -1,39 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class qte {
+    public final short a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qte implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tte b;
-
-    public /* synthetic */ qte(tte tteVar, byte b) {
-        this.a = b;
-        this.b = tteVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tte tteVar = this.b;
-        switch (b) {
-            case 0:
-                tteVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tteVar.invalidate();
-                break;
-            case 1:
-                tteVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                tteVar.invalidate();
-                break;
-            case 2:
-                tteVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                tteVar.invalidate();
-                break;
-            default:
-                tteVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                tteVar.invalidate();
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public qte(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = bArr;
     }
 }

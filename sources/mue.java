@@ -1,37 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class mue extends View {
+public final /* synthetic */ class mue implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oue b;
+    public final /* synthetic */ bwe b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mue(oue oueVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ mue(bwe bweVar, byte b) {
         this.a = b;
-        this.b = oueVar;
+        this.b = bweVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        oue oueVar = this.b;
+        bwe bweVar = this.b;
         switch (b) {
             case 0:
-                RectF rectF = an.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                oueVar.j(canvas, rectF, oueVar.m0 ? -1 : oueVar.n0, 1.0f);
+                bweVar.c1(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                RectF rectF2 = an.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                oueVar.e(canvas, rectF2, oueVar.m0 ? -1 : oueVar.n0, 1.0f);
+                bweVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bweVar.m1();
                 break;
         }
     }

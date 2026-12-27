@@ -1,39 +1,84 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qc3 extends vb6 implements u05 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ld3 c;
+public final class qc3 extends uyb implements j15 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qc3(ld3 ld3Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = ld3Var;
+    public /* synthetic */ qc3(Object obj, o13 o13Var, byte b) {
+        super(2, o13Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    @Override // u05
-    public final Object invoke() {
-        switch (this.b) {
+    @Override // hi0
+    public final o13 create(Object obj, o13 o13Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                return ((rl4) this.c.j.getValue()).c;
+                return new qc3((kd3) obj2, o13Var, (byte) 0);
             default:
-                ol4 ol4Var = this.c.a;
-                File canonicalFile = ((File) ol4Var.c.invoke()).getCanonicalFile();
-                synchronized (ol4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = ol4.d;
-                    if (linkedHashSet.contains(absolutePath)) {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                return new qc3((t76) obj2, o13Var, (byte) 1);
+        }
+    }
+
+    @Override // j15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fce fceVar = fce.a;
+        switch (b) {
+            case 0:
+                return ((qc3) create((cv4) obj, (o13) obj2)).invokeSuspend(fceVar);
+            default:
+                return ((qc3) create((j23) obj, (o13) obj2)).invokeSuspend(fceVar);
+        }
+    }
+
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        k23 k23Var = k23.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    c4h.b(obj);
+                    this.b = true;
+                    if (((kd3) obj2).e(this) == k23Var) {
+                        return k23Var;
                     }
-                    absolutePath.getClass();
-                    linkedHashSet.add(absolutePath);
+                } else {
+                    if (!z) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    c4h.b(obj);
                 }
-                return new rl4(canonicalFile, ol4Var.a, (b46) ol4Var.b.invoke(canonicalFile), new nl4(canonicalFile, (byte) 0));
+                return fce.a;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    c4h.b(obj);
+                    bv4 data = ((t76) obj2).c.a.getData();
+                    this.b = true;
+                    obj = htg.b(data, this);
+                    if (obj == k23Var) {
+                        return k23Var;
+                    }
+                } else {
+                    if (!z2) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    c4h.b(obj);
+                }
+                yw7 yw7Var = (yw7) obj;
+                return yw7Var != null ? yw7Var.a() : s94.a;
         }
     }
 }

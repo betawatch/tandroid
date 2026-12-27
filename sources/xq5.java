@@ -1,52 +1,28 @@
 // default package
 
+import android.graphics.Canvas;
 import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xq5 implements ohe, phe {
-    public final /* synthetic */ yq5 a;
+public final class xq5 extends TextView {
+    public boolean a;
 
-    public /* synthetic */ xq5(yq5 yq5Var) {
-        this.a = yq5Var;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, fqd.h0);
+        }
     }
 
-    @Override // phe
-    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
-        int i = lceVar.d;
-        boolean z = false;
-        if (i != 0) {
-            yq5 yq5Var = this.a;
-            String str = (String) yq5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yq5Var.b, yq5Var.getContext());
-            String M0 = qo6.M0(2131751977, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = M0;
-            dfVar.X = qo6.a0(null, null, 2131751975, str);
-            alertDialog$Builder.j(qo6.M0(2131751978, null), new j04(yq5Var, str, (byte) 11));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            dfVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(48.0f) + 1);
     }
 
-    @Override // ohe
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((lce) obj).d;
-        yq5 yq5Var = this.a;
-        if (i == 0) {
-            fr5 a = fr5.a(yq5Var.a);
-            a.f.clear();
-            a.d();
-            yq5Var.f.O(true);
-            return;
-        }
-        qhe qheVar = yq5Var.h;
-        if (qheVar != null) {
-            qheVar.a((String) yq5Var.c.get(i - 1));
-        }
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

@@ -1,41 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r93 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x93 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ r93(x93 x93Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r93 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w93 b;
+
+    public /* synthetic */ r93(w93 w93Var, byte b) {
         this.a = b;
-        this.b = x93Var;
+        this.b = w93Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        x93 x93Var = this.b;
+        w93 w93Var = this.b;
         switch (b) {
             case 0:
-                x93Var.a.invalidate();
+                w93Var.getClass();
+                w93Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                pga pgaVar = x93Var.c;
-                if (pgaVar.getParent() != null) {
-                    if (x93Var.d) {
-                        an.F2(pgaVar);
-                    } else {
-                        try {
-                            x93Var.b.removeView(pgaVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    d99 d99Var = x93Var.q;
-                    if (d99Var != null) {
-                        d99Var.run();
-                        break;
-                    }
-                }
+                w93Var.a.invalidate();
                 break;
         }
     }

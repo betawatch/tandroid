@@ -1,42 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zc2 extends hod {
-    public final /* synthetic */ byte e0 = 0;
+public final class zc2 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
 
-    public zc2(b99 b99Var, Context context, krd krdVar) {
-        super(18, krdVar, context, false, false);
+    public /* synthetic */ zc2() {
     }
 
-    @Override // hod
-    public final int e(int i) {
-        switch (this.e0) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                break;
-        }
-        return i;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
-    @Override // hod, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.e0) {
-            case 0:
-                canvas.drawLine(qo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, ord.h0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public /* synthetic */ zc2(Context context) {
-        super(context);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public zc2(mae maeVar) {
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

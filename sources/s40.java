@@ -18,7 +18,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class s40 extends FrameLayout {
     public final TextView[] a;
@@ -48,7 +48,7 @@ public abstract class s40 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], tzg.c(-1.0f, -2));
+            addView(this.a[i], hyg.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -190,7 +190,7 @@ public abstract class s40 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof zy6) && ((zy6) textView).d) {
+                if ((textView instanceof ly6) && ((ly6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -293,8 +293,8 @@ public abstract class s40 extends FrameLayout {
     public void setCustomPaddingRight(int i) {
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof zy6) {
-                ((zy6) textView).setCustomPaddingRight(i);
+            if (textView instanceof ly6) {
+                ((ly6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

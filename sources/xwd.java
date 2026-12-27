@@ -1,130 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class xwd {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public xwd(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new wwd());
-        }
-    }
-
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        wwd wwdVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            wwd wwdVar2 = (wwd) arrayList.get(i2);
-            paint.setAlpha((int) (wwdVar2.f * 255.0f * f2));
-            canvas.drawPoint(wwdVar2.a, wwdVar2.b, paint);
-        }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (arrayList2.isEmpty()) {
-                wwdVar = new wwd();
-            } else {
-                wwdVar = (wwd) arrayList2.get(i);
-                arrayList2.remove(i);
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                wwdVar.a = an.V1(this.g, centerX, f3);
-                wwdVar.b = an.V1(this.h, centerY, f3);
-            } else {
-                wwdVar.a = centerX;
-                wwdVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(e38.V1) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            wwdVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double sin2 = Math.sin(nextInt) * d3;
-            double d4 = nextInt;
-            wwd wwdVar3 = wwdVar;
-            wwdVar3.d = (float) g19.d(d4, d2, sin2);
-            wwdVar3.f = 1.0f;
-            wwdVar3.h = 0.0f;
-            if (this.b) {
-                wwdVar3.g = secureRandom.nextInt(e38.d3) + 600;
-                wwdVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                wwdVar3.g = secureRandom.nextInt(100) + 400;
-                wwdVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(wwdVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
-        }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            wwd wwdVar4 = (wwd) arrayList.get(i4);
-            float f4 = wwdVar4.h;
-            float f5 = wwdVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(wwdVar4);
-                }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                wwdVar4.f = 1.0f - an.F.getInterpolation(f4 / f5);
-                float f6 = wwdVar4.a;
-                float f7 = wwdVar4.c;
-                float f8 = wwdVar4.e;
-                float f9 = min;
-                wwdVar4.a = qz6.c(f7 * f8, f9, 200.0f, f6);
-                wwdVar4.b = (((wwdVar4.d * f8) * f9) / 200.0f) + wwdVar4.b;
-                wwdVar4.h += f9;
-            }
-            i4++;
-        }
-        this.a = elapsedRealtime;
-    }
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public enum xwd extends izd {
     public xwd() {
-        this(40);
+        super("RawtextLessthanSign", 13);
+    }
+
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        if (hn1Var.m('/')) {
+            swdVar.e();
+            swdVar.a(izd.H);
+        } else {
+            swdVar.f('<');
+            swdVar.c = izd.e;
+        }
     }
 }

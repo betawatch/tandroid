@@ -1,28 +1,37 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class wnd implements wp {
-    public static final wnd b = new wnd(null);
-    public final String a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class wnd extends b14 {
+    public final /* synthetic */ ynd l2;
 
-    public /* synthetic */ wnd(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wnd(ynd yndVar, Context context) {
+        super(context);
+        this.l2 = yndVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // r04, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        bb4 bb4Var = this.l2.M;
+        if (bb4Var == null || bb4Var.getVisibility() != 0) {
+            return false;
         }
-        if (obj instanceof wnd) {
-            return a3h.a(this.a, ((wnd) obj).a);
-        }
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // r04, android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.l2.m();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.l2.m();
     }
 }

@@ -3,18 +3,17 @@
 import org.telegram.tgnet.TLObject;
 
 /* loaded from: classes.dex */
-public final class iv4 extends q13 {
+public final class iv4 extends p13 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ ti4 c;
-    public ti4 d;
-    public dv4 e;
-    public y9a f;
+    public final /* synthetic */ ts4 c;
+    public ts4 d;
+    public cv4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iv4(ti4 ti4Var, p13 p13Var) {
-        super(p13Var);
-        this.c = ti4Var;
+    public iv4(ts4 ts4Var, o13 o13Var) {
+        super(o13Var);
+        this.c = ts4Var;
     }
 
     @Override // hi0

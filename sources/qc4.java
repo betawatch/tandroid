@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class qc4 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+    public final long a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qc4(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public qc4(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+        } else {
+            this.a = j;
+            this.b = j2;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qc4(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

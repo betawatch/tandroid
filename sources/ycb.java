@@ -1,151 +1,102 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ycb {
-    public final zcb a;
-    public nbb d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+public final class ycb extends FrameLayout {
+    public final u9b a;
+    public final xcb b;
+    public final xcb c;
+    public final xcb d;
+    public boolean e;
+    public final s63 f;
+    public final RectF h;
 
-    public ycb(zcb zcbVar) {
-        this.a = zcbVar;
+    public ycb(Context context, bqd bqdVar, u9b u9bVar) {
+        super(context);
+        this.f = new s63((byte) 13);
+        this.h = new RectF();
+        this.a = u9bVar;
+        xcb xcbVar = new xcb(context, bqdVar);
+        this.b = xcbVar;
+        xcb xcbVar2 = new xcb(context, bqdVar);
+        this.c = xcbVar2;
+        xcb xcbVar3 = new xcb(context, bqdVar);
+        this.d = xcbVar3;
+        addView(xcbVar, hyg.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(xcbVar2, hyg.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(xcbVar3, hyg.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
-    public final void a(int i) {
-        this.b.add(new xcb(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        nbb nbbVar;
-        boolean z = this.e;
-        zcb zcbVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                xcb xcbVar = (xcb) arrayList.get(this.c);
-                this.c++;
-                int i2 = xcbVar.a;
-                int i3 = xcbVar.e;
-                float f = xcbVar.b;
-                byte b = xcbVar.d;
-                int F = g19.F(i2);
-                if (F == 0) {
-                    p89 p89Var = xcbVar.h;
-                    if (p89Var != null) {
-                        p89Var.run();
-                    }
-                    b();
-                    return;
-                }
-                if (F == 1) {
-                    zcbVar.d = (xcbVar.c * 0.01f) + zcbVar.d;
-                    zcbVar.e = (f * 0.01f) + zcbVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                if (F == 2) {
-                    this.f = b;
-                    this.g = b;
-                    return;
-                }
-                byte b2 = 0;
-                if (F == 3) {
-                    System.arraycopy(zcbVar.c, 0, this.h, 0, 16);
-                    float f2 = xcbVar.f;
-                    float[] fArr = new float[16];
-                    Matrix.setIdentityM(fArr, 0);
-                    if (f2 != 0.0f) {
-                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                    }
-                    if (i3 == 0) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 1) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                    } else if (i3 == 2) {
-                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 3) {
-                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                    } else if (i3 == 4) {
-                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                    }
-                    this.i = fArr;
-                    this.g = b;
-                    this.f = b;
-                    this.j = zcbVar.d;
-                    this.k = zcbVar.e;
-                    return;
-                }
-                if (F != 4) {
-                    if (F == 5) {
-                        zcbVar.f = f > 0.0f;
-                        b();
-                        return;
-                    }
-                    return;
-                }
-                this.l = true;
-                ddb ddbVar = xcbVar.g;
-                int i4 = zcb.N;
-                ValueAnimator valueAnimator = zcbVar.K;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    zcbVar.K = null;
-                }
-                RectF rectF = new RectF();
-                rectF.left = ddbVar.getX() - zcbVar.getX();
-                rectF.top = ddbVar.getY() - zcbVar.getY();
-                rectF.right = rectF.left + ddbVar.getWidth();
-                rectF.bottom = rectF.top + ddbVar.getHeight();
-                an.F2(ddbVar);
-                int childCount = zcbVar.getChildCount();
-                zcbVar.addView(ddbVar, tzg.e(64, 64, 17));
-                zcbVar.w.add(Integer.valueOf(i3));
-                zcbVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                zcbVar.y.put(Integer.valueOf(childCount), rectF);
-                zcbVar.J = childCount;
-                zcbVar.I = 0.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                zcbVar.K = ofFloat;
-                ofFloat.addUpdateListener(new fga(zcbVar, (byte) 18));
-                zcbVar.K.addListener(new wcb(zcbVar, b2));
-                zcbVar.K.setDuration(b << 4);
-                zcbVar.K.setInterpolator(d93.h);
-                zcbVar.K.start();
-                return;
+    public final void a(ocb ocbVar, float f, boolean z, ocb ocbVar2, float f2, boolean z2, ocb ocbVar3, float f3, boolean z3) {
+        u9b u9bVar = this.a;
+        xcb xcbVar = this.b;
+        if (ocbVar != null) {
+            if (z) {
+                f = Math.max(0.5f, f);
             }
+            xcbVar.setVisibility(0);
+            xcbVar.f(ocbVar.a, ocbVar.b, u9bVar);
+            xcbVar.setTranslationY(an.M(36.0f) * ((f - 0.5f) / 1.5f));
+        } else {
+            xcbVar.setVisibility(4);
         }
-        zcbVar.L = null;
-        if (this.e || (nbbVar = this.d) == null) {
+        xcb xcbVar2 = this.c;
+        if (ocbVar2 != null) {
+            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
+            xcbVar2.setVisibility(0);
+            xcbVar2.f(ocbVar2.a, ocbVar2.b, u9bVar);
+            xcbVar2.setTranslationY(an.M(36.0f) * max);
+            if (z2 && max <= 0.0f && !this.e) {
+                this.e = true;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new hm(xcbVar2, (byte) 2));
+                ofFloat.setDuration(180L);
+                ofFloat.start();
+            }
+        } else {
+            xcbVar2.setVisibility(4);
+        }
+        xcb xcbVar3 = this.d;
+        if (ocbVar3 == null) {
+            xcbVar3.setVisibility(4);
             return;
         }
-        nbbVar.run();
+        float f4 = f3;
+        if (z3) {
+            f4 = Math.max(0.5f, f4);
+        }
+        xcbVar3.setVisibility(0);
+        xcbVar3.f(ocbVar3.a, ocbVar3.b, u9bVar);
+        xcbVar3.setTranslationY(an.M(36.0f) * ((f4 - 0.5f) / 1.5f));
     }
 
-    public final void c(float f, float f2) {
-        this.b.add(new xcb(2, f, f2, 0, -1, 0.0f, null, null));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), q28.d4, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        float width = getWidth();
+        float M = an.M(8.0f);
+        RectF rectF = this.h;
+        rectF.set(0.0f, 0.0f, width, M);
+        s63 s63Var = this.f;
+        s63Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(0.0f, getHeight() - an.M(8.0f), getWidth(), getHeight());
+        s63Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void d(boolean z) {
-        this.b.add(new xcb(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
-    }
-
-    public final void e(ddb ddbVar, int i, float f) {
-        this.b.add(new xcb(5, 0.0f, 0.0f, 32, i, f, ddbVar, null));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(37.66f), TLObject.FLAG_30));
     }
 }

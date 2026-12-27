@@ -1,24 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class j5b extends ayd {
-    public final short c;
-    public final short d;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-    public j5b(ayd aydVar, int i, int i2) {
-        super(aydVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class j5b extends FrameLayout {
+    public final f5b a;
+    public final View b;
+
+    public j5b(Context context, bqd bqdVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, hyg.o(-1, -1));
+        hrd.h(fqd.b5, bqdVar, view);
+        f5b f5bVar = new f5b(context, bqdVar);
+        this.a = f5bVar;
+        addView(f5bVar, hyg.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        hrd.Z(this, getContext(), R.drawable.greydivider_top, fqd.V6);
     }
 
-    @Override // ayd
-    public final void a(im0 im0Var, byte[] bArr) {
-        im0Var.b(this.c, this.d);
-    }
-
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    public void setCallBack(e5b e5bVar) {
+        this.a.setCallback(e5bVar);
     }
 }

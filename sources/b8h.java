@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class b8h {
-    public final String a;
-
-    public b8h(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return (obj instanceof b8h) && this.a.equals(((b8h) obj).a);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return qz6.n("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+public abstract class b8h {
+    public static sg8 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = w5h.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(w5h.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        xf1 xf1Var = new xf1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, w5h.a(jSONObject2.optString("name")), w5h.a(jSONObject2.optString("address_line1")), w5h.a(jSONObject2.optString("address_line2")), w5h.a(jSONObject2.optString("address_city")), w5h.a(jSONObject2.optString("address_state")), w5h.a(jSONObject2.optString("address_zip")), w5h.a(jSONObject2.optString("address_country")), a6h.a(w5h.a(jSONObject2.optString("brand"))), w5h.a(jSONObject2.optString("last4")), w5h.a(jSONObject2.optString("fingerprint")), a6h.b(w5h.a(jSONObject2.optString("funding"))), w5h.a(jSONObject2.optString("country")), w5h.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new sg8(a, valueOf, xf1Var, str2);
     }
 }

@@ -1,99 +1,39 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.messenger.beta.R;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xz1 extends z12 {
-    public final /* synthetic */ byte C0 = 0;
-    public final /* synthetic */ ChatActivityEnterView D0;
+public final class xz1 extends ImageView {
+    public float a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xz1(ChatActivityEnterView chatActivityEnterView, Context context, krd krdVar) {
-        super(R.drawable.input_done, krdVar, context, true);
-        this.D0 = chatActivityEnterView;
-    }
-
-    @Override // z12
-    public final boolean b() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.d();
-            default:
-                return super.b();
-        }
-    }
-
-    @Override // z12
-    public final boolean c() {
-        byte b = this.C0;
-        ChatActivityEnterView chatActivityEnterView = this.D0;
-        switch (b) {
-            case 0:
-                return !chatActivityEnterView.d() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
-            default:
-                return !chatActivityEnterView.i4;
-        }
-    }
-
-    @Override // z12, android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.C0) {
-            case 0:
-                if (!this.D0.G7) {
-                    super.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // z12
-    public final boolean f() {
-        switch (this.C0) {
-            case 0:
-                vj7 vj7Var = this.D0.P0;
-                if ((vj7Var == null || vj7Var.x0) && this.w <= 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // z12
-    public final boolean j() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.l6;
-            default:
-                return super.j();
-        }
+    public xz1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
     @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.C0) {
-            case 0:
-                super.setAlpha(f);
-                float f2 = ChatActivityEnterView.s9;
-                this.D0.y2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
+    public final float getTranslationX() {
+        return this.a;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xz1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, krd krdVar) {
-        super(i, krdVar, activity, true);
-        this.D0 = chatActivityEnterView;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        this.a = f;
+        float M = an.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = M + chatActivityEnterView.H + chatActivityEnterView.y;
+        pz1 pz1Var = chatActivityEnterView.C2;
+        float M2 = an.M((pz1Var == null || pz1Var.getVisibility() != 0) ? 0.0f : -44.0f);
+        pz1 pz1Var2 = chatActivityEnterView.C2;
+        float alpha = (M2 * (pz1Var2 == null ? 0.0f : pz1Var2.getAlpha())) + f2;
+        pz1 pz1Var3 = chatActivityEnterView.p2;
+        float M3 = an.M((pz1Var3 == null || pz1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
+        pz1 pz1Var4 = chatActivityEnterView.p2;
+        super.setTranslationX((M3 * (pz1Var4 != null ? pz1Var4.getAlpha() : 0.0f)) + alpha);
     }
 }

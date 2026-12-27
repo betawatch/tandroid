@@ -1,82 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dkb extends fpe {
-    public boolean c0;
-    public final /* synthetic */ elb d0;
+public final class dkb {
+    public s5c a;
+    public hh7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dkb(elb elbVar, Activity activity) {
-        super(activity, null);
-        this.d0 = elbVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            elb elbVar = this.d0;
-            if (elbVar.n0 != null) {
-                View currentView = getCurrentView();
-                jm1 jm1Var = elbVar.n0;
-                if (currentView == jm1Var) {
-                    boolean H = jm1Var.H(motionEvent.getX() - elbVar.n0.getX(), motionEvent.getY() - elbVar.n0.getY());
-                    jm1Var.T0 = H;
-                    if (H && jm1Var.d1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.c0 = z;
-                    }
-                }
-            }
-            z = false;
-            this.c0 = z;
+    public final int a() {
+        s5c s5cVar = this.a;
+        if (s5cVar instanceof t5c) {
+            return ((t5c) s5cVar).forwards;
         }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.c0 = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.c0 = false;
-            }
-            throw th;
+        if (s5cVar instanceof u5c) {
+            return ((u5c) s5cVar).forwards;
         }
+        return 0;
     }
 
-    @Override // fpe, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.c0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // fpe, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.c0 && B(motionEvent);
-    }
-
-    @Override // fpe
-    public final void t() {
-        elb elbVar = this.d0;
-        elbVar.x0(elbVar.l0.getCurrentPosition(), true);
-        elbVar.y0(false, 0.0f);
-    }
-
-    @Override // fpe
-    public final void v(boolean z) {
-        elb elbVar = this.d0;
-        float positionAnimated = elbVar.l0.getPositionAnimated();
-        elbVar.y0(!z, positionAnimated);
-        if (z) {
-            return;
+    public final int b() {
+        s5c s5cVar = this.a;
+        if (s5cVar instanceof t5c) {
+            return ((t5c) s5cVar).msg_id;
         }
-        elbVar.x0(Math.round(positionAnimated), true);
+        if (s5cVar instanceof u5c) {
+            return ((u5c) s5cVar).story_id;
+        }
+        return 0;
+    }
+
+    public final int c() {
+        s5c s5cVar = this.a;
+        if (s5cVar instanceof t5c) {
+            return ((t5c) s5cVar).reactions;
+        }
+        if (s5cVar instanceof u5c) {
+            return ((u5c) s5cVar).reactions;
+        }
+        return 0;
+    }
+
+    public final int d() {
+        s5c s5cVar = this.a;
+        if (s5cVar instanceof t5c) {
+            return ((t5c) s5cVar).views;
+        }
+        if (s5cVar instanceof u5c) {
+            return ((u5c) s5cVar).views;
+        }
+        return 0;
     }
 }

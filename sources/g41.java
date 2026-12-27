@@ -1,114 +1,85 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class g41 extends FrameLayout {
-    public final /* synthetic */ q51 H;
-    public final u41 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public final class g41 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ p51 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g41(q51 q51Var, u41 u41Var, FrameLayout frameLayout) {
-        super(u41Var.getContext());
-        this.H = q51Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = u41Var;
-        GestureDetector gestureDetector = new GestureDetector(u41Var.getContext(), new f51(this, u41Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(u41Var);
+    public g41(p51 p51Var, boolean z) {
+        this.b = p51Var;
+        this.a = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        u41 u41Var = this.a;
-        if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            u41Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        l41 l41Var;
+        p51 p51Var = this.b;
+        t41 t41Var = p51Var.e;
+        t41Var.removeOnLayoutChangeListener(this);
+        if (p51Var.m) {
+            t41Var.onShow();
+            e eVar = p51Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof dne)) {
+                eVar = ((dne) eVar).k0();
+            }
+            FrameLayout frameLayout = p51Var.h;
+            if (eVar == null || (l41Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof l41) {
+                        l41Var = (l41) tag;
+                    }
+                }
+                l41Var = null;
+            }
+            p51Var.q = l41Var;
+            byte b = 1;
+            if (l41Var == null && eVar != null) {
+                l41Var = new ri0(eVar, b);
+                p51Var.q = l41Var;
+            }
+            a8b a8bVar = p51Var.d;
+            if (a8bVar == null || !a8bVar.f) {
+                p51Var.p = l41Var != null ? l41Var.e(p51Var.a) : 0;
+            }
+            l41 l41Var2 = p51Var.q;
+            if (l41Var2 != null) {
+                l41Var2.g(p51Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(p51Var);
+            }
+            if (wp7.g1().getBoolean("view_animations", true) && !p51Var.t) {
+                if (t41Var != null && p51Var.r == null) {
+                    p51Var.r = t41Var.createTransition();
+                }
+                t41Var.transitionRunningEnter = true;
+                t41Var.delegate = p51Var.q;
+                t41Var.invalidate();
+                s41 s41Var = p51Var.r;
+                Objects.requireNonNull(t41Var);
+                s41Var.d(t41Var, new d41(t41Var, (byte) 1), new lu0(this, (byte) 13), new g82((byte) 2, this, z));
+                return;
+            }
+            l41 l41Var3 = p51Var.q;
+            t41Var.delegate = l41Var3;
+            if (l41Var3 != null && !z) {
+                l41Var3.b(t41Var.getHeight());
+            }
+            p51Var.l();
+            t41Var.onEnterTransitionStart();
+            t41Var.onEnterTransitionEnd();
+            if (p51Var.v) {
+                p51Var.i(true);
             }
         }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        q51 q51Var = this.H;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                u41Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = u41Var.getTranslationX();
-                System.currentTimeMillis();
-                q51 q51Var2 = u41Var.bulletin;
-                this.d = q51Var2 == null || q51Var2.n;
-                this.e = true;
-                q51Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                if (u41Var.onClickListener != null) {
-                    u41Var.setPressed(true);
-                    return true;
-                }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > u41Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * u41Var.getWidth();
-                    float f = this.f;
-                    u41Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(an.G).withEndAction(new gv(this, signum, b)).start();
-                    this.e = false;
-                    q51Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (u41Var.onClickListener != null) {
-                        u41Var.setPressed(false);
-                    }
-                } else {
-                    u41Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
-                }
-            }
-            if (actionMasked == 1 && u41Var.isPressed() && (onClickListener = u41Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(u41Var);
-            }
-            this.e = false;
-            q51Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (u41Var.onClickListener != null) {
-            }
-        }
-        return true;
     }
 }

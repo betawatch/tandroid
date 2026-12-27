@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pw8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nme b;
+import java.util.ArrayList;
 
-    public /* synthetic */ pw8(nme nmeVar, byte b) {
-        this.a = b;
-        this.b = nmeVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pw8 implements t05 {
+    public final /* synthetic */ byte a = 1;
+
+    public /* synthetic */ pw8() {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nme nmeVar = this.b;
-        switch (b) {
+    @Override // t05
+    public final Object invoke() {
+        ypa[] ypaVarArr;
+        switch (this.a) {
             case 0:
-                nmeVar.u0();
-                break;
-            case 1:
-                nmeVar.l0();
-                break;
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                return (arrayList == null || (ypaVarArr = (ypa[]) arrayList.toArray(new ypa[0])) == null) ? umf.a : ypaVarArr;
             default:
-                nmeVar.onFirstFrameRendered();
-                break;
+                vvb vvbVar = vvb.a;
+                return new sj6(h49.a);
         }
+    }
+
+    public /* synthetic */ pw8(qw8 qw8Var) {
     }
 }

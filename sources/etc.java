@@ -4,47 +4,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class etc extends TLMethod {
-    public p1c base_theme;
-    public boolean dark;
-    private int flags;
-    public String format;
-    public h5c theme;
+    public TL_account.TL_reactionsNotifySettings settings;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+        return TL_account.TL_reactionsNotifySettings.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.installTheme";
+        return "account.setReactionsNotifySettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-953697477);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.theme != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.format != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.base_theme != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.theme.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.format);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.base_theme.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(829220168);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

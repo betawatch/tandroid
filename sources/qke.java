@@ -1,126 +1,167 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.media.MediaCodec;
+import android.media.metrics.LogSessionId;
+import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qke {
-    public final sa7 a;
-    public final kke b;
-    public final lke g;
-    public final ns4 h;
-    public long m;
-    public final i11 c = new i11();
-    public final hs d = new hs();
-    public final hs e = new hs();
-    public final m25 f = new m25(16);
-    public long i = -9223372036854775807L;
-    public rme l = rme.d;
-    public long j = -9223372036854775807L;
-    public long k = -9223372036854775807L;
+public final class qke extends q9a {
+    public final pke e;
+    public final gie f;
+    public final se3 g;
+    public volatile long h;
+    public long i;
+    public boolean j;
 
-    public qke(sa7 sa7Var, kke kkeVar, lke lkeVar, ns4 ns4Var) {
-        this.a = sa7Var;
-        this.b = kkeVar;
-        this.g = lkeVar;
-        this.h = ns4Var;
+    public qke(Context context, bx4 bx4Var, m5e m5eVar, nch nchVar, List list, final oj3 oj3Var, wo2 wo2Var, jx7 jx7Var, tjd tjdVar, iq2 iq2Var, long j, boolean z, up9 up9Var, LogSessionId logSessionId) {
+        super(bx4Var, jx7Var);
+        kq2 kq2Var;
+        this.h = -9223372036854775807L;
+        this.i = -9223372036854775807L;
+        kq2 kq2Var2 = bx4Var.L;
+        kq2Var2.getClass();
+        if (Objects.equals(bx4Var.t, "image/jpeg_r") && kq2Var2.c == 2) {
+            kq2Var = new kq2(6, 1, 7, null, -1, -1);
+        } else {
+            int i = kq2Var2.c;
+            kq2Var = (i == 2 || i == 10) ? kq2.h : kq2Var2;
+        }
+        ax4 a = bx4Var.a();
+        a.K = kq2Var;
+        gie gieVar = new gie(wo2Var, new bx4(a), up9Var, ((i16) jx7Var.b.a).a(2), m5eVar, iq2Var, logSessionId);
+        this.f = gieVar;
+        this.g = new se3(0, 0);
+        if (gieVar.h == 2 && kq2.h(kq2Var2)) {
+            kq2Var = kq2.h;
+        }
+        try {
+            pke pkeVar = new pke(this, context, z ? new mw7(oj3Var) : new cje(oj3Var) { // from class: androidx.media3.effect.SingleInputVideoGraph$Factory
+                public final sie a;
+
+                {
+                    this.a = oj3Var;
+                }
+
+                @Override // cje
+                public final eje a(Context context2, kq2 kq2Var3, dje djeVar, Executor executor, long j2, boolean z2) {
+                    return new l4b(context2, this.a, kq2Var3, djeVar, executor, z2);
+                }
+            }, kq2Var, nchVar, list, tjdVar, j, true);
+            this.e = pkeVar;
+            pkeVar.a.e();
+        } catch (lie e) {
+            throw pe4.e(e);
+        }
     }
 
-    public final void a(long j, long j2) {
-        final sa7 sa7Var = this.a;
-        vj3 vj3Var = (vj3) sa7Var.c;
-        while (true) {
-            m25 m25Var = this.f;
-            if (m25Var.c == 0) {
-                return;
-            }
-            long f = m25Var.f();
-            Long l = (Long) this.e.n(f);
-            kke kkeVar = this.b;
-            if (l != null && l.longValue() != this.m) {
-                this.m = l.longValue();
-                kkeVar.e(2);
-            }
-            ns4 ns4Var = this.h;
-            ns4Var.b(1000 * f);
-            long j3 = this.m;
-            long a = ns4Var.a();
-            long j4 = ns4Var.h;
-            kke kkeVar2 = this.b;
-            i11 i11Var = this.c;
-            int a2 = kkeVar2.a(f, j, j2, j3, false, false, a, j4, i11Var);
-            if (a2 != 5 && a2 != 4) {
-                this.g.a(f, i11Var.a);
-            }
-            if (a2 == 0 || a2 == 1) {
-                this.j = f;
-                final byte b = 0;
-                boolean z = a2 == 0;
-                long k = m25Var.k();
-                rme rmeVar = (rme) this.d.n(k);
-                if (rmeVar != null && !rmeVar.equals(rme.d) && !rmeVar.equals(this.l)) {
-                    this.l = rmeVar;
-                    bx4 bx4Var = new bx4();
-                    bx4Var.z = rmeVar.a;
-                    bx4Var.A = rmeVar.b;
-                    bx4Var.s = vt7.n("video/raw");
-                    sa7Var.b = new cx4(bx4Var);
-                    vj3Var.j.execute(new uj3(sa7Var, rmeVar, (byte) 0));
-                }
-                long nanoTime = z ? System.nanoTime() : i11Var.b;
-                r12 = kkeVar.e == 3 ? (byte) 0 : (byte) 1;
-                kkeVar.e = 3;
-                kkeVar.k.getClass();
-                kkeVar.g = ghe.X(SystemClock.elapsedRealtime());
-                if (r12 != 0 && vj3Var.f != null) {
-                    vj3Var.j.execute(new Runnable() { // from class: tj3
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b2 = b;
-                            sa7 sa7Var2 = sa7Var;
-                            switch (b2) {
-                                case 0:
-                                    ((vj3) sa7Var2.c).i.onFirstFrameRendered();
-                                    break;
-                                default:
-                                    ((vj3) sa7Var2.c).i.l0();
-                                    break;
-                            }
-                        }
-                    });
-                }
-                cx4 cx4Var = (cx4) sa7Var.b;
-                vj3Var.k.a(k, nanoTime, cx4Var == null ? new cx4(new bx4()) : cx4Var, null);
-                ((ome) vj3Var.d.remove()).a(nanoTime);
-            } else if (a2 == 2 || a2 == 3) {
-                this.j = f;
-                m25Var.k();
-                vj3Var.j.execute(new Runnable() { // from class: tj3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = r2;
-                        sa7 sa7Var2 = sa7Var;
-                        switch (b2) {
-                            case 0:
-                                ((vj3) sa7Var2.c).i.onFirstFrameRendered();
-                                break;
-                            default:
-                                ((vj3) sa7Var2.c).i.l0();
-                                break;
-                        }
-                    }
-                });
-                ((ome) vj3Var.d.remove()).b();
-            } else {
-                if (a2 != 4) {
-                    if (a2 == 5) {
-                        return;
-                    }
-                    dld.b(String.valueOf(a2));
-                    return;
-                }
-                this.j = f;
+    @Override // q9a
+    public final jh5 j(k14 k14Var, bx4 bx4Var, int i) {
+        try {
+            pke pkeVar = this.e;
+            eje ejeVar = pkeVar.a;
+            ejeVar.i(i);
+            return new eie(ejeVar, i, pkeVar.e);
+        } catch (lie e) {
+            throw pe4.e(e);
+        }
+    }
+
+    @Override // q9a
+    public final se3 k() {
+        se3 se3Var = this.g;
+        gie gieVar = this.f;
+        MediaCodec.BufferInfo bufferInfo = null;
+        se3Var.c = gieVar.k != null ? gieVar.k.d() : null;
+        if (this.g.c == null) {
+            return null;
+        }
+        gie gieVar2 = this.f;
+        if (gieVar2.k != null) {
+            qf3 qf3Var = gieVar2.k;
+            if (qf3Var.g(false)) {
+                bufferInfo = qf3Var.a;
             }
         }
+        bufferInfo.getClass();
+        if (bufferInfo.presentationTimeUs == 0 && this.e.a.o() == this.j && this.h != -9223372036854775807L && bufferInfo.size > 0) {
+            bufferInfo.presentationTimeUs = this.h;
+        }
+        se3 se3Var2 = this.g;
+        se3Var2.e = bufferInfo.presentationTimeUs;
+        se3Var2.setFlags(bufferInfo.flags);
+        this.i = bufferInfo.presentationTimeUs;
+        return this.g;
+    }
+
+    @Override // q9a
+    public final bx4 l() {
+        gie gieVar = this.f;
+        if (gieVar.k == null) {
+            return null;
+        }
+        qf3 qf3Var = gieVar.k;
+        qf3Var.g(false);
+        bx4 bx4Var = qf3Var.j;
+        if (bx4Var == null || gieVar.l == 0) {
+            return bx4Var;
+        }
+        ax4 a = bx4Var.a();
+        a.F = gieVar.l;
+        return new bx4(a);
+    }
+
+    @Override // q9a
+    public final boolean m() {
+        boolean z;
+        gie gieVar = this.f;
+        if (gieVar.k == null || !gieVar.k.e()) {
+            pke pkeVar = this.e;
+            if (pkeVar.d) {
+                z = false;
+            } else {
+                boolean z2 = pkeVar.h.h != -9223372036854775807L;
+                synchronized (pkeVar.b) {
+                    z = pkeVar.f == 0 && z2;
+                }
+            }
+            if (!z) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // q9a
+    public final void o() {
+        this.e.a.release();
+        gie gieVar = this.f;
+        if (gieVar.k != null) {
+            gieVar.k.i();
+        }
+        gieVar.m = true;
+    }
+
+    @Override // q9a
+    public final void p() {
+        if (this.i == 0) {
+            this.j = true;
+        }
+        gie gieVar = this.f;
+        if (gieVar.k != null) {
+            gieVar.k.j();
+        }
+        pke pkeVar = this.e;
+        if (pkeVar.d) {
+            return;
+        }
+        synchronized (pkeVar.b) {
+            v2h.q(pkeVar.f > 0);
+            pkeVar.f--;
+        }
+        pkeVar.b();
     }
 }

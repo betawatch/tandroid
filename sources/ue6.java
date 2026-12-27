@@ -1,18 +1,26 @@
 // default package
 
 import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ue6 implements View.OnLayoutChangeListener {
-    public boolean a;
+public final class ue6 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ LaunchActivity a;
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z = i4 - i2 > i3 - i;
-        if (z != this.a) {
-            an.h3(new xt3(this, (byte) 20));
-            this.a = z;
-        }
+    public ue6(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.g1);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.g1);
     }
 }

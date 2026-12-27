@@ -1,187 +1,192 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class pvf {
-    public static final yk0 a;
-    public static final yk0 b;
-    public static final yk0 c;
-    public static final yk0 d;
-    public static final yk0 e;
-    public static final yk0 f;
-    public static final yk0 g;
-    public static final yk0 h;
-    public static final yk0 i;
-    public static final yk0 j;
-    public static final yk0 k;
-    public static final yk0 l;
-    public static final yk0 m;
-    public static final yk0 n;
-    public static final yk0 o;
-    public static final yk0 p;
-
-    static {
-        g1 a2 = yk0.a();
-        a2.a = 3;
-        a2.c = "Google Play In-app Billing API version is less than 3";
-        a2.a();
-        g1 a3 = yk0.a();
-        a3.a = 3;
-        a3.c = "Google Play In-app Billing API version is less than 9";
-        a3.a();
-        g1 a4 = yk0.a();
-        a4.a = 3;
-        a4.c = "Billing service unavailable on device.";
-        a = a4.a();
-        g1 a5 = yk0.a();
-        a5.a = 2;
-        a5.c = "Billing service unavailable on device.";
-        b = a5.a();
-        g1 a6 = yk0.a();
-        a6.a = 5;
-        a6.c = "Client is already in the process of connecting to billing service.";
-        c = a6.a();
-        g1 a7 = yk0.a();
-        a7.a = 5;
-        a7.c = "The list of SKUs can't be empty.";
-        a7.a();
-        g1 a8 = yk0.a();
-        a8.a = 5;
-        a8.c = "SKU type can't be empty.";
-        a8.a();
-        g1 a9 = yk0.a();
-        a9.a = 5;
-        a9.c = "Product type can't be empty.";
-        d = a9.a();
-        g1 a10 = yk0.a();
-        a10.a = -2;
-        a10.c = "Client does not support extra params.";
-        e = a10.a();
-        g1 a11 = yk0.a();
-        a11.a = 5;
-        a11.c = "Invalid purchase token.";
-        a11.a();
-        g1 a12 = yk0.a();
-        a12.a = 6;
-        a12.c = "An internal error occurred.";
-        f = a12.a();
-        g1 a13 = yk0.a();
-        a13.a = 5;
-        a13.c = "SKU can't be null.";
-        a13.a();
-        g1 a14 = yk0.a();
-        a14.a = 0;
-        g = a14.a();
-        g1 a15 = yk0.a();
-        a15.a = -1;
-        a15.c = "Service connection is disconnected.";
-        h = a15.a();
-        g1 a16 = yk0.a();
-        a16.a = 2;
-        a16.c = "Timeout communicating with service.";
-        i = a16.a();
-        g1 a17 = yk0.a();
-        a17.a = -2;
-        a17.c = "Client does not support subscriptions.";
-        j = a17.a();
-        g1 a18 = yk0.a();
-        a18.a = -2;
-        a18.c = "Client does not support subscriptions update.";
-        a18.a();
-        g1 a19 = yk0.a();
-        a19.a = -2;
-        a19.c = "Client does not support get purchase history.";
-        a19.a();
-        g1 a20 = yk0.a();
-        a20.a = -2;
-        a20.c = "Client does not support price change confirmation.";
-        a20.a();
-        g1 a21 = yk0.a();
-        a21.a = -2;
-        a21.c = "Play Store version installed does not support cross selling products.";
-        a21.a();
-        g1 a22 = yk0.a();
-        a22.a = -2;
-        a22.c = "Client does not support multi-item purchases.";
-        k = a22.a();
-        g1 a23 = yk0.a();
-        a23.a = -2;
-        a23.c = "Client does not support offer_id_token.";
-        l = a23.a();
-        g1 a24 = yk0.a();
-        a24.a = -2;
-        a24.c = "Client does not support ProductDetails.";
-        m = a24.a();
-        g1 a25 = yk0.a();
-        a25.a = -2;
-        a25.c = "Client does not support in-app messages.";
-        a25.a();
-        g1 a26 = yk0.a();
-        a26.a = -2;
-        a26.c = "Client does not support user choice billing.";
-        a26.a();
-        g1 a27 = yk0.a();
-        a27.a = -2;
-        a27.c = "Play Store version installed does not support external offer.";
-        a27.a();
-        g1 a28 = yk0.a();
-        a28.a = -2;
-        a28.c = "Play Store version installed does not support multi-item purchases with season pass in one cart.";
-        a28.a();
-        g1 a29 = yk0.a();
-        a29.a = -2;
-        a29.c = "Play Store version installed does not support querying AutoPay plan purchase.";
-        a29.a();
-        g1 a30 = yk0.a();
-        a30.a = -2;
-        a30.c = "Play Store version installed does not support including suspended subscriptions.";
-        a30.a();
-        g1 a31 = yk0.a();
-        a31.a = 5;
-        a31.c = "Unknown feature";
-        a31.a();
-        g1 a32 = yk0.a();
-        a32.a = -2;
-        a32.c = "Play Store version installed does not support get billing config.";
-        a32.a();
-        g1 a33 = yk0.a();
-        a33.a = -2;
-        a33.c = "Query product details with serialized docid is not supported.";
-        a33.a();
-        g1 a34 = yk0.a();
-        a34.a = -2;
-        a34.c = "Play Store version installed does not support launching external offer flow.";
-        a34.a();
-        g1 a35 = yk0.a();
-        a35.a = 4;
-        a35.c = "Item is unavailable for purchase.";
-        n = a35.a();
-        g1 a36 = yk0.a();
-        a36.a = -2;
-        a36.c = "Query product details with developer specified account is not supported.";
-        a36.a();
-        g1 a37 = yk0.a();
-        a37.a = -2;
-        a37.c = "Play Store version installed does not support alternative billing only.";
-        a37.a();
-        g1 a38 = yk0.a();
-        a38.a = 5;
-        a38.c = "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.";
-        o = a38.a();
-        g1 a39 = yk0.a();
-        a39.a = 6;
-        a39.c = "An error occurred while retrieving billing override.";
-        p = a39.a();
-        g1 a40 = yk0.a();
-        a40.a = -2;
-        a40.c = "Play Store version installed does not support the provided billing program.";
-        a40.a();
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 
-    public static yk0 a(int i2, String str) {
-        g1 a2 = yk0.a();
-        a2.a = i2;
-        a2.c = str;
-        return a2.a();
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            xsg xsgVar = xsg.c;
+            sb.append(lgh.a(new xsg(((String) obj).getBytes(lyg.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof xsg) {
+            sb.append(": \"");
+            sb.append(lgh.a((xsg) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof sxg) {
+            sb.append(" {");
+            c((sxg) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj.toString());
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i4 = i + 2;
+        b(sb, i4, "key", entry.getKey());
+        b(sb, i4, "value", entry.getValue());
+        sb.append("\n");
+        while (i2 < i) {
+            sb.append(' ');
+            i2++;
+        }
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x01f7, code lost:
+    
+        if (((java.lang.Double) r4).doubleValue() == 0.0d) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x01c5, code lost:
+    
+        if (((java.lang.Boolean) r4).booleanValue() == false) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0230, code lost:
+    
+        r6 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r4).intValue() == 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e5, code lost:
+    
+        if (((java.lang.Float) r4).floatValue() == 0.0f) goto L115;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(sxg sxgVar, StringBuilder sb, int i) {
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : sxgVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
+                }
+            }
+        }
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            String substring = str.startsWith("get") ? str.substring(3) : str;
+            boolean z = true;
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
+                String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String n = rw2.n(4, 1, substring);
+                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    b(sb, i, a(concat), sxg.e(method2, sxgVar, new Object[0]));
+                }
+            }
+            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String n2 = rw2.n(3, 1, substring);
+                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    b(sb, i, a(concat2), sxg.e(method3, sxgVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
+                if (substring.endsWith("Bytes")) {
+                    String n3 = rw2.n(5, 0, substring);
+                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String substring2 = substring.substring(1);
+                String concat3 = substring2.length() != 0 ? valueOf3.concat(substring2) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
+                Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
+                if (method4 != null) {
+                    Object e = sxg.e(method4, sxgVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(e instanceof Boolean)) {
+                            if (!(e instanceof Integer)) {
+                                if (!(e instanceof Float)) {
+                                    if (!(e instanceof Double)) {
+                                        equals = e instanceof String ? e.equals("") : e instanceof xsg ? e.equals(xsg.c) : !(e instanceof vng) ? false : false;
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) sxg.e(method5, sxgVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        b(sb, i, a(concat3), e);
+                    }
+                }
+            }
+        }
+        u9h u9hVar = sxgVar.zzb;
+        if (u9hVar != null) {
+            for (int i2 = 0; i2 < u9hVar.a; i2++) {
+                b(sb, i, String.valueOf(u9hVar.b[i2] >>> 3), u9hVar.c[i2]);
+            }
+        }
     }
 }

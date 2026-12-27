@@ -2,7 +2,7 @@ package org.telegram.ui.web;
 
 import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public class BotWebViewContainer$BotWebViewProxy {
     public hy0 a;
@@ -11,12 +11,12 @@ public class BotWebViewContainer$BotWebViewProxy {
     public void postEvent(String str, String str2) {
         try {
             if (this.a == null) {
-                mk4.b("webviewproxy.postEvent: no container");
+                lk4.b("webviewproxy.postEvent: no container");
             } else {
-                an.h3(new h57(this, str, str2, (byte) 29));
+                an.h3(new t47(this, str, str2, (byte) 29));
             }
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 }

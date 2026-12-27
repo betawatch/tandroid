@@ -1,34 +1,14 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class at5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
+public final class at5 extends dt5 {
+    public final boolean x;
+    public final boolean y;
 
-    public at5(String str) {
-        this.a = str;
+    public at5(String str, ct5 ct5Var, long j, int i, long j2, wx3 wx3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
+        super(str, ct5Var, j, i, j2, wx3Var, str2, str3, j3, j4, z);
+        this.x = z2;
+        this.y = z3;
     }
 }

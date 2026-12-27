@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private xnd mTemplate;
+    private omd mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(xnd xndVar, String str) {
-        Objects.requireNonNull(xndVar);
+    public static TemplateWrapper wrap(omd omdVar, String str) {
+        Objects.requireNonNull(omdVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(xndVar, str);
+        return new TemplateWrapper(omdVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public xnd getTemplate() {
-        xnd xndVar = this.mTemplate;
-        Objects.requireNonNull(xndVar);
-        return xndVar;
+    public omd getTemplate() {
+        omd omdVar = this.mTemplate;
+        Objects.requireNonNull(omdVar);
+        return omdVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(xnd xndVar) {
-        this.mTemplate = xndVar;
+    public void setTemplate(omd omdVar) {
+        this.mTemplate = omdVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -94,13 +94,13 @@ public final class TemplateWrapper {
         return w50.k(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(xnd xndVar) {
-        return wrap(xndVar, createRandomId());
+    public static TemplateWrapper wrap(omd omdVar) {
+        return wrap(omdVar, createRandomId());
     }
 
-    private TemplateWrapper(xnd xndVar, String str) {
+    private TemplateWrapper(omd omdVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = xndVar;
+        this.mTemplate = omdVar;
         this.mId = str;
     }
 }

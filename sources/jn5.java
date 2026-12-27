@@ -1,85 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jn5 extends TextView {
-    public final Paint[] a;
-    public final /* synthetic */ mk5 b;
+public abstract class jn5 extends d01 {
+    public ane k1;
+    public hn5 l1;
+    public LinearLayout m1;
+    public TextView[] n1;
+    public float o1;
+    public int p1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jn5(mk5 mk5Var, Context context) {
-        super(context);
-        this.b = mk5Var;
-        this.a = new Paint[mk5Var.n1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            i++;
+    public final void z0() {
+        TextView[] textViewArr = this.n1;
+        int i = this.p1;
+        TextView textView = textViewArr[i];
+        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
+        this.b.getMeasuredWidth();
+        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
+        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
+        if (textView2 != null) {
+            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.o1;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = an.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        mk5 mk5Var = this.b;
-        int i2 = mk5Var.p1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(e38.d4);
-        canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), paintArr[mk5Var.p1]);
-        float f = mk5Var.o1;
-        if (f > 0.0f && (i = mk5Var.p1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), paintArr[mk5Var.p1 + 1]);
-        }
-        super.onDraw(canvas);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        super.onSizeChanged(i, i2, i3, i4);
-        int i7 = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i7 >= paintArr.length) {
-                return;
+        for (int i2 = 0; i2 < textViewArr.length; i2++) {
+            int i3 = this.p1;
+            float f = 0.9f;
+            float f2 = 0.7f;
+            if (i2 >= i3 && i2 <= i3 + 1) {
+                float f3 = this.o1;
+                float f4 = 0.3f * f3;
+                if (i2 == i3) {
+                    f2 = 1.0f - f4;
+                    f = 1.0f - (f3 * 0.1f);
+                } else {
+                    f2 = 0.7f + f4;
+                    f = 0.9f + (f3 * 0.1f);
+                }
             }
-            int i8 = -9015575;
-            if (i7 == 0) {
-                i5 = -9015575;
-                i8 = -11033346;
-            } else if (i7 == 1) {
-                i8 = -8919716;
-                i5 = -11089922;
-            } else {
-                i5 = -1026983;
-                i6 = -1792170;
-                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-                i7++;
-            }
-            i6 = 0;
-            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-            i7++;
+            textViewArr[i2].setAlpha(f2);
+            textViewArr[i2].setScaleX(f);
+            textViewArr[i2].setScaleY(f);
         }
+        this.m1.setTranslationX(measuredWidth2);
+        this.l1.invalidate();
     }
 }

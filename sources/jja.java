@@ -1,52 +1,87 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jja implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lja b;
-    public final /* synthetic */ Integer c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c8 b;
+    public final /* synthetic */ c8 c;
+    public final /* synthetic */ c8 d;
+    public final /* synthetic */ c8 e;
+    public final /* synthetic */ c8 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ c8 n;
+    public final /* synthetic */ c8 r;
+    public final /* synthetic */ Object s;
 
-    public /* synthetic */ jja(lja ljaVar, Integer num, byte b) {
-        this.a = b;
-        this.b = ljaVar;
-        this.c = num;
+    public /* synthetic */ jja(c8 c8Var, kfb kfbVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = kfbVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        lja ljaVar = this.b;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
         switch (b) {
             case 0:
-                ljaVar.d(this.c);
+                kfb kfbVar = ((kja) obj).c.S1;
+                c8Var7.k(oo6.M0(kfbVar.e ? 2131750075 : 2131750076, null), kfbVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                c8Var6.setChecked(TLObject.hasFlag(kfbVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(kfbVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(kfbVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(kfbVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(kfbVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(kfbVar.g, 512));
+                    break;
+                }
                 break;
             default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        ljaVar.T.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    fia fiaVar = (fia) ljaVar;
-                    pja pjaVar = fiaVar.W.e;
-                    List list = pja.e2;
-                    pjaVar.j();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = fiaVar.U;
-                    long j = ((zia) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    pjaVar.n(view, Long.valueOf(j), ((zia) fiaVar.U).e.document, fiaVar.V, num);
-                    if (fiaVar.V == null) {
-                        q57.e0(pjaVar.c0).G1(tL_emojiStatus);
-                        break;
-                    }
+                kfb kfbVar2 = (kfb) obj;
+                if (c8Var7 != null) {
+                    c8Var7.k(oo6.M0(kfbVar2.e ? 2131750075 : 2131750076, null), kfbVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(kfbVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(kfbVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(kfbVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(kfbVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(kfbVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(kfbVar2.g, 512));
+                    break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ jja(kja kjaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = kjaVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

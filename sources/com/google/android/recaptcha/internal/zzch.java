@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -40,14 +40,14 @@ public final class zzch {
             }
             return linkedHashSet;
         } catch (Exception unused) {
-            return v94.a;
+            return u94.a;
         }
     }
 
     private static final Map zzb() {
-        ge8[] ge8VarArr = {new ge8(0, zzvs.zzb), new ge8(1, zzvs.zzc), new ge8(2, zzvs.zzd), new ge8(3, zzvs.zze), new ge8(4, zzvs.zzf), new ge8(5, zzvs.zzg), new ge8(6, zzvs.zzh), new ge8(7, zzvs.zzi), new ge8(8, zzvs.zzj), new ge8(9, zzvs.zzk), new ge8(10, zzvs.zzl), new ge8(11, zzvs.zzm), new ge8(12, zzvs.zzn), new ge8(13, zzvs.zzo), new ge8(14, zzvs.zzp), new ge8(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(ny6.b(16));
-        ny6.d(linkedHashMap, ge8VarArr);
+        gd8[] gd8VarArr = {new gd8(0, zzvs.zzb), new gd8(1, zzvs.zzc), new gd8(2, zzvs.zzd), new gd8(3, zzvs.zze), new gd8(4, zzvs.zzf), new gd8(5, zzvs.zzg), new gd8(6, zzvs.zzh), new gd8(7, zzvs.zzi), new gd8(8, zzvs.zzj), new gd8(9, zzvs.zzk), new gd8(10, zzvs.zzl), new gd8(11, zzvs.zzm), new gd8(12, zzvs.zzn), new gd8(13, zzvs.zzo), new gd8(14, zzvs.zzp), new gd8(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(zx6.b(16));
+        zx6.d(linkedHashMap, gd8VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

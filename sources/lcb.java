@@ -1,102 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class lcb extends fpe {
-    public final /* synthetic */ geb c0;
+public final class lcb extends FrameLayout {
+    public final /* synthetic */ mcb a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lcb(geb gebVar, Context context) {
-        super(context, null);
-        this.c0 = gebVar;
+    public lcb(mcb mcbVar, Context context) {
+        super(context);
+        this.a = mcbVar;
     }
 
-    @Override // fpe
-    public final void F(View view, float f) {
-        View view2;
-        l85 l85Var;
-        l85 l85Var2;
-        ocb ocbVar;
-        ocb ocbVar2;
-        ocb ocbVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        mcb mcbVar = this.a;
+        zt5 zt5Var = mcbVar.i;
+        if (zt5Var == null || zt5Var.d.getChildCount() < 2 || mcbVar.u == null || mcbVar.n == null) {
             return;
         }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        geb gebVar = this.c0;
-        view.setTranslationX(((-i) * 2.0f * gebVar.v0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                l85Var = gebVar.W1;
-                if (l85Var != null && view2 == l85Var.S1 && (ocbVar3 = l85Var.Y1) != null) {
-                    ocbVar3.invalidate();
-                }
-                if (view2 == gebVar.S1 && (ocbVar2 = gebVar.Y1) != null) {
-                    ocbVar2.invalidate();
-                }
-                l85Var2 = gebVar.X1;
-                if (l85Var2 == null && view2 == l85Var2.S1 && (ocbVar = l85Var2.Y1) != null) {
-                    ocbVar.invalidate();
-                    return;
-                }
+        View childAt = zt5Var.d.getChildAt(1);
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (childAt != null) {
+            if (childAt == mcbVar.n) {
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) mcbVar.u.getLayoutParams();
+                mcbVar.u.setTranslationY(((f2 - mcbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - mcbVar.u.getMeasuredHeight());
+                mcbVar.u.q(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - mcbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - an.M(12.0f));
                 return;
+            } else {
+                f += childAt.getLeft() - childAt.getScrollX();
+                f2 += childAt.getTop() - childAt.getScrollY();
+                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
             }
         }
-        view2 = null;
-        l85Var = gebVar.W1;
-        if (l85Var != null) {
-            ocbVar3.invalidate();
-        }
-        if (view2 == gebVar.S1) {
-            ocbVar2.invalidate();
-        }
-        l85Var2 = gebVar.X1;
-        if (l85Var2 == null) {
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // fpe
-    public final void G() {
-        super.G();
-        int i = this.b;
-        geb gebVar = this.c0;
-        if (i != gebVar.B1(false)) {
-            an.h3(new vc8((byte) 16, (Object) this, this.b > gebVar.B1(false)));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        geb gebVar = this.c0;
-        canvas.clipRect(gebVar.v0, -getHeight(), getWidth() - gebVar.v0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // fpe
-    public final boolean f(MotionEvent motionEvent) {
-        idb idbVar = this.c0.c3;
-        return idbVar == null || idbVar.c(0);
-    }
-
-    @Override // fpe
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
     }
 }

@@ -1,73 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class zpd extends cqd {
-    public final pqb p0;
+public enum zpd {
+    h(fqd.jg, fqd.kg, fqd.lg, fqd.yg, fqd.zg, fqd.Ag),
+    n(fqd.mg, fqd.ng, fqd.og, fqd.Bg, fqd.Cg, fqd.Dg),
+    r(fqd.pg, fqd.qg, fqd.rg, fqd.Eg, fqd.Fg, fqd.Gg),
+    s(fqd.sg, fqd.tg, fqd.ug, fqd.Hg, fqd.Ig, fqd.Jg),
+    w(fqd.vg, fqd.wg, fqd.xg, fqd.Kg, fqd.Lg, fqd.Mg);
 
-    public zpd(pqb pqbVar, ua3 ua3Var) {
-        this.p0 = pqbVar;
-        this.g0 = ua3Var;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int u0 = ord.u0(ord.xe, this.g0);
-        this.o.setColor(u0);
-        this.p.setColor(u0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
-
-    @Override // cqd
-    public final void h(int i, ln2 ln2Var, boolean z) {
-        ln2Var.d = this.p0.getStaticTextLayout();
-        ln2Var.b = 0.0f;
-        ln2Var.c = 0.0f;
-        ln2Var.a = 0;
-    }
-
-    @Override // cqd
-    public final int j(int i, int i2, int i3, int i4, xpd xpdVar, boolean z) {
-        ypd ypdVar = (ypd) xpdVar;
-        if (i2 < 0) {
-            i2 = 1;
-        }
-        Layout staticTextLayout = ypdVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
-        }
-        ln2 ln2Var = this.a0;
-        Layout layout = (Layout) ln2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - ln2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 >= layout.getLineCount()) {
-                    i6 = -1;
-                    break;
-                }
-                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                    break;
-                }
-                i6++;
-            }
-            if (i6 >= 0) {
-                try {
-                    return ln2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-            }
-        }
-        return -1;
-    }
-
-    @Override // cqd
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
+    zpd(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

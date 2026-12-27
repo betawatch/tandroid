@@ -1,111 +1,45 @@
 // default package
 
 import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class r52 extends h42 {
-    public cw M;
-    public int N;
-    public p52 O;
-    public c11 P;
-    public byte Q;
-    public gy2 R;
+public final /* synthetic */ class r52 implements fn9, w52 {
+    public final /* synthetic */ f62 a;
 
-    @Override // h42
-    public final void L(int i, int i2) {
-        cw cwVar = this.M;
-        c11 c11Var = this.P;
-        t42 t42Var = this.d;
-        if (t42Var.m()) {
-            this.Q = (byte) 4;
-        } else if (t42Var.o()) {
-            this.Q = (byte) 4;
+    public /* synthetic */ r52(f62 f62Var) {
+        this.a = f62Var;
+    }
+
+    @Override // w52
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        f62 f62Var = this.a;
+        f62Var.d.V(true);
+        f62Var.b0.b(tL_userContact_old2, z, i, j);
+    }
+
+    @Override // fn9
+    public final boolean e(int i, View view) {
+        Object O;
+        f62 f62Var = this.a;
+        un9 adapter = f62Var.O.getAdapter();
+        b62 b62Var = f62Var.U;
+        if (adapter == b62Var) {
+            O = b62Var.E(i);
         } else {
-            this.Q = (byte) 3;
+            z52 z52Var = f62Var.T;
+            O = z52Var.O(z52Var.S(i), z52Var.Q(i));
         }
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = t42Var.N0();
-        int M = ((i - an.M(12.0f)) - an.M(10.0f)) / this.Q;
-        if (this.N != M) {
-            this.N = M;
-            c11Var.f();
+        if (O == null) {
+            return false;
         }
-        this.O.x1(Math.max(1, ((this.Q - 1) * an.M(5.0f)) + (M * this.Q)));
-        ((ArrayList) c11Var.e).size();
-        t42Var.N0();
-        int M2 = (t42Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - an.M(52.0f);
-        if (M2 < 0) {
-            M2 = 0;
-        }
-        if (cwVar.getPaddingTop() != M2) {
-            cwVar.setPadding(an.M(6.0f), M2, an.M(6.0f), an.M(48.0f));
-        }
+        f62Var.d0((e62) view, O);
+        return true;
     }
 
-    @Override // h42
-    public final void T(h42 h42Var) {
-        try {
-            this.d.k2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(qo6.M0(2131745219, null));
-        this.O.g1(0, 0);
-    }
-
-    @Override // h42
-    public final void V() {
-        this.M.E0(0);
-    }
-
-    @Override // h42
-    public int getCurrentItemTop() {
-        cw cwVar = this.M;
-        if (cwVar.getChildCount() <= 0) {
-            cwVar.setTopGlowOffset(cwVar.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        View childAt = cwVar.getChildAt(0);
-        yn9 yn9Var = (yn9) cwVar.J(childAt);
-        int top = childAt.getTop();
-        int M = an.M(7.0f);
-        if (top < an.M(7.0f) || yn9Var == null || yn9Var.b() != 0) {
-            top = M;
-        }
-        cwVar.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override // h42
-    public int getFirstOffset() {
-        return an.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // h42
-    public int getListTopPadding() {
-        return this.M.getPaddingTop();
-    }
-
-    @Override // h42
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.M);
-    }
-
-    @Override // h42
-    public final int r() {
-        return 1;
-    }
-
-    public void setDelegate(gy2 gy2Var) {
-        this.R = gy2Var;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
+    @Override // w52
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

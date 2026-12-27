@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cv7 implements kt7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class cv7 implements ws7 {
+    public final int a;
 
-    public cv7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public cv7(int i) {
+        v2h.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
+        this.a = i;
     }
 
-    @Override // kt7
-    public final cx4 a() {
+    @Override // ws7
+    public final bx4 a() {
         return null;
     }
 
-    @Override // kt7
+    @Override // ws7
     public final byte[] c() {
         return null;
     }
@@ -31,24 +24,18 @@ public final class cv7 implements kt7 {
         if (this == obj) {
             return true;
         }
-        if (obj != null && cv7.class == obj.getClass()) {
-            cv7 cv7Var = (cv7) obj;
-            if (this.a == cv7Var.a && this.b == cv7Var.b && this.c == cv7Var.c && this.d == cv7Var.d && this.e == cv7Var.e) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof cv7) && this.a == ((cv7) obj).a;
     }
 
     public final int hashCode() {
-        return q0h.b(this.e) + ((q0h.b(this.d) + ((q0h.b(this.c) + ((q0h.b(this.b) + ((q0h.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        return 527 + this.a;
     }
 
     public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+        return "Orientation= " + this.a;
     }
 
-    @Override // kt7
-    public final void b(r67 r67Var) {
+    @Override // ws7
+    public final void b(d67 d67Var) {
     }
 }

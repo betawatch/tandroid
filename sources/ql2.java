@@ -1,324 +1,117 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.os.Looper;
-import android.util.SparseArray;
-import android.view.Choreographer;
-import android.view.View;
-import java.lang.reflect.Field;
-import java.util.Iterator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ql2 implements Choreographer.FrameCallback {
-    public static final long[] r;
-    public static ql2 s;
-    public final Choreographer a;
-    public final SparseArray b;
-    public final bq9 c;
-    public final bq9 d;
-    public final bq9 e;
-    public long f;
-    public long h;
-    public int n;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ql2 extends fq9 {
+    public final gq9 a;
+    public final qra b;
+    public final kg1 c;
+    public wl2 d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    static {
-        int i;
-        boolean z;
-        int i2 = 60;
-        long[] jArr = new long[60];
-        int i3 = 0;
-        while (i3 < i2) {
-            int i4 = i3 + 1;
-            int i5 = 2;
-            int i6 = 1;
-            for (int i7 = 2; i7 <= i2; i7++) {
-                if (i2 % i7 == 0 && Math.abs(i7 - i4) < Math.abs(i6 - i4)) {
-                    i6 = i7;
+    public ql2(kg1 kg1Var, qra qraVar, gq9 gq9Var) {
+        this.c = kg1Var;
+        this.b = qraVar;
+        this.a = gq9Var;
+    }
+
+    @Override // fq9
+    public final void a() {
+        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
+    }
+
+    @Override // fq9
+    public final void b(MediaError mediaError) {
+        StringBuilder sb = new StringBuilder("onMediaError ");
+        sb.append(this.c.a());
+        sb.append(" ");
+        Integer num = mediaError.c;
+        sb.append(num);
+        sb.append(" ");
+        sb.append(mediaError.b);
+        Log.d("CAST_CLIENT", sb.toString());
+        this.e = num != null ? num.intValue() : -1;
+    }
+
+    @Override // fq9
+    public final void c() {
+        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
+    }
+
+    @Override // fq9
+    public final void d() {
+        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
+    }
+
+    @Override // fq9
+    public final void e() {
+        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
+    }
+
+    @Override // fq9
+    public final void f() {
+        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
+    }
+
+    @Override // fq9
+    public final void g() {
+        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
+        int b = this.a.b();
+        if (b != this.f) {
+            Log.d("CAST_CLIENT", "idleReason " + b);
+            this.f = b;
+            if (b == 2) {
+                this.b.b(true);
+                return;
+            }
+            if (b == 4) {
+                int i = this.e;
+                if (i == 104) {
+                    q(true);
+                } else if (i == 102) {
+                    q(false);
                 }
             }
-            int i8 = i2 / i6;
-            long j = 0;
-            for (int i9 = 0; i9 < i2; i9 += i8) {
-                j |= 1 << i9;
-            }
-            int i10 = i4 - i6;
-            int abs = Math.abs(i10);
-            int i11 = 0;
-            while (i11 < abs) {
-                int i12 = (((i11 << 1) + 1) * 60) / (abs << 1);
-                int i13 = 0;
-                while (true) {
-                    i = i2;
-                    if (i13 < i2) {
-                        int i14 = 0;
-                        while (i14 < i5) {
-                            int i15 = ((i12 + (i14 == 0 ? i13 : -i13)) + 60) % 60;
-                            long j2 = 1 << i15;
-                            long j3 = j & j2;
-                            if (i10 > 0) {
-                                if (j3 == 0 && (i8 % 2 != 0 || i15 % 2 != 0)) {
-                                    j |= j2;
-                                    z = true;
-                                    break;
-                                }
-                                i14++;
-                                i5 = 2;
-                            } else if (j3 != 0) {
-                                j &= ~j2;
-                                z = true;
-                                break;
-                            } else {
-                                i14++;
-                                i5 = 2;
-                            }
-                        }
-                        z = false;
-                        if (!z) {
-                            i13++;
-                            i2 = i;
-                            i5 = 2;
-                        }
-                    }
-                }
-                i11++;
-                i2 = i;
-                i5 = 2;
-            }
-            jArr[i3] = j;
-            i3 = i4;
         }
-        r = jArr;
     }
 
-    public ql2() {
-        Choreographer choreographer = Choreographer.getInstance();
-        this.a = choreographer;
-        this.b = new SparseArray();
-        this.c = new bq9(0, false);
-        this.d = new bq9(0, false);
-        this.e = new bq9(0, false);
-        choreographer.postFrameCallback(this);
-    }
-
-    public static void d() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
+    public final void p() {
+        this.e = -1;
+        if (this.d == null) {
+            this.d = null;
             return;
         }
-        dld.b("Choreographer60FpsContent must be used on the main thread");
-    }
-
-    public static ql2 e() {
-        d();
-        ql2 ql2Var = s;
-        if (ql2Var != null) {
-            return ql2Var;
-        }
-        ql2 ql2Var2 = new ql2();
-        s = ql2Var2;
-        return ql2Var2;
-    }
-
-    public final void a(int i, Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int max = Math.max(1, Math.min(i, 60));
-        h(runnable);
-        f(max).c.add(runnable);
-    }
-
-    public final void b(eo eoVar, int i) {
-        d();
-        int max = Math.max(1, Math.min(i, 60));
-        g(eoVar);
-        f(max).b.add(eoVar);
-    }
-
-    public final void c(int i, Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int max = Math.max(1, Math.min(i, 60));
-        i(runnable);
-        pl2 f = f(max);
-        bq9 bq9Var = f.d;
-        if (bq9Var == null) {
-            bq9Var = new bq9(0, false);
-            f.d = bq9Var;
-        }
-        bq9Var.add(runnable);
-    }
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        long j2 = this.h;
-        long j3 = 0;
-        if (j2 == 0) {
-            this.h = j;
+        String h = tl2.h();
+        vl2 a = this.g < this.d.a.size() ? this.d.a(this.g) : tl2.l;
+        c67 c67Var = new c67(new MediaInfo(tl2.i(h, a.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, a.a, a.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        t2h.e("Must be called from the main thread.");
+        gq9 gq9Var = this.a;
+        if (gq9Var.w()) {
+            gq9.x(new akf(gq9Var, c67Var, (byte) 1));
         } else {
-            long j4 = (j - j2) + this.f;
-            this.f = j4;
-            this.h = j;
-            if (j4 >= 16666666) {
-                this.f = j4 % 16666666;
-                bq9 bq9Var = this.d;
-                bq9 bq9Var2 = this.c;
-                bq9 bq9Var3 = this.e;
-                SparseArray sparseArray = this.b;
-                long j5 = 1 << this.n;
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    pl2 pl2Var = (pl2) sparseArray.valueAt(i);
-                    if ((pl2Var.a & j5) != j3) {
-                        bq9 bq9Var4 = pl2Var.d;
-                        if (bq9Var4 != null) {
-                            pl2Var.d = null;
-                            Iterator it = bq9Var4.iterator();
-                            while (it.hasNext()) {
-                                ((Runnable) it.next()).run();
-                            }
-                        }
-                        Iterator it2 = pl2Var.b.iterator();
-                        while (it2.hasNext()) {
-                            eo eoVar = (eo) it2.next();
-                            switch (eoVar.a) {
-                                case 0:
-                                    fo foVar = (fo) eoVar.b;
-                                    int i2 = foVar.T0 + 1;
-                                    foVar.T0 = i2;
-                                    if (i2 > 10) {
-                                        foVar.U0 = true;
-                                    }
-                                    foVar.i();
-                                    if (!foVar.X0) {
-                                        break;
-                                    } else {
-                                        foVar.W0 = true;
-                                        foVar.t();
-                                        break;
-                                    }
-                                case 1:
-                                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) eoVar.b;
-                                    Field field = EditTextBoldCursor.I1;
-                                    editTextBoldCursor.invalidate();
-                                    break;
-                                default:
-                                    qj9 qj9Var = (qj9) eoVar.b;
-                                    int i3 = qj9Var.M0 + 1;
-                                    qj9Var.M0 = i3;
-                                    if (i3 > 10) {
-                                        qj9Var.N0 = true;
-                                    }
-                                    qj9Var.h();
-                                    if (!qj9Var.Q0) {
-                                        break;
-                                    } else {
-                                        qj9Var.P0 = true;
-                                        qj9Var.t();
-                                        break;
-                                    }
-                            }
-                        }
-                        Iterator it3 = pl2Var.c.iterator();
-                        while (it3.hasNext()) {
-                            ((Runnable) it3.next()).run();
-                        }
-                    }
-                    i++;
-                    j3 = 0;
-                }
-                Iterator it4 = bq9Var3.iterator();
-                while (it4.hasNext()) {
-                    ((View) it4.next()).invalidate();
-                }
-                Iterator it5 = bq9Var2.iterator();
-                while (it5.hasNext()) {
-                    ((Drawable) it5.next()).invalidateSelf();
-                }
-                bq9Var3.clear();
-                bq9Var2.clear();
-                if (this.n % 2 == 0) {
-                    Iterator it6 = bq9Var.iterator();
-                    while (it6.hasNext()) {
-                        ((Drawable) it6.next()).invalidateSelf();
-                    }
-                    bq9Var.clear();
-                }
-                int i4 = this.n + 1;
-                this.n = i4;
-                if (i4 == 60) {
-                    this.n = 0;
-                }
-            }
-        }
-        this.a.postFrameCallback(this);
-    }
-
-    public final pl2 f(int i) {
-        int max = Math.max(1, Math.min(i, 60));
-        SparseArray sparseArray = this.b;
-        pl2 pl2Var = (pl2) sparseArray.get(max);
-        if (pl2Var != null) {
-            return pl2Var;
-        }
-        pl2 pl2Var2 = new pl2(r[max - 1]);
-        sparseArray.put(max, pl2Var2);
-        return pl2Var2;
-    }
-
-    public final void g(eo eoVar) {
-        d();
-        if (eoVar == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((pl2) sparseArray.valueAt(i)).b.remove(eoVar)) {
-                return;
-            } else {
-                i++;
-            }
+            gq9.t();
         }
     }
 
-    public final void h(Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size() || ((pl2) sparseArray.valueAt(i)).c.remove(runnable)) {
-                return;
-            } else {
-                i++;
+    public final void q(boolean z) {
+        if (z) {
+            this.g++;
+        } else {
+            int i = this.h + 1;
+            this.h = i;
+            if (i > 3) {
+                this.h = 0;
+                this.g++;
             }
         }
-    }
-
-    public final void i(Runnable runnable) {
-        d();
-        if (runnable == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            bq9 bq9Var = ((pl2) sparseArray.valueAt(i)).d;
-            if (bq9Var != null && bq9Var.remove(runnable)) {
-                return;
-            } else {
-                i++;
-            }
-        }
+        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
+        p();
     }
 }

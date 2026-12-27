@@ -1,49 +1,58 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class np6 extends yp6 {
-    public boolean h0;
-    public final /* synthetic */ xp6 i0;
+public final class np6 implements jza {
+    public final /* synthetic */ vp6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public np6(xp6 xp6Var, Context context, int i, long j, krd krdVar, boolean z, boolean z2) {
-        super(context, i, j, false, krdVar, false, z, z2);
-        this.i0 = xp6Var;
-        this.h0 = true;
+    public np6(vp6 vp6Var) {
+        this.a = vp6Var;
     }
 
-    @Override // yp6
-    public final void J() {
-        this.i0.J0(null);
-    }
-
-    @Override // yp6
-    public final void N(ArrayList arrayList) {
-        int i;
-        xp6 xp6Var = this.i0;
-        vh7 vh7Var = xp6Var.M0;
-        if (vh7Var != null && vh7Var.O3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    sp6 sp6Var = (sp6) arrayList.get(i2);
-                    if (sp6Var != null && !zfe.D(sp6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.h0 && i == 1) {
-                xp6Var.t0 = ((sp6) arrayList.get(0)).a;
-            }
-            this.h0 = false;
-            xp6Var.Z.setVisibility(i != 1 ? 8 : 0);
+    @Override // jza
+    public final void c0() {
+        vp6 vp6Var = this.a;
+        op6 op6Var = vp6Var.U0;
+        int X = op6Var == null ? 0 : op6Var.X(8);
+        vp6Var.V0.setText(oo6.G(X, "LocationStories", new Object[0]));
+        lp6 lp6Var = vp6Var.T;
+        boolean z = X > 0;
+        if (lp6Var.d0 != z) {
+            lp6Var.d0 = z;
+            lp6Var.f();
+            vp6Var.U.C0(0, an.M(200.0f), null);
         }
-        super.N(arrayList);
+    }
+
+    @Override // jza
+    public final pn9 d() {
+        return this.a.U;
+    }
+
+    @Override // jza
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // jza
+    public final boolean f0() {
+        return false;
+    }
+
+    @Override // jza
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // jza
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // jza
+    public final void M() {
     }
 }

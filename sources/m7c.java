@@ -1,33 +1,36 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public enum m7c implements TLEnum {
-    a(-1376497949),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-1685456582),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-170010905),
-    b(-606798099),
-    c(177124030),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-1041980751),
-    d(-1631091139),
-    e(777640226),
-    f(1490799288),
-    h(505595789);
+public final class m7c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String id;
+    public ArrayList<n4c> prices = new ArrayList<>();
+    public String title;
 
-    private final int constructor;
-
-    m7c(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "shippingOption";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.prices = Vector.deserialize(inputSerializedData, new qjd((byte) 1), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-1239335713);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.prices);
     }
 }

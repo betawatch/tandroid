@@ -1,29 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class lte extends Drawable {
-    public final int a = -15130842;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lte extends VolumeProvider {
+    public final /* synthetic */ k54 a;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lte(k54 k54Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = k54Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        k54 k54Var = this.a;
+        ((ob5) ((s63) k54Var.f).d).a.post(new mb5(k54Var, i, (byte) 1));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        k54 k54Var = this.a;
+        ((ob5) ((s63) k54Var.f).d).a.post(new mb5(k54Var, i, (byte) 0));
     }
 }

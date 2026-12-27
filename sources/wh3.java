@@ -1,34 +1,38 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.math.BigInteger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wh3 implements tx7 {
-    public static final String b = s05.a;
-    public final l16 a;
+public final class wh3 implements bga {
+    public final /* synthetic */ xh3 a;
 
-    public wh3(l16 l16Var) {
-        this.a = l16Var;
+    public wh3(xh3 xh3Var) {
+        this.a = xh3Var;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
+    @Override // bga
+    public final boolean c() {
+        return true;
     }
 
-    @Override // tx7
-    public final void g(kt7 kt7Var) {
-        this.a.g(kt7Var);
+    @Override // bga
+    public final boolean d() {
+        return false;
     }
 
-    @Override // tx7
-    public final void h(int i, ByteBuffer byteBuffer, r31 r31Var) {
-        this.a.h(i, byteBuffer, r31Var);
+    @Override // bga
+    public final aga e(long j) {
+        xh3 xh3Var = this.a;
+        long j2 = xh3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((xh3Var.d.i * j) / 1000000);
+        long j3 = xh3Var.c;
+        dga dgaVar = new dga(j, ufe.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(xh3Var.f)).longValue() + j2) - 30000, xh3Var.b, j3 - 1));
+        return new aga(dgaVar, dgaVar);
     }
 
-    @Override // tx7
-    public final int k(cx4 cx4Var) {
-        return this.a.k(cx4Var);
+    @Override // bga
+    public final long h() {
+        return (this.a.f * 1000000) / r5.d.i;
     }
 }

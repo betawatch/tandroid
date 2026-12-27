@@ -1,22 +1,7 @@
 // default package
 
-import java.util.Date;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class o9h {
-    public static sh8 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String a = k7h.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        String str2 = "card".equals(k7h.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        yf1 yf1Var = new yf1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, k7h.a(jSONObject2.optString("name")), k7h.a(jSONObject2.optString("address_line1")), k7h.a(jSONObject2.optString("address_line2")), k7h.a(jSONObject2.optString("address_city")), k7h.a(jSONObject2.optString("address_state")), k7h.a(jSONObject2.optString("address_zip")), k7h.a(jSONObject2.optString("address_country")), o7h.a(k7h.a(jSONObject2.optString("brand"))), k7h.a(jSONObject2.optString("last4")), k7h.a(jSONObject2.optString("fingerprint")), o7h.b(k7h.a(jSONObject2.optString("funding"))), k7h.a(jSONObject2.optString("country")), k7h.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new sh8(a, valueOf, yf1Var, str2);
-    }
+    public static volatile xse a;
 }

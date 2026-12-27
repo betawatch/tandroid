@@ -1,32 +1,39 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class tdh {
-    public static rah a;
+public final class tdh extends zoh {
+    private static final tdh zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-    public static int a(luf lufVar) {
-        Iterator it = lufVar.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    static {
+        tdh tdhVar = new tdh();
+        zzb = tdhVar;
+        zoh.e(tdh.class, tdhVar);
     }
 
-    public static synchronized zch b(dch dchVar) {
-        zch zchVar;
-        synchronized (tdh.class) {
-            rah rahVar = a;
-            if (rahVar == null) {
-                rahVar = new rah((byte) 1);
-                a = rahVar;
-            }
-            zchVar = (zch) rahVar.c(dchVar);
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return zchVar;
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", vt7.r, "zzh"});
+        }
+        if (i2 == 3) {
+            return new tdh();
+        }
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

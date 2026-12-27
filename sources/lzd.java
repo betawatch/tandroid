@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public enum lzd extends u0e {
-    public lzd() {
-        super("Rcdata", 2);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class lzd extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mzd b;
+
+    public /* synthetic */ lzd(mzd mzdVar, byte b) {
+        this.a = b;
+        this.b = mzdVar;
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        char i = in1Var.i();
-        if (i == 0) {
-            eydVar.m(this);
-            in1Var.a();
-            eydVar.f((char) 65533);
-        } else {
-            if (i == '&') {
-                eydVar.a(u0e.d);
-                return;
-            }
-            if (i == '<') {
-                eydVar.a(u0e.s);
-            } else if (i != 65535) {
-                eydVar.h(in1Var.g('&', '<', 0));
-            } else {
-                eydVar.g(new wxd());
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mzd mzdVar = this.b;
+        switch (b) {
+            case 0:
+                mzdVar.b.s.setVisibility(8);
+                break;
+            default:
+                mzdVar.b.a.setVisibility(8);
+                break;
         }
     }
 }

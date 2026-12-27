@@ -1,27 +1,30 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sv7 b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class mv7 {
-    public final r5e a;
-    public final a6e b;
-    public final z5e c;
-    public final qae d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public cx4 h;
+    public /* synthetic */ mv7(sv7 sv7Var, byte b) {
+        this.a = b;
+        this.b = sv7Var;
+    }
 
-    public mv7(r5e r5eVar, a6e a6eVar, z5e z5eVar) {
-        this.a = r5eVar;
-        this.b = a6eVar;
-        this.c = z5eVar;
-        int i = r5eVar.b;
-        cx4 cx4Var = r5eVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(cx4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(cx4Var.t) ? new qae() : null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sv7 sv7Var = this.b;
+        switch (b) {
+            case 0:
+                sv7Var.dismiss();
+                break;
+            case 1:
+                sv7Var.X0(true, false);
+                break;
+            default:
+                sv7Var.X0(true, false);
+                break;
+        }
     }
 }

@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class u80 implements t68 {
+public final class u80 implements f68 {
     public static final u80 a = new u80();
-    public static final cj4 b = cj4.c("execution");
-    public static final cj4 c = cj4.c("customAttributes");
-    public static final cj4 d = cj4.c("internalKeys");
-    public static final cj4 e = cj4.c("background");
-    public static final cj4 f = cj4.c("currentProcessDetails");
-    public static final cj4 g = cj4.c("appProcessDetails");
-    public static final cj4 h = cj4.c("uiOrientation");
+    public static final bj4 b = bj4.c("execution");
+    public static final bj4 c = bj4.c("customAttributes");
+    public static final bj4 d = bj4.c("internalKeys");
+    public static final bj4 e = bj4.c("background");
+    public static final bj4 f = bj4.c("currentProcessDetails");
+    public static final bj4 g = bj4.c("appProcessDetails");
+    public static final bj4 h = bj4.c("uiOrientation");
 
-    @Override // ha4
+    @Override // ga4
     public final void a(Object obj, Object obj2) {
-        i43 i43Var = (i43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, ((nb0) i43Var).a);
-        nb0 nb0Var = (nb0) i43Var;
-        u68Var.a(c, nb0Var.b);
-        u68Var.a(d, nb0Var.c);
-        u68Var.a(e, nb0Var.d);
-        u68Var.a(f, nb0Var.e);
-        u68Var.a(g, nb0Var.f);
-        u68Var.e(h, nb0Var.g);
+        h43 h43Var = (h43) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, ((nb0) h43Var).a);
+        nb0 nb0Var = (nb0) h43Var;
+        g68Var.a(c, nb0Var.b);
+        g68Var.a(d, nb0Var.c);
+        g68Var.a(e, nb0Var.d);
+        g68Var.a(f, nb0Var.e);
+        g68Var.a(g, nb0Var.f);
+        g68Var.e(h, nb0Var.g);
     }
 }

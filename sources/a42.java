@@ -1,35 +1,88 @@
 // default package
 
+import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class a42 implements x52 {
-    public final /* synthetic */ t42 a;
+public final class a42 implements o62 {
+    public final /* synthetic */ s42 a;
 
-    public a42(t42 t42Var) {
-        this.a = t42Var;
+    public a42(s42 s42Var) {
+        this.a = s42Var;
     }
 
-    @Override // x52
-    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
-        ((rx1) this.a.n1).Mb(arrayList, str, z, i, j, z2);
+    @Override // o62
+    public final void D() {
+        s42 s42Var = this.a;
+        o62 o62Var = s42Var.b1;
+        if (o62Var != null) {
+            o62Var.D();
+            return;
+        }
+        Object obj = s42Var.n1;
+        if (obj instanceof o62) {
+            ((o62) obj).D();
+            return;
+        }
+        if (obj instanceof rg8) {
+            rg8 rg8Var = (rg8) obj;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                rg8Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                lk4.g(e, true);
+            }
+        }
     }
 
-    @Override // x52
-    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
-        rx1 rx1Var = (rx1) this.a.n1;
-        if (rx1Var.y5()) {
-            upa g = upa.g(tL_userContact_old2, rx1Var.q6, rx1Var.K5, rx1Var.q4, null, null, z, i, 0);
-            g.K = rx1Var.h7();
-            g.Q = 0L;
-            g.L = false;
-            g.S = j;
-            g.T = rx1Var.t7();
-            g.V = rx1Var.D5;
-            rx1Var.getSendMessagesHelper().q0(g);
-            rx1Var.K4();
+    @Override // o62
+    public final void Y() {
+        this.a.J0(true);
+    }
+
+    @Override // o62
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        s42 s42Var = this.a;
+        o62 o62Var = s42Var.b1;
+        if (o62Var != null) {
+            o62Var.m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        Object obj = s42Var.n1;
+        if (obj instanceof o62) {
+            ((o62) obj).m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        if (obj instanceof rg8) {
+            rg8 rg8Var = (rg8) obj;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                woa woaVar = new woa();
+                woaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(woaVar);
+            }
+            rg8Var.R1(arrayList4);
+        }
+    }
+
+    @Override // o62
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        s42 s42Var = this.a;
+        o62 o62Var = s42Var.b1;
+        if (o62Var != null) {
+            o62Var.o(arrayList, z, i, j);
+            return;
+        }
+        e eVar = s42Var.n1;
+        if (eVar instanceof qx1) {
+            ((qx1) eVar).o(arrayList, z, i, j);
+        } else if (eVar instanceof rg8) {
+            ((rg8) eVar).R1(arrayList);
         }
     }
 }

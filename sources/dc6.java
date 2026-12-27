@@ -1,130 +1,66 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dc6 implements bc6 {
-    public final m9h a;
-    public final t9h b;
-    public final Executor c;
-    public final AtomicReference d;
-    public final CancellationTokenSource e = new CancellationTokenSource();
-    public final psg f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dc6 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lo6 b;
 
-    public dc6(zhg zhgVar, m9h m9hVar, Executor executor) {
-        this.a = m9hVar;
-        this.c = executor;
-        this.d = new AtomicReference(zhgVar);
-        zhgVar.getClass();
-        this.f = psg.b;
-        this.b = new t9h(bu7.c().b(), (byte) 0);
+    public /* synthetic */ dc6(lo6 lo6Var, byte b) {
+        this.a = b;
+        this.b = lo6Var;
     }
 
-    public static final gsg f() {
-        rff rffVar = new rff((byte) 7);
-        rffVar.b = Float.valueOf(-1.0f);
-        return new gsg(rffVar);
-    }
-
-    @Override // ka8
-    public final ig4[] a() {
-        return this.f == psg.b ? la8.a : new ig4[]{la8.b};
-    }
-
-    @Override // bc6, java.io.Closeable, java.lang.AutoCloseable
-    @j88(vf6.ON_DESTROY)
-    public void close() {
-        zhg zhgVar = (zhg) this.d.getAndSet(null);
-        if (zhgVar == null) {
-            return;
-        }
-        this.e.cancel();
-        zhgVar.t(this.c);
-        ira iraVar = new ira((byte) 22, false);
-        iraVar.d = this.f;
-        nof nofVar = new nof((byte) 13);
-        nofVar.c = f();
-        iraVar.e = new b0h(nofVar);
-        rz rzVar = new rz(iraVar, 1);
-        m9h m9hVar = this.a;
-        Task task = m9hVar.e;
-        kuf.a(1, new cg1(m9hVar, rzVar, dtg.d, task.isSuccessful() ? (String) task.getResult() : sf6.c.a(m9hVar.g), (byte) 3));
-    }
-
-    public final Task d(final String str) {
-        g4h.i(str, "Text can not be null");
-        final zhg zhgVar = (zhg) this.d.get();
-        g4h.j("LanguageIdentification has been closed", zhgVar != null);
-        final boolean z = !((AtomicBoolean) zhgVar.c).get();
-        return zhgVar.a(this.c, new Callable() { // from class: g5g
-            @Override // java.util.concurrent.Callable
-            public final Object call() {
-                dc6 dc6Var = dc6.this;
-                zhg zhgVar2 = zhgVar;
-                String str2 = str;
-                boolean z2 = z;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                try {
-                    String u = zhgVar2.u(str2.substring(0, Math.min(str2.length(), e38.d3)));
-                    g9a g9aVar = new g9a((byte) 28, false);
-                    rff rffVar = new rff((byte) 8);
-                    rffVar.b = u;
-                    g9aVar.b = new yxg(rffVar);
-                    dc6Var.e(elapsedRealtime, z2, new bzg(g9aVar), vsg.b);
-                    return u;
-                } catch (RuntimeException e) {
-                    dc6Var.e(elapsedRealtime, z2, null, vsg.c);
-                    throw e;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        lo6 lo6Var = this.b;
+        lo6 lo6Var2 = (lo6) obj;
+        lo6 lo6Var3 = (lo6) obj2;
+        switch (b) {
+            case 0:
+                if (lo6Var2 != lo6Var) {
+                    if (lo6Var3 != lo6Var) {
+                        int i = lo6Var2.k;
+                        int i2 = lo6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
                 }
-            }
-        }, this.e.getToken());
-    }
-
-    public final void e(long j, boolean z, bzg bzgVar, vsg vsgVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        m9h m9hVar = this.a;
-        dtg dtgVar = dtg.b;
-        m9hVar.getClass();
-        long elapsedRealtime2 = SystemClock.elapsedRealtime();
-        HashMap hashMap = m9hVar.i;
-        if (hashMap.get(dtgVar) == null || elapsedRealtime2 - ((Long) hashMap.get(dtgVar)).longValue() > 30000) {
-            hashMap.put(dtgVar, Long.valueOf(elapsedRealtime2));
-            nof nofVar = new nof((byte) 13);
-            nofVar.c = f();
-            nof nofVar2 = new nof((byte) 12);
-            nofVar2.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
-            nofVar2.d = Boolean.valueOf(z);
-            nofVar2.c = vsgVar;
-            nofVar.b = new drg(nofVar2);
-            if (bzgVar != null) {
-                nofVar.d = bzgVar;
-            }
-            ira iraVar = new ira((byte) 22, false);
-            iraVar.d = this.f;
-            iraVar.e = new b0h(nofVar);
-            rz rzVar = new rz(iraVar, 0);
-            Task task = m9hVar.e;
-            kuf.a(1, new cg1(m9hVar, rzVar, dtgVar, task.isSuccessful() ? (String) task.getResult() : sf6.c.a(m9hVar.g), (byte) 3));
+                break;
+            default:
+                if (lo6Var2 != lo6Var) {
+                    if (lo6Var3 != lo6Var) {
+                        List list = z7e.S;
+                        int indexOf = list.indexOf(lo6Var2.f);
+                        int indexOf2 = list.indexOf(lo6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = lo6Var2.k;
+                            int i4 = lo6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        t9h t9hVar = this.b;
-        int i = this.f == psg.b ? 24603 : 24602;
-        short s = vsgVar.a;
-        long j2 = currentTimeMillis - elapsedRealtime;
-        synchronized (t9hVar) {
-            long elapsedRealtime3 = SystemClock.elapsedRealtime();
-            if (t9hVar.b.get() == -1 || elapsedRealtime3 - t9hVar.b.get() > 1800000) {
-                t9hVar.a.i(new vnd(0, Arrays.asList(new tt7(i, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new gl2(t9hVar, elapsedRealtime3, (byte) 13));
-            }
-        }
+        return -1;
     }
 }

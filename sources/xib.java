@@ -1,34 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ njb b;
+import java.nio.ByteBuffer;
 
-    public /* synthetic */ xib(njb njbVar, byte b) {
-        this.a = b;
-        this.b = njbVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class xib extends am2 {
+    public static final /* synthetic */ yo4 h;
+    public static final /* synthetic */ yo4 n;
+    public long[] f;
+
+    static {
+        bg4 bg4Var = new bg4(xib.class, "StaticChunkOffsetBox.java");
+        h = bg4Var.e(bg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = bg4Var.e(bg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        njb njbVar = this.b;
-        switch (b) {
-            case 0:
-                njbVar.M1 = true;
-                njbVar.A0(null);
-                an.i3(new xib(njbVar, (byte) 1), 240L);
-                break;
-            case 1:
-                njbVar.dismiss();
-                break;
-            default:
-                cjb cjbVar = njbVar.r1;
-                cjbVar.J = false;
-                cjbVar.invalidate();
-                break;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = x1g.a(owg.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = owg.g(byteBuffer);
         }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

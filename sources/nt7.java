@@ -1,34 +1,59 @@
 // default package
 
 import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class nt7 {
-    public final us4 a;
-    public final t63 b;
-    public final HashMap c;
+    public static final Object b = new Object();
+    public static nt7 c;
+    public hv2 a;
 
-    public nt7(Context context, t63 t63Var) {
-        us4 us4Var = new us4(context);
-        this.c = new HashMap();
-        this.a = us4Var;
-        this.b = t63Var;
+    public static nt7 c() {
+        nt7 nt7Var;
+        synchronized (b) {
+            t2h.j("MlKitContext has not been initialized", c != null);
+            nt7Var = c;
+            t2h.h(nt7Var);
+        }
+        return nt7Var;
     }
 
-    public final synchronized o9e a(String str) {
-        if (this.c.containsKey(str)) {
-            return (o9e) this.c.get(str);
+    public static nt7 d(Context context, Executor executor) {
+        nt7 nt7Var;
+        synchronized (b) {
+            t2h.j("MlKitContext is already initialized", c == null);
+            nt7 nt7Var2 = new nt7();
+            c = nt7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList h = new ea7((Object) context, (Object) new xef((Object) MlKitComponentDiscoveryService.class, (byte) 23), (byte) 16).h();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            xr2 xr2Var = ev2.q;
+            arrayList.addAll(h);
+            arrayList2.add(pu2.c(context, Context.class, new Class[0]));
+            arrayList2.add(pu2.c(nt7Var2, nt7.class, new Class[0]));
+            hv2 hv2Var = new hv2(executor, arrayList, arrayList2, xr2Var);
+            nt7Var2.a = hv2Var;
+            hv2Var.l(true);
+            nt7Var = c;
         }
-        CctBackendFactory U = this.a.U(str);
-        if (U == null) {
-            return null;
-        }
-        t63 t63Var = this.b;
-        o9e create = U.create(new gc0((Context) t63Var.b, (xn2) t63Var.c, (xn2) t63Var.d, str));
-        this.c.put(str, create);
-        return create;
+        return nt7Var;
+    }
+
+    public final Object a(Class cls) {
+        t2h.j("MlKitContext has been deleted", c == this);
+        t2h.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

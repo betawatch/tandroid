@@ -1,38 +1,61 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class gt9 {
-    public final cx4 a;
-    public final t06 b;
-    public final long c;
-    public final List d;
-    public final dk9 e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class gt9 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public gt9(cx4 cx4Var, t06 t06Var, pha phaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        i4h.f(!t06Var.isEmpty());
-        this.a = cx4Var;
-        this.b = t06.q(t06Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = phaVar.b(this);
-        long j = phaVar.c;
-        long j2 = phaVar.b;
-        String str = ghe.a;
-        this.c = ghe.g0(j, 1000000L, j2, RoundingMode.DOWN);
+    static {
+        yae.h(new gt9());
     }
 
-    public String a() {
-        return null;
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ht9 ht9Var = (ht9) view;
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) zaeVar.H;
+        int i = zaeVar.A;
+        String str = (String) zaeVar.m;
+        boolean z2 = zaeVar.e;
+        bqd bqdVar = ht9Var.S;
+        ti9 ti9Var = ht9Var.c;
+        ft9 ft9Var = ht9Var.g0;
+        if (ft9Var == null || ht9Var.f0 != stargiftattributepattern.document.id) {
+            ht9Var.f0 = stargiftattributepattern.document.id;
+            if (ft9Var != null) {
+                ft9Var.o(ti9Var);
+            }
+            ft9 ft9Var2 = new ft9(3, ht9Var.e0, stargiftattributepattern.document);
+            ht9Var.g0 = ft9Var2;
+            hrd.x(ht9Var, ft9Var2, fqd.y8, bqdVar, PorterDuff.Mode.SRC_IN);
+        }
+        if (ti9Var.isAttachedToWindow()) {
+            ht9Var.g0.b(ti9Var);
+        }
+        CharSequence charSequence = stargiftattributepattern.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = an.y1(charSequence, str, bqdVar);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new wae(an.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        ht9Var.k(charSequence, 0, ht9Var.g0);
+        ht9Var.setChecked(z2);
     }
 
-    public abstract gb3 b();
-
-    public dk9 c() {
-        return null;
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new ht9(i, bqdVar, context);
     }
 }

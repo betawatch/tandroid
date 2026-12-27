@@ -1,268 +1,233 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.opengl.GLU;
+import android.opengl.Matrix;
+import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qkf implements u68 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final cj4 f = new cj4("key", w50.o(ayb.p(kkf.class, new djf(1))));
-    public static final cj4 g = new cj4("value", w50.o(ayb.p(kkf.class, new djf(2))));
-    public static final ujf h = ujf.d;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final he9 d = new he9(this, (byte) 2);
+public abstract class qkf {
+    public static final int[] a = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344};
+    public static final int[] b = {12352, 4, 12324, 10, 12323, 10, 12322, 10, 12321, 2, 12325, 0, 12326, 0, 12344};
+    public static final int[] c = {12445, 13120, 12344, 12344};
+    public static final int[] d = {12445, 13632, 12344, 12344};
+    public static final int[] e = {12344};
 
-    public qkf(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(cj4 cj4Var) {
-        kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-        if (kkfVar != null) {
-            return kkfVar.zza();
+    public static void a(int i, int i2) {
+        int[] iArr = new int[1];
+        GLES20.glGetIntegerv(3379, iArr, 0);
+        int i3 = iArr[0];
+        v2h.p("Create a OpenGL context first or run the GL methods on an OpenGL thread.", i3 > 0);
+        if (i < 0 || i2 < 0) {
+            throw new p95("width or height is less than 0");
         }
-        throw new ma4("Field has no @Protobuf config");
+        if (i > i3 || i2 > i3) {
+            throw new p95(uwb.i(i3, "width or height is greater than GL_MAX_TEXTURE_SIZE "));
+        }
     }
 
-    @Override // u68
-    public final u68 a(cj4 cj4Var, Object obj) {
-        c(cj4Var, obj, true);
-        return this;
+    public static void b(int i, int i2, int i3) {
+        GLES20.glBindTexture(i, i2);
+        d();
+        GLES20.glTexParameteri(i, 10240, i3);
+        d();
+        GLES20.glTexParameteri(i, 10241, i3);
+        d();
+        GLES20.glTexParameteri(i, 10242, 33071);
+        d();
+        GLES20.glTexParameteri(i, 10243, 33071);
+        d();
     }
 
-    public final void b(cj4 cj4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
+    public static void c(String str) {
+        int eglGetError = EGL14.eglGetError();
+        if (eglGetError == 12288) {
             return;
         }
-        l((j(cj4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+        StringBuilder l = w50.l(str, ", error code: 0x");
+        l.append(Integer.toHexString(eglGetError));
+        throw new p95(l.toString(), r06.u(Integer.valueOf(eglGetError)));
     }
 
-    public final void c(cj4 cj4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
-                }
-                l((j(cj4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
-            }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    c(cj4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    k(h, cj4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(cj4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((j(cj4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                i(cj4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                h(cj4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(cj4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            t68 t68Var = (t68) this.b.get(obj.getClass());
-            if (t68Var != null) {
-                k(t68Var, cj4Var, obj, z);
-                return;
-            }
-            zhe zheVar = (zhe) this.c.get(obj.getClass());
-            if (zheVar != null) {
-                he9 he9Var = this.d;
-                he9Var.b = false;
-                he9Var.d = cj4Var;
-                he9Var.c = z;
-                zheVar.a(obj, he9Var);
-                return;
-            }
-            if (obj instanceof zjf) {
-                h(cj4Var, ((zjf) obj).zza(), true);
-            } else if (obj instanceof Enum) {
-                h(cj4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                k(ujf.e, cj4Var, obj, z);
-            }
-        }
-    }
-
-    @Override // u68
-    public final /* synthetic */ u68 d(cj4 cj4Var, boolean z) {
-        h(cj4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override // u68
-    public final /* synthetic */ u68 e(cj4 cj4Var, int i) {
-        h(cj4Var, i, true);
-        return this;
-    }
-
-    @Override // u68
-    public final u68 f(cj4 cj4Var, double d) {
-        b(cj4Var, d, true);
-        return this;
-    }
-
-    @Override // u68
-    public final /* synthetic */ u68 g(cj4 cj4Var, long j) {
-        i(cj4Var, j, true);
-        return this;
-    }
-
-    public final void h(cj4 cj4Var, int i, boolean z) {
-        if (z && i == 0) {
-            return;
-        }
-        kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-        if (kkfVar == null) {
-            throw new ma4("Field has no @Protobuf config");
-        }
-        int ordinal = kkfVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(kkfVar.zza() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(kkfVar.zza() << 3);
-            l((i << 1) ^ (i >> 31));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((kkfVar.zza() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-        }
-    }
-
-    public final void i(cj4 cj4Var, long j, boolean z) {
-        if (z && j == 0) {
-            return;
-        }
-        kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-        if (kkfVar == null) {
-            throw new ma4("Field has no @Protobuf config");
-        }
-        int ordinal = kkfVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(kkfVar.zza() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(kkfVar.zza() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((kkfVar.zza() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-        }
-    }
-
-    public final void k(t68 t68Var, cj4 cj4Var, Object obj, boolean z) {
-        of6 of6Var = new of6((byte) 2);
-        of6Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = of6Var;
-            try {
-                t68Var.a(obj, this);
-                this.a = outputStream;
-                long j = of6Var.b;
-                of6Var.close();
-                if (z && j == 0) {
-                    return;
-                }
-                l((j(cj4Var) << 3) | 2);
-                m(j);
-                t68Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                of6Var.close();
-            } catch (Throwable th3) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
-                } catch (Exception unused) {
-                }
-            }
-            throw th2;
-        }
-    }
-
-    public final void l(int i) {
+    public static void d() {
+        StringBuilder sb = new StringBuilder();
+        l4g.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        boolean z = false;
+        int i = 0;
         while (true) {
-            long j = i & (-128);
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i & e38.K1);
-                return;
-            } else {
-                outputStream.write((i & e38.K1) | 128);
-                i >>>= 7;
+            int glGetError = GLES20.glGetError();
+            if (glGetError == 0) {
+                break;
             }
+            if (z) {
+                sb.append('\n');
+            }
+            String gluErrorString = GLU.gluErrorString(glGetError);
+            if (gluErrorString == null) {
+                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
+            }
+            sb.append("glError: ");
+            sb.append(gluErrorString);
+            Integer valueOf = Integer.valueOf(glGetError);
+            int i2 = i + 1;
+            int b2 = l06.b(objArr.length, i2);
+            if (b2 > objArr.length) {
+                objArr = Arrays.copyOf(objArr, b2);
+            }
+            objArr[i] = valueOf;
+            z = true;
+            i = i2;
+        }
+        if (z) {
+            throw new p95(sb.toString(), r06.o(i, objArr));
         }
     }
 
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(((int) j) & e38.K1);
-                return;
-            } else {
-                outputStream.write((((int) j) & e38.K1) | 128);
-                j >>>= 7;
-            }
+    public static void e(String str, boolean z) {
+        if (!z) {
+            throw new p95(str);
         }
+    }
+
+    public static void f() {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        GLES20.glClearDepthf(1.0f);
+        GLES20.glClear(16640);
+        d();
+    }
+
+    public static float[] g() {
+        float[] fArr = new float[16];
+        Matrix.setIdentityM(fArr, 0);
+        return fArr;
+    }
+
+    public static EGLContext h(EGLContext eGLContext, EGLDisplay eGLDisplay, int i, int[] iArr) {
+        boolean z = true;
+        v2h.f(Arrays.equals(iArr, a) || Arrays.equals(iArr, b));
+        if (i != 2 && i != 3) {
+            z = false;
+        }
+        v2h.f(z);
+        EGLContext eglCreateContext = EGL14.eglCreateContext(eGLDisplay, q(eGLDisplay, iArr), eGLContext, new int[]{12440, i, 12344}, 0);
+        if (eglCreateContext == null || eglCreateContext.equals(EGL14.EGL_NO_CONTEXT)) {
+            EGL14.eglTerminate(eGLDisplay);
+            throw new p95(uwb.i(i, "eglCreateContext() failed to create a valid context. The device may not support EGL version "));
+        }
+        c("Error in createEglContext");
+        return eglCreateContext;
+    }
+
+    public static EGLSurface i(EGLContext eGLContext, EGLDisplay eGLDisplay) {
+        EGLSurface eglCreatePbufferSurface;
+        if (t("EGL_KHR_surfaceless_context")) {
+            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
+        } else {
+            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, q(eGLDisplay, a), new int[]{12375, 1, 12374, 1, 12344}, 0);
+            c("Error creating a new EGL Pbuffer surface");
+        }
+        m(eGLDisplay, eGLContext, eglCreatePbufferSurface, 1, 1);
+        return eglCreatePbufferSurface;
+    }
+
+    public static long j() {
+        if (o() < 3) {
+            return 0L;
+        }
+        long glFenceSync = GLES30.glFenceSync(37143, 0);
+        d();
+        GLES20.glFlush();
+        d();
+        return glFenceSync;
+    }
+
+    public static void k(EGLContext eGLContext, EGLDisplay eGLDisplay) {
+        if (eGLDisplay == null || eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
+            return;
+        }
+        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+        c("Error releasing context");
+        if (eGLContext == null || eGLContext.equals(EGL14.EGL_NO_CONTEXT)) {
+            return;
+        }
+        EGL14.eglDestroyContext(eGLDisplay, eGLContext);
+        c("Error destroying context");
+    }
+
+    public static void l(EGLDisplay eGLDisplay, EGLSurface eGLSurface) {
+        if (eGLDisplay == null || eGLDisplay.equals(EGL14.EGL_NO_DISPLAY) || eGLSurface == null || eGLSurface.equals(EGL14.EGL_NO_SURFACE)) {
+            return;
+        }
+        EGL14.eglDestroySurface(eGLDisplay, eGLSurface);
+        c("Error destroying surface");
+    }
+
+    public static void m(EGLDisplay eGLDisplay, EGLContext eGLContext, EGLSurface eGLSurface, int i, int i2) {
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, eGLContext);
+        c("Error making context current");
+        n(0, i, i2);
+        if (eGLSurface.equals(EGL14.EGL_NO_SURFACE) || o() < 3) {
+            return;
+        }
+        GLES30.glDrawBuffers(1, new int[]{1029}, 0);
+        d();
+        GLES30.glReadBuffer(1029);
+        d();
+    }
+
+    public static void n(int i, int i2, int i3) {
+        int[] iArr = new int[1];
+        GLES20.glGetIntegerv(36006, iArr, 0);
+        if (iArr[0] != i) {
+            GLES20.glBindFramebuffer(36160, i);
+        }
+        d();
+        GLES20.glViewport(0, 0, i2, i3);
+        d();
+    }
+
+    public static long o() {
+        EGL14.eglQueryContext(EGL14.eglGetDisplay(0), EGL14.eglGetCurrentContext(), 12440, new int[1], 0);
+        d();
+        return r0[0];
+    }
+
+    public static EGLDisplay p() {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        e("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
+        e("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
+        c("Error in getDefaultEglDisplay");
+        return eglGetDisplay;
+    }
+
+    public static EGLConfig q(EGLDisplay eGLDisplay, int[] iArr) {
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        if (EGL14.eglChooseConfig(eGLDisplay, iArr, 0, eGLConfigArr, 0, 1, new int[1], 0)) {
+            return eGLConfigArr[0];
+        }
+        throw new p95("eglChooseConfig failed.");
+    }
+
+    public static float[] r() {
+        return new float[]{-1.0f, -1.0f, 0.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f};
+    }
+
+    public static boolean s() {
+        return Build.VERSION.SDK_INT >= 33 && t("EGL_EXT_gl_colorspace_bt2020_pq");
+    }
+
+    public static boolean t(String str) {
+        String eglQueryString = EGL14.eglQueryString(p(), 12373);
+        return eglQueryString != null && eglQueryString.contains(str);
     }
 }

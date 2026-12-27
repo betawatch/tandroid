@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kn implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class kn implements Runnable {
                 HashSet hashSet = new HashSet(arrayList);
                 if (tLObject instanceof Vector) {
                     ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    at7.b0(i).a.b(new hn(lnVar, arrayList2, b2));
+                    ms7.b0(i).a.b(new hn(lnVar, arrayList2, b2));
                     lnVar.d(arrayList2);
                     byte b3 = 0;
                     for (int i2 = 0; i2 < arrayList2.size(); i2++) {
@@ -48,9 +48,9 @@ public final /* synthetic */ class kn implements Runnable {
                     }
                     if (!hashSet.isEmpty()) {
                         ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        u5d u5dVar = new u5d();
-                        u5dVar.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(u5dVar, new jn(lnVar, arrayList3, b3));
+                        m4d m4dVar = new m4d();
+                        m4dVar.document_id = arrayList3;
+                        ConnectionsManager.getInstance(i).sendRequest(m4dVar, new jn(lnVar, arrayList3, b3));
                         break;
                     }
                 }

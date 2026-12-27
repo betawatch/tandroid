@@ -1,50 +1,26 @@
 // default package
 
+import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class zda {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zda extends qq3 {
+    public final /* synthetic */ fp3 o0;
 
-    public zda(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zda(fp3 fp3Var, pn9 pn9Var, Activity activity, int i, int i2) {
+        super(pn9Var, activity, i, i2, false, null);
+        this.o0 = fp3Var;
     }
 
-    public static zda a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new zda("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (zda) b.get(Utilities.j(pxa.k0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(qo6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(qo6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(qo6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(qo6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new zda(c, c2, c3));
-                i++;
-            }
-        }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
+    @Override // kce
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        yda ydaVar = this.o0.r0;
+        ydaVar.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
+        ydaVar.d.setText(oo6.M0(2131747736, null));
+        ydaVar.e.setVisibility(8);
     }
 }

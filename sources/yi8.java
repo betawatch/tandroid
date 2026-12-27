@@ -1,83 +1,51 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yi8 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ int[] d;
+public final /* synthetic */ class yi8 implements v68, ve {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xj8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi8(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public /* synthetic */ yi8(xj8 xj8Var, byte b) {
+        this.a = b;
+        this.b = xj8Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = an.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
-            }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
-        }
-        this.a = false;
-        super.onMeasure(i, i2);
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        r26 J0 = an.J0(h8fVar, false);
+        xj8 xj8Var = this.b;
+        xj8Var.f0 = J0;
+        gj8 gj8Var = xj8Var.h.b;
+        int i = J0.a;
+        int paddingTop = gj8Var.getPaddingTop();
+        r26 r26Var = xj8Var.f0;
+        gj8Var.setPadding(i, paddingTop, r26Var.c, an.M(72.0f) + r26Var.d);
+        gj8 gj8Var2 = xj8Var.n.b;
+        int i2 = xj8Var.f0.a;
+        int paddingTop2 = gj8Var2.getPaddingTop();
+        r26 r26Var2 = xj8Var.f0;
+        gj8Var2.setPadding(i2, paddingTop2, r26Var2.c, an.M(72.0f) + r26Var2.d);
+        FrameLayout frameLayout = xj8Var.T;
+        r26 r26Var3 = xj8Var.f0;
+        frameLayout.setPadding(r26Var3.a, 0, r26Var3.c, r26Var3.d);
+        return h8f.b;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        xj8 xj8Var = this.b;
+        switch (b) {
+            case 1:
+                xj8Var.finishFragment();
+                break;
+            default:
+                xj8Var.J0();
+                break;
         }
-        super.requestLayout();
     }
 }

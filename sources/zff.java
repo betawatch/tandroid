@@ -1,99 +1,38 @@
 // default package
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zff {
-    public tn6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile oz g;
-    public volatile oz h;
-    public final Semaphore i;
-    public final Set j;
+    public final /* synthetic */ kg1 a;
 
-    public zff(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    public zff(kg1 kg1Var) {
+        this.a = kg1Var;
     }
 
     public final void a() {
-        if (this.h != null || this.g == null) {
-            return;
-        }
-        this.g.getClass();
-        if (this.f == null) {
-            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-        }
-        oz ozVar = this.g;
-        Executor executor = this.f;
-        if (ozVar.b == 1) {
-            ozVar.b = 2;
-            executor.execute(ozVar.a);
-            return;
-        }
-        int F = g19.F(ozVar.b);
-        if (F == 1) {
-            dld.b("Cannot execute task: the task is already running.");
-        } else if (F != 2) {
-            dld.b("We should never reach this state");
-        } else {
-            dld.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
-        }
-    }
-
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
+        kg1 kg1Var = this.a;
+        sif sifVar = kg1Var.e;
+        if (sifVar != null) {
+            try {
+                gq9 gq9Var = kg1Var.j;
+                if (gq9Var != null) {
+                    gq9Var.u();
+                }
+                hif hifVar = (hif) sifVar;
+                Parcel R = hifVar.R();
+                int i = sqf.a;
+                R.writeInt(0);
+                hifVar.V(R, 1);
+            } catch (RemoteException e) {
+                kg1.m.a(e, "Unable to call %s on %s.", "onConnected", sif.class.getSimpleName());
+            }
+            hde hdeVar = kg1Var.l;
+            if (hdeVar != null) {
+                iq2.K((iq2) hdeVar.b, new bsh(new ku8(3)));
             }
         }
-        oz ozVar = this.h;
-        oz ozVar2 = this.g;
-        if (ozVar != null) {
-            ozVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        ozVar2.getClass();
-        oz ozVar3 = this.g;
-        ozVar3.c.set(true);
-        boolean cancel = ozVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
-    }
-
-    public final void c() {
-        b();
-        this.g = new oz(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
     }
 }

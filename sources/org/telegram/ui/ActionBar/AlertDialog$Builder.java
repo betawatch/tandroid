@@ -7,22 +7,22 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
     public final df a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, krd krdVar, Context context) {
+    public AlertDialog$Builder(int i, bqd bqdVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = an.X(LaunchActivity.N1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, krdVar, context);
+        this.a = a(i, bqdVar, context);
     }
 
-    public df a(int i, krd krdVar, Context context) {
-        return new df(i, krdVar, context);
+    public df a(int i, bqd bqdVar, Context context) {
+        return new df(i, bqdVar, context);
     }
 
     public final void b() {
@@ -91,11 +91,11 @@ public class AlertDialog$Builder {
         dfVar.d0 = hashMap;
     }
 
-    public final void m(int i, krd krdVar) {
+    public final void m(int i, bqd bqdVar) {
         df dfVar = this.a;
         dfVar.h0 = i;
-        dfVar.i0 = krdVar;
-        dfVar.g0 = ord.u0(i, krdVar);
+        dfVar.i0 = bqdVar;
+        dfVar.g0 = fqd.u0(i, bqdVar);
     }
 
     public final void n(View view) {
@@ -115,7 +115,7 @@ public class AlertDialog$Builder {
                 return dfVar;
             }
             if (zArr[i] && (textView = (TextView) dfVar.d(-(i + 1))) != null) {
-                qsd.X(textView, ord.k7, dfVar.m1);
+                hrd.X(textView, fqd.k7, dfVar.m1);
             }
             i++;
         }
@@ -129,8 +129,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, krd krdVar) {
-        this(0, krdVar, context);
+    public AlertDialog$Builder(Context context, bqd bqdVar) {
+        this(0, bqdVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

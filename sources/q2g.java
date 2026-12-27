@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class q2g implements t68 {
-    public static final q2g a = new q2g();
+import java.util.Arrays;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class q2g {
+    public final rfh a;
+    public final Boolean b;
+    public final rmh c;
+
+    public /* synthetic */ q2g(ymf ymfVar) {
+        this.a = (rfh) ymfVar.b;
+        this.b = (Boolean) ymfVar.c;
+        this.c = (rmh) ymfVar.d;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof q2g)) {
+            return false;
+        }
+        q2g q2gVar = (q2g) obj;
+        return m1h.a(this.a, q2gVar.a) && m1h.a(this.b, q2gVar.b) && m1h.a(null, null) && m1h.a(this.c, q2gVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

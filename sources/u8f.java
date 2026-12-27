@@ -1,104 +1,66 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF2' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public class u8f {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public w9f a;
-    public final FrameLayout b;
-    public int c;
-    public final bq9 d = new bq9(0, false);
+    public static final q8f c;
+    public static final r8f d;
+    public static final s8f e;
+    public static final /* synthetic */ u8f[] f;
+    public final v8f a;
+    public final byte b;
 
-    public u8f(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = sne.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            f9f.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = d9f.e;
-        View.OnApplyWindowInsetsListener c9fVar = new c9f(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, c9fVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(c9fVar);
-        }
+    /* JADX INFO: Fake field, exist only in values array */
+    u8f EF0;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    u8f EF1;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    u8f EF2;
+
+    static {
+        u8f u8fVar = new u8f("DOUBLE", 0, v8f.d, 1);
+        u8f u8fVar2 = new u8f("FLOAT", 1, v8f.c, 5);
+        v8f v8fVar = v8f.b;
+        u8f u8fVar3 = new u8f("INT64", 2, v8fVar, 0);
+        u8f u8fVar4 = new u8f("UINT64", 3, v8fVar, 0);
+        v8f v8fVar2 = v8f.a;
+        u8f u8fVar5 = new u8f("INT32", 4, v8fVar2, 0);
+        u8f u8fVar6 = new u8f("FIXED64", 5, v8fVar, 1);
+        u8f u8fVar7 = new u8f("FIXED32", 6, v8fVar2, 5);
+        u8f u8fVar8 = new u8f("BOOL", 7, v8f.e, 0);
+        q8f q8fVar = new q8f("STRING", 8, v8f.f, 2);
+        c = q8fVar;
+        v8f v8fVar3 = v8f.r;
+        r8f r8fVar = new r8f("GROUP", 9, v8fVar3, 3);
+        d = r8fVar;
+        s8f s8fVar = new s8f("MESSAGE", 10, v8fVar3, 2);
+        e = s8fVar;
+        f = new u8f[]{u8fVar, u8fVar2, u8fVar3, u8fVar4, u8fVar5, u8fVar6, u8fVar7, u8fVar8, q8fVar, r8fVar, s8fVar, new t8f("BYTES", 11, v8f.h, 2), new u8f("UINT32", 12, v8fVar2, 0), new u8f("ENUM", 13, v8f.n, 0), new u8f("SFIXED32", 14, v8fVar2, 5), new u8f("SFIXED64", 15, v8fVar, 1), new u8f("SINT32", 16, v8fVar2, 0), new u8f("SINT64", 17, v8fVar, 0)};
     }
 
-    public static w9f a(w9f w9fVar, View view, View view2) {
-        if (view == null || view2 == null || w9fVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!ipe.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return w9fVar;
-        }
-        return w9fVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    /* JADX WARN: Multi-variable type inference failed */
+    public u8f(String str, int i, v8f v8fVar, int i2) {
+        this.a = v8fVar;
+        this.b = i2;
     }
 
-    public void b(h9f h9fVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((t8f) it.next()).V();
-                }
-            }
-        }
+    public static u8f valueOf(String str) {
+        return (u8f) Enum.valueOf(u8f.class, str);
     }
 
-    public final void d(w9f w9fVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((h9f) it.next()).a.c();
-        }
-        if (e1g.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                t8f t8fVar = (t8f) it2.next();
-                w9f a = a(w9fVar, t8fVar.X(), this.b);
-                if (a != null) {
-                    t8fVar.q(a);
-                }
-            }
-        }
-    }
-
-    public x5b e(h9f h9fVar, x5b x5bVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((t8f) it.next()).y();
-            }
-        }
-        this.c++;
-        return x5bVar;
-    }
-
-    public void c(h9f h9fVar) {
+    public static u8f[] values() {
+        return (u8f[]) f.clone();
     }
 }

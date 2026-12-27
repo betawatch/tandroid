@@ -1,30 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class f33 extends zo9 {
-    public final cd5 a = new cd5(2);
-    public final /* synthetic */ krd b;
-    public final /* synthetic */ h33 c;
+public final class f33 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public f33(h33 h33Var, krd krdVar) {
-        this.c = h33Var;
-        this.b = krdVar;
+    static {
+        yae.h(new f33());
     }
 
-    @Override // zo9
-    public final void g(Canvas canvas, RecyclerView recyclerView) {
-        h33 h33Var = this.c;
-        int max = Math.max(0, an.M(80.0f) + ((int) h33Var.a2.getTranslationY()) + ((int) h33Var.R1.f));
-        int u0 = ord.u0(ord.b5, this.b);
-        cd5 cd5Var = this.a;
-        cd5Var.b(u0);
-        cd5Var.setBounds(0, max, recyclerView.getWidth(), an.M(8.0f) + max);
-        cd5Var.draw(canvas);
-        h33Var.U0();
-        h33Var.V0();
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        aka akaVar = (aka) view;
+        akaVar.w = (TLRPC.TL_help_country) zaeVar.H;
+        akaVar.f();
+        akaVar.setDivider(z);
+        akaVar.c(zaeVar.e, false);
+    }
+
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.K(zaeVar2);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        aka akaVar = new aka(context, bqdVar);
+        akaVar.setBackground(null);
+        return akaVar;
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.L(zaeVar2);
     }
 }

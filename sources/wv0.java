@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wv0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -16,99 +15,85 @@ public final /* synthetic */ class wv0 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ wv0(df dfVar, long j, k5 k5Var, rs7 rs7Var) {
+    public /* synthetic */ wv0(df dfVar, long j, k5 k5Var, ds7 ds7Var) {
         this.a = (byte) 2;
         this.d = dfVar;
         this.b = j;
         this.c = k5Var;
-        this.e = rs7Var;
+        this.e = ds7Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
             case 0:
-                an.h3(new un7((bw0) this.c, (df) this.d, tLObject, this.b, (qhe) this.e));
-                return;
+                an.h3(new fn7((bw0) obj3, (df) obj2, tLObject, this.b, (ege) obj));
+                break;
             case 1:
-                an.h3(new ip1(this.c, (Object) tLObject, this.d, (TLObject) tL_error, this.e, this.b, (byte) 2));
-                return;
+                an.h3(new hp1(obj3, (Object) tLObject, obj2, (TLObject) tL_error, obj, this.b, (byte) 2));
+                break;
             case 2:
-                an.h3(new un7(this.d, (Object) tLObject, this.b, this.c, this.e, (byte) 8));
-                return;
+                an.h3(new fn7(obj2, (Object) tLObject, this.b, obj3, obj, (byte) 8));
+                break;
             case 3:
-                ux6 ux6Var = (ux6) this.c;
-                long j = this.b;
-                sx6 sx6Var = (sx6) this.d;
-                byte[] bArr = (byte[]) this.e;
-                synchronized (ux6Var) {
-                    if (tLObject instanceof Vector) {
-                        ux6Var.a(((Vector) tLObject).objects);
-                    }
-                    if (ux6Var.p.containsKey(Long.valueOf(j))) {
-                        ux6.q.postRunnable(new rx6(ux6Var, sx6Var, bArr, (byte) 0));
-                    } else {
-                        ux6Var.k = false;
-                        ux6Var.d(sx6Var, "RETRY_NO_CDN_HASH");
-                    }
-                }
-                return;
+                an.h3(new fn7(obj3, (Object) tLObject, this.b, obj2, obj, (byte) 10));
+                break;
             case 4:
-                an.h3(new un7(this.c, (Object) tLObject, this.b, this.d, this.e, (byte) 10));
-                return;
-            case 5:
-                kq7 kq7Var = (kq7) this.c;
-                long j2 = this.b;
-                int[] iArr = (int[]) this.d;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) this.e;
+                wp7 wp7Var = (wp7) obj3;
+                int[] iArr = (int[]) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tL_error == null) {
                     TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    if (tL_messages_affectedHistory.offset > 0) {
-                        kq7Var.h0(j2, iArr[0], inputPeer);
+                    int i = tL_messages_affectedHistory.offset;
+                    long j = this.b;
+                    if (i > 0) {
+                        wp7Var.h0(j, iArr[0], inputPeer);
                     }
-                    kq7Var.d4(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    at7 messagesStorage = kq7Var.getMessagesStorage();
-                    messagesStorage.a.b(new bs7(messagesStorage, j2, (byte) 4));
-                    return;
+                    wp7Var.d4(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    ms7 messagesStorage = wp7Var.getMessagesStorage();
+                    messagesStorage.a.b(new nr7(messagesStorage, j, (byte) 4));
+                    break;
                 }
-                return;
+                break;
+            case 5:
+                an.h3(new hp1(obj3, (Object) tLObject, obj2, (TLObject) obj, (Object) tL_error, this.b, (byte) 4));
+                break;
             case 6:
-                an.h3(new ip1(this.c, (Object) tLObject, this.d, (TLObject) this.e, (Object) tL_error, this.b, (byte) 4));
-                return;
-            case 7:
-                an.h3(new un7(this.c, (Object) tLObject, this.d, this.b, this.e, (byte) 17));
-                return;
+                an.h3(new fn7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 17));
+                break;
             default:
-                u2e u2eVar = (u2e) this.c;
-                e eVar = (e) this.d;
-                long j3 = this.b;
-                ArrayList arrayList = (ArrayList) this.e;
-                u2eVar.getClass();
+                h1e h1eVar = (h1e) obj3;
+                e eVar = (e) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                h1eVar.getClass();
                 if (tL_error != null) {
-                    if ("PINNED_TOO_MUCH".equals(tL_error.text)) {
-                        if (eVar != null) {
-                            u2eVar.a(j3, arrayList, true);
-                            an.h3(new aj2(u2eVar, eVar, (byte) 14));
-                            return;
+                    boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
+                    long j2 = this.b;
+                    if (!equals) {
+                        if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
+                            an.h3(new nt2((Object) h1eVar, j2, false, (byte) 6));
+                            break;
                         }
-                        return;
+                    } else if (eVar != null) {
+                        h1eVar.a(j2, arrayList, true);
+                        an.h3(new zi2(h1eVar, eVar, (byte) 14));
+                        break;
                     }
-                    if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                        an.h3(new ot2((Object) u2eVar, j3, false, (byte) 6));
-                        return;
-                    }
-                    return;
                 }
-                return;
+                break;
         }
     }
 
-    public /* synthetic */ wv0(Object obj, long j, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ wv0(wp7 wp7Var, long j, Object obj, TLObject tLObject, byte b) {
         this.a = b;
-        this.c = obj;
+        this.c = wp7Var;
         this.b = j;
-        this.d = obj2;
-        this.e = obj3;
+        this.d = obj;
+        this.e = tLObject;
     }
 
     public /* synthetic */ wv0(Object obj, Object obj2, long j, Object obj3, byte b) {

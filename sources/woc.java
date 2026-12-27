@@ -1,41 +1,21 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class woc extends uoc {
-    public long amount;
-    private int flags;
-    public boolean gasless_available;
-    public String nft_address;
-    public byte[] payload;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.starGiftOnchainSalePayload";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.gasless_available = TLObject.hasFlag(readInt32, 1);
-        this.nft_address = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.payload = inputSerializedData.readByteArray(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1024677616);
-        int flag = TLObject.setFlag(this.flags, 1, this.gasless_available);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.nft_address);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeByteArray(this.payload);
-    }
+public abstract class woc extends TLObject {
+    public int date;
+    public TLRPC.TL_updates_state intermediate_state;
+    public int pts;
+    public int seq;
+    public TLRPC.TL_updates_state state;
+    public ArrayList<TLRPC.ForumTopic> topics;
+    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
+    public ArrayList<TLRPC.EncryptedMessage> new_encrypted_messages = new ArrayList<>();
+    public ArrayList<p8c> other_updates = new ArrayList<>();
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 }

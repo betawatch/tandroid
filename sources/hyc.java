@@ -6,12 +6,13 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class hyc extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
     public TLRPC.InputChannel channel;
-    public TLRPC.InputPeer participant;
+    public boolean enabled;
+    public boolean sidebar;
+    public boolean tabs;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -20,14 +21,15 @@ public final class hyc extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.editBanned";
+        return "channels.toggleForum";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1763259007);
+        outputSerializedData.writeInt32(-1567282348);
         this.channel.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeBool(this.tabs);
+        outputSerializedData.writeBool(this.sidebar);
     }
 }

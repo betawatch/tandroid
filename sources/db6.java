@@ -1,35 +1,24 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class db6 extends tb8 {
-    private Path r3;
-    public final /* synthetic */ bt8 s3;
+public final class db6 extends x34 {
+    public final /* synthetic */ pb6 C1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db6(bt8 bt8Var, Context context) {
-        super(context);
-        this.s3 = bt8Var;
-        this.r3 = new Path();
+    public db6(pb6 pb6Var, Context context, pa6 pa6Var) {
+        super(pa6Var, context, false, false);
+        this.C1 = pb6Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.s3.getBarView();
-        RectF rectF = an.P;
-        rectF.set(an.Y1(r0.s1, barView.getLeft() - getLeft(), 0), an.Y1(r0.s1, barView.getTop() - getTop(), 0), an.Y1(r0.s1, barView.getRight() - getLeft(), getWidth()), an.Y1(r0.s1, barView.getBottom() - getTop(), getHeight()));
-        this.r3.rewind();
-        this.r3.addRoundRect(rectF, an.M(32.0f), an.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.r3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // x34
+    public final boolean A0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
+        }
+        df1 df1Var = this.C1.E1;
+        return df1Var != null && df1Var.c();
     }
 }

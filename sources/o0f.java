@@ -1,64 +1,81 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o0f implements Runnable {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o0f implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c1f b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ o0f(c1f c1fVar, byte b) {
+    public /* synthetic */ o0f(Object obj, int i, byte b) {
         this.a = b;
-        this.b = c1fVar;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        c1f c1fVar = this.b;
+        int i = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                if (c1fVar.M && (editTextBoldCursor = c1fVar.L) != null && editTextBoldCursor.isAttachedToWindow() && c1fVar.L.hasWindowFocus()) {
-                    c1fVar.L.requestFocus();
-                    if (an.J3(c1fVar.L)) {
-                        c1fVar.M = false;
+                p0f p0fVar = (p0f) obj;
+                EditText editText = p0fVar.a;
+                TextView[] textViewArr = p0fVar.R;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    p0fVar.a();
+                    p0fVar.a();
+                    Runnable runnable = p0fVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
                         break;
                     }
                 }
                 break;
-            case 1:
-                float f = c1fVar.f0;
-                if (f < 1.0f && c1fVar.e0 == null) {
-                    z8b z8bVar = new z8b(new mt4(f));
-                    c1fVar.e0 = z8bVar;
-                    a9b a9bVar = new a9b(1.0f);
-                    a9bVar.a(0.55f);
-                    a9bVar.b(65.0f);
-                    z8bVar.m = a9bVar;
-                    c1fVar.e0.f(0.001f);
-                    c1fVar.e0.b(new y30(c1fVar, (byte) 20));
-                    c1fVar.e0.a(new yy0(c1fVar, (byte) 15));
-                    c1fVar.e0.h();
+            default:
+                nde ndeVar = (nde) obj;
+                int i2 = ndeVar.b.i.q;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        File g = a.a.g();
+                        if (g != null) {
+                            an.w2(g, "Telegram.apk", "application/vnd.android.package-archive", ndeVar.d, null, false);
+                            break;
+                        }
+                    } else {
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        hk0 e = hk0.e();
+                        if (e.j) {
+                            HttpGetFileTask httpGetFileTask = e.l;
+                            if (httpGetFileTask != null) {
+                                httpGetFileTask.cancel(false);
+                            }
+                            e.j = false;
+                            q28.e().k(q28.Z4, new Object[0]);
+                        }
+                        ndeVar.updateAppUpdateViews(i, true);
+                        break;
+                    }
+                } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    hk0.e().b(false);
+                    ndeVar.updateAppUpdateViews(i, true);
                     break;
                 }
-                break;
-            case 2:
-                c1fVar.h0.setLoading(false);
-                break;
-            case 3:
-                c1fVar.h0.setLoading(false);
-                break;
-            case 4:
-                c1fVar.D0();
-                break;
-            case 5:
-                c1fVar.presentFragment(rx1.ra(c1fVar.f.id));
-                break;
-            default:
-                sw2.v(null, 2131742645, x51.b0(c1fVar), R.raw.copy, 36);
                 break;
         }
     }

@@ -1,48 +1,87 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class fm2 {
-    public final c8h a;
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    public fm2(c8h c8hVar) {
-        g4h.h(c8hVar);
-        this.a = c8hVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fm2)) {
-            return false;
-        }
-        try {
-            c8h c8hVar = this.a;
-            c8h c8hVar2 = ((fm2) obj).a;
-            iyg iygVar = (iyg) c8hVar;
-            Parcel R = iygVar.R();
-            qsf.c(R, c8hVar2);
-            Parcel Q = iygVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            yaf.j(e);
-            return false;
+    public fm2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
         }
     }
 
-    public final int hashCode() {
-        try {
-            iyg iygVar = (iyg) this.a;
-            Parcel Q = iygVar.Q(iygVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            yaf.j(e);
-            return 0;
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3 = this.g;
+        float f4 = (f3 - 0.0f) - 0.0f;
+        float f5 = f3 + 0.0f + 0.0f;
+        float max = Math.max(f4, f5);
+        float f6 = this.e;
+        float f7 = max * f6 * 1.0f;
+        this.a.reset();
+        int i = 0;
+        while (true) {
+            byte b = this.f;
+            if (i >= b) {
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
+            }
+            Matrix matrix = this.d;
+            matrix.reset();
+            float f8 = 360.0f / b;
+            matrix.setRotate(i * f8, f, f2);
+            float f9 = i % 2 == 0 ? f4 : f5;
+            float f10 = this.j;
+            float[] fArr = this.i;
+            float f11 = (fArr[i] * f10) + f9;
+            float[] fArr2 = this.b;
+            fArr2[0] = f;
+            float f12 = f2 - f11;
+            fArr2[1] = f12;
+            float f13 = f5;
+            fArr2[2] = w50.y(f10, fArr[i], f6, f + f7);
+            fArr2[3] = f12;
+            matrix.mapPoints(fArr2);
+            int i2 = i + 1;
+            int i3 = i2 >= b ? 0 : i2;
+            float f14 = i3 % 2 == 0 ? f4 : f13;
+            float f15 = this.j;
+            float f16 = (fArr[i3] * f15) + f14;
+            float[] fArr3 = this.c;
+            fArr3[0] = f;
+            float f17 = f2 - f16;
+            fArr3[1] = f17;
+            float f18 = f4;
+            fArr3[2] = w50.y(f15, fArr[i3], f6, f - f7);
+            fArr3[3] = f17;
+            matrix.reset();
+            matrix.setRotate(f8 * i3, f, f2);
+            matrix.mapPoints(fArr3);
+            if (i == 0) {
+                this.a.moveTo(fArr2[0], fArr2[1]);
+            }
+            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+            i = i2;
+            f5 = f13;
+            f4 = f18;
         }
     }
 }

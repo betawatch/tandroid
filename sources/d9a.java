@@ -1,48 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class d9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l9a b;
-    public final /* synthetic */ Runnable c;
+import java.util.Iterator;
 
-    public /* synthetic */ d9a(l9a l9aVar, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = l9aVar;
-        this.c = runnable;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class d9a extends g9a implements Iterator {
+    public e9a a;
+    public e9a b;
+    public final /* synthetic */ byte c;
+
+    public d9a(e9a e9aVar, e9a e9aVar2, byte b) {
+        this.c = b;
+        this.a = e9aVar2;
+        this.b = e9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        l9a l9aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!l9aVar.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!l9aVar.h) {
-                    l9aVar.h = true;
-                    l9aVar.e.C();
-                    l9aVar.b.removeCallbacks(l9aVar.n);
-                    td4 td4Var = l9aVar.f;
-                    if (td4Var != null) {
-                        td4Var.h1();
-                        l9aVar.f = null;
-                    }
-                    l9aVar.g = null;
-                    l9aVar.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    @Override // g9a
+    public final void a(e9a e9aVar) {
+        e9a e9aVar2;
+        e9a e9aVar3 = this.a;
+        e9a e9aVar4 = null;
+        if (e9aVar3 == e9aVar && e9aVar == this.b) {
+            this.b = null;
+            this.a = null;
+            e9aVar3 = null;
         }
+        e9a e9aVar5 = e9aVar3;
+        if (e9aVar3 == e9aVar) {
+            switch (this.c) {
+                case 0:
+                    e9aVar2 = e9aVar3.d;
+                    break;
+                default:
+                    e9aVar2 = e9aVar3.c;
+                    break;
+            }
+            e9aVar5 = e9aVar2;
+            this.a = e9aVar5;
+        }
+        e9a e9aVar6 = this.b;
+        if (e9aVar6 == e9aVar) {
+            if (e9aVar6 != e9aVar5 && e9aVar5 != null) {
+                e9aVar4 = b(e9aVar6);
+            }
+            this.b = e9aVar4;
+        }
+    }
+
+    public final e9a b(e9a e9aVar) {
+        switch (this.c) {
+            case 0:
+                return e9aVar.c;
+            default:
+                return e9aVar.d;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != null;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        e9a e9aVar = this.b;
+        e9a e9aVar2 = this.a;
+        this.b = (e9aVar == e9aVar2 || e9aVar2 == null) ? null : b(e9aVar);
+        return e9aVar;
     }
 }

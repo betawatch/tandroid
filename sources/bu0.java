@@ -4,14 +4,14 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class bu0 extends e11 {
     public final int R1;
     public final String S1;
-    public wde T1;
+    public kce T1;
 
-    public bu0(e eVar, String str, yi2 yi2Var) {
+    public bu0(e eVar, String str, xi2 xi2Var) {
         super(eVar, true, false, eVar.getResourceProvider());
         new FrameLayout(getContext());
         new ImageView(getContext());
@@ -23,18 +23,18 @@ public final class bu0 extends e11 {
         this.x1 = true;
         D();
         P0();
-        oo9 oo9Var = this.m1;
+        pn9 pn9Var = this.m1;
         int i = this.v0;
-        oo9Var.setPadding(i, 0, i, 0);
-        this.m1.setOnItemClickListener(new k0(this, yi2Var, (byte) 3));
+        pn9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new k0(this, xi2Var, (byte) 3));
     }
 
     @Override // e11
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(oo9Var, getContext(), this.R1, 0, false, new js0(this, (byte) 1), this.K0);
-        this.T1 = wdeVar;
-        wdeVar.r = false;
-        return wdeVar;
+    public final on9 C0(pn9 pn9Var) {
+        kce kceVar = new kce(pn9Var, getContext(), this.R1, 0, false, new js0(this, (byte) 1), this.K0);
+        this.T1 = kceVar;
+        kceVar.r = false;
+        return kceVar;
     }
 
     @Override // e11

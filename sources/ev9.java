@@ -1,33 +1,31 @@
 // default package
 
-import android.content.res.Resources;
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ev9 {
-    public final Resources a;
-    public final Resources.Theme b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class ev9 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public ev9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    static {
+        yae.h(new ev9());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ev9.class == obj.getClass()) {
-            ev9 ev9Var = (ev9) obj;
-            if (this.a.equals(ev9Var.a) && Objects.equals(this.b, ev9Var.b)) {
-                return true;
-            }
-        }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        ((fv9) view).j((jn0) zaeVar.H, (oy9) zaeVar.I);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        fv9 fv9Var = new fv9(i, bqdVar, context);
+        fv9Var.setBackground(new cx9(fqd.u0(fqd.X5, bqdVar)));
+        return fv9Var;
+    }
+
+    @Override // yae
+    public final boolean f() {
         return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
     }
 }

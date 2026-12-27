@@ -1,27 +1,41 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y8e implements zb6, yb6 {
-    public final /* synthetic */ l9e a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ j9e c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class y8e {
+    public String[] a = new String[0];
 
-    public /* synthetic */ y8e(l9e l9eVar, TL_stories.StoryItem storyItem, j9e j9eVar) {
-        this.a = l9eVar;
-        this.b = storyItem;
-        this.c = j9eVar;
+    public boolean a() {
+        return false;
     }
 
-    @Override // zb6
-    public final void a(String str) {
-        an.h3(new nbb((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 19));
+    public String[] b() {
+        return this.a;
     }
 
-    @Override // yb6
-    public final void n(Exception exc) {
-        an.h3(new yob((Object) this.a, (Object) this.b, (Object) this.c, (byte) 21));
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(r8e r8eVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(r8e r8eVar, if9 if9Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

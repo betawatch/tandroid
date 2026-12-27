@@ -1,73 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sb2 extends vg0 {
-    public final rb2 K;
-    public final /* synthetic */ e L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ krd N;
-    public final /* synthetic */ wb2 O;
+public final class sb2 implements r90 {
+    public final /* synthetic */ o8[] a;
+    public final /* synthetic */ vb2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb2(wb2 wb2Var, Context context, e eVar, boolean z, krd krdVar) {
-        super(context);
-        this.O = wb2Var;
-        this.L = eVar;
-        this.M = z;
-        this.N = krdVar;
-        this.K = new rb2(this);
+    public sb2(vb2 vb2Var, o8[] o8VarArr) {
+        this.b = vb2Var;
+        this.a = o8VarArr;
     }
 
-    @Override // vg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        long j;
-        wb2 wb2Var = this.O;
-        if (!wb2Var.b || this.e != null) {
-            super.onDraw(canvas);
-            return;
-        }
-        rb2 rb2Var = this.K;
-        rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        rb2Var.a = true;
-        rb2Var.v = true;
-        rb2Var.J = this.N;
-        Integer num = wb2Var.c;
-        if (num != null) {
-            rb2Var.z = num.intValue();
-        }
-        rx1 rx1Var = wb2Var.K;
-        if (rx1Var != null) {
-            j = rx1Var.a();
-        } else {
-            e eVar = this.L;
-            j = eVar instanceof u3e ? -((u3e) eVar).a : 0L;
-        }
-        dqb.h(j, canvas, this.a, rb2Var);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!this.M || !getImageReceiver().D()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-        } else {
-            accessibilityNodeInfo.setText(qo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qo6.M0(2131747382, null)));
+    @Override // r90
+    public final void dismiss() {
+        o8 o8Var = this.a[0];
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.O.b && this.K.a(this, motionEvent)) {
-            return true;
+    @Override // r90
+    public final void o(int i, int i2) {
+        qx1 qx1Var = this.b.K;
+        if (qx1Var != null) {
+            qx1Var.getMessagesController().c5(i, qx1Var.a());
+            TLRPC.ChatFull chatFull = qx1Var.y8;
+            TLRPC.UserFull userFull = qx1Var.z8;
+            if (userFull == null && chatFull == null) {
+                return;
+            }
+            qx1Var.o6();
+            UndoView undoView = qx1Var.R3;
+            if (undoView != null) {
+                undoView.k(qx1Var.a(), i2, qx1Var.j(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
+            }
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // r90
+    public final void r() {
     }
 }

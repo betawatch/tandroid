@@ -10,23 +10,23 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sx extends View implements ppd, ay {
+public final class sx extends View implements god, ay {
     public yx a;
     public TL_iv.pageBlockTitle b;
     public int c;
     public int d;
-    public final zu5 e;
+    public final xu5 e;
     public final bz f;
 
-    public sx(Activity activity, zu5 zu5Var, bz bzVar) {
+    public sx(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
-        this.e = zu5Var;
+        this.e = xu5Var;
         this.f = bzVar;
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.a;
         if (yxVar != null) {
@@ -40,7 +40,7 @@ public final class sx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.i(this.e, 18.0f, yxVar.m() + yxVar.s);
+        return g09.i(this.e, 18.0f, yxVar.m() + yxVar.s);
     }
 
     @Override // ay
@@ -49,7 +49,7 @@ public final class sx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.e, 18.0f, yxVar.n() + yxVar.s);
+        return g09.D(this.e, 18.0f, yxVar.n() + yxVar.s);
     }
 
     @Override // ay
@@ -58,11 +58,11 @@ public final class sx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.e, 18.0f, yxVar.o() + yxVar.s);
+        return g09.D(this.e, 18.0f, yxVar.o() + yxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
     @Override // android.view.View
@@ -114,31 +114,31 @@ public final class sx extends View implements ppd, ay {
         sx sxVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        zu5 zu5Var = this.e;
-        zu5Var.getClass();
+        xu5 xu5Var = this.e;
+        xu5Var.getClass();
         this.c = an.M(18.0f);
         TL_iv.pageBlockTitle pageblocktitle = this.b;
         if (pageblocktitle != null) {
             if (pageblocktitle.first) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i3 = an.M(8.0f);
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.d = an.M(16.0f);
             } else {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.d = an.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.b.text;
-            zu5 zu5Var2 = this.e;
-            int i4 = g19.i(zu5Var2, 36.0f, size);
+            xu5 xu5Var2 = this.e;
+            int i4 = g09.i(xu5Var2, 36.0f, size);
             TL_iv.pageBlockTitle pageblocktitle2 = this.b;
             bz bzVar = this.f;
             sxVar = this;
-            yx n = o.n(zu5Var2, sxVar, null, richText, i4, 0, pageblocktitle2, (bzVar == null || !bzVar.K) ? Layout.Alignment.ALIGN_NORMAL : xjb.a(), 0, this.f);
+            yx n = o.n(xu5Var2, sxVar, null, richText, i4, 0, pageblocktitle2, (bzVar == null || !bzVar.K) ? Layout.Alignment.ALIGN_NORMAL : yib.a(), 0, this.f);
             sxVar.a = n;
             if (n != null) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i3 += sxVar.a.d.getHeight() + an.M(16.0f);
                 yx yxVar = sxVar.a;
                 yxVar.s = sxVar.c;

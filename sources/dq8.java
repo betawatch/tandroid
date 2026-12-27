@@ -1,6 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface dq8 {
+public final /* synthetic */ class dq8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ Bitmap c;
+
+    public /* synthetic */ dq8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dq8(photoViewer, bitmap, (byte) 5));
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dq8(photoViewer, bitmap, (byte) 4));
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dq8(photoViewer, bitmap, (byte) 6));
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                break;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                break;
+        }
+    }
 }

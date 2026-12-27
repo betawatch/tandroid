@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lu0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,10 +43,10 @@ public final /* synthetic */ class lu0 implements Runnable {
                 }
                 break;
             case 4:
-                ((o04) obj).requestFocus();
+                ((n04) obj).requestFocus();
                 break;
             case 5:
-                g31.u(((yx0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                f31.u(((yx0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
                 break;
             case 6:
                 ((mz0) obj).invalidate();
@@ -64,7 +64,7 @@ public final /* synthetic */ class lu0 implements Runnable {
                     d01Var.C();
                     break;
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    lk4.g(e, true);
                     return;
                 }
             case 9:
@@ -72,7 +72,7 @@ public final /* synthetic */ class lu0 implements Runnable {
                     ((wz0) obj).b.C();
                     break;
                 } catch (Exception e2) {
-                    mk4.g(e2, true);
+                    lk4.g(e2, true);
                     return;
                 }
             case 10:
@@ -86,126 +86,126 @@ public final /* synthetic */ class lu0 implements Runnable {
                 ((x01) obj).f();
                 break;
             case 12:
-                z21 z21Var = (z21) obj;
-                z21Var.d.C();
-                z21Var.a.quitSafely();
+                y21 y21Var = (y21) obj;
+                y21Var.d.C();
+                y21Var.a.quitSafely();
                 break;
             case 13:
-                q51 q51Var = ((h41) obj).b;
-                u41 u41Var = q51Var.e;
-                u41Var.transitionRunningEnter = false;
-                u41Var.onEnterTransitionEnd();
-                if (q51Var.v) {
-                    q51Var.i(true);
+                p51 p51Var = ((g41) obj).b;
+                t41 t41Var = p51Var.e;
+                t41Var.transitionRunningEnter = false;
+                t41Var.onEnterTransitionEnd();
+                if (p51Var.v) {
+                    p51Var.i(true);
                     break;
                 }
                 break;
             case 14:
                 an.g(((TL_account.TL_businessChatLink) obj).link);
-                x51.b0(LaunchActivity.R()).k(false).j();
+                w51.b0(LaunchActivity.R()).k(false).j();
                 break;
             case 15:
-                a91 a91Var = (a91) obj;
-                a91Var.d.clear();
-                a91Var.getMessagesController().n4.h(a91Var.e, a91Var.d);
-                a91Var.h0();
-                a91Var.finishFragment();
+                z81 z81Var = (z81) obj;
+                z81Var.d.clear();
+                z81Var.getMessagesController().n4.h(z81Var.e, z81Var.d);
+                z81Var.h0();
+                z81Var.finishFragment();
                 break;
             case 16:
-                hc2 hc2Var = (hc2) obj;
+                gc2 gc2Var = (gc2) obj;
                 ArrayList g1 = an.g1();
                 File file = (File) g1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(pxa.c0)) {
+                if (!TextUtils.isEmpty(pwa.c0)) {
                     int size = g1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) g1.get(i);
-                        if (file2.getAbsolutePath().startsWith(pxa.c0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(pwa.c0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
                 }
                 try {
                     StatFs statFs = new StatFs(file.getPath());
-                    an.h3(new ts0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), hc2Var));
+                    an.h3(new ts0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), gc2Var));
                     break;
                 } catch (Exception e3) {
-                    mk4.g(e3, true);
+                    lk4.g(e3, true);
                     return;
                 }
                 break;
             case 17:
-                ((n91) obj).dismiss();
+                ((m91) obj).dismiss();
                 break;
             case 18:
-                ((gc1) ((u8) obj).b).t0(true);
+                ((fc1) ((u8) obj).b).t0(true);
                 break;
             case 19:
                 ((CameraController) obj).lambda$initCamera$1();
                 break;
             case 20:
-                jd1 jd1Var = (jd1) ((o1) obj).b;
+                id1 id1Var = (id1) ((o1) obj).b;
                 try {
-                    CameraView cameraView = jd1Var.d;
-                    cameraView.focusToPoint(cameraView.getWidth() / 2, jd1Var.d.getHeight() / 2, false);
+                    CameraView cameraView = id1Var.d;
+                    cameraView.focusToPoint(cameraView.getWidth() / 2, id1Var.d.getHeight() / 2, false);
                 } catch (Exception unused) {
                 }
-                CameraView cameraView2 = jd1Var.d;
+                CameraView cameraView2 = id1Var.d;
                 if (cameraView2 != null) {
-                    jd1Var.p0(cameraView2.getTextureView().getBitmap());
+                    id1Var.p0(cameraView2.getTextureView().getBitmap());
                     break;
                 }
                 break;
             case 21:
-                ae1 ae1Var = (ae1) obj;
-                if (il6.e(512)) {
-                    ae1Var.invalidateSelf();
+                zd1 zd1Var = (zd1) obj;
+                if (gl6.e(512)) {
+                    zd1Var.invalidateSelf();
                     break;
                 }
                 break;
             case 22:
-                ((ie1) obj).c.d0 = false;
+                ((he1) obj).c.d0 = false;
                 break;
             case 23:
-                ((me1) obj).invalidateSelf();
+                ((le1) obj).invalidateSelf();
                 break;
             case 24:
-                Runnable runnable = ((ef1) obj).d;
+                Runnable runnable = ((df1) obj).d;
                 if (runnable != null) {
                     runnable.run();
                     break;
                 }
                 break;
             case 25:
-                ff1 ff1Var = (ff1) obj;
-                ff1Var.h = null;
-                ff1Var.g = null;
-                ((Runnable) ff1Var.f).run();
+                ef1 ef1Var = (ef1) obj;
+                ef1Var.h = null;
+                ef1Var.g = null;
+                ((Runnable) ef1Var.f).run();
                 break;
             case 26:
-                uh1 uh1Var = (uh1) obj;
-                String str = uh1Var.r;
+                th1 th1Var = (th1) obj;
+                String str = th1Var.r;
                 if (str == null || str.length() > 0) {
-                    uh1Var.n = true;
-                    uh1Var.l0(uh1Var.w.size() <= 0);
-                    uh1Var.n = false;
+                    th1Var.n = true;
+                    th1Var.l0(th1Var.w.size() <= 0);
+                    th1Var.n = false;
                     break;
                 }
                 break;
             case 27:
-                mi1 mi1Var = (mi1) obj;
-                if (mi1Var.W != -1) {
-                    mi1Var.Y.getNotificationCenter().j(mi1Var.W);
-                    mi1Var.W = -1;
+                li1 li1Var = (li1) obj;
+                if (li1Var.W != -1) {
+                    li1Var.Y.getNotificationCenter().j(li1Var.W);
+                    li1Var.W = -1;
                 }
-                if (a41.a) {
-                    mk4.b("admin logs chatItemAnimator enable notifications");
+                if (z31.a) {
+                    lk4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;
             case 28:
-                ui1 ui1Var = ((ti1) obj).f;
-                ui1Var.getNotificationCenter().j(ui1Var.O0);
+                ti1 ti1Var = ((si1) obj).f;
+                ti1Var.getNotificationCenter().j(ti1Var.O0);
                 break;
             default:
                 i20 i20Var = (i20) obj;

@@ -1,110 +1,116 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Path;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class hh8 implements RequestDelegate {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ byte[] b;
-    public final /* synthetic */ qsc c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ rh8 e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class hh8 {
+    public char a;
+    public final float[] b;
 
-    public hh8(rh8 rh8Var, boolean z, byte[] bArr, qsc qscVar, String str) {
-        this.e = rh8Var;
-        this.a = z;
-        this.b = bArr;
-        this.c = qscVar;
-        this.d = str;
+    public hh8(hh8 hh8Var) {
+        this.a = hh8Var.a;
+        float[] fArr = hh8Var.b;
+        this.b = y1h.b(fArr.length, fArr);
     }
 
-    public final void a() {
-        int i;
-        yw5 yw5Var;
-        yw5 yw5Var2;
-        int i2;
-        rh8 rh8Var = this.e;
-        if (rh8Var.c0 == null) {
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
             return;
         }
-        if (!this.a) {
-            i2 = ((e) rh8Var).currentAccount;
-            mfe h = mfe.h(i2);
-            byte[] bArr = this.b;
-            byte[] bArr2 = this.e.i1;
-            h.p0 = SystemClock.elapsedRealtime();
-            h.n0 = bArr;
-            h.o0 = bArr2;
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
         }
-        an.x1(this.e.c0[0]);
-        rh8 rh8Var2 = this.e;
-        rh8Var2.j1 = true;
-        long j = rh8Var2.c;
-        rh8 rh8Var3 = new rh8(j == 0 ? 8 : 0, j, rh8Var2.h, rh8Var2.r, rh8Var2.d, rh8Var2.e, rh8Var2.n, rh8Var2.H, rh8Var2.N);
-        rh8 rh8Var4 = this.e;
-        rh8Var3.h1 = rh8Var4.h1;
-        i = ((e) rh8Var4).currentAccount;
-        ((e) rh8Var3).currentAccount = i;
-        rh8 rh8Var5 = this.e;
-        rh8Var3.i1 = rh8Var5.i1;
-        rh8Var3.g1 = rh8Var5.g1;
-        rh8Var3.f1 = rh8Var5.f1;
-        rh8Var3.G1 = rh8Var5.G1;
-        yw5Var = ((e) rh8Var5).parentLayout;
-        if (yw5Var != null) {
-            yw5Var2 = ((e) this.e).parentLayout;
-            if (((ActionBarLayout) yw5Var2).i()) {
-                this.e.l1 = rh8Var3;
-                return;
-            }
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
         }
-        this.e.presentFragment(rh8Var3, true);
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        if (z2 != (atan22 >= 0.0d)) {
+            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i = 0;
+        double d34 = atan2;
+        while (i < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i2 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i2;
+            d27 = d38;
+            d30 = d30;
+        }
     }
 
-    public final void b() {
-        int i;
-        dvc dvcVar = new dvc();
-        rh8 rh8Var = this.e;
-        TL_account.Password password = rh8Var.N;
-        n6c n6cVar = password.current_algo;
-        if (n6cVar instanceof o6c) {
-            dvcVar.password = c6h.d(this.b, password.srp_id, password.srp_B, (o6c) n6cVar);
-        }
-        TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
-        dvcVar.new_settings = passwordinputsettings;
-        passwordinputsettings.new_secure_settings = new g8c();
-        g8c g8cVar = dvcVar.new_settings.new_secure_settings;
-        g8cVar.secure_secret = new byte[0];
-        g8cVar.secure_algo = new z7c();
-        TL_account.passwordInputSettings passwordinputsettings2 = dvcVar.new_settings;
-        passwordinputsettings2.new_secure_settings.secure_secret_id = 0L;
-        passwordinputsettings2.flags |= 4;
-        i = ((e) rh8Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(this.c, new eh8(this, (byte) 2));
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        if (tL_error == null) {
-            Utilities.e.b(new np7((Object) this, tLObject, (Object) this.d, this.a, (byte) 9));
-            return;
-        }
-        if (!"SRP_ID_INVALID".equals(tL_error.text)) {
-            an.h3(new y47((Object) this, this.a, (Object) tL_error, (byte) 10));
-            return;
-        }
-        psc pscVar = new psc();
-        i = ((e) this.e).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(pscVar, new pb1((byte) 7, this, this.a), 8);
+    public hh8(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

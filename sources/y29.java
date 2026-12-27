@@ -1,64 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class y29 extends FrameLayout implements hrd {
-    public static final /* synthetic */ int f = 0;
-    public final vg0 a;
-    public final x29 b;
-    public final Paint c;
-    public boolean d;
-    public final je0 e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class y29 {
+    public static final HashMap b;
+    public final int[] a;
 
-    public y29(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new je0((krd) null);
-        vg0 vg0Var = new vg0(getContext());
-        this.a = vg0Var;
-        vg0Var.setRoundRadius(an.M(f2));
-        x29 x29Var = new x29(context);
-        TextPaint textPaint = new TextPaint(1);
-        x29Var.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = ord.U6;
-        textPaint.setColor(ord.v0(null, i, false));
-        de9.o(textPaint, an.M(11.5f));
-        this.b = x29Var;
-        x29Var.setAlpha(0.0f);
-        addView(vg0Var, tzg.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(x29Var, tzg.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(ord.v0(null, i, false));
+    static {
+        HashMap hashMap = new HashMap();
+        a(hashMap, 1, "keyword");
+        a(hashMap, 2, "operator", "entity");
+        a(hashMap, 3, "constant", "boolean");
+        a(hashMap, 4, "string", "string-literal", "char", "template-string");
+        a(hashMap, 5, "number");
+        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
+        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
+        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
+        a(hashMap, 9, "class-name");
+        a(hashMap, 10, "property");
+        a(hashMap, 11, "attr-name");
+        a(hashMap, 12, "attr-value");
+        a(hashMap, 13, "selector");
+        a(hashMap, 14, "tag");
+        a(hashMap, 15, "symbol");
+        a(hashMap, 16, "regex");
+        a(hashMap, 17, "url");
+        a(hashMap, 18, "atrule");
+        a(hashMap, 19, "inserted");
+        a(hashMap, 20, "deleted");
+        a(hashMap, 21, "punctuation");
+        a(hashMap, 256, "bold");
+        a(hashMap, 512, "italic");
+        a(hashMap, q28.f4, "important");
+        b = hashMap;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - an.M(2.0f), this.c);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        try {
-            this.c.setColor(ord.v0(null, ord.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public y29(String[] strArr) {
+        this.a = new int[strArr.length];
+        for (int i = 0; i < strArr.length; i++) {
+            int i2 = 0;
+            for (String str : strArr[i].split("\\s+")) {
+                Integer num = (Integer) b.get(str);
+                if (num != null) {
+                    i2 = ((i2 & q28.d4) == 0 ? i2 | (num.intValue() & q28.d4) : i2) | (num.intValue() & (-256));
+                }
+            }
+            this.a[i] = i2;
         }
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    public static void a(HashMap hashMap, int i, String... strArr) {
+        for (String str : strArr) {
+            hashMap.put(str, Integer.valueOf(i));
+        }
+    }
+
+    public final int[] b(ef6 ef6Var) {
+        int[] iArr = (int[]) ef6Var.b;
+        int length = iArr.length / 5;
+        boolean z = false;
+        if (length == 0) {
+            return new int[0];
+        }
+        int[] iArr2 = new int[length];
+        int[] iArr3 = new int[length];
+        int[] iArr4 = new int[length];
+        re reVar = new re((byte) 11, z);
+        reVar.c = new int[48];
+        int i = -1;
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < length) {
+            int i4 = i2 * 5;
+            int i5 = iArr[i4];
+            int i6 = iArr[i4 + 1];
+            while (true) {
+                if (i >= 0) {
+                    int i7 = iArr3[i];
+                    if (i7 > i5) {
+                        reVar.b0(i3, i5, iArr4[i]);
+                        break;
+                    }
+                    reVar.b0(i3, i7, iArr4[i]);
+                    i3 = iArr3[i];
+                    i--;
+                } else {
+                    break;
+                }
+            }
+            int i8 = iArr[i4 + 4];
+            int i9 = i8 < 0 ? 0 : iArr2[i8];
+            int i10 = iArr[i4 + 2];
+            int[] iArr5 = this.a;
+            int i11 = iArr5[i10];
+            int i12 = iArr5[iArr[i4 + 3]];
+            int i13 = i12 & q28.d4;
+            if (i13 == 0) {
+                i13 = i11 & q28.d4;
+            }
+            if (i13 == 0) {
+                i13 = i9 & q28.d4;
+            }
+            int i14 = i13 | ((i9 | i11 | i12) & (-256));
+            iArr2[i2] = i14;
+            i++;
+            iArr3[i] = i6;
+            iArr4[i] = i14;
+            i2++;
+            i3 = i5;
+        }
+        while (i >= 0) {
+            reVar.b0(i3, iArr3[i], iArr4[i]);
+            i3 = iArr3[i];
+            i--;
+        }
+        return Arrays.copyOf((int[]) reVar.c, reVar.b);
     }
 }

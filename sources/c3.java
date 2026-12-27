@@ -8,9 +8,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class c3 extends vta {
+public final class c3 extends vsa {
     public final /* synthetic */ byte b;
     public final /* synthetic */ AbstractMap c;
 
@@ -35,13 +35,13 @@ public final class c3 extends vta {
         } catch (ClassCastException | NullPointerException unused) {
             obj2 = null;
         }
-        if (z2h.a(obj2, entry.getValue())) {
+        if (l1h.a(obj2, entry.getValue())) {
             return obj2 != null || g().containsKey(key);
         }
         return false;
     }
 
-    @Override // vta, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // vsa, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final void clear() {
         g().clear();
     }
@@ -69,7 +69,7 @@ public final class c3 extends vta {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (ly6) abstractMap;
+                return (xx6) abstractMap;
         }
     }
 
@@ -93,15 +93,15 @@ public final class c3 extends vta {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                ly6 ly6Var = (ly6) abstractMap;
-                Iterator it = ly6Var.a.entrySet().iterator();
-                ky6 ky6Var = ly6Var.b;
-                ky6Var.getClass();
-                return new h76(it, new iy6(ky6Var));
+                xx6 xx6Var = (xx6) abstractMap;
+                Iterator it = xx6Var.a.entrySet().iterator();
+                wx6 wx6Var = xx6Var.b;
+                wx6Var.getClass();
+                return new f76(it, new ux6(wx6Var));
         }
     }
 
-    @Override // vta, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // vsa, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
         Object obj2;
         switch (this.b) {
@@ -132,7 +132,7 @@ public final class c3 extends vta {
         }
     }
 
-    @Override // vta, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // vsa, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         try {
             collection.getClass();
@@ -147,13 +147,13 @@ public final class c3 extends vta {
         }
     }
 
-    @Override // vta, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // vsa, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         try {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(r0h.a(collection.size()));
+            HashSet hashSet = new HashSet(dzg.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

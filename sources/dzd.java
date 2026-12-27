@@ -1,20 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum dzd extends u0e {
+public enum dzd extends izd {
     public dzd() {
-        super("ScriptDataDoubleEscapedLessthanSign", 31);
+        super("CdataSection", 66);
     }
 
-    @Override // u0e
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (!in1Var.m('/')) {
-            eydVar.c = u0e.V;
-            return;
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        String c;
+        StringBuilder sb = swdVar.h;
+        String[] strArr = hn1Var.h;
+        char[] cArr = hn1Var.a;
+        int p = hn1Var.p("]]>");
+        if (p != -1) {
+            c = hn1.c(cArr, strArr, hn1Var.e, p);
+            hn1Var.e += p;
+        } else {
+            hn1Var.b();
+            int i = hn1Var.e;
+            c = hn1.c(cArr, strArr, i, hn1Var.c - i);
+            hn1Var.e = hn1Var.c;
         }
-        eydVar.f('/');
-        eydVar.e();
-        eydVar.a(u0e.Z);
+        sb.append(c);
+        if (hn1Var.k("]]>") || hn1Var.j()) {
+            String sb2 = sb.toString();
+            gwd gwdVar = new gwd(5, (byte) 2);
+            gwdVar.e = sb2;
+            swdVar.g(gwdVar);
+            swdVar.c = izd.a;
+        }
     }
 }

@@ -1,62 +1,60 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zl2 implements aha {
-    public final int a;
-    public final int[] b;
-    public final long[] c;
-    public final long[] d;
-    public final long[] e;
-    public final long f;
+public final class zl2 {
+    public final LinkedHashMap a;
 
-    public zl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.b = iArr;
-        this.c = jArr;
-        this.d = jArr2;
-        this.e = jArr3;
-        int length = iArr.length;
-        this.a = length;
-        if (length <= 0) {
-            this.f = 0L;
-        } else {
-            int i = length - 1;
-            this.f = jArr2[i] + jArr3[i];
+    public zl2(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new LinkedHashMap(0, 0.75f, true);
+                break;
+            default:
+                this.a = new LinkedHashMap();
+                break;
         }
     }
 
-    @Override // aha
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // aha
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // aha
-    public final zga e(long j) {
-        long[] jArr = this.e;
-        int f = ghe.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.c;
-        cha chaVar = new cha(j2, jArr2[f]);
-        if (j2 >= j || f == this.a - 1) {
-            return new zga(chaVar, chaVar);
+    public final void a(yl2 yl2Var) {
+        long[] jArr = yl2Var.e;
+        if (jArr.length > 0) {
+            Long valueOf = Long.valueOf(jArr[0]);
+            LinkedHashMap linkedHashMap = this.a;
+            if (linkedHashMap.containsKey(valueOf)) {
+                return;
+            }
+            linkedHashMap.put(Long.valueOf(yl2Var.e[0]), yl2Var);
         }
-        int i = f + 1;
-        return new zga(chaVar, new cha(jArr[i], jArr2[i]));
     }
 
-    @Override // aha
-    public final long h() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
+    public final yl2 b() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        for (yl2 yl2Var : this.a.values()) {
+            arrayList.add(yl2Var.b);
+            arrayList2.add(yl2Var.c);
+            arrayList3.add(yl2Var.d);
+            arrayList4.add(yl2Var.e);
+        }
+        int[][] iArr = (int[][]) arrayList.toArray(new int[arrayList.size()][]);
+        long j = 0;
+        for (int[] iArr2 : iArr) {
+            j += iArr2.length;
+        }
+        int i = (int) j;
+        v2h.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
+        int[] iArr3 = new int[i];
+        int i2 = 0;
+        for (int[] iArr4 : iArr) {
+            System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
+            i2 += iArr4.length;
+        }
+        return new yl2(iArr3, czg.a((long[][]) arrayList2.toArray(new long[arrayList2.size()][])), czg.a((long[][]) arrayList3.toArray(new long[arrayList3.size()][])), czg.a((long[][]) arrayList4.toArray(new long[arrayList4.size()][])));
     }
 }

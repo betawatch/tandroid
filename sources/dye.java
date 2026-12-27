@@ -1,28 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class dye implements Runnable {
-    public final /* synthetic */ eye a;
+public final class dye {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public dye(eye eyeVar) {
-        this.a = eyeVar;
+    public dye(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        eye eyeVar = this.a;
-        WeakHashMap weakHashMap = eyeVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new bj((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            eyeVar.a();
-        } else {
-            eyeVar.d.postDelayed(this, 250L);
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
         }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

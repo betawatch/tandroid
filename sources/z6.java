@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.PopupWindow;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -38,34 +38,34 @@ public final /* synthetic */ class z6 implements PopupWindow.OnDismissListener {
                 }
                 break;
             case 2:
-                rx1 rx1Var = (rx1) obj;
-                rx1Var.p9 = null;
-                rx1Var.u9 = null;
-                rx1Var.t9 = null;
-                rx1Var.G0.R = true;
-                rx1Var.F6(false, true, 0.0f);
-                eu1 eu1Var = rx1Var.e0;
-                if (eu1Var != null && eu1Var.getEditField() != null) {
-                    rx1Var.e0.getEditField().setAllowDrawCursor(true);
+                qx1 qx1Var = (qx1) obj;
+                qx1Var.p9 = null;
+                qx1Var.u9 = null;
+                qx1Var.t9 = null;
+                qx1Var.G0.R = true;
+                qx1Var.F6(false, true, 0.0f);
+                du1 du1Var = qx1Var.e0;
+                if (du1Var != null && du1Var.getEditField() != null) {
+                    qx1Var.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
                 break;
             case 3:
-                jt1 jt1Var = (jt1) obj;
-                jt1Var.b = null;
-                rx1 rx1Var2 = jt1Var.x;
-                rx1Var2.p9 = null;
-                rx1Var2.u9 = null;
-                rx1Var2.t9 = null;
-                rx1Var2.G0.R = true;
-                if (rx1Var2.q9) {
-                    rx1Var2.F6(false, true, 0.0f);
+                it1 it1Var = (it1) obj;
+                it1Var.b = null;
+                qx1 qx1Var2 = it1Var.x;
+                qx1Var2.p9 = null;
+                qx1Var2.u9 = null;
+                qx1Var2.t9 = null;
+                qx1Var2.G0.R = true;
+                if (qx1Var2.q9) {
+                    qx1Var2.F6(false, true, 0.0f);
                 } else {
-                    rx1Var2.q9 = true;
+                    qx1Var2.q9 = true;
                 }
-                eu1 eu1Var2 = rx1Var2.e0;
-                if (eu1Var2 != null && eu1Var2.getEditField() != null) {
-                    rx1Var2.e0.getEditField().setAllowDrawCursor(true);
+                du1 du1Var2 = qx1Var2.e0;
+                if (du1Var2 != null && du1Var2.getEditField() != null) {
+                    qx1Var2.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
                 break;
@@ -75,15 +75,15 @@ public final /* synthetic */ class z6 implements PopupWindow.OnDismissListener {
                 i9Var.a = false;
                 break;
             case 5:
-                ((rb6) obj).x1.d();
+                ((pb6) obj).x1.d();
                 break;
             case 6:
-                ((sd8) obj).o1.d();
+                ((sc8) obj).o1.d();
                 break;
             default:
-                e2f e2fVar = (e2f) obj;
-                e2fVar.getViewTreeObserver().removeOnGlobalLayoutListener(e2fVar.L);
-                e2fVar.getViewTreeObserver().removeOnScrollChangedListener(e2fVar.M);
+                p0f p0fVar = (p0f) obj;
+                p0fVar.getViewTreeObserver().removeOnGlobalLayoutListener(p0fVar.L);
+                p0fVar.getViewTreeObserver().removeOnScrollChangedListener(p0fVar.M);
                 break;
         }
     }

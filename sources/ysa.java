@@ -1,38 +1,30 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ysa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jta b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ysa {
-    public static final String b;
-    public static final String c;
-    public final zsa a;
-
-    static {
-        m67.a("media3.session");
-        String str = ghe.a;
-        b = "0";
-        c = "1";
+    public /* synthetic */ ysa(jta jtaVar, byte b) {
+        this.a = b;
+        this.b = jtaVar;
     }
 
-    public ysa(int i, String str, uc7 uc7Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new zsa(i, str, uc7Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ysa) {
-            return this.a.equals(((ysa) obj).a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jta jtaVar = this.b;
+        switch (b) {
+            case 0:
+                jtaVar.k0();
+                break;
+            case 1:
+                f31.u(jtaVar.getParentActivity(), oo6.M0(2131752077, null));
+                break;
+            default:
+                jtaVar.c.j3.O(true);
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

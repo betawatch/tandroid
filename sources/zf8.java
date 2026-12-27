@@ -1,69 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zf8 extends kce {
-    public static final /* synthetic */ int b = 0;
+public final class zf8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ rg8 c;
 
-    static {
-        kce.h(new zf8());
+    public /* synthetic */ zf8(rg8 rg8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = rg8Var;
+        this.b = z;
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        ag8 ag8Var = (ag8) view;
-        m6c m6cVar = (m6c) lceVar.H;
-        View.OnClickListener onClickListener = lceVar.E;
-        krd krdVar = ag8Var.d;
-        FrameLayout frameLayout = ag8Var.e;
-        vg0 vg0Var = ag8Var.f;
-        ag8Var.w = m6cVar.id;
-        long j = m6cVar.software_emoji_id;
-        if (j != 0) {
-            vg0Var.setAnimatedEmojiDrawable(pn.m(ag8Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            vg0Var.setColorFilter(null);
-            ag8Var.a = false;
-            vg0Var.setScaleX(1.0f);
-            vg0Var.setScaleY(1.0f);
-        } else {
-            int M = an.M(4.0f);
-            int i = ord.A6;
-            qsd.B(frameLayout, ord.Z(M, ord.q1(0.04f, ord.u0(i, krdVar))), qsd.K(0.04f, i), krdVar);
-            ag8Var.a();
-            vg0Var.setImageResource(R.drawable.msg2_permissions);
-            vg0Var.setScaleX(0.666f);
-            vg0Var.setScaleY(0.666f);
-            vg0Var.setAnimatedEmojiDrawable(null);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        rg8 rg8Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = rg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    rg8Var.Q = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = rg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    rg8Var.Q = null;
+                    break;
+                }
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(m6cVar.name);
-        TextView textView = ag8Var.h;
-        if (isEmpty) {
-            textView.setText(qo6.M0(2131747193, null));
-        } else {
-            textView.setText(m6cVar.name);
-        }
-        int i2 = m6cVar.last_usage_date;
-        TextView textView2 = ag8Var.n;
-        if (i2 != 0) {
-            textView2.setText(qo6.a0(null, null, 2131747199, qo6.x(i2, false)));
-        } else {
-            textView2.setText(qo6.a0(null, null, 2131747212, qo6.x(m6cVar.date, false)));
-        }
-        ag8Var.r.setOnClickListener(onClickListener);
-        ag8Var.s = z;
-        ag8Var.setWillNotDraw(!z);
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new ag8(i, krdVar, context);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        rg8 rg8Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = rg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        rg8Var.R.setVisibility(4);
+                        break;
+                    } else {
+                        rg8Var.P.getContentView().setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = rg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        rg8Var.T.setVisibility(4);
+                        break;
+                    } else {
+                        rg8Var.S.setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

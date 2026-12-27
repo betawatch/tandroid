@@ -5,106 +5,106 @@ import android.content.pm.PackageManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class LogUtils {
-    public static tdg zza(long j, int i, String str, String str2, List<rdg> list, noh nohVar) {
-        jdg l = kdg.l();
-        cdg m = ddg.m();
+    public static ecg zza(long j, int i, String str, String str2, List<ccg> list, ymh ymhVar) {
+        ubg l = vbg.l();
+        nbg m = obg.m();
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((ddg) m.b).l(str2);
+        ((obg) m.b).l(str2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((ddg) m.b).j(j);
+        ((obg) m.b).j(j);
         long j2 = i;
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((ddg) m.b).n(j2);
+        ((obg) m.b).n(j2);
         if (m.c) {
             m.d();
             m.c = false;
         }
-        ((ddg) m.b).k(list);
+        ((obg) m.b).k(list);
         ArrayList arrayList = new ArrayList();
-        arrayList.add((ddg) m.f());
+        arrayList.add((obg) m.f());
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((kdg) l.b).k(arrayList);
-        mdg j3 = ndg.j();
-        long j4 = nohVar.b;
+        ((vbg) l.b).k(arrayList);
+        xbg j3 = ybg.j();
+        long j4 = ymhVar.b;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((ndg) j3.b).l(j4);
-        long j5 = nohVar.a;
+        ((ybg) j3.b).l(j4);
+        long j5 = ymhVar.a;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((ndg) j3.b).k(j5);
-        long j6 = nohVar.c;
+        ((ybg) j3.b).k(j5);
+        long j6 = ymhVar.c;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((ndg) j3.b).m(j6);
-        long j7 = nohVar.d;
+        ((ybg) j3.b).m(j6);
+        long j7 = ymhVar.d;
         if (j3.c) {
             j3.d();
             j3.c = false;
         }
-        ((ndg) j3.b).n(j7);
-        ndg ndgVar = (ndg) j3.f();
+        ((ybg) j3.b).n(j7);
+        ybg ybgVar = (ybg) j3.f();
         if (l.c) {
             l.d();
             l.c = false;
         }
-        ((kdg) l.b).j(ndgVar);
-        kdg kdgVar = (kdg) l.f();
-        sdg k = tdg.k();
+        ((vbg) l.b).j(ybgVar);
+        vbg vbgVar = (vbg) l.f();
+        dcg k = ecg.k();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((tdg) k.b).j(kdgVar);
-        return (tdg) k.f();
+        ((ecg) k.b).j(vbgVar);
+        return (ecg) k.f();
     }
 
     private static String zzb(Context context) {
         try {
-            return qaf.a(context).b(0, context.getPackageName()).versionName;
+            return b9f.a(context).b(0, context.getPackageName()).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            mzg.a(e, "Unable to find calling package info for %s", context.getPackageName());
+            yxg.a(e, "Unable to find calling package info for %s", context.getPackageName());
             return null;
         }
     }
 
-    public static ucg zza(Context context) {
-        tcg k = ucg.k();
+    public static fbg zza(Context context) {
+        ebg k = fbg.k();
         String packageName = context.getPackageName();
         if (k.c) {
             k.d();
             k.c = false;
         }
-        ((ucg) k.b).j(packageName);
+        ((fbg) k.b).j(packageName);
         String zzb = zzb(context);
         if (zzb != null) {
             if (k.c) {
                 k.d();
                 k.c = false;
             }
-            ((ucg) k.b).m(zzb);
+            ((fbg) k.b).m(zzb);
         }
-        return (ucg) k.f();
+        return (fbg) k.f();
     }
 }

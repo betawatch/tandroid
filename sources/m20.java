@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m20 implements ozb {
+public final /* synthetic */ class m20 implements hyb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class m20 implements ozb {
         this.b = context;
     }
 
-    @Override // ozb
+    @Override // hyb
     public final Object get() {
         byte b = this.a;
         Context context = this.b;
@@ -21,15 +21,15 @@ public final /* synthetic */ class m20 implements ozb {
             case 0:
                 return z20.e(context);
             case 1:
-                return new vh3(context, new qg3());
+                return new uh3(context, new pg3());
             case 2:
-                return new bi3(context);
+                return new ai3(context);
             case 3:
-                return new vh3(context, new qg3());
+                return new uh3(context, new pg3());
             case 4:
-                return new bj3(context);
+                return new aj3(context);
             default:
-                return qf3.d(context);
+                return pf3.d(context);
         }
     }
 }

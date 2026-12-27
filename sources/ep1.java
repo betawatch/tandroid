@@ -1,78 +1,130 @@
 // default package
 
-import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ep1 implements cl9, ve {
+public final /* synthetic */ class ep1 implements dk9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rx1 b;
-    public final /* synthetic */ vh7 c;
+    public final /* synthetic */ qx1 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ hh7 d;
 
-    public /* synthetic */ ep1(rx1 rx1Var, vh7 vh7Var, byte b) {
+    public /* synthetic */ ep1(qx1 qx1Var, boolean z, hh7 hh7Var, byte b) {
         this.a = b;
-        this.b = rx1Var;
-        this.c = vh7Var;
+        this.b = qx1Var;
+        this.c = z;
+        this.d = hh7Var;
     }
 
-    @Override // cl9
+    @Override // dk9
     public final void i(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        vh7 vh7Var = this.c;
-        rx1 rx1Var = this.b;
+        byte b2 = 0;
+        hh7 hh7Var = this.d;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                rx1Var.getClass();
-                Bundle bundle = new Bundle();
-                if (j > 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                final qx1 qx1Var = this.b;
+                qx1Var.getClass();
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != qx1Var.getUserConfig().e() && z) {
+                    final ArrayList arrayList = new ArrayList(1);
+                    arrayList.add(hh7Var);
+                    TLObject f2 = qx1Var.getMessagesController().f2(j);
+                    final ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(f2);
+                    final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
+                    nxc nxcVar = new nxc();
+                    nxcVar.channel = wp7.k1(qx1Var.e);
+                    nxcVar.participant = wp7.o1(f2);
+                    final byte b3 = 0;
+                    qx1Var.getConnectionsManager().sendRequestTyped(nxcVar, new oc(b2), new xfe() { // from class: dr1
+                        @Override // xfe
+                        public final void a(Object obj, Object obj2) {
+                            switch (b3) {
+                                case 0:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                    qx1 qx1Var2 = qx1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr2 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant != null) {
+                                        qx1Var2.getMessagesController().q4(tL_channels_channelParticipant.users, false);
+                                        qx1Var2.getMessagesController().j4(tL_channels_channelParticipant.chats, false);
+                                        channelParticipantArr2[0] = tL_channels_channelParticipant.participant;
+                                    } else {
+                                        qx1Var2.getClass();
+                                    }
+                                    new sk3(qx1Var2, qx1Var2.e, arrayList, arrayList2, channelParticipantArr2, qx1Var2.i7, (int) qx1Var2.c(), qx1Var2.k4, true, new wd((byte) 10)).show();
+                                    break;
+                                default:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                    qx1 qx1Var3 = qx1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant2 != null) {
+                                        qx1Var3.getMessagesController().q4(tL_channels_channelParticipant2.users, false);
+                                        qx1Var3.getMessagesController().j4(tL_channels_channelParticipant2.chats, false);
+                                        channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                    }
+                                    new sk3(qx1Var3, qx1Var3.e, arrayList, arrayList2, channelParticipantArr3, qx1Var3.i7, (int) qx1Var3.c(), qx1Var3.k4, true, new wd((byte) 10)).show();
+                                    break;
+                            }
+                        }
+                    });
+                    qx1Var.T5(true);
+                    break;
                 }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle.putInt("report_reaction_message_id", vh7Var.i1());
-                    bundle.putLong("report_reaction_from_dialog_id", rx1Var.q6);
-                }
-                rx1Var.presentFragment(new ProfileActivity(bundle, null));
-                rx1Var.T5(true);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                if (j > 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle2.putInt("report_reaction_message_id", vh7Var.i1());
-                    bundle2.putLong("report_reaction_from_dialog_id", rx1Var.q6);
+                    final qx1 qx1Var2 = this.b;
+                    if (j != qx1Var2.getUserConfig().e() && z) {
+                        final ArrayList arrayList3 = new ArrayList(1);
+                        arrayList3.add(hh7Var);
+                        TLObject f22 = qx1Var2.getMessagesController().f2(j);
+                        final ArrayList arrayList4 = new ArrayList(1);
+                        arrayList4.add(f22);
+                        final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
+                        nxc nxcVar2 = new nxc();
+                        nxcVar2.channel = wp7.k1(qx1Var2.e);
+                        nxcVar2.participant = wp7.o1(f22);
+                        final byte b4 = 1;
+                        qx1Var2.getConnectionsManager().sendRequestTyped(nxcVar2, new oc(b2), new xfe() { // from class: dr1
+                            @Override // xfe
+                            public final void a(Object obj, Object obj2) {
+                                switch (b4) {
+                                    case 0:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                        qx1 qx1Var22 = qx1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr22 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant != null) {
+                                            qx1Var22.getMessagesController().q4(tL_channels_channelParticipant.users, false);
+                                            qx1Var22.getMessagesController().j4(tL_channels_channelParticipant.chats, false);
+                                            channelParticipantArr22[0] = tL_channels_channelParticipant.participant;
+                                        } else {
+                                            qx1Var22.getClass();
+                                        }
+                                        new sk3(qx1Var22, qx1Var22.e, arrayList3, arrayList4, channelParticipantArr22, qx1Var22.i7, (int) qx1Var22.c(), qx1Var22.k4, true, new wd((byte) 10)).show();
+                                        break;
+                                    default:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                        qx1 qx1Var3 = qx1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant2 != null) {
+                                            qx1Var3.getMessagesController().q4(tL_channels_channelParticipant2.users, false);
+                                            qx1Var3.getMessagesController().j4(tL_channels_channelParticipant2.chats, false);
+                                            channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                        }
+                                        new sk3(qx1Var3, qx1Var3.e, arrayList3, arrayList4, channelParticipantArr3, qx1Var3.i7, (int) qx1Var3.c(), qx1Var3.k4, true, new wd((byte) 10)).show();
+                                        break;
+                                }
+                            }
+                        });
+                        qx1Var2.T5(true);
+                        break;
+                    }
                 }
-                rx1Var.presentFragment(new ProfileActivity(bundle2, null));
-                rx1Var.T5(true);
                 break;
         }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        rx1 rx1Var = this.b;
-        df[] dfVarArr = {new df(3, rx1Var.Na, rx1Var.getParentActivity())};
-        a5d a5dVar = new a5d();
-        vh7 vh7Var = this.c;
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) vh7Var.k.media;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.question = poll.question;
-        tL_poll.answers = poll.answers;
-        tL_poll.closed = true;
-        a5dVar.media = tL_inputMediaPoll;
-        a5dVar.peer = rx1Var.getMessagesController().n1(rx1Var.q6);
-        a5dVar.id = vh7Var.i1();
-        an.i3(new tp1(rx1Var, dfVarArr, rx1Var.getConnectionsManager().sendRequest(a5dVar, new aq0((Object) rx1Var, (Object) dfVarArr, (Object) a5dVar, (byte) 16)), (byte) 2), 500L);
     }
 }

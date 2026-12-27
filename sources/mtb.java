@@ -1,183 +1,295 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
+import android.app.Activity;
+import android.graphics.Bitmap;
 import android.os.Build;
-import android.view.View;
-import android.widget.ScrollView;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class mtb extends ScrollView implements hrd {
-    public final go H;
-    public final LinearGradient I;
-    public final Paint J;
-    public final Matrix K;
-    public boolean L;
-    public int M;
-    public float N;
-    public int O;
-    public boolean P;
-    public final krd a;
-    public final n7 b;
-    public final int c;
-    public final fla d;
-    public final ArrayList e;
-    public cp5 f;
-    public final btb h;
-    public boolean n;
-    public qhe r;
-    public final go s;
-    public final LinearGradient w;
-    public final Paint x;
-    public final Matrix y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class mtb implements hm9 {
+    public final /* synthetic */ nub a;
 
-    public mtb(Context context, krd krdVar, btb btbVar) {
-        super(context);
-        this.e = new ArrayList();
-        d93 d93Var = d93.h;
-        this.s = new go(this, 0L, 300L, d93Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
-        this.w = linearGradient;
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Matrix();
-        this.H = new go(this, 0L, 300L, d93Var);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
-        this.I = linearGradient2;
-        Paint paint2 = new Paint(1);
-        this.J = paint2;
-        this.K = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = krdVar;
-        this.h = btbVar;
-        setVerticalScrollBarEnabled(false);
-        an.z3(this, ord.v0(null, ord.X5, false));
-        fla flaVar = new fla(this, context);
-        this.d = flaVar;
-        addView(flaVar, tzg.c(-2.0f, -1));
-        n7 n7Var = new n7((byte) 8, context, this);
-        this.b = n7Var;
-        if (Build.VERSION.SDK_INT >= 25) {
-            n7Var.setRevealOnFocusHint(false);
+    public mtb(nub nubVar) {
+        this.a = nubVar;
+    }
+
+    public final void a() {
+        vqb a;
+        nub nubVar = this.a;
+        ArrayList<vqb> content = nubVar.E0.getContent();
+        int i = 0;
+        if (content.size() == 1) {
+            a = content.get(0);
+            nubVar.O1 = a;
+        } else {
+            a = vqb.a(nubVar.E0.getLayout(), nubVar.E0.getContent());
+            nubVar.O1 = a;
         }
-        n7Var.setTextSize(1, 16.0f);
-        qsd.l(n7Var, 34, ord.Gi, krdVar);
-        qsd.X(n7Var, ord.A6, krdVar);
-        int i = ord.Hi;
-        qsd.l(n7Var, 30, i, krdVar);
-        qsd.l(n7Var, 36, i, krdVar);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setInputType(n7Var.getInputType() | e38.F2);
-        n7Var.setSingleLine(true);
-        n7Var.setBackgroundDrawable(null);
-        n7Var.setVerticalScrollBarEnabled(false);
-        n7Var.setHorizontalScrollBarEnabled(false);
-        n7Var.setTextIsSelectable(false);
-        n7Var.setPadding(0, 0, 0, 0);
-        n7Var.setImeOptions(268435462);
-        n7Var.setGravity((qo6.a0 ? 5 : 3) | 16);
-        flaVar.addView(n7Var);
-        n7Var.setHintText(qo6.M0(2131745398, null));
-        this.c = (int) n7Var.getPaint().measureText(qo6.M0(2131745398, null));
-        n7Var.addTextChangedListener(new is6(this, (byte) 19));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float scrollY = getScrollY();
-        canvas.saveLayerAlpha(0.0f, scrollY, getWidth(), getHeight() + r0, e38.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float e = this.s.e(canScrollVertically(-1));
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(0.0f, scrollY);
-        this.w.setLocalMatrix(matrix);
-        Paint paint = this.x;
-        paint.setAlpha((int) (e * 255.0f));
-        canvas.drawRect(0.0f, scrollY, getWidth(), an.M(8.0f) + r0, paint);
-        float e2 = this.H.e(canScrollVertically(1));
-        Matrix matrix2 = this.K;
-        matrix2.reset();
-        matrix2.postTranslate(0.0f, (getHeight() + r0) - an.M(8.0f));
-        this.I.setLocalMatrix(matrix2);
-        Paint paint2 = this.J;
-        paint2.setAlpha((int) (e2 * 255.0f));
-        canvas.drawRect(0.0f, (getHeight() + r0) - an.M(8.0f), getWidth(), getHeight() + r0, paint2);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(150.0f), TLObject.FLAG_31));
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.L) {
-            this.L = false;
-            return false;
+        if (a != null && a.K) {
+            i = 1;
         }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = de9.v(20.0f, this.M, rect.top);
-        rect.bottom = de9.v(50.0f, this.M, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
+        nubVar.S1 = i;
+        jtb jtbVar = nubVar.U0;
+        if (jtbVar != null) {
+            jtbVar.a(i);
+        }
+        ssb.a(nubVar.c, nubVar.O1);
+        nubVar.J(1, true);
     }
 
-    public void setContainerHeight(float f) {
-        this.N = f;
-        fla flaVar = this.d;
-        if (flaVar != null) {
-            flaVar.requestLayout();
+    public final void b() {
+        ArrayList arrayList;
+        nub nubVar = this.a;
+        stb stbVar = nubVar.F0;
+        if (stbVar == null || nubVar.W1 || nubVar.T1 || !stbVar.isInited()) {
+            return;
+        }
+        nub nubVar2 = this.a;
+        if (nubVar2.j0 == 0) {
+            ls5 ls5Var = nubVar2.q1;
+            if (ls5Var != null) {
+                ls5Var.f(true);
+            }
+            if (this.a.q0() && (arrayList = this.a.y2) != null && !arrayList.isEmpty()) {
+                nub nubVar3 = this.a;
+                a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) nubVar3.y2.get(nubVar3.x2)).commit();
+            }
+            this.a.F0.switchCamera();
+            wp7.g1().edit().putBoolean("stories_camera", this.a.F0.isFrontface()).apply();
+            boolean q0 = this.a.q0();
+            ft4 ft4Var = this.a.s;
+            if (q0) {
+                ft4Var.c(null);
+            } else {
+                ft4Var.d();
+            }
         }
     }
 
-    public void setOnSearchTextChange(qhe qheVar) {
-        this.r = qheVar;
+    public final void c() {
+        boolean z;
+        boolean z2;
+        nub nubVar = this.a;
+        if (nubVar.j0 != 0 || nubVar.T1 || nubVar.U1) {
+            return;
+        }
+        Activity activity = nubVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                z2 = (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0) ? false : true;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, q28.y1);
+                }
+            } else {
+                z2 = activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0;
+                if (z2) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, q28.y1);
+                }
+            }
+            z = !z2;
+        } else {
+            z = true;
+        }
+        if (z) {
+            nubVar.d(true);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.n = true;
-        this.b.setText(charSequence);
-        this.n = false;
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        krd krdVar = this.a;
-        n7 n7Var = this.b;
-        if (n7Var != null) {
+    public final void d() {
+        stb stbVar;
+        nub nubVar = this.a;
+        if (nubVar.T1 || nubVar.W1 || nubVar.j0 != 0 || (stbVar = nubVar.F0) == null || !stbVar.isInited()) {
+            return;
+        }
+        nubVar.a1.f(true);
+        File file = nubVar.K1;
+        if (file != null) {
             try {
-                n7Var.setHintColor(ord.u0(ord.Gi, krdVar));
-                int i = ord.Hi;
-                n7Var.setCursorColor(ord.u0(i, krdVar));
-                n7Var.setHandlesColor(ord.u0(i, krdVar));
+                file.delete();
+            } catch (Exception unused) {
+            }
+            nubVar.K1 = null;
+        }
+        ef1 ef1Var = nubVar.G0;
+        if (ef1Var != null) {
+            ef1Var.g(true);
+        }
+        nubVar.K1 = vqb.w(nubVar.c, "jpg");
+        nubVar.T1 = true;
+        nubVar.n();
+        byte b = 0;
+        nubVar.g2 = false;
+        if (nubVar.F0.isFrontface() && nubVar.x2 == 1) {
+            nubVar.o();
+        }
+        if (!nubVar.q0()) {
+            h(null);
+            return;
+        }
+        ft4 ft4Var = nubVar.s;
+        sw9 sw9Var = new sw9(this, (byte) 22);
+        ft4Var.h(ft4Var.p);
+        ft4Var.e(1.0f, 320L, new at4(ft4Var, sw9Var, b));
+    }
+
+    public final void e(boolean z) {
+        nub nubVar = this.a;
+        if (nubVar.V1 || !nubVar.U1) {
+            return;
+        }
+        nubVar.V1 = true;
+        an.i3(new ktb(this, (byte) 0), z ? 0L : 400L);
+    }
+
+    public final void f(Runnable runnable, boolean z) {
+        stb stbVar;
+        nub nubVar = this.a;
+        if (nubVar.U1 || nubVar.V1 || nubVar.W1 || nubVar.j0 != 0 || (stbVar = nubVar.F0) == null || stbVar.getCameraSession() == null) {
+            return;
+        }
+        ls5 ls5Var = nubVar.p1;
+        if (ls5Var != null) {
+            ls5Var.f(true);
+        }
+        ls5 ls5Var2 = nubVar.q1;
+        if (ls5Var2 != null) {
+            ls5Var2.f(true);
+        }
+        nubVar.a1.f(true);
+        nubVar.U1 = true;
+        ef1 ef1Var = nubVar.G0;
+        if (ef1Var != null) {
+            ef1Var.g(true);
+        }
+        File file = nubVar.K1;
+        if (file != null) {
+            try {
+                file.delete();
+            } catch (Exception unused) {
+            }
+            nubVar.K1 = null;
+        }
+        nubVar.K1 = vqb.w(nubVar.c, "mp4");
+        nubVar.n();
+        nubVar.g2 = false;
+        if (nubVar.F0.isFrontface() && nubVar.x2 == 1) {
+            nubVar.o();
+        }
+        if (nubVar.q0()) {
+            nubVar.s.c(new ltb(this, z, runnable));
+        } else {
+            g(runnable, z);
+        }
+    }
+
+    public final void g(Runnable runnable, boolean z) {
+        nub nubVar = this.a;
+        if (nubVar.F0 != null) {
+            CameraController.getInstance().recordVideo(nubVar.F0.getCameraSessionObject(), nubVar.K1, false, new vja(this, (byte) 26), new ltb(this, runnable, z), nubVar.F0, true);
+            if (nubVar.S1 != 1) {
+                nubVar.S1 = 1;
+                nubVar.M0.a(false, true);
+                nubVar.i0(nubVar.S1 == 1, true);
+                nubVar.U0.a(nubVar.S1);
+                im9 im9Var = nubVar.S0;
+                boolean z2 = nubVar.S1 == 1;
+                im9Var.r0 = -1.0f;
+                im9Var.s0 = z2;
+                im9Var.invalidate();
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(ege egeVar) {
+        boolean z;
+        FileOutputStream fileOutputStream;
+        nub nubVar = this.a;
+        int i = nubVar.c;
+        byte b = 1;
+        if (!nubVar.q0()) {
+            nubVar.F0.startTakePictureAnimation(true);
+        }
+        if ((nubVar.F0.isDual() && TextUtils.equals(nubVar.F0.getCameraSession().getCurrentFlashMode(), "off")) || nubVar.E0.i()) {
+            if (!nubVar.E0.i()) {
+                nubVar.F0.pauseAsTakingPicture();
+            }
+            Bitmap bitmap = nubVar.F0.getTextureView().getBitmap();
+            try {
+                fileOutputStream = new FileOutputStream(nubVar.K1.getAbsoluteFile());
+                try {
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
+                } finally {
+                }
             } catch (Exception e) {
-                mk4.g(e, true);
+                e = e;
+                z = false;
+            }
+            try {
+                fileOutputStream.close();
+                z = true;
+            } catch (Exception e2) {
+                e = e2;
+                z = true;
+                lk4.g(e, true);
+                bitmap.recycle();
+                if (z) {
+                }
+            }
+            bitmap.recycle();
+        } else {
+            z = false;
+        }
+        if (z) {
+            ef1 ef1Var = nubVar.G0;
+            if (ef1Var != null) {
+                ef1Var.g(true);
+            }
+            nubVar.T1 = CameraController.getInstance().takePicture(nubVar.K1, true, nubVar.F0.getCameraSessionObject(), new qt9(this, egeVar, (byte) 24));
+            return;
+        }
+        nubVar.T1 = false;
+        ef1 ef1Var2 = nubVar.G0;
+        if (ef1Var2 != null) {
+            ef1Var2.g(false);
+        }
+        vqb m = vqb.m(nubVar.K1, 0);
+        m.J0 = nubVar.z0;
+        m.K0 = nubVar.A0;
+        if (!nubVar.E0.i()) {
+            nubVar.O1 = m;
+            ssb.a(i, m);
+            nubVar.P1 = false;
+            if (egeVar != null) {
+                egeVar.a(new ktb(this, b));
+                return;
+            } else {
+                nubVar.J(1, true);
                 return;
             }
         }
-        an.z3(this, ord.v0(null, ord.X5, false));
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+        nubVar.K1 = null;
+        if (nubVar.E0.l(m)) {
+            vqb a = vqb.a(nubVar.E0.getLayout(), nubVar.E0.getContent());
+            nubVar.O1 = a;
+            ssb.a(i, a);
+            nubVar.P1 = false;
+            if (egeVar != null) {
+                egeVar.a(null);
+            }
+        } else if (egeVar != null) {
+            egeVar.a(null);
+        }
+        nubVar.m0(true);
     }
 }

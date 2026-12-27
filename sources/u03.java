@@ -1,57 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u03 implements View.OnClickListener {
+public final /* synthetic */ class u03 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h13 b;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public /* synthetic */ u03(h13 h13Var, byte b) {
+    public /* synthetic */ u03(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
         this.a = b;
-        this.b = h13Var;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        h13 h13Var = this.b;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
         switch (b) {
             case 0:
-                h13Var.K = false;
-                h13Var.z.invalidate();
-                h13Var.b();
-                break;
-            case 1:
-                Activity activity = h13Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
-                        launchActivity.O().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
-                }
-                h13Var.K = false;
-                h13Var.z.invalidate();
-                h13Var.b();
-                break;
-            case 2:
-                f13 f13Var = h13Var.l;
-                if (f13Var != null) {
-                    f13Var.R();
-                }
-                h13Var.d();
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                 break;
             default:
-                f13 f13Var2 = h13Var.l;
-                if (f13Var2 != null) {
-                    f13Var2.v();
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    break;
                 }
-                h13Var.d();
                 break;
         }
     }

@@ -1,25 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class um3 extends na {
-    public final long c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class um3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vm3 b;
 
-    public um3(long j) {
-        super(0, false);
-        this.c = j;
+    public /* synthetic */ um3(vm3 vm3Var, byte b) {
+        this.a = b;
+        this.b = vm3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vm3 vm3Var = this.b;
+        switch (b) {
+            case 0:
+                no3 no3Var = vm3Var.f0;
+                ValueAnimator valueAnimator = no3Var.n0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                no3Var.o0 = null;
+                break;
+            default:
+                vm3Var.x = false;
+                vm3Var.invalidate();
+                break;
         }
-        return (obj instanceof um3) && this.c == ((um3) obj).c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
     }
 }

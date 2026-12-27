@@ -1,57 +1,22 @@
 // default package
 
-import java.io.InputStream;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ic3 extends InputStream {
-    public final ec3 a;
-    public final kc3 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+public final class ic3 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public ic3(ec3 ec3Var, kc3 kc3Var) {
-        this.a = ec3Var;
-        this.b = kc3Var;
-    }
-
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        if (this.e) {
-            return;
-        }
-        this.a.close();
-        this.e = true;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        i4h.q(!this.e);
-        boolean z = this.d;
-        ec3 ec3Var = this.a;
-        if (!z) {
-            ec3Var.open(this.b);
-            this.d = true;
-        }
-        int read = ec3Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
-        }
-        return bArr[0] & 255;
+    public final jc3 a() {
+        v2h.l(this.a, "The uri must be set.");
+        return new jc3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

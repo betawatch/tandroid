@@ -1,167 +1,54 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.s;
+import android.opengl.GLES20;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class k6a implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ y6a b;
-    public final /* synthetic */ u6a c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ dgc r;
+public final class k6a {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final FloatBuffer l;
 
-    public /* synthetic */ k6a(y6a y6aVar, u6a u6aVar, long j, File file, boolean z, int i, int i2, dgc dgcVar) {
-        this.b = y6aVar;
-        this.c = u6aVar;
-        this.d = j;
-        this.e = file;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = dgcVar;
-    }
-
-    private final void a() {
-        y6a y6aVar = this.b;
-        u6a u6aVar = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        int i = this.h;
-        int i2 = this.n;
-        dgc dgcVar = this.r;
-        synchronized (y6aVar.g) {
-            if (y6aVar.M || u6aVar.d || u6aVar.e) {
-                return;
-            }
-            u6aVar.e = true;
-            ((und) y6aVar.e).b(u6aVar.a, file.length(), file);
-            y6aVar.i.post(new k6a(y6aVar, u6aVar, j, file, z, i, i2, dgcVar));
+    public k6a() {
+        int n = w4a.n(35633, "attribute vec2 aSheet;\nuniform float uCos;\nuniform float uSin;\nuniform vec2 uScale;\nvarying vec2 vSheet;\nvoid main() {\n    float z = aSheet.x * uSin;\n    float w = (3.4 - z) / 3.4;\n    gl_Position = vec4(aSheet.x * uCos * uScale.x, aSheet.y * uScale.y, 0.0, w);\n    vSheet = aSheet;\n}\n");
+        int n2 = w4a.n(35632, "#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vSheet;\nuniform sampler2D uFace;\nuniform sampler2D uFaceOver;\nuniform float uOver;\nuniform float uMirror;\nuniform float uShade;\nuniform float uShaped;\nuniform sampler2D uRadii;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    vec2 p = vec2(vSheet.x, -vSheet.y);\n    float r = uShaped > 0.5 ? shapeRadius(uRadii, p) : 1.0;\n    float m = length(p) - r;\n    float aa = max(fwidth(m), 1e-4);\n    float a = 1.0 - smoothstep(-aa, aa, m);\n    if (a <= 0.0) discard;\n    vec2 uv = vec2(0.5 + 0.5 * vSheet.x * uMirror, 0.5 + 0.5 * vSheet.y);\n    vec3 c = texture2D(uFace, uv).rgb;\n    if (uOver > 0.0) c = mix(c, texture2D(uFaceOver, uv).rgb, uOver);\n    c *= uShade;\n    gl_FragColor = vec4(c * a, a);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.a = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, n);
+        GLES20.glAttachShader(glCreateProgram, n2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aSheet");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] == 0) {
+            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+            GLES20.glDeleteProgram(glCreateProgram);
+            ujd.b(w50.i("Unable to link turn program: ", glGetProgramInfoLog));
+            throw null;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        dgc dgcVar;
-        y6a y6aVar;
-        tnd tndVar;
-        tnd tndVar2;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                y6a y6aVar2 = this.b;
-                u6a u6aVar = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                dgc dgcVar2 = this.r;
-                int i3 = y6aVar2.l0;
-                if (i3 == 10 || i3 == 9) {
-                    return;
-                }
-                y6aVar2.F(8);
-                z4a z4aVar = y6aVar2.o;
-                StringBuilder sb = new StringBuilder("output completed: generation=");
-                sb.append(u6aVar.a);
-                sb.append(", durationMs=");
-                sb.append(j);
-                sb.append(", size=");
-                sb.append(file.length());
-                String str = ", hasAudio=";
-                sb.append(", hasAudio=");
-                sb.append(z);
-                z4aVar.b(sb.toString());
-                y6aVar2.t("completed");
-                hk3 hk3Var = y6aVar2.d;
-                long j2 = u6aVar.a;
-                s sVar = (s) hk3Var.b;
-                j36 j36Var = sVar.e0;
-                if (j36Var == null) {
-                    y6aVar = y6aVar2;
-                } else {
-                    sVar.e0 = null;
-                    sVar.n0 = true;
-                    und undVar = sVar.c0;
-                    if (undVar == 0) {
-                        dgcVar = dgcVar2;
-                        y6aVar = y6aVar2;
-                        tndVar2 = null;
-                    } else {
-                        synchronized (undVar) {
-                            try {
-                                try {
-                                    snd sndVar = (snd) undVar.c.get(Long.valueOf(j2));
-                                    if (sndVar != null) {
-                                        if (!sndVar.e) {
-                                            dgcVar = dgcVar2;
-                                            y6aVar = y6aVar2;
-                                            tndVar = new tnd(Math.max(sndVar.c, file.length()), sndVar.f, sndVar.g, sndVar.h, sndVar.i);
-                                        }
-                                    }
-                                    dgcVar = dgcVar2;
-                                    y6aVar = y6aVar2;
-                                    tndVar = new tnd(file.length(), null, null, null, null);
-                                } catch (Throwable th) {
-                                    th = th;
-                                    str = undVar;
-                                    throw th;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
-                        }
-                        tndVar2 = tndVar;
-                    }
-                    sje o = sVar.o(file, j, tndVar2);
-                    o.u = !z;
-                    o.h = i;
-                    o.k = i;
-                    o.i = i2;
-                    o.l = i2;
-                    o.t = dgcVar;
-                    t17 t17Var = new t17(0, file.getAbsolutePath(), 0, true, 0, 0);
-                    t17Var.x = j36Var.c;
-                    t17Var.y = j36Var.d;
-                    sVar.f.K(t17Var, o, j36Var.a, j36Var.b, false, j36Var.e);
-                    und undVar2 = sVar.c0;
-                    if (undVar2 != null) {
-                        undVar2.d(false);
-                    }
-                    sVar.c0 = null;
-                    MediaController.x().W(false);
-                    if (sVar.g0) {
-                        sVar.g0 = false;
-                        sVar.V = null;
-                    }
-                }
-                if (y6aVar.L) {
-                    y6aVar.A();
-                    return;
-                }
-                return;
-        }
-    }
-
-    public /* synthetic */ k6a(y6a y6aVar, u6a u6aVar, File file, long j, boolean z, int i, int i2, dgc dgcVar) {
-        this.b = y6aVar;
-        this.c = u6aVar;
-        this.e = file;
-        this.d = j;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = dgcVar;
+        this.b = GLES20.glGetUniformLocation(glCreateProgram, "uCos");
+        this.c = GLES20.glGetUniformLocation(glCreateProgram, "uSin");
+        this.d = GLES20.glGetUniformLocation(glCreateProgram, "uScale");
+        this.e = GLES20.glGetUniformLocation(glCreateProgram, "uFace");
+        this.f = GLES20.glGetUniformLocation(glCreateProgram, "uFaceOver");
+        this.g = GLES20.glGetUniformLocation(glCreateProgram, "uOver");
+        this.h = GLES20.glGetUniformLocation(glCreateProgram, "uMirror");
+        this.i = GLES20.glGetUniformLocation(glCreateProgram, "uShade");
+        this.j = GLES20.glGetUniformLocation(glCreateProgram, "uShaped");
+        this.k = GLES20.glGetUniformLocation(glCreateProgram, "uRadii");
+        FloatBuffer m = w50.m(ByteBuffer.allocateDirect(32));
+        this.l = m;
+        m.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
     }
 }

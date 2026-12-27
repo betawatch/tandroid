@@ -1,38 +1,34 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zs7 {
-    public long a;
-    public long b;
+    public final ts4 a;
+    public final s63 b;
+    public final HashMap c;
 
-    public static zs7 a(long j, long j2) {
-        zs7 zs7Var = new zs7();
-        zs7Var.a = j;
-        zs7Var.b = j2;
-        return zs7Var;
+    public zs7(Context context, s63 s63Var) {
+        ts4 ts4Var = new ts4(context);
+        this.c = new HashMap();
+        this.a = ts4Var;
+        this.b = s63Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final synchronized c8e a(String str) {
+        if (this.c.containsKey(str)) {
+            return (c8e) this.c.get(str);
         }
-        if (obj != null && zs7.class == obj.getClass()) {
-            zs7 zs7Var = (zs7) obj;
-            if (this.a == zs7Var.a && this.b == zs7Var.b) {
-                return true;
-            }
+        CctBackendFactory U = this.a.U(str);
+        if (U == null) {
+            return null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+        s63 s63Var = this.b;
+        c8e create = U.create(new gc0((Context) s63Var.b, (wn2) s63Var.c, (wn2) s63Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

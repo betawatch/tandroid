@@ -1,75 +1,108 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.os.Binder;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.view.View;
-import j$.util.Objects;
+import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.RevocationBoundService;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class def {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iv2 b;
+public final class def extends o9f {
+    public final /* synthetic */ byte b = 1;
+    public final Object c;
 
-    public def(iv2 iv2Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(iv2Var);
-                this.b = iv2Var;
-                break;
-            default:
-                Objects.requireNonNull(iv2Var);
-                this.b = iv2Var;
-                break;
+    public def(RevocationBoundService revocationBoundService) {
+        super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
+        this.c = revocationBoundService;
+    }
+
+    public final void T() {
+        if (!t8h.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
+            throw new SecurityException(jl4.p(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
         }
     }
 
-    public final int a() {
-        switch (this.a) {
+    @Override // o9f
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        BasePendingResult basePendingResult;
+        String e;
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                return 1;
+                if (i != 1) {
+                    return false;
+                }
+                Status status = (Status) lef.a(parcel, Status.CREATOR);
+                bk0 bk0Var = (bk0) lef.a(parcel, bk0.CREATOR);
+                lef.b(parcel);
+                h7h.a(status, bk0Var, (TaskCompletionSource) obj);
+                return true;
             default:
-                return 5;
+                RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
+                if (i == 1) {
+                    T();
+                    knb a = knb.a(revocationBoundService);
+                    GoogleSignInAccount b2 = a.b();
+                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
+                    if (b2 != null) {
+                        String e2 = a.e("defaultGoogleSignInAccount");
+                        if (!TextUtils.isEmpty(e2) && (e = a.e(knb.f("googleSignInOptions", e2))) != null) {
+                            try {
+                                googleSignInOptions = GoogleSignInOptions.b(e);
+                            } catch (JSONException unused) {
+                            }
+                        }
+                        googleSignInOptions = null;
+                    }
+                    zi4 a2 = kug.a(revocationBoundService, googleSignInOptions);
+                    if (b2 != null) {
+                        icf icfVar = a2.i;
+                        Context context = a2.a;
+                        boolean z = a2.l() == 3;
+                        wef.a.a("Revoking access", new Object[0]);
+                        String e3 = knb.a(context).e("refreshToken");
+                        wef.b(context);
+                        if (!z) {
+                            uef uefVar = new uef(icfVar, (byte) 1);
+                            icfVar.b.d(1, uefVar);
+                            basePendingResult = uefVar;
+                        } else if (e3 == null) {
+                            ek0 ek0Var = ief.c;
+                            Status status2 = new Status(4, null, null, null);
+                            t2h.a("Status code must not be SUCCESS", !status2.b());
+                            basePendingResult = new xcf(status2);
+                            basePendingResult.a(status2);
+                        } else {
+                            ief iefVar = new ief(e3);
+                            new Thread(iefVar).start();
+                            basePendingResult = iefVar.b;
+                        }
+                        smf.a(basePendingResult, new udf());
+                    } else {
+                        a2.k();
+                    }
+                } else {
+                    if (i != 2) {
+                        return false;
+                    }
+                    T();
+                    xef.d1(revocationBoundService).m1();
+                }
+                return true;
         }
     }
 
-    public final void b() {
-        byte b = this.a;
-        iv2 iv2Var = this.b;
-        switch (b) {
-            case 0:
-                sh8 sh8Var = (sh8) iv2Var.a;
-                pga pgaVar = (pga) sh8Var.b;
-                e8h e8hVar = (e8h) sh8Var.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = e8hVar.R();
-                    qsf.b(R, bundle);
-                    e8hVar.V(R, 2);
-                    mtf.b(bundle, null);
-                    Parcel Q = e8hVar.Q(e8hVar.R(), 8);
-                    cx5 T = v68.T(Q.readStrongBinder());
-                    Q.recycle();
-                    sh8Var.d = (View) v68.U(T);
-                    pgaVar.removeAllViews();
-                    pgaVar.addView((View) sh8Var.d);
-                    break;
-                } catch (RemoteException e) {
-                    yaf.j(e);
-                    return;
-                }
-            default:
-                sh8 sh8Var2 = (sh8) iv2Var.a;
-                sh8Var2.getClass();
-                try {
-                    e8h e8hVar2 = (e8h) sh8Var2.c;
-                    e8hVar2.V(e8hVar2.R(), 3);
-                    break;
-                } catch (RemoteException e2) {
-                    yaf.j(e2);
-                }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public def(TaskCompletionSource taskCompletionSource) {
+        super("com.google.android.gms.auth.api.identity.internal.IBeginSignInCallback", (byte) 2);
+        this.c = taskCompletionSource;
     }
 }

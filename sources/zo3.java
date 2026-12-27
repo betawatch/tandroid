@@ -1,81 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zo3 extends ScrollView {
+public final class zo3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ yp3 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zo3(Context context, byte b) {
-        super(context);
+    public /* synthetic */ zo3(yp3 yp3Var, float f, byte b) {
         this.a = b;
+        this.c = yp3Var;
+        this.b = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = 0;
+        yp3 yp3Var = this.c;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(an.q.y * 0.35f, an.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                super.onAnimationEnd(animator);
+                yp3Var.A3 = null;
+                yp3Var.S = false;
+                yp3Var.U = true;
+                yp3Var.V = true;
+                yp3Var.fragmentView.invalidate();
+                yp3Var.D3 = -(an.M((yp3Var.O ? 81 : 0) + 48) - f);
+                yp3Var.i0[0].setTranslationY(0.0f);
+                while (true) {
+                    xp3[] xp3VarArr = yp3Var.i0;
+                    if (i >= xp3VarArr.length) {
+                        yp3Var.fragmentView.requestLayout();
+                        lp3 lp3Var = yp3Var.b0;
+                        if (lp3Var != null && yp3Var.b.f) {
+                            lp3Var.r.requestFocus();
+                            an.J3(yp3Var.b0.r);
+                            break;
+                        }
+                    } else {
+                        xp3 xp3Var = xp3VarArr[i];
+                        if (xp3Var != null) {
+                            xp3Var.a.requestLayout();
+                        }
+                        i++;
+                    }
+                }
                 break;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), an.M(320.0f)), TLObject.FLAG_31));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), an.M(360.0f)), TLObject.FLAG_31));
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(an.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 4:
-            case 5:
             default:
-                super.onMeasure(i, i2);
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(an.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
+                super.onAnimationEnd(animator);
+                yp3Var.A3 = null;
+                yp3Var.T = 0;
+                yp3Var.S = true;
+                yp3Var.D3 = an.M((yp3Var.O ? 81 : 0) + 48) - f;
+                yp3Var.i0[0].setTranslationY(0.0f);
+                int i2 = 0;
+                while (true) {
+                    xp3[] xp3VarArr2 = yp3Var.i0;
+                    if (i2 >= xp3VarArr2.length) {
+                        yp3Var.I0.l(false, 1.0f);
+                        yp3Var.fragmentView.requestLayout();
+                        break;
+                    } else {
+                        xp3 xp3Var2 = xp3VarArr2[i2];
+                        if (xp3Var2 != null) {
+                            xp3Var2.a.requestLayout();
+                        }
+                        i2++;
+                    }
+                }
         }
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return super.onRequestFocusInDescendants(i, rect);
-        }
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.a) {
-            case 5:
-                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                rect.top = an.M(20.0f) + rect.top;
-                rect.bottom = an.M(50.0f) + rect.bottom;
-                break;
-        }
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

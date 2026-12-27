@@ -1,47 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class e0a implements n04, g0a {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tz9 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class e0a extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ e0a(tz9 tz9Var, byte b) {
-        this.a = b;
-        this.b = tz9Var;
+    static {
+        yae.h(new e0a());
     }
 
-    @Override // n04
-    public final void a(String str) {
-        byte b = this.a;
-        tz9 tz9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    tz9Var.a(tL_inlineButtonTypeUrl);
-                    break;
-                }
-                break;
-            default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    tz9Var.a(tL_inlineButtonTypeCopy);
-                    break;
-                }
-                break;
-        }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        f0a f0aVar = (f0a) view;
+        f0aVar.set((j6c) zaeVar.H);
+        f0aVar.setTranslationLoading(zaeVar.e);
     }
 
-    @Override // g0a
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
+    @Override // yae
+    public final boolean c(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d && zaeVar.H == zaeVar2.H && zaeVar.e == zaeVar2.e;
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        f0a f0aVar = new f0a(i, bqdVar, context);
+        f0aVar.setPadding(an.M(20.0f), 0, an.M(20.0f), an.M(16.0f));
+        return f0aVar;
+    }
+
+    @Override // yae
+    public final boolean e(zae zaeVar, zae zaeVar2) {
+        return zaeVar.d == zaeVar2.d;
     }
 }

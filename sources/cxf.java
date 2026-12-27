@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class cxf implements t68 {
-    public static final cxf a = new cxf();
+public abstract class cxf {
+    public static final eyf a = new eyf();
+    public static final fyf b = new fyf();
 
-    static {
-        ayb.w(ayb.p(kkf.class, new djf(1)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) bag.l(j, obj);
+        if (list instanceof ywf) {
+            unmodifiableList = ((ywf) list).j();
+        } else if (eyf.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        bag.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(ftf ftfVar, ftf ftfVar2, long j);
 }

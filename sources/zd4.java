@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zd4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final c3b d;
+    public boolean a;
+    public iv8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public zd4(int i, int i2, int i3, c3b c3bVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = c3bVar;
+    public zd4(iv8 iv8Var) {
+        this.b = iv8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

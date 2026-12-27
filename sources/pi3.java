@@ -1,379 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class pi3 extends LinearLayout implements hrd {
-    public int H;
-    public final esd a;
-    public xh6 b;
-    public final ri2 c;
-    public final qj9 d;
-    public final hod e;
-    public final hod f;
-    public int h;
-    public final byte n;
-    public byte r;
-    public Boolean s;
-    public nrd w;
-    public boolean x;
-    public e4a y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pi3 implements nz8 {
+    public final /* synthetic */ aj3 a;
+    public final /* synthetic */ vi3 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pi3(Context context, e eVar, int i) {
-        super(context);
-        xh6 xh6Var;
-        krd krdVar = null;
-        this.b = null;
-        this.h = -1;
-        this.s = null;
-        this.n = i;
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, tzg.c(-2.0f, -1));
-        ri2 ri2Var = new ri2(eVar.getCurrentAccount(), 0L, null, (i == 0 || i == -1) ? 0 : 1);
-        this.c = ri2Var;
-        esd esdVar = new esd(getContext(), krdVar, (byte) 5);
-        this.a = esdVar;
-        esdVar.setAdapter(ri2Var);
-        esdVar.setSelectorDrawableColor(0);
-        esdVar.setClipChildren(false);
-        esdVar.setClipToPadding(false);
-        esdVar.setHasFixedSize(true);
-        esdVar.setItemAnimator(null);
-        esdVar.setNestedScrollingEnabled(false);
-        b();
-        esdVar.setFocusable(false);
-        esdVar.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
-        esdVar.setOnItemClickListener(new k0(this, eVar, (byte) 11));
-        it4 it4Var = new it4(getContext(), null);
-        it4Var.setViewType(14);
-        it4Var.setVisibility(0);
-        if (i == 0 || i == -1) {
-            frameLayout.addView(it4Var, tzg.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(esdVar, tzg.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-        } else {
-            frameLayout.addView(it4Var, tzg.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(esdVar, tzg.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-        }
-        esdVar.setEmptyView(it4Var);
-        esdVar.a2 = true;
-        esdVar.b2 = false;
-        if (i == 0) {
-            qj9 qj9Var = new qj9(R.raw.sun_outline, an.M(28.0f), an.M(28.0f), true, null);
-            this.d = qj9Var;
-            qj9Var.h = true;
-            qj9Var.d0 = true;
-            qj9Var.j();
-            hod hodVar = new hod(context);
-            this.e = hodVar;
-            int i2 = ord.c6;
-            e4a d0 = ord.d0(ord.v0(null, i2, false), 2, -1);
-            msd M = qsd.M(i2);
-            hodVar.setBackground(d0);
-            qsd.j(hodVar, d0, null, M, null);
-            addView(hodVar, tzg.c(-2.0f, -1));
-            hod hodVar2 = new hod(context);
-            this.f = hodVar2;
-            hodVar2.o(R.drawable.msg_colors, qo6.M0(2131745047, null), false);
-            addView(hodVar2, tzg.c(-2.0f, -1));
-            hodVar.setOnClickListener(new ni3(this, eVar, r9));
-            qj9Var.h = true;
-            hodVar2.setOnClickListener(new t91(eVar, (byte) 29));
-            if (ord.j1()) {
-                hodVar.p(qo6.M0(2131745022, null), qj9Var, true);
-                hodVar.y += 2;
-            } else {
-                qj9Var.I(qj9Var.e[0] - 1);
-                hodVar.p(qo6.M0(2131745023, null), qj9Var, true);
-                hodVar.y += 2;
-            }
-        }
-        if (!q57.e0(eVar.getCurrentAccount()).E0.isEmpty()) {
-            ArrayList arrayList = new ArrayList(q57.e0(eVar.getCurrentAccount()).E0);
-            if (i == 0) {
-                b64 b64Var = new b64(eVar.getCurrentAccount());
-                b64Var.e = "🎨";
-                b64Var.c = vsd.d("🎨");
-                b64Var.d = TLRPC.ChatTheme.ofEmoticon(b64Var.e);
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                String string = sharedPreferences.getString("lastDayCustomTheme", null);
-                int i3 = sharedPreferences.getInt("lastDayCustomThemeAccentId", -1);
-                int i4 = 99;
-                String str = "Blue";
-                if (string == null || ord.Q0(string) == null) {
-                    string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    nrd Q0 = ord.Q0(string);
-                    if (Q0 == null) {
-                        i3 = 99;
-                        string = "Blue";
-                    } else {
-                        i3 = Q0.c0;
-                    }
-                    sharedPreferences.edit().putString("lastDayCustomTheme", string).apply();
-                } else if (i3 == -1) {
-                    i3 = ord.Q0(string).j0;
-                }
-                if (i3 != -1) {
-                    str = string;
-                    i4 = i3;
-                }
-                String string2 = sharedPreferences.getString("lastDarkCustomTheme", null);
-                int i5 = sharedPreferences.getInt("lastDarkCustomThemeAccentId", -1);
-                String str2 = "Dark Blue";
-                if (string2 == null || ord.Q0(string2) == null) {
-                    string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    nrd Q02 = ord.Q0(string2);
-                    if (Q02 == null) {
-                        i5 = 0;
-                        string2 = "Dark Blue";
-                    } else {
-                        i5 = Q02.c0;
-                    }
-                    sharedPreferences.edit().putString("lastDarkCustomTheme", string2).apply();
-                } else if (i5 == -1) {
-                    i5 = ord.Q0(str).j0;
-                }
-                if (i5 == -1) {
-                    i5 = 0;
-                } else {
-                    str2 = string2;
-                }
-                a64 a64Var = new a64();
-                a64Var.a = ord.Q0(str);
-                a64Var.e = i4;
-                b64Var.f.add(a64Var);
-                b64Var.f.add(null);
-                a64 a64Var2 = new a64();
-                a64Var2.a = ord.Q0(str2);
-                a64Var2.e = i5;
-                b64Var.f.add(a64Var2);
-                b64Var.f.add(null);
-                b64Var.n(eVar.getCurrentAccount());
-                si2 si2Var = new si2(b64Var);
-                si2Var.c = ord.j1() ? (byte) 0 : (byte) 2;
-                arrayList.add(si2Var);
-            }
-            ri2Var.d = arrayList;
-            ri2Var.f();
-        }
-        a();
-        c();
-        updateColors();
-        int i6 = this.h;
-        if (i6 < 0 || (xh6Var = this.b) == null) {
-            return;
-        }
-        xh6Var.g1(i6, an.M(16.0f));
+    public /* synthetic */ pi3(aj3 aj3Var, vi3 vi3Var) {
+        this.a = aj3Var;
+        this.b = vi3Var;
     }
 
-    public final void a() {
-        ArrayList arrayList;
-        byte b;
-        byte b2;
-        this.w = ord.I;
-        this.x = ord.j1();
-        byte b3 = this.n;
-        if (b3 == 0 || b3 == -1) {
-            this.r = ord.j1() ? (byte) 0 : (byte) 2;
-        } else if (ord.I.k().equals("Blue")) {
-            this.r = (byte) 0;
-        } else if (ord.I.k().equals("Day")) {
-            this.r = (byte) 1;
-        } else if (ord.I.k().equals("Night")) {
-            this.r = (byte) 2;
-        } else if (ord.I.k().equals("Dark Blue")) {
-            this.r = (byte) 3;
-        } else {
-            if (ord.j1() && ((b2 = this.r) == 2 || b2 == 3)) {
-                this.r = (byte) 0;
-            }
-            if (!ord.j1() && ((b = this.r) == 0 || b == 1)) {
-                this.r = (byte) 2;
-            }
-        }
-        ri2 ri2Var = this.c;
-        if (ri2Var.d != null) {
-            int i = 0;
-            while (true) {
-                int size = ri2Var.d.size();
-                arrayList = ri2Var.d;
-                if (i >= size) {
-                    break;
-                }
-                ((si2) arrayList.get(i)).c = this.r;
-                i++;
-            }
-            ri2Var.m(0, arrayList.size());
-        }
-        c();
-    }
-
-    public final void b() {
-        Point point = an.q;
-        boolean z = point.y > point.x;
-        Boolean bool = this.s;
-        if (bool == null || bool.booleanValue() != z) {
-            esd esdVar = this.a;
-            byte b = this.n;
-            if (b != 0 && b != -1) {
-                int i = z ? 3 : 9;
-                xh6 xh6Var = this.b;
-                if (xh6Var instanceof rh5) {
-                    ((rh5) xh6Var).x1(i);
-                } else {
-                    esdVar.setHasFixedSize(false);
-                    getContext();
-                    rh5 rh5Var = new rh5(i);
-                    rh5Var.O = new oi3((byte) 0);
-                    this.b = rh5Var;
-                    esdVar.setLayoutManager(rh5Var);
-                }
-            } else if (this.b == null) {
-                getContext();
-                xh6 xh6Var2 = new xh6(0, false);
-                this.b = xh6Var2;
-                esdVar.setLayoutManager(xh6Var2);
-            }
-            this.s = Boolean.valueOf(z);
-        }
-    }
-
-    public final void c() {
-        ri2 ri2Var = this.c;
-        if (ri2Var.d == null) {
-            return;
-        }
-        this.h = -1;
-        int i = 0;
-        while (true) {
-            if (i >= ri2Var.d.size()) {
-                break;
-            }
-            TLRPC.TL_theme tL_theme = ((a64) ((si2) ri2Var.d.get(i)).a.f.get(this.r)).b;
-            nrd j = ((si2) ri2Var.d.get(i)).a.j(this.r);
-            if (tL_theme != null) {
-                if (ord.I.a.equals(ord.p0(tL_theme.settings.get(((a64) ((si2) ri2Var.d.get(i)).a.f.get(this.r)).d)))) {
-                    LongSparseArray longSparseArray = ord.I.g0;
-                    if (longSparseArray != null) {
-                        mrd mrdVar = (mrd) longSparseArray.get(tL_theme.id);
-                        if (mrdVar != null && mrdVar.a == ord.I.c0) {
-                            this.h = i;
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
+    
+        if (r7.b != false) goto L37;
+     */
+    @Override // nz8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean apply(Object obj) {
+        Boolean bool;
+        r6b r6bVar;
+        bx4 bx4Var = (bx4) obj;
+        aj3 aj3Var = this.a;
+        aj3Var.getClass();
+        if (this.b.A0 && ((bool = aj3Var.k) == null || !bool.booleanValue())) {
+            int i = bx4Var.N;
+            if (i != -1 && i > 2) {
+                String str = bx4Var.t;
+                if (str != null) {
+                    switch (str) {
+                        case "audio/eac3-joc":
+                        case "audio/ac3":
+                        case "audio/ac4":
+                        case "audio/eac3":
+                            if (Build.VERSION.SDK_INT >= 32) {
+                                r6b r6bVar2 = aj3Var.i;
+                                if (r6bVar2 != null) {
+                                    break;
+                                }
+                            }
                             break;
-                        }
-                    } else {
-                        this.h = i;
-                        break;
-                    }
-                } else {
-                    continue;
-                }
-                i++;
-            } else {
-                if (j != null) {
-                    if (ord.I.a.equals(j.k())) {
-                        if (((a64) ((si2) ri2Var.d.get(i)).a.f.get(this.r)).e == ord.I.c0) {
-                            this.h = i;
+                        default:
+                            if (Build.VERSION.SDK_INT >= 32 || (r6bVar = aj3Var.i) == null || !r6bVar.b || !r6bVar.c() || !aj3Var.i.d() || !aj3Var.i.a(aj3Var.j, bx4Var)) {
+                                return false;
+                            }
                             break;
-                        }
-                    } else {
-                        continue;
                     }
-                } else {
-                    continue;
                 }
-                i++;
-            }
-        }
-        if (this.h == -1 && this.n != 3) {
-            this.h = ri2Var.d.size() - 1;
-        }
-        int i2 = 0;
-        while (i2 < ri2Var.d.size()) {
-            ((si2) ri2Var.d.get(i2)).d = i2 == this.h;
-            i2++;
-        }
-        ri2Var.E(this.h);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        b();
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        super.setBackgroundColor(i);
-        updateColors();
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        nrd nrdVar;
-        qj9 qj9Var;
-        if (this.c != null && (nrdVar = this.w) != null && (nrdVar != ord.I || this.x != ord.j1())) {
-            a();
-            if (this.e != null && (qj9Var = this.d) != null) {
-                if (!qj9Var.m0) {
-                    this.d.I(ord.j1() ? 0 : this.d.e[0] - 1);
+                if (Build.VERSION.SDK_INT >= 32) {
                 }
-                this.e.p(qo6.M0(ord.j1() ? 2131745022 : 2131745023, null), this.d, true);
-                this.e.y += 2;
+                return false;
             }
         }
-        byte b = this.n;
-        if (b == 0 || b == -1) {
-            qj9 qj9Var2 = this.d;
-            if (qj9Var2 != null) {
-                qj9Var2.setColorFilter(new PorterDuffColorFilter(ord.v0(null, ord.k6, false), PorterDuff.Mode.SRC_IN));
-            }
-            hod hodVar = this.e;
-            if (hodVar != null) {
-                ord.G1(hodVar.getBackground(), ord.v0(null, ord.c6, false), true);
-                this.e.g(-1, ord.k6);
-            }
-            if (this.f != null) {
-                int v0 = ord.v0(null, ord.X5, false);
-                int v02 = ord.v0(null, ord.c6, false);
-                e4a e4aVar = this.y;
-                if (g19.B(e4aVar) && this.f.getBackground() == e4aVar && e4aVar.getNumberOfLayers() > 0 && (e4aVar.getDrawable(0) instanceof ColorDrawable)) {
-                    ((ColorDrawable) e4aVar.getDrawable(0)).setColor(v0);
-                    if (v02 != this.H) {
-                        this.H = v02;
-                        e4aVar.setColor(ColorStateList.valueOf(v02));
-                    }
-                } else {
-                    hod hodVar2 = this.f;
-                    e4a e0 = ord.e0(v0, v02);
-                    this.y = e0;
-                    hodVar2.setBackground(e0);
-                    this.H = v02;
-                }
-                hod hodVar3 = this.f;
-                int i = ord.k6;
-                hodVar3.g(i, i);
-            }
-        }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+        return true;
     }
 }

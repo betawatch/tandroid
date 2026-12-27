@@ -1,132 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class a62 extends jo9 {
-    public final int r = mfe.w0;
-    public final Context s;
-    public final /* synthetic */ g62 w;
+public final /* synthetic */ class a62 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b62 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public a62(g62 g62Var, Context context) {
-        this.w = g62Var;
-        this.s = context;
+    public /* synthetic */ a62(b62 b62Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = b62Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // jo9
-    public final int M(int i) {
-        if (i == 0 || i == R() - 1) {
-            return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                b62 b62Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                b62Var.getClass();
+                an.h3(new a62(b62Var, str, i, (byte) 1));
+                break;
+            default:
+                b62 b62Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                b62Var2.getClass();
+                int i3 = aee.w0;
+                Utilities.g.b(new a21(b62Var2, str2, new ArrayList(a03.r(i3).c0.values()), new ArrayList(a03.r(i3).i0), i3, i2));
+                break;
         }
-        int i2 = i - 1;
-        int i3 = this.r;
-        HashMap hashMap = b03.r(i3).f0;
-        ArrayList arrayList = b03.r(i3).g0;
-        if (i2 < arrayList.size()) {
-            return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
-        }
-        return 0;
-    }
-
-    @Override // jo9
-    public final Object O(int i, int i2) {
-        if (i == 0) {
-            return null;
-        }
-        int i3 = i - 1;
-        int i4 = this.r;
-        HashMap hashMap = b03.r(i4).f0;
-        ArrayList arrayList = b03.r(i4).g0;
-        if (i3 < arrayList.size()) {
-            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
-            if (i2 < arrayList2.size()) {
-                return arrayList2.get(i2);
-            }
-        }
-        return null;
-    }
-
-    @Override // jo9
-    public final int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        return i == R() - 1 ? 2 : 0;
-    }
-
-    @Override // jo9
-    public final int R() {
-        return b03.r(this.r).g0.size() + 2;
-    }
-
-    @Override // jo9
-    public final boolean V(int i, int i2, pp9 pp9Var) {
-        if (i == 0 || i == R() - 1) {
-            return false;
-        }
-        int i3 = this.r;
-        return i2 < ((ArrayList) b03.r(i3).f0.get(b03.r(i3).g0.get(i + (-1)))).size();
-    }
-
-    @Override // jo9
-    public final void W(int i, int i2, pp9 pp9Var) {
-        TLRPC.User user;
-        if (pp9Var.f == 0) {
-            f62 f62Var = (f62) pp9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == R() - 2 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof yz2) {
-                yz2 yz2Var = (yz2) O;
-                user = yz2Var.m;
-                if (user == null) {
-                    f62Var.setCurrentId(yz2Var.a);
-                    f62Var.a(null, b03.m(0, yz2Var.i, yz2Var.j), new y52(yz2Var, (byte) 0), z);
-                    user = null;
-                }
-            } else {
-                user = (TLRPC.User) O;
-            }
-            if (user != null) {
-                f62Var.a(user, null, new z52(user, (byte) 0), z);
-            }
-            boolean containsKey = this.w.Q.containsKey(w52.a(O));
-            wk2 wk2Var = f62Var.d;
-            if (wk2Var.getVisibility() != 0) {
-                wk2Var.setVisibility(0);
-            }
-            wk2Var.a(containsKey, false);
-        }
-    }
-
-    @Override // jo9, to9
-    public final void f() {
-        X(false);
-        this.w.g0();
-    }
-
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View f62Var;
-        Context context = this.s;
-        if (i == 0) {
-            f62Var = new f62(context, this.w.c);
-        } else if (i != 1) {
-            f62Var = new View(context);
-            f62Var.setTag(-33024);
-        } else {
-            f62Var = new View(context);
-            f62Var.setLayoutParams(new bp9(-1, an.M(56.0f)));
-            f62Var.setTag(-33024);
-        }
-        return new yn9(f62Var);
     }
 }

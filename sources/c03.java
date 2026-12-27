@@ -1,53 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class c03 extends LinearLayout {
-    public final vg0 a;
+public final /* synthetic */ class c03 implements m28 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public c03(Context context) {
-        super(context);
-        setOrientation(1);
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        vg0Var.setImageDrawable(new ao6(vg0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", an.M(110.0f), an.M(110.0f)));
-        if (!an.S1()) {
-            addView(vg0Var, tzg.r(e38.u1, e38.u1, 49));
-        }
-        TextView k = de9.k(context, 1, 20.0f);
-        qsd.X(k, ord.A6, null);
-        k.setGravity(1);
-        k.setText(qo6.M0(2131747788, null));
-        k.setTypeface(an.o());
-        addView(k, tzg.t(-2, -2, 49, 0, 15, 0, 7));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 14.0f);
-        qsd.X(textView, ord.W6, null);
-        textView.setGravity(1);
-        textView.setText(qo6.M0(2131747787, null));
-        textView.setMaxWidth(an.M(260.0f));
-        textView.setLineSpacing(an.M(2.0f), 1.0f);
-        addView(textView, tzg.t(-2, -2, 49, 0, 0, 0, 19));
-        z71 z71Var = new z71(null, context, true);
-        z71Var.setUseWrapContent(true);
-        z71Var.f();
-        z71Var.setPadding(an.M(28.0f), 0, an.M(28.0f), 0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
-        spannableStringBuilder.setSpan(new hr2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) qo6.M0(2131747917, null));
-        z71Var.i(spannableStringBuilder, false, true);
-        addView(z71Var, tzg.r(-2, 44, 49));
+    public /* synthetic */ c03(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.setImageDrawable(new qj9(R.raw.utyan_empty, an.M(110.0f), an.M(110.0f)));
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        za zaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                s50 s50Var = (s50) obj;
+                if (i == 25) {
+                    s50Var.o(false);
+                    break;
+                }
+                break;
+            case 1:
+                wod wodVar = (wod) obj;
+                if (i == 269) {
+                    wodVar.getTextView().invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                bf5 bf5Var = (bf5) obj;
+                if (bf5Var.p >= 0 && bf5Var.i()) {
+                    bf5Var.r();
+                    break;
+                }
+                break;
+            case 3:
+                ((vz0) obj).invalidate();
+                break;
+            case 4:
+                wg9 wg9Var = (wg9) obj;
+                if (objArr.length > 1 && objArr[1] == wg9Var.n2) {
+                    wg9Var.y0();
+                    break;
+                }
+                break;
+            case 5:
+                hmd hmdVar = (hmd) obj;
+                if (i == 263) {
+                    an.h3(new ptb(hmdVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 6:
+                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
+                break;
+            default:
+                vze vzeVar = (vze) obj;
+                if (!vzeVar.r && (zaVar = vzeVar.a) != null) {
+                    zaVar.j3.O(true);
+                    break;
+                }
+                break;
+        }
     }
 }

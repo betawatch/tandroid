@@ -1,39 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eka extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final /* synthetic */ gka d;
+public final class eka extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ fka c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eka(gka gkaVar, Context context) {
-        super(context);
-        this.d = gkaVar;
-        this.a = new Paint(1);
-        this.b = ord.u0(ord.b5, gkaVar.K0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(68.0f), new int[]{ord.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public /* synthetic */ eka(fka fkaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = fkaVar;
+        this.b = arrayList;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int u0 = ord.u0(ord.b5, this.d.K0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(68.0f), new int[]{ord.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fka fkaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    fkaVar.removeView((View) arrayList.get(i));
+                }
+                fkaVar.getClass();
+                fkaVar.h.clear();
+                fkaVar.b = null;
+                fkaVar.c = false;
+                ((gka) fkaVar.n).b.setAllowDrawCursor(true);
+                break;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    fkaVar.removeView((View) arrayList.get(i2));
+                }
+                fkaVar.h.clear();
+                fkaVar.b = null;
+                fkaVar.c = false;
+                ((gka) fkaVar.n).b.setAllowDrawCursor(true);
+                break;
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

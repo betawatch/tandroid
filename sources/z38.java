@@ -1,195 +1,217 @@
 // default package
 
-import android.app.Notification;
-import android.content.res.ColorStateList;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.TextAppearanceSpan;
-import java.util.ArrayList;
-import java.util.Locale;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class z38 extends a48 {
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final sn8 g;
-    public String h;
-    public Boolean i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class z38 extends d01 implements m28 {
+    public final y38 k1;
+    public final ti9 l1;
+    public ege m1;
 
-    public z38() {
-        sn8 sn8Var = new sn8();
-        sn8Var.a = "";
-        sn8Var.b = null;
-        sn8Var.c = null;
-        sn8Var.d = null;
-        sn8Var.e = false;
-        sn8Var.f = false;
-        this.g = sn8Var;
-    }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public z38(Context context, boolean z, ege egeVar) {
+        super(context, false);
+        this.m1 = egeVar;
+        final byte b = 1;
+        LinearLayout j = dd9.j(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ti9 ti9Var = new ti9(context);
+        this.l1 = ti9Var;
+        ti9Var.setScaleType(ImageView.ScaleType.CENTER);
+        ti9Var.f(R.raw.silent_unmute, 46, 46, null);
+        ti9Var.d();
+        int M = an.M(72.0f);
+        int i = fqd.xi;
+        ShapeDrawable I = fqd.I(M, fqd.v0(null, i, false));
+        drd M2 = hrd.M(i);
+        ti9Var.setBackground(I);
+        hrd.j(ti9Var, I, M2, null, null);
+        frameLayout.addView(ti9Var, hyg.e(72, 72, 17));
+        y38 y38Var = new y38(context);
+        this.k1 = y38Var;
+        frameLayout.addView(y38Var, hyg.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        y38Var.a(0);
+        final Object[] objArr = 0 == true ? 1 : 0;
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: x38
+            public final /* synthetic */ z38 b;
 
-    @Override // a48
-    public final void a(Bundle bundle) {
-        super.a(bundle);
-        sn8 sn8Var = this.g;
-        bundle.putCharSequence("android.selfDisplayName", sn8Var.a);
-        bundle.putBundle("android.messagingStyleUser", sn8Var.b());
-        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
-        if (this.h != null && this.i.booleanValue()) {
-            bundle.putCharSequence("android.conversationTitle", this.h);
-        }
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            bundle.putParcelableArray("android.messages", y38.a(arrayList));
-        }
-        ArrayList arrayList2 = this.f;
-        if (!arrayList2.isEmpty()) {
-            bundle.putParcelableArray("android.messages.historic", y38.a(arrayList2));
-        }
-        Boolean bool = this.i;
-        if (bool != null) {
-            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0125  */
-    @Override // a48
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(k61 k61Var) {
-        boolean booleanValue;
-        y38 y38Var;
-        boolean z;
-        int size;
-        Notification.Builder builder = (Notification.Builder) k61Var.c;
-        r38 r38Var = this.a;
-        int i = 0;
-        if (r38Var == null || r38Var.a.getApplicationInfo().targetSdkVersion >= 28 || this.i != null) {
-            Boolean bool = this.i;
-            if (bool != null) {
-                booleanValue = bool.booleanValue();
+            {
+                this.b = this;
             }
-            booleanValue = false;
-        } else {
-            if (this.h != null) {
-                booleanValue = true;
-            }
-            booleanValue = false;
-        }
-        this.i = Boolean.valueOf(booleanValue);
-        int i2 = Build.VERSION.SDK_INT;
-        ArrayList arrayList = this.e;
-        if (i2 >= 24) {
-            sn8 sn8Var = this.g;
-            Notification.MessagingStyle a = i2 >= 28 ? v38.a(fq.G(sn8Var)) : t38.b(sn8Var.a);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                t38.a(a, ((y38) obj).b());
-            }
-            if (Build.VERSION.SDK_INT >= 26) {
-                ArrayList arrayList2 = this.f;
-                int size3 = arrayList2.size();
-                while (i < size3) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    u38.a(a, ((y38) obj2).b());
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr;
+                z38 z38Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ti9 ti9Var2 = z38Var.l1;
+                        if (!ti9Var2.b()) {
+                            ti9Var2.setProgress(0.0f);
+                            ti9Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        ege egeVar2 = z38Var.m1;
+                        if (egeVar2 != null) {
+                            egeVar2.a(Boolean.TRUE);
+                            z38Var.m1 = null;
+                        }
+                        z38Var.dismiss();
+                        break;
                 }
             }
-            if (this.i.booleanValue() || Build.VERSION.SDK_INT >= 28) {
-                t38.c(a, this.h);
+        });
+        j.addView(frameLayout, hyg.o(-1, q28.u1));
+        TextView textView = new TextView(context);
+        int i2 = fqd.d5;
+        hrd.X(textView, i2, null);
+        textView.setTypeface(an.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(oo6.M0(2131747451, null));
+        textView.setPadding(an.M(30.0f), 0, an.M(30.0f), 0);
+        j.addView(textView, hyg.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        hrd.X(textView2, i2, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(oo6.M0(2131747452, null));
+        textView2.setPadding(an.M(30.0f), an.M(10.0f), an.M(30.0f), an.M(21.0f));
+        j.addView(textView2, hyg.o(-1, -2));
+        j.addView(new b6(R.drawable.msg_message_s, context, oo6.M0(2131747455, null)), hyg.o(-1, -2));
+        j.addView(new b6(R.drawable.msg_members_list2, context, oo6.M0(2131747454, null)), hyg.o(-1, -2));
+        j.addView(new b6(R.drawable.msg_customize_s, context, oo6.M0(2131747453, null)), hyg.o(-1, -2));
+        this.Q = j;
+        G(fqd.b5);
+        TextView textView3 = new TextView(context);
+        textView3.setText(oo6.M0(z ? 2131747449 : 2131747450, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(an.o());
+        textView3.setTextSize(1, 14.0f);
+        hrd.X(textView3, fqd.Bi, null);
+        f3a e = xpd.e(fqd.v0(null, i, false), 24.0f);
+        drd M3 = hrd.M(i);
+        drd e2 = hrd.e(i);
+        textView3.setBackground(e);
+        hrd.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: x38
+            public final /* synthetic */ z38 b;
+
+            {
+                this.b = this;
             }
-            if (Build.VERSION.SDK_INT >= 28) {
-                v38.b(a, this.i.booleanValue());
-            }
-            a.setBuilder(builder);
-            return;
-        }
-        int size4 = arrayList.size() - 1;
-        while (true) {
-            if (size4 >= 0) {
-                y38Var = (y38) arrayList.get(size4);
-                if (!TextUtils.isEmpty(y38Var.c.a)) {
-                    break;
-                } else {
-                    size4--;
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                z38 z38Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ti9 ti9Var2 = z38Var.l1;
+                        if (!ti9Var2.b()) {
+                            ti9Var2.setProgress(0.0f);
+                            ti9Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        ege egeVar2 = z38Var.m1;
+                        if (egeVar2 != null) {
+                            egeVar2.a(Boolean.TRUE);
+                            z38Var.m1 = null;
+                        }
+                        z38Var.dismiss();
+                        break;
                 }
-            } else {
-                y38Var = !arrayList.isEmpty() ? (y38) w50.g(1, arrayList) : null;
+            }
+        });
+        j.addView(textView3, hyg.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i3 = 0; i3 < 4; i3++) {
+            try {
+                q28.f(i3).b(this, 2);
+            } catch (Exception unused) {
             }
         }
-        if (this.h != null && this.i.booleanValue()) {
-            builder.setContentTitle(this.h);
-        } else if (y38Var != null) {
-            builder.setContentTitle("");
-            builder.setContentTitle(y38Var.c.a);
-        }
-        if (y38Var != null) {
-            builder.setContentText(this.h != null ? d(y38Var) : y38Var.a);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (this.h == null) {
-            for (int size5 = arrayList.size() - 1; size5 >= 0; size5--) {
-                if (((y38) arrayList.get(size5)).c.a != null) {
-                }
-            }
-            z = false;
-            for (size = arrayList.size() - 1; size >= 0; size--) {
-                y38 y38Var2 = (y38) arrayList.get(size);
-                CharSequence d = z ? d(y38Var2) : y38Var2.a;
-                if (size != arrayList.size() - 1) {
-                    spannableStringBuilder.insert(0, (CharSequence) "\n");
-                }
-                spannableStringBuilder.insert(0, d);
-            }
-            new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
-        }
-        z = true;
-        while (size >= 0) {
-        }
-        new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
     }
 
-    @Override // a48
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    public static boolean A0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) {
+            return false;
+        }
+        long j = wp7.g1().getLong("askNotificationsAfter", -1L);
+        if (j != -2) {
+            return j < 0 || System.currentTimeMillis() >= j;
+        }
+        return false;
     }
 
-    public final SpannableStringBuilder d(y38 y38Var) {
-        String str = lk0.b;
-        lk0 lk0Var = TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1 ? lk0.e : lk0.d;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence charSequence = y38Var.c.a;
-        int i = -16777216;
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = this.g.a;
-            int i2 = this.a.w;
-            if (i2 != 0) {
-                i = i2;
+    public static void z0() {
+        long j = wp7.g1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
             }
         }
-        SpannableStringBuilder c = lk0Var.c(charSequence);
-        spannableStringBuilder.append((CharSequence) c);
-        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
-        CharSequence charSequence2 = y38Var.a;
-        if (charSequence2 == null) {
-            charSequence2 = "";
-        }
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) lk0Var.c(charSequence2));
-        return spannableStringBuilder;
+        wp7.g1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
     }
 
-    public z38(sn8 sn8Var) {
-        if (!TextUtils.isEmpty(sn8Var.a)) {
-            this.g = sn8Var;
-        } else {
-            po6.j("User's name must not be empty.");
-            throw null;
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = wp7.A5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += ms7.b0(i5).O;
+                }
+                if (this.k1.a(i4)) {
+                    ti9 ti9Var = this.l1;
+                    if (ti9Var.b()) {
+                        return;
+                    }
+                    ti9Var.setProgress(0.0f);
+                    ti9Var.d();
+                }
+            }
         }
+    }
+
+    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        ege egeVar = this.m1;
+        if (egeVar != null) {
+            egeVar.a(Boolean.FALSE);
+            this.m1 = null;
+            z0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                q28.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

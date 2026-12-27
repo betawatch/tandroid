@@ -1,54 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class fhe {
-    public static final dhe a;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 
-    static {
-        a = (ree.e && ree.d && !ql.a()) ? new dhe((byte) 1) : new dhe((byte) 0);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fhe extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
+
+    public fhe(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new ehe(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
-        }
-        if (i2 >= length) {
-            return i2;
-        }
-        yaf.h(i2 + 4294967296L);
-        return 0;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        ghe gheVar = new ghe();
+        gheVar.b = (VectorDrawable) this.a.newDrawable();
+        return gheVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        ghe gheVar = new ghe();
+        gheVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return gheVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        ghe gheVar = new ghe();
+        gheVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return gheVar;
     }
 }

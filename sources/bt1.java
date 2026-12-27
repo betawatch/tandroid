@@ -1,25 +1,35 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bt1 extends i54 {
-    public final /* synthetic */ rx1 P1;
+public final class bt1 extends o8 {
+    public final /* synthetic */ qx1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bt1(rx1 rx1Var, e eVar, Activity activity, krd krdVar, ArrayList arrayList) {
-        super(eVar, activity, krdVar, arrayList);
-        this.P1 = rx1Var;
+    public bt1(qx1 qx1Var, zs1 zs1Var) {
+        super(zs1Var, -2, -2);
+        this.p = qx1Var;
     }
 
-    @Override // i54, d01, android.app.Dialog, android.content.DialogInterface, si0
+    @Override // o8, android.widget.PopupWindow
     public final void dismiss() {
-        super.dismiss();
-        rx1 rx1Var = this.P1;
-        rx1Var.getClass();
-        rx1Var.F6(false, true, 0.0f);
+        d(true);
+        qx1 qx1Var = this.p;
+        if (qx1Var.p9 == this) {
+            qx1Var.p9 = null;
+            qx1Var.u9 = null;
+            qx1Var.t9 = null;
+            qx1Var.G0.R = true;
+            if (qx1Var.q9) {
+                qx1Var.F6(false, true, 0.0f);
+            } else {
+                qx1Var.q9 = true;
+            }
+            du1 du1Var = qx1Var.e0;
+            if (du1Var == null || du1Var.getEditField() == null) {
+                return;
+            }
+            qx1Var.e0.getEditField().setAllowDrawCursor(true);
+        }
     }
 }

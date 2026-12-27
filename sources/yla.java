@@ -1,38 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class yla extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ama b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yla(ama amaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = amaVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class yla implements vn1 {
+    @Override // vn1
+    public final boolean X0(yn1 yn1Var, float f, float f2) {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ama amaVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(amaVar.d.e), TLObject.FLAG_30));
-                break;
-            default:
-                ema emaVar = amaVar.d;
-                int i3 = emaVar.y.J;
-                if (i3 >= emaVar.r.getPaddingTop() && !emaVar.V) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
-                break;
-        }
+    @Override // vn1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // vn1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // vn1
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // vn1
+    public final e y() {
+        return null;
+    }
+
+    @Override // vn1
+    public final void b0(long j) {
+    }
+
+    @Override // vn1
+    public final void g0(yn1 yn1Var) {
+    }
+
+    @Override // vn1
+    public final void k(yn1 yn1Var) {
+    }
+
+    @Override // vn1
+    public final void p(yn1 yn1Var) {
+    }
+
+    @Override // vn1
+    public final void v0(yn1 yn1Var) {
+    }
+
+    @Override // vn1
+    public final void w0(yn1 yn1Var) {
+    }
+
+    @Override // vn1
+    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // vn1
+    public final void G(yn1 yn1Var, int i) {
+    }
+
+    @Override // vn1
+    public final void m(yn1 yn1Var, String str) {
+    }
+
+    @Override // vn1
+    public final void W0(yn1 yn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // vn1
+    public final void o(yn1 yn1Var, int i, int i2) {
+    }
+
+    @Override // vn1
+    public final void z0(qd2 qd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // vn1
+    public final void D(yn1 yn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

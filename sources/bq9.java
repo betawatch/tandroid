@@ -1,168 +1,98 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bq9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public boolean e;
-    public final Semaphore f;
-    public bq9 h;
-    public aq9 n;
+public final class bq9 extends d16 {
+    public static final Object[] r;
+    public static final bq9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-    public bq9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new bq9(0, 0, 0, objArr, objArr);
     }
 
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
-            }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
-                }
-            }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            l5h.a(this.c, obj);
-            return z;
-        }
+    public bq9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
+    @Override // m06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = sug.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
                     }
-                    l5h.a(this.d, reference.get());
-                }
-            } else {
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
+                    if (obj2.equals(obj)) {
+                        return true;
                     }
+                    b = i + 1;
                 }
             }
-            return this.b.isEmpty();
         }
+        return false;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        aq9 aq9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new aq9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            aq9 aq9Var2 = this.n;
-            if (aq9Var2 == null) {
-                aq9Var = new aq9(this);
-                this.n = aq9Var;
-            } else {
-                aq9Var2.a = this.b.size();
-                aq9Var = this.n;
-                aq9Var.b = null;
-            }
-            return aq9Var;
-        }
+    @Override // m06
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                l5h.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
-            return true;
-        }
+    @Override // m06
+    public final Object[] h() {
+        return this.d;
     }
 
-    public bq9() {
-        this(0, false);
+    @Override // d16, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override // m06
+    public final int k() {
+        return this.n;
+    }
+
+    @Override // m06
+    public final int l() {
+        return 0;
+    }
+
+    @Override // m06
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xce iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // d16
+    public final r06 r() {
+        return r06.o(this.n, this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.n;
     }
 }

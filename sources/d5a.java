@@ -1,62 +1,40 @@
 // default package
 
 import android.content.Context;
-import java.io.File;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class d5a implements g95 {
-    public volatile g7a a;
-    public volatile long b;
-    public final boolean c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class d5a extends CameraView {
+    private final Path a;
+    public final /* synthetic */ e5a b;
 
-    public d5a(g7a g7aVar, long j, boolean z) {
-        this.a = g7aVar;
-        this.b = j;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d5a(e5a e5aVar, Context context) {
+        super(context, true, false);
+        this.b = e5aVar;
+        this.a = new Path();
     }
 
-    public static d5a h(vh7 vh7Var, File file) {
-        long j;
-        long j2;
-        if (vh7Var == null || !vh7Var.s4() || vh7Var.I0() == null) {
-            return null;
-        }
-        long j3 = vh7Var.I0().id;
-        g7a V1 = vh7Var.V1(f7a.a(j3));
-        if (V1 == null) {
-            return null;
-        }
-        long[] jArr = (long[]) f7a.a.get(Long.valueOf(j3));
-        if (jArr != null) {
-            j = jArr[1];
-            j2 = 0;
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (j <= j2) {
-            j = (long) (vh7Var.P0() * 1000.0d);
-        }
-        d5a d5aVar = new d5a(V1, j, false);
-        if (f7a.a(j3) <= 0) {
-            f7a.b(j3, file, new zo6((Object) d5aVar, (Object) vh7Var, j3, (byte) 26));
-        }
-        return d5aVar;
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // g95
-    public final boolean d(int i, int i2) {
-        return false;
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        ((ue1) this.b).J.setAmplitude(d);
     }
 
-    @Override // g95
-    public final n95 f(Context context, boolean z) {
-        return new c5a(this);
-    }
-
-    @Override // r14
-    public final long g(long j) {
-        return j;
+    @Override // org.telegram.messenger.camera.CameraView
+    public final boolean square() {
+        return true;
     }
 }

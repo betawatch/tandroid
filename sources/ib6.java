@@ -1,32 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ib6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rb6 b;
+public final class ib6 extends ar9 {
+    public final /* synthetic */ Bitmap I;
+    public final /* synthetic */ bs8 J;
 
-    public /* synthetic */ ib6(rb6 rb6Var, byte b) {
-        this.a = b;
-        this.b = rb6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ib6(bs8 bs8Var, Context context, cd8 cd8Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, cd8Var, bitmap, null, null);
+        this.J = bs8Var;
+        this.I = bitmap2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rb6 rb6Var = this.b;
-        switch (b) {
-            case 0:
-                rb6Var.O1.setTranslationY(0.0f);
-                break;
-            default:
-                rb6Var.R1 = false;
-                rb6Var.O1.setTranslationY(0.0f);
-                rb6Var.e0();
-                break;
+    @Override // ar9
+    public final void g(o31 o31Var) {
+        int indexOf = o31.a.indexOf(o31Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.I != null) {
+            indexOf = i;
         }
+        bs8 bs8Var = this.J;
+        bs8Var.X0.b(indexOf);
+        bs8Var.s(o31Var);
     }
 }

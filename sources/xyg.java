@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Build;
+import android.util.Log;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class xyg {
-    public static final void a(c23 c23Var) {
-        z76 z76Var = (z76) c23Var.get(ju7.b);
-        if (z76Var != null && !z76Var.isActive()) {
-            throw z76Var.getCancellationException();
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
         }
     }
 
-    public static final z76 b(c23 c23Var) {
-        z76 z76Var = (z76) c23Var.get(ju7.b);
-        if (z76Var != null) {
-            return z76Var;
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
         }
-        ye5.j(c23Var, "Current context doesn't contain Job in it: ");
-        return null;
     }
 
-    public static final uv3 c(z76 z76Var, boolean z, d86 d86Var) {
-        return z76Var instanceof n86 ? ((n86) z76Var).z(z, d86Var) : z76Var.invokeOnCompletion(d86Var.k(), z, new c86(1, d86Var, d86.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return "TRuntime.".concat(str);
+        }
+        String concat = "TRuntime.".concat(str);
+        return concat.length() > 23 ? concat.substring(0, 23) : concat;
     }
 }

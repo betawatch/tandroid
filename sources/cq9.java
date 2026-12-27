@@ -1,24 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class cq9 {
-    public static final dq9 a;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-    static {
-        dq9 dq9Var = null;
-        try {
-            dq9Var = (dq9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (dq9Var == null) {
-            dq9Var = new dq9();
-        }
-        a = dq9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class cq9 implements Executor {
+    public final /* synthetic */ ExecutorService a;
+    public final /* synthetic */ we5 b;
+
+    public cq9(ExecutorService executorService, we5 we5Var) {
+        this.a = executorService;
+        this.b = we5Var;
     }
 
-    public static sm2 a(Class cls) {
-        a.getClass();
-        return new sm2(cls);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

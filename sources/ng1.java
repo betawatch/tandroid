@@ -1,18 +1,28 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ng1 extends er9 {
-    @Override // er9
-    public final void b(MediaError mediaError) {
-        mk4.d("Chromecast Media Error: " + mediaError);
+public final class ng1 extends ContentObserver {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ng1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
     }
 
-    @Override // er9
-    public final void g() {
-        mk4.b("onStatusUpdated");
-        fq.E();
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                fq.C(fq.g());
+                break;
+            default:
+                urh.e.set(true);
+                break;
+        }
     }
 }

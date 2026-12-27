@@ -1,31 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class wsg {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b)));
-        }
-        return sb.toString();
+public final class wsg implements f68 {
+    public static final wsg a = new wsg();
+
+    static {
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)), 4)));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static long[] b(Serializable serializable) {
-        if (!(serializable instanceof int[])) {
-            if (serializable instanceof long[]) {
-                return (long[]) serializable;
-            }
-            return null;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int[] iArr = (int[]) serializable;
-        long[] jArr = new long[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            jArr[i] = iArr[i];
-        }
-        return jArr;
+        throw null;
     }
 }

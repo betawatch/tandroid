@@ -1,398 +1,434 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.io.File;
+import android.content.ContentValues;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class en8 {
-    public TL_stories.StoryItem a = null;
-    public mpb b = null;
-    public TL_stories.StoryItem c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public CharSequence h;
-    public lqb i;
-    public lqb j;
-    public final /* synthetic */ fn8 k;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class en8 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ in8 a;
 
-    public en8(fn8 fn8Var) {
-        this.k = fn8Var;
+    public en8(in8 in8Var) {
+        this.a = in8Var;
     }
 
-    public final boolean a() {
-        mpb mpbVar = this.b;
-        if (mpbVar != null) {
-            return mpbVar.c.H0;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem == null) {
-            return true;
-        }
-        if (storyItem.noforwards) {
-            return false;
-        }
-        if (!storyItem.pinned) {
-            return true;
-        }
-        TLRPC.Chat O0 = kq7.w1(this.k.g2).O0(Long.valueOf(-storyItem.dialogId));
-        return O0 == null || !O0.noforwards;
-    }
-
-    public final String b() {
-        fn8 fn8Var = this.k;
-        en8 en8Var = fn8Var.s1;
-        if (en8Var.a == null) {
-            return null;
-        }
-        long j = fn8Var.f1;
-        int i = fn8Var.g2;
-        if (j > 0) {
-            TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(fn8Var.f1));
-            if (zfe.p(b2) != null) {
-                return en8Var.f ? String.format(Locale.US, "https://t.me/%1$s/s/live", zfe.p(b2)) : String.format(Locale.US, "https://t.me/%1$s/s/%2$s", zfe.p(b2), Integer.valueOf(en8Var.a.id));
-            }
-            return null;
-        }
-        TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-fn8Var.f1));
-        if (yg2.K(O0, false) == null) {
-            return null;
-        }
-        return en8Var.f ? String.format(Locale.US, "https://t.me/%1$s/s/live", yg2.K(O0, false)) : String.format(Locale.US, "https://t.me/%1$s/s/%2$s", yg2.K(O0, false), Integer.valueOf(en8Var.a.id));
-    }
-
-    public final String c() {
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            return storyItem.attachPath;
-        }
-        return null;
-    }
-
-    public final String d() {
-        TLRPC.MessageMedia messageMedia;
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem == null || (messageMedia = storyItem.media) == null) {
-            if (this.b == null) {
-                return "unknown";
-            }
-            return "uploading from " + this.b.e;
-        }
-        if (messageMedia.photo != null) {
-            StringBuilder sb = new StringBuilder("photo#");
-            sb.append(this.a.media.photo.id);
-            sb.append("at");
-            return ayb.j(sb, this.a.media.photo.dc_id, "dc");
-        }
-        if (messageMedia.document == null) {
-            return "unknown";
-        }
-        StringBuilder sb2 = new StringBuilder("doc#");
-        sb2.append(this.a.media.document.id);
-        sb2.append("at");
-        return ayb.j(sb2, this.a.media.document.dc_id, "dc");
-    }
-
-    public final lqb e() {
-        TL_stories.StoryItem storyItem;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
-        lqb lqbVar = this.i;
-        if (lqbVar != null || (storyItem = this.a) == null) {
-            return lqbVar;
-        }
-        TLRPC.Document document = storyItem.music;
-        lqb lqbVar2 = null;
-        if (document != null && (tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) an.W(TLRPC.TL_documentAttributeAudio.class, document.attributes)) != null) {
-            String str = tL_documentAttributeAudio.title;
-            String str2 = tL_documentAttributeAudio.performer;
-            if (!TextUtils.isEmpty(str) || !TextUtils.isEmpty(str2)) {
-                lqbVar2 = new lqb();
-                lqbVar2.f = true;
-                lqbVar2.g = document;
-                if (TextUtils.isEmpty(str)) {
-                    lqbVar2.k = new SpannableStringBuilder(lqb.d()).append((CharSequence) " ").append((CharSequence) str2);
-                } else if (TextUtils.isEmpty(str2)) {
-                    lqbVar2.k = new SpannableStringBuilder(lqb.d()).append((CharSequence) " ").append((CharSequence) str);
-                } else {
-                    SpannableStringBuilder append = new SpannableStringBuilder(lqb.d()).append((CharSequence) " ").append((CharSequence) str2);
-                    lqbVar2.k = append;
-                    int length = append.length();
-                    lqbVar2.k.append((CharSequence) " ・ ");
-                    lqbVar2.k.setSpan(new kqb(), length, lqbVar2.k.length(), 33);
-                    lqbVar2.k.append((CharSequence) str);
-                }
-            }
-        }
-        this.i = lqbVar2;
-        return lqbVar2;
-    }
-
-    public final File f() {
-        TLRPC.Photo photo;
-        if (c() != null) {
-            return new File(c());
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            TLRPC.MessageMedia messageMedia = storyItem.media;
-            int i = 0;
-            fn8 fn8Var = this.k;
-            if (messageMedia != null && messageMedia.getDocument() != null) {
-                hk4.I(fn8Var.g2);
-                File L = hk4.L(npb.B(fn8Var.g2, this.a));
-                if (L.exists()) {
-                    return L;
-                }
-                TLRPC.Document document = this.a.media.document;
-                if (document != null) {
-                    File L2 = hk4.L(document);
-                    if (L2.exists()) {
-                        return L2;
-                    }
-                }
-                ArrayList<TLRPC.Document> arrayList = this.a.media.alt_documents;
-                int size = arrayList.size();
-                while (i < size) {
-                    TLRPC.Document document2 = arrayList.get(i);
-                    i++;
-                    TLRPC.Document document3 = document2;
-                    if (document3 != null) {
-                        File L3 = hk4.L(document3);
-                        if (L3.exists()) {
-                            return L3;
-                        }
-                    }
-                }
-                return hk4.L(this.a.media.getDocument());
-            }
-            TLRPC.MessageMedia messageMedia2 = this.a.media;
-            if (messageMedia2 != null && (photo = messageMedia2.photo) != null) {
-                TLRPC.PhotoSize y = hk4.y(photo.sizes, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false);
-                hk4.I(fn8Var.g2);
-                File M = hk4.M(y, null, true, true);
-                if (M.exists()) {
-                    return M;
-                }
-                hk4.I(fn8Var.g2);
-                return hk4.M(y, null, false, true);
-            }
-        }
-        return null;
-    }
-
-    public final lqb g() {
-        ArrayList arrayList;
-        TLRPC.Chat O0;
-        TLRPC.Chat O02;
-        lqb lqbVar = this.j;
-        if (lqbVar == null) {
-            TL_stories.StoryItem storyItem = this.a;
-            lqb lqbVar2 = null;
-            if (storyItem != null) {
-                int i = this.k.g2;
-                if (storyItem.fwd_from != null) {
-                    lqbVar2 = new lqb();
-                    lqbVar2.a = i;
-                    TL_stories.StoryFwdHeader storyFwdHeader = storyItem.fwd_from;
-                    TLRPC.Peer peer = storyFwdHeader.from;
-                    if (peer != null) {
-                        long n = dm3.n(peer);
-                        lqbVar2.b = Long.valueOf(n);
-                        if (n >= 0) {
-                            lqbVar2.k = new SpannableStringBuilder(vh7.v6()).append((CharSequence) " ").append((CharSequence) zfe.r(kq7.w1(i).b2(Long.valueOf(n))));
-                        } else {
-                            TLRPC.Chat O03 = kq7.w1(i).O0(Long.valueOf(-n));
-                            lqbVar2.k = new SpannableStringBuilder(yg2.V(O03) ? vh7.G() : vh7.u2()).append((CharSequence) " ").append((CharSequence) (O03 != null ? O03.title : ""));
-                        }
-                    } else if (storyFwdHeader.from_name != null) {
-                        lqbVar2.k = new SpannableStringBuilder(vh7.v6()).append((CharSequence) " ").append((CharSequence) storyItem.fwd_from.from_name);
-                    }
-                    lqbVar2.f = true;
-                    TL_stories.StoryFwdHeader storyFwdHeader2 = storyItem.fwd_from;
-                    if ((storyFwdHeader2.flags & 4) != 0) {
-                        lqbVar2.c = Integer.valueOf(storyFwdHeader2.story_id);
-                    }
-                    lqbVar2.c();
-                } else if (storyItem.media_areas != null) {
-                    TL_stories.TL_mediaAreaChannelPost tL_mediaAreaChannelPost = null;
-                    while (r2 < storyItem.media_areas.size()) {
-                        if (storyItem.media_areas.get(r2) instanceof TL_stories.TL_mediaAreaChannelPost) {
-                            tL_mediaAreaChannelPost = (TL_stories.TL_mediaAreaChannelPost) storyItem.media_areas.get(r2);
-                        }
-                        r2++;
-                    }
-                    if (tL_mediaAreaChannelPost != null && (O02 = kq7.w1(i).O0(Long.valueOf(tL_mediaAreaChannelPost.channel_id))) != null) {
-                        lqbVar2 = new lqb();
-                        lqbVar2.b = Long.valueOf(-O02.id);
-                        lqbVar2.e = true;
-                        lqbVar2.a = i;
-                        lqbVar2.f = true;
-                        lqbVar2.d = Integer.valueOf(tL_mediaAreaChannelPost.msg_id);
-                        lqbVar2.k = new SpannableStringBuilder(yg2.V(O02) ? vh7.G() : vh7.u2()).append((CharSequence) " ").append((CharSequence) O02.title);
-                    }
-                }
-                this.j = lqbVar2;
-                return lqbVar2;
-            }
-            mpb mpbVar = this.b;
-            if (mpbVar != null) {
-                urb urbVar = mpbVar.c;
-                if (urbVar != null) {
-                    if (urbVar.n) {
-                        lqbVar2 = new lqb();
-                        lqbVar2.k = urbVar.p;
-                        String str = urbVar.s;
-                        lqbVar2.l = str;
-                        lqbVar2.f = TextUtils.isEmpty(str);
-                    } else if (urbVar.u && (arrayList = urbVar.v) != null && arrayList.size() > 0) {
-                        vh7 vh7Var = (vh7) urbVar.v.get(0);
-                        long p = urb.p(vh7Var);
-                        if (p < 0 && (O0 = kq7.w1(vh7Var.K1).O0(Long.valueOf(-p))) != null) {
-                            lqbVar2 = new lqb();
-                            lqbVar2.b = Long.valueOf(p);
-                            lqbVar2.e = true;
-                            lqbVar2.a = vh7Var.K1;
-                            lqbVar2.f = true;
-                            Boolean C = urb.C(vh7Var);
-                            lqbVar2.d = Integer.valueOf(C != null ? C.booleanValue() ? vh7Var.k.fwd_from.channel_post : vh7Var.i1() : 0);
-                            lqbVar2.k = new SpannableStringBuilder(yg2.V(O0) ? vh7.G() : vh7.u2()).append((CharSequence) " ").append((CharSequence) O0.title);
-                        }
-                    }
-                }
-                this.j = lqbVar2;
-                return lqbVar2;
-            }
-        }
-        return lqbVar;
-    }
-
-    public final boolean h() {
-        TLRPC.MessageMedia messageMedia;
-        TLRPC.Document document;
-        if (!this.e) {
-            return false;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem == null || (messageMedia = storyItem.media) == null || (document = messageMedia.getDocument()) == null) {
-            if (this.b != null) {
-                return !r5.c.Y;
-            }
-            return true;
-        }
-        for (int i = 0; i < document.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if ((documentAttribute instanceof TLRPC.TL_documentAttributeVideo) && documentAttribute.nosound) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean i(long j) {
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem == null) {
-            return false;
-        }
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        return (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) && j == ((TLRPC.TL_messageMediaVideoStream) messageMedia).call.id;
-    }
-
-    public final boolean j() {
-        String str;
-        TLRPC.MessageMedia messageMedia;
-        mpb mpbVar = this.b;
-        if (mpbVar != null) {
-            return mpbVar.s;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null && (messageMedia = storyItem.media) != null && messageMedia.getDocument() != null) {
-            TLRPC.Document document = this.a.media.getDocument();
-            return vh7.W4(document) || "video/mp4".equals(document.mime_type);
-        }
-        TL_stories.StoryItem storyItem2 = this.a;
-        if (storyItem2 == null || storyItem2.media != null || (str = storyItem2.attachPath) == null) {
-            return false;
-        }
-        return str.toLowerCase().endsWith(".mp4");
-    }
-
-    public final void k(TL_stories.StoryItem storyItem) {
-        TLRPC.MessageMedia messageMedia;
-        this.a = storyItem;
-        this.j = null;
-        this.i = null;
-        this.b = null;
-        this.d = storyItem instanceof TL_stories.TL_storyItemSkipped;
-        this.e = j();
-        TL_stories.StoryItem storyItem2 = this.a;
-        this.f = (storyItem2 == null || (messageMedia = storyItem2.media) == null || !(messageMedia instanceof TLRPC.TL_messageMediaVideoStream)) ? false : true;
-    }
-
-    public final void l() {
-        int i;
-        this.g = false;
-        fn8 fn8Var = this.k;
-        qm8 qm8Var = fn8Var.o0;
-        en8 en8Var = fn8Var.s1;
-        mpb mpbVar = en8Var.b;
-        if (mpbVar != null) {
-            CharSequence charSequence = mpbVar.c.C0;
-            this.h = charSequence;
-            CharSequence m = p24.m(charSequence, qm8Var.e0.getPaint().getFontMetricsInt(), false, null, 0);
-            this.h = m;
-            SpannableStringBuilder spannableStringBuilder = m == null ? new SpannableStringBuilder() : SpannableStringBuilder.valueOf(m);
-            TLRPC.User b2 = kq7.w1(fn8Var.g2).b2(Long.valueOf(fn8Var.f1));
-            if (fn8Var.f1 < 0 || kq7.w1(fn8Var.g2).t5(b2)) {
-                vh7.d(spannableStringBuilder, true);
-                return;
-            }
+    public static void a(String str, ContentValues contentValues) {
+        if (str.startsWith("X-")) {
+            contentValues.put("data2", (Integer) 0);
+            contentValues.put("data3", str.substring(2));
             return;
         }
-        TL_stories.StoryItem storyItem = en8Var.a;
-        if (storyItem != null) {
-            if (!storyItem.translated || storyItem.translatedText == null || !TextUtils.equals(storyItem.translatedLng, a8e.D0())) {
-                String str = en8Var.a.caption;
-                this.h = str;
-                CharSequence m2 = p24.m(str, qm8Var.e0.getPaint().getFontMetricsInt(), false, null, 0);
-                this.h = m2;
-                if (m2 == null || en8Var.a.entities == null) {
-                    return;
+        if ("PREF".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 12);
+            return;
+        }
+        if ("HOME".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 1);
+            return;
+        }
+        if ("MOBILE".equalsIgnoreCase(str) || "CELL".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 2);
+            return;
+        }
+        if ("OTHER".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 7);
+            return;
+        }
+        if ("WORK".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 3);
+            return;
+        }
+        if ("RADIO".equalsIgnoreCase(str) || "VOICE".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 14);
+            return;
+        }
+        if ("PAGER".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 6);
+            return;
+        }
+        if ("CALLBACK".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 8);
+            return;
+        }
+        if ("CAR".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 9);
+            return;
+        }
+        if ("ASSISTANT".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 19);
+            return;
+        }
+        if ("MMS".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 20);
+        } else if (str.startsWith("FAX")) {
+            contentValues.put("data2", (Integer) 4);
+        } else {
+            contentValues.put("data2", (Integer) 0);
+            contentValues.put("data3", str);
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        Intent intent;
+        String str;
+        in8 in8Var;
+        String str2;
+        Intent intent2;
+        Integer num;
+        ArrayList<? extends Parcelable> arrayList;
+        Integer num2;
+        Integer num3;
+        Integer num4;
+        Integer num5;
+        String str3;
+        String str4;
+        ArrayList arrayList2;
+        boolean z;
+        Integer num6;
+        String str5;
+        Integer num7;
+        Integer num8;
+        Integer num9 = 7;
+        Integer num10 = 5;
+        Integer num11 = 4;
+        Integer num12 = 6;
+        in8 in8Var2 = this.a;
+        ArrayList arrayList3 = in8Var2.F1;
+        ArrayList arrayList4 = in8Var2.E1;
+        Integer num13 = 0;
+        if (i == 0) {
+            intent = new Intent("android.intent.action.INSERT");
+            intent.setType("vnd.android.cursor.dir/raw_contact");
+        } else if (i == 1) {
+            intent = new Intent("android.intent.action.INSERT_OR_EDIT");
+            intent.setType("vnd.android.cursor.item/contact");
+        } else {
+            intent = null;
+        }
+        TLRPC.TL_userContact_old2 tL_userContact_old2 = in8Var2.G1;
+        intent.putExtra("name", a03.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
+        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
+        int i2 = 0;
+        while (true) {
+            str = "data1";
+            in8Var = in8Var2;
+            str2 = "mimetype";
+            if (i2 >= arrayList3.size()) {
+                break;
+            }
+            zm zmVar = (zm) arrayList3.get(i2);
+            int i3 = i2;
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
+            contentValues.put("data1", zmVar.c(false));
+            a(zmVar.a(false), contentValues);
+            arrayList5.add(contentValues);
+            i2 = i3 + 1;
+            in8Var2 = in8Var;
+            arrayList3 = arrayList3;
+        }
+        boolean z2 = false;
+        int i4 = 0;
+        while (i4 < arrayList4.size()) {
+            zm zmVar2 = (zm) arrayList4.get(i4);
+            boolean z3 = z2;
+            int i5 = zmVar2.c;
+            int i6 = i4;
+            if (i5 == 1) {
+                ContentValues contentValues2 = new ContentValues();
+                contentValues2.put(str2, "vnd.android.cursor.item/email_v2");
+                intent2 = intent;
+                contentValues2.put(str, zmVar2.c(false));
+                a(zmVar2.a(false), contentValues2);
+                arrayList5.add(contentValues2);
+                num = num9;
+                num3 = num10;
+                num4 = num11;
+                num5 = num13;
+                num2 = num12;
+                str3 = str2;
+                arrayList2 = arrayList4;
+                str4 = str;
+                arrayList = arrayList5;
+            } else {
+                intent2 = intent;
+                ArrayList arrayList6 = arrayList4;
+                ArrayList<? extends Parcelable> arrayList7 = arrayList5;
+                num = num9;
+                if (i5 == 3) {
+                    ContentValues contentValues3 = new ContentValues();
+                    contentValues3.put(str2, "vnd.android.cursor.item/website");
+                    String str6 = str2;
+                    contentValues3.put(str, zmVar2.c(false));
+                    String a = zmVar2.a(false);
+                    if (a.startsWith("X-")) {
+                        contentValues3.put("data2", num13);
+                        contentValues3.put("data3", a.substring(2));
+                    } else if ("HOMEPAGE".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 1);
+                    } else if ("BLOG".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 2);
+                    } else if ("PROFILE".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 3);
+                    } else if ("HOME".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num11);
+                    } else if ("WORK".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num10);
+                    } else if ("FTP".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num12);
+                    } else {
+                        if ("OTHER".equalsIgnoreCase(a)) {
+                            num8 = num;
+                            contentValues3.put("data2", num8);
+                        } else {
+                            num8 = num;
+                            contentValues3.put("data2", num13);
+                            contentValues3.put("data3", a);
+                        }
+                        arrayList = arrayList7;
+                        arrayList.add(contentValues3);
+                        num = num8;
+                        num4 = num11;
+                        num5 = num13;
+                        num2 = num12;
+                        str4 = str;
+                        arrayList2 = arrayList6;
+                        str3 = str6;
+                        num3 = num10;
+                    }
+                    arrayList = arrayList7;
+                    num8 = num;
+                    arrayList.add(contentValues3);
+                    num = num8;
+                    num4 = num11;
+                    num5 = num13;
+                    num2 = num12;
+                    str4 = str;
+                    arrayList2 = arrayList6;
+                    str3 = str6;
+                    num3 = num10;
+                } else {
+                    String str7 = str2;
+                    arrayList = arrayList7;
+                    if (i5 == 4) {
+                        ContentValues contentValues4 = new ContentValues();
+                        contentValues4.put(str7, "vnd.android.cursor.item/note");
+                        contentValues4.put(str, zmVar2.c(false));
+                        arrayList.add(contentValues4);
+                        str3 = str7;
+                        num3 = num10;
+                        num4 = num11;
+                        num5 = num13;
+                        num2 = num12;
+                        arrayList2 = arrayList6;
+                        str4 = str;
+                    } else {
+                        num2 = num12;
+                        if (i5 == 5) {
+                            ContentValues contentValues5 = new ContentValues();
+                            contentValues5.put(str7, "vnd.android.cursor.item/contact_event");
+                            contentValues5.put(str, zmVar2.c(false));
+                            contentValues5.put("data2", (Integer) 3);
+                            arrayList.add(contentValues5);
+                            num3 = num10;
+                            num4 = num11;
+                            num5 = num13;
+                            str3 = str7;
+                            str4 = str;
+                        } else {
+                            num3 = num10;
+                            num4 = num11;
+                            num5 = num13;
+                            if (i5 == 2) {
+                                ContentValues contentValues6 = new ContentValues();
+                                contentValues6.put(str7, "vnd.android.cursor.item/postal-address_v2");
+                                String[] b = zmVar2.b();
+                                str5 = str;
+                                if (b.length > 0) {
+                                    contentValues6.put("data5", b[0]);
+                                }
+                                if (b.length > 1) {
+                                    contentValues6.put("data6", b[1]);
+                                }
+                                if (b.length > 2) {
+                                    contentValues6.put("data4", b[2]);
+                                }
+                                if (b.length > 3) {
+                                    contentValues6.put("data7", b[3]);
+                                }
+                                if (b.length > 4) {
+                                    contentValues6.put("data8", b[4]);
+                                }
+                                if (b.length > 5) {
+                                    contentValues6.put("data9", b[5]);
+                                }
+                                if (b.length > 6) {
+                                    contentValues6.put("data10", b[6]);
+                                }
+                                String a2 = zmVar2.a(false);
+                                if ("HOME".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 1);
+                                } else if ("WORK".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 2);
+                                } else if ("OTHER".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 3);
+                                }
+                                arrayList.add(contentValues6);
+                                str3 = str7;
+                            } else {
+                                String str8 = str;
+                                if (i5 == 20) {
+                                    ContentValues contentValues7 = new ContentValues();
+                                    contentValues7.put(str7, "vnd.android.cursor.item/im");
+                                    String a3 = zmVar2.a(true);
+                                    String a4 = zmVar2.a(false);
+                                    str3 = str7;
+                                    contentValues7.put(str8, zmVar2.c(false));
+                                    if ("AIM".equalsIgnoreCase(a3)) {
+                                        num7 = num5;
+                                        contentValues7.put("data5", num7);
+                                        str5 = str8;
+                                    } else {
+                                        str5 = str8;
+                                        num7 = num5;
+                                        if ("MSN".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 1);
+                                        } else if ("YAHOO".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 2);
+                                        } else if ("SKYPE".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 3);
+                                        } else if ("QQ".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num4);
+                                        } else if ("GOOGLE-TALK".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num3);
+                                        } else if ("ICQ".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num2);
+                                        } else if ("JABBER".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num);
+                                        } else if ("NETMEETING".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 8);
+                                        } else {
+                                            contentValues7.put("data5", (Integer) (-1));
+                                            contentValues7.put("data6", zmVar2.a(true));
+                                        }
+                                    }
+                                    if ("HOME".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 1);
+                                    } else if ("WORK".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 2);
+                                    } else if ("OTHER".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 3);
+                                    }
+                                    arrayList.add(contentValues7);
+                                    num5 = num7;
+                                } else {
+                                    str3 = str7;
+                                    Integer num14 = num5;
+                                    str4 = str8;
+                                    if (i5 != 6 || z3) {
+                                        num5 = num14;
+                                    } else {
+                                        ContentValues contentValues8 = new ContentValues();
+                                        String str9 = str3;
+                                        contentValues8.put(str9, "vnd.android.cursor.item/organization");
+                                        int i7 = i6;
+                                        while (i7 < arrayList6.size()) {
+                                            ArrayList arrayList8 = arrayList6;
+                                            zm zmVar3 = (zm) arrayList8.get(i7);
+                                            int i8 = i7;
+                                            String str10 = str9;
+                                            if (zmVar3.c == 6) {
+                                                String a5 = zmVar3.a(true);
+                                                if ("ORG".equalsIgnoreCase(a5)) {
+                                                    String[] b2 = zmVar3.b();
+                                                    if (b2.length != 0) {
+                                                        num6 = num14;
+                                                        if (b2.length >= 1) {
+                                                            contentValues8.put(str4, b2[0]);
+                                                        }
+                                                        if (b2.length >= 2) {
+                                                            contentValues8.put("data5", b2[1]);
+                                                        }
+                                                    }
+                                                } else {
+                                                    num6 = num14;
+                                                    if ("TITLE".equalsIgnoreCase(a5)) {
+                                                        contentValues8.put("data4", zmVar3.c(false));
+                                                    } else if ("ROLE".equalsIgnoreCase(a5)) {
+                                                        contentValues8.put("data4", zmVar3.c(false));
+                                                    }
+                                                }
+                                                String a6 = zmVar3.a(true);
+                                                if ("WORK".equalsIgnoreCase(a6)) {
+                                                    contentValues8.put("data2", (Integer) 1);
+                                                } else if ("OTHER".equalsIgnoreCase(a6)) {
+                                                    contentValues8.put("data2", (Integer) 2);
+                                                }
+                                                i7 = i8 + 1;
+                                                arrayList6 = arrayList8;
+                                                num14 = num6;
+                                                str9 = str10;
+                                            }
+                                            num6 = num14;
+                                            i7 = i8 + 1;
+                                            arrayList6 = arrayList8;
+                                            num14 = num6;
+                                            str9 = str10;
+                                        }
+                                        str3 = str9;
+                                        num5 = num14;
+                                        arrayList2 = arrayList6;
+                                        arrayList.add(contentValues8);
+                                        z = true;
+                                        i4 = i6 + 1;
+                                        z2 = z;
+                                        str = str4;
+                                        arrayList5 = arrayList;
+                                        arrayList4 = arrayList2;
+                                        intent = intent2;
+                                        num12 = num2;
+                                        num9 = num;
+                                        num10 = num3;
+                                        num11 = num4;
+                                        num13 = num5;
+                                        str2 = str3;
+                                    }
+                                }
+                            }
+                            arrayList2 = arrayList6;
+                            str4 = str5;
+                        }
+                        arrayList2 = arrayList6;
+                    }
                 }
-                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(vh7.O5(new SpannableStringBuilder(en8Var.a.caption), en8Var.a.entities, qm8Var.e0.getPaint().getFontMetricsInt(), false));
-                SpannableStringBuilder.valueOf(p24.m(valueOf, qm8Var.e0.getPaint().getFontMetricsInt(), false, null, 0));
-                i = (fn8Var.f1 < 0 || kq7.w1(fn8Var.g2).t5(kq7.w1(fn8Var.g2).b2(Long.valueOf(fn8Var.f1)))) ? 1 : 0;
-                if (i != 0) {
-                    vh7.d(valueOf, true);
-                }
-                vh7.b(valueOf, en8Var.a.entities, false, true, true, false, i ^ 1);
-                this.h = valueOf;
-                return;
             }
-            this.g = true;
-            TLRPC.TL_textWithEntities tL_textWithEntities = en8Var.a.translatedText;
-            String str2 = tL_textWithEntities.text;
-            this.h = str2;
-            CharSequence m3 = p24.m(str2, qm8Var.e0.getPaint().getFontMetricsInt(), false, null, 0);
-            this.h = m3;
-            if (m3 == null || tL_textWithEntities.entities == null) {
-                return;
-            }
-            SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(vh7.O5(new SpannableStringBuilder(tL_textWithEntities.text), tL_textWithEntities.entities, qm8Var.e0.getPaint().getFontMetricsInt(), false));
-            SpannableStringBuilder.valueOf(p24.m(valueOf2, qm8Var.e0.getPaint().getFontMetricsInt(), false, null, 0));
-            i = (fn8Var.f1 < 0 || kq7.w1(fn8Var.g2).t5(kq7.w1(fn8Var.g2).b2(Long.valueOf(fn8Var.f1)))) ? 1 : 0;
-            if (i != 0) {
-                vh7.d(valueOf2, true);
-            }
-            vh7.b(valueOf2, tL_textWithEntities.entities, false, true, true, false, i ^ 1);
-            this.h = valueOf2;
+            z = z3;
+            i4 = i6 + 1;
+            z2 = z;
+            str = str4;
+            arrayList5 = arrayList;
+            arrayList4 = arrayList2;
+            intent = intent2;
+            num12 = num2;
+            num9 = num;
+            num10 = num3;
+            num11 = num4;
+            num13 = num5;
+            str2 = str3;
+        }
+        Intent intent3 = intent;
+        intent3.putExtra("finishActivityOnSaveCompleted", true);
+        intent3.putParcelableArrayListExtra("data", arrayList5);
+        try {
+            in8Var.r1.getParentActivity().startActivity(intent3);
+            in8Var.dismiss();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
     }
 }

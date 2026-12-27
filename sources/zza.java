@@ -1,173 +1,60 @@
 // default package
 
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zza extends p7 {
-    public final /* synthetic */ s1b a;
+public final class zza extends ss8 {
+    public final /* synthetic */ a0b a;
 
-    public zza(s1b s1bVar) {
-        this.a = s1bVar;
+    public zza(a0b a0bVar) {
+        this.a = a0bVar;
     }
 
-    @Override // p7
-    public final void g() {
-        this.a.e0.setTranslationX(((View) r2.getParent()).getMeasuredWidth() - r2.getRight());
+    @Override // ss8, ys8
+    public final boolean K() {
+        return true;
     }
 
-    @Override // p7
-    public final void h() {
-        s1b s1bVar = this.a;
-        nza nzaVar = s1bVar.A0;
-        ImageView imageView = s1bVar.i0;
-        s1bVar.M0 = false;
-        s1bVar.N0 = null;
-        t7 t7Var = s1bVar.d0;
-        if (t7Var != null) {
-            t7Var.setVisibility(0);
-        }
-        if (imageView != null && s1bVar.V(0.0f) > 0.5f) {
-            imageView.setVisibility(0);
-        }
-        if (nzaVar != null) {
-            nzaVar.d.P(new b82((byte) 2));
-            nzaVar.h = 0L;
-            nzaVar.g(false);
-        }
-        a0b a0bVar = s1bVar.M;
-        if (a0bVar != null) {
-            zx1 zx1Var = a0bVar.a;
-            ix1 ix1Var = zx1Var.Ed;
-            if (ix1Var != null) {
-                ix1Var.h();
-            }
-            zx1Var.L3 = false;
-            zx1Var.v0 = false;
-            zx1Var.fd(false);
-            zx1Var.Jd();
-        }
-        s1bVar.L0 = false;
-        s1bVar.setSearchItemVisibility(0);
-        s1bVar.U.G(null, true);
-        s1bVar.W.G(null, true);
-        s1bVar.V.G(null, true);
-        s1bVar.a0.F(null, true);
-        e1b e1bVar = s1bVar.L;
-        if (e1bVar != null) {
-            e1bVar.E(null, null);
-        }
-        s1bVar.X0(false);
-        tj9 tj9Var = s1bVar.j0;
-        if (tj9Var != null) {
-            tj9Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(d93.h).start();
-        }
-        if (s1bVar.q0) {
-            s1bVar.q0 = false;
-        } else {
-            s1bVar.D1(false);
-        }
-    }
-
-    @Override // p7
-    public final void i() {
-        s1b s1bVar = this.a;
-        s1bVar.M0 = true;
-        nza nzaVar = s1bVar.A0;
-        if (nzaVar != null) {
-            nzaVar.g((s1bVar.getSelectedTab() == 11 || s1bVar.getSelectedTab() == 12) && nzaVar.a());
-        }
-        ImageView imageView = s1bVar.i0;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        t7 t7Var = s1bVar.d0;
-        if (t7Var != null) {
-            t7Var.setVisibility(8);
-        }
-        s1bVar.setSearchItemVisibility(8);
-        s1bVar.X0(true);
-        tj9 tj9Var = s1bVar.j0;
-        if (tj9Var != null) {
-            tj9Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(d93.h).start();
-        }
-    }
-
-    @Override // p7
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        a0b a0bVar = this.a.M;
-        if (a0bVar != null) {
-            a0bVar.a.U7();
-        }
-    }
-
-    @Override // p7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        e1b e1bVar;
-        String obj = editTextBoldCursor.getText().toString();
-        s1b s1bVar = this.a;
-        a0b a0bVar = s1bVar.M;
-        if (a0bVar != null) {
-            zx1 zx1Var = a0bVar.a;
-            t7 t7Var = zx1Var.o0;
-            if (t7Var != null) {
-                zx1Var.M3 = obj;
-                t7Var.P(obj, false);
-            }
-            if (TextUtils.isEmpty(obj) && s1bVar.N0 == null) {
-                zx1 zx1Var2 = a0bVar.a;
-                ix1 ix1Var = zx1Var2.Ed;
-                if (ix1Var != null) {
-                    ix1Var.h();
+    @Override // ss8, ys8
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        vf2 vf2Var;
+        hh7 messageObject;
+        c0b c0bVar = this.a.c;
+        cya cyaVar = c0bVar.r;
+        if (cyaVar != null) {
+            int childCount = cyaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = c0bVar.r.getChildAt(i2);
+                if (!(childAt instanceof vf2) || hh7Var == null || (messageObject = (vf2Var = (vf2) childAt).getMessageObject()) == null || messageObject.i1() != hh7Var.i1()) {
+                    imageReceiver = null;
+                } else {
+                    ArrayList arrayList = messageObject.s0;
+                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? vf2Var.Z1(i) : vf2Var.Z1(((Integer) messageObject.s0.get(i)).intValue());
                 }
-                zx1Var2.L3 = false;
-                zx1Var2.v0 = false;
-                zx1Var2.fd(false);
-                zx1Var2.Jd();
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    zs8 zs8Var = new zs8();
+                    zs8Var.b = iArr[0];
+                    zs8Var.c = childAt.getPaddingTop() + iArr[1];
+                    zs8Var.d = c0bVar.r;
+                    zs8Var.m = null;
+                    zs8Var.a = imageReceiver;
+                    if (z) {
+                        zs8Var.e = imageReceiver.o();
+                    }
+                    zs8Var.h = imageReceiver.y();
+                    zs8Var.j = 0;
+                    zs8Var.i = 0;
+                    return zs8Var;
+                }
             }
         }
-        s1bVar.setSearchItemVisibility(8);
-        s1bVar.L0 = (obj.length() == 0 && s1bVar.N0 == null) ? false : true;
-        s1bVar.post(new yja(this, (byte) 17));
-        int i = s1bVar.b0[0].y;
-        if (i == 1) {
-            p0b p0bVar = s1bVar.U;
-            if (p0bVar != null) {
-                p0bVar.G(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i == 3) {
-            p0b p0bVar2 = s1bVar.W;
-            if (p0bVar2 != null) {
-                p0bVar2.G(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i == 4) {
-            p0b p0bVar3 = s1bVar.V;
-            if (p0bVar3 != null) {
-                p0bVar3.G(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i == 7) {
-            m0b m0bVar = s1bVar.a0;
-            if (m0bVar != null) {
-                m0bVar.F(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i != 11 || (e1bVar = s1bVar.L) == null) {
-            return;
-        }
-        e1bVar.E(s1bVar.N0, obj);
+        return null;
     }
 }

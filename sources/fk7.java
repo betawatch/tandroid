@@ -1,55 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class fk7 extends LinearLayout {
-    public static final /* synthetic */ int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final /* synthetic */ gk7 c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fk7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wp7 b;
+    public final /* synthetic */ hb4 c;
+    public final /* synthetic */ ConcurrentHashMap d;
+    public final /* synthetic */ ConcurrentHashMap e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fk7(gk7 gk7Var, Context context) {
-        super(context);
-        this.c = gk7Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(an.M(16.0f), 0, an.M(16.0f), an.M(16.0f));
-        int i = 0;
-        while (i < 2) {
-            LinearLayout j = de9.j(context, 0);
-            for (int i2 = 0; i2 < 2; i2++) {
-                LinearLayout j2 = de9.j(context, 1);
-                LinearLayout j3 = de9.j(context, 0);
-                int i3 = (i << 1) + i2;
-                this.a[i3] = new TextView(context);
-                this.b[i3] = new TextView(context);
-                this.a[i3].setTypeface(an.o());
-                this.a[i3].setTextSize(1, 17.0f);
-                this.b[i3].setTextSize(1, 13.0f);
-                this.b[i3].setGravity(3);
-                j3.addView(this.a[i3]);
-                j2.addView(j3);
-                j2.addView(this.b[i3]);
-                j.addView(j2, tzg.l(1.0f, -1, -2));
-            }
-            addView(j, tzg.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
-            i++;
-        }
+    public /* synthetic */ fk7(wp7 wp7Var, hb4 hb4Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+        this.a = b;
+        this.b = wp7Var;
+        this.c = hb4Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = ord.A6;
-            gk7 gk7Var = this.c;
-            textView.setTextColor(ord.u0(i2, gk7Var.getResourceProvider()));
-            this.b[i].setTextColor(ord.u0(ord.t6, gk7Var.getResourceProvider()));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        hb4 hb4Var = this.c;
+        wp7 wp7Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                hb4Var.b(wp7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                an.h3(new jl7(wp7Var, hb4Var, b2));
+                break;
+            case 1:
+                hb4Var.b(wp7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                an.h3(new jl7(wp7Var, hb4Var, (byte) 2));
+                break;
+            default:
+                wp7 wp7Var2 = this.b;
+                ms7 messagesStorage = wp7Var2.getMessagesStorage();
+                hb4 hb4Var2 = this.c;
+                ArrayList arrayList = hb4Var2.a;
+                fk7 fk7Var = new fk7(wp7Var2, hb4Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.K(new t47(messagesStorage, arrayList, fk7Var, (byte) 3));
+                    break;
+                }
+                break;
         }
     }
 }

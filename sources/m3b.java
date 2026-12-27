@@ -1,61 +1,27 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m3b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j4b b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class m3b extends c4 {
-    public static final Parcelable.Creator<m3b> CREATOR = new bdf((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final String n;
-    public final if9 r;
-
-    public m3b(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, if9 if9Var) {
-        g4h.h(str);
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uri;
-        this.f = str5;
-        this.h = str6;
-        this.n = str7;
-        this.r = if9Var;
+    public /* synthetic */ m3b(j4b j4bVar, byte b) {
+        this.a = b;
+        this.b = j4bVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof m3b)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j4b j4bVar = this.b;
+        switch (b) {
+            case 0:
+                j4bVar.setVisibility(8);
+                break;
+            default:
+                j4bVar.setVisibility(8);
+                break;
         }
-        m3b m3bVar = (m3b) obj;
-        return a3h.a(this.a, m3bVar.a) && a3h.a(this.b, m3bVar.b) && a3h.a(this.c, m3bVar.c) && a3h.a(this.d, m3bVar.d) && a3h.a(this.e, m3bVar.e) && a3h.a(this.f, m3bVar.f) && a3h.a(this.h, m3bVar.h) && a3h.a(this.n, m3bVar.n) && a3h.a(this.r, m3bVar.r);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.l(parcel, 2, this.b);
-        g6h.l(parcel, 3, this.c);
-        g6h.l(parcel, 4, this.d);
-        g6h.k(parcel, 5, this.e, i);
-        g6h.l(parcel, 6, this.f);
-        g6h.l(parcel, 7, this.h);
-        g6h.l(parcel, 8, this.n);
-        g6h.k(parcel, 9, this.r, i);
-        g6h.s(parcel, r);
     }
 }

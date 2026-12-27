@@ -1,20 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zbh extends qee {
-    @Override // qee
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override // qee
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override // qee
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class zbh {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                j9f.i(uwb.i(i2, "at index "));
+                return;
+            }
+        }
     }
 }

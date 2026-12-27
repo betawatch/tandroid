@@ -1,35 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jg4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ lg4 a;
+public final class jg4 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public jg4(lg4 lg4Var) {
-        this.a = lg4Var;
+    static {
+        yae.h(new jg4());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        lg4 lg4Var = this.a;
-        n19 n19Var = lg4Var.n;
-        TextView textView = lg4Var.h;
-        id9 id9Var = lg4Var.f;
-        if (lg4Var.x) {
-            id9Var.setVisibility(4);
-            textView.setVisibility(4);
-            n19Var.setVisibility(0);
-        } else {
-            if (lg4Var.w) {
-                id9Var.setVisibility(4);
-            } else {
-                textView.setVisibility(4);
-            }
-            n19Var.setVisibility(8);
-        }
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        kg4 kg4Var = (kg4) view;
+        kg4Var.a((TLRPC.StickerSetCovered) zaeVar.H, z, zaeVar.u, false);
+        kg4Var.f.a(zaeVar.u, false);
+        kg4Var.setAddOnClickListener(zaeVar.E);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new kg4(context, bqdVar);
     }
 }

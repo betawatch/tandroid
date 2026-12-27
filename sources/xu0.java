@@ -3,83 +3,83 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xu0 implements wn1 {
-    @Override // wn1
-    public final boolean Y0(zn1 zn1Var, float f, float f2) {
+public final class xu0 implements vn1 {
+    @Override // vn1
+    public final boolean X0(yn1 yn1Var, float f, float f2) {
         return false;
     }
 
-    @Override // wn1
+    @Override // vn1
     public final long a() {
         return 0L;
     }
 
-    @Override // wn1
+    @Override // vn1
     public final long c() {
         return 0L;
     }
 
-    @Override // wn1
+    @Override // vn1
     public final boolean i() {
         return true;
     }
 
-    @Override // wn1
+    @Override // vn1
     public final e y() {
         return null;
     }
 
-    @Override // wn1
-    public final void c0(long j) {
+    @Override // vn1
+    public final void b0(long j) {
     }
 
-    @Override // wn1
-    public final void h0(zn1 zn1Var) {
+    @Override // vn1
+    public final void g0(yn1 yn1Var) {
     }
 
-    @Override // wn1
-    public final void k(zn1 zn1Var) {
+    @Override // vn1
+    public final void k(yn1 yn1Var) {
     }
 
-    @Override // wn1
-    public final void p(zn1 zn1Var) {
+    @Override // vn1
+    public final void p(yn1 yn1Var) {
     }
 
-    @Override // wn1
-    public final void w0(zn1 zn1Var) {
+    @Override // vn1
+    public final void v0(yn1 yn1Var) {
     }
 
-    @Override // wn1
-    public final void x0(zn1 zn1Var) {
+    @Override // vn1
+    public final void w0(yn1 yn1Var) {
     }
 
-    @Override // wn1
+    @Override // vn1
     public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
-    @Override // wn1
-    public final void G(zn1 zn1Var, int i) {
+    @Override // vn1
+    public final void G(yn1 yn1Var, int i) {
     }
 
-    @Override // wn1
-    public final void m(zn1 zn1Var, String str) {
+    @Override // vn1
+    public final void m(yn1 yn1Var, String str) {
     }
 
-    @Override // wn1
-    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    @Override // vn1
+    public final void W0(yn1 yn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
     }
 
-    @Override // wn1
-    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    @Override // vn1
+    public final void o(yn1 yn1Var, int i, int i2) {
     }
 
-    @Override // wn1
-    public final void o(zn1 zn1Var, int i, int i2) {
+    @Override // vn1
+    public final void z0(qd2 qd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
-    @Override // wn1
-    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // vn1
+    public final void D(yn1 yn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

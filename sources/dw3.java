@@ -1,66 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dw3 {
-    public final String a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class dw3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    public dw3(String str, byte b) {
-        switch (b) {
-            case 1:
-                str.getClass();
-                this.a = str;
-                break;
-            default:
-                this.a = str;
-                break;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
         }
+        canvas.drawCircle(f + (an.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, an.O(this.d) / 2.0f, paint2);
     }
 
-    public static dw3 b(te8 te8Var) {
-        String str;
-        te8Var.O(2);
-        int A = te8Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((te8Var.A() >> 3) & 31);
-        if (i == 4 || i == 5 || i == 7 || i == 8) {
-            str = "dvhe";
-        } else if (i == 9) {
-            str = "dvav";
-        } else {
-            if (i != 10) {
-                return null;
-            }
-            str = "dav1";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i < 10 ? ".0" : ".");
-        sb.append(i);
-        sb.append(A2 < 10 ? ".0" : ".");
-        sb.append(A2);
-        return new dw3(sb.toString(), (byte) 0);
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.a);
-                    sb.append(c(it.next()));
-                }
-            }
-        } catch (IOException e) {
-            bt7.j(e);
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.c);
     }
 }

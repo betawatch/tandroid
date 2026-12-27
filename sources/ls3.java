@@ -1,154 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import java.util.Comparator;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ls3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ vs3 c;
-    public final /* synthetic */ t63 d;
-    public final /* synthetic */ ws3 e;
-    public final /* synthetic */ t6e f;
-    public final /* synthetic */ boolean[] h;
+public final /* synthetic */ class ls3 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
 
-    public /* synthetic */ ls3(ArrayList arrayList, vs3 vs3Var, t63 t63Var, ws3 ws3Var, t6e t6eVar, boolean[] zArr) {
-        this.b = arrayList;
-        this.c = vs3Var;
-        this.d = t63Var;
-        this.e = ws3Var;
-        this.f = t6eVar;
-        this.h = zArr;
+    public /* synthetic */ ls3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                final boolean[] zArr = this.h;
-                final vs3 vs3Var = this.c;
-                final t63 t63Var = this.d;
-                final t6e t6eVar = this.f;
-                final ArrayList arrayList = this.b;
-                final ws3 ws3Var = this.e;
-                ys3[] ys3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (t63Var != null) {
-                        ys3 ys3Var = (ys3) t63Var.b;
-                        final Runnable[] runnableArr = {null};
-                        if (!DictationAsr.S(ys3Var) && !DictationAsr.N(ys3Var) && !DictationAsr.m0(ys3Var)) {
-                            ul7 ul7Var = new ul7(runnableArr, zArr, t63Var, t6eVar, nt3.t(t63Var.o()), new long[2]);
-                            runnableArr[0] = ul7Var;
-                            DictationAsr.p(ul7Var);
-                        }
-                        DictationAsr.O0(ys3Var, false, new zs3() { // from class: qs3
-                            @Override // zs3
-                            public final void a(boolean z) {
-                                Runnable[] runnableArr2 = runnableArr;
-                                t6e t6eVar2 = t6eVar;
-                                boolean[] zArr2 = zArr;
-                                vs3 vs3Var2 = vs3Var;
-                                t63 t63Var2 = t63Var;
-                                ArrayList arrayList2 = arrayList;
-                                ws3 ws3Var2 = ws3Var;
-                                ys3[] ys3VarArr2 = DictationAsr.a;
-                                Runnable runnable = runnableArr2[0];
-                                if (runnable != null) {
-                                    DictationAsr.t0(runnable);
-                                    runnableArr2[0] = null;
-                                    t6eVar2.b(false, null, 0L, 0L);
-                                }
-                                if (zArr2[0]) {
-                                    if (vs3Var2 != null) {
-                                        vs3Var2.close();
-                                    }
-                                } else {
-                                    if (z) {
-                                        new Thread(new ls3(arrayList2, vs3Var2, t63Var2, ws3Var2, t6eVar2, zArr2), "DictationAsrFile").start();
-                                        return;
-                                    }
-                                    if (vs3Var2 != null) {
-                                        vs3Var2.close();
-                                    }
-                                    if (!DictationAsr.m0((ys3) t63Var2.b)) {
-                                        t6eVar2.a(null, null, true);
-                                        return;
-                                    }
-                                    String o = t63Var2.o();
-                                    HashMap hashMap = v6e.V;
-                                    Integer num = t6eVar2.a;
-                                    hashMap.remove(num);
-                                    v6e.U.remove(num);
-                                    v6e.s(t6eVar2.b, o);
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        if (vs3Var != null) {
-                            vs3Var.close();
-                        }
-                        vh7 vh7Var = t6eVar.b;
-                        Integer valueOf = Integer.valueOf(v6e.v(vh7Var));
-                        int i = vh7Var.K1;
-                        v6e.q(valueOf);
-                        v6e.U.remove(valueOf);
-                        v6e.V.remove(valueOf);
-                        HashMap hashMap = v6e.R;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (a41.a) {
-                            mk4.b("local transcription of msg_id=" + vh7Var.i1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = vh7Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        v6e.u(vh7Var);
-                        e38 f = e38.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(e38.C1, vh7Var, null, null, bool, bool);
-                        break;
-                    }
-                } else if (vs3Var != null) {
-                    vs3Var.close();
-                    break;
-                }
+                xs3[] xs3VarArr = DictationAsr.a;
                 break;
-            default:
-                ArrayList arrayList2 = this.b;
-                vs3 vs3Var2 = this.c;
-                t63 t63Var2 = this.d;
-                ws3 ws3Var2 = this.e;
-                t6e t6eVar2 = this.f;
-                boolean[] zArr2 = this.h;
-                try {
-                    DictationAsr.I0(arrayList2, vs3Var2, t63Var2, ws3Var2, t6eVar2, zArr2, true);
-                    break;
-                } catch (Throwable th) {
-                    mk4.e("Dictation: tinyasr: transcription failed", th);
-                    if (vs3Var2 != null) {
-                        vs3Var2.close();
-                    }
-                    an.h3(new ks3(zArr2, t6eVar2, (byte) 3));
-                }
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
+                break;
         }
-    }
-
-    public /* synthetic */ ls3(boolean[] zArr, vs3 vs3Var, t63 t63Var, t6e t6eVar, ArrayList arrayList, ws3 ws3Var) {
-        this.h = zArr;
-        this.c = vs3Var;
-        this.d = t63Var;
-        this.f = t6eVar;
-        this.b = arrayList;
-        this.e = ws3Var;
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

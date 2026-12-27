@@ -1,14 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class dx3 implements zw3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ ex3 d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dx3 {
-    public TLObject a;
-    public int b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
+    public dx3(ex3 ex3Var, String str) {
+        this.d = ex3Var;
+        this.c = str;
+    }
+
+    @Override // zw3
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override // zw3
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override // zw3
+    public final void F(boolean z) {
+    }
+
+    @Override // zw3
+    public final void S(String str) {
+    }
+
+    @Override // zw3
+    public final void n(long j, long j2) {
+    }
 }

@@ -1,134 +1,96 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sx1 extends LinearLayout {
-    public final krd a;
-    public final dr b;
-    public final dr c;
-    public Boolean d;
-    public boolean e;
-    public float f;
-
-    public sx1(go0 go0Var, et1 et1Var, krd krdVar, Context context) {
-        super(context);
-        dr drVar = new dr(this);
-        this.b = drVar;
-        dr drVar2 = new dr(this);
-        this.c = drVar2;
-        this.a = krdVar;
-        ux1 c = ux1.c(go0Var, et1Var, krdVar, context);
-        drVar.a = c;
-        byte b = 1;
-        c.setOnClickListener(new o30(b));
-        m6h.b((ux1) drVar.a, 0.065f, 2.0f);
-        ux1 c2 = ux1.c(go0Var, et1Var, krdVar, context);
-        drVar2.a = c2;
-        c2.setOnClickListener(new o30(b));
-        m6h.b((ux1) drVar2.a, 0.065f, 2.0f);
-        a(drVar, qo6.M0(2131745825, null), R.drawable.input_reply, false);
-        a(drVar2, qo6.M0(2131750505, null), R.drawable.input_forward, true);
-        setOrientation(0);
-        setClipChildren(false);
-        addView((ux1) drVar.a, tzg.m(1.0f, 0, 56, 1, -1, 0));
-        addView((ux1) drVar2.a, tzg.m(1.0f, 0, 56, -1, 1, 0));
-    }
-
-    public final void a(dr drVar, String str, int i, boolean z) {
-        Drawable drawable;
-        Drawable drawable2;
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setPadding(an.M(21.0f), 0, an.M(21.0f), 0);
-        textView.setCompoundDrawablePadding(an.M(6.0f));
-        textView.setTypeface(an.o());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (z) {
-            drawable2 = mutate;
-            drawable = null;
+public abstract /* synthetic */ class sx1 {
+    public static void a(mxb mxbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            mxbVar.a(view.getUniqueDrawingId());
         } else {
-            drawable = mutate;
-            drawable2 = null;
+            mxbVar.b = true;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, drawable, (Drawable) null);
-        drVar.b = textView;
-        drVar.c = mutate;
-        b(drVar);
-        ((ux1) drVar.a).addView(textView, tzg.e(-2, -2, 17));
     }
 
-    public final void b(dr drVar) {
-        krd krdVar = this.a;
-        boolean h1 = ord.h1(krdVar);
-        int u0 = ord.u0(h1 ? ord.A6 : ord.Gl, krdVar);
-        int u02 = ord.u0(h1 ? ord.A6 : ord.Fl, krdVar);
-        ((TextView) drVar.b).setTextColor(u0);
-        ((Drawable) drVar.c).setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.MULTIPLY));
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
     }
 
-    public final void c(dr drVar) {
-        float f = this.f * ((bp0) drVar.d).e;
-        float f2 = (1.0f - f) * (-an.M(54.0f));
-        float interpolation = (1.0f - up.a.getInterpolation(f)) * (getMeasuredWidth() / 2.0f);
-        if (drVar == this.b) {
-            interpolation *= -1.0f;
-        }
-        ((ux1) drVar.a).setTranslationX(interpolation);
-        ((ux1) drVar.a).setTranslationY(f2);
-        ((ux1) drVar.a).setAlpha(f);
-        ((ux1) drVar.a).setVisibility(f > 0.0f ? 0 : 4);
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        krd krdVar = this.a;
-        boolean a = krdVar != null ? krdVar.a() : ord.I.o();
-        Boolean bool = this.d;
-        if (bool == null || a != bool.booleanValue() || ord.h1(krdVar) != this.e) {
-            this.e = ord.h1(krdVar);
-            this.d = Boolean.valueOf(a);
-            b(this.b);
-            b(this.c);
-        }
-        super.dispatchDraw(canvas);
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
     }
 
-    public View getForwardButton() {
-        return (ux1) this.c.a;
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        c(this.c);
-        c(this.b);
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
     }
 
-    public void setForwardButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((ux1) this.c.a).setOnClickListener(onClickListener);
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
     }
 
-    public void setReplyButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((ux1) this.b.a).setOnClickListener(onClickListener);
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
     }
 
-    public void setTotalVisibilityFactor(float f) {
-        if (this.f != f) {
-            this.f = f;
-            c(this.c);
-            c(this.b);
-        }
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static /* synthetic */ void j() {
+    }
+
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static /* synthetic */ void l() {
+    }
+
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("giftLens");
+    }
+
+    public static /* synthetic */ void n() {
+    }
+
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("giftLensBackdrop");
+    }
+
+    public static /* synthetic */ void p() {
+    }
+
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("debug");
+    }
+
+    public static /* synthetic */ RenderNode r() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static /* synthetic */ RenderNode s() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static /* synthetic */ RenderNode t() {
+        return new RenderNode("styleMorph");
     }
 }

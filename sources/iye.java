@@ -1,20 +1,31 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class iye extends pye {
-    public final /* synthetic */ kye H;
+public final /* synthetic */ class iye implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kye b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iye(kye kyeVar, Context context, gye gyeVar) {
-        super(context, gyeVar, 2);
-        this.H = kyeVar;
+    public /* synthetic */ iye(kye kyeVar, byte b) {
+        this.a = b;
+        this.b = kyeVar;
     }
 
-    @Override // pye
-    public final void a() {
-        this.H.s = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kye kyeVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kyeVar.getResourceProvider(), kyeVar.getParentActivity());
+                alertDialog$Builder.a.X = oo6.M0(2131742567, null);
+                w50.v(null, 2131747396, alertDialog$Builder, null);
+                break;
+            default:
+                kyeVar.l0();
+                break;
+        }
     }
 }

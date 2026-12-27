@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class fe0 extends FrameLayout {
     public float H;
@@ -30,8 +30,8 @@ public abstract class fe0 extends FrameLayout {
     public long a;
     public TLRPC.Document b;
     public final ee0 c;
-    public final dd5 d;
-    public final dd5 e;
+    public final cd5 d;
+    public final cd5 e;
     public float f;
     public be0 h;
     public boolean n;
@@ -45,11 +45,11 @@ public abstract class fe0 extends FrameLayout {
     public fe0(ge0 ge0Var, Activity activity) {
         super(activity);
         this.S = ge0Var;
-        this.d = new dd5();
-        this.e = new dd5();
+        this.d = new cd5();
+        this.e = new cd5();
         this.f = 1.0f;
         this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-        this.s = new go(200L, this, d93.g);
+        this.s = new go(200L, this, c93.g);
         this.x = -1.0f;
         this.L = Float.NaN;
         ee0 ee0Var = new ee0((byte) 0, activity, this);
@@ -57,7 +57,7 @@ public abstract class fe0 extends FrameLayout {
         ee0Var.getImageReceiver().M(1);
         ee0Var.getImageReceiver().V0 = true;
         setClipChildren(false);
-        addView(ee0Var, tzg.e(70, 70, 17));
+        addView(ee0Var, hyg.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
@@ -81,7 +81,7 @@ public abstract class fe0 extends FrameLayout {
         }
         this.h = be0Var;
         this.n = z;
-        e38.e().k(e38.A4, new Object[0]);
+        q28.e().k(q28.A4, new Object[0]);
         invalidate();
     }
 
@@ -112,13 +112,13 @@ public abstract class fe0 extends FrameLayout {
             int i2 = be0Var.d;
             int i3 = be0Var.e;
             int i4 = be0Var.f;
-            dd5 dd5Var = this.d;
-            dd5Var.d(i, i2, i3, i4);
-            Paint paint = dd5Var.c;
+            cd5 cd5Var = this.d;
+            cd5Var.d(i, i2, i3, i4);
+            Paint paint = cd5Var.c;
             float f3 = this.H;
             float f4 = this.y;
             float f5 = this.I;
-            dd5Var.b(f3 - f4, f5 - f4, f3 + f4, f5 + f4);
+            cd5Var.b(f3 - f4, f5 - f4, f3 + f4, f5 + f4);
             if (this.f != 1.0f) {
                 float f6 = this.H;
                 float f7 = this.y;
@@ -127,10 +127,10 @@ public abstract class fe0 extends FrameLayout {
                 float f10 = f9 - f7;
                 float f11 = f6 + f7;
                 float f12 = f9 + f7;
-                dd5 dd5Var2 = this.e;
-                dd5Var2.b(f8, f10, f11, f12);
-                Paint paint2 = dd5Var2.c;
-                paint2.setAlpha(e38.d4);
+                cd5 cd5Var2 = this.e;
+                cd5Var2.b(f8, f10, f11, f12);
+                Paint paint2 = cd5Var2.c;
+                paint2.setAlpha(q28.d4);
                 fe0Var = this;
                 fe0Var.a(canvas, this.H, this.I, measuredWidth, this.y, paint2);
                 paint.setAlpha((int) (fe0Var.f * 255.0f));
@@ -144,7 +144,7 @@ public abstract class fe0 extends FrameLayout {
                 canvas2 = canvas;
             } else {
                 fe0Var = this;
-                paint.setAlpha(e38.d4);
+                paint.setAlpha(q28.d4);
                 canvas2 = canvas;
                 fe0Var.a(canvas2, fe0Var.H, fe0Var.I, measuredWidth, fe0Var.y, paint);
             }
@@ -231,7 +231,7 @@ public abstract class fe0 extends FrameLayout {
             }
             ee0Var.a.v0(false);
         }
-        e38.e().k(e38.A4, new Object[0]);
+        q28.e().k(q28.A4, new Object[0]);
         invalidate();
     }
 }

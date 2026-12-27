@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vg implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -36,13 +36,13 @@ public final /* synthetic */ class vg implements TextView.OnEditorActionListener
         switch (b) {
             case 0:
                 cl clVar = (cl) editTextBoldCursor;
-                ys7 ys7Var = (ys7) obj;
+                ks7 ks7Var = (ks7) obj;
                 if (i == 6) {
                     String obj2 = clVar.getText().toString();
                     if (obj2.length() > i2) {
                         an.E3(clVar);
                     } else {
-                        ys7Var.a(obj2);
+                        ks7Var.a(obj2);
                         df dfVar = dfVarArr[0];
                         if (dfVar != null) {
                             dfVar.dismiss();
@@ -55,14 +55,14 @@ public final /* synthetic */ class vg implements TextView.OnEditorActionListener
                 }
                 break;
             default:
-                e71 e71Var = (e71) editTextBoldCursor;
+                d71 d71Var = (d71) editTextBoldCursor;
                 TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
                 if (i == 6) {
-                    String obj3 = e71Var.getText().toString();
+                    String obj3 = d71Var.getText().toString();
                     if (obj3.length() > 32) {
-                        an.E3(e71Var);
+                        an.E3(d71Var);
                     } else {
-                        l71 d = l71.d(i2);
+                        k71 d = k71.d(i2);
                         TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
                         if (c != null) {
                             TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
@@ -75,8 +75,8 @@ public final /* synthetic */ class vg implements TextView.OnEditorActionListener
                         if (dfVar2 != null) {
                             dfVar2.dismiss();
                         }
-                        if (dfVarArr[0] == h71.e) {
-                            h71.e = null;
+                        if (dfVarArr[0] == g71.e) {
+                            g71.e = null;
                         }
                         if (view != null) {
                             view.requestFocus();

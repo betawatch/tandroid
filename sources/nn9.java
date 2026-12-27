@@ -1,71 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class nn9 extends FrameLayout {
-    public final mj6 a;
-    public final pj6 b;
-    public final CheckBoxSquare c;
+public final class nn9 {
+    public static final nn9 a;
+    public static final nn9 b;
+    public static final /* synthetic */ nn9[] c;
 
-    public nn9(Context context, krd krdVar) {
-        super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, tzg.d(18, 18.0f, (qo6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        mj6 mj6Var = new mj6(this);
-        this.a = mj6Var;
-        pj6 pj6Var = new pj6(context, mj6Var, krdVar);
-        this.b = pj6Var;
-        qsd.X(pj6Var, ord.A6, krdVar);
-        qsd.G(pj6Var, ord.D6, krdVar);
-        pj6Var.setTextSize(1, 15.0f);
-        pj6Var.setMaxLines(2);
-        pj6Var.setGravity((qo6.a0 ? 5 : 3) | 16);
-        pj6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = qo6.a0;
-        addView(pj6Var, tzg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
+    /* JADX INFO: Fake field, exist only in values array */
+    nn9 EF0;
+
+    static {
+        nn9 nn9Var = new nn9("FULL_BACKGROUND", 0);
+        nn9 nn9Var2 = new nn9("SECTION_COLOR_BACKGROUND", 1);
+        nn9 nn9Var3 = new nn9("OPTIMIZED_BACKGROUND", 2);
+        a = nn9Var3;
+        nn9 nn9Var4 = new nn9("DRAW_VERTICES", 3);
+        b = nn9Var4;
+        c = new nn9[]{nn9Var, nn9Var2, nn9Var3, nn9Var4};
     }
 
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
+    public static nn9 valueOf(String str) {
+        return (nn9) Enum.valueOf(nn9.class, str);
     }
 
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        mj6 mj6Var = this.a;
-        if (mj6Var != null) {
-            canvas.save();
-            pj6 pj6Var = this.b;
-            canvas.translate(pj6Var.getLeft(), pj6Var.getTop());
-            if (mj6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public static nn9[] values() {
+        return (nn9[]) c.clone();
     }
 }

@@ -1,42 +1,26 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eia extends rh5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ pja R;
+public final class eia extends clb {
+    public final /* synthetic */ hha K3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ eia(pja pjaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = pjaVar;
+    public eia(hha hhaVar, Context context, int i, bqd bqdVar) {
+        super(i, bqdVar, context);
+        this.K3 = hhaVar;
     }
 
-    @Override // ap9
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    a34 a34Var = new a34((byte) 3, recyclerView.getContext(), this);
-                    a34Var.a = i;
-                    v0(a34Var);
-                    break;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-            default:
-                try {
-                    a34 a34Var2 = new a34((byte) 5, recyclerView.getContext(), this);
-                    a34Var2.a = i;
-                    v0(a34Var2);
-                    break;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-        }
+    @Override // clb
+    public final boolean K1() {
+        return gl6.e(16388) || this.K3.J.d0 == 4;
+    }
+
+    @Override // clb
+    public final void Q1(int i) {
+        super.Q1(i);
+        this.K3.d(false);
     }
 }

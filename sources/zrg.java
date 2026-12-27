@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class zrg implements t68 {
-    public static final zrg a = new zrg();
+public final class zrg extends o9f {
+    public final /* synthetic */ gmg b;
 
-    static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zrg(gmg gmgVar) {
+        super((byte) 5, false);
+        this.b = gmgVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

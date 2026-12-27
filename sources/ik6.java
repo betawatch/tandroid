@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ik6 {
-    public static final hk6 a;
-    public static final hk6 b;
+public final class ik6 extends x1 {
+    public final hk6 a = new hk6();
+    public final int b;
+    public boolean c;
 
-    static {
-        ce9 ce9Var = ce9.c;
-        hk6 hk6Var = null;
-        try {
-            hk6Var = (hk6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public ik6(int i) {
+        this.b = i;
+    }
+
+    @Override // x1
+    public final boolean b(en0 en0Var) {
+        if (!this.c) {
+            return true;
         }
-        a = hk6Var;
-        b = new hk6();
+        return true;
+    }
+
+    @Override // x1
+    public final en0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // x1
+    public final yo2 h(bw3 bw3Var) {
+        if (bw3Var.h) {
+            if (((cw6) this.a.c) == null) {
+                return null;
+            }
+            en0 e = bw3Var.h().e();
+            this.c = (e instanceof pd8) || (e instanceof hk6);
+            return yo2.a(bw3Var.e);
+        }
+        int i = bw3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new yo2(-1, bw3Var.c + i2, false);
+        }
+        return null;
     }
 }

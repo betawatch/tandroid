@@ -1,23 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ude extends View {
-    public int a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ude extends xx5 {
+    public final String b;
+    public final String c;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public ude(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.a = i;
-        requestLayout();
+        if (obj == null || ude.class != obj.getClass()) {
+            return false;
+        }
+        ude udeVar = (ude) obj;
+        return this.a.equals(udeVar.a) && Objects.equals(this.b, udeVar.b) && this.c.equals(udeVar.c);
+    }
+
+    public final int hashCode() {
+        int k = rw2.k(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((k + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // xx5
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

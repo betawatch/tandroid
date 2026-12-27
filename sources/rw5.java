@@ -1,43 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface rw5 {
-    boolean a();
+public final class rw5 {
+    public static final rw5 a;
+    public static final rw5 b;
+    public static final /* synthetic */ rw5[] c;
 
-    void b(boolean z, boolean z2);
+    static {
+        rw5 rw5Var = new rw5("BACK", 0);
+        a = rw5Var;
+        rw5 rw5Var2 = new rw5("MENU", 1);
+        b = rw5Var2;
+        c = new rw5[]{rw5Var, rw5Var2};
+    }
 
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    public static rw5 valueOf(String str) {
+        return (rw5) Enum.valueOf(rw5.class, str);
+    }
 
-    boolean f();
-
-    float getAlpha();
-
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    vh7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean h();
-
-    boolean j();
+    public static rw5[] values() {
+        return (rw5[]) c.clone();
+    }
 }

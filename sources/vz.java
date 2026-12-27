@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class vz extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,7 +18,7 @@ public final class vz extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public hk3 o;
+    public gk3 o;
     public final Object a = new Object();
     public final pp d = new pp((byte) 1);
     public final pp e = new pp((byte) 1);
@@ -83,19 +83,19 @@ public final class vz extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        xd4 xd4Var;
+        wd4 wd4Var;
         synchronized (this.a) {
             this.d.a(i);
-            hk3 hk3Var = this.o;
-            if (hk3Var != null && (xd4Var = ((j07) hk3Var.b).b0) != null) {
-                xd4Var.a();
+            gk3 gk3Var = this.o;
+            if (gk3Var != null && (wd4Var = ((vz6) gk3Var.b).b0) != null) {
+                wd4Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        xd4 xd4Var;
+        wd4 wd4Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class vz extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            hk3 hk3Var = this.o;
-            if (hk3Var != null && (xd4Var = ((j07) hk3Var.b).b0) != null) {
-                xd4Var.a();
+            gk3 gk3Var = this.o;
+            if (gk3Var != null && (wd4Var = ((vz6) gk3Var.b).b0) != null) {
+                wd4Var.a();
             }
         }
     }

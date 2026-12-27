@@ -1,52 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class nwb {
-    public z5e b;
-    public of4 c;
-    public q78 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class nwb extends Drawable {
+    public xn0 a;
+    public int b;
+    public int c;
+    public int f;
+    public qa5 j;
     public boolean l;
-    public boolean m;
-    public final o78 a = new o78();
-    public l8b j = new l8b((byte) 2, false);
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final ta5 h = new ta5();
+    public final float[] i = new float[8];
+    public int k = hrd.b;
 
-    public void a(long j) {
-        this.g = j;
+    public final void a() {
+        this.k = hrd.b;
+        xn0 xn0Var = this.a;
+        if (xn0Var == null) {
+            return;
+        }
+        this.b = fqd.q1(this.d, xn0Var.l0());
+        this.c = fqd.q1(this.d, this.a.F0());
+        this.j = new qa5(an.O(1.0f), this.b, an.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 
-    public long b(te8 te8Var) {
-        byte[] bArr = te8Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.k != hrd.b) {
+            try {
+                a();
+            } catch (Exception e) {
+                lk4.g(e, true);
+            }
         }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            te8Var.O(4);
-            te8Var.I();
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
         }
-        int b = iug.b(i, te8Var);
-        te8Var.N(0);
-        return b;
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
+        }
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        }
     }
 
-    public abstract boolean c(te8 te8Var, long j, l8b l8bVar);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
 
-    public void d(boolean z) {
-        if (z) {
-            this.j = new l8b((byte) 2, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
-        }
-        this.e = -1L;
-        this.g = 0L;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

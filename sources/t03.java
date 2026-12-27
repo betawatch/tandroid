@@ -1,75 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t03 implements s78, ul9 {
-    public final /* synthetic */ h13 a;
+public final /* synthetic */ class t03 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g13 b;
 
-    public /* synthetic */ t03(h13 h13Var) {
-        this.a = h13Var;
+    public /* synthetic */ t03(g13 g13Var, byte b) {
+        this.a = b;
+        this.b = g13Var;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
-        this.a.q = an.J0(w9fVar, false);
-        return w9fVar;
-    }
-
-    @Override // ul9
-    public final boolean F0() {
-        return false;
-    }
-
-    @Override // ul9
-    public final boolean S() {
-        return false;
-    }
-
-    @Override // ul9
-    public final void o(View view, jm9 jm9Var, boolean z, boolean z2) {
-        if (jm9Var != null) {
-            h13 h13Var = this.a;
-            x93 reactionsWindow = h13Var.P.getReactionsWindow();
-            boolean contains = h13Var.o.contains(jm9Var.f);
-            ArrayList arrayList = h13Var.o;
-            if (!contains) {
-                arrayList.add(jm9Var.f);
-                if (h13Var.o.size() > 7) {
-                    h13Var.o.remove(0);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        g13 g13Var = this.b;
+        switch (b) {
+            case 0:
+                g13Var.K = false;
+                g13Var.z.invalidate();
+                g13Var.b();
+                break;
+            case 1:
+                Activity activity = g13Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
+                        launchActivity.O().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
                 }
-            } else if (arrayList.size() <= 1) {
-                return;
-            } else {
-                h13Var.o.remove(jm9Var.f);
-            }
-            h13Var.P.setSelectedEmojis(h13Var.o);
-            if (reactionsWindow != null) {
-                t93 t93Var = reactionsWindow.m;
-                h13Var.P.m(null, null, false);
-                if (t93Var != null) {
-                    t93Var.setSelectedReactions(h13Var.o);
-                    t93Var.setRecentReactions(h13Var.P.c0);
+                g13Var.K = false;
+                g13Var.z.invalidate();
+                g13Var.b();
+                break;
+            case 2:
+                e13 e13Var = g13Var.l;
+                if (e13Var != null) {
+                    e13Var.R();
                 }
-                reactionsWindow.d();
-            }
+                g13Var.d();
+                break;
+            default:
+                e13 e13Var2 = g13Var.l;
+                if (e13Var2 != null) {
+                    e13Var2.v();
+                }
+                g13Var.d();
+                break;
         }
-    }
-
-    @Override // ul9
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // ul9
-    public final void x0() {
-    }
-
-    @Override // ul9
-    public final void s0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

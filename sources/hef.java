@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class hef {
-    public final al6 a;
-    public final ig4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ qq9 e;
+import android.util.Base64;
+import java.security.SecureRandom;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hef(qq9 qq9Var, al6 al6Var, ig4[] ig4VarArr, boolean z, int i) {
-        this.e = qq9Var;
-        this.a = al6Var;
-        this.b = ig4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class hef {
+    public static final SecureRandom a = new SecureRandom();
+
+    public static String a() {
+        byte[] bArr = new byte[16];
+        a.nextBytes(bArr);
+        return Base64.encodeToString(bArr, 11);
     }
 }

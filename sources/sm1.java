@@ -1,48 +1,31 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sm1 extends zx5 implements rm1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final zx5[] g;
+public final class sm1 implements qm1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final qb6 d;
 
-    public sm1(String str, int i, int i2, long j, long j2, zx5[] zx5VarArr) {
-        super("CHAP");
-        String str2;
-        i4h.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = zx5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
-            }
-            zx5 zx5Var = zx5VarArr[i3];
-            if (zx5Var instanceof yod) {
-                yod yodVar = (yod) zx5Var;
-                t06 t06Var = yodVar.c;
-                if (yodVar.a.equals("TIT2") && !t06Var.isEmpty()) {
-                    str2 = (String) t06Var.get(0);
-                    break;
-                }
-            }
-            i3++;
-        }
-        if (str2 != null) {
-            new sb6(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = zx5VarArr;
+    public sm1(long j, long j2, boolean z, qb6 qb6Var) {
+        v2h.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = qb6Var;
+    }
+
+    @Override // ws7
+    public final bx4 a() {
+        return null;
+    }
+
+    @Override // ws7
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
@@ -53,10 +36,32 @@ public final class sm1 extends zx5 implements rm1 {
             return false;
         }
         sm1 sm1Var = (sm1) obj;
-        return this.c == sm1Var.c && this.d == sm1Var.d && this.e == sm1Var.e && this.f == sm1Var.f && this.b.equals(sm1Var.b) && Arrays.equals(this.g, sm1Var.g);
+        return this.a == sm1Var.a && this.b == sm1Var.b && this.c == sm1Var.c && Objects.equals(this.d, sm1Var.d);
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+        int b = (((czg.b(this.b) + ((czg.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        qb6 qb6Var = this.d;
+        return b + (qb6Var != null ? qb6Var.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
+        long j2 = this.b;
+        String str = "";
+        sb.append(j2 == -9223372036854775807L ? "" : cz6.m(j2, ", endTimeMs="));
+        sb.append(this.c ? ", hidden" : "");
+        qb6 qb6Var = this.d;
+        if (qb6Var != null) {
+            str = ", title=" + qb6Var;
+        }
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // ws7
+    public final void b(d67 d67Var) {
     }
 }

@@ -7,54 +7,54 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class vhd extends TLMethod {
-    public boolean emojis;
+    public ArrayList<Integer> add_stories;
+    public int album_id;
+    public ArrayList<Integer> delete_stories;
     private int flags;
-    public boolean masks;
-    public String short_name;
-    public String software;
-    public ArrayList<TLRPC.TL_inputStickerSetItem> stickers = new ArrayList<>();
-    public boolean text_color;
-    public TLRPC.InputDocument thumb;
+    public ArrayList<Integer> order;
+    public TLRPC.InputPeer peer;
     public String title;
-    public TLRPC.InputUser user_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stickers.createStickerSet";
+        return "stories.updateAlbum";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1876841625);
-        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        outputSerializedData.writeInt32(1582455222);
+        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.emojis);
+        int flag2 = TLObject.setFlag(flag, 2, this.delete_stories != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 64, this.text_color);
+        int flag3 = TLObject.setFlag(flag2, 4, this.add_stories != null);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.thumb != null);
+        int flag4 = TLObject.setFlag(flag3, 8, this.order != null);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.software != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.short_name);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.thumb.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.album_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
         }
-        Vector.serialize(outputSerializedData, this.stickers);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serializeInt(outputSerializedData, this.delete_stories);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serializeInt(outputSerializedData, this.add_stories);
+        }
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.software);
+            Vector.serializeInt(outputSerializedData, this.order);
         }
     }
 }

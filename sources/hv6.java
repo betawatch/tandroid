@@ -1,23 +1,45 @@
 // default package
 
-import java.util.Arrays;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class hv6 {
-    public static final byte[] a;
+public final class hv6 extends c9f {
+    public final HashMap l;
+    public final HashMap m;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    public hv6(kj0 kj0Var) {
+        super(new qy6(kj0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
+    }
+
+    @Override // kj0
+    public final o67 c(jc7 jc7Var, s63 s63Var, long j) {
+        return this.k.c(jc7Var, s63Var, j);
+    }
+
+    @Override // c9f, kj0
+    public final nud h() {
+        return new gv6(((qy6) this.k).o, (byte) 0);
+    }
+
+    @Override // c9f, kj0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // kj0
+    public final void o(o67 o67Var) {
+        this.k.o(o67Var);
+        jc7 jc7Var = (jc7) this.m.remove(o67Var);
+        if (jc7Var != null) {
+            this.l.remove(jc7Var);
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
-        }
-        a = bArr;
+    }
+
+    @Override // c9f
+    public final jc7 z(jc7 jc7Var) {
+        return jc7Var;
     }
 }

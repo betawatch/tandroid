@@ -1,49 +1,24 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class fa8 {
-    public int a;
-    public int b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class fa8 {
+    public static final HashSet a;
 
-    public fa8(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static String a(int i) {
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        qo6 D0 = qo6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = qo6.c0;
-                    D0.c = qo6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
-                }
-            }
-        }
-        String format = D0.c.format(calendar.getTime());
-        return i > 1440 ? qo6.a0(null, null, 2131752691, format) : format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+    static {
+        HashSet hashSet = new HashSet();
+        a = hashSet;
+        hashSet.add("com.google.android.projection.gearhead");
+        hashSet.add("com.google.android.mediasimulator");
+        hashSet.add("com.android.car.media");
+        hashSet.add("com.android.car.carlauncher");
+        hashSet.add("com.google.android.car.kitchensink");
+        hashSet.add("com.google.android.wearable.app");
+        hashSet.add("com.google.android.wearable.media.sessions");
+        hashSet.add("com.google.android.googlequicksearchbox");
+        hashSet.add("com.google.android.apps.gsa.staticplugins");
+        hashSet.add("com.google.android.bluetooth");
     }
 }

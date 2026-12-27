@@ -3,33 +3,33 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class ld0 {
     public final String a;
     public final byte[] b;
-    public final q39 c;
+    public final q29 c;
 
-    public ld0(String str, byte[] bArr, q39 q39Var) {
+    public ld0(String str, byte[] bArr, q29 q29Var) {
         this.a = str;
         this.b = bArr;
-        this.c = q39Var;
+        this.c = q29Var;
     }
 
-    public static ta7 a() {
-        ta7 ta7Var = new ta7((byte) 8);
-        ta7Var.d = q39.a;
-        return ta7Var;
+    public static fa7 a() {
+        fa7 fa7Var = new fa7((byte) 8);
+        fa7Var.d = q29.a;
+        return fa7Var;
     }
 
-    public final ld0 b(q39 q39Var) {
-        ta7 a = a();
+    public final ld0 b(q29 q29Var) {
+        fa7 a = a();
         a.p0(this.a);
-        if (q39Var == null) {
-            yaf.i("Null priority");
+        if (q29Var == null) {
+            j9f.i("Null priority");
             return null;
         }
-        a.d = q39Var;
+        a.d = q29Var;
         a.c = this.b;
         return a.q();
     }

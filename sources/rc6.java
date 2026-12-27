@@ -1,121 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rc6 implements tp3, ve {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class rc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fc6 b;
 
-    public /* synthetic */ rc6(k72 k72Var, bx0 bx0Var, int i, oi9 oi9Var, TextView textView, qhe qheVar) {
-        this.b = k72Var;
-        this.c = bx0Var;
-        this.a = i;
-        this.d = oi9Var;
-        this.e = textView;
-        this.f = qheVar;
+    public /* synthetic */ rc6(fc6 fc6Var, byte b) {
+        this.a = b;
+        this.b = fc6Var;
     }
 
-    @Override // tp3
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        k72 k72Var = (k72) this.b;
-        bx0 bx0Var = (bx0) this.c;
-        oi9 oi9Var = (oi9) this.d;
-        TextView textView = (TextView) this.e;
-        qhe qheVar = (qhe) this.f;
-        String obj = k72Var.getText().toString();
-        if (obj.length() <= 0 || obj.length() > 32) {
-            an.E3(k72Var);
-            bx0Var.a(Boolean.FALSE);
-            return;
-        }
-        pi9 f = pi9.f(this.a);
-        int i2 = oi9Var == null ? -1 : oi9Var.a;
-        oi9 d = f.d(obj);
-        if (d == null || d.a == i2) {
-            qheVar.a(obj);
-            dfVar.dismiss();
-        } else {
-            an.E3(k72Var);
-            textView.setText(qo6.M0(2131752605, null));
-            bx0Var.a(Boolean.TRUE);
-        }
-    }
-
-    @Override // tp3
-    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        final LaunchActivity launchActivity = (LaunchActivity) this.b;
-        final TLRPC.User user = (TLRPC.User) this.c;
-        final String str = (String) this.d;
-        final String str2 = (String) this.e;
-        final zp3 zp3Var2 = (zp3) this.f;
-        String str3 = LaunchActivity.I1;
-        final long j = ((zs7) arrayList.get(0)).a;
-        final TLRPC.Chat O0 = kq7.w1(launchActivity.S).O0(Long.valueOf(-j));
-        final int i3 = this.a;
-        if (O0 == null || (!O0.creator && ((tL_chatAdminRights = O0.admin_rights) == null || !tL_chatAdminRights.add_admins))) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M0 = qo6.M0(2131754456, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = M0;
-            dfVar.X = an.X2(qo6.a0("AddMembersAlertNamesText", null, 2131754392, zfe.r(user), O0 == null ? "" : O0.title));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            alertDialog$Builder.j(qo6.M0(2131754456, null), new ve() { // from class: bd6
-                @Override // ve
-                public final void o(df dfVar2, int i4) {
-                    String str4 = LaunchActivity.I1;
-                    Bundle m = sw2.m("scrollToTopOnResume", true);
-                    long j2 = -j;
-                    m.putLong("chat_id", j2);
-                    rx1 rx1Var = new rx1(m);
-                    int i5 = i3;
-                    e38.f(i5).k(e38.s, new Object[0]);
-                    kq7.w1(i5).k(j2, user, str2, rx1Var, false, null, null);
-                    ((ActionBarLayout) LaunchActivity.this.O()).U(rx1Var, true, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fc6 fc6Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                try {
+                    fc6Var.run();
+                    break;
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
                 }
-            });
-            alertDialog$Builder.o();
-        } else {
-            kq7.w1(i3).I(O0, user, new yp7() { // from class: ad6
-                @Override // yp7
-                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str4) {
-                    String str5 = LaunchActivity.I1;
-                    an.h3(new md6(LaunchActivity.this, str, tL_chatAdminRights2, z3, str2, i3, O0, zp3Var2, user, j, str4));
+            case 1:
+                String str2 = LaunchActivity.I1;
+                try {
+                    fc6Var.run();
+                    break;
+                } catch (Exception e2) {
+                    lk4.g(e2, true);
+                    return;
                 }
-            });
+            default:
+                String str3 = LaunchActivity.I1;
+                try {
+                    fc6Var.run();
+                    break;
+                } catch (Exception e3) {
+                    lk4.g(e3, true);
+                }
         }
-        return true;
-    }
-
-    @Override // tp3
-    public final boolean w(zp3 zp3Var) {
-        return false;
-    }
-
-    public /* synthetic */ rc6(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, zp3 zp3Var) {
-        this.b = launchActivity;
-        this.a = i;
-        this.c = user;
-        this.d = str;
-        this.e = str2;
-        this.f = zp3Var;
     }
 }

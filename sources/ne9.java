@@ -1,49 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ne9 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ qe9 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ne9 extends c4 {
+    public static final Parcelable.Creator<ne9> CREATOR = new kff((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ne9(qe9 qe9Var, Activity activity) {
-        super(activity);
-        this.b = qe9Var;
-        this.a = false;
+    public ne9(String str, String str2, String str3) {
+        t2h.h(str);
+        this.a = str;
+        t2h.h(str2);
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        qe9 qe9Var = this.b;
-        c68 c68Var = qe9Var.L;
-        c68 c68Var2 = qe9Var.K;
-        this.a = true;
-        Point point = an.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        c68Var2.setItemCount(i3);
-        c68Var.setItemCount(i3);
-        c68Var2.getLayoutParams().height = an.M(54.0f) * i3;
-        c68Var.getLayoutParams().height = an.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        qe9Var.R = size;
-        if (size != 0) {
-            qe9Var.c(false);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ne9)) {
+            return false;
         }
-        super.onMeasure(i, i2);
+        ne9 ne9Var = (ne9) obj;
+        return m1h.a(this.a, ne9Var.a) && m1h.a(this.b, ne9Var.b) && m1h.a(this.c, ne9Var.c);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return w50.k(sb, this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.l(parcel, 3, this.b);
+        s4h.l(parcel, 4, this.c);
+        s4h.s(parcel, r);
     }
 }

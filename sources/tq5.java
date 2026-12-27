@@ -1,52 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class tq5 extends s1b {
-    public final /* synthetic */ wq5 n2;
+public final class tq5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ uq5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq5(wq5 wq5Var, Context context, k1b k1bVar, wq5 wq5Var2, sq5 sq5Var, krd krdVar) {
-        super(context, 0L, k1bVar, 0, null, null, null, 8, 0, wq5Var2, sq5Var, 0, krdVar, null);
-        this.n2 = wq5Var;
+    public /* synthetic */ tq5(uq5 uq5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = uq5Var;
+        this.b = z;
     }
 
-    @Override // s1b
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override // s1b
-    public final String getStoriesHashtag() {
-        return this.n2.b;
-    }
-
-    @Override // s1b
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override // s1b
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override // s1b
-    public final void P0(SparseArray sparseArray) {
-    }
-
-    @Override // s1b
-    public final void X0(boolean z) {
-    }
-
-    @Override // s1b
-    public final void Z0(float f) {
-    }
-
-    @Override // s1b
-    public final void r1(boolean z) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        yx1 yx1Var;
+        cw cwVar;
+        byte b = this.a;
+        boolean z = this.b;
+        uq5 uq5Var = this.c;
+        switch (b) {
+            case 0:
+                f = z ? 1.0f : 0.0f;
+                uq5Var.x = f;
+                uq5Var.e.setTranslationY(f * an.M(48.0f));
+                uq5Var.e.setPadding(0, 0, 0, (int) (uq5Var.x * an.M(48.0f)));
+                break;
+            default:
+                f = z ? 1.0f : 0.0f;
+                uq5Var.I = f;
+                uq5Var.n.setScaleX(an.V1(0.95f, 1.0f, f));
+                uq5Var.n.setScaleY(an.V1(0.95f, 1.0f, uq5Var.I));
+                zt1 zt1Var = uq5Var.f;
+                if (zt1Var != null && (yx1Var = zt1Var.a) != null && (cwVar = yx1Var.e4) != null) {
+                    cwVar.setScaleX(an.V1(1.0f, 0.95f, uq5Var.I));
+                    uq5Var.f.a.e4.setScaleY(an.V1(1.0f, 0.95f, uq5Var.I));
+                }
+                uq5Var.h.setAlpha(uq5Var.I);
+                if (!z) {
+                    uq5Var.h.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

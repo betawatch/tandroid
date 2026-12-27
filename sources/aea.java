@@ -1,103 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class aea extends FrameLayout implements hrd {
-    public final View a;
-    public final ImageView b;
-    public final f7 c;
-    public final ad d;
-    public final krd e;
+public final class aea extends go9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yp3 b;
+    public final /* synthetic */ fp3 c;
 
-    public aea(Context context, float f, krd krdVar) {
-        super(context);
-        this.e = krdVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(ord.Z(an.M(18.0f), ord.u0(ord.I5, krdVar)));
-        addView(view, tzg.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.smiles_inputsearch);
-        qsd.s(imageView, ord.K5, krdVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, tzg.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        f7 f7Var = new f7(this, (byte) 4);
-        this.c = f7Var;
-        imageView2.setImageDrawable(f7Var);
-        f7Var.f = an.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, tzg.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new pz8(this, (byte) 22));
-        ad adVar = new ad(this, context);
-        this.d = adVar;
-        adVar.setTextSize(1, 16.0f);
-        qsd.D(adVar, ord.J5, krdVar);
-        qsd.X(adVar, ord.L5, krdVar);
-        adVar.setBackgroundDrawable(null);
-        adVar.setPadding(0, 0, 0, 0);
-        adVar.setMaxLines(1);
-        adVar.setLines(1);
-        adVar.setSingleLine(true);
-        adVar.setGravity(tzg.y() | 16);
-        adVar.setImeOptions(268435459);
-        qsd.l(adVar, 30, ord.vi, krdVar);
-        adVar.setCursorSize(an.M(20.0f));
-        adVar.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(adVar, tzg.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        adVar.addTextChangedListener(new is6(this, (byte) 12));
-        adVar.setOnEditorActionListener(new t6(this, (byte) 24));
+    public /* synthetic */ aea(fp3 fp3Var, yp3 yp3Var, byte b) {
+        this.a = b;
+        this.c = fp3Var;
+        this.b = yp3Var;
     }
 
-    public abstract void a(String str);
-
-    public ao2 getProgressDrawable() {
-        return this.c;
-    }
-
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                ord.B1(ord.u0(ord.I5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                mk4.g(e, true);
-                return;
-            }
+    @Override // go9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        yp3 yp3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    an.x1(yp3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 1:
+                if (i == 1) {
+                    an.x1(yp3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 1) {
+                    an.x1(yp3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    an.x1(yp3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
         }
-        invalidate();
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // go9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        hp3 hp3Var;
+        int i3;
+        pn9 pn9Var;
+        byte b = this.a;
+        fp3 fp3Var = this.c;
+        switch (b) {
+            case 0:
+                fp3Var.u0.W();
+                fp3Var.T();
+                break;
+            case 1:
+                fp3Var.B0.X();
+                fp3Var.T();
+                break;
+            case 2:
+                eea eeaVar = fp3Var.h0;
+                vh6 vh6Var = fp3Var.i0;
+                int K0 = vh6Var.K0();
+                int M0 = vh6Var.M0();
+                int abs = Math.abs(vh6Var.M0() - K0) + 1;
+                int b2 = recyclerView.getAdapter().b();
+                if (abs > 0 && (((eeaVar.Y.a() != 0 && !eeaVar.b0) || !eeaVar.a0) && (M0 == b2 - 1 || ((hp3Var = eeaVar.Y) != null && hp3Var.a() != 0 && (i3 = eeaVar.c0) >= 0 && K0 <= i3 && M0 >= i3)))) {
+                    eeaVar.P();
+                }
+                fp3Var.T();
+                break;
+            default:
+                gea geaVar = fp3Var.p0;
+                if (geaVar.e0 && !geaVar.c0 && !TextUtils.isEmpty(geaVar.h0) && (pn9Var = geaVar.d) != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < pn9Var.getChildCount()) {
+                            if (!(pn9Var.getChildAt(i4) instanceof ht4)) {
+                                i4++;
+                            } else if (geaVar.e0 && !geaVar.c0 && !TextUtils.isEmpty(geaVar.h0)) {
+                                geaVar.W(true);
+                            }
+                        }
+                    }
+                }
+                fp3Var.T();
+                break;
+        }
     }
 }

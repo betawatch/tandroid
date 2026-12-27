@@ -1,254 +1,226 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.SystemClock;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.InputFilter;
 import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
+import android.text.style.ForegroundColorSpan;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashMap;
-import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class b98 {
-    public static final HashMap a = new HashMap();
-    public static final HashSet b = new HashSet();
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
+public final class b98 extends d01 {
+    public static final int[] y1 = {21600, 43200, 86400, 129600, 172800, 259200};
+    public final TL_stars.TL_starGiftUnique k1;
+    public final long l1;
+    public final n9b m1;
+    public final String n1;
+    public final long o1;
+    public final long p1;
+    public final EditTextBoldCursor q1;
+    public final TextView r1;
+    public final nj6 s1;
+    public final TextView t1;
+    public final y71 u1;
+    public long v1;
+    public int w1;
+    public int x1;
 
-    public static String a(int i, long j) {
-        return i + ":" + j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b98(int i, long j, n9b n9bVar, bqd bqdVar, Context context, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(1, bqdVar, context, true);
+        byte b = 1;
+        this.w1 = 172800;
+        this.a = i;
+        this.k1 = tL_starGiftUnique;
+        this.l1 = j;
+        this.m1 = n9bVar;
+        this.n1 = w88.j(tL_starGiftUnique);
+        HashMap hashMap = e88.a;
+        long j2 = tL_starGiftUnique.offer_min_amount;
+        this.o1 = j2 <= 0 ? 1000000000L : j2;
+        this.p1 = 1000000000000000L;
+        this.R0 = true;
+        this.y = true;
+        int i2 = fqd.U6;
+        q0(i2);
+        G(i2);
+        this.d0 = i2;
+        LinearLayout j3 = dd9.j(context, 1);
+        TextView textView = new TextView(context);
+        textView.setText(oo6.M0(2131749534, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(an.o());
+        textView.setGravity(8388627);
+        int i3 = fqd.A6;
+        hrd.X(textView, i3, bqdVar);
+        j3.addView(textView, hyg.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
+        LinearLayout z0 = z0(context, this.K0);
+        j3.addView(z0, hyg.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(context);
+        textView2.setText(oo6.M0(2131749453, null));
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(an.o());
+        hrd.X(textView2, fqd.F6, bqdVar);
+        z0.addView(textView2, hyg.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
+        FrameLayout frameLayout = new FrameLayout(context);
+        z0.addView(frameLayout, hyg.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.mini_gram_72);
+        frameLayout.addView(imageView, hyg.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.q1 = editTextBoldCursor;
+        editTextBoldCursor.setCursorSize(an.M(22.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setImeOptions(268435462);
+        editTextBoldCursor.setTextSize(1, 20.0f);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(8194);
+        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(10)});
+        int i4 = fqd.i6;
+        editTextBoldCursor.setCursorColor(fqd.u0(i4, bqdVar));
+        editTextBoldCursor.setHintText("0");
+        editTextBoldCursor.setHintColor(fqd.u0(fqd.B6, bqdVar));
+        frameLayout.addView(editTextBoldCursor, hyg.d(-1, -1.0f, q28.D1, 50.0f, 0.0f, 120.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.r1 = textView3;
+        textView3.setTextSize(1, 17.0f);
+        textView3.setGravity(21);
+        textView3.setSingleLine(true);
+        int i5 = fqd.s6;
+        hrd.X(textView3, i5, bqdVar);
+        frameLayout.addView(textView3, hyg.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        nj6 nj6Var = new nj6(context, bqdVar);
+        this.s1 = nj6Var;
+        nj6Var.setTextSize(1, 14.0f);
+        nj6Var.setLinkTextColor(fqd.u0(i4, bqdVar));
+        j3.addView(nj6Var, hyg.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        LinearLayout z02 = z0(context, this.K0);
+        z02.setOrientation(0);
+        z02.setGravity(16);
+        j3.addView(z02, hyg.k(12.0f, 20.0f, 12.0f, 0.0f, -1, 50));
+        TextView textView4 = new TextView(context);
+        jl4.u(16.0f, 2131749578, 1, textView4, null);
+        hrd.X(textView4, i3, bqdVar);
+        TextView l = dd9.l(z02, textView4, hyg.q(0, -2, 1.0f, 16, 18, 0, 8, 0), context);
+        this.t1 = l;
+        l.setTextSize(1, 16.0f);
+        l.setGravity(16);
+        l.setCompoundDrawablePadding(an.M(4.0f));
+        hrd.X(l, i4, bqdVar);
+        z02.addView(l, hyg.t(-2, -1, 16, 0, 0, 14, 0));
+        z02.setOnClickListener(new y88(this, (byte) 0));
+        TextView textView5 = new TextView(context);
+        jl4.u(14.0f, 2131749462, 1, textView5, null);
+        hrd.X(textView5, i5, bqdVar);
+        j3.addView(textView5, hyg.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        y71 g = uwb.g(24, bqdVar, context, true);
+        this.u1 = g;
+        g.setOnClickListener(new y88(this, b));
+        j3.addView(g, hyg.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
+        this.Q = j3;
+        ah0 ah0Var = new ah0(context, i, il.b, bqdVar);
+        ah0Var.a();
+        y4h.a(ah0Var);
+        ah0Var.setOnClickListener(new o30((byte) 10));
+        this.c.addView(ah0Var, hyg.d(-2, -2.0f, 49, 0.0f, (an.m / an.p) + 8.0f, 0.0f, 0.0f));
+        editTextBoldCursor.addTextChangedListener(new a98(this));
+        B0(172800);
+        A0(0L);
     }
 
-    public static boolean b(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = a;
-        Long l = (Long) hashMap.get(valueOf);
-        if (l != null && l.longValue() > elapsedRealtime) {
-            return false;
-        }
-        hashMap.put(Long.valueOf(j), Long.valueOf(elapsedRealtime + 30000));
-        c();
-        return true;
+    public static LinearLayout z0(Context context, bqd bqdVar) {
+        LinearLayout j = dd9.j(context, 1);
+        int M = an.M(16.0f);
+        int i = fqd.X5;
+        ShapeDrawable Z = fqd.Z(M, fqd.u0(i, bqdVar));
+        drd M2 = hrd.M(i);
+        j.setBackground(Z);
+        hrd.j(j, Z, M2, null, bqdVar);
+        return j;
     }
 
-    public static void c() {
-        e38.e().k(e38.P3, new Object[0]);
-    }
-
-    public static SpannableStringBuilder d(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? u98.j(starGift) : "").replace(' ', (char) 160);
-        String replace2 = u98.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
-        if (tL_messageActionStarGiftOnchainOffer.buyer) {
-            return an.X2(qo6.a0(null, null, 2131749441, replace2, replace));
+    public final void A0(long j) {
+        int i;
+        this.v1 = j;
+        boolean z = false;
+        this.x1 = 0;
+        long j2 = this.p1;
+        byte b = 2;
+        if (j > j2) {
+            this.x1 = 2;
+            i = 2;
+        } else {
+            i = 0;
         }
-        String A = u98.A(tL_messageActionStarGiftOnchainOffer.amount);
-        String replace3 = A == null ? null : A.replace(' ', (char) 160);
-        return an.X2(replace3 != null ? qo6.a0(null, null, 2131749452, replace2, replace3, replace) : qo6.a0(null, null, 2131749451, replace2, replace));
-    }
-
-    public static void e(final int i, final int i2, final x51 x51Var, final o88 o88Var, final krd krdVar, final Context context, final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        if (k(i, tL_messageActionStarGiftOnchainOffer.offer_id)) {
-            r(x51Var);
-            return;
+        if (j > 0 && j < this.o1) {
+            this.x1 = i | 1;
         }
-        if (m(i, tL_messageActionStarGiftOnchainOffer.offer_id)) {
-            return;
+        if (j > 0 && j <= j2 && c.F(this.a).C() < j) {
+            this.x1 |= 4;
         }
-        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String j = starGift != null ? u98.j(starGift) : "";
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, krdVar, context);
-        String M0 = qo6.M0(2131749464, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        dfVar.X = an.X2(qo6.a0(null, null, 2131749465, u98.n(tL_messageActionStarGiftOnchainOffer.amount), j));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-        alertDialog$Builder.j(qo6.M0(2131749466, null), new ve() { // from class: a98
-            @Override // ve
-            public final void o(df dfVar2, int i3) {
-                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer2 = tL_messageActionStarGiftOnchainOffer;
-                long j2 = tL_messageActionStarGiftOnchainOffer2.offer_id;
-                int i4 = i;
-                boolean k = b98.k(i4, j2);
-                x51 x51Var2 = x51Var;
-                if (k) {
-                    b98.r(x51Var2);
-                    return;
-                }
-                if (b98.m(i4, tL_messageActionStarGiftOnchainOffer2.offer_id)) {
-                    return;
-                }
-                String a2 = b98.a(i4, tL_messageActionStarGiftOnchainOffer2.offer_id);
-                b98.c.put(a2, Long.valueOf(SystemClock.elapsedRealtime() + 30000));
-                b98.c();
-                fdd fddVar = new fdd();
-                fddVar.offer_msg_id = i2;
-                ConnectionsManager.getInstance(i4).sendRequestTyped(fddVar, new oc((byte) 0), new xg5(a2, i4, o88Var, context, krdVar, x51Var2));
+        hrd.X(this.q1, this.x1 == 0 ? fqd.A6 : fqd.k7, this.K0);
+        double d = (j / 1.0E9d) * wp7.w1(this.a).r4.k.i;
+        TextView textView = this.r1;
+        vk0.h();
+        textView.setText(vk0.f("USD", 2, (long) (d * 100.0d), false));
+        il ilVar = il.b;
+        String str = this.n1;
+        nj6 nj6Var = this.s1;
+        nj6Var.setOnClickListener(null);
+        int i2 = this.x1;
+        if ((i2 & 2) != 0) {
+            nj6Var.setText(an.X2(oo6.a0(null, null, 2131749456, hl.j(this.p1, ilVar).o(2).d(), str)));
+        } else if ((i2 & 1) != 0) {
+            nj6Var.setText(an.X2(oo6.a0(null, null, 2131749454, hl.j(this.o1, ilVar).p().d(), str)));
+        } else if ((i2 & 4) != 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(an.J2(oo6.M0(2131749450, null), true, an.M(2.6666667f), an.M(1.0f)));
+            int indexOf = spannableStringBuilder.toString().indexOf(46) + 1;
+            if (indexOf > 0 && indexOf < spannableStringBuilder.length()) {
+                spannableStringBuilder.setSpan(new ForegroundColorSpan(fqd.u0(fqd.i6, this.K0)), indexOf, spannableStringBuilder.length(), 33);
             }
-        });
-        alertDialog$Builder.c(-1);
-        alertDialog$Builder.o();
-    }
-
-    public static void f(Activity activity, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, krd krdVar, x51 x51Var) {
-        e(i, i2, x51Var, null, krdVar, activity, tL_messageActionStarGiftOnchainOffer);
-    }
-
-    public static void g(long j) {
-        a.remove(Long.valueOf(j));
-        b.remove(Long.valueOf(j));
-        c();
-    }
-
-    public static x51 h() {
-        e T = LaunchActivity.T();
-        return T != null ? x51.b0(T) : x51.Y();
-    }
-
-    public static boolean i(int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        boolean z = tL_messageActionStarGiftOnchainOffer.buyer;
-        return z ? (!z || tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.declined || tL_messageActionStarGiftOnchainOffer.cancelled || tL_messageActionStarGiftOnchainOffer.expired || tL_messageActionStarGiftOnchainOffer.settled || tL_messageActionStarGiftOnchainOffer.cancelling) ? false : true : n(i, tL_messageActionStarGiftOnchainOffer);
-    }
-
-    public static void j(long j, long j2) {
-        a.put(Long.valueOf(j), Long.valueOf(j2 != Long.MAX_VALUE ? SystemClock.elapsedRealtime() + j2 : Long.MAX_VALUE));
-        c();
-    }
-
-    public static boolean k(int i, long j) {
-        String a2 = a(i, j);
-        HashMap hashMap = d;
-        Long l = (Long) hashMap.get(a2);
-        if (l == null) {
-            return false;
+            nj6Var.setText(spannableStringBuilder);
+            nj6Var.setOnClickListener(new y88(this, b));
+        } else {
+            nj6Var.setText(an.X2(oo6.a0(null, null, 2131749455, str)));
         }
-        if (l.longValue() > SystemClock.elapsedRealtime()) {
-            return true;
+        hrd.X(nj6Var, this.x1 == 0 ? fqd.s6 : fqd.k7, this.K0);
+        this.u1.i(oo6.a0(null, null, 2131749470, hl.j(j, ilVar).b()), true, true);
+        if (j > 0 && this.x1 == 0) {
+            z = true;
         }
-        hashMap.remove(a(i, j));
-        return false;
+        this.u1.setEnabled(z);
+        this.u1.setClickable(z);
+        g09.t(this.u1.animate(), z ? 1.0f : 0.6f, 180L);
     }
 
-    public static boolean l(int i, long j) {
-        Long l = (Long) a.get(Long.valueOf(j));
-        return (l != null && l.longValue() > SystemClock.elapsedRealtime()) || k(i, j) || m(i, j);
+    public final void B0(int i) {
+        this.w1 = i;
+        String G = oo6.G(i / 3600, "GiftOfferHours", new Object[0]);
+        TextView textView = this.t1;
+        textView.setText(G);
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrows_select).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(fqd.u0(fqd.i6, this.K0), PorterDuff.Mode.SRC_IN));
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, mutate, (Drawable) null);
     }
 
-    public static boolean m(int i, long j) {
-        String a2 = a(i, j);
-        HashMap hashMap = c;
-        Long l = (Long) hashMap.get(a2);
-        if (l == null) {
-            return false;
-        }
-        if (l.longValue() > SystemClock.elapsedRealtime()) {
-            return true;
-        }
-        hashMap.remove(a(i, j));
-        return false;
-    }
-
-    public static boolean n(int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        return (tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.declined || tL_messageActionStarGiftOnchainOffer.cancelled || tL_messageActionStarGiftOnchainOffer.expired || tL_messageActionStarGiftOnchainOffer.settled || tL_messageActionStarGiftOnchainOffer.cancelling || tL_messageActionStarGiftOnchainOffer.expires_at <= ConnectionsManager.getInstance(i).getCurrentTime()) ? false : true;
-    }
-
-    public static boolean o(TLRPC.Message message) {
-        TLRPC.MessageReplyHeader messageReplyHeader;
-        return (message == null || !(message.action instanceof TLRPC.TL_messageActionStarGiftOnchainOffer) || (messageReplyHeader = message.reply_to) == null || messageReplyHeader.reply_to_msg_id == 0) ? false : true;
-    }
-
-    public static pe5 p(Context context, krd krdVar, x51 x51Var, int i, roc rocVar) {
-        try {
-            return pe5.a(rocVar.message);
-        } catch (Exception e) {
-            mk4.g(e, true);
-            u98.v(context, i, krdVar, x51Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
-            return null;
-        }
-    }
-
-    public static SpannableStringBuilder q(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        ArrayList arrayList = new ArrayList();
-        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? u98.j(starGift) : "").replace(' ', (char) 160);
-        String replace2 = u98.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
-        boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
-        if (tL_messageActionStarGiftOnchainOffer.buyer) {
-            if (z) {
-                arrayList.add(an.X2(qo6.a0(null, null, 2131749449, replace2, replace)));
-            } else if (tL_messageActionStarGiftOnchainOffer.declined) {
-                arrayList.add(an.X2(qo6.a0(null, null, 2131749448, replace2, replace)));
-            } else if (tL_messageActionStarGiftOnchainOffer.cancelled) {
-                arrayList.add(an.X2(qo6.a0(null, null, 2131749445, replace2, replace)));
-            }
-            if (!z && (tL_messageActionStarGiftOnchainOffer.flags & 16) != 0) {
-                arrayList.add(an.X2(qo6.a0(null, null, 2131749446, u98.n(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
-            }
-            if (tL_messageActionStarGiftOnchainOffer.cancelled && (tL_messageActionStarGiftOnchainOffer.flags & 32) != 0) {
-                long j = tL_messageActionStarGiftOnchainOffer.fine;
-                if (j > 0) {
-                    arrayList.add(an.X2(qo6.a0(null, null, 2131749447, u98.n(j).replace(' ', (char) 160))));
-                }
-            }
-        } else if (z) {
-            arrayList.add(qo6.M0(2131749444, null));
-            arrayList.add(an.X2(qo6.a0(null, null, 2131749442, replace, replace2)));
-        } else if (tL_messageActionStarGiftOnchainOffer.declined) {
-            arrayList.add(qo6.M0(2131749443, null));
-        }
-        if (arrayList.isEmpty()) {
-            return t(tL_messageActionStarGiftOnchainOffer);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (i > 0) {
-                spannableStringBuilder.append('\n');
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i));
-        }
-        return spannableStringBuilder;
-    }
-
-    public static void r(x51 x51Var) {
-        if (x51Var == null) {
-            x51Var = h();
-        }
-        sw2.v(null, 2131749473, x51Var, R.raw.error, 36);
-    }
-
-    public static void s(int i, TL_stars.StarGift starGift) {
-        an.h3(new w88(i, starGift != null ? u98.j(starGift) : ""));
-    }
-
-    public static SpannableStringBuilder t(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? u98.j(starGift) : "").replace(' ', (char) 160);
-        String replace2 = u98.n(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
-        boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
-        boolean z2 = tL_messageActionStarGiftOnchainOffer.buyer;
-        if (z2) {
-            if (z) {
-                return an.X2(qo6.a0(null, null, 2131749449, replace2, replace));
-            }
-            if (tL_messageActionStarGiftOnchainOffer.declined) {
-                return an.X2(qo6.a0(null, null, 2131749448, replace2, replace));
-            }
-            if (tL_messageActionStarGiftOnchainOffer.cancelled) {
-                return an.X2(qo6.a0(null, null, 2131749445, replace2, replace));
-            }
-        } else if (z) {
-            return an.X2(qo6.a0(null, null, 2131749442, replace, replace2));
-        }
-        int i = tL_messageActionStarGiftOnchainOffer.declined ? 2131749416 : tL_messageActionStarGiftOnchainOffer.cancelled ? 2131749417 : tL_messageActionStarGiftOnchainOffer.expired ? z2 ? 2131749415 : 2131749418 : 0;
-        return i == 0 ? d(tL_messageActionStarGiftOnchainOffer) : an.X2(qo6.a0(null, null, i, replace2, replace));
+    @Override // d01, android.app.Dialog
+    public final void show() {
+        super.show();
+        an.i3(new z88(this, (byte) 0), 50L);
     }
 }

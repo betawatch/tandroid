@@ -1,237 +1,133 @@
 // default package
 
-import android.view.MenuItem;
+import android.os.Build;
+import android.util.Log;
+import j$.util.Optional;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.Locale;
+import java.util.NavigableSet;
+import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v43 implements Comparator {
-    public final /* synthetic */ byte a;
+public final class v43 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final byte f = 15;
+    public static final t43 g = new t43();
+    public static final u43 h = new u43((byte) 0);
+    public static final h33 i = new h33((byte) 3);
+    public final AtomicInteger a = new AtomicInteger(0);
+    public final sl4 b;
+    public final ef1 c;
+    public final i33 d;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        long[] jArr;
-        long[] jArr2;
-        qa8 qa8Var;
-        qa8 a;
-        int i;
-        int i2;
-        switch (this.a) {
-            case 0:
-                return ((File) obj2).getName().compareTo(((File) obj).getName());
-            case 1:
-                String name = ((File) obj).getName();
-                byte b = w43.f;
-                return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
-            case 2:
-                bx3 bx3Var = (bx3) obj;
-                bx3 bx3Var2 = (bx3) obj2;
-                int x = cx3.x(8);
-                int i3 = 0;
-                boolean z = false;
-                boolean z2 = false;
-                while (true) {
-                    int[] iArr = bx3Var.a;
-                    jArr = bx3Var.b;
-                    if (i3 < iArr.length) {
-                        int i4 = iArr[i3];
-                        z = z;
-                        if ((i4 & 4) != 0) {
-                            z = true;
-                        }
-                        z2 = z2;
-                        if ((i4 & 8) != 0) {
-                            z2 = true;
-                        }
-                        if (!z || !z2) {
-                            i3++;
-                            z = z;
-                            z2 = z2;
-                        }
-                    }
-                }
-                int i5 = 0;
-                boolean z3 = false;
-                boolean z4 = false;
-                while (true) {
-                    int[] iArr2 = bx3Var2.a;
-                    jArr2 = bx3Var2.b;
-                    if (i5 < iArr2.length) {
-                        int i6 = iArr2[i5];
-                        z3 = z3;
-                        if ((i6 & 4) != 0) {
-                            z3 = true;
-                        }
-                        z4 = z4;
-                        if ((i6 & 8) != 0) {
-                            z4 = true;
-                        }
-                        if (!z3 || !z4) {
-                            i5++;
-                            z3 = z3;
-                            z4 = z4;
-                        }
-                    }
-                }
-                long j = (z ? jArr[1] : 0L) + (z2 ? jArr[x] : 0L) + (bx3Var.e ? 1L : 0L);
-                long j2 = (z3 ? jArr2[1] : 0L) + (z4 ? jArr2[x] : 0L) + (bx3Var2.e ? 1L : 0L);
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 3:
-                return Long.compare(((td3) obj2).c, ((td3) obj).c);
-            case 4:
-                Integer num = (Integer) obj;
-                Integer num2 = (Integer) obj2;
-                if (num.intValue() == -1) {
-                    return num2.intValue() == -1 ? 0 : -1;
-                }
-                if (num2.intValue() != -1) {
-                    return num.intValue() - num2.intValue();
-                }
-                return 1;
-            case 5:
-                return Integer.compare(((ti3) ((List) obj).get(0)).f, ((ti3) ((List) obj2).get(0)).f);
-            case 6:
-                List list = (List) obj;
-                List list2 = (List) obj2;
-                byte b2 = 9;
-                byte b3 = 10;
-                return yt2.g(aj3.c((aj3) Collections.max(list, new v43(b2)), (aj3) Collections.max(list2, new v43(b2)))).a(list.size(), list2.size()).c((aj3) Collections.max(list, new v43(b3)), (aj3) Collections.max(list2, new v43(b3)), new v43(b3)).f();
-            case 7:
-                return ((si3) Collections.max((List) obj)).compareTo((si3) Collections.max((List) obj2));
-            case 8:
-                return ((xi3) ((List) obj).get(0)).compareTo((xi3) ((List) obj2).get(0));
-            case 9:
-                return aj3.c((aj3) obj, (aj3) obj2);
-            case 10:
-                aj3 aj3Var = (aj3) obj;
-                aj3 aj3Var2 = (aj3) obj2;
-                boolean z5 = aj3Var.e;
-                int i7 = aj3Var.s;
-                if (z5 && aj3Var.n) {
-                    a = bj3.l;
-                    qa8Var = a;
-                } else {
-                    qa8 qa8Var2 = bj3.l;
-                    qa8Var = qa8Var2;
-                    a = qa8Var2.a();
-                }
-                boolean z6 = aj3Var.f.F;
-                au2 au2Var = au2.a;
-                if (z6) {
-                    au2Var = au2Var.c(Integer.valueOf(i7), Integer.valueOf(aj3Var2.s), qa8Var.a());
-                }
-                au2 c = au2Var.d(aj3Var.S, aj3Var2.S).c(Integer.valueOf(aj3Var.w), Integer.valueOf(aj3Var2.w), a);
-                if (aj3Var.O && aj3Var.Q) {
-                    c = c.a(aj3Var.R, aj3Var2.R);
-                }
-                return c.d(aj3Var.P, aj3Var2.P).c(Integer.valueOf(i7), Integer.valueOf(aj3Var2.s), a).f();
-            case 11:
-                i = ((wm3) obj2).b;
-                i2 = ((wm3) obj).b;
-                break;
-            case 12:
-                long j3 = mfe.h(((Integer) obj).intValue()).c0;
-                long j4 = mfe.h(((Integer) obj2).intValue()).c0;
-                if (j3 <= j4) {
-                    return j3 < j4 ? -1 : 0;
-                }
-                return 1;
-            case 13:
-                int i8 = ((xr3) obj).b;
-                int i9 = ((xr3) obj2).b;
-                if (i8 >= i9) {
-                    return i8 > i9 ? -1 : 0;
-                }
-                return 1;
-            case 14:
-                HashMap hashMap = p24.h;
-                Integer num3 = (Integer) hashMap.get((String) obj);
-                Integer num4 = (Integer) hashMap.get((String) obj2);
-                if (num3 == null) {
-                    num3 = r5;
-                }
-                r5 = num4 != null ? num4 : 0;
-                if (num3.intValue() > r5.intValue()) {
-                    return -1;
-                }
-                return num3.intValue() >= r5.intValue() ? 0 : 1;
-            case 15:
-                jm9 jm9Var = (jm9) obj2;
-                String str = ((jm9) obj).f;
-                int i10 = (str == null || !str.equals("❤")) ? 0 : -1;
-                String str2 = jm9Var.f;
-                return i10 - ((str2 == null || !str2.equals("❤")) ? 0 : -1);
-            case 16:
-                return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
-            case 17:
-                long j5 = ((pj4) obj).a;
-                long j6 = ((pj4) obj2).a;
-                if (j5 <= j6) {
-                    return j5 < j6 ? -1 : 0;
-                }
-                return 1;
-            case 18:
-                return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
-            case 19:
-                List list3 = bv4.r;
-                return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
-            case 20:
-                byte[] bArr = (byte[]) obj;
-                byte[] bArr2 = (byte[]) obj2;
-                if (bArr.length != bArr2.length) {
-                    return bArr.length - bArr2.length;
-                }
-                for (int i11 = 0; i11 < bArr.length; i11++) {
-                    byte b4 = bArr[i11];
-                    byte b5 = bArr2[i11];
-                    if (b4 != b5) {
-                        return b4 - b5;
-                    }
-                }
-                return 0;
-            case 21:
-                return o25.a((o25) obj, (o25) obj2);
-            case 22:
-                return Long.compare(((o25) obj).b(), ((o25) obj2).b());
-            case 23:
-                Map.Entry entry = (Map.Entry) obj;
-                Map.Entry entry2 = (Map.Entry) obj2;
-                int compare = Integer.compare(((Integer) entry2.getValue()).intValue(), ((Integer) entry.getValue()).intValue());
-                return compare == 0 ? Long.compare(((Long) entry2.getKey()).longValue(), ((Long) entry.getKey()).longValue()) : compare;
-            case 24:
-                return Integer.compare(((qe5) obj2).b, ((qe5) obj).b);
-            case 25:
-                return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
-            case 26:
-                return ((zs5) obj).a.compareTo(((zs5) obj2).a);
-            case 27:
-                int i12 = ((yz2) obj).l;
-                int i13 = ((yz2) obj2).l;
-                if (i12 > i13) {
-                    return -1;
-                }
-                return i12 >= i13 ? 0 : 1;
-            case 28:
-                i = ((pm6) obj2).c;
-                i2 = ((pm6) obj).c;
-                break;
-            default:
-                return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
-        }
-        return i - i2;
+    public v43(sl4 sl4Var, ef1 ef1Var, i33 i33Var) {
+        this.b = sl4Var;
+        this.c = ef1Var;
+        this.d = i33Var;
     }
 
-    public /* synthetic */ v43(byte b) {
-        this.a = b;
+    public static void b(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ((File) it.next()).delete();
+        }
+    }
+
+    public static String f(File file) {
+        byte[] bArr = new byte[TLObject.FLAG_13];
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        FileInputStream fileInputStream = new FileInputStream(file);
+        while (true) {
+            try {
+                int read = fileInputStream.read(bArr);
+                if (read <= 0) {
+                    String str = new String(byteArrayOutputStream.toByteArray(), e);
+                    fileInputStream.close();
+                    return str;
+                }
+                byteArrayOutputStream.write(bArr, 0, read);
+            } catch (Throwable th) {
+                try {
+                    fileInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+    }
+
+    public static void g(File file, String str) {
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(file), e);
+        try {
+            outputStreamWriter.write(str);
+            outputStreamWriter.close();
+        } catch (Throwable th) {
+            try {
+                outputStreamWriter.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final n43 a(String str, lb0 lb0Var) {
+        String str2 = lb0Var.b;
+        return (Build.VERSION.SDK_INT < 37 || !(str2.equals("crash") || str2.equals("ndk-crash"))) ? lb0Var : (n43) Optional.of(this.b.b(str, "profiling-manager-info")).filter(new yi((byte) 4)).flatMap(new k20((byte) 5)).map(new ai1(lb0Var, (byte) 1)).orElse(lb0Var);
+    }
+
+    public final ArrayList c() {
+        ArrayList arrayList = new ArrayList();
+        sl4 sl4Var = this.b;
+        arrayList.addAll(sl4.e(((File) sl4Var.f).listFiles()));
+        arrayList.addAll(sl4.e(((File) sl4Var.h).listFiles()));
+        u43 u43Var = h;
+        Collections.sort(arrayList, u43Var);
+        List e2 = sl4.e(((File) sl4Var.e).listFiles());
+        Collections.sort(e2, u43Var);
+        arrayList.addAll(e2);
+        return arrayList;
+    }
+
+    public final NavigableSet d() {
+        return new TreeSet(sl4.e(((File) this.b.d).list())).descendingSet();
+    }
+
+    public final void e(n43 n43Var, String str, boolean z) {
+        sl4 sl4Var = this.b;
+        int i2 = this.c.c().a.a;
+        g.getClass();
+        try {
+            g(sl4Var.b(str, cz6.n("event", String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement())), z ? "_" : "")), t43.a.m(n43Var));
+        } catch (IOException e2) {
+            Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
+        }
+        h33 h33Var = new h33((byte) 4);
+        File file = new File((File) sl4Var.d, str);
+        file.mkdirs();
+        List<File> e3 = sl4.e(file.listFiles(h33Var));
+        Collections.sort(e3, new u43((byte) 1));
+        int size = e3.size();
+        for (File file2 : e3) {
+            if (size <= i2) {
+                return;
+            }
+            sl4.d(file2);
+            size--;
+        }
     }
 }

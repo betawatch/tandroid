@@ -1,53 +1,61 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qhf extends dbf {
-    public final /* synthetic */ byte b;
-    public final TaskCompletionSource c;
+public final class qhf extends c4 {
+    public static final Parcelable.Creator<qhf> CREATOR = new kff((byte) 19);
+    public final vkg a;
+    public final vkg b;
+    public final vkg c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qhf(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public qhf(vkg vkgVar, vkg vkgVar2, vkg vkgVar3, int i) {
+        this.a = vkgVar;
+        this.b = vkgVar2;
+        this.c = vkgVar3;
+        this.d = i;
     }
 
-    @Override // dbf
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                t8h.a(status, Boolean.valueOf(z), this.c);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qhf)) {
+            return false;
         }
+        qhf qhfVar = (qhf) obj;
+        return m1h.a(this.a, qhfVar.a) && m1h.a(this.b, qhfVar.b) && m1h.a(this.c, qhfVar.c) && this.d == qhfVar.d;
     }
 
-    @Override // dbf
-    public final void R(Status status, li8 li8Var) {
-        switch (this.b) {
-            case 0:
-                int i = fa0.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (!b) {
-                    taskCompletionSource.setException(pyf.a(status));
-                    break;
-                } else {
-                    taskCompletionSource.setResult(li8Var);
-                    break;
-                }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
     }
 
-    @Override // dbf
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                t8h.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                break;
-        }
+    public final String toString() {
+        vkg vkgVar = this.a;
+        String b = dzf.b(vkgVar == null ? null : vkgVar.p());
+        vkg vkgVar2 = this.b;
+        String b2 = dzf.b(vkgVar2 == null ? null : vkgVar2.p());
+        vkg vkgVar3 = this.c;
+        String b3 = dzf.b(vkgVar3 != null ? vkgVar3.p() : null);
+        StringBuilder m = uwb.m("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        m.append(b3);
+        m.append(", getPinUvAuthProtocol=");
+        return uwb.j(m, this.d, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        vkg vkgVar = this.a;
+        s4h.c(parcel, 1, vkgVar == null ? null : vkgVar.p());
+        vkg vkgVar2 = this.b;
+        s4h.c(parcel, 2, vkgVar2 == null ? null : vkgVar2.p());
+        vkg vkgVar3 = this.c;
+        s4h.c(parcel, 3, vkgVar3 != null ? vkgVar3.p() : null);
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        s4h.s(parcel, r);
     }
 }

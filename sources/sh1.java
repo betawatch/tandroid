@@ -1,139 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class sh1 extends pj6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ Object Q;
+public final class sh1 extends FrameLayout {
+    public static final /* synthetic */ int f = 0;
+    public final nj6 a;
+    public final rh1 b;
+    public Integer c;
+    public ValueAnimator d;
+    public final /* synthetic */ th1 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sh1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
-    }
-
-    @Override // pj6
-    public final int a() {
-        switch (this.P) {
-            case 4:
-                return ((UndoView) this.Q).a;
-            default:
-                return super.a();
+    public sh1(th1 th1Var, Activity activity) {
+        super(activity);
+        this.e = th1Var;
+        th1Var.J = this;
+        setPadding(an.M(18.0f), an.M(10.0f), an.M(18.0f), an.M(17.0f));
+        byte b = 0;
+        setClipChildren(false);
+        nj6 nj6Var = new nj6(activity, null);
+        this.a = nj6Var;
+        nj6Var.setTextSize(1, 15.0f);
+        int i = fqd.z6;
+        hrd.X(nj6Var, i, null);
+        nj6Var.setGravity(oo6.a0 ? 5 : 3);
+        int i2 = fqd.D6;
+        hrd.G(nj6Var, i2, null);
+        int i3 = fqd.E6;
+        hrd.C(nj6Var, i3, null);
+        nj6Var.setPadding(an.M(3.0f), 0, an.M(3.0f), 0);
+        rh1 rh1Var = new rh1(b, activity, this);
+        th1Var.K = rh1Var;
+        this.b = rh1Var;
+        rh1Var.setTextSize(1, 15.0f);
+        hrd.X(rh1Var, i, null);
+        rh1Var.setGravity(oo6.a0 ? 5 : 3);
+        hrd.G(rh1Var, i2, null);
+        hrd.C(rh1Var, i3, null);
+        rh1Var.setPadding(an.M(3.0f), 0, an.M(3.0f), 0);
+        addView(nj6Var, hyg.e(-1, -2, 48));
+        addView(rh1Var, hyg.e(-1, -2, 48));
+        if (th1Var.y == 0) {
+            nj6Var.setText(an.X2(oo6.M0(2131743109, null)));
+            return;
         }
-    }
-
-    @Override // pj6
-    public final int c() {
-        switch (this.P) {
-            case 3:
-                Integer num = ((xod) this.Q).d;
-                if (num == null) {
-                    break;
-                } else {
-                    break;
-                }
+        String M0 = oo6.M0(2131752881, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf(42);
+        int lastIndexOf = M0.lastIndexOf(42);
+        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
+            spannableStringBuilder.setSpan(new dbe("https://fragment.com", (xod) null), indexOf, lastIndexOf - 1, 33);
         }
-        return super.c();
+        nj6Var.setText(spannableStringBuilder);
     }
 
-    @Override // pj6, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((al2) obj).f();
-                break;
-            case 3:
-                xod xodVar = (xod) obj;
-                xodVar.b();
-                super.onDraw(canvas);
-                xodVar.a();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    public final void a() {
+        rh1 rh1Var = this.b;
+        if (rh1Var.getVisibility() == 0) {
+            rh1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, pj6, sh1] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
-    @Override // pj6, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        byte b = this.P;
-        Object obj = this.Q;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = an.X2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new zw4(ord.j7, ((th1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    ice[] iceVarArr = (ice[]) charSequence.getSpans(0, charSequence.length(), ice.class);
-                    while (i < iceVarArr.length) {
-                        charSequence.setSpan(new u51(this, (byte) 1), charSequence.getSpanStart(iceVarArr[i]), charSequence.getSpanEnd(iceVarArr[i]), 33);
-                        charSequence.removeSpan(iceVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 1:
-                fl1 fl1Var = (fl1) obj;
-                if (charSequence != 0) {
-                    charSequence = an.X2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new zw4(ord.j7, fl1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    ice[] iceVarArr2 = (ice[]) charSequence.getSpans(0, charSequence.length(), ice.class);
-                    EditTextBoldCursor editTextBoldCursor = fl1Var.x;
-                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : fl1Var.x.getText().toString();
-                    while (i < iceVarArr2.length) {
-                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(iceVarArr2[i]), charSequence.getSpanEnd(iceVarArr2[i]), 33);
-                        charSequence.removeSpan(iceVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 2:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            default:
-                super.setText(charSequence, bufferType);
-                break;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        Integer num = this.c;
+        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
+        int M = an.M(27.0f);
+        nj6 nj6Var = this.a;
+        final int height = nj6Var.getHeight() + M + ((rh1Var.getVisibility() != 0 || TextUtils.isEmpty(rh1Var.getText())) ? 0 : an.M(8.0f) + rh1Var.getMeasuredHeight());
+        final float translationY = nj6Var.getTranslationY();
+        final float M2 = (rh1Var.getVisibility() != 0 || TextUtils.isEmpty(rh1Var.getText())) ? 0.0f : an.M(8.0f) + rh1Var.getMeasuredHeight();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qh1
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                sh1 sh1Var = sh1.this;
+                sh1Var.a.setTranslationY(an.V1(translationY, M2, floatValue));
+                sh1Var.c = Integer.valueOf(an.Y1(floatValue, measuredHeight, height));
+                sh1Var.requestLayout();
+            }
+        });
+        this.d.setDuration(200L);
+        this.d.setInterpolator(c93.h);
+        this.d.start();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh1(xod xodVar, Context context, mj6 mj6Var, krd krdVar) {
-        super(context, mj6Var, krdVar);
-        this.P = (byte) 3;
-        this.Q = xodVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh1(UndoView undoView, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.P = (byte) 4;
-        this.Q = undoView;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        Integer num = this.c;
+        if (num != null) {
+            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
     }
 }

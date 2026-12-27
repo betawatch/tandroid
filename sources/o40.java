@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class o40 extends FrameLayout {
     public final vg0[] a;
@@ -27,7 +27,7 @@ public final class o40 extends FrameLayout {
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], tzg.c(-1.0f, -1));
+            addView(this.a[i], hyg.c(-1.0f, -1));
         }
     }
 

@@ -1,42 +1,43 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class rgf {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ aj0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ aj0 f;
+public final class rgf extends shf {
+    public final transient Object[] e;
 
-    public rgf(aj0 aj0Var, int i, Bundle bundle) {
-        this.f = aj0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = aj0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public rgf(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(nx2 nx2Var);
-
-    public final void c() {
-        d();
-        aj0 aj0Var = this.c;
-        synchronized (aj0Var.q) {
-            aj0Var.q.remove(this);
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // shf, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
+        }
+        obj2 = null;
+        if (obj2 != null) {
         }
     }
 
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
-        }
+    @Override // java.util.Map
+    public final int size() {
+        return 1;
     }
 }

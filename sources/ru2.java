@@ -1,10 +1,12 @@
 // default package
 
-import java.util.UUID;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ru2 implements u05 {
+public final /* synthetic */ class ru2 implements qaa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,24 +15,31 @@ public final /* synthetic */ class ru2 implements u05 {
         this.b = obj;
     }
 
-    @Override // u05
-    public final Object invoke() {
+    @Override // qaa
+    public final Bundle c() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((av2) obj).reportFullyDrawn();
-                return null;
+                Bundle bundle = new Bundle();
+                tu2 tu2Var = ((zu2) obj).x;
+                tu2Var.getClass();
+                HashMap hashMap = tu2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(tu2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) tu2Var.g.clone());
+                return bundle;
             case 1:
-                ((as4) obj).a.await();
-                return rde.a;
+                ay4 ay4Var = (ay4) obj;
+                while (ay4.u(ay4Var.t())) {
+                }
+                ay4Var.O.e(tf6.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((az4) obj).Y();
             default:
-                ((whe) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
+                return kaa.a((kaa) obj);
         }
     }
 }

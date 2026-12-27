@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wt extends r8h {
+public final class wt extends e7h {
     public static volatile wt b;
-    public final mi3 a = new mi3();
+    public final li3 a = new li3();
 
     public static wt a() {
         if (b != null) {
@@ -21,14 +21,14 @@ public final class wt extends r8h {
     }
 
     public final void b(Runnable runnable) {
-        mi3 mi3Var = this.a;
-        if (mi3Var.c == null) {
-            synchronized (mi3Var.a) {
-                if (mi3Var.c == null) {
-                    mi3Var.c = mi3.a(Looper.getMainLooper());
+        li3 li3Var = this.a;
+        if (li3Var.c == null) {
+            synchronized (li3Var.a) {
+                if (li3Var.c == null) {
+                    li3Var.c = li3.a(Looper.getMainLooper());
                 }
             }
         }
-        mi3Var.c.post(runnable);
+        li3Var.c.post(runnable);
     }
 }

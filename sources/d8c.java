@@ -1,24 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class d8c extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static d8c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        e8c e8cVar;
-        if (i == -2103600678) {
-            e8cVar = new e8c();
-        } else if (i != 41187252) {
-            e8cVar = null;
-        } else {
-            f8c f8cVar = new f8c();
-            f8cVar.types = new ArrayList<>();
-            e8cVar = f8cVar;
-        }
-        return (d8c) TLObject.TLdeserialize("SecureRequiredType", e8cVar, inputSerializedData, i, z);
+public final class d8c extends TLObject {
+    public double part;
+    public double total;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "statsPercentValue";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.part = inputSerializedData.readDouble(z);
+        this.total = inputSerializedData.readDouble(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-875679776);
+        outputSerializedData.writeDouble(this.part);
+        outputSerializedData.writeDouble(this.total);
     }
 }

@@ -4,28 +4,25 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class h2d extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public boolean hidden;
+    public String import_head;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+        return (alc) TLObject.TLdeserialize("messages.historyImportParsed", 1578088377 != i ? null : new alc(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feed.setChannelHidden";
+        return "messages.checkHistoryImport";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(513165041);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.hidden);
+        outputSerializedData.writeInt32(1140726259);
+        outputSerializedData.writeString(this.import_head);
     }
 }

@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class roh extends nnh implements Runnable {
-    public final Runnable n;
+public final class roh implements poh {
+    public final ArrayList a;
 
-    public roh(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public roh(Context context, joh johVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        johVar.getClass();
+        arrayList.add(new bph(context, johVar));
     }
 
-    @Override // nnh
-    public final String a() {
-        return qz6.n("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (nnh.f.f(this, null, new gnh(e))) {
-                nnh.g(this);
-            }
-            throw e;
+    @Override // poh
+    public final void a(rz rzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((poh) obj).a(rzVar);
         }
     }
 }

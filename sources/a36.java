@@ -1,43 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a36 implements jle {
-    public final /* synthetic */ s a;
+public final /* synthetic */ class a36 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ a36(s sVar) {
-        this.a = sVar;
+    public /* synthetic */ a36(s sVar, int i, byte b) {
+        this.a = b;
+        this.b = sVar;
+        this.c = i;
     }
 
-    public final void a(float f) {
-        q6a q6aVar;
-        s sVar = this.a;
-        if (sVar.V == null || (q6aVar = sVar.b0) == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        j36 j36Var;
+        byte b = this.a;
+        int i = this.c;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                if (i == sVar.J1 && (j36Var = sVar.a) != null) {
+                    ((ao1) j36Var).b.Md.a(false, true);
+                    break;
+                }
+                break;
+            default:
+                if (i == sVar.J1) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        float max = Math.max(1.01f, Math.min(10.0f, q6aVar.d));
-        ValueAnimator valueAnimator = sVar.e2;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        kle kleVar = sVar.c2;
-        if (kleVar != null && kleVar.K && kleVar.L) {
-            float max2 = Math.max(1.0f, Math.min(max, f));
-            sVar.d2 = max2;
-            float f2 = (max2 - 1.0f) / (max - 1.0f);
-            sVar.D0 = f2;
-            sVar.V.G(f2);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat((float) Math.log(sVar.d2), (float) Math.log(Math.max(1.0f, Math.min(max, f))));
-        sVar.e2 = ofFloat;
-        ofFloat.addUpdateListener(new lp1(sVar, max, (byte) 6));
-        sVar.e2.setDuration(260L);
-        sVar.e2.addListener(new e36(sVar, (byte) 0));
-        sVar.e2.setInterpolator(d93.h);
-        sVar.e2.start();
     }
 }

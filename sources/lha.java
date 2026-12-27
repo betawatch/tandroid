@@ -1,34 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class lha extends kha {
-    public final ArrayList j;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class lha extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ pia c;
 
-    public lha(dk9 dk9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(dk9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public lha(pia piaVar, Integer num) {
+        this.c = piaVar;
+        this.b = num;
     }
 
-    @Override // pha
-    public final pha a() {
-        return new lha(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // kha
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // kha
-    public final dk9 i(et9 et9Var, long j) {
-        return (dk9) this.j.get((int) (j - this.d));
-    }
-
-    @Override // kha
-    public final boolean j() {
-        return true;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        pia piaVar = this.c;
+        byte b = piaVar.h1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + an.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean l = piaVar.l();
+        Rect rect = this.a;
+        if (l) {
+            rect.set((int) ((width - (piaVar.e1 * width)) + view.getPaddingLeft()), (int) jl4.z(1.0f, piaVar.f1, an.M(b), jl4.z(1.0f, piaVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * piaVar.e1) + view.getPaddingLeft() + width), (int) jl4.z(1.0f, piaVar.f1, an.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (piaVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * piaVar.e1) + view.getPaddingLeft() + width), (int) ((height * piaVar.f1) + view.getPaddingTop()));
+        }
+        outline.setRoundRect(rect, an.M(12.0f));
     }
 }

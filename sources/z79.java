@@ -1,24 +1,56 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class z79 extends bxa {
-    public final /* synthetic */ ProfileActivity T2;
+public final class z79 extends View {
+    public int a;
+    public int b;
+    public final /* synthetic */ c89 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z79(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = profileActivity;
+    public z79(c89 c89Var, Context context) {
+        super(context);
+        this.c = c89Var;
+        this.a = 0;
+        this.b = 0;
     }
 
-    @Override // bxa
-    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            an.i3(new g49(this, fv6Var, i, (byte) 17), 250L);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.b;
+        ProfileActivity profileActivity = this.c.e;
+        if (i3 != profileActivity.a.getMeasuredHeight()) {
+            this.a = 0;
         }
+        this.b = profileActivity.a.getMeasuredHeight();
+        int childCount = profileActivity.a.getChildCount();
+        if (childCount != profileActivity.d.e.R2) {
+            setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+            return;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = profileActivity.a.getChildAt(i5);
+            profileActivity.a.getClass();
+            int U = RecyclerView.U(childAt);
+            if (U >= 0 && U != profileActivity.G3) {
+                i4 += profileActivity.a.getChildAt(i5).getMeasuredHeight();
+            }
+        }
+        View view = profileActivity.fragmentView;
+        int measuredHeight = (((view == null ? 0 : view.getMeasuredHeight()) - a.getCurrentActionBarHeight()) - an.m) - i4;
+        if (measuredHeight > profileActivity.r2()) {
+            measuredHeight = 0;
+        }
+        int i6 = measuredHeight > 0 ? measuredHeight : 0;
+        int measuredWidth = profileActivity.a.getMeasuredWidth();
+        this.a = i6;
+        setMeasuredDimension(measuredWidth, i6);
     }
 }

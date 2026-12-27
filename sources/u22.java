@@ -1,277 +1,158 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class u22 extends FrameLayout implements ag4 {
-    public static final int[] s = {R.drawable.msg_input_attach2, R.drawable.pagedown, R.drawable.mentionbutton, R.drawable.reactionbutton, R.drawable.menu_poll_notify, R.drawable.pagedown, R.drawable.pagedown};
-    public final String[] a;
-    public final krd b;
-    public final xn0 c;
-    public final go0 d;
-    public final ta7[] e;
-    public final t22[] f;
-    public t71 h;
-    public u71 n;
-    public int r;
+public final class u22 extends jo {
+    public eo0 s;
+    private final Path w;
+    public final RectF x;
+    public FragmentContextView y;
 
-    public u22(Context context, krd krdVar, xn0 xn0Var, go0 go0Var) {
+    public u22(Context context) {
         super(context);
-        this.a = new String[]{qo6.M0(2131753906, null), qo6.M0(2131754810, null), qo6.M0(2131754837, null), qo6.M0(2131754785, null), qo6.M0(2131754799, null), qo6.M0(2131754773, null), qo6.M0(2131754774, null)};
-        this.e = new ta7[7];
-        this.f = new t22[7];
-        this.r = 83;
-        this.d = go0Var;
-        this.c = xn0Var;
-        this.b = krdVar;
+        this.w = new Path();
+        this.x = new RectF();
+        setOrientation(1);
+        eo0 eo0Var = this.s;
+        if (eo0Var != null) {
+            eo0Var.updateColors();
+        }
+        fqd.v0(null, fqd.X5, false);
+        invalidate();
     }
 
-    @Override // ag4
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        int i2 = i >> 16;
-        int i3 = i & 65535;
-        if (i2 >= 0) {
-            ta7[] ta7VarArr = this.e;
-            if (i2 >= ta7VarArr.length || ta7VarArr[i2] == null) {
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        FragmentContextView fragmentContextView;
+        int currentStyle;
+        FragmentContextView fragmentContextView2;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a == 0.0f) {
+            return;
+        }
+        eo0 eo0Var = this.s;
+        if (eo0Var != null) {
+            eo0Var.draw(canvas2);
+        }
+        FragmentContextView fragmentContextView3 = this.y;
+        zj6 zj6Var = this.c;
+        if (fragmentContextView3 == null || !((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
+            z = false;
+        } else {
+            int entriesCount = getEntriesCount();
+            boolean z2 = false;
+            for (int i = 0; i < entriesCount; i++) {
+                wj6 g = zj6Var.g(i);
+                float paddingTop = getPaddingTop() + g.b().top;
+                View view = ((io) g.a).a;
+                float c = g.c();
+                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
+                    zd1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = an.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int i2 = -M;
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i2, (getMeasuredWidth() - getPaddingRight()) + M, an.M(36.0f) + (M << 1) + i2);
+                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                    canvas2.save();
+                    canvas2.translate(0.0f, paddingTop);
+                    capsuleBlobDrawable.draw(canvas2);
+                    canvas2.restore();
+                    z2 = true;
+                }
             }
-            if (i3 == 1 || i3 == 2) {
-                a();
+            z = z2;
+        }
+        canvas2.save();
+        canvas2.clipPath(this.w);
+        int entriesCount2 = getEntriesCount();
+        int i3 = 0;
+        while (i3 < entriesCount2) {
+            wj6 g2 = zj6Var.g(i3);
+            float paddingTop2 = getPaddingTop() + g2.b().top;
+            View view2 = ((io) g2.a).a;
+            float min = Math.min(1.0f, g2.c.a) * g2.c();
+            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
+                int alpha = fqd.h0.getAlpha();
+                fqd.h0.setAlpha((int) (alpha * min));
+                float f = 1.0f - min;
+                canvas2.drawLine(getPaddingLeft() + (an.M(16.0f) * f), paddingTop2, getWidth() - ((an.M(16.0f) * f) + getPaddingRight()), paddingTop2, fqd.h0);
+                fqd.h0.setAlpha(alpha);
             }
+            i3++;
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        eo0 eo0Var;
+        if (super.dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return motionEvent.getAction() == 0 && (eo0Var = this.s) != null && eo0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+    }
+
+    @Override // jo
+    public final void f() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(an.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        eo0 eo0Var = this.s;
+        if (eo0Var != null) {
+            eo0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(getPaddingLeft() - an.M(7.0f), 0, an.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(an.M(18.0f), f / 2.0f));
         }
     }
 
-    public final void a() {
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            ta7[] ta7VarArr = this.e;
-            if (i >= ta7VarArr.length) {
-                return;
-            }
-            ta7 ta7Var = ta7VarArr[i];
-            if (ta7Var != null) {
-                vx1 vx1Var = (vx1) ta7Var.b;
-                float f2 = ((bp0) ta7Var.c).e;
-                float f3 = ((bp0) ta7Var.d).e;
-                vx1Var.setVisibility(f2 > 0.0f ? 0 : 8);
-                vx1Var.setAlpha(f2);
-                vx1Var.setScaleX(an.V1(0.7f, 1.0f, f2));
-                vx1Var.setScaleY(an.V1(0.7f, 1.0f, f2));
-                if (i != 0) {
-                    vx1Var.setTranslationY(((1.0f - f2) * an.M(80.0f)) - f);
-                }
-                f += (an.M((f3 * 10.0f) + 10.0f) + an.M(44.0f)) * f2;
-            }
-            i++;
-        }
+    @Override // jo, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
     }
 
-    public final t22 b(int i) {
-        t22[] t22VarArr = this.f;
-        if (t22VarArr[i] == null) {
-            t22 t22Var = new t22();
-            t22Var.a = 0;
-            t22Var.b = false;
-            t22Var.c = true;
-            t22VarArr[i] = t22Var;
-        }
-        return t22VarArr[i];
+    public void setBlurredBackground(eo0 eo0Var) {
+        this.s = eo0Var;
     }
 
-    public final void c(int i, int i2, boolean z) {
-        b(i).a = i2;
-        ta7 ta7Var = this.e[i];
-        if (ta7Var != null) {
-            ((vx1) ta7Var.b).a(i2, z);
-            ((bp0) ta7Var.d).a(i2 > 0, z);
-        }
-    }
-
-    public final void d(boolean z) {
-        b(1).b = z;
-        ta7 ta7Var = this.e[1];
-        if (ta7Var != null) {
-            ((vx1) ta7Var.b).c(z, true);
-        }
-    }
-
-    public final void e(final int i, boolean z, boolean z2) {
-        Interpolator interpolator;
-        long j;
-        Interpolator interpolator2;
-        long j2;
-        int i2;
-        int i3;
-        ta7[] ta7VarArr = this.e;
-        ta7 ta7Var = ta7VarArr[i];
-        if (ta7Var != null || z) {
-            if (ta7Var == null) {
-                int i4 = i << 16;
-                int i5 = i4 | 1;
-                if (i == 0) {
-                    interpolator = d93.h;
-                    j = 300;
-                } else {
-                    interpolator = up.a;
-                    j = 280;
-                }
-                bp0 bp0Var = new bp0(i5, this, interpolator, j, false);
-                byte b = 2;
-                int i6 = i4 | 2;
-                if (i == 0) {
-                    interpolator2 = d93.h;
-                    j2 = 300;
-                } else {
-                    interpolator2 = up.a;
-                    j2 = 280;
-                }
-                bp0 bp0Var2 = new bp0(i6, this, interpolator2, j2, false);
-                if (i == 0) {
-                    i2 = 50;
-                    i3 = 32;
-                } else {
-                    i2 = 56;
-                    i3 = 48;
-                }
-                int i7 = i3;
-                Context context = getContext();
-                int i8 = s[i];
-                krd krdVar = this.b;
-                vx1 vx1Var = new vx1(context, krdVar);
-                ux1 d = ux1.d(context, this.d, this.c, krdVar, i8, i7);
-                vx1Var.b = d;
-                vx1Var.addView(d, tzg.e(i2, i2, 80));
-                d.setIconPadding(an.M(2.0f));
-                m6h.b(vx1Var, 0.13f, 2.0f);
-                float f = i2 / 2.0f;
-                vx1Var.setPivotX(an.M(f));
-                vx1Var.setPivotY(an.M(f + 8.0f));
-                vx1Var.setVisibility(8);
-                vx1Var.setContentDescription(this.a[i]);
-                vx1Var.setOnClickListener(new lb(this, i, b));
-                vx1Var.setOnLongClickListener(new View.OnLongClickListener() { // from class: s22
-                    @Override // android.view.View.OnLongClickListener
-                    public final boolean onLongClick(View view) {
-                        ro1 ro1Var;
-                        boolean z3;
-                        u71 u71Var = u22.this.n;
-                        if (u71Var == null) {
-                            return false;
-                        }
-                        rx1 rx1Var = ((bo1) u71Var).b;
-                        byte b2 = i;
-                        if (b2 == 2) {
-                            ro1Var = new ro1(rx1Var, (byte) 2);
-                            z3 = true;
-                        } else if (b2 == 3) {
-                            ro1Var = new ro1(rx1Var, (byte) 3);
-                            z3 = false;
-                        } else {
-                            if (b2 != 4) {
-                                return false;
-                            }
-                            ro1Var = new ro1(rx1Var, (byte) 4);
-                            z3 = 2;
-                        }
-                        Activity parentActivity = rx1Var.getParentActivity();
-                        yw5 parentLayout = rx1Var.getParentLayout();
-                        ew1 ew1Var = rx1Var.q1;
-                        krd resourceProvider = rx1Var.getResourceProvider();
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(an.M(200.0f));
-                        c8 c8Var = new c8(0, resourceProvider, parentActivity, true, true);
-                        c8Var.setMinimumWidth(an.M(200.0f));
-                        c8Var.k(!z3 ? qo6.M0(2131745936, null) : z3 ? qo6.M0(2131745938, null) : qo6.M0(2131745937, null), R.drawable.msg_seen, null);
-                        c8Var.setOnClickListener(new jr3(ro1Var, (byte) 8));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-                        o8Var.e = true;
-                        o8Var.c = (short) 220;
-                        o8Var.setOutsideTouchable(true);
-                        o8Var.setClippingEnabled(true);
-                        o8Var.setAnimationStyle(R.style.PopupContextAnimation);
-                        o8Var.setFocusable(true);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(an.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(1000.0f), TLObject.FLAG_31));
-                        o8Var.setInputMethodMode(2);
-                        o8Var.setSoftInputMode(0);
-                        o8Var.getContentView().setFocusableInTouchMode(true);
-                        PointF pointF = new PointF();
-                        ipe.b(view, ew1Var, pointF);
-                        float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + an.M(8.0f);
-                        float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-                        if (an.S1()) {
-                            ViewGroup view2 = parentLayout.getView();
-                            width += view2.getX() + view2.getPaddingLeft();
-                            measuredHeight += view2.getY() + view2.getPaddingTop();
-                        }
-                        o8Var.showAtLocation(ew1Var, 51, (int) width, (int) measuredHeight);
-                        rx1Var.p9 = o8Var;
-                        rx1Var.E6(rx1Var.C1, false);
-                        rx1Var.p9.setOnDismissListener(new z6(rx1Var, (byte) 2));
-                        try {
-                            view.performHapticFeedback(0, 2);
-                        } catch (Exception unused) {
-                        }
-                        return true;
-                    }
-                });
-                if (i == 6) {
-                    ux1 ux1Var = vx1Var.b;
-                    ux1Var.h = -1.0f;
-                    ux1Var.a();
-                }
-                if (i == 1) {
-                    vx1Var.d = true;
-                    u23 u23Var = vx1Var.c;
-                    if (u23Var != null) {
-                        u23Var.setReverse(true);
-                    }
-                }
-                addView(vx1Var, tzg.e(i2, i2 + 8, this.r));
-                ta7VarArr[i] = new ta7(vx1Var, bp0Var, bp0Var2, false, (byte) 21);
-                t22 t22Var = this.f[i];
-                if (t22Var != null) {
-                    vx1Var.a(t22Var.a, false);
-                    bp0Var.a(false, false);
-                    bp0Var2.a(t22Var.a > 0, false);
-                    vx1Var.c(t22Var.b, false);
-                    vx1Var.b(t22Var.c, false);
-                }
-                a();
-            }
-            ((bp0) ta7VarArr[i].c).a(z, z2);
-        }
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.y = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
     }
 
     @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        k();
+        invalidate();
     }
 
-    public void setGravity(int i) {
-        this.r = i;
-    }
-
-    public void setOnClickListener(t71 t71Var) {
-        this.h = t71Var;
-    }
-
-    public void setOnLongClickListener(u71 u71Var) {
-        this.n = u71Var;
-    }
-
-    @Override // ag4
-    public final void e0(float f, int i) {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (super.verifyDrawable(drawable)) {
+            return true;
+        }
+        FragmentContextView fragmentContextView = this.y;
+        return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
     }
 }

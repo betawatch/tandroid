@@ -1,116 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rp9 extends r4 {
-    public final RecyclerView d;
-    public final qp9 e = new qp9(this);
+public final class rp9 {
+    public dq9 a;
+    public dq9 b;
+    public yk6 c;
+    public hg4[] d;
+    public boolean e;
+    public short f;
 
-    public rp9(RecyclerView recyclerView) {
-        this.d = recyclerView;
-    }
-
-    @Override // r4
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if (!(view instanceof RecyclerView) || e()) {
-            return;
-        }
-        RecyclerView recyclerView = (RecyclerView) view;
-        if (recyclerView.getLayoutManager() != null) {
-            xh6 xh6Var = (xh6) recyclerView.getLayoutManager();
-            RecyclerView recyclerView2 = xh6Var.b;
-            vl2 vl2Var = recyclerView2.b;
-            if (accessibilityEvent != null) {
-                boolean z = true;
-                if (!recyclerView2.canScrollVertically(1) && !xh6Var.b.canScrollVertically(-1) && !xh6Var.b.canScrollHorizontally(-1) && !xh6Var.b.canScrollHorizontally(1)) {
-                    z = false;
-                }
-                accessibilityEvent.setScrollable(z);
-                to9 to9Var = xh6Var.b.x;
-                if (to9Var != null) {
-                    accessibilityEvent.setItemCount(to9Var.b());
-                }
-            }
-            if (xh6Var.r() > 0) {
-                accessibilityEvent.setFromIndex(xh6Var.K0());
-                accessibilityEvent.setToIndex(xh6Var.M0());
-            }
-        }
-    }
-
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (e()) {
-            return;
-        }
-        RecyclerView recyclerView = this.d;
-        if (recyclerView.getLayoutManager() != null) {
-            ap9 layoutManager = recyclerView.getLayoutManager();
-            RecyclerView recyclerView2 = layoutManager.b;
-            layoutManager.R(recyclerView2.b, recyclerView2.y0, v4Var);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[ADDED_TO_REGION] */
-    @Override // r4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(View view, int i, Bundle bundle) {
-        int E;
-        int C;
-        if (super.d(view, i, bundle)) {
-            return true;
-        }
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                ap9 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                vl2 vl2Var = recyclerView2.b;
-                if (i == 4096) {
-                    E = recyclerView2.canScrollVertically(1) ? (layoutManager.n - layoutManager.E()) - layoutManager.B() : 0;
-                    if (layoutManager.b.canScrollHorizontally(1)) {
-                        C = (layoutManager.m - layoutManager.C()) - layoutManager.D();
-                        if (E == 0) {
-                        }
-                        layoutManager.b.C0(C, E, null);
-                        return true;
-                    }
-                    C = 0;
-                    if (E == 0) {
-                    }
-                    layoutManager.b.C0(C, E, null);
-                    return true;
-                }
-                if (i != 8192) {
-                    E = 0;
-                    C = 0;
-                } else {
-                    E = recyclerView2.canScrollVertically(-1) ? -((layoutManager.n - layoutManager.E()) - layoutManager.B()) : 0;
-                    if (layoutManager.b.canScrollHorizontally(-1)) {
-                        C = -((layoutManager.m - layoutManager.C()) - layoutManager.D());
-                    }
-                    C = 0;
-                }
-                if (E == 0 || C != 0) {
-                    layoutManager.b.C0(C, E, null);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        return recyclerView.d0() || recyclerView.y0.g;
+    public final ts4 a() {
+        boolean z = false;
+        t2h.a("Must set register function", this.a != null);
+        t2h.a("Must set unregister function", this.b != null);
+        t2h.a("Must set holder", this.c != null);
+        wk6 wk6Var = this.c.b;
+        t2h.i(wk6Var, "Key must not be null");
+        return new ts4(new scf(this, this.c, this.d, this.e, this.f), new y4b(this, wk6Var, z, (byte) 11), (byte) 24);
     }
 }

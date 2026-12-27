@@ -1,355 +1,197 @@
 // default package
 
-import android.app.ApplicationExitInfo;
-import android.content.Context;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.DesugarCollections;
-import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.Stack;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tsa {
-    public final t43 a;
-    public final w43 b;
-    public final md3 c;
-    public final sl2 d;
-    public final tl4 e;
-    public final by5 f;
-    public final ta7 g;
+public class tsa extends AbstractCollection implements Set {
+    public final Set a;
+    public final nz8 b;
 
-    public tsa(t43 t43Var, w43 w43Var, md3 md3Var, sl2 sl2Var, tl4 tl4Var, by5 by5Var, ta7 ta7Var) {
-        this.a = t43Var;
-        this.b = w43Var;
-        this.c = md3Var;
-        this.d = sl2Var;
-        this.e = tl4Var;
-        this.f = by5Var;
-        this.g = ta7Var;
+    public tsa(Set set, nz8 nz8Var) {
+        this.a = set;
+        this.b = nz8Var;
     }
 
-    public static lb0 a(lb0 lb0Var, sl2 sl2Var, tl4 tl4Var, Map map) {
-        Map unmodifiableMap;
-        kb0 a = lb0Var.a();
-        String c = ((nk4) sl2Var.c).c();
-        if (c != null) {
-            a.f = new yb0(c);
-        } else if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", "No log data to include with this event.", null);
-        }
-        boolean isEmpty = map.isEmpty();
-        mq4 mq4Var = (mq4) tl4Var.d;
-        if (isEmpty) {
-            unmodifiableMap = ((oa6) ((AtomicMarkableReference) mq4Var.b).getReference()).a();
-        } else {
-            HashMap hashMap = new HashMap(((oa6) ((AtomicMarkableReference) mq4Var.b).getReference()).a());
-            int i = 0;
-            for (Map.Entry entry : map.entrySet()) {
-                String b = oa6.b(1024, (String) entry.getKey());
-                if (hashMap.size() < 64 || hashMap.containsKey(b)) {
-                    hashMap.put(b, oa6.b(1024, (String) entry.getValue()));
-                } else {
-                    i++;
-                }
-            }
-            if (i > 0) {
-                Log.w("FirebaseCrashlytics", "Ignored " + i + " keys when adding event specific keys. Maximum allowable: 1024", null);
-            }
-            unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
-        }
-        List f = f(unmodifiableMap);
-        List f2 = f(((oa6) ((AtomicMarkableReference) ((mq4) tl4Var.e).b).getReference()).a());
-        if (!f.isEmpty() || !f2.isEmpty()) {
-            mb0 a2 = lb0Var.c.a();
-            a2.b = f;
-            a2.c = f2;
-            a.d = a2.a();
-        }
-        return a.a();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        v2h.f(this.b.apply(obj));
+        return this.a.add(obj);
     }
 
-    public static o43 b(lb0 lb0Var, tl4 tl4Var) {
-        List i = ((ys4) tl4Var.f).i();
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i.size(); i2++) {
-            f4a f4aVar = (f4a) i.get(i2);
-            f4aVar.getClass();
-            zb0 zb0Var = new zb0();
-            cd0 cd0Var = (cd0) f4aVar;
-            String str = cd0Var.e;
-            if (str == null) {
-                yaf.i("Null variantId");
-                return null;
-            }
-            String str2 = cd0Var.b;
-            if (str2 == null) {
-                yaf.i("Null rolloutId");
-                return null;
-            }
-            zb0Var.a = new bc0(str2, str);
-            String str3 = cd0Var.c;
-            if (str3 == null) {
-                yaf.i("Null parameterKey");
-                return null;
-            }
-            zb0Var.b = str3;
-            zb0Var.c = cd0Var.d;
-            zb0Var.d = cd0Var.f;
-            zb0Var.e = (byte) (zb0Var.e | 1);
-            arrayList.add(zb0Var.a());
-        }
-        if (arrayList.isEmpty()) {
-            return lb0Var;
-        }
-        kb0 a = lb0Var.a();
-        a.g = new cc0(arrayList);
-        return a.a();
-    }
-
-    public static String c(InputStream inputStream) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                byte[] bArr = new byte[TLObject.FLAG_13];
-                while (true) {
-                    int read = bufferedInputStream.read(bArr);
-                    if (read == -1) {
-                        String byteArrayOutputStream2 = byteArrayOutputStream.toString(StandardCharsets.UTF_8.name());
-                        byteArrayOutputStream.close();
-                        bufferedInputStream.close();
-                        return byteArrayOutputStream2;
-                    }
-                    byteArrayOutputStream.write(bArr, 0, read);
-                }
-            } finally {
-            }
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public static tsa d(Context context, by5 by5Var, tl4 tl4Var, ct ctVar, sl2 sl2Var, tl4 tl4Var2, us4 us4Var, ff1 ff1Var, ti4 ti4Var, j33 j33Var, ta7 ta7Var) {
-        t43 t43Var = new t43(context, by5Var, ctVar, us4Var, ff1Var);
-        w43 w43Var = new w43(tl4Var, ff1Var, j33Var);
-        u43 u43Var = md3.b;
-        s9e.b(context);
-        return new tsa(t43Var, w43Var, new md3(new dt9(s9e.a().c(new n81(md3.c, md3.d)).a("FIREBASE_CRASHLYTICS_REPORT", new la4("json"), md3.e), ff1Var.c(), ti4Var)), sl2Var, tl4Var2, by5Var, ta7Var);
-    }
-
-    public static List f(Map map) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.ensureCapacity(map.size());
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str == null) {
-                yaf.i("Null key");
-                return null;
-            }
-            String str2 = (String) entry.getValue();
-            if (str2 == null) {
-                yaf.i("Null value");
-                return null;
-            }
-            arrayList.add(new za0(str, str2));
-        }
-        Collections.sort(arrayList, new rfa((byte) 3));
-        return DesugarCollections.unmodifiableList(arrayList);
-    }
-
-    public final ApplicationExitInfo e(String str, List list, Predicate predicate) {
-        long lastModified = this.b.b.b(str, "start-time").lastModified();
-        Iterator it = list.iterator();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
         while (it.hasNext()) {
-            ApplicationExitInfo a = oga.a(it.next());
-            if (a.getTimestamp() >= lastModified && predicate.test(a)) {
-                return a;
-            }
+            v2h.f(this.b.apply(it.next()));
         }
-        return null;
+        return this.a.addAll(collection);
     }
 
-    public final void g(Throwable th, Thread thread, String str, bc4 bc4Var, boolean z) {
-        Iterator<Map.Entry<Thread, StackTraceElement[]>> it;
-        boolean equals = str.equals("crash");
-        long j = bc4Var.b;
-        t43 t43Var = this.a;
-        Context context = t43Var.a;
-        int i = context.getResources().getConfiguration().orientation;
-        us4 us4Var = t43Var.d;
-        Stack stack = new Stack();
-        for (Throwable th2 = th; th2 != null; th2 = th2.getCause()) {
-            stack.push(th2);
-        }
-        ira iraVar = null;
-        while (!stack.isEmpty()) {
-            Throwable th3 = (Throwable) stack.pop();
-            iraVar = new ira(th3.getLocalizedMessage(), th3.getClass().getName(), us4Var.o(th3.getStackTrace()), iraVar, false, (byte) 19);
-        }
-        ira iraVar2 = iraVar;
-        kb0 kb0Var = new kb0();
-        kb0Var.c = str;
-        kb0Var.b = j;
-        kb0Var.a = (byte) (kb0Var.a | 1);
-        h43 b = n59.a.b(context);
-        int i2 = ((vb0) b).c;
-        Boolean valueOf = i2 > 0 ? Boolean.valueOf(i2 != 100) : null;
-        ArrayList a = n59.a(context);
-        ArrayList arrayList = new ArrayList();
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) iraVar2.d;
-        String name = thread.getName();
-        if (name == null) {
-            yaf.i("Null name");
-            return;
-        }
-        List d = t43.d(stackTraceElementArr, 4);
-        if (d == null) {
-            yaf.i("Null frames");
-            return;
-        }
-        arrayList.add(new sb0(name, 4, d));
-        if (z) {
-            Iterator<Map.Entry<Thread, StackTraceElement[]>> it2 = Thread.getAllStackTraces().entrySet().iterator();
-            while (it2.hasNext()) {
-                Map.Entry<Thread, StackTraceElement[]> next = it2.next();
-                Thread key = next.getKey();
-                if (key.equals(thread)) {
-                    it = it2;
-                } else {
-                    StackTraceElement[] o = us4Var.o(next.getValue());
-                    String name2 = key.getName();
-                    if (name2 == null) {
-                        yaf.i("Null name");
-                        return;
-                    }
-                    it = it2;
-                    List d2 = t43.d(o, 0);
-                    if (d2 == null) {
-                        yaf.i("Null frames");
-                        return;
-                    }
-                    arrayList.add(new sb0(name2, 0, d2));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        nz8 nz8Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            nz8Var.getClass();
+            while (it.hasNext()) {
+                if (nz8Var.apply(it.next())) {
+                    it.remove();
                 }
-                it2 = it;
             }
-        }
-        List unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        qb0 c = t43.c(iraVar2, 0);
-        rb0 e = t43.e();
-        List a2 = t43Var.a();
-        if (a2 == null) {
-            yaf.i("Null binaries");
             return;
         }
-        kb0Var.d = new nb0(new ob0(unmodifiableList, c, null, null, e, a2), null, null, valueOf, b, a, i);
-        kb0Var.e = t43Var.b(i);
-        lb0 a3 = kb0Var.a();
-        Map map = bc4Var.c;
-        sl2 sl2Var = this.d;
-        tl4 tl4Var = this.e;
-        o43 b2 = b(a(a3, sl2Var, tl4Var, map), tl4Var);
-        if (z) {
-            this.b.e(b2, bc4Var.a, equals);
-        } else {
-            ((y43) this.g.c).a(new np7((Object) this, (Object) b2, (Object) bc4Var, equals, (byte) 15));
-        }
-    }
-
-    public final Task h(Executor executor, String str) {
-        TaskCompletionSource taskCompletionSource;
-        ArrayList c = this.b.c();
-        ArrayList arrayList = new ArrayList();
-        int size = c.size();
+        List list = (List) set;
+        nz8Var.getClass();
         int i = 0;
-        while (i < size) {
-            int i2 = i + 1;
-            File file = (File) c.get(i);
-            try {
-                u43 u43Var = w43.g;
-                String f = w43.f(file);
-                u43Var.getClass();
-                arrayList.add(new va0(u43.j(f), file.getName(), file));
-            } catch (IOException e) {
-                Log.w("FirebaseCrashlytics", "Could not load report file " + file + "; deleting", e);
-                file.delete();
-            }
-            i = i2;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            va0 va0Var = (va0) obj;
-            if (str == null || str.equals(va0Var.b)) {
-                md3 md3Var = this.c;
-                ua0 ua0Var = va0Var.a;
-                if (ua0Var.f == null || ua0Var.g == null) {
-                    dr4 b = this.f.b(true);
-                    ua0 ua0Var2 = va0Var.a;
-                    String str2 = b.a;
-                    ta0 a = ua0Var2.a();
-                    a.e = str2;
-                    ua0 a2 = a.a();
-                    String str3 = b.b;
-                    ta0 a3 = a2.a();
-                    a3.f = str3;
-                    va0Var = new va0(a3.a(), va0Var.b, va0Var.c);
-                }
-                boolean z = str != null;
-                dt9 dt9Var = md3Var.a;
-                synchronized (dt9Var.f) {
-                    taskCompletionSource = new TaskCompletionSource();
-                    if (z) {
-                        ((AtomicInteger) dt9Var.i.b).getAndIncrement();
-                        if (dt9Var.f.size() < dt9Var.e) {
-                            bbh bbhVar = bbh.d;
-                            bbhVar.D1("Enqueueing report: " + va0Var.b);
-                            bbhVar.D1("Queue size: " + dt9Var.f.size());
-                            dt9Var.g.execute(new q12(dt9Var, va0Var, taskCompletionSource, (byte) 1));
-                            bbhVar.D1("Closing task for report: " + va0Var.b);
-                            taskCompletionSource.trySetResult(va0Var);
-                        } else {
-                            dt9Var.a();
-                            String str4 = "Dropping report due to queue being full: " + va0Var.b;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str4, null);
-                            }
-                            ((AtomicInteger) dt9Var.i.c).getAndIncrement();
-                            taskCompletionSource.trySetResult(va0Var);
-                        }
-                    } else {
-                        dt9Var.b(va0Var, taskCompletionSource);
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!nz8Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        hxg.d(list, nz8Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        hxg.d(list, nz8Var, i, i2);
+                        return;
                     }
                 }
-                arrayList2.add(taskCompletionSource.getTask().continueWith(executor, new oga(this, (byte) 5)));
+                i++;
             }
         }
-        return Tasks.whenAll(arrayList2);
+        list.subList(i, list.size()).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return g5h.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return g5h.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return !hxg.a(this.a, this.b);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        nz8 nz8Var = this.b;
+        nz8Var.getClass();
+        return new e76(it, nz8Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            e76 e76Var = (e76) it;
+            if (!e76Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(e76Var.next());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            e76 e76Var = (e76) it;
+            if (e76Var.hasNext()) {
+                arrayList.add(e76Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

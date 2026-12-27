@@ -1,23 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface n95 {
-    void b();
+public final class n95 {
+    public static final n95 e = new n95(-1, -1, -1, -1);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    void c(h95 h95Var, o95 o95Var, long j);
+    public n95(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
 
-    void d(o95 o95Var);
-
-    void e(Executor executor, jj3 jj3Var);
-
-    void f(ta7 ta7Var);
-
-    void flush();
-
-    void g(l95 l95Var);
-
-    void release();
+    public final void a() {
+        int i = this.a;
+        if (i != -1) {
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            qkf.d();
+        }
+        int i2 = this.b;
+        if (i2 != -1) {
+            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
+            qkf.d();
+        }
+    }
 }

@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface qsa {
-    void C(jra jraVar, String str);
+public final class qsa extends p13 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ rsa b;
+    public int c;
 
-    void D(jra jraVar, String str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qsa(rsa rsaVar, p13 p13Var) {
+        super(p13Var);
+        this.b = rsaVar;
+    }
 
-    void d(jra jraVar, int i);
-
-    void m(jra jraVar);
-
-    void n(jra jraVar, int i);
-
-    void o(jra jraVar);
-
-    void r(jra jraVar, boolean z);
-
-    void t(jra jraVar, int i);
-
-    void y(jra jraVar, int i);
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.b(this);
+    }
 }

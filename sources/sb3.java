@@ -1,45 +1,28 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sb3 extends a2 {
-    public final /* synthetic */ byte f;
+public final class sb3 extends p13 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ jgg d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sb3(String str, byte b) {
-        super(str);
-        this.f = b;
+    public sb3(jgg jggVar, p13 p13Var) {
+        super(p13Var);
+        this.d = jggVar;
     }
 
-    @Override // a2, h11
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                dyg.f(0, allocate);
-                dyg.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
-                break;
-            default:
-                super.getBox(writableByteChannel);
-                break;
-        }
-    }
-
-    @Override // a2, h11
-    public final long getSize() {
-        switch (this.f) {
-            case 1:
-                long b = b();
-                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
-            default:
-                return super.getSize();
-        }
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.m(null, null, this);
     }
 }

@@ -1,88 +1,270 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ss8 extends VideoPlayerRewinder {
-    public final /* synthetic */ PhotoViewer a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+public class ss8 implements ys8 {
+    @Override // ys8
+    public CharSequence B(int i) {
+        return null;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindCanceled() {
-        mu4 mu4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.i1(obtain);
-        photoViewer.D1.d(false);
-        hv8 hv8Var = photoViewer.Z8;
-        if (hv8Var == null || (mu4Var = hv8Var.e) == null) {
-            return;
-        }
-        mu4Var.J.d(false);
+    @Override // ys8
+    public int D(int i, die dieVar) {
+        return -1;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        mu4 mu4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.D1.c(false);
-        boolean z2 = !z;
-        photoViewer.D1.b(z2);
-        photoViewer.D1.d(true);
-        photoViewer.i0.invalidate();
-        hv8 hv8Var = photoViewer.Z8;
-        if (hv8Var == null || (mu4Var = hv8Var.e) == null) {
-            return;
-        }
-        yje yjeVar = mu4Var.J;
-        yjeVar.c(false);
-        yjeVar.b(z2);
-        yjeVar.d(true);
-        dd ddVar = mu4Var.r;
-        if (ddVar != null) {
-            ddVar.invalidate();
-        }
-        eu4 eu4Var = mu4Var.p;
-        if (eu4Var != null) {
-            eu4Var.invalidate();
-        }
+    @Override // ys8
+    public int G() {
+        return 0;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        mu4 mu4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.D1.e(Math.abs(j));
-        if (z) {
-            photoViewer.t3.h(false, f);
-            photoViewer.u3.invalidate();
-        }
-        hv8 hv8Var = photoViewer.Z8;
-        if (hv8Var == null || (mu4Var = hv8Var.e) == null) {
-            return;
-        }
-        mu4Var.J.e(0L);
-        if (z) {
-            mu4Var.M = f;
-            dd ddVar = mu4Var.r;
-            if (ddVar != null) {
-                ddVar.invalidate();
-            }
-            eu4 eu4Var = mu4Var.p;
-            if (eu4Var != null) {
-                eu4Var.invalidate();
-            }
-        }
+    @Override // ys8
+    public boolean H() {
+        return true;
+    }
+
+    @Override // ys8
+    public boolean J() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean K() {
+        return this instanceof ov1;
+    }
+
+    @Override // ys8
+    public zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // ys8
+    public boolean N() {
+        return true;
+    }
+
+    @Override // ys8
+    public boolean O() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean P() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean Q() {
+        return this instanceof smb;
+    }
+
+    @Override // ys8
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override // ys8
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override // ys8
+    public boolean T() {
+        return !(this instanceof jv1);
+    }
+
+    @Override // ys8
+    public final boolean U() {
+        return !(this instanceof lv1);
+    }
+
+    @Override // ys8
+    public hh7 V() {
+        return null;
+    }
+
+    @Override // ys8
+    public long a() {
+        return 0L;
+    }
+
+    @Override // ys8
+    public boolean a0() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean b() {
+        return false;
+    }
+
+    @Override // ys8
+    public String c0() {
+        return null;
+    }
+
+    @Override // ys8
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override // ys8
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // ys8
+    public boolean h() {
+        return !(this instanceof jv1);
+    }
+
+    @Override // ys8
+    public boolean i() {
+        return false;
+    }
+
+    @Override // ys8
+    public oz5 k(int i) {
+        return null;
+    }
+
+    @Override // ys8
+    public boolean l() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean o() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean p() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean q() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean s() {
+        return !(this instanceof xc2);
+    }
+
+    @Override // ys8
+    public boolean t() {
+        return !(this instanceof s82);
+    }
+
+    @Override // ys8
+    public HashMap u() {
+        return null;
+    }
+
+    @Override // ys8
+    public boolean v() {
+        return false;
+    }
+
+    @Override // ys8
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override // ys8
+    public int x() {
+        return -1;
+    }
+
+    @Override // ys8
+    public boolean y() {
+        return !(this instanceof j32);
+    }
+
+    @Override // ys8
+    public boolean z() {
+        return false;
+    }
+
+    @Override // ys8
+    public void C() {
+    }
+
+    @Override // ys8
+    public void F() {
+    }
+
+    @Override // ys8
+    public void I() {
+    }
+
+    @Override // ys8
+    public void W() {
+    }
+
+    @Override // ys8
+    public void e() {
+    }
+
+    @Override // ys8
+    public void j() {
+    }
+
+    @Override // ys8
+    public void m() {
+    }
+
+    @Override // ys8
+    public void n() {
+    }
+
+    @Override // ys8
+    public void r() {
+    }
+
+    @Override // ys8
+    public void A(int i) {
+    }
+
+    @Override // ys8
+    public void E(boolean z) {
+    }
+
+    @Override // ys8
+    public void X(int i) {
+    }
+
+    @Override // ys8
+    public void Y(qx1 qx1Var) {
+    }
+
+    @Override // ys8
+    public void Z(int i) {
+    }
+
+    @Override // ys8
+    public void b0(int i) {
+    }
+
+    @Override // ys8
+    public void c(die dieVar) {
+    }
+
+    @Override // ys8
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override // ys8
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override // ys8
+    public void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

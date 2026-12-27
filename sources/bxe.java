@@ -1,14 +1,28 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class bxe extends ShapeDrawable.ShaderFactory {
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
+public final /* synthetic */ class bxe implements fz3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gxe b;
+
+    public /* synthetic */ bxe(gxe gxeVar, byte b) {
+        this.a = b;
+        this.b = gxeVar;
+    }
+
+    @Override // fz3
+    public final void a(a8b a8bVar, float f, float f2) {
+        byte b = this.a;
+        gxe gxeVar = this.b;
+        switch (b) {
+            case 0:
+                gxeVar.c.setScaleX(f);
+                gxeVar.c.setScaleY(f);
+                break;
+            default:
+                gxeVar.T = f2;
+                break;
+        }
     }
 }

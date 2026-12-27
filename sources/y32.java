@@ -1,245 +1,99 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class y32 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class y32 extends rp {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ s42 c;
 
-    public /* synthetic */ y32(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.d = obj4;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y32(s42 s42Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
+        switch (b) {
             case 1:
-                View view = (View) this.c;
-                view.setTranslationY(0.0f);
-                if (view instanceof wf2) {
-                    ((wf2) view).getTransitionParams().i = false;
-                    break;
-                }
+                this.c = s42Var;
+                super("openProgress", (byte) 0);
                 break;
             default:
-                super.onAnimationCancel(animator);
+                this.c = s42Var;
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        Object obj4 = this.e;
+    @Override // rp
+    public final void c(Object obj, float f) {
+        float f2;
+        byte b = this.b;
+        s42 s42Var = this.c;
         switch (b) {
             case 0:
-                final n00 n00Var = (n00) obj3;
-                t42 t42Var = (t42) obj4;
-                if (t42Var.C2 == animator) {
-                    z32 z32Var = t42Var.m1;
-                    h42 h42Var = t42Var.K1;
-                    Float valueOf = Float.valueOf(1.0f);
-                    z32Var.getClass();
-                    z32Var.a(h42Var, valueOf);
-                    t42Var.l2.b(0.0f);
-                    final float M = an.M(78.0f);
-                    z8b z8bVar = new z8b(new mt4(M));
-                    a9b a9bVar = new a9b(0.0f);
-                    z8bVar.m = a9bVar;
-                    a9bVar.a(0.75f);
-                    z8bVar.m.b(500.0f);
-                    z8bVar.b(new gz3() { // from class: w32
-                        @Override // gz3
-                        public final void a(z8b z8bVar2, float f, float f2) {
-                            n00Var.o = f / M;
-                            ((t42) y32.this.e).d.invalidate();
+                s42Var.l1 = f;
+                g42 g42Var = s42Var.L1;
+                if (g42Var != null) {
+                    if ((g42Var instanceof n92) || (s42Var.K1 instanceof n92)) {
+                        int max = Math.max(g42Var.getWidth(), s42Var.K1.getWidth());
+                        boolean z = s42Var.L1 instanceof n92;
+                        g42 g42Var2 = s42Var.K1;
+                        if (z) {
+                            g42Var2.setTranslationX((-max) * f);
+                            s42Var.L1.setTranslationX((1.0f - f) * max);
+                        } else {
+                            g42Var2.setTranslationX(max * f);
+                            s42Var.L1.setTranslationX((1.0f - f) * (-max));
                         }
-                    });
-                    final pt0 pt0Var = (pt0) obj2;
-                    final h42 h42Var2 = (h42) obj;
-                    z8bVar.a(new fz3() { // from class: x32
-                        @Override // fz3
-                        public final void a(z8b z8bVar2, boolean z, float f, float f2) {
-                            t42 t42Var2 = (t42) y32.this.e;
-                            if (t42Var2.C2 != z8bVar2) {
-                                return;
-                            }
-                            n00 n00Var2 = n00Var;
-                            n00Var2.m = false;
-                            n00Var2.o = 0.0f;
-                            t42Var2.L1.setTranslationY(0.0f);
-                            t42Var2.L1.u();
-                            t42Var2.d.invalidate();
-                            pt0Var.run();
-                            h42Var2.setTranslationY(0.0f);
-                            t42Var2.u1();
-                        }
-                    });
-                    t42Var.C2 = z8bVar;
-                    z8bVar.h();
-                    break;
-                }
-                break;
-            case 1:
-                pp9 pp9Var = (pp9) obj3;
-                ye2 ye2Var = (ye2) obj4;
-                View view = (View) obj2;
-                if (view instanceof wf2) {
-                    ((wf2) view).getTransitionParams().i = false;
-                }
-                ((ViewPropertyAnimator) obj).setListener(null);
-                if (ye2Var.y.remove(pp9Var)) {
-                    ye2Var.u(pp9Var);
-                    ye2Var.G();
-                    break;
-                }
-                break;
-            case 2:
-                ((pp9) obj2).a.setAlpha(1.0f);
-                ((AnimatorSet) obj).removeAllListeners();
-                yn3 yn3Var = (yn3) obj4;
-                dr3 dr3Var = (dr3) obj3;
-                yn3Var.d(dr3Var.a);
-                ArrayList arrayList = yn3Var.y;
-                arrayList.remove(dr3Var.a);
-                yn3Var.A();
-                yn3Var.d(dr3Var.b);
-                arrayList.remove(dr3Var.b);
-                yn3Var.A();
-                break;
-            case 3:
-                ((ViewPropertyAnimator) obj2).setListener(null);
-                View view2 = (View) obj;
-                view2.setAlpha(1.0f);
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                view2.setScaleX(1.0f);
-                view2.setScaleY(1.0f);
-                aq4 aq4Var = (aq4) obj4;
-                pp9 pp9Var2 = (pp9) obj3;
-                aq4Var.d(pp9Var2);
-                aq4Var.A.remove(pp9Var2);
-                aq4Var.G();
-                break;
-            case 4:
-                Runnable runnable = (Runnable) obj;
-                ProfileActivity profileActivity = (ProfileActivity) obj4;
-                a aVar = (a) obj3;
-                if (aVar != null) {
-                    aVar.setSkipDrawChild(false);
-                }
-                t7 t7Var = (t7) obj2;
-                if (t7Var != null) {
-                    t7Var.setAlpha(1.0f);
-                }
-                if (profileActivity.fragmentView != null) {
-                    profileActivity.i0.setProgressToExpand(0.0f);
-                    profileActivity.a.setLayerType(0, null);
-                    runnable.run();
-                    if (profileActivity.M1 == 2) {
-                        profileActivity.M1 = (byte) 1;
-                        profileActivity.i0.setForegroundAlpha(1.0f);
-                        profileActivity.b0.setVisibility(8);
-                        profileActivity.r0.setAlpha(1.0f);
-                        profileActivity.r0.L();
-                        profileActivity.r0.setVisibility(0);
-                    }
-                    profileActivity.i5 = null;
-                    profileActivity.j5 = 0.0f;
-                    profileActivity.k5 = null;
-                    profileActivity.c0.invalidate();
-                    profileActivity.v5 = null;
-                    profileActivity.u5 = null;
-                    profileActivity.fragmentView.invalidate();
-                    break;
-                } else {
-                    runnable.run();
-                    break;
-                }
-            case 5:
-                ((s1b) obj4).x1 = false;
-                View view3 = (View) obj3;
-                if (view3.getParent() != null) {
-                    ((o0b) obj2).removeView(view3);
-                    ((Bitmap) obj).recycle();
-                    break;
-                }
-                break;
-            default:
-                use useVar = (use) obj4;
-                TextView[] textViewArr = useVar.a;
-                View view4 = (View) obj3;
-                view4.setVisibility(8);
-                view4.setAlpha(1.0f);
-                view4.setTranslationY(0.0f);
-                view4.setScaleY(1.0f);
-                view4.setScaleX(1.0f);
-                View view5 = (View) obj2;
-                view5.setAlpha(1.0f);
-                view5.setTranslationY(0.0f);
-                view5.setVisibility(0);
-                view5.setScaleY(1.0f);
-                view5.setScaleX(1.0f);
-                Runnable runnable2 = (Runnable) obj;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                useVar.f = false;
-                CharSequence charSequence = useVar.e;
-                if (charSequence != null) {
-                    if (charSequence.equals("timer")) {
-                        useVar.e(true);
                     } else {
-                        textViewArr[1].setText(useVar.e);
-                        useVar.a(textViewArr[0], textViewArr[1], new mre(this, (byte) 6));
+                        g42Var.setAlpha(f);
+                        s42Var.K1.setAlpha(1.0f - f);
+                        s42Var.L1.D(f);
+                        s42Var.K1.D(1.0f - Math.min(1.0f, f / 0.7f));
+                        n00 n00Var = s42Var.i3;
+                        if (n00Var.m) {
+                            n00Var.n = f;
+                            n00Var.o = f;
+                        }
                     }
-                    useVar.e = null;
+                    s42Var.d.invalidate();
                     break;
+                }
+                break;
+            default:
+                n32 n32Var = s42Var.F2;
+                int childCount = n32Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    float f3 = (3 - i) * 32.0f;
+                    View childAt = n32Var.getChildAt(i);
+                    if (f > f3) {
+                        float f4 = f - f3;
+                        if (f4 <= 200.0f) {
+                            float f5 = f4 / 200.0f;
+                            f2 = c93.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(c93.j.getInterpolation(f5));
+                        } else {
+                            childAt.setAlpha(1.0f);
+                            float f6 = f4 - 200.0f;
+                            f2 = f6 <= 100.0f ? 1.1f - (c93.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
+                        }
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    if (childAt instanceof j42) {
+                        ((j42) childAt).a.setAttachScale(f2);
+                    }
                 }
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-            case 2:
-            case 3:
-                break;
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(this.c.l1);
             default:
-                super.onAnimationStart(animator);
-                break;
+                return Float.valueOf(0.0f);
         }
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
-    }
-
-    private final void c(Animator animator) {
     }
 }

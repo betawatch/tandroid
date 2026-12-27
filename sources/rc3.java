@@ -1,84 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rc3 extends b0c implements k15 {
+public final class rc3 extends uyb implements j15 {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+    public /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rc3(Object obj, p13 p13Var, byte b) {
-        super(2, p13Var);
-        this.a = b;
-        this.c = obj;
+    public rc3(ara araVar, o13 o13Var) {
+        super(2, o13Var);
+        this.a = (byte) 2;
+        this.b = araVar;
     }
 
     @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
+    public final o13 create(Object obj, o13 o13Var) {
+        switch (this.a) {
             case 0:
-                return new rc3((ld3) obj2, p13Var, (byte) 0);
+                rc3 rc3Var = new rc3(2, o13Var, (byte) 0);
+                rc3Var.b = obj;
+                return rc3Var;
+            case 1:
+                rc3 rc3Var2 = new rc3(2, o13Var, (byte) 1);
+                rc3Var2.b = obj;
+                return rc3Var2;
             default:
-                return new rc3((v76) obj2, p13Var, (byte) 1);
+                return new rc3((ara) this.b, o13Var);
         }
     }
 
-    @Override // k15
+    @Override // j15
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        rde rdeVar = rde.a;
+        fce fceVar = fce.a;
         switch (b) {
             case 0:
-                return ((rc3) create((dv4) obj, (p13) obj2)).invokeSuspend(rdeVar);
+                return ((rc3) create((sib) obj, (o13) obj2)).invokeSuspend(fceVar);
+            case 1:
+                ((rc3) create((String) obj, (o13) obj2)).invokeSuspend(fceVar);
+                return fceVar;
             default:
-                return ((rc3) create((k23) obj, (p13) obj2)).invokeSuspend(rdeVar);
+                return ((rc3) create((ara) obj, (o13) obj2)).invokeSuspend(fceVar);
         }
     }
 
     @Override // hi0
     public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        l23 l23Var = l23.a;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                boolean z = this.b;
-                if (!z) {
-                    q5h.b(obj);
-                    this.b = true;
-                    if (((ld3) obj2).e(this) == l23Var) {
-                        return l23Var;
-                    }
-                } else {
-                    if (!z) {
-                        dld.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    q5h.b(obj);
-                }
-                return rde.a;
+                c4h.b(obj);
+                return Boolean.valueOf(!(((sib) this.b) instanceof gq4));
+            case 1:
+                c4h.b(obj);
+                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
+                return fce.a;
             default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    q5h.b(obj);
-                    cv4 data = ((v76) obj2).c.a.getData();
-                    this.b = true;
-                    obj = vug.b(data, this);
-                    if (obj == l23Var) {
-                        return l23Var;
-                    }
-                } else {
-                    if (!z2) {
-                        dld.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    q5h.b(obj);
-                }
-                mx7 mx7Var = (mx7) obj;
-                return mx7Var != null ? mx7Var.a() : t94.a;
+                c4h.b(obj);
+                return (ara) this.b;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rc3(int i, o13 o13Var, byte b) {
+        super(i, o13Var);
+        this.a = b;
     }
 }

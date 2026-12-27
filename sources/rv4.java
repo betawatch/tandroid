@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rv4 implements dv4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zp9 b;
+public final class rv4 extends p13 {
+    public ap9 a;
+    public qv4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    public /* synthetic */ rv4(zp9 zp9Var, byte b) {
-        this.a = b;
-        this.b = zp9Var;
-    }
-
-    @Override // dv4
-    public final Object c(Object obj, p13 p13Var) {
-        byte b = this.a;
-        zp9 zp9Var = this.b;
-        switch (b) {
-            case 0:
-                zp9Var.a = obj;
-                throw new i1(this);
-            default:
-                zp9Var.a = obj;
-                throw new i1(this);
-        }
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return htg.a(null, this);
     }
 }

@@ -1,73 +1,29 @@
 // default package
 
-import android.os.Handler;
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class a1c {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class a1c extends x0c {
+    public ArrayList<TLRPC.Reaction> reactions = new ArrayList<>();
 
-    public a1c(Handler handler) {
-        this.a = handler;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatReactionsSome";
     }
 
-    public static z0c e() {
-        z0c z0cVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            z0cVar = arrayList.isEmpty() ? new z0c() : (z0c) arrayList.remove(arrayList.size() - 1);
-        }
-        return z0cVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.reactions = Vector.deserialize(inputSerializedData, new sjd((byte) 4), z);
     }
 
-    public final z0c a(int i) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
-    }
-
-    public final z0c b(int i, int i2, int i3) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
-    }
-
-    public final z0c c(int i, Object obj) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final z0c d(Object obj, int i, int i2, int i3) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        i4h.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1713193015);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

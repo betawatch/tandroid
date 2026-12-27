@@ -1,36 +1,102 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class pnb extends bxa {
-    public final /* synthetic */ bob T2;
+public final class pnb extends FrameLayout implements ypd {
+    public wod H;
+    public float I;
+    public float J;
+    public ValueAnimator K;
+    public ValueAnimator L;
+    public lq4 M;
+    public float N;
+    public boolean O;
+    public ch1 P;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public v69 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pnb(bob bobVar, Context context, String str, String str2, krd krdVar) {
-        super(context, null, str, false, str2, false, krdVar);
-        this.T2 = bobVar;
+    @Override // android.view.View
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = fqd.Ej;
+        if (i != fqd.v0(null, i2, false)) {
+            this.y = fqd.v0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(fqd.I(an.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(an.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(fqd.I(an.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(an.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(fqd.I(an.M(10.0f), fr2.p(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(an.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(fqd.I(an.M(10.0f), fr2.p(this.y, q28.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(an.M(6.0f));
+        }
+        hrd.X(this.H.getTextView(), fqd.A6, null);
+        hrd.h(fqd.X6, null, this.x);
     }
 
-    @Override // bxa, d01
-    public final void C() {
-        super.C();
-        e eVar = this.T2.E1;
-        if (eVar instanceof rx1) {
-            an.a3(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((rx1) eVar).e0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        lq4 lq4Var = this.M;
+        if (lq4Var != null) {
+            lq4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) lq4Var.d;
+            if (animatorSet.isRunning()) {
+                return;
             }
+            animatorSet.start();
         }
     }
 
-    @Override // bxa
-    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            an.i3(new p89(this, fv6Var, i, (byte) 23), 100L);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        lq4 lq4Var = this.M;
+        if (lq4Var != null) {
+            lq4Var.a = false;
+            ((AnimatorSet) lq4Var.d).cancel();
         }
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        try {
+            if (this.f == null || this.h == null || this.y == fqd.v0(null, fqd.Ej, false)) {
+                return;
+            }
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

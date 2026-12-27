@@ -16,7 +16,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o30 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class o30 implements View.OnClickListener {
                 }
                 break;
             case 3:
-                b85.c1(false, null);
+                a85.c1(false, null);
                 break;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -60,17 +60,17 @@ public final /* synthetic */ class o30 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.Z0;
                 MediaController x = MediaController.x();
-                rle rleVar = x.I0;
-                if (rleVar != null) {
-                    rleVar.r0(false);
+                cke ckeVar = x.I0;
+                if (ckeVar != null) {
+                    ckeVar.r0(false);
                 }
                 x.l0();
                 x.h();
-                vh7 vh7Var = x.y0;
-                if (vh7Var != null) {
-                    e38 f = e38.f(vh7Var.K1);
-                    vh7 vh7Var2 = x.y0;
-                    f.k(e38.i2, Integer.valueOf(vh7Var2 != null ? vh7Var2.i1() : 0));
+                hh7 hh7Var = x.y0;
+                if (hh7Var != null) {
+                    q28 f = q28.f(hh7Var.K1);
+                    hh7 hh7Var2 = x.y0;
+                    f.k(q28.i2, Integer.valueOf(hh7Var2 != null ? hh7Var2.i1() : 0));
                     break;
                 }
                 break;
@@ -81,44 +81,41 @@ public final /* synthetic */ class o30 implements View.OnClickListener {
                 String str = LaunchActivity.I1;
                 break;
             case 10:
-                view.setVisibility(8);
-                break;
-            case 11:
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    T.presentFragment(new pxe());
+                    T.presentFragment(new bwe());
+                    break;
+                }
+                break;
+            case 11:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new bwe());
                     break;
                 }
                 break;
             case 12:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new pxe());
-                    break;
-                }
-                break;
-            case 13:
                 PhotoViewer.s0().b(1.0f, 0.0f, 0.0f, false);
                 break;
-            case 14:
+            case 13:
                 RectF rectF = ProfileActivity.o7;
                 try {
                     view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
                     break;
                 } catch (ActivityNotFoundException e) {
-                    mk4.g(e, true);
+                    lk4.g(e, true);
                     return;
                 }
+            case 14:
             case 15:
-            case 16:
                 break;
-            case 17:
-                ((al2) view).c(!r5.b(), true);
+            case 16:
+                ((zk2) view).c(!r5.b(), true);
                 break;
             default:
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance == null) {
-                    sre.b();
+                    dqe.b();
                     break;
                 } else {
                     sharedInstance.hangUp();

@@ -1,39 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bj4 extends c4 {
-    public static final Parcelable.Creator<bj4> CREATOR = new qrh((byte) 11);
+public final class bj4 {
     public final String a;
+    public final Map b;
 
-    public bj4(String str) {
-        g4h.h(str);
+    public bj4(String str, Map map) {
         this.a = str;
+        this.b = map;
+    }
+
+    public static rl2 a(String str) {
+        return new rl2(str);
+    }
+
+    public static bj4 c(String str) {
+        return new bj4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof bj4) {
-            return this.a.equals(((bj4) obj).a);
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof bj4)) {
+            return false;
+        }
+        bj4 bj4Var = (bj4) obj;
+        return this.a.equals(bj4Var.a) && this.b.equals(bj4Var.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
     public final String toString() {
-        return w50.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.s(parcel, r);
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

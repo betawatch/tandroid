@@ -1,131 +1,83 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co1 implements qhe {
+public final /* synthetic */ class co1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rx1 b;
+    public final /* synthetic */ qx1 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ co1(rx1 rx1Var, byte b) {
+    public /* synthetic */ co1(qx1 qx1Var, String str, byte b) {
         this.a = b;
-        this.b = rx1Var;
+        this.b = qx1Var;
+        this.c = str;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        byte b = this.a;
-        rx1 rx1Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                rx1Var.lc(true, false);
-                if (((Boolean) obj).booleanValue()) {
-                    rx1Var.finishFragment();
+                qx1 qx1Var = this.b;
+                String str = this.c;
+                qx1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    qx1Var.getMessagesController().T4(str, qx1Var.f);
+                    break;
+                } else {
+                    qx1Var.getSendMessagesHelper().q0(voa.b("/start", qx1Var.q6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     break;
                 }
                 break;
             case 1:
-                rx1Var.Da((String) obj, false);
+                this.b.Ma(this.c);
                 break;
             case 2:
-            case 10:
-                rx1Var.uc((kk7) obj);
+                this.b.g9(this.c);
                 break;
             case 3:
-                opc opcVar = (opc) obj;
-                if (opcVar != null) {
-                    rx1Var.W1 = opcVar;
-                    rx1Var.getMessagesController().I0().b(rx1Var.q6, opcVar, new co1(rx1Var, (byte) 4));
-                    break;
-                }
+                this.b.Da(this.c, false);
                 break;
             case 4:
-                rx1Var.X1 = (uj1) obj;
+                qx1 qx1Var2 = this.b;
+                String str2 = this.c;
+                qx1Var2.getClass();
+                qx1Var2.presentFragment(new nze(str2));
                 break;
             case 5:
-                View view = (View) obj;
-                if (!(view instanceof wf2)) {
-                    if (!(view instanceof zn1)) {
-                        if (!(view instanceof hj2)) {
-                            if (!(view instanceof ir0)) {
-                                if (view instanceof ys0) {
-                                    view.invalidate();
-                                    break;
-                                }
-                            } else {
-                                view.invalidate();
-                                break;
-                            }
-                        } else {
-                            ((hj2) view).getTextView().setTranslationX(rx1Var.x7() / 2.0f);
-                            break;
-                        }
-                    } else {
-                        zn1 zn1Var = (zn1) view;
-                        zn1Var.H = rx1Var.a8();
-                        zn1Var.L = rx1Var.p8();
-                        int x7 = rx1Var.x7();
-                        if (zn1Var.M != x7) {
-                            zn1Var.M = x7;
-                            zn1Var.invalidate();
-                            break;
-                        }
-                    }
-                } else {
-                    wf2 wf2Var = (wf2) view;
-                    wf2Var.e7 = rx1Var.a8();
-                    wf2Var.f7 = rx1Var.p8();
-                    boolean o8 = rx1Var.o8();
-                    if (wf2Var.g7 != o8) {
-                        wf2Var.g7 = o8;
-                        rx1Var.E0.getClass();
-                        int U = RecyclerView.U(view);
-                        wf2Var.L6 = true;
-                        wf2Var.forceLayout();
-                        if (U >= 0) {
-                            rx1Var.H0.g(U);
-                        }
-                    }
-                    wf2Var.h7 = rx1Var.w7();
-                    int x72 = rx1Var.x7();
-                    if (wf2Var.i7 != x72) {
-                        wf2Var.i7 = x72;
-                        wf2Var.w4();
-                        wf2Var.invalidate();
-                        break;
-                    }
+                qx1 qx1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = qx1Var3.getMessagesController().r4.W1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
                 }
+                f31.w(qx1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
                 break;
             case 6:
-                Long l = (Long) obj;
-                m5e m5eVar = rx1Var.k2;
-                if (m5eVar != null) {
-                    m5eVar.k(l.longValue(), true);
-                    break;
-                }
+                f31.u(this.b.getParentActivity(), "tel:".concat(this.c));
                 break;
             case 7:
-                if (rx1Var.getParentActivity() != null && rx1Var.fragmentView != null) {
-                    x51.b0(rx1Var).o(w51.h, rx1Var.Na).j();
-                    break;
-                }
+                qx1 qx1Var4 = this.b;
+                an.g(this.c);
+                w51.b0(qx1Var4).i(oo6.M0(2131746860, null)).j();
                 break;
             case 8:
-                rx1Var.j0.c.add(((t7) obj).getIconView());
+                this.b.h9(this.c);
                 break;
             case 9:
-                kk7 kk7Var = (kk7) obj;
-                rx1 rx1Var2 = this.b;
-                rx1Var2.D5 = kk7Var;
-                rx1Var2.M5.k.suggested_post = kk7Var.c();
-                rx1Var2.pc(true, null, rx1Var2.M5, null, null, true, 0, null, false, 0L, null, true);
+                f31.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 10:
+                qx1 qx1Var5 = this.b;
+                an.g(this.c);
+                w51.b0(qx1Var5).i(oo6.M0(2131746860, null)).j();
                 break;
             default:
-                int intValue = ((Integer) obj).intValue();
-                int i = rx1.Yd;
-                rx1Var.eb(intValue);
+                f31.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
         }
     }

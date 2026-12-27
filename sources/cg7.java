@@ -1,154 +1,26 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class cg7 implements Menu {
-    public final y66 a;
-    public final ux0 b;
-    public final Runnable c;
-    public final pi0 d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class cg7 extends ao {
+    public final /* synthetic */ dg7 a;
 
-    public cg7(y66 y66Var, o04 o04Var) {
-        Objects.requireNonNull(o04Var);
-        ux0 ux0Var = new ux0(o04Var, (byte) 1);
-        Runnable onPremiumMenuLockClickListener = o04Var.getOnPremiumMenuLockClickListener();
-        pi0 pi0Var = new pi0(o04Var, (byte) 4);
-        this.a = y66Var;
-        this.b = ux0Var;
-        this.c = onPremiumMenuLockClickListener;
-        this.d = pi0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cg7(dg7 dg7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = dg7Var;
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        if (i2 != R.id.menu_quote || ((Boolean) this.d.run()).booleanValue()) {
-            Runnable runnable = this.c;
-            if ((i2 != R.id.menu_regular || runnable == null) && (runnable == null || !bv4.r.contains(Integer.valueOf(i2)) || !kq7.w1(mfe.w0).T3())) {
-                f53 f53Var = new f53(this, i2, (byte) 25);
-                y66 y66Var = this.a;
-                y66Var.b(0, charSequence, f53Var, false);
-                if (runnable != null && bv4.r.contains(Integer.valueOf(i2))) {
-                    y66Var.P(runnable);
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        return 0;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final int size() {
-        return 0;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final void clear() {
-    }
-
-    @Override // android.view.Menu
-    public final void close() {
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-    }
-
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-    }
-
-    @Override // android.view.Menu
-    public final void setQwertyMode(boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        add(i, i2, i3, qo6.M0(i4, null));
-        return null;
+    @Override // ao, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        dg7 dg7Var = this.a;
+        int i6 = dg7Var.H;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        dg7Var.c.set((int) f, g09.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

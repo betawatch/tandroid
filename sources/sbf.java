@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class sbf {
-    public static final /* synthetic */ int a = 0;
+import java.lang.ref.WeakReference;
 
-    static {
-        sbf.class.getClassLoader();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class sbf extends kbf {
+    public final WeakReference c;
+
+    public sbf(ubf ubfVar) {
+        super((byte) 1);
+        this.c = new WeakReference(ubfVar);
+    }
+
+    @Override // kbf
+    public final void U(ndf ndfVar) {
+        ubf ubfVar = (ubf) this.c.get();
+        if (ubfVar == null) {
+            return;
+        }
+        qbf qbfVar = new qbf(this, ubfVar, ubfVar, ndfVar);
+        vbf vbfVar = ubfVar.a.e;
+        vbfVar.sendMessage(vbfVar.obtainMessage(1, qbfVar));
     }
 }

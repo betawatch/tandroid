@@ -1,110 +1,117 @@
 // default package
 
-import android.content.DialogInterface;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rx1 b;
-    public final /* synthetic */ df[] c;
-    public final /* synthetic */ int d;
+public final /* synthetic */ class tp1 implements rx8, sp3 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ tp1(rx1 rx1Var, df[] dfVarArr, int i, byte b) {
-        this.a = b;
-        this.b = rx1Var;
-        this.c = dfVarArr;
-        this.d = i;
+    public /* synthetic */ tp1(qx1 qx1Var, boolean z, hh7 hh7Var, int i) {
+        this.c = qx1Var;
+        this.a = z;
+        this.d = hh7Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        df[] dfVarArr = this.c;
-        final rx1 rx1Var = this.b;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                df dfVar = dfVarArr[0];
-                if (dfVar != null) {
-                    final byte b3 = 1;
-                    dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: cq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            rx1 rx1Var2 = rx1Var;
-                            switch (b4) {
-                                case 0:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    rx1Var.showDialog(dfVarArr[0]);
-                    break;
+    @Override // sp3
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // rx8
+    public final void a(TLRPC.MessageMedia messageMedia) {
+        int i;
+        qx1 qx1Var = (qx1) this.c;
+        hh7 hh7Var = (hh7) this.d;
+        if (!this.a) {
+            if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+                TLRPC.MessageMedia messageMedia2 = hh7Var.k.media;
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
+                    ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
                 }
-                break;
-            case 1:
-                df dfVar2 = dfVarArr[0];
-                if (dfVar2 != null) {
-                    dfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: cq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            rx1 rx1Var2 = rx1Var;
-                            switch (b4) {
-                                case 0:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    rx1Var.showDialog(dfVarArr[0]);
-                    break;
-                }
-                break;
-            default:
-                df dfVar3 = dfVarArr[0];
-                if (dfVar3 != null) {
-                    final byte b4 = 2;
-                    dfVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: cq1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b42 = b4;
-                            int i2 = i;
-                            rx1 rx1Var2 = rx1Var;
-                            switch (b42) {
-                                case 0:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    rx1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    rx1Var.showDialog(dfVarArr[0]);
-                    break;
-                }
-                break;
+            }
+            hh7Var.k.media = messageMedia;
+            qx1Var.getSendMessagesHelper().s(hh7Var, null, null, null, null, null, null, null, false, false, null);
+            return;
         }
+        f2d f2dVar = new f2d();
+        f2dVar.list = new ArrayList<>();
+        f2dVar.peer = qx1Var.getMessagesController().n1(hh7.E0(hh7Var.k));
+        f2dVar.msg_id = hh7Var.i1();
+        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+            TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
+            int i2 = 0;
+            int i3 = 0;
+            while (true) {
+                i = this.b;
+                if (i2 >= i) {
+                    break;
+                }
+                i3 = Math.max(i3, tL_messageMediaToDo.todo.list.get(i2).id);
+                i2++;
+            }
+            while (i < tL_messageMediaToDo.todo.list.size()) {
+                i8c i8cVar = tL_messageMediaToDo.todo.list.get(i);
+                if (i8cVar.id <= i3) {
+                    i8cVar.id = i3 + 1;
+                }
+                f2dVar.list.add(i8cVar);
+                i3 = Math.max(i3, i8cVar.id);
+                i++;
+            }
+            TLRPC.MessageMedia messageMedia3 = hh7Var.k.media;
+            if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
+                tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
+            }
+        }
+        hh7Var.k.media = messageMedia;
+        qx1Var.getConnectionsManager().sendRequest(f2dVar, null);
+    }
+
+    @Override // sp3
+    public final boolean s(yp3 yp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, h2e h2eVar) {
+        LaunchActivity launchActivity = (LaunchActivity) this.c;
+        String str = (String) this.d;
+        String str2 = LaunchActivity.I1;
+        long j = ((ls7) arrayList.get(0)).a;
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("scrollToTopOnResume", true);
+        bundle.putBoolean("hasUrl", this.a);
+        if (cm3.B(j)) {
+            bundle.putInt("enc_id", (int) (4294967295L & j));
+        } else if (cm3.D(j)) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        int i3 = this.b;
+        if (!wp7.w1(i3).C(bundle, yp3Var, null, null)) {
+            return true;
+        }
+        q28.f(i3).k(q28.s, new Object[0]);
+        c57.e0(i3).V1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        ww5 O = launchActivity.O();
+        ((ActionBarLayout) O).U(new qx1(bundle), true, false);
+        return true;
+    }
+
+    @Override // sp3
+    public final boolean w(yp3 yp3Var) {
+        return false;
+    }
+
+    public /* synthetic */ tp1(LaunchActivity launchActivity, boolean z, int i, String str) {
+        this.c = launchActivity;
+        this.a = z;
+        this.b = i;
+        this.d = str;
     }
 }

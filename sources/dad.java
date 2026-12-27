@@ -1,39 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class dad extends TLMethod {
-    public byte[] option;
-    public byte[] random_id;
+    public TLRPC.InputPeer peer;
+    public int period;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2073059774) {
-            tLObject = i != -1384544183 ? i != 1044107055 ? null : new sic() : new uic();
-        } else {
-            tic ticVar = new tic();
-            ticVar.options = new ArrayList<>();
-            tLObject = ticVar;
-        }
-        return (ric) TLObject.TLdeserialize("channels.SponsoredMessageReportResult", tLObject, inputSerializedData, i, z);
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.reportSponsoredMessage";
+        return "messages.setHistoryTTL";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(315355332);
-        outputSerializedData.writeByteArray(this.random_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-1207017500);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

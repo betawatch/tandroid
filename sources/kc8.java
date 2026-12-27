@@ -1,37 +1,17 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.PointF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kc8 extends no9 {
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
+public final class kc8 extends rg7 {
+    public final /* synthetic */ sc8 R0;
 
-    @Override // to9
-    public final int b() {
-        return jc8.a().size();
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        zb8 zb8Var = (zb8) pp9Var.a;
-        jc8 jc8Var = (jc8) jc8.a().get(i);
-        zb8Var.getClass();
-        zb8Var.setTypeface(jc8Var.b());
-        String str = jc8Var.c;
-        if (str == null) {
-            str = qo6.N0(jc8Var.b);
-        }
-        zb8Var.setText(str);
-    }
-
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        zb8 zb8Var = new zb8(viewGroup.getContext());
-        zb8Var.setLayoutParams(new bp9(-1, -2));
-        return new yn9(zb8Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kc8(sc8 sc8Var, Context context, PointF pointF, ArrayList arrayList, po0 po0Var, boolean z, e30 e30Var) {
+        super(context, pointF, arrayList, po0Var, z, e30Var);
+        this.R0 = sc8Var;
     }
 }

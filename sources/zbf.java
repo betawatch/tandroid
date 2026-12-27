@@ -1,37 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zbf {
-    public final byte a;
-    public final long b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zbf(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public final class zbf extends rb5 {
+    @Override // aj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (!(obj instanceof zbf)) {
-            return false;
-        }
-        zbf zbfVar = (zbf) obj;
-        return this.a == zbfVar.a && this.b == zbfVar.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof jdf ? (jdf) queryLocalInterface : new jdf(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    @Override // aj0
+    public final hg4[] f() {
+        return oof.c;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return qz6.q(sb, this.b, "}");
+    @Override // aj0
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override // aj0
+    public final boolean p() {
+        return true;
     }
 }

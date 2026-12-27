@@ -1,64 +1,22 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ksd {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public krd f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public nsd n;
-    public osd o;
+public final class ksd extends atd {
+    public final /* synthetic */ qx1 p2;
+    public final /* synthetic */ boolean q2;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ksd(Object obj, qx1 qx1Var, boolean z) {
+        super(obj, null, true);
+        this.p2 = qx1Var;
+        this.q2 = z;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        krd krdVar = this.f;
-        if (krdVar == null) {
-            WeakReference weakReference = this.e;
-            krdVar = weakReference != null ? (krd) weakReference.get() : null;
-        }
-        return qsd.P(i, i2, b, f, krdVar);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, krd krdVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (krdVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = krdVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = krdVar;
-        } else {
-            this.e = new WeakReference(krdVar);
-            this.f = null;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        ox1 ox1Var = this.p2.Na;
+        ox1Var.s(ox1Var.f, ox1Var.g, false, Boolean.valueOf(this.q2), false);
     }
 }

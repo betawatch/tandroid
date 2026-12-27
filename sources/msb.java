@@ -1,44 +1,69 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class msb extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final oq6 b;
+public final class msb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ fka c;
 
-    public msb(Context context, oq6 oq6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = oq6Var;
-        addView(oq6Var);
+    public /* synthetic */ msb(fka fkaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = fkaVar;
+        this.b = arrayList;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        oq6 oq6Var = this.b;
-        oq6Var.measure(i, i2);
-        int measuredWidth = (oq6Var.getMeasuredWidth() - oq6Var.getPaddingLeft()) - oq6Var.getPaddingRight();
-        int measuredHeight = (oq6Var.getMeasuredHeight() - oq6Var.getPaddingTop()) - oq6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        oq6Var.setPivotX(oq6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        oq6Var.setPivotY(oq6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        oq6Var.setTranslationX((f5 / 2.0f) - (f2 + oq6Var.getPaddingLeft()));
-        oq6Var.setTranslationY((f6 / 2.0f) - (f4 + oq6Var.getPaddingTop()));
-        oq6Var.setScaleX(min);
-        oq6Var.setScaleY(min);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fka fkaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    fkaVar.removeView((View) arrayList.get(i));
+                }
+                fkaVar.getClass();
+                nsb nsbVar = (nsb) fkaVar.n;
+                fkaVar.h.clear();
+                fkaVar.b = null;
+                fkaVar.c = false;
+                nsbVar.b.setAllowDrawCursor(true);
+                csb csbVar = nsbVar.h;
+                if (csbVar != null) {
+                    csbVar.run();
+                }
+                if (nsbVar.P) {
+                    nsbVar.fullScroll(q28.N1);
+                    nsbVar.P = false;
+                    break;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    fkaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = fkaVar.h;
+                nsb nsbVar2 = (nsb) fkaVar.n;
+                arrayList2.clear();
+                fkaVar.b = null;
+                fkaVar.c = false;
+                nsbVar2.b.setAllowDrawCursor(true);
+                csb csbVar2 = nsbVar2.h;
+                if (csbVar2 != null) {
+                    csbVar2.run();
+                }
+                if (nsbVar2.P) {
+                    nsbVar2.fullScroll(q28.N1);
+                    nsbVar2.P = false;
+                    break;
+                }
+                break;
+        }
     }
 }

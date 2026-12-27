@@ -1,133 +1,18 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class hzg extends kpg {
-    private static Map<Object, hzg> zzd = new ConcurrentHashMap();
-    protected jbh zzb;
-    private int zzc;
-
-    public hzg() {
-        this.zza = 0;
-        this.zzb = jbh.f;
-        this.zzc = -1;
-    }
-
-    public static Object e(Method method, hzg hzgVar, Object... objArr) {
-        try {
-            return method.invoke(hzgVar, objArr);
-        } catch (IllegalAccessException e) {
-            zwd.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            zwd.h("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+public abstract class hzg {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
         }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    public static hzg f(Class cls) {
-        hzg hzgVar = zzd.get(cls);
-        if (hzgVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                hzgVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                bv3.e("Class initialization cannot fail.", e);
-                return null;
-            }
+    public static void b(boolean z) {
+        if (!z) {
+            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
         }
-        if (hzgVar != null) {
-            return hzgVar;
-        }
-        try {
-            hzg hzgVar2 = (hzg) ((hzg) cch.a.allocateInstance(cls)).d(6);
-            if (hzgVar2 != null) {
-                zzd.put(cls, hzgVar2);
-                return hzgVar2;
-            }
-            dld.a();
-            return null;
-        } catch (InstantiationException e2) {
-            oga.r(e2);
-            return null;
-        }
-    }
-
-    public static void g(Class cls, hzg hzgVar) {
-        zzd.put(cls, hzgVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [qzg, t0h] */
-    public static t0h i() {
-        return qzg.d;
-    }
-
-    @Override // kpg
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // kpg
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        z7h z7hVar = z7h.c;
-        z7hVar.getClass();
-        return z7hVar.a(getClass()).f(this, (hzg) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        z7h z7hVar = z7h.c;
-        z7hVar.getClass();
-        int zzb = z7hVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        z7h z7hVar = z7h.c;
-        z7hVar.getClass();
-        int g = z7hVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        ywf.c(this, sb, 0);
-        return sb.toString();
     }
 }

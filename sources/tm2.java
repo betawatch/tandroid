@@ -1,53 +1,32 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class tm2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b;
+    public final byte a;
+    public final Method b;
 
-    public tm2(HashMap hashMap) {
-        this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            vf6 vf6Var = (vf6) entry.getValue();
-            List list = (List) this.a.get(vf6Var);
-            if (list == null) {
-                list = new ArrayList();
-                this.a.put(vf6Var, list);
-            }
-            list.add((um2) entry.getKey());
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public tm2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
     }
 
-    public static void a(List list, fg6 fg6Var, vf6 vf6Var, Object obj) {
-        if (list != null) {
-            for (int size = list.size() - 1; size >= 0; size--) {
-                um2 um2Var = (um2) list.get(size);
-                Method method = um2Var.b;
-                try {
-                    byte b = um2Var.a;
-                    if (b == 0) {
-                        method.invoke(obj, null);
-                    } else if (b == 1) {
-                        method.invoke(obj, fg6Var);
-                    } else if (b == 2) {
-                        method.invoke(obj, fg6Var, vf6Var);
-                    }
-                } catch (IllegalAccessException e) {
-                    zwd.j(e);
-                    return;
-                } catch (InvocationTargetException e2) {
-                    zwd.h("Failed to call observer method", e2.getCause());
-                    return;
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof tm2)) {
+            return false;
+        }
+        tm2 tm2Var = (tm2) obj;
+        return this.a == tm2Var.a && this.b.getName().equals(tm2Var.b.getName());
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

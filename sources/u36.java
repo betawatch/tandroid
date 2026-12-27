@@ -1,46 +1,57 @@
 // default package
 
-import java.math.RoundingMode;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class u36 {
-    public static final /* synthetic */ int[] a;
+public final class u36 implements Iterable {
+    public static final u36 d = new u36(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public u36(int i, int i2, int i3) {
+        if (i3 == 0) {
+            no6.j("Step must be non-zero.");
+            throw null;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (i3 == Integer.MIN_VALUE) {
+            no6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        this.a = i;
+        this.b = h3h.a(i, i2, i3);
+        this.c = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof u36)) {
+            return false;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        if (isEmpty() && ((u36) obj).isEmpty()) {
+            return true;
         }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+        u36 u36Var = (u36) obj;
+        return this.a == u36Var.a && this.b == u36Var.b;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
         }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new t36(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

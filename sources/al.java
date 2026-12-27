@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class al {
     public final int a;
@@ -16,7 +16,7 @@ public final class al {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public al(krd krdVar) {
+    public al(bqd bqdVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int v0;
@@ -27,17 +27,17 @@ public final class al {
         int i6;
         int i7;
         int i8;
-        if (krdVar != null) {
-            int f = krdVar.f(ord.d5);
-            int f2 = krdVar.f(ord.b5);
-            krdVar.f(ord.sj);
-            int f3 = krdVar.f(ord.wj);
-            int f4 = krdVar.f(ord.y8);
-            int f5 = krdVar.f(ord.A8);
-            int f6 = krdVar.f(ord.c6);
-            int f7 = krdVar.f(ord.Bi);
-            int f8 = krdVar.f(ord.xi);
-            v0 = krdVar.f(ord.zi);
+        if (bqdVar != null) {
+            int f = bqdVar.f(fqd.d5);
+            int f2 = bqdVar.f(fqd.b5);
+            bqdVar.f(fqd.sj);
+            int f3 = bqdVar.f(fqd.wj);
+            int f4 = bqdVar.f(fqd.y8);
+            int f5 = bqdVar.f(fqd.A8);
+            int f6 = bqdVar.f(fqd.c6);
+            int f7 = bqdVar.f(fqd.Bi);
+            int f8 = bqdVar.f(fqd.xi);
+            v0 = bqdVar.f(fqd.zi);
             i = f;
             i2 = f2;
             i3 = f3;
@@ -47,17 +47,17 @@ public final class al {
             i7 = f7;
             i8 = f8;
         } else {
-            int v02 = ord.v0(null, ord.d5, false);
-            int v03 = ord.v0(null, ord.b5, false);
-            ord.v0(null, ord.sj, false);
-            int v04 = ord.v0(null, ord.wj, false);
-            int v05 = ord.v0(null, ord.y8, false);
-            int v06 = ord.v0(null, ord.A8, false);
-            int v07 = ord.v0(null, ord.c6, false);
-            int v08 = ord.v0(null, ord.Bi, false);
-            int v09 = ord.v0(null, ord.xi, false);
+            int v02 = fqd.v0(null, fqd.d5, false);
+            int v03 = fqd.v0(null, fqd.b5, false);
+            fqd.v0(null, fqd.sj, false);
+            int v04 = fqd.v0(null, fqd.wj, false);
+            int v05 = fqd.v0(null, fqd.y8, false);
+            int v06 = fqd.v0(null, fqd.A8, false);
+            int v07 = fqd.v0(null, fqd.c6, false);
+            int v08 = fqd.v0(null, fqd.Bi, false);
+            int v09 = fqd.v0(null, fqd.xi, false);
             i = v02;
-            v0 = ord.v0(null, ord.zi, false);
+            v0 = fqd.v0(null, fqd.zi, false);
             i2 = v03;
             i3 = v04;
             i4 = v05;

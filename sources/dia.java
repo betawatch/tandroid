@@ -1,20 +1,27 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class dia extends sia {
-    public final /* synthetic */ pja o3;
+public final /* synthetic */ class dia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e10 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dia(pja pjaVar, Context context) {
-        super(pjaVar, context);
-        this.o3 = pjaVar;
+    public /* synthetic */ dia(e10 e10Var, byte b) {
+        this.a = b;
+        this.b = e10Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        this.o3.f();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e10 e10Var = this.b;
+        switch (b) {
+            case 0:
+                an.J3(((hha) e10Var.j2).h);
+                break;
+            default:
+                e10Var.requestFocus();
+                break;
+        }
     }
 }

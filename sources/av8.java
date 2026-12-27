@@ -1,32 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class av8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cv8 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class av8 {
+    public static final Method a;
 
-    public /* synthetic */ av8(cv8 cv8Var, byte b) {
-        this.a = b;
-        this.b = cv8Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cv8 cv8Var = this.b;
-        switch (b) {
-            case 0:
-                cv8Var.getClass();
-                cv8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv8Var.invalidate();
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
                 break;
-            default:
-                cv8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv8Var.invalidate();
-                break;
+            }
+            Method method2 = methods[i];
+            if (g46.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (g46.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !g46.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
     }
 }

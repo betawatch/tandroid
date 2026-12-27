@@ -1,35 +1,45 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class bgd extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    public int limit;
-    public int offset;
-    public int sub_chain_id;
+    public TLRPC.InputChannel channel;
+    public boolean dark;
+    private int flags;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        ioc iocVar;
+        if (-276825834 != i) {
+            iocVar = null;
+        } else {
+            iocVar = new ioc();
+            iocVar.top_posters = new ArrayList<>();
+            iocVar.top_admins = new ArrayList<>();
+            iocVar.top_inviters = new ArrayList<>();
+            iocVar.users = new ArrayList<>();
+        }
+        return (ioc) TLObject.TLdeserialize("stats.megagroupStats", iocVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.getGroupCallChainBlocks";
+        return "stats.getMegagroupStats";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-291534682);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.sub_chain_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-589330937);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

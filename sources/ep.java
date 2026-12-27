@@ -5,7 +5,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ep {
     public final wn a;
@@ -36,9 +36,9 @@ public final class ep {
         hp hpVar = this.i;
         int i = hpVar.C;
         TextPaint textPaint = hpVar.a;
-        int max = Math.max(0, Math.min(e38.d4, (int) (i * f)));
+        int max = Math.max(0, Math.min(q28.d4, (int) (i * f)));
         if (max != 0) {
-            textPaint.setAlpha(e38.d4);
+            textPaint.setAlpha(q28.d4);
             if (hpVar.V) {
                 textPaint.setShadowLayer(hpVar.W, 0.0f, hpVar.X, hpVar.Y);
             }

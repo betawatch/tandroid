@@ -3,7 +3,7 @@ package org.telegram.ui;
 import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class h implements Runnable {
                 j jVar = ((ArticleViewer$BlockEmbedCell$TelegramWebviewProxy) obj).a;
                 if ("resize_frame".equals(str2)) {
                     try {
-                        jVar.r = Utilities.z(d6h.c(str).getString("height")).intValue();
+                        jVar.r = Utilities.z(p4h.c(str).getString("height")).intValue();
                         jVar.requestLayout();
                         break;
                     } catch (Throwable unused) {
@@ -41,12 +41,12 @@ public final /* synthetic */ class h implements Runnable {
                 p pVar = ((PaymentFormActivity$TelegramWebviewProxy) obj).a;
                 if (pVar.getParentActivity() != null && str2.equals("payment_form_submit")) {
                     try {
-                        JSONObject c = d6h.c(str);
+                        JSONObject c = p4h.c(str);
                         pVar.A0 = c.getJSONObject("credentials").toString();
                         pVar.B0 = c.getString("title");
                     } catch (Throwable th) {
                         pVar.A0 = str;
-                        mk4.g(th, true);
+                        lk4.g(th, true);
                     }
                     pVar.q0();
                     break;

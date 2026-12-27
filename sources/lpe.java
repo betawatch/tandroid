@@ -1,150 +1,165 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.View;
-import android.view.animation.BaseInterpolator;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.lang.reflect.Array;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+import org.webrtc.GlShader;
+import org.webrtc.GlUtil;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class lpe implements jqh {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class lpe {
+    public static final FloatBuffer m = GlUtil.createFloatBuffer(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+    public static final FloatBuffer n = GlUtil.createFloatBuffer(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+    public final GlShader[][] a = (GlShader[][]) Array.newInstance((Class<?>) GlShader.class, 3, 3);
+    public final int[][] b;
+    public final int[][] c;
+    public final int[][] d;
+    public final int[][] e;
+    public final int[] f;
+    public int[] g;
+    public float[] h;
+    public final int[] i;
+    public final int[] j;
+    public float[] k;
+    public float l;
 
     public lpe() {
-        this.a = -1L;
-        this.f = new kpe(this);
-        this.c = new ArrayList();
+        Class cls = Integer.TYPE;
+        this.b = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.c = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.d = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.e = (int[][]) Array.newInstance((Class<?>) cls, 3, 3);
+        this.f = new int[2];
+        this.i = new int[2];
+        this.j = new int[2];
     }
 
-    public final void a() {
-        if (this.b) {
-            ArrayList arrayList = (ArrayList) this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((jpe) obj).b();
+    public final GlShader a(int i, boolean z) {
+        StringBuilder sb = new StringBuilder();
+        if (i == 0) {
+            sb.append("#extension GL_OES_EGL_image_external : require\n");
+        }
+        sb.append("precision highp float;\n");
+        if (!z) {
+            sb.append("varying vec2 tc;\n");
+        }
+        if (i == 2) {
+            sb.append("uniform sampler2D y_tex;\nuniform sampler2D u_tex;\nuniform sampler2D v_tex;\nvec4 sample(vec2 p) {\n  float y = texture2D(y_tex, p).r * 1.16438;\n  float u = texture2D(u_tex, p).r;\n  float v = texture2D(v_tex, p).r;\n  return vec4(y + 1.59603 * v - 0.874202,\n    y - 0.391762 * u - 0.812968 * v + 0.531668,\n    y + 2.01723 * u - 1.08563, 1);\n}\nvoid main() {\n  gl_FragColor = sample(tc);\n}\n");
+        } else {
+            g09.A("uniform ", i == 0 ? "samplerExternalOES" : "sampler2D", " tex;\n", sb);
+            if (z) {
+                sb.append("precision mediump float;\nvarying vec2 tc;\nconst mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\nvoid main(){\nint rad = 3;\nint diameter = 2 * rad + 1;\nvec4 sampleTex = vec4(0, 0, 0, 0);\nvec3 col = vec3(0, 0, 0);\nfloat weightSum = 0.0;\nfor(int i = 0; i < diameter; i++) {\nvec2 offset = vec2(float(i - rad) * texelWidthOffset, float(i - rad) * texelHeightOffset);\nsampleTex = vec4(texture2D(tex, tc.st+offset));\nfloat index = float(i);\nfloat boxWeight = float(rad) + 1.0 - abs(index - float(rad));\ncol += sampleTex.rgb * boxWeight;\nweightSum += boxWeight;\n}\nvec3 result = col / weightSum;\nlowp float satLuminance = dot(result.rgb, satLuminanceWeighting);\nlowp vec3 greyScaleColor = vec3(satLuminance);\ngl_FragColor = vec4(clamp(mix(greyScaleColor, result.rgb, 1.1), 0.0, 1.0), 1.0);\n}\n");
+            } else {
+                sb.append("void main() {\n  gl_FragColor = sample(tc);\n}\n".replace("sample(", "texture2D(tex, "));
             }
-            this.b = false;
+        }
+        return new GlShader("varying vec2 tc;\nattribute vec4 in_pos;\nattribute vec4 in_tc;\nuniform mat4 tex_mat;\nvoid main() {\n  gl_Position = in_pos;\n  tc = (tex_mat * in_tc).xy;\n}\n", sb.toString());
+    }
+
+    public final void b(int i, int i2, int i3) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.f;
+        if (iArr == null) {
+            int[] iArr3 = new int[2];
+            this.g = iArr3;
+            GLES20.glGenFramebuffers(2, iArr3, 0);
+            GLES20.glGenTextures(2, iArr2, 0);
+            for (int i4 : iArr2) {
+                GLES20.glBindTexture(3553, i4);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+            }
+            float[] fArr = new float[16];
+            this.h = fArr;
+            Matrix.setIdentityM(fArr, 0);
+        }
+        int[] iArr4 = this.i;
+        if (iArr4[i3] != i) {
+            this.l = Math.max(1.0f, Math.max(i, i2) / 50.0f);
+            GLES20.glBindTexture(3553, iArr2[i3]);
+            float f = this.l;
+            GLES20.glTexImage2D(3553, 0, 6408, (int) (i / f), (int) (i2 / f), 0, 6408, 5121, null);
+            iArr4[i3] = i;
+            this.j[i3] = i2;
         }
     }
 
-    public final void b() {
-        View view;
-        if (this.b) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            jpe jpeVar = (jpe) obj;
-            long j = this.a;
-            if (j >= 0) {
-                jpeVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) jpeVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((npe) this.e) != null) {
-                jpeVar.d((kpe) this.f);
-            }
-            View view2 = (View) jpeVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
-            }
-        }
-        this.b = true;
-    }
-
-    @Override // jqh
-    public final rz zza() {
-        pyg pygVar = (pyg) this.c;
-        long j = this.a;
-        ghh ghhVar = (ghh) this.d;
-        boolean z = this.b;
-        p26 p26Var = (p26) this.e;
-        mrh mrhVar = (mrh) this.f;
-        boolean z2 = false;
-        jq2 jq2Var = new jq2((byte) 23, z2);
-        nof nofVar = new nof((byte) 16);
-        nofVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        nofVar.c = ghhVar;
-        nofVar.d = Boolean.valueOf(z);
-        jq2Var.b = new ufh(nofVar);
-        pyg.x.getClass();
-        Bitmap bitmap = p26Var.a;
-        g4h.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        l8b l8bVar = new l8b((byte) 26, z2);
-        l8bVar.b = gfh.b;
-        l8bVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        jq2Var.c = new jfh(l8bVar);
-        jq2Var.d = pygVar.e.a();
-        if (mrhVar != null) {
-            ArrayList arrayList = mrhVar.d;
-            llf llfVar = bmf.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            fdh.a(length, array);
-            jq2Var.f = bmf.m(length, array);
-            ArrayList arrayList2 = mrhVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    krh krhVar = (krh) obj;
-                    t5f t5fVar = new t5f((byte) 22, z2);
-                    t5fVar.b = Integer.valueOf(krhVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t5fVar.c = Integer.valueOf(krhVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t5fVar.d = Integer.valueOf(krhVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t5fVar.e = Integer.valueOf(krhVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    doh dohVar = new doh(t5fVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    objArr[i] = dohVar;
-                    i = i3;
+    public final void c(int i, float[] fArr, int i2, int i3, int i4) {
+        boolean z = i4 != 0;
+        GlShader[][] glShaderArr = this.a;
+        GlShader glShader = glShaderArr[i][i4];
+        int[][] iArr = this.d;
+        int[][] iArr2 = this.c;
+        int[][] iArr3 = this.b;
+        int[][] iArr4 = this.e;
+        if (glShader == null) {
+            try {
+                glShader = a(i, z);
+                glShaderArr[i][i4] = glShader;
+                glShader.useProgram();
+                if (i == 2) {
+                    GLES20.glUniform1i(glShader.getUniformLocation("y_tex"), 0);
+                    GLES20.glUniform1i(glShader.getUniformLocation("u_tex"), 1);
+                    GLES20.glUniform1i(glShader.getUniformLocation("v_tex"), 2);
+                } else {
+                    GLES20.glUniform1i(glShader.getUniformLocation("tex"), 0);
                 }
-                jq2Var.e = bmf.m(i, objArr);
+                GlUtil.checkNoGLES2Error("Create shader");
+                if (z) {
+                    iArr4[i][0] = glShader.getUniformLocation("texelWidthOffset");
+                    iArr4[i][1] = glShader.getUniformLocation("texelHeightOffset");
+                }
+                iArr[i][i4] = glShader.getUniformLocation("tex_mat");
+                iArr3[i][i4] = glShader.getAttribLocation("in_pos");
+                iArr2[i][i4] = glShader.getAttribLocation("in_tc");
+            } catch (Exception e) {
+                lk4.g(e, true);
+                return;
             }
         }
-        r1e r1eVar = new r1e((byte) 4);
-        r1eVar.d = pgh.b;
-        r1eVar.g = new bnh(jq2Var);
-        return new rz(r1eVar, 0);
+        glShader.useProgram();
+        if (z) {
+            GLES20.glUniform1f(iArr4[i][0], i4 == 1 ? 1.0f / i2 : 0.0f);
+            GLES20.glUniform1f(iArr4[i][1], i4 == 2 ? 1.0f / i3 : 0.0f);
+        }
+        GLES20.glEnableVertexAttribArray(iArr3[i][i4]);
+        GLES20.glVertexAttribPointer(iArr3[i][i4], 2, 5126, false, 0, (Buffer) m);
+        GLES20.glEnableVertexAttribArray(iArr2[i][i4]);
+        GLES20.glVertexAttribPointer(iArr2[i][i4], 2, 5126, false, 0, (Buffer) n);
+        GLES20.glUniformMatrix4fv(iArr[i][i4], 1, false, fArr, 0);
+        GlUtil.checkNoGLES2Error("Prepare shader");
     }
 
-    public /* synthetic */ lpe(pyg pygVar, long j, ghh ghhVar, boolean z, p26 p26Var, mrh mrhVar) {
-        this.c = pygVar;
-        this.a = j;
-        this.d = ghhVar;
-        this.b = z;
-        this.e = p26Var;
-        this.f = mrhVar;
+    public final void d() {
+        int i = 0;
+        while (true) {
+            GlShader[][] glShaderArr = this.a;
+            if (i >= glShaderArr.length) {
+                break;
+            }
+            int i2 = 0;
+            while (true) {
+                GlShader[] glShaderArr2 = glShaderArr[i];
+                if (i2 < glShaderArr2.length) {
+                    GlShader glShader = glShaderArr2[i2];
+                    if (glShader != null) {
+                        glShader.release();
+                        glShaderArr[i][i2] = null;
+                    }
+                    i2++;
+                }
+            }
+            i++;
+        }
+        int[] iArr = this.g;
+        if (iArr != null) {
+            GLES20.glDeleteFramebuffers(2, iArr, 0);
+            GLES20.glDeleteTextures(2, this.f, 0);
+        }
     }
 }

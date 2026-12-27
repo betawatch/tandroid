@@ -1,75 +1,35 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class w9e extends fp9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class w9e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public w9e(wp0 wp0Var, int i) {
-        this.c = wp0Var;
-        this.b = i;
+    public /* synthetic */ w9e(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // fp9
-    public final void a(RecyclerView recyclerView, int i) {
-        k0f k0fVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (k0fVar = ((pxe) ((wp0) this.c).c).r0) != null) {
-                    k0fVar.a();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        Object obj = this.c;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                z9e z9eVar = (z9e) obj;
-                nae naeVar = z9eVar.m1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > an.M(96.0f)) {
-                    View findFocus = naeVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = naeVar;
-                    }
-                    an.x1(findFocus);
-                }
-                if (i2 != 0 && naeVar.c()) {
-                    z9eVar.n1 = naeVar.getContentTopOffset();
-                    z9eVar.b.invalidate();
+                twoStepVerificationActivity.L0();
+                break;
+            default:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    an.J3(twoStepVerificationActivity.r);
                     break;
                 }
                 break;
-            default:
-                int i3 = this.b;
-                pxe pxeVar = (pxe) ((wp0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new xve(pxeVar, (byte) 9));
-                    break;
-                } else {
-                    pxeVar.S0();
-                    break;
-                }
         }
-    }
-
-    public w9e(z9e z9eVar) {
-        this.c = z9eVar;
     }
 }

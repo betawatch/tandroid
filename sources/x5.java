@@ -8,10 +8,10 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class x5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ boolean c;
     public final /* synthetic */ Object d;
@@ -26,10 +26,10 @@ public final class x5 extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        p02 p02Var;
-        wf2 wf2Var;
+        o02 o02Var;
+        vf2 vf2Var;
         ViewGroup viewGroup;
-        mj7 mj7Var;
+        yi7 yi7Var;
         byte b = this.a;
         boolean z = this.c;
         boolean z2 = this.b;
@@ -39,7 +39,7 @@ public final class x5 extends AnimatorListenerAdapter {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
                 a aVar = (a) callback;
-                i5b[] i5bVarArr = aVar.n;
+                j4b[] j4bVarArr = aVar.n;
                 for (int i = 0; i < arrayList.size(); i++) {
                     View view = (View) arrayList.get(i);
                     if (z2) {
@@ -50,13 +50,13 @@ public final class x5 extends AnimatorListenerAdapter {
                     }
                 }
                 if (z2 && !z) {
-                    i5b i5bVar = i5bVarArr[0];
-                    if (i5bVar != null) {
-                        i5bVar.setVisibility(8);
+                    j4b j4bVar = j4bVarArr[0];
+                    if (j4bVar != null) {
+                        j4bVar.setVisibility(8);
                     }
-                    i5b i5bVar2 = i5bVarArr[1];
-                    if (i5bVar2 != null) {
-                        i5bVar2.setVisibility(8);
+                    j4b j4bVar2 = j4bVarArr[1];
+                    if (j4bVar2 != null) {
+                        j4bVar2.setVisibility(8);
                     }
                 }
                 vg0 vg0Var = aVar.f;
@@ -67,48 +67,48 @@ public final class x5 extends AnimatorListenerAdapter {
                 break;
             default:
                 Runnable runnable = (Runnable) obj;
-                vj7 vj7Var = (vj7) callback;
-                rj7 rj7Var = vj7Var.N;
+                hj7 hj7Var = (hj7) callback;
+                dj7 dj7Var = hj7Var.N;
                 float f = z2 ? 1.0f : 0.0f;
-                vj7Var.H = f;
-                vj7Var.x = false;
-                vj7Var.y = false;
-                vj7Var.K.setAlpha(f);
+                hj7Var.H = f;
+                hj7Var.x = false;
+                hj7Var.y = false;
+                hj7Var.K.setAlpha(f);
                 if (z2) {
-                    vj7Var.w = false;
-                    vj7Var.s = false;
+                    hj7Var.w = false;
+                    hj7Var.s = false;
                 }
-                p02 p02Var2 = vj7Var.V;
-                if (p02Var2 != null) {
-                    p02Var2.setAlpha(1.0f);
+                o02 o02Var2 = hj7Var.V;
+                if (o02Var2 != null) {
+                    o02Var2.setAlpha(1.0f);
                 }
-                mq4 mq4Var = vj7Var.p0;
-                if (mq4Var != null && !z2) {
-                    mq4Var.G(false);
+                lq4 lq4Var = hj7Var.p0;
+                if (lq4Var != null && !z2) {
+                    lq4Var.G(false);
                 }
-                wf2 wf2Var2 = vj7Var.y0;
-                if (wf2Var2 != null) {
-                    wf2Var2.setVisibility(0);
+                vf2 vf2Var2 = hj7Var.y0;
+                if (vf2Var2 != null) {
+                    vf2Var2.setVisibility(0);
                 }
-                if (!vj7Var.r) {
-                    vj7Var.o(false, 1.0f);
+                if (!hj7Var.r) {
+                    hj7Var.o(false, 1.0f);
                 }
-                if (!z2 && (mj7Var = vj7Var.a0) != null) {
-                    mj7Var.setAlpha(0.0f);
+                if (!z2 && (yi7Var = hj7Var.a0) != null) {
+                    yi7Var.setAlpha(0.0f);
                 }
-                if (!z && (viewGroup = vj7Var.c0) != null) {
-                    viewGroup.setAlpha(vj7Var.H);
+                if (!z && (viewGroup = hj7Var.c0) != null) {
+                    viewGroup.setAlpha(hj7Var.H);
                 }
-                rj7Var.invalidate();
-                rj7Var.setAlpha(vj7Var.H);
-                vj7Var.I.invalidate();
-                vj7Var.J.invalidate();
+                dj7Var.invalidate();
+                dj7Var.setAlpha(hj7Var.H);
+                hj7Var.I.invalidate();
+                hj7Var.J.invalidate();
                 if (runnable != null) {
-                    if (!z2 && (wf2Var = vj7Var.y0) != null && wf2Var.isAttachedToWindow()) {
-                        vj7Var.y0.post(runnable);
+                    if (!z2 && (vf2Var = hj7Var.y0) != null && vf2Var.isAttachedToWindow()) {
+                        hj7Var.y0.post(runnable);
                         break;
-                    } else if (!z2 && (p02Var = vj7Var.V) != null && p02Var.isAttachedToWindow()) {
-                        vj7Var.V.post(runnable);
+                    } else if (!z2 && (o02Var = hj7Var.V) != null && o02Var.isAttachedToWindow()) {
+                        hj7Var.V.post(runnable);
                         break;
                     } else {
                         an.h3(runnable);
@@ -119,8 +119,8 @@ public final class x5 extends AnimatorListenerAdapter {
         }
     }
 
-    public x5(vj7 vj7Var, boolean z, boolean z2, Runnable runnable) {
-        this.e = vj7Var;
+    public x5(hj7 hj7Var, boolean z, boolean z2, Runnable runnable) {
+        this.e = hj7Var;
         this.b = z;
         this.c = z2;
         this.d = runnable;

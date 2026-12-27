@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class wl0 {
     public final Context a;
@@ -30,14 +30,14 @@ public final class wl0 {
         }
     }
 
-    public static d73 a(wl0 wl0Var, Object obj) {
+    public static c73 a(wl0 wl0Var, Object obj) {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return wl0Var.c();
         }
-        if (obj instanceof t45) {
-            Iterator it = ((t45) obj).a.iterator();
+        if (obj instanceof s45) {
+            Iterator it = ((s45) obj).a.iterator();
             while (it.hasNext()) {
-                if (((c73) it.next()) instanceof v45) {
+                if (((b73) it.next()) instanceof u45) {
                     return wl0Var.c();
                 }
             }
@@ -49,9 +49,9 @@ public final class wl0 {
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 34) {
-            r73 r73Var = new r73(context);
-            r73 r73Var2 = r73Var.isAvailableOnDevice() ? r73Var : null;
-            return r73Var2 == null ? wl0Var.c() : r73Var2;
+            q73 q73Var = new q73(context);
+            q73 q73Var2 = q73Var.isAvailableOnDevice() ? q73Var : null;
+            return q73Var2 == null ? wl0Var.c() : q73Var2;
         }
         if (i <= 33) {
             return wl0Var.c();
@@ -63,10 +63,10 @@ public final class wl0 {
         return this.a.getPackageManager().getPackageInfo(str, i);
     }
 
-    public final d73 c() {
+    public final c73 c() {
         String string;
         Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), e38.P1);
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), q28.P1);
         ArrayList arrayList = new ArrayList();
         ServiceInfo[] serviceInfoArr = packageInfo.services;
         if (serviceInfoArr != null) {
@@ -77,29 +77,29 @@ public final class wl0 {
                 }
             }
         }
-        List k = bq2.k(arrayList);
-        if (k.isEmpty()) {
+        List l = aq2.l(arrayList);
+        if (l.isEmpty()) {
             return null;
         }
-        Iterator it = k.iterator();
-        d73 d73Var = null;
+        Iterator it = l.iterator();
+        c73 c73Var = null;
         while (it.hasNext()) {
             try {
                 Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
                 newInstance.getClass();
-                d73 d73Var2 = (d73) newInstance;
-                if (!d73Var2.isAvailableOnDevice()) {
+                c73 c73Var2 = (c73) newInstance;
+                if (!c73Var2.isAvailableOnDevice()) {
                     continue;
                 } else {
-                    if (d73Var != null) {
+                    if (c73Var != null) {
                         Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
                         return null;
                     }
-                    d73Var = d73Var2;
+                    c73Var = c73Var2;
                 }
             } catch (Throwable unused) {
             }
         }
-        return d73Var;
+        return c73Var;
     }
 }

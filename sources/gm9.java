@@ -1,47 +1,77 @@
 // default package
 
-import java.util.Comparator;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class gm9 implements Comparator {
-    public long a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gm9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ im9 b;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        hm9 hm9Var = (hm9) obj;
-        hm9 hm9Var2 = (hm9) obj2;
-        if (this.a >= 0) {
-            boolean z = hm9Var.l;
-            if (z != hm9Var2.l) {
-                return z ? -1 : 1;
-            }
-            boolean z2 = hm9Var.P;
-            if (z2 != hm9Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = hm9Var.j) != (i4 = hm9Var2.j)) {
-                return i3 - i4;
-            }
-            i = hm9Var.a.lastDrawnPosition;
-            i2 = hm9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = hm9Var.l;
-            if (z3 != hm9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = hm9Var.i;
-            int i6 = hm9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = hm9Var.a.lastDrawnPosition;
-            i2 = hm9Var2.a.lastDrawnPosition;
+    public /* synthetic */ gm9(im9 im9Var, byte b) {
+        this.a = b;
+        this.b = im9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        im9 im9Var = this.b;
+        switch (b) {
+            case 0:
+                im9Var.v0 = false;
+                im9Var.D0 = false;
+                im9Var.z0 = SystemClock.elapsedRealtime();
+                im9Var.y0 = true;
+                im9Var.A0 = false;
+                im9Var.N.c(false);
+                im9Var.O.c(false);
+                im9Var.P.c(false);
+                ((mtb) im9Var.a).e(true);
+                break;
+            case 1:
+                im9Var.U = System.currentTimeMillis();
+                im9Var.V = 0L;
+                im9Var.v0 = true;
+                ((mtb) im9Var.a).a.N0.a(0L, true);
+                break;
+            case 2:
+                if (!im9Var.v0 && !im9Var.b()) {
+                    if (!((mtb) im9Var.a).a.Z()) {
+                        im9Var.A0 = false;
+                        im9Var.N.c(false);
+                        im9Var.O.c(false);
+                        im9Var.P.c(false);
+                        break;
+                    } else {
+                        im9Var.D0 = true;
+                        im9Var.E0 = true;
+                        ((mtb) im9Var.a).f(new gm9(im9Var, (byte) 4), true);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                if (!im9Var.v0 && !im9Var.b()) {
+                    stb stbVar = ((mtb) im9Var.a).a.F0;
+                    if (stbVar != null) {
+                        stbVar.toggleDual();
+                    }
+                    im9Var.d(360.0f);
+                    im9Var.A0 = false;
+                    im9Var.N.c(false);
+                    im9Var.O.c(false);
+                    im9Var.P.c(false);
+                    break;
+                }
+                break;
+            default:
+                im9Var.U = System.currentTimeMillis();
+                im9Var.v0 = true;
+                hm9 hm9Var = im9Var.a;
+                im9Var.V = 0L;
+                ((mtb) hm9Var).a.N0.a(0L, true);
+                break;
         }
-        return i - i2;
     }
 }

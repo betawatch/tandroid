@@ -1,49 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class n02 extends ur0 {
-    public boolean s;
-    public final /* synthetic */ ChatActivityEnterView w;
+public final class n02 implements dn9 {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n02(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.w = chatActivityEnterView;
-        this.a = null;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.f = true;
-        this.b = new ai9((byte) 3);
-        cw cwVar = new cw((byte) 1, context, (Object) this);
-        this.c = cwVar;
-        cwVar.setOverScrollMode(2);
-        cwVar.setClipToPadding(false);
-        cwVar.setClipToOutline(true);
-        cwVar.l(new x(this, (byte) 8));
-        addView(cwVar);
-        paint.setColor(ord.v0(null, ord.rj, false));
-        eo0 eo0Var = this.r;
-        if (eo0Var != null) {
-            eo0Var.updateColors();
-        }
-        invalidate();
-        setClipChildren(false);
-        this.s = false;
+    public n02(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.s) {
-            return;
+    @Override // dn9
+    public final void e(int i, View view) {
+        if (view instanceof wr0) {
+            String command = ((wr0) view).getCommand();
+            if (TextUtils.isEmpty(command)) {
+                return;
+            }
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            if (chatActivityEnterView.d()) {
+                dl.I(chatActivityEnterView.G3, chatActivityEnterView.I3, new z21(this, command, (byte) 21), chatActivityEnterView.N4);
+                return;
+            }
+            qx1 qx1Var = chatActivityEnterView.H3;
+            if (qx1Var == null || !qx1Var.x5(view)) {
+                dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new ow1(this, command, (byte) 2));
+            }
         }
-        this.s = true;
-        float f = ChatActivityEnterView.s9;
-        this.w.B2();
     }
 }

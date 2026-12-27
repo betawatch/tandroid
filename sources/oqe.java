@@ -1,87 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class oqe extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oqe implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yqe b;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ oqe(yqe yqeVar, byte b) {
+    public /* synthetic */ oqe(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = yqeVar;
+        this.b = voIPService;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        gn gnVar;
-        gn gnVar2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        yqe yqeVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                yqeVar.l1 = null;
-                yqeVar.i1 = 1.0f;
-                yqeVar.b1 = 0.0f;
-                yqeVar.c1 = 0.0f;
-                yqeVar.s.invalidate();
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
                 break;
             case 1:
-                sre.d().a.setAlpha(1.0f);
-                an.i3(new g8e(this, (byte) 28), 200L);
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
                 break;
             case 2:
-                yqeVar.O0.e();
-                yqeVar.c0.setCornerRadius(-1.0f);
-                yqeVar.H0 = false;
-                yqeVar.c0.f0 = false;
-                yqeVar.t0 = yqeVar.s0;
-                yqeVar.y();
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
                 break;
             case 3:
-                for (vg0 vg0Var : yqeVar.Z) {
-                    pn pnVar = vg0Var.e;
-                    if (pnVar != null && (gnVar = pnVar.k) != null) {
-                        gnVar.x0 = true;
-                        gnVar.v0(false);
-                    }
-                }
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
                 break;
             case 4:
-                yqeVar.s();
-                for (vg0 vg0Var2 : yqeVar.Z) {
-                    pn pnVar2 = vg0Var2.e;
-                    if (pnVar2 != null && (gnVar2 = pnVar2.k) != null) {
-                        gnVar2.x0 = false;
-                        gnVar2.w0();
-                    }
-                }
-                yqeVar.V.setVisibility(8);
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
                 break;
             case 5:
-                yqeVar.I.setText(qo6.M0(2131742935, null));
-                yqeVar.I.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
                 break;
             case 6:
-                if (yqeVar.d0.getTag() == null) {
-                    yqeVar.d0.setVisibility(8);
-                    break;
-                }
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
                 break;
             case 7:
-                yqeVar.c0.setTranslationX(0.0f);
-                yqeVar.c0.setTranslationY(0.0f);
-                yqeVar.c0.setScaleY(1.0f);
-                yqeVar.c0.setScaleX(1.0f);
-                yqeVar.c0.setVisibility(8);
-                break;
-            case 8:
-                yqeVar.H.setVisibility(8);
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
                 break;
             default:
-                yqeVar.i0.setVisibility(8);
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
                 break;
         }
     }

@@ -1,200 +1,149 @@
 // default package
 
-import android.view.KeyEvent;
 import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class t19 implements noe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class t19 {
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public x49 f;
+    public w49 g;
+    public int h;
 
-    public /* synthetic */ t19(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = obj;
+    public t19(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
     }
 
-    @Override // noe
-    public final void a(int i) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                w19 w19Var = (w19) callback;
-                ArrayList arrayList = w19Var.m1;
-                if (((s29) arrayList.get(i)).a == 0) {
-                    w19Var.G1.setTitle(qo6.M0(2131751272, null));
-                    w19Var.G1.requestLayout();
-                } else if (((s29) arrayList.get(i)).a == 14) {
-                    w19Var.G1.setTitle(qo6.M0(2131743254, null));
-                    w19Var.G1.requestLayout();
-                } else if (((s29) arrayList.get(i)).a == 40) {
-                    w19Var.G1.setTitle(qo6.M0(2131750760, null));
-                    w19Var.G1.requestLayout();
-                } else if (((s29) arrayList.get(i)).a == 28) {
-                    w19Var.G1.setTitle(qo6.M0(2131743701, null));
-                    w19Var.G1.requestLayout();
-                }
-                d();
-                break;
-            default:
-                ewb ewbVar = (ewb) this.b;
-                uvb uvbVar = (uvb) callback;
-                fn8 currentPeerView = uvbVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    ((vvb) uvbVar.F0).a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
-                    uvbVar.F();
-                    awb awbVar = ewbVar.x0;
-                    if (awbVar != null) {
-                        if (i >= 3) {
-                            if (i > uvbVar.D0.b() - 4) {
-                                ewbVar.x0.g(true);
-                                break;
-                            }
-                        } else {
-                            awbVar.g(false);
-                            break;
-                        }
-                    }
-                }
-                break;
+    public final void a() {
+        x49 x49Var = this.f;
+        if (x49Var == null || this.g != null) {
+            return;
         }
-    }
-
-    @Override // noe
-    public final void b(float f, int i, int i2) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                pz0 pz0Var = (pz0) this.b;
-                pz0Var.b = f;
-                pz0Var.c = i;
-                pz0Var.invalidate();
-                w19 w19Var = (w19) callback;
-                w19Var.z1 = i;
-                w19Var.A1 = i2 > 0 ? i + 1 : i - 1;
-                w19Var.B1 = f;
-                d();
-                break;
-            default:
-                uvb uvbVar = (uvb) callback;
-                uvbVar.M0 = i;
-                uvbVar.N0 = i2 > 0 ? i + 1 : i - 1;
-                uvbVar.O0 = f;
-                long j = mfe.h(uvbVar.C0).n;
-                int i3 = uvbVar.M0;
-                if (i3 >= 0 && (uvbVar.B0 != null ? uvbVar.A0 == j : !(i3 >= uvbVar.E0.size() || ((Long) uvbVar.E0.get(uvbVar.M0)).longValue() != j))) {
-                    ((vvb) uvbVar.F0).d(1.0f - uvbVar.O0);
-                    break;
-                } else {
-                    int i4 = uvbVar.N0;
-                    if (i4 >= 0 && (uvbVar.B0 != null ? uvbVar.A0 == j : !(i4 >= uvbVar.E0.size() || ((Long) uvbVar.E0.get(uvbVar.N0)).longValue() != j))) {
-                        ((vvb) uvbVar.F0).d(uvbVar.O0);
-                        break;
-                    } else {
-                        ((vvb) uvbVar.F0).d(0.0f);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // noe
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                uvb uvbVar = (uvb) this.c;
-                ((vvb) uvbVar.F0).d.U();
-                Runnable runnable = uvbVar.K0;
-                if (runnable != null && i == 0) {
-                    runnable.run();
-                    uvbVar.K0 = null;
-                }
-                uvbVar.J0 = i;
-                ewb ewbVar = uvbVar.V0;
-                if (ewbVar.r0.J0 == 1) {
-                    an.r(ewbVar.e1);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public final void d() {
-        float f;
-        byte b;
-        byte b2;
-        w19 w19Var = (w19) this.c;
-        s19 s19Var = w19Var.q1;
-        ArrayList arrayList = w19Var.m1;
+        ArrayList arrayList = x49Var.h;
+        int size = arrayList.size();
         int i = 0;
-        while (true) {
-            f = 0.0f;
-            if (i >= s19Var.getChildCount()) {
-                break;
-            }
-            v19 v19Var = (v19) s19Var.getChildAt(i);
-            if (!w19Var.u1 || !(v19Var.f instanceof j19)) {
-                int i2 = v19Var.a;
-                jb8 jb8Var = v19Var.e;
-                if (i2 == w19Var.z1) {
-                    f = (-v19Var.getMeasuredWidth()) * w19Var.B1;
-                    jb8Var.setOffset(f);
-                } else if (i2 == w19Var.A1) {
-                    f = ((-v19Var.getMeasuredWidth()) * w19Var.B1) + v19Var.getMeasuredWidth();
-                    jb8Var.setOffset(f);
-                } else {
-                    jb8Var.setOffset(v19Var.getMeasuredWidth());
-                }
-            }
-            if (v19Var.f instanceof j19) {
-                v19Var.setTranslationX(-f);
-                v19Var.b.setTranslationX(f);
-                v19Var.c.setTranslationX(f);
-            }
+        while (i < size) {
+            Object obj = arrayList.get(i);
             i++;
-        }
-        int i3 = w19Var.z1;
-        boolean z = i3 >= 0 && i3 < arrayList.size() && ((b2 = ((s29) arrayList.get(w19Var.z1)).a) == 0 || b2 == 14 || b2 == 28);
-        int i4 = w19Var.A1;
-        boolean z2 = i4 >= 0 && i4 < arrayList.size() && ((b = ((s29) arrayList.get(w19Var.A1)).a) == 0 || b == 14 || b == 28);
-        if (z) {
-            if (z2) {
-                w19Var.o1 = 1.0f;
-                float f2 = w19Var.B1;
-                f = f2 == 0.0f ? 1.0f : f2;
-                w19Var.n1 = f;
-                w19Var.p1 = true;
-            } else {
-                f = 1.0f - w19Var.B1;
-                w19Var.n1 = f;
-                w19Var.o1 = f;
-                w19Var.p1 = true;
+            w49 w49Var = (w49) obj;
+            String str = ((v49) w49Var.b.a.get(0)).d;
+            int i2 = this.a.months;
+            if (i2 != 12) {
+                Locale locale = Locale.ROOT;
+                if (str.equals("P" + i2 + "M")) {
+                    this.g = w49Var;
+                    return;
+                }
+            } else if (str.equals("P1Y")) {
+                this.g = w49Var;
+                return;
             }
-        } else if (z2) {
-            f = w19Var.B1;
-            w19Var.n1 = f;
-            w19Var.o1 = f;
-            w19Var.p1 = false;
-        } else {
-            w19Var.n1 = 0.0f;
-            w19Var.o1 = 0.0f;
-            w19Var.p1 = true;
-        }
-        int i5 = (int) ((1.0f - f) * 255.0f);
-        if (i5 != w19Var.D1) {
-            w19Var.D1 = i5;
-            w19Var.r1.invalidate();
-            an.h3(new vp8(this, (byte) 21));
         }
     }
 
-    private final void e(int i) {
+    public final String b() {
+        boolean b = z31.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.currency;
+        }
+        if (this.f == null) {
+            return "";
+        }
+        a();
+        w49 w49Var = this.g;
+        return w49Var == null ? "" : ((v49) w49Var.b.a.get(0)).c;
+    }
+
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public final String d() {
+        if (z31.b() || this.a.store_product == null) {
+            return vk0.h().e(g(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        vk0.h();
+        return vk0.f(b(), 6, g(), false);
+    }
+
+    public final String e() {
+        if (z31.b() || this.a.store_product == null) {
+            return vk0.h().e(h(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        vk0.h();
+        return vk0.f(b(), 6, h(), false);
+    }
+
+    public final String f() {
+        if (z31.b() || this.a.store_product == null) {
+            return vk0.h().e(i(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        vk0.h();
+        return vk0.f(b(), 6, i(), false);
+    }
+
+    public final long g() {
+        boolean b = z31.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.amount;
+        }
+        if (this.f == null) {
+            return 0L;
+        }
+        a();
+        w49 w49Var = this.g;
+        if (w49Var == null) {
+            return 0L;
+        }
+        return ((v49) w49Var.b.a.get(0)).b;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
+            }
+        }
+        return this.c;
+    }
+
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
+        }
+        return this.d;
     }
 }

@@ -1,33 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kr5 extends neb {
-    public final /* synthetic */ nr5 r;
+public final class kr5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ float[] a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ lr5 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kr5(nr5 nr5Var, Context context) {
-        super(context);
-        this.r = nr5Var;
+    public kr5(lr5 lr5Var, float[] fArr, float f, float f2, boolean z) {
+        this.e = lr5Var;
+        this.a = fArr;
+        this.b = f;
+        this.c = f2;
+        this.d = z;
     }
 
-    @Override // neb, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
-    }
-
-    @Override // neb, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override // neb, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - an.M(52.0f));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float[] fArr = this.a;
+        float f = 1.0f - fArr[0];
+        fArr[0] = 1.0f;
+        this.e.a.b.l = an.V1(this.b, this.c, 1.0f);
+        z15 z15Var = this.e.a.b;
+        z15Var.f = (f * 360.0f * (this.d ? 1 : -1)) + z15Var.f;
+        this.e.a.b.b();
+        lr5 lr5Var = this.e;
+        lr5Var.a(lr5Var.a.b.l);
+        this.e.a.j(750L);
     }
 }

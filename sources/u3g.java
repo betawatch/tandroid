@@ -1,119 +1,98 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class u3g implements r6g {
-    public final uuf a;
-    public final fag b;
-    public final hrf c;
+public final class u3g extends c4 {
+    public static final Parcelable.Creator<u3g> CREATOR = new y8g((byte) 2);
+    public final ilh a;
+    public byte[] b;
+    public final int[] c;
+    public final String[] d;
+    public final int[] e;
+    public final byte[][] f;
+    public final he4[] h;
+    public final boolean n;
+    public final ymg r;
 
-    public u3g(fag fagVar, hrf hrfVar, uuf uufVar) {
-        this.b = fagVar;
-        hrfVar.getClass();
-        this.c = hrfVar;
-        this.a = uufVar;
+    public u3g(ilh ilhVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, he4[] he4VarArr) {
+        this.a = ilhVar;
+        this.b = bArr;
+        this.c = iArr;
+        this.d = strArr;
+        this.r = null;
+        this.e = iArr2;
+        this.f = bArr2;
+        this.h = he4VarArr;
+        this.n = z;
     }
 
-    @Override // r6g
-    public final Object a() {
-        return ((suf) this.a.a(5)).c();
-    }
-
-    @Override // r6g
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((uuf) obj).zzjp.d = false;
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0061 A[EDGE_INSN: B:24:0x0061->B:25:0x0061 BREAK  A[LOOP:1: B:10:0x0032->B:18:0x0032], SYNTHETIC] */
-    @Override // r6g
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(Object obj, byte[] bArr, int i, int i2, tmf tmfVar) {
-        uuf uufVar = (uuf) obj;
-        z9g z9gVar = uufVar.zzjp;
-        if (z9gVar == z9g.e) {
-            z9gVar = z9g.b();
-            uufVar.zzjp = z9gVar;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        z9g z9gVar2 = z9gVar;
-        while (i < i2) {
-            int d = ych.d(bArr, i, tmfVar);
-            int i3 = tmfVar.a;
-            if (i3 != 11) {
-                byte[] bArr2 = bArr;
-                int i4 = i2;
-                tmf tmfVar2 = tmfVar;
-                i = (i3 & 7) == 2 ? ych.b(i3, bArr2, d, i4, z9gVar2, tmfVar2) : ych.a(i3, bArr2, d, i4, tmfVar2);
-            } else {
-                byte[] bArr3 = bArr;
-                int i5 = i2;
-                tmf tmfVar3 = tmfVar;
-                int i6 = 0;
-                cpf cpfVar = null;
-                while (true) {
-                    if (d >= i5) {
-                        i = d;
-                        break;
-                    }
-                    i = ych.d(bArr3, d, tmfVar3);
-                    int i7 = tmfVar3.a;
-                    int i8 = i7 >>> 3;
-                    int i9 = i7 & 7;
-                    if (i8 != 2) {
-                        if (i8 == 3 && i9 == 2) {
-                            d = ych.i(bArr3, i, tmfVar3);
-                            cpfVar = (cpf) tmfVar3.c;
-                        }
-                        if (i7 != 12) {
-                            break;
-                        } else {
-                            d = ych.a(i7, bArr3, i, i5, tmfVar3);
-                        }
-                    } else if (i9 == 0) {
-                        d = ych.d(bArr3, i, tmfVar3);
-                        i6 = tmfVar3.a;
-                    } else if (i7 != 12) {
-                    }
-                }
-                if (cpfVar != null) {
-                    z9gVar2.a((i6 << 3) | 2, cpfVar);
-                }
-                bArr = bArr3;
-                i2 = i5;
-                tmfVar = tmfVar3;
+        if (obj instanceof u3g) {
+            u3g u3gVar = (u3g) obj;
+            if (m1h.a(this.a, u3gVar.a) && Arrays.equals(this.b, u3gVar.b) && Arrays.equals(this.c, u3gVar.c) && Arrays.equals(this.d, u3gVar.d) && m1h.a(this.r, u3gVar.r) && m1h.a(null, null) && m1h.a(null, null) && Arrays.equals(this.e, u3gVar.e) && Arrays.deepEquals(this.f, u3gVar.f) && Arrays.equals(this.h, u3gVar.h) && this.n == u3gVar.n) {
+                return true;
             }
         }
-        if (i != i2) {
-            throw uwf.b();
-        }
+        return false;
     }
 
-    @Override // r6g
-    public final void d(uuf uufVar, uuf uufVar2) {
-        c7g.a(this.b, uufVar, uufVar2);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
     }
 
-    @Override // r6g
-    public final int e(uuf uufVar) {
-        this.b.getClass();
-        return uufVar.zzjp.hashCode();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LogEventParcelable[");
+        sb.append(this.a);
+        sb.append(", LogEventBytes: ");
+        byte[] bArr = this.b;
+        sb.append(bArr == null ? null : new String(bArr));
+        sb.append(", TestCodes: ");
+        sb.append(Arrays.toString(this.c));
+        sb.append(", MendelPackages: ");
+        sb.append(Arrays.toString(this.d));
+        sb.append(", LogEvent: ");
+        sb.append(this.r);
+        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
+        sb.append(Arrays.toString(this.e));
+        sb.append(", ExperimentTokens: ");
+        sb.append(Arrays.toString(this.f));
+        sb.append(", ExperimentTokensParcelables: ");
+        sb.append(Arrays.toString(this.h));
+        sb.append(", AddPhenotypeExperimentTokens: ");
+        sb.append(this.n);
+        sb.append("]");
+        return sb.toString();
     }
 
-    @Override // r6g
-    public final boolean f(uuf uufVar, uuf uufVar2) {
-        this.b.getClass();
-        return uufVar.zzjp.equals(uufVar2.zzjp);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 2, this.a, i);
+        s4h.c(parcel, 3, this.b);
+        s4h.g(parcel, 4, this.c);
+        s4h.m(parcel, 5, this.d);
+        s4h.g(parcel, 6, this.e);
+        s4h.d(parcel, 7, this.f);
+        s4h.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        s4h.o(parcel, 9, this.h, i);
+        s4h.s(parcel, r);
     }
 
-    @Override // r6g
-    public final boolean g(Object obj) {
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
+    public u3g(ilh ilhVar, ymg ymgVar) {
+        this.a = ilhVar;
+        this.r = ymgVar;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
+        this.h = null;
+        this.n = true;
     }
 }

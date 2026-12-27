@@ -1,31 +1,80 @@
 // default package
 
+import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class gy9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final sd7 h;
-    public final ArrayList i;
-    public final ArrayList j;
+public final class gy9 implements xz9 {
+    public final /* synthetic */ ed7 a;
+    public final /* synthetic */ jn0 b;
+    public final /* synthetic */ uy9 c;
 
-    public gy9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, sd7 sd7Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = sd7Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    public gy9(uy9 uy9Var, ed7 ed7Var, jn0 jn0Var) {
+        this.c = uy9Var;
+        this.a = ed7Var;
+        this.b = jn0Var;
+    }
+
+    @Override // xz9
+    public final void a() {
+        ed7 ed7Var = this.a;
+        ed7Var.a = (byte) 3;
+        uy9 uy9Var = this.c;
+        uy9Var.k4.remove(ed7Var);
+        ArrayList arrayList = uy9Var.w3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            uy9Var.j3.O(true);
+        }
+        uy9Var.s3.onContentChanged();
+    }
+
+    @Override // xz9
+    public final void f(TLRPC.Document document) {
+        ed7 ed7Var = this.a;
+        ed7Var.h = document;
+        ed7Var.i = document;
+        ed7Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockAudio) {
+            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+        }
+        uy9 uy9Var = this.c;
+        uy9Var.k4.remove(ed7Var);
+        uy9Var.j3.O(false);
+        uy9Var.s3.onContentChanged();
+    }
+
+    @Override // xz9
+    public final void g(float f) {
+        this.a.f = f;
+        jn0 jn0Var = this.b;
+        uy9 uy9Var = this.c;
+        View L1 = uy9Var.L1(jn0Var);
+        if (L1 instanceof fv9) {
+            ((fv9) L1).o(false);
+            L1.invalidate();
+        }
+        uy9Var.s3.onContentChanged();
+    }
+
+    @Override // xz9
+    public final void c(TLRPC.Photo photo) {
+    }
+
+    @Override // xz9
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // xz9
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override // xz9
+    public final void b(int i, int i2) {
     }
 }

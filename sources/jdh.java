@@ -1,32 +1,49 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class jdh {
-    public static boolean a(vta vtaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof lpf) {
-            collection = ((lpf) collection).zza();
+public final class jdh extends zoh {
+    private static final jdh zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private hph zzi;
+    private hph zzj;
+    private String zzk;
+
+    static {
+        jdh jdhVar = new jdh();
+        zzb = jdhVar;
+        zoh.e(jdh.class, jdhVar);
+    }
+
+    public jdh() {
+        vqh vqhVar = vqh.d;
+        this.zzi = vqhVar;
+        this.zzj = vqhVar;
+        this.zzk = "";
+    }
+
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= vtaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= vtaVar.remove(it.next());
-            }
-            return z;
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", m9h.n, "zzf", "zzg", vt7.n, "zzh", "zzi", bjh.class, "zzj", bjh.class, "zzk"});
         }
-        Iterator<E> it2 = vtaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
+        if (i2 == 3) {
+            return new jdh();
         }
-        return z;
+        if (i2 == 4) {
+            return new ajg(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

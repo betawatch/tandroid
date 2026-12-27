@@ -1,23 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class n7c extends TLObject {
-    public static n7c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i == -1917633461) {
-            tLObject = new q7c();
-        } else if (i != -253435722) {
-            tLObject = i != 1862904881 ? null : new o7c();
-        } else {
-            p7c p7cVar = new p7c();
-            p7cVar.options = new ArrayList<>();
-            tLObject = p7cVar;
-        }
-        return (n7c) TLObject.TLdeserialize("ReportResult", tLObject, inputSerializedData, i, z);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public enum n7c implements TLEnum {
+    a(1815256967),
+    b(585150448),
+    c(-583290743);
+
+    private final int constructor;
+
+    n7c(int i) {
+        this.constructor = i;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

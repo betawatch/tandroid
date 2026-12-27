@@ -1,58 +1,103 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class u13 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+public final class u13 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public final int c(cy3 cy3Var) {
-        int intValue;
-        synchronized (this.a) {
-            intValue = this.b.containsKey(cy3Var) ? ((Integer) this.b.get(cy3Var)).intValue() : 0;
-        }
-        return intValue;
+    public u13(m9h m9hVar) {
     }
 
-    public final void g(cy3 cy3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(cy3Var);
-            if (num == null) {
-                return;
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
             }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(cy3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(cy3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(cy3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(cy3Var, Integer.valueOf(num.intValue() - 1));
-            }
+        }
+        return null;
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        m9h.j4(false, str2, this.b, null);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override // android.text.Html.TagHandler
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
         }
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
+    @Override // org.xml.sax.ContentHandler
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean j4 = m9h.j4(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(j4));
+        if (j4) {
+            return;
         }
-        return it;
+        this.a.startElement(str, str2, str3, attributes);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

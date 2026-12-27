@@ -1,243 +1,115 @@
 // default package
 
-import java.util.Collections;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jq5 implements z14 {
-    public final rha a;
-    public String b;
-    public z5e c;
-    public iq5 d;
-    public boolean e;
-    public long l;
-    public final boolean[] f = new boolean[3];
-    public final yx7 g = new yx7(32);
-    public final yx7 h = new yx7(33);
-    public final yx7 i = new yx7(34);
-    public final yx7 j = new yx7(39);
-    public final yx7 k = new yx7(40);
-    public long m = -9223372036854775807L;
-    public final te8 n = new te8();
+public final class jq5 extends g2 {
+    public static final /* synthetic */ yo4 H;
+    public static final /* synthetic */ yo4 I;
+    public static final /* synthetic */ yo4 J;
+    public static final /* synthetic */ yo4 x;
+    public static final /* synthetic */ yo4 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    public jq5(rha rhaVar) {
-        this.a = rhaVar;
+    static {
+        bg4 bg4Var = new bg4(jq5.class, "HandlerBox.java");
+        x = bg4Var.e(bg4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = bg4Var.e(bg4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        H = bg4Var.e(bg4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        I = bg4Var.e(bg4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        bg4Var.e(bg4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        J = bg4Var.e(bg4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // z14
-    public final void a(te8 te8Var) {
-        int i;
-        this.c.getClass();
-        String str = ghe.a;
-        while (te8Var.a() > 0) {
-            int i2 = te8Var.b;
-            int i3 = te8Var.c;
-            byte[] bArr = te8Var.a;
-            this.l += te8Var.a();
-            this.c.e(te8Var.a(), te8Var);
-            while (i2 < i3) {
-                int b = rnf.b(bArr, i2, i3, this.f);
-                if (b == i3) {
-                    h(i2, i3, bArr);
-                    return;
-                }
-                int i4 = (bArr[b + 3] & 126) >> 1;
-                if (b <= 0 || bArr[b - 1] != 0) {
-                    i = 3;
-                } else {
-                    b--;
-                    i = 4;
-                }
-                int i5 = b;
-                int i6 = i;
-                int i7 = i5 - i2;
-                if (i7 > 0) {
-                    h(i2, i5, bArr);
-                }
-                int i8 = i3 - i5;
-                long j = this.l - i8;
-                b(i8, i7 < 0 ? -i7 : 0, j, this.m);
-                i(i8, i4, j, this.m);
-                i2 = i5 + i6;
-            }
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = owg.g(byteBuffer);
+        this.e = owg.b(byteBuffer);
+        this.h = owg.g(byteBuffer);
+        this.n = owg.g(byteBuffer);
+        this.r = owg.g(byteBuffer);
+        if (byteBuffer.remaining() <= 0) {
+            this.s = false;
+            return;
         }
-    }
-
-    public final void b(int i, int i2, long j, long j2) {
-        t35 t35Var = this.a.d;
-        iq5 iq5Var = this.d;
-        boolean z = this.e;
-        if (iq5Var.j && iq5Var.g) {
-            iq5Var.m = iq5Var.c;
-            iq5Var.j = false;
-        } else if (iq5Var.h || iq5Var.g) {
-            if (z && iq5Var.i) {
-                iq5Var.a(i + ((int) (j - iq5Var.b)));
-            }
-            iq5Var.k = iq5Var.b;
-            iq5Var.l = iq5Var.e;
-            iq5Var.m = iq5Var.c;
-            iq5Var.i = true;
-        }
-        if (!this.e) {
-            yx7 yx7Var = this.g;
-            yx7Var.b(i2);
-            yx7 yx7Var2 = this.h;
-            yx7Var2.b(i2);
-            yx7 yx7Var3 = this.i;
-            yx7Var3.b(i2);
-            if (yx7Var.c && yx7Var2.c && yx7Var3.c) {
-                String str = this.b;
-                int i3 = yx7Var.e;
-                byte[] bArr = new byte[yx7Var2.e + i3 + yx7Var3.e];
-                System.arraycopy(yx7Var.d, 0, bArr, 0, i3);
-                System.arraycopy(yx7Var2.d, 0, bArr, yx7Var.e, yx7Var2.e);
-                System.arraycopy(yx7Var3.d, 0, bArr, yx7Var.e + yx7Var2.e, yx7Var3.e);
-                String str2 = null;
-                dy7 i4 = rnf.i(yx7Var2.d, 3, yx7Var2.e, null);
-                ay7 ay7Var = i4.b;
-                if (ay7Var != null) {
-                    str2 = ap2.a(ay7Var.a, ay7Var.c, ay7Var.d, ay7Var.f, ay7Var.b, ay7Var.e);
-                }
-                bx4 bx4Var = new bx4();
-                bx4Var.a = str;
-                bx4Var.r = vt7.n("video/mp2t");
-                bx4Var.s = vt7.n("video/hevc");
-                bx4Var.k = str2;
-                bx4Var.z = i4.f;
-                bx4Var.A = i4.g;
-                bx4Var.C = i4.h;
-                bx4Var.D = i4.i;
-                bx4Var.K = new lq2(i4.l, i4.m, i4.n, null, i4.d + 8, i4.e + 8);
-                bx4Var.H = i4.j;
-                bx4Var.u = i4.k;
-                bx4Var.L = i4.a + 1;
-                bx4Var.v = Collections.singletonList(bArr);
-                cx4 cx4Var = new cx4(bx4Var);
-                this.c.g(cx4Var);
-                int i5 = cx4Var.v;
-                i4h.q(i5 != -1);
-                t35Var.o(i5);
-                this.e = true;
-            }
-        }
-        yx7 yx7Var4 = this.j;
-        boolean b = yx7Var4.b(i2);
-        te8 te8Var = this.n;
-        if (b) {
-            te8Var.L(rnf.m(yx7Var4.e, yx7Var4.d), yx7Var4.d);
-            te8Var.O(5);
-            t35Var.a(j2, te8Var);
-        }
-        yx7 yx7Var5 = this.k;
-        if (yx7Var5.b(i2)) {
-            te8Var.L(rnf.m(yx7Var5.e, yx7Var5.d), yx7Var5.d);
-            te8Var.O(5);
-            t35Var.a(j2, te8Var);
-        }
-    }
-
-    @Override // z14
-    public final void c() {
-        this.l = 0L;
-        this.m = -9223372036854775807L;
-        rnf.a(this.f);
-        this.g.c();
-        this.h.c();
-        this.i.c();
-        this.j.c();
-        this.k.c();
-        this.a.d.d(0);
-        iq5 iq5Var = this.d;
-        if (iq5Var != null) {
-            iq5Var.f = false;
-            iq5Var.g = false;
-            iq5Var.h = false;
-            iq5Var.i = false;
-            iq5Var.j = false;
-        }
-    }
-
-    @Override // z14
-    public final void e() {
-        this.c.getClass();
-        String str = ghe.a;
-        this.a.d.d(0);
-        b(0, 0, this.l, this.m);
-        i(0, 48, this.l, this.m);
-    }
-
-    @Override // z14
-    public final void f(int i, long j) {
-        this.m = j;
-    }
-
-    @Override // z14
-    public final void g(of4 of4Var, vae vaeVar) {
-        vaeVar.a();
-        vaeVar.b();
-        this.b = vaeVar.e;
-        vaeVar.b();
-        z5e E0 = of4Var.E0(vaeVar.d, 2);
-        this.c = E0;
-        this.d = new iq5(E0);
-        this.a.b(of4Var, vaeVar);
-    }
-
-    public final void h(int i, int i2, byte[] bArr) {
-        iq5 iq5Var = this.d;
-        if (iq5Var.f) {
-            int i3 = iq5Var.d;
-            int i4 = (i + 2) - i3;
-            if (i4 < i2) {
-                iq5Var.g = (bArr[i4] & 128) != 0;
-                iq5Var.f = false;
+        byte[] bArr = new byte[byteBuffer.remaining()];
+        byteBuffer.get(bArr);
+        try {
+            String str = new String(bArr, "UTF-8");
+            this.f = str;
+            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
+                this.s = false;
             } else {
-                iq5Var.d = (i2 - i) + i3;
+                this.f = rw2.n(1, 0, this.f);
+                this.s = true;
             }
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
         }
-        if (!this.e) {
-            this.g.a(i, i2, bArr);
-            this.h.a(i, i2, bArr);
-            this.i.a(i, i2, bArr);
-        }
-        this.j.a(i, i2, bArr);
-        this.k.a(i, i2, bArr);
     }
 
-    public final void i(int i, int i2, long j, long j2) {
-        iq5 iq5Var = this.d;
-        boolean z = this.e;
-        iq5Var.g = false;
-        iq5Var.h = false;
-        iq5Var.e = j2;
-        iq5Var.d = 0;
-        iq5Var.b = j;
-        if (i2 >= 32 && i2 != 40) {
-            if (iq5Var.i && !iq5Var.j) {
-                if (z) {
-                    iq5Var.a(i);
-                }
-                iq5Var.i = false;
-            }
-            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
-                iq5Var.h = !iq5Var.j;
-                iq5Var.j = true;
-            }
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(f66.e(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(f9h.a(str));
         }
-        boolean z2 = i2 >= 16 && i2 <= 21;
-        iq5Var.c = z2;
-        iq5Var.f = z2 || i2 <= 9;
-        if (!this.e) {
-            this.g.d(i2);
-            this.h.d(i2);
-            this.i.d(i2);
+        if (this.s) {
+            byteBuffer.put((byte) 0);
         }
-        this.j.d(i2);
-        this.k.d(i2);
     }
 
-    @Override // z14
-    public final void d() {
+    @Override // y1
+    public final long getContentSize() {
+        boolean z = this.s;
+        String str = this.f;
+        return z ? f9h.b(str) + 25 : f9h.b(str) + 24;
+    }
+
+    public final String toString() {
+        e4f b = bg4.b(J, this, this);
+        ms9.a().getClass();
+        ms9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        wr1.q(bg4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        wr1.q(bg4.b(I, this, this));
+        return w50.k(sb, this.f, "]");
     }
 }

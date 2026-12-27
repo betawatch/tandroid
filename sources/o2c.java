@@ -3,50 +3,32 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class o2c extends TLObject {
-    public boolean disallow_limited_stargifts;
-    public boolean disallow_premium_gifts;
-    public boolean disallow_stargifts_from_channels;
-    public boolean disallow_unique_stargifts;
-    public boolean disallow_unlimited_stargifts;
-    private int flags;
-
-    public static o2c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (o2c) TLObject.TLdeserialize("disallowedGiftsSettings", 1911715524 != i ? null : new o2c(), inputSerializedData, i, z);
-    }
+    public int no_activity_days;
+    public TL_account.TL_inputBusinessRecipients recipients;
+    public int shortcut_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "disallowedGiftsSettings";
+        return "inputBusinessGreetingMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.disallow_unlimited_stargifts = TLObject.hasFlag(readInt32, 1);
-        this.disallow_limited_stargifts = TLObject.hasFlag(this.flags, 2);
-        this.disallow_unique_stargifts = TLObject.hasFlag(this.flags, 4);
-        this.disallow_premium_gifts = TLObject.hasFlag(this.flags, 8);
-        this.disallow_stargifts_from_channels = TLObject.hasFlag(this.flags, 16);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.recipients = TL_account.TL_inputBusinessRecipients.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.no_activity_days = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1911715524);
-        int flag = TLObject.setFlag(this.flags, 1, this.disallow_unlimited_stargifts);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.disallow_limited_stargifts);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.disallow_unique_stargifts);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.disallow_premium_gifts);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.disallow_stargifts_from_channels);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(26528571);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.recipients.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.no_activity_days);
     }
 }

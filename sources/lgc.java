@@ -1,49 +1,21 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lgc extends hgc {
-    public fgc shape;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "videoMessageTrackEventDataShape";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        fgc fgcVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -613324265:
-                fgcVar = fgc.b;
-                break;
-            case -405400550:
-                fgcVar = fgc.d;
-                break;
-            case -350921608:
-                fgcVar = fgc.a;
-                break;
-            case 1065266307:
-                fgcVar = fgc.c;
-                break;
-            default:
-                fgcVar = null;
-                break;
+public abstract class lgc extends TLObject {
+    public static lgc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1707242387) {
+            tLObject = i != -199313886 ? null : new ngc();
+        } else {
+            mgc mgcVar = new mgc();
+            mgcVar.themes = new ArrayList<>();
+            tLObject = mgcVar;
         }
-        if (fgcVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
-        }
-        this.shape = fgcVar;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(395493234);
-        this.shape.serializeToStream(outputSerializedData);
+        return (lgc) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,20 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class cc6 {
-    public final m9h a;
-    public final zhg b;
-    public final lc4 c;
+import org.telegram.ui.LanguageSelectActivity;
 
-    public cc6(zhg zhgVar, lc4 lc4Var) {
-        m9h b;
-        this.b = zhgVar;
-        this.c = lc4Var;
-        zhgVar.getClass();
-        synchronized (xah.class) {
-            b = xah.b(new b8h("language-id"));
-        }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LanguageSelectActivity b;
+
+    public /* synthetic */ cc6(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
+        this.b = languageSelectActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.t0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
+                break;
+            default:
+                languageSelectActivity.p0();
+                break;
+        }
     }
 }

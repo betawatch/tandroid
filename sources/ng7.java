@@ -1,69 +1,87 @@
 // default package
 
+import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class ng7 extends FrameLayout implements hrd {
-    public TLRPC.User a;
-    public pj6 b;
-    public it4 c;
-    public boolean d;
-    public int e;
+public final class ng7 extends on9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ po0 d;
+    public final /* synthetic */ e30 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ kc8 h;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        pj6 pj6Var = this.b;
-        it4 it4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30);
-        this.d = true;
-        boolean z = it4Var.getVisibility() == 0;
-        pj6Var.setVisibility(8);
-        if (z) {
-            it4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            it4Var.getLayoutParams().width = getMeasuredWidth();
-            it4Var.setVisibility(0);
-        }
-        pj6Var.setVisibility(0);
-        pj6Var.getLayoutParams().width = getMeasuredWidth() - an.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public ng7(kc8 kc8Var, Context context, po0 po0Var, e30 e30Var, boolean z) {
+        this.h = kc8Var;
+        this.c = context;
+        this.d = po0Var;
+        this.e = e30Var;
+        this.f = z;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return true;
+    }
+
+    @Override // un9
+    public final int b() {
+        return this.h.x0.size();
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        return wd2.c((hh7) this.h.x0.get((r1.size() - 1) - i)).ordinal();
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        boolean z;
+        zg7 e;
+        kc8 kc8Var = this.h;
+        ArrayList arrayList = kc8Var.x0;
+        hh7 hh7Var = (hh7) arrayList.get((arrayList.size() - 1) - i);
+        View view = qo9Var.a;
+        if (!(view instanceof vf2)) {
+            if (view instanceof yn1) {
+                ((yn1) view).setMessageObject(hh7Var);
+                return;
+            }
             return;
         }
-        super.requestLayout();
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        try {
-            int v0 = ord.v0(null, ord.C5, false);
-            if (v0 != this.e) {
-                this.e = v0;
-                ord.G1(getBackground(), v0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+        vf2 vf2Var = (vf2) view;
+        ch7 ch7Var = kc8Var.y0;
+        if (ch7Var == null || (e = ch7Var.e(hh7Var)) == null) {
+            z = false;
+        } else {
+            z = e.c != 0;
         }
+        ch7 ch7Var2 = kc8Var.y0;
+        vf2Var.M3(hh7Var, ch7Var2, ch7Var2 != null, z, false);
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        pg7 pg7Var = this.h.I0;
+        wd2 wd2Var = wd2.P[i];
+        boolean b = wd2Var.b();
+        Context context = this.c;
+        if (!b) {
+            mg7 mg7Var = new mg7(this, context, aee.w0, pg7Var);
+            mg7Var.l6 = true;
+            return new zm9(mg7Var);
+        }
+        yn1 x = yn1.x(context, wd2Var, false, pg7Var);
+        to0 to0Var = new to0(this.d, x, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        textPaint.setTypeface(an.o());
+        textPaint.setTextSize(an.M(Math.max(16, pwa.S0) - 2));
+        textPaint.setColor(-1);
+        x.setPaintsOverride(new s63(this, textPaint, to0Var));
+        return new zm9(x);
     }
 }

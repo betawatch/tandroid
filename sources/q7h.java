@@ -1,11 +1,30 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public abstract class q7h {
-    public static ozb a(ozb ozbVar) {
-        return !(ozbVar instanceof qzb) ? ozbVar instanceof pzb ? ozbVar : ozbVar instanceof Serializable ? new pzb(ozbVar) : new qzb(ozbVar) : ozbVar;
+    public static nj6 a(Context context, float f, int i, boolean z, bqd bqdVar) {
+        int i2 = fqd.Rc;
+        nj6 nj6Var = new nj6(context, null);
+        nj6Var.setTextSize(1, f);
+        hrd.X(nj6Var, i, bqdVar);
+        hrd.G(nj6Var, i2, bqdVar);
+        if (z) {
+            nj6Var.setTypeface(an.o());
+        }
+        return nj6Var;
+    }
+
+    public static TextView b(Context context, float f, int i, boolean z, bqd bqdVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        hrd.X(textView, i, bqdVar);
+        if (z) {
+            textView.setTypeface(an.o());
+        }
+        return textView;
     }
 }

@@ -1,100 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class fu8 extends FrameLayout {
-    public final owd a;
-    public final z71 b;
-    public final a04 c;
-    public rle d;
-    public long e;
-    public float f;
-    public l35 h;
-    public qhe n;
-    public Runnable r;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class fu8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    public fu8(Context context, krd krdVar, po0 po0Var) {
-        super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, krdVar);
-        aVar.setBackButtonImage(R.drawable.ic_ab_back);
-        aVar.setTitle(qo6.M0(2131751128, null));
-        aVar.L(-1, false);
-        aVar.K(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new t46(this, (byte) 23));
-        addView(aVar, tzg.e(-1, -2, 55));
-        owd owdVar = new owd(context, null, null, krdVar, po0Var);
-        this.a = owdVar;
-        owdVar.b1 = true;
-        addView(owdVar, tzg.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        z71 z71Var = new z71(krdVar, context, true);
-        this.b = z71Var;
-        z71Var.i(qo6.M0(2131751129, null), false, true);
-        z71Var.f();
-        addView(z71Var, tzg.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        a04 a04Var = new a04(context, qo6.M0(2131751130, null));
-        this.c = a04Var;
-        a04Var.setOnClickListener(new l75(this, context, krdVar, (byte) 16));
-        addView(a04Var, tzg.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        owdVar.setDelegate(new us4(this));
-    }
-
-    public final void a(t17 t17Var, rle rleVar, krd krdVar) {
-        int i;
-        z71 z71Var = this.b;
-        z71Var.a = krdVar;
-        z71Var.I = false;
-        z71Var.updateColors();
-        int i2 = t17Var.F;
-        if (i2 <= 0 || (i = t17Var.G) <= 0) {
-            this.f = 1.39f;
-        } else {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
+    public fu8(iu8 iu8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        iu8Var.setSurfaceTextureListener(new j46(this, (byte) 1));
+        SurfaceTexture surfaceTexture = iu8Var.getSurfaceTexture();
+        if (surfaceTexture == null || iu8Var.a == null) {
+            return;
         }
-        this.d = rleVar;
-        long j = t17Var.d;
-        if (j >= 0) {
-            this.e = j;
-            rleVar.p0(j, false);
-        } else {
-            this.e = rleVar.S();
+        int width = iu8Var.getWidth();
+        int height = iu8Var.getHeight();
+        if (this.c || this.b == surfaceTexture) {
+            return;
         }
-        String path = rleVar.J.getPath();
-        long U = rleVar.U();
-        td4 td4Var = rleVar.d;
-        td4Var.B1();
-        this.a.u(false, path, U, td4Var.b0);
-        long U2 = rleVar.U();
-        float max = 2.8f / Math.max(60L, U2);
-        float max2 = (1.0f - max) * (this.e / Math.max(1L, rleVar.U()));
-        owd owdVar = this.a;
-        owdVar.setVideoLeft(max2);
-        owdVar.setVideoRight(max2 + max);
-        owdVar.d1 = 0L;
-        owdVar.e1 = U2;
-        iwd iwdVar = owdVar.h;
-        if (iwdVar != null) {
-            iwdVar.a(true);
+        this.b = surfaceTexture;
+        if (width > 0 && height > 0) {
+            eglRenderer.setLayoutAspectRatio(width / height);
         }
-        owdVar.p();
+        eglRenderer.createEglSurface(surfaceTexture);
     }
 
-    public long getTime() {
-        return this.e;
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
     }
 
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    public void setOnGalleryImage(qhe qheVar) {
-        this.n = qheVar;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        if (this.c) {
+            return;
+        }
+        this.a.onFrame(videoFrame);
     }
 }

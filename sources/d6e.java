@@ -1,133 +1,105 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public class d6e {
-    public boolean A;
-    public tq9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public tq9 m;
-    public tq9 n;
-    public tq9 o;
-    public int p;
-    public tq9 q;
-    public tq9 r;
-    public int s;
-    public int t;
-    public int u;
-    public tq9 v;
-    public c6e w;
-    public boolean x;
-    public tq9 y;
-    public int z;
-    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public boolean k = true;
-    public boolean l = true;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class d6e extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ xfe d;
 
-    public d6e() {
-        vv4 vv4Var = t06.b;
-        tq9 tq9Var = tq9.e;
-        this.m = tq9Var;
-        this.n = tq9Var;
-        this.o = tq9Var;
-        this.p = 0;
-        this.q = tq9Var;
-        this.r = tq9Var;
-        this.s = 0;
-        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.v = tq9Var;
-        this.w = c6e.d;
-        this.x = false;
-        this.y = tq9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = tq9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
+    public d6e(String str, String str2, String str3, xfe xfeVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = xfeVar;
     }
 
-    public static tq9 e(String[] strArr) {
-        r06 p = t06.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(ghe.Y(str));
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        xfe xfeVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
         }
-        return p.g();
-    }
-
-    public void a(b6e b6eVar) {
-        this.H.put(b6eVar.a, b6eVar);
-    }
-
-    public e6e b() {
-        return new e6e(this);
-    }
-
-    public d6e c() {
-        this.H.clear();
-        return this;
-    }
-
-    public final void d(e6e e6eVar) {
-        this.a = e6eVar.a;
-        this.b = e6eVar.b;
-        this.c = e6eVar.c;
-        this.d = e6eVar.d;
-        this.e = e6eVar.e;
-        this.f = e6eVar.f;
-        this.g = e6eVar.g;
-        this.h = e6eVar.h;
-        this.i = e6eVar.i;
-        this.j = e6eVar.j;
-        this.k = e6eVar.k;
-        this.l = e6eVar.l;
-        this.n = e6eVar.n;
-        this.m = e6eVar.m;
-        this.o = e6eVar.o;
-        this.p = e6eVar.p;
-        this.q = e6eVar.q;
-        this.s = e6eVar.s;
-        this.r = e6eVar.r;
-        this.t = e6eVar.t;
-        this.u = e6eVar.u;
-        this.v = e6eVar.v;
-        this.w = e6eVar.w;
-        this.x = e6eVar.x;
-        this.y = e6eVar.y;
-        this.z = e6eVar.A;
-        this.A = e6eVar.B;
-        this.B = e6eVar.z;
-        this.C = e6eVar.C;
-        this.D = e6eVar.D;
-        this.E = e6eVar.E;
-        this.F = e6eVar.F;
-        this.G = e6eVar.G;
-        this.I = new HashSet(e6eVar.I);
-        this.H = new HashMap(e6eVar.H);
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", o6e.Q1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), kn1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
+                }
+            }
+            bufferedReader.close();
+            JSONArray b = p4h.b(sb.toString());
+            JSONArray jSONArray = b.getJSONArray(0);
+            try {
+                str = b.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray.length(); i++) {
+                String string = jSONArray.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            an.h3(new c6e(xfeVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    an.h3(new td5(xfeVar, (byte) 7));
+                    return;
+                }
+            }
+            an.h3(new hj8((byte) 19, (Object) xfeVar, z));
+        }
     }
 }

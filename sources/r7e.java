@@ -1,22 +1,10 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class r7e extends a8e {
-    public final /* synthetic */ bq1 S1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r7e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, r7c r7cVar, bq1 bq1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, r7cVar);
-        this.S1 = bq1Var;
-    }
-
-    @Override // a8e, d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class r7e {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

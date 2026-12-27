@@ -1,85 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class x4f {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public jp1 l;
-    public final ArrayList m = new ArrayList();
+    public final WebViewProviderBoundaryInterface a;
 
-    public x4f(int i) {
-        this.a = i;
-    }
-
-    public final void a() {
-        jp1 jp1Var;
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (jp1Var = this.l) == null) {
-            return;
-        }
-        jp1Var.run();
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!pxa.r0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(cy0 cy0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            z4f.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = cy0Var.getUrl();
-        this.e = cy0Var.getProgress();
-        this.f = cy0Var.b;
-        jp1 jp1Var = this.l;
-        if (jp1Var != null) {
-            jp1Var.run();
-        }
-        this.l = z4f.e(cy0Var, new w4f(this, (byte) 1));
+    public x4f(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
     }
 }

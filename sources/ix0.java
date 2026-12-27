@@ -4,9 +4,9 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ix0 extends rx1 {
+public final class ix0 extends qx1 {
     public boolean je;
     public final /* synthetic */ TLRPC.User ke;
     public final /* synthetic */ long le;
@@ -20,13 +20,13 @@ public final class ix0 extends rx1 {
         this.le = j;
     }
 
-    @Override // rx1, org.telegram.ui.ActionBar.e
+    @Override // qx1, org.telegram.ui.ActionBar.e
     public final void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
         if (this.je) {
             return;
         }
         this.je = true;
-        x51.b0(this).I(R.raw.contact_check, qo6.a0(null, null, 2131751662, zfe.r(this.ke)), an.S2(qo6.a0(null, null, 2131751663, zfe.r(this.me.b0)), -1, 0, new hv(this, this.le, (byte) 3), null)).j();
+        w51.b0(this).I(R.raw.contact_check, oo6.a0(null, null, 2131751662, nee.r(this.ke)), an.S2(oo6.a0(null, null, 2131751663, nee.r(this.me.b0)), -1, 0, new hv((Object) this, this.le, (byte) 3), null)).j();
     }
 }

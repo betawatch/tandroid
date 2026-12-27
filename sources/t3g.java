@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class t3g extends c4 {
-    public static final Parcelable.Creator<t3g> CREATOR = new n1g((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
+public final class t3g extends w63 {
+    public final nt7 b;
 
-    public t3g(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public t3g(nt7 nt7Var) {
+        super((byte) 4);
+        this.b = nt7Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.s(parcel, r);
+    @Override // w63
+    public final Object a(Object obj) {
+        woh b = eph.b();
+        nt7 nt7Var = this.b;
+        return new axg(nt7Var, (zwb) obj, b, new m7b(nt7Var.b()));
     }
 }

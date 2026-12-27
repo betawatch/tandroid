@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class fqf {
-    public static final ig4 a;
-    public static final ig4[] b;
+import java.util.Iterator;
 
-    static {
-        ig4 ig4Var = new ig4("auth_api_credentials_begin_sign_in", 9L);
-        ig4 ig4Var2 = new ig4("auth_api_credentials_sign_out", 2L);
-        a = ig4Var2;
-        b = new ig4[]{ig4Var, ig4Var2, new ig4("auth_api_credentials_authorize", 1L), new ig4("auth_api_credentials_revoke_access", 1L), new ig4("auth_api_credentials_save_password", 4L), new ig4("auth_api_credentials_get_sign_in_intent", 6L), new ig4("auth_api_credentials_save_account_linking_token", 3L), new ig4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fqf extends lnf {
+    public final transient pqf h;
+    public final transient jqf n;
+
+    public fqf(pqf pqfVar, jqf jqfVar) {
+        super((byte) 1);
+        this.h = pqfVar;
+        this.n = jqfVar;
+    }
+
+    @Override // jjf
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

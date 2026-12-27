@@ -1,13 +1,72 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface txa {
-    void a(TLRPC.WebPage webPage, vh7 vh7Var);
+public final /* synthetic */ class txa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ df[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    boolean b();
+    public /* synthetic */ txa(df[] dfVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = dfVarArr;
+        this.c = i;
+        this.d = i2;
+    }
 
-    void c(String str, boolean z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        df[] dfVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                df dfVar = dfVarArr[0];
+                if (dfVar != null) {
+                    final byte b3 = 1;
+                    dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: wwa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    break;
+                }
+                break;
+            default:
+                df dfVar2 = dfVarArr[0];
+                if (dfVar2 != null) {
+                    dfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: wwa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    break;
+                }
+                break;
+        }
+    }
 }

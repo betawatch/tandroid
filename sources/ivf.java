@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ivf implements Runnable {
-    public final p0g a;
-    public final wyf b;
+public final class ivf implements f68 {
+    public static final ivf a = new ivf();
 
-    public ivf(p0g p0gVar, wyf wyfVar) {
-        this.a = p0gVar;
-        this.b = wyfVar;
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            wyf wyfVar = this.b;
-            if (zvf.h.f(this.a, this, p0g.h(wyfVar))) {
-                p0g.j(this.a);
-            }
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

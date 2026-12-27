@@ -1,28 +1,31 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class v7a implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ x7a a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class v7a extends eo0 {
+    public final RectF m0;
 
-    public v7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public v7a(w7a w7aVar) {
+        super(w7aVar, w7aVar, w7aVar);
+        this.m0 = new RectF();
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        mk4.b("[LivePlayer] connectionState = " + i);
-        x7a x7aVar = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (x7aVar.J == z2) {
+    @Override // eo0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.V.m;
+        if (rect.isEmpty() || this.c == 0) {
             return;
         }
-        x7aVar.J = z2;
-        an.h3(new wm6(x7aVar, (byte) 3));
+        RectF rectF = this.m0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        uf9.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

@@ -2,27 +2,27 @@
 
 import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class nj0 implements hx8 {
+public abstract class nj0 implements hw8 {
     public boolean H;
     public boolean I;
-    public xc7 K;
-    public bj3 M;
+    public jc7 K;
+    public aj3 M;
     public final byte b;
-    public as9 d;
+    public br9 d;
     public int e;
-    public ex8 f;
-    public y0c h;
+    public ew8 f;
+    public rzb h;
     public byte n;
-    public uaa r;
-    public cx4[] s;
+    public v9a r;
+    public bx4[] s;
     public long w;
     public long x;
     public final Object a = new Object();
-    public final ti4 c = new ti4((byte) 5, false);
+    public final si4 c = new si4((byte) 5, false);
     public long y = Long.MIN_VALUE;
-    public awd J = awd.a;
+    public nud J = nud.a;
     public long L = -9223372036854775807L;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -30,32 +30,32 @@ public abstract class nj0 implements hx8 {
         this.b = i;
     }
 
-    public final int A(ti4 ti4Var, te3 te3Var, int i) {
+    public final int A(si4 si4Var, se3 se3Var, int i) {
         boolean z = (i & 1) != 0;
-        uaa uaaVar = this.r;
-        uaaVar.getClass();
-        int u = uaaVar.u(ti4Var, te3Var, i);
+        v9a v9aVar = this.r;
+        v9aVar.getClass();
+        int u = v9aVar.u(si4Var, se3Var, i);
         if (u == -4) {
-            if (te3Var.isEndOfStream()) {
+            if (se3Var.isEndOfStream()) {
                 if (!z) {
                     this.y = Long.MIN_VALUE;
                 }
                 return this.H ? -4 : -3;
             }
-            long j = te3Var.e + this.w;
-            te3Var.e = j;
+            long j = se3Var.e + this.w;
+            se3Var.e = j;
             if (!z) {
                 this.y = Math.max(this.y, j);
                 return u;
             }
         } else if (u == -5) {
-            cx4 cx4Var = (cx4) ti4Var.c;
-            cx4Var.getClass();
-            long j2 = cx4Var.y;
+            bx4 bx4Var = (bx4) si4Var.c;
+            bx4Var.getClass();
+            long j2 = bx4Var.y;
             if (j2 != Long.MAX_VALUE) {
-                bx4 a = cx4Var.a();
+                ax4 a = bx4Var.a();
                 a.x = j2 + this.w;
-                ti4Var.c = new cx4(a);
+                si4Var.c = new bx4(a);
             }
         }
         return u;
@@ -63,17 +63,17 @@ public abstract class nj0 implements hx8 {
 
     public abstract void B(long j, long j2);
 
-    public final void C(cx4[] cx4VarArr, uaa uaaVar, long j, long j2, xc7 xc7Var) {
-        i4h.q(!this.H);
-        this.r = uaaVar;
-        this.K = xc7Var;
+    public final void C(bx4[] bx4VarArr, v9a v9aVar, long j, long j2, jc7 jc7Var) {
+        v2h.q(!this.H);
+        this.r = v9aVar;
+        this.K = jc7Var;
         J();
         if (this.y == Long.MIN_VALUE) {
             this.y = j;
         }
-        this.s = cx4VarArr;
+        this.s = bx4VarArr;
         this.w = j2;
-        y(cx4VarArr, j, j2, xc7Var);
+        y(bx4VarArr, j, j2, jc7Var);
     }
 
     public final void D(long j, boolean z, boolean z2) {
@@ -87,15 +87,15 @@ public abstract class nj0 implements hx8 {
     }
 
     public final int F(long j) {
-        uaa uaaVar = this.r;
-        uaaVar.getClass();
-        return uaaVar.n(j - this.w);
+        v9a v9aVar = this.r;
+        v9aVar.getClass();
+        return v9aVar.n(j - this.w);
     }
 
-    public int G(cx4 cx4Var) {
-        String str = cx4Var.t;
+    public int G(bx4 bx4Var) {
+        String str = bx4Var.t;
         String str2 = FfmpegLibrary.a;
-        return !vt7.m(str) ? de9.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? de9.b(1, 0, 0, 0) : cx4Var.X != 0 ? de9.b(2, 0, 0, 0) : e38.V1;
+        return !ht7.m(str) ? dd9.b(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? dd9.b(1, 0, 0, 0) : bx4Var.X != 0 ? dd9.b(2, 0, 0, 0) : q28.V1;
     }
 
     public int H() {
@@ -107,23 +107,23 @@ public abstract class nj0 implements hx8 {
     }
 
     public final void J() {
-        xc7 xc7Var;
-        if (this.J.p() || (xc7Var = this.K) == null) {
+        jc7 jc7Var;
+        if (this.J.p() || (jc7Var = this.K) == null) {
             this.L = -9223372036854775807L;
             return;
         }
-        int b = this.J.b(xc7Var.a);
+        int b = this.J.b(jc7Var.a);
         if (b == -1) {
             this.L = -9223372036854775807L;
             return;
         }
-        this.L = this.J.f(b, new xvd(), false).d;
-        int i = xc7Var.b;
+        this.L = this.J.f(b, new kud(), false).d;
+        int i = jc7Var.b;
         if (i != -1) {
-            this.L = ha.c.a(i).e[xc7Var.c];
+            this.L = ha.c.a(i).e[jc7Var.c];
             return;
         }
-        int i2 = xc7Var.e;
+        int i2 = jc7Var.e;
         if (i2 != -1) {
             ha.c.a(i2).getClass();
             this.L = 0L;
@@ -135,20 +135,20 @@ public abstract class nj0 implements hx8 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final cd4 e(Throwable th, cx4 cx4Var, boolean z, int i) {
+    public final bd4 e(Throwable th, bx4 bx4Var, boolean z, int i) {
         int i2;
-        if (cx4Var != null && !this.I) {
+        if (bx4Var != null && !this.I) {
             this.I = true;
             try {
-                i2 = G(cx4Var) & 7;
-            } catch (cd4 unused) {
+                i2 = G(bx4Var) & 7;
+            } catch (bd4 unused) {
             } finally {
                 this.I = false;
             }
-            return new cd4(1, th, i, i(), this.e, cx4Var, cx4Var != null ? 4 : i2, this.K, z);
+            return new bd4(1, th, i, i(), this.e, bx4Var, bx4Var != null ? 4 : i2, this.K, z);
         }
         i2 = 4;
-        return new cd4(1, th, i, i(), this.e, cx4Var, cx4Var != null ? 4 : i2, this.K, z);
+        return new bd4(1, th, i, i(), this.e, bx4Var, bx4Var != null ? 4 : i2, this.K, z);
     }
 
     public long g(long j, long j2) {
@@ -158,7 +158,7 @@ public abstract class nj0 implements hx8 {
         return 10000L;
     }
 
-    public a07 h() {
+    public mz6 h() {
         return null;
     }
 
@@ -182,18 +182,18 @@ public abstract class nj0 implements hx8 {
         if (j()) {
             return this.H;
         }
-        uaa uaaVar = this.r;
-        uaaVar.getClass();
-        return uaaVar.j();
+        v9a v9aVar = this.r;
+        v9aVar.getClass();
+        return v9aVar.j();
     }
 
     public final void u() {
-        bj3 bj3Var;
+        aj3 aj3Var;
         synchronized (this.a) {
-            bj3Var = this.M;
+            aj3Var = this.M;
         }
-        if (bj3Var != null) {
-            bj3Var.g.getClass();
+        if (aj3Var != null) {
+            aj3Var.g.getClass();
         }
     }
 
@@ -221,7 +221,7 @@ public abstract class nj0 implements hx8 {
     public void E(float f, float f2) {
     }
 
-    @Override // hx8
+    @Override // hw8
     public void d(int i, Object obj) {
     }
 
@@ -231,6 +231,6 @@ public abstract class nj0 implements hx8 {
     public void s(long j, boolean z, boolean z2) {
     }
 
-    public void y(cx4[] cx4VarArr, long j, long j2, xc7 xc7Var) {
+    public void y(bx4[] bx4VarArr, long j, long j2, jc7 jc7Var) {
     }
 }

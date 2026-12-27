@@ -1,258 +1,177 @@
 // default package
 
-import java.nio.ByteBuffer;
 import java.util.Arrays;
 
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nog extends hgg implements Cloneable {
-    public boolean H;
-    public long a;
-    public long b;
-    public int c;
-    public sog[] d;
-    public byte[] e;
-    public byte[] f;
-    public String h;
-    public String n;
-    public String r;
-    public long s;
-    public byte[] w;
-    public String x;
-    public int[] y;
+public final class nog {
+    public static final nog f = new nog(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
 
-    @Override // hgg
-    public final void a(ph6 ph6Var) {
-        String str = this.x;
-        String str2 = this.r;
-        String str3 = this.n;
-        String str4 = this.h;
-        byte[] bArr = this.e;
-        long j = this.a;
-        if (j != 0) {
-            ph6Var.g(1, 0);
-            ph6Var.i(j);
+    public nog(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
+    }
+
+    public static nog b() {
+        return new nog(0, new int[8], new Object[8], true);
+    }
+
+    public final int a() {
+        int b;
+        int c;
+        int b2;
+        int i = this.d;
+        if (i != -1) {
+            return i;
         }
-        sog[] sogVarArr = this.d;
-        if (sogVarArr != null && sogVarArr.length > 0) {
-            int i = 0;
-            while (true) {
-                sog[] sogVarArr2 = this.d;
-                if (i >= sogVarArr2.length) {
-                    break;
-                }
-                sog sogVar = sogVarArr2[i];
-                i++;
-            }
-        }
-        byte[] bArr2 = ewf.b;
-        if (!Arrays.equals(bArr, bArr2)) {
-            ph6Var.c(4, bArr);
-        }
-        if (!Arrays.equals(this.f, bArr2)) {
-            ph6Var.c(6, this.f);
-        }
-        if (str4 != null && !str4.equals("")) {
-            ph6Var.b(8, str4);
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            ph6Var.g(11, 0);
-            if (i2 >= 0) {
-                ph6Var.e(i2);
-            } else {
-                ph6Var.i(i2);
-            }
-        }
-        if (str3 != null && !str3.equals("")) {
-            ph6Var.b(13, str3);
-        }
-        if (str2 != null && !str2.equals("")) {
-            ph6Var.b(14, str2);
-        }
-        long j2 = this.s;
-        if (j2 != 180000) {
-            ph6Var.g(15, 0);
-            ph6Var.i((j2 << 1) ^ (j2 >> 63));
-        }
-        long j3 = this.b;
-        if (j3 != 0) {
-            ph6Var.g(17, 0);
-            ph6Var.i(j3);
-        }
-        if (!Arrays.equals(this.w, bArr2)) {
-            ph6Var.c(18, this.w);
-        }
-        int[] iArr = this.y;
-        if (iArr != null && iArr.length > 0) {
-            int i3 = 0;
-            while (true) {
-                int[] iArr2 = this.y;
-                if (i3 >= iArr2.length) {
-                    break;
-                }
-                int i4 = iArr2[i3];
-                ph6Var.g(20, 0);
-                if (i4 >= 0) {
-                    ph6Var.e(i4);
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            int i4 = this.b[i3];
+            int i5 = i4 >>> 3;
+            int i6 = i4 & 7;
+            if (i6 != 0) {
+                if (i6 == 1) {
+                    ((Long) this.c[i3]).getClass();
+                    b2 = k6g.b(i5 << 3) + 8;
+                } else if (i6 == 2) {
+                    h5g h5gVar = (h5g) this.c[i3];
+                    int b3 = k6g.b(i5 << 3);
+                    int h = h5gVar.h();
+                    i2 = vsf.e(h, h, b3, i2);
+                } else if (i6 == 3) {
+                    b = k6g.b(i5 << 3) << 1;
+                    c = ((nog) this.c[i3]).a();
                 } else {
-                    ph6Var.i(i4);
+                    if (i6 != 5) {
+                        pfa.r(new udg());
+                        return 0;
+                    }
+                    ((Integer) this.c[i3]).getClass();
+                    b2 = k6g.b(i5 << 3) + 4;
                 }
-                i3++;
+                i2 = b2 + i2;
+            } else {
+                long longValue = ((Long) this.c[i3]).longValue();
+                b = k6g.b(i5 << 3);
+                c = k6g.c(longValue);
             }
+            i2 = c + b + i2;
         }
-        if (str != null && !str.equals("")) {
-            ph6Var.b(24, str);
+        this.d = i2;
+        return i2;
+    }
+
+    public final void c(int i, Object obj) {
+        if (!this.e) {
+            j9f.a();
+            return;
         }
-        boolean z = this.H;
-        if (z) {
-            ph6Var.g(25, 0);
-            byte b = z ? (byte) 1 : (byte) 0;
-            ByteBuffer byteBuffer = ph6Var.a;
-            if (!byteBuffer.hasRemaining()) {
-                throw new fp2(byteBuffer.position(), byteBuffer.limit());
+        e(this.a + 1);
+        int[] iArr = this.b;
+        int i2 = this.a;
+        iArr[i2] = i;
+        this.c[i2] = obj;
+        this.a = i2 + 1;
+    }
+
+    public final void d(h8a h8aVar) {
+        if (this.a != 0) {
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 & 7;
+                int i4 = i2 >>> 3;
+                if (i3 == 0) {
+                    ((k6g) h8aVar.b).p(i4, ((Long) obj).longValue());
+                } else if (i3 == 1) {
+                    ((k6g) h8aVar.b).h(i4, ((Long) obj).longValue());
+                } else if (i3 == 2) {
+                    ((k6g) h8aVar.b).e(i4, (h5g) obj);
+                } else if (i3 == 3) {
+                    ((k6g) h8aVar.b).m(i4, 3);
+                    ((nog) obj).d(h8aVar);
+                    ((k6g) h8aVar.b).m(i4, 4);
+                } else {
+                    if (i3 != 5) {
+                        mvd.j(new udg());
+                        return;
+                    }
+                    ((k6g) h8aVar.b).f(i4, ((Integer) obj).intValue());
+                }
             }
-            byteBuffer.put(b);
         }
     }
 
-    public final Object clone() {
-        try {
-            nog nogVar = (nog) d();
-            sog[] sogVarArr = this.d;
-            if (sogVarArr != null && sogVarArr.length > 0) {
-                nogVar.d = new sog[sogVarArr.length];
-                int i = 0;
-                while (true) {
-                    sog[] sogVarArr2 = this.d;
-                    if (i >= sogVarArr2.length) {
-                        break;
-                    }
-                    sog sogVar = sogVarArr2[i];
-                    i++;
-                }
+    public final void e(int i) {
+        int[] iArr = this.b;
+        if (i > iArr.length) {
+            int i2 = this.a;
+            int i3 = (i2 / 2) + i2;
+            if (i3 >= i) {
+                i = i3;
             }
-            int[] iArr = this.y;
-            if (iArr != null && iArr.length > 0) {
-                nogVar.y = (int[]) iArr.clone();
+            if (i < 8) {
+                i = 8;
             }
-            return nogVar;
-        } catch (CloneNotSupportedException e) {
-            bt7.j(e);
-            return null;
+            this.b = Arrays.copyOf(iArr, i);
+            this.c = Arrays.copyOf(this.c, i);
         }
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof nog)) {
-            return false;
-        }
-        nog nogVar = (nog) obj;
-        if (this.a != nogVar.a || this.b != nogVar.b || this.c != nogVar.c) {
-            return false;
-        }
-        sog[] sogVarArr = this.d;
-        sog[] sogVarArr2 = nogVar.d;
-        Object obj2 = fhg.a;
-        int length = sogVarArr == null ? 0 : sogVarArr.length;
-        int length2 = sogVarArr2 == null ? 0 : sogVarArr2.length;
-        int i = 0;
-        while (i < length) {
-            sog sogVar = sogVarArr[i];
-            i++;
-        }
-        int i2 = 0;
-        while (i2 < length2) {
-            sog sogVar2 = sogVarArr2[i2];
-            i2++;
-        }
-        boolean z = i >= length;
-        boolean z2 = i2 >= length2;
-        if (!z || !z2) {
-            if (z != z2) {
-                return false;
+        if (obj != null && (obj instanceof nog)) {
+            nog nogVar = (nog) obj;
+            int i = this.a;
+            if (i == nogVar.a) {
+                int[] iArr = this.b;
+                int[] iArr2 = nogVar.b;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= i) {
+                        Object[] objArr = this.c;
+                        Object[] objArr2 = nogVar.c;
+                        int i3 = this.a;
+                        for (int i4 = 0; i4 < i3; i4++) {
+                            if (objArr[i4].equals(objArr2[i4])) {
+                            }
+                        }
+                        return true;
+                    }
+                    if (iArr[i2] != iArr2[i2]) {
+                        break;
+                    }
+                    i2++;
+                }
             }
-            sog sogVar3 = sogVarArr[i];
-            sog sogVar4 = sogVarArr2[i2];
-            throw null;
         }
-        if (!Arrays.equals(this.e, nogVar.e) || !Arrays.equals(this.f, nogVar.f)) {
-            return false;
-        }
-        String str = this.h;
-        String str2 = nogVar.h;
-        if (str == null) {
-            if (str2 != null) {
-                return false;
-            }
-        } else if (!str.equals(str2)) {
-            return false;
-        }
-        String str3 = this.n;
-        String str4 = nogVar.n;
-        if (str3 == null) {
-            if (str4 != null) {
-                return false;
-            }
-        } else if (!str3.equals(str4)) {
-            return false;
-        }
-        String str5 = this.r;
-        String str6 = nogVar.r;
-        if (str5 == null) {
-            if (str6 != null) {
-                return false;
-            }
-        } else if (!str5.equals(str6)) {
-            return false;
-        }
-        if (this.s != nogVar.s || !Arrays.equals(this.w, nogVar.w)) {
-            return false;
-        }
-        String str7 = this.x;
-        String str8 = nogVar.x;
-        if (str7 == null) {
-            if (str8 != null) {
-                return false;
-            }
-        } else if (!str7.equals(str8)) {
-            return false;
-        }
-        int[] iArr = this.y;
-        int[] iArr2 = nogVar.y;
-        return ((iArr == null || iArr.length == 0) ? iArr2 == null || iArr2.length == 0 : Arrays.equals(iArr, iArr2)) && this.H == nogVar.H;
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (nog.class.getName().hashCode() + 527) * 31;
-        long j = this.a;
-        int i = (hashCode + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.b;
-        int i2 = ((((i + ((int) (j2 ^ (j2 >>> 32)))) * 29791) + this.c) * 29791) + 1237;
-        sog[] sogVarArr = this.d;
-        Object obj = fhg.a;
-        int i3 = 0;
-        int length = sogVarArr == null ? 0 : sogVarArr.length;
-        for (int i4 = 0; i4 < length; i4++) {
-            sog sogVar = sogVarArr[i4];
+        int i = this.a;
+        int i2 = i + 527;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
         }
-        int hashCode2 = (Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + (i2 * 961)) * 961)) * 31;
-        String str = this.h;
-        int hashCode3 = (hashCode2 + (str == null ? 0 : str.hashCode())) * 31;
-        String str2 = this.n;
-        int hashCode4 = (hashCode3 + (str2 == null ? 0 : str2.hashCode())) * 961;
-        String str3 = this.r;
-        int hashCode5 = str3 == null ? 0 : str3.hashCode();
-        long j3 = this.s;
-        int hashCode6 = (Arrays.hashCode(this.w) + ((((hashCode4 + hashCode5) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 961)) * 31;
-        String str4 = this.x;
-        int hashCode7 = (hashCode6 + (str4 == null ? 0 : str4.hashCode())) * 961;
-        int[] iArr = this.y;
-        if (iArr != null && iArr.length != 0) {
-            i3 = Arrays.hashCode(iArr);
+        int i6 = ((i2 * 31) + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
         }
-        return (((hashCode7 + i3) * 29791) + (this.H ? 1231 : 1237)) * 31;
+        return i6 + i3;
     }
 }

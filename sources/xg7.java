@@ -1,51 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class xg7 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final c57 d;
+public final /* synthetic */ class xg7 implements mn {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public xg7(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new c57(this, (byte) 5);
-        this.c = viewGroup;
-        this.b = i;
+    public /* synthetic */ xg7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        c57 c57Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            e38.f(i).e.remove(c57Var);
-            e38.f(i).d(c57Var);
-        } else {
-            if (arrayList.isEmpty() || getVisibility() == 0) {
-                return;
-            }
-            e38.f(i).e.remove(c57Var);
-            setVisibility(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((wg7) arrayList.get(i)).a(canvas);
+    @Override // mn
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new md7((hh7) obj, document, (byte) 1));
+                break;
+            case 1:
+                an.h3(new hf9((sf9) obj, document));
+                break;
+            default:
+                an.h3(new uab(obj, (Object) document, (byte) 17));
+                break;
         }
     }
 }

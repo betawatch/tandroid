@@ -1,48 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ms8 extends bxa {
-    public final /* synthetic */ FrameLayout T2;
-    public final /* synthetic */ boolean U2;
-    public final /* synthetic */ PhotoViewer V2;
+public final class ms8 extends elb {
+    private final Path w0;
+    public boolean x0;
+    public final go y0;
+    public final /* synthetic */ PhotoViewer z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ms8(PhotoViewer photoViewer, Context context, rx1 rx1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, rx1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.V2 = photoViewer;
-        this.T2 = frameLayout;
-        this.U2 = z;
+    public ms8(PhotoViewer photoViewer) {
+        super(photoViewer.r5, photoViewer.I, photoViewer.z2, photoViewer.f0);
+        this.z0 = photoViewer;
+        this.w0 = new Path();
+        this.y0 = new go(this, 0L, 420L, c93.h);
     }
 
-    @Override // bxa, d01
-    public final void C() {
-        super.C();
-        if (this.U2) {
-            an.i3(new vp8(this, (byte) 4), 50L);
+    public final void m(boolean z, boolean z2) {
+        this.x0 = z;
+        if (!z2) {
+            this.y0.g(z, true);
         }
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.V2;
-        photoViewer.h0.softInputMode = e38.u4;
-        try {
-            ((WindowManager) photoViewer.H.getSystemService("window")).updateViewLayout(photoViewer.k0, photoViewer.h0);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+        invalidate();
     }
 
-    @Override // bxa
-    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            an.i3(new wg6((Object) this, (Object) this.T2, (Object) fv6Var, i, (byte) 20), 250L);
+    @Override // elb, y71, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.w0.rewind();
+        this.w0.addRoundRect(this.q0, an.M(this.u0), an.M(this.u0), Path.Direction.CW);
+        canvas.clipPath(this.w0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.z0;
+        if (this == photoViewer.x5 || this == photoViewer.y5) {
+            canvas.translate(-photoViewer.w5.getX(), -photoViewer.w5.getY());
         }
+        photoViewer.Q(canvas, this.p0, -13948117, 855638016, false, true, false);
+        float e = this.y0.e(this.x0);
+        if (e > 0.0f) {
+            canvas.drawColor(fqd.q1(e, -1));
+        }
+        setTextColor(fr2.f(e, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.w0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

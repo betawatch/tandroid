@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sz implements c07 {
+public final class sz implements oz6 {
     public final MediaCodec a;
     public final vz b;
-    public final e07 c;
-    public final lv6 d;
+    public final qz6 c;
+    public final jv6 d;
     public boolean e;
     public byte f = 0;
 
-    public sz(MediaCodec mediaCodec, HandlerThread handlerThread, e07 e07Var, lv6 lv6Var) {
+    public sz(MediaCodec mediaCodec, HandlerThread handlerThread, qz6 qz6Var, jv6 jv6Var) {
         this.a = mediaCodec;
         this.b = new vz(handlerThread);
-        this.c = e07Var;
-        this.d = lv6Var;
+        this.c = qz6Var;
+        this.d = jv6Var;
     }
 
     public static String a(int i, String str) {
@@ -44,10 +44,10 @@ public final class sz implements c07 {
     }
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        lv6 lv6Var;
+        jv6 jv6Var;
         vz vzVar = this.b;
         HandlerThread handlerThread = vzVar.b;
-        i4h.q(vzVar.c == null);
+        v2h.q(vzVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -60,18 +60,18 @@ public final class sz implements c07 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (lv6Var = this.d) != null) {
-            lv6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (jv6Var = this.d) != null) {
+            jv6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
 
-    @Override // c07
-    public final void c(int i, z83 z83Var, long j, int i2) {
-        this.c.c(i, z83Var, j, i2);
+    @Override // oz6
+    public final void c(int i, y83 y83Var, long j, int i2) {
+        this.c.c(i, y83Var, j, i2);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -79,23 +79,23 @@ public final class sz implements c07 {
         synchronized (vzVar.a) {
             vzVar.l++;
             Handler handler = vzVar.c;
-            String str = ghe.a;
+            String str = ufe.a;
             handler.post(new b1(vzVar, (byte) 29));
         }
         this.a.start();
     }
 
-    @Override // c07
+    @Override // oz6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // c07
+    @Override // oz6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // c07
+    @Override // oz6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         vz vzVar = this.b;
@@ -108,29 +108,29 @@ public final class sz implements c07 {
         return mediaFormat;
     }
 
-    @Override // c07
+    @Override // oz6
     public final void h(int i, int i2, int i3, long j) {
         this.c.h(i, i2, i3, j);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void i(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void j() {
         this.a.detachOutputSurface();
     }
 
-    @Override // c07
+    @Override // oz6
     public final void k(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // c07
+    @Override // oz6
     public final int l() {
-        this.c.e1();
+        this.c.d1();
         vz vzVar = this.b;
         synchronized (vzVar.a) {
             vzVar.b();
@@ -152,9 +152,9 @@ public final class sz implements c07 {
         }
     }
 
-    @Override // c07
+    @Override // oz6
     public final int m(MediaCodec.BufferInfo bufferInfo) {
-        this.c.e1();
+        this.c.d1();
         vz vzVar = this.b;
         synchronized (vzVar.a) {
             vzVar.b();
@@ -183,36 +183,36 @@ public final class sz implements c07 {
         }
     }
 
-    @Override // c07
-    public final boolean n(hk3 hk3Var) {
+    @Override // oz6
+    public final boolean n(gk3 gk3Var) {
         vz vzVar = this.b;
         synchronized (vzVar.a) {
-            vzVar.o = hk3Var;
+            vzVar.o = gk3Var;
         }
         return true;
     }
 
-    @Override // c07
-    public final void o(fvd fvdVar) {
+    @Override // oz6
+    public final void o(vtd vtdVar) {
         vz vzVar = this.b;
         synchronized (vzVar.a) {
             vzVar.b();
-            this.c.e1();
-            fvdVar.run();
+            this.c.d1();
+            vtdVar.run();
         }
     }
 
-    @Override // c07
+    @Override // oz6
     public final void p(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void q(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void r(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
@@ -229,14 +229,14 @@ public final class sz implements c07 {
     
         if (r1 != null) goto L51;
      */
-    @Override // c07
+    @Override // oz6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        lv6 lv6Var;
-        lv6 lv6Var2;
-        lv6 lv6Var3;
+        jv6 jv6Var;
+        jv6 jv6Var2;
+        jv6 jv6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -259,15 +259,15 @@ public final class sz implements c07 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (lv6Var3 = this.d) != null) {
-                    lv6Var3.c(this.a);
+                if (i >= 35 && (jv6Var3 = this.d) != null) {
+                    jv6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    lv6Var = this.d;
+                    jv6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -280,15 +280,15 @@ public final class sz implements c07 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (lv6Var2 = this.d) != null) {
-                        lv6Var2.c(this.a);
+                    if (i2 >= 35 && (jv6Var2 = this.d) != null) {
+                        jv6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        lv6Var = this.d;
+                        jv6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -299,17 +299,17 @@ public final class sz implements c07 {
         }
     }
 
-    @Override // c07
-    public final void s(t07 t07Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new pz(this, t07Var, (byte) 0), handler);
+    @Override // oz6
+    public final void s(f07 f07Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new pz(this, f07Var, (byte) 0), handler);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }
 
-    @Override // c07
+    @Override // oz6
     public final void t(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }

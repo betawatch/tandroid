@@ -3,13 +3,13 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class nx1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ zu7 a;
+    public final /* synthetic */ lu7 a;
 
-    public nx1(zu7 zu7Var) {
-        this.a = zu7Var;
+    public nx1(lu7 lu7Var) {
+        this.a = lu7Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener

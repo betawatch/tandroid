@@ -2,39 +2,39 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mf implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ al2 b;
+    public final /* synthetic */ zk2 b;
 
-    public /* synthetic */ mf(al2 al2Var, byte b) {
+    public /* synthetic */ mf(zk2 zk2Var, byte b) {
         this.a = b;
-        this.b = al2Var;
+        this.b = zk2Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        al2 al2Var = this.b;
+        zk2 zk2Var = this.b;
         switch (b) {
             case 0:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
             case 1:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
             case 2:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
             case 3:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
             case 4:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
             default:
-                al2Var.c(!al2Var.b(), true);
+                zk2Var.c(!zk2Var.b(), true);
                 break;
         }
     }

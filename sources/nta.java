@@ -1,246 +1,96 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.g0;
-import org.telegram.ui.Components.i0;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.SessionsActivity;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nta implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class nta {
+    public final eud a;
+    public final kc3 b;
+    public final AtomicReference c;
 
-    public /* synthetic */ nta(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public nta(b23 b23Var, eud eudVar, kc3 kc3Var) {
+        b23Var.getClass();
+        eudVar.getClass();
+        kc3Var.getClass();
+        this.a = eudVar;
+        this.b = kc3Var;
+        this.c = new AtomicReference();
+        z0g.b(amg.a(b23Var), new lta(this, null, (byte) 0));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e R;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                SessionsActivity sessionsActivity = ((ota) obj).f;
-                if (sessionsActivity.getParentActivity() != null) {
-                    if (sessionsActivity.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                        sessionsActivity.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 34);
-                        break;
-                    } else {
-                        jd1.r0(sessionsActivity.getParentActivity(), 2, new lta(sessionsActivity));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                kxa kxaVar = (kxa) ((y24) obj).w;
-                ArrayList arrayList = kxaVar.s;
-                if (!arrayList.isEmpty()) {
-                    kxaVar.r = TextUtils.join(" ", arrayList).toString();
-                    kxaVar.n = false;
-                    kxaVar.d();
-                    kxaVar.x = null;
-                    if (kxaVar.b != 0) {
-                        kxaVar.b = (byte) 0;
-                        jxa jxaVar = kxaVar.L;
-                        if (jxaVar != null) {
-                            ((fn3) jxaVar).h(0);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                e eVar = ((f0b) obj).f.k1;
-                if (eVar != null && eVar.getParentLayout() != null) {
-                    ((ActionBarLayout) eVar.getParentLayout()).p();
-                    break;
-                }
-                break;
-            case 3:
-                ((yja) obj).run();
-                break;
-            case 4:
-                w1b w1bVar = (w1b) obj;
-                if (w1bVar.d != null) {
-                    int intValue = ((Integer) view.getTag()).intValue();
-                    u1b u1bVar = w1bVar.d;
-                    int i = w1bVar.c[intValue];
-                    vh7 vh7Var = w1bVar.b[intValue];
-                    op4 op4Var = ((mp4) ((xv6) u1bVar).a).d;
-                    SpannableStringBuilder[] spannableStringBuilderArr = op4.w0;
-                    op4Var.e(i, w1bVar, vh7Var, intValue);
-                    break;
-                }
-                break;
-            case 5:
-                ((w3b) obj).i0();
-                break;
-            case 6:
-                q4b q4bVar = (q4b) obj;
-                if (!q4bVar.y.f && q4bVar.H.f) {
-                    if (q4bVar.x.f) {
-                        n4b n4bVar = q4bVar.a;
-                        int i2 = q4bVar.b;
-                        d6 d6Var = n4bVar.n0;
-                        if (d6Var != null) {
-                            d6Var.b(i2);
-                            break;
-                        }
-                    } else if (q4bVar.c == p4b.b) {
-                        an.F3(4.0f, q4bVar, null);
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((iab) obj).dismiss();
-                break;
-            case 8:
-                ((TableRow) obj).performClick();
-                break;
-            case 9:
-                ((sbb) obj).run();
-                break;
-            case 10:
-                ((sbb) obj).run();
-                break;
-            case 11:
-                ldb ldbVar = (ldb) obj;
-                new mib(ldbVar.b, ldbVar.g).show();
-                break;
-            case 12:
-                ((eeb) obj).dismiss();
-                break;
-            case 13:
-                ((zgb) obj).run();
-                break;
-            case 14:
-                if (((kib) ((vt0) obj).d).e > 0 && (R = LaunchActivity.R()) != null) {
-                    ti0 ti0Var = new ti0();
-                    ti0Var.a = true;
-                    R.showAsSheet(new wib(), ti0Var);
-                    break;
-                }
-                break;
-            case 15:
-                ((olb) obj).dismiss();
-                e R2 = LaunchActivity.R();
-                if (R2 != null) {
-                    R2.showDialog(new w19(R2, 14, false));
-                    break;
-                }
-                break;
-            case 16:
-                ((hmb) obj).b.getImageReceiver().v0(false);
-                break;
-            case 17:
-                an.i3((yja) obj, 100L);
-                break;
-            case 18:
-                zmb zmbVar = (zmb) obj;
-                TextView textView = zmbVar.I;
-                TextView textView2 = zmbVar.H;
-                n19 n19Var = zmbVar.J;
-                if (n19Var.getVisibility() != 0 || !n19Var.y.isEnabled()) {
-                    if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
-                        textView2.performClick();
-                        break;
-                    } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
-                        textView.performClick();
-                        break;
+    public final ara a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = t0g.a(new lta(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
+            }
+        }
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (ara) obj;
+    }
+
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l == null || num == null) {
+            return true;
+        }
+        this.a.getClass();
+        return eud.a().c - l.longValue() >= ((long) num.intValue());
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
+    
+        r4 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
+    
+        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(ara araVar, p13 p13Var) {
+        mta mtaVar;
+        int i;
+        if (p13Var instanceof mta) {
+            mtaVar = (mta) p13Var;
+            int i2 = mtaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                mtaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = mtaVar.a;
+                i = mtaVar.c;
+                if (i != 0) {
+                    c4h.b(obj);
+                    kc3 kc3Var = this.b;
+                    rc3 rc3Var = new rc3(araVar, null);
+                    mtaVar.c = 1;
+                    Object a = kc3Var.a(rc3Var, mtaVar);
+                    k23 k23Var = k23.a;
+                    if (a == k23Var) {
+                        return k23Var;
                     }
                 } else {
-                    n19Var.performClick();
-                    break;
-                }
-                break;
-            case 19:
-                iob iobVar = (iob) obj;
-                LongSparseArray longSparseArray = iobVar.n;
-                pg4 pg4Var = (pg4) view.getParent();
-                TLRPC.StickerSetCovered stickerSet = pg4Var.getStickerSet();
-                if (stickerSet != null && iobVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
-                    if (pg4Var.r) {
-                        longSparseArray.put(stickerSet.set.id, stickerSet);
-                        iobVar.e.a.h(pg4Var.getStickerSet());
-                        break;
-                    } else {
-                        iobVar.F(stickerSet, pg4Var);
-                        break;
+                    if (i != 1) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
                     }
+                    c4h.b(obj);
                 }
-                break;
-            case 20:
-                ((esb) obj).onBackPressed();
-                break;
-            case 21:
-                nsb nsbVar = (nsb) obj;
-                nsbVar.onClick(nsbVar.b);
-                break;
-            case 22:
-                btb btbVar = (btb) ((qf8) obj).h;
-                if (btbVar != null) {
-                    btbVar.run();
-                    break;
-                }
-                break;
-            case 23:
-                nvb nvbVar = (nvb) obj;
-                nvbVar.b.x1.animate().alpha(0.0f).setDuration(150L).setListener(new xvb(nvbVar, b2)).start();
-                break;
-            case 24:
-                ((hld) obj).dismiss();
-                break;
-            case 25:
-                g0 g0Var = ((i0) obj).b;
-                g0Var.setText("");
-                an.J3(g0Var);
-                break;
-            case 26:
-                ((nxd) obj).b(true);
-                break;
-            case 27:
-                ((nxd) ((wp0) obj).c).b(true);
-                break;
-            case 28:
-                d1e d1eVar = (d1e) obj;
-                ArrayList arrayList2 = d1eVar.f;
-                HashSet hashSet = d1eVar.x;
-                if (!hashSet.isEmpty()) {
-                    TLRPC.User b22 = d1eVar.getMessagesController().b2(Long.valueOf(d1eVar.getUserConfig().e()));
-                    ArrayList arrayList3 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        if (hashSet.contains(Long.valueOf(((TLRPC.Chat) arrayList2.get(i3)).id))) {
-                            arrayList3.add((TLRPC.Chat) arrayList2.get(i3));
-                        }
-                    }
-                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList3.get(i4);
-                        d1eVar.getMessagesController().h4(chat, false);
-                        d1eVar.getMessagesController().e0(chat.id, b22);
-                    }
-                    d1eVar.finishFragment();
-                    break;
-                }
-                break;
-            default:
-                ((s1e) obj).b.getImageReceiver().v0(false);
-                break;
+                return fce.a;
+            }
         }
+        mtaVar = new mta(this, p13Var);
+        Object obj2 = mtaVar.a;
+        i = mtaVar.c;
+        if (i != 0) {
+        }
+        return fce.a;
     }
 }

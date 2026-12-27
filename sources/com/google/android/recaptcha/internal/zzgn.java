@@ -1,15 +1,15 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zzgn {
-    public /* synthetic */ zzgn(sf3 sf3Var) {
+    public /* synthetic */ zzgn(rf3 rf3Var) {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final int zzc(String str) {
-        String c = exb.c("18.7.1", ".", "");
-        int f = wwb.f(0, 6, c, "-");
+        String c = gwb.c("18.7.1", ".", "");
+        int f = yvb.f(0, 6, c, "-");
         if (f != -1) {
             c = c.substring(0, f);
         }
@@ -18,7 +18,7 @@ public final class zzgn {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final String zzd(String str) {
-        return "cesdb".concat(wwb.j("18.7.1", "-", ""));
+        return "cesdb".concat(yvb.j("18.7.1", "-", ""));
     }
 
     private zzgn() {

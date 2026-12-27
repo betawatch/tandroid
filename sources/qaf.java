@@ -1,32 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qaf {
-    public static final qaf b;
-    public wl0 a;
+public final class qaf extends c4 {
+    public static final Parcelable.Creator<qaf> CREATOR = new aa7((byte) 24);
+    public final ArrayList a;
 
-    static {
-        qaf qafVar = new qaf();
-        qafVar.a = null;
-        b = qafVar;
+    public qaf(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
-    public static wl0 a(Context context) {
-        wl0 wl0Var;
-        qaf qafVar = b;
-        synchronized (qafVar) {
-            wl0Var = qafVar.a;
-            if (wl0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
-                }
-                wl0Var = new wl0(context, (byte) 2);
-                qafVar.a = wl0Var;
-            }
-        }
-        return wl0Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = s4h.r(parcel, 20293);
+        s4h.p(parcel, 1, this.a);
+        s4h.s(parcel, r);
     }
 }

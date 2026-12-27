@@ -1,22 +1,60 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hnh {
-    public static final hnh d = new hnh();
-    public final Runnable a;
-    public final Executor b;
-    public hnh c;
+public final class hnh extends ylh implements RunnableFuture {
+    public volatile f9e n;
 
-    public hnh() {
-        this.a = null;
-        this.b = null;
+    public hnh(Callable callable) {
+        this.n = new f9e(this, callable);
     }
 
-    public hnh(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override // ylh
+    public final String a() {
+        f9e f9eVar = this.n;
+        return f9eVar != null ? cz6.n("task=[", f9eVar.toString(), "]") : super.a();
+    }
+
+    @Override // ylh
+    public final void d() {
+        f9e f9eVar;
+        Object obj = this.a;
+        if ((obj instanceof qlh) && ((qlh) obj).a && (f9eVar = this.n) != null) {
+            px pxVar = f9e.h;
+            px pxVar2 = f9e.f;
+            Runnable runnable = (Runnable) f9eVar.get();
+            if (runnable instanceof Thread) {
+                mmh mmhVar = new mmh(f9eVar);
+                mmhVar.setExclusiveOwnerThread(Thread.currentThread());
+                if (f9eVar.compareAndSet(runnable, mmhVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) f9eVar.getAndSet(pxVar2)) == pxVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) f9eVar.getAndSet(pxVar2)) == pxVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
+            }
+        }
+        this.n = null;
+    }
+
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        f9e f9eVar = this.n;
+        if (f9eVar != null) {
+            f9eVar.run();
+        }
+        this.n = null;
     }
 }

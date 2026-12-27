@@ -1,120 +1,77 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class ew6 {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ew6 implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public final /* synthetic */ jw6 b;
 
-    public ew6(f81 f81Var, ew6 ew6Var, String str) {
-        this.a = (byte) 0;
-        this.b = f81Var;
-        this.c = ew6Var;
-        this.d = str;
-        this.e = new DataInputStream(f81Var);
+    public /* synthetic */ ew6(jw6 jw6Var, byte b) {
+        this.a = b;
+        this.b = jw6Var;
     }
 
-    public void a(wxf wxfVar) {
-        wxfVar.v(this);
-    }
-
-    public final void b(ew6 ew6Var) {
-        ew6Var.g();
-        ew6Var.e(this);
-        ew6 ew6Var2 = (ew6) this.d;
-        if (ew6Var2 == null) {
-            this.c = ew6Var;
-            this.d = ew6Var;
-        } else {
-            ew6Var2.f = ew6Var;
-            ew6Var.e = ew6Var2;
-            this.d = ew6Var;
-        }
-    }
-
-    public final dw6 c() {
-        f81 f81Var = (f81) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        dw6 dw6Var = (dw6) this.f;
-        if (dw6Var != null) {
-            while (dw6Var.i() > 0) {
-                if (((ck9) ((f81) dw6Var.b)).skip(dw6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
+    @Override // java.lang.Runnable
+    public final void run() {
+        eb5 eb5Var;
+        hb5[] hb5VarArr;
+        byte b = this.a;
+        jw6 jw6Var = this.b;
+        switch (b) {
+            case 0:
+                if (Build.VERSION.SDK_INT >= 31 && (eb5Var = jw6Var.a0) != null) {
+                    eb5Var.c.d = 0L;
+                    jw6Var.b0.c.d = 0L;
+                    jw6Var.l0();
+                    break;
                 }
-            }
-        }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        dw6 dw6Var2 = new dw6(readInt == 1 ? new ck9(f81Var, 16L, dataInputStream.readLong() - 16) : new ck9(f81Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
-        this.f = dw6Var2;
-        return dw6Var2;
-    }
-
-    public final dw6 d(String str) {
-        dw6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        po6.o(qz6.o("atom type mismatch, expected ", str, ", got ", str2));
-        return null;
-    }
-
-    public void e(ew6 ew6Var) {
-        this.b = ew6Var;
-    }
-
-    public String f() {
-        return "";
-    }
-
-    public final void g() {
-        ew6 ew6Var = (ew6) this.e;
-        if (ew6Var != null) {
-            ew6Var.f = (ew6) this.f;
-        } else {
-            ew6 ew6Var2 = (ew6) this.b;
-            if (ew6Var2 != null) {
-                ew6Var2.c = (ew6) this.f;
-            }
-        }
-        ew6 ew6Var3 = (ew6) this.f;
-        if (ew6Var3 != null) {
-            ew6Var3.e = ew6Var;
-        } else {
-            ew6 ew6Var4 = (ew6) this.b;
-            if (ew6Var4 != null) {
-                ew6Var4.d = ew6Var;
-            }
-        }
-        this.b = null;
-        this.f = null;
-        this.e = null;
-    }
-
-    public String toString() {
-        switch (this.a) {
+                break;
             case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
+                an.F2(jw6Var.X);
+                break;
+            case 2:
+                jw6Var.x0();
+                break;
+            case 3:
+                fc1.s0(jw6Var);
+                break;
+            case 4:
+                jw6Var.y0();
+                break;
+            case 5:
+                new dz7(jw6Var, jw6Var.getParentActivity()).show();
+                break;
+            case 6:
+                jw6Var.presentFragment(new fc1(rw2.m("needFinishFragment", false)));
+                break;
+            case 7:
+                jw6Var.p0();
+                break;
+            case 8:
+                jw6Var.q0(false);
+                break;
             default:
-                return super.toString();
+                if (jw6Var.getParentActivity() != null && (hb5VarArr = jw6Var.R) != null) {
+                    float width = ((r0.getWidth() / 2.0f) + (jw6Var.b.getWidth() - ((hb5VarArr[5].getX() + jw6Var.M.getX()) + r0.getWidth()))) / an.p;
+                    ls5 ls5Var = new ls5(jw6Var.getParentActivity(), 3);
+                    jw6Var.X = ls5Var;
+                    ls5Var.setTranslationY(an.M(4.0f) + (-jw6Var.S));
+                    jw6Var.X.setPadding(an.M(7.33f), 0, an.M(7.33f), 0);
+                    jw6Var.X.r(false);
+                    jw6Var.X.j(true);
+                    jw6Var.X.v(oo6.M0(2131743750, null));
+                    jw6Var.X.p(1.0f, (-width) + 7.33f);
+                    jw6Var.b.addView(jw6Var.X, hyg.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    ls5 ls5Var2 = jw6Var.X;
+                    ls5Var2.u0 = new ew6(jw6Var, (byte) 1);
+                    ls5Var2.d = 8000L;
+                    ls5Var2.y();
+                    ns5.r.b();
+                    break;
+                }
+                break;
         }
-    }
-
-    public ew6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
     }
 }

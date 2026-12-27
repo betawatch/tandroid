@@ -1,71 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class zma extends b6b {
-    public int a0;
-    public final /* synthetic */ fna b0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zma implements Runnable {
+    public final /* synthetic */ wj7 H;
+    public final /* synthetic */ gy8 I;
+    public final /* synthetic */ ArrayList J;
+    public final /* synthetic */ ArrayList K;
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ hh7 f;
+    public final /* synthetic */ hh7 h;
+    public final /* synthetic */ fx1 n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ hma w;
+    public final /* synthetic */ long x;
+    public final /* synthetic */ long y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zma(fna fnaVar, Context context) {
-        super(context, null);
-        this.b0 = fnaVar;
-        this.a0 = -1;
+    public /* synthetic */ zma(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, hh7 hh7Var, hh7 hh7Var2, fx1 fx1Var, boolean z, int i, hma hmaVar, long j2, long j3, wj7 wj7Var, gy8 gy8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = k5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = hh7Var;
+        this.h = hh7Var2;
+        this.n = fx1Var;
+        this.r = z;
+        this.s = i;
+        this.w = hmaVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = wj7Var;
+        this.I = gy8Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
-    @Override // b6b
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // b6b
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // b6b
-    public final void L() {
-        this.b0.m1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.P) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // b6b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        fna fnaVar = this.b0;
-        LinearLayout linearLayout = fnaVar.c2;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        rd2 rd2Var = fnaVar.e2;
-        rd2Var.g0(rd2Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.a0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
-            }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.a0;
-        if (i4 == -1) {
-            this.a0 = Math.max(i4, getMeasuredHeight());
-        }
+        xoa.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
     }
 }

@@ -3,29 +3,29 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class h4 implements mf4 {
+public final class h4 implements lf4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final te8 b = new te8(TLObject.FLAG_14);
+    public final td8 b = new td8(TLObject.FLAG_14);
     public boolean c;
 
-    @Override // mf4
-    public final int b(nf4 nf4Var, q41 q41Var) {
-        te8 te8Var = this.b;
-        int read = ((pg3) nf4Var).read(te8Var.a, 0, TLObject.FLAG_14);
+    @Override // lf4
+    public final int b(mf4 mf4Var, p41 p41Var) {
+        td8 td8Var = this.b;
+        int read = ((og3) mf4Var).read(td8Var.a, 0, TLObject.FLAG_14);
         if (read == -1) {
             return -1;
         }
-        te8Var.N(0);
-        te8Var.M(read);
+        td8Var.N(0);
+        td8Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.a(te8Var);
+        g4Var.a(td8Var);
         return 0;
     }
 
@@ -33,50 +33,50 @@ public final class h4 implements mf4 {
     
         return false;
      */
-    @Override // mf4
+    @Override // lf4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(nf4 nf4Var) {
-        pg3 pg3Var;
+    public final boolean c(mf4 mf4Var) {
+        og3 og3Var;
         int i;
-        te8 te8Var = new te8(10);
+        td8 td8Var = new td8(10);
         int i2 = 0;
         while (true) {
-            pg3Var = (pg3) nf4Var;
-            pg3Var.e(te8Var.a, 0, 10, false);
-            te8Var.N(0);
-            if (te8Var.D() != 4801587) {
+            og3Var = (og3) mf4Var;
+            og3Var.e(td8Var.a, 0, 10, false);
+            td8Var.N(0);
+            if (td8Var.D() != 4801587) {
                 break;
             }
-            te8Var.O(3);
-            int z = te8Var.z();
+            td8Var.O(3);
+            int z = td8Var.z();
             i2 += z + 10;
-            pg3Var.a(z, false);
+            og3Var.a(z, false);
         }
-        pg3Var.f = 0;
-        pg3Var.a(i2, false);
+        og3Var.f = 0;
+        og3Var.a(i2, false);
         int i3 = 0;
         int i4 = i2;
         while (true) {
             int i5 = 7;
-            pg3Var.e(te8Var.a, 0, 7, false);
-            te8Var.N(0);
-            int H = te8Var.H();
+            og3Var.e(td8Var.a, 0, 7, false);
+            td8Var.N(0);
+            int H = td8Var.H();
             if (H != 44096 && H != 44097) {
-                pg3Var.f = 0;
+                og3Var.f = 0;
                 i4++;
                 if (i4 - i2 >= 8192) {
                     break;
                 }
-                pg3Var.a(i4, false);
+                og3Var.a(i4, false);
                 i3 = 0;
             } else {
                 i3++;
                 if (i3 >= 4) {
                     return true;
                 }
-                byte[] bArr = te8Var.a;
+                byte[] bArr = td8Var.a;
                 if (bArr.length < 7) {
                     i = -1;
                 } else {
@@ -94,36 +94,36 @@ public final class h4 implements mf4 {
                 if (i == -1) {
                     break;
                 }
-                pg3Var.a(i - 7, false);
+                og3Var.a(i - 7, false);
             }
         }
     }
 
-    @Override // mf4
+    @Override // lf4
     public final void d(long j, long j2) {
         this.c = false;
         this.a.c();
     }
 
-    @Override // mf4
+    @Override // lf4
     public final List e() {
-        vv4 vv4Var = t06.b;
-        return tq9.e;
+        uv4 uv4Var = r06.b;
+        return up9.e;
     }
 
-    @Override // mf4
-    public final void f(of4 of4Var) {
-        this.a.g(of4Var, new vae(0, 1));
-        of4Var.S();
-        of4Var.F0(new if0(-9223372036854775807L));
+    @Override // lf4
+    public final void f(nf4 nf4Var) {
+        this.a.g(nf4Var, new j9e(0, 1));
+        nf4Var.S();
+        nf4Var.E0(new if0(-9223372036854775807L));
     }
 
-    @Override // mf4
-    public final mf4 a() {
+    @Override // lf4
+    public final lf4 a() {
         return this;
     }
 
-    @Override // mf4
+    @Override // lf4
     public final void release() {
     }
 }

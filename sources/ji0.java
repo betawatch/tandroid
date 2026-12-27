@@ -4,25 +4,25 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ji0 implements ec3 {
-    private kc3 dataSpec;
+public abstract class ji0 implements dc3 {
+    private jc3 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<w6e> listeners = new ArrayList<>(1);
+    private final ArrayList<k5e> listeners = new ArrayList<>(1);
 
     public ji0(boolean z) {
         this.isNetwork = z;
     }
 
-    @Override // ec3
-    public final void addTransferListener(w6e w6eVar) {
-        w6eVar.getClass();
-        if (this.listeners.contains(w6eVar)) {
+    @Override // dc3
+    public final void addTransferListener(k5e k5eVar) {
+        k5eVar.getClass();
+        if (this.listeners.contains(k5eVar)) {
             return;
         }
-        this.listeners.add(w6eVar);
+        this.listeners.add(k5eVar);
         this.listenerCount++;
     }
 
@@ -34,46 +34,46 @@ public abstract class ji0 implements ec3 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void bytesTransferred(int i) {
-        kc3 kc3Var = this.dataSpec;
-        String str = ghe.a;
+        jc3 jc3Var = this.dataSpec;
+        String str = ufe.a;
         for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            w6e w6eVar = this.listeners.get(i2);
+            k5e k5eVar = this.listeners.get(i2);
             boolean z = this.isNetwork;
-            qf3 qf3Var = (qf3) w6eVar;
-            synchronized (qf3Var) {
+            pf3 pf3Var = (pf3) k5eVar;
+            synchronized (pf3Var) {
                 if (z) {
-                    if (kc3Var != null) {
+                    if (jc3Var != null) {
                     }
-                    qf3Var.i += i;
+                    pf3Var.i += i;
                 }
             }
         }
     }
 
-    @Override // ec3
+    @Override // dc3
     public Map getResponseHeaders() {
         return Collections.EMPTY_MAP;
     }
 
     public final void transferEnded() {
-        kc3 kc3Var = this.dataSpec;
-        String str = ghe.a;
+        jc3 jc3Var = this.dataSpec;
+        String str = ufe.a;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((qf3) this.listeners.get(i)).g(kc3Var, this.isNetwork);
+            ((pf3) this.listeners.get(i)).g(jc3Var, this.isNetwork);
         }
         this.dataSpec = null;
     }
 
-    public final void transferInitializing(kc3 kc3Var) {
+    public final void transferInitializing(jc3 jc3Var) {
         for (int i = 0; i < this.listenerCount; i++) {
             this.listeners.get(i).getClass();
         }
     }
 
-    public final void transferStarted(kc3 kc3Var) {
-        this.dataSpec = kc3Var;
+    public final void transferStarted(jc3 jc3Var) {
+        this.dataSpec = jc3Var;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((qf3) this.listeners.get(i)).h(kc3Var, this.isNetwork);
+            ((pf3) this.listeners.get(i)).h(jc3Var, this.isNetwork);
         }
     }
 }

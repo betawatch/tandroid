@@ -1,33 +1,47 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class h3h {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
-    }
-
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2 = b & 255;
-        int i3 = b & 3;
-        if (i3 != 0) {
-            i = 2;
-            if (i3 != 1 && i3 != 2) {
-                i = b2 & 63;
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
+                }
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
             }
         } else {
-            i = 1;
+            if (i3 >= 0) {
+                no6.j("Step is zero.");
+                return 0;
+            }
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
+                }
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
+                }
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
+                }
+                return i10 + i2;
+            }
         }
-        int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        return i2;
     }
 }

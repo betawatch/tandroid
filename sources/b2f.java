@@ -1,97 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class b2f extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public vye c;
-    public float d;
-    public float e;
-    public boolean f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b2f implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y71 b;
 
-    public b2f(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(an.r1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, tzg.c(16.0f, 16));
+    public /* synthetic */ b2f(y71 y71Var, byte b) {
+        this.a = b;
+        this.b = y71Var;
     }
 
-    public final void a() {
-        float height = (((getHeight() * 0.5f) - an.M(19.0f)) * this.d) + an.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - an.M(8.0f));
-        imageView.setTranslationY(height - an.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        vye vyeVar = this.c;
-        if (vyeVar != null) {
-            vyeVar.setTranslationX(width - an.M(20.0f));
-            this.c.setTranslationY(height - an.M(20.0f));
-            this.c.setPivotX(an.M(20.0f));
-            this.c.setPivotY(an.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            this.c.setAlpha(this.f ? 0.0f : this.d);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        y71 y71Var = this.b;
+        switch (b) {
+            case 0:
+                lk4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                y71Var.setLoading(false);
+                break;
+            default:
+                lk4.d("wear-auth: /token send failed: " + exc.getMessage());
+                y71Var.setLoading(false);
+                break;
         }
-    }
-
-    public final float b() {
-        return ((an.M(7.0f) - an.M(2.0f)) * this.d) + an.M(2.0f);
-    }
-
-    public final float c() {
-        return ((an.M(23.0f) - an.M(16.0f)) * this.d) + an.M(16.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, an.M(16.0f), an.M(16.0f));
-        vye vyeVar = this.c;
-        if (vyeVar != null) {
-            vyeVar.layout(0, 0, an.M(40.0f), an.M(40.0f));
-        }
-        a();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(an.M(16.0f), TLObject.FLAG_30);
-        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(an.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(16.0f), TLObject.FLAG_30));
-        vye vyeVar = this.c;
-        if (vyeVar != null) {
-            vyeVar.measure(View.MeasureSpec.makeMeasureSpec(an.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(40.0f), TLObject.FLAG_30));
-        }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + ayb.A(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(an.M(40.0f), i2));
     }
 }

@@ -1,47 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class by1 {
-    public pt1 a;
-    public int b;
-    public long c;
-    public TLRPC.Message d;
-    public int e;
-    public boolean f;
+public final class by1 extends LinearLayout {
+    public final cy1[] a;
 
-    public final boolean a(vh7 vh7Var) {
-        if (vh7Var == null) {
-            return false;
-        }
-        if (vh7Var.i1() == this.b) {
-            return true;
-        }
-        TLRPC.Message message = this.d;
-        if (message == null || vh7Var.k != message) {
-            return this.c != 0 && vh7Var.g1() == this.c;
-        }
-        return true;
+    public by1(Context context) {
+        super(context);
+        this.a = new cy1[2];
     }
 
-    public final boolean b(int i, long j) {
-        this.d = null;
-        if (this.b == i && this.c == j) {
-            return false;
+    public final void a(fu1 fu1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = fu1Var;
+            addView(fu1Var, layoutParams);
         }
-        this.b = i;
-        this.c = j;
-        if (i != 0) {
-            return true;
-        }
-        this.f = false;
-        return true;
     }
 
-    public final void c(vh7 vh7Var) {
-        b(vh7Var.i1(), vh7Var.g1());
-        this.d = vh7Var.k;
+    public cy1[] getButtons() {
+        return this.a;
     }
 }

@@ -1,37 +1,29 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class oq5 {
-    private static volatile Choreographer choreographer;
+public final class oq5 extends c4 {
+    public static final Parcelable.Creator<oq5> CREATOR = new rqf(3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    static {
-        Object ov9Var;
-        try {
-            ov9Var = new nq5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            ov9Var = new ov9(th);
-        }
-        if (ov9Var instanceof ov9) {
-            ov9Var = null;
-        }
+    public oq5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.c(parcel, 3, this.b);
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        s4h.s(parcel, r);
     }
 }

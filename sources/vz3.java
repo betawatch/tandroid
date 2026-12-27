@@ -1,34 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class vz3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vz3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ vz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
-        }
-    }
-
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
+    public final void a(int i, boolean z) {
+        za zaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((xz3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((vz3) obj2).a(i, z);
+                }
+                break;
+            case 1:
+                da5 da5Var = (da5) obj;
+                da5Var.h++;
+                da5Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            default:
+                bwe bweVar = (bwe) obj;
+                e2b e2bVar = bweVar.w;
+                if ((i == 1 || i == 3) && (zaVar = bweVar.a) != null) {
+                    bweVar.s = z;
+                    zaVar.removeCallbacks(e2bVar);
+                    e2bVar.run();
+                    break;
+                }
+                break;
         }
     }
 }

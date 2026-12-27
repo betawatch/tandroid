@@ -1,308 +1,437 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.content.IntentSender;
 import android.net.Uri;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
 import j$.util.DesugarCollections;
-import java.io.IOException;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x87 extends to9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public v87 r;
-    public final int s;
-    public final AccelerateDecelerateInterpolator w;
-    public final /* synthetic */ z87 x;
+public final class x87 {
+    public final w87 a;
+    public final String b;
+    public final String c;
+    public String d;
+    public String e;
+    public Uri f;
+    public boolean g;
+    public final boolean h;
+    public int i;
+    public boolean j;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public Bundle s;
+    public IntentSender t;
+    public t77 u;
+    public pu w;
+    public final ArrayList k = new ArrayList();
+    public int r = -1;
+    public ArrayList v = new ArrayList();
 
-    public x87(z87 z87Var) {
-        this.x = z87Var;
-        Context context = z87Var.H;
-        this.d = LayoutInflater.from(context);
-        this.e = k1h.d(context, R.attr.mediaRouteDefaultIconDrawable);
-        this.f = k1h.d(context, R.attr.mediaRouteTvIconDrawable);
-        this.h = k1h.d(context, R.attr.mediaRouteSpeakerIconDrawable);
-        this.n = k1h.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
-        this.s = context.getResources().getInteger(R.integer.mr_cast_volume_slider_layout_animation_duration_ms);
-        this.w = new AccelerateDecelerateInterpolator();
-        G();
+    public x87(w87 w87Var, String str, String str2, boolean z) {
+        this.a = w87Var;
+        this.b = str;
+        this.c = str2;
+        this.h = z;
     }
 
-    @Override // to9
-    public final void A(pp9 pp9Var) {
-        this.x.P.values().remove(pp9Var);
-    }
-
-    public final void D(int i, View view) {
-        x77 x77Var = new x77(i, view.getLayoutParams().height, view, (byte) 1);
-        x77Var.setAnimationListener(new hf(this, (byte) 2));
-        x77Var.setDuration(this.s);
-        x77Var.setInterpolator(this.w);
-        view.startAnimation(x77Var);
-    }
-
-    public final Drawable E(l97 l97Var) {
-        Uri uri = l97Var.f;
-        if (uri != null) {
-            try {
-                Drawable createFromStream = Drawable.createFromStream(this.x.H.getContentResolver().openInputStream(uri), null);
-                if (createFromStream != null) {
-                    return createFromStream;
-                }
-            } catch (IOException e) {
-                Log.w("MediaRouteCtrlDialog", "Failed to load " + uri, e);
-            }
+    public static o87 a() {
+        z87.b();
+        p87 p87Var = z87.c().e;
+        if (p87Var instanceof o87) {
+            return (o87) p87Var;
         }
-        int i = l97Var.n;
-        return i != 1 ? i != 2 ? l97Var.e() ? this.n : this.e : this.h : this.f;
+        return null;
     }
 
-    public final void F() {
-        b97 b97Var;
-        z87 z87Var = this.x;
-        ArrayList arrayList = z87Var.y;
-        arrayList.clear();
-        ArrayList arrayList2 = z87Var.w;
-        ArrayList arrayList3 = new ArrayList();
-        k97 k97Var = z87Var.r.a;
-        n97.b();
-        for (l97 l97Var : DesugarCollections.unmodifiableList(k97Var.b)) {
-            bl3 b = z87Var.r.b(l97Var);
-            if (b != null && (b97Var = (b97) b.b) != null && b97Var.d) {
-                arrayList3.add(l97Var);
-            }
+    public final al3 b(x87 x87Var) {
+        if (x87Var == null) {
+            j9f.i("route must not be null");
+            return null;
         }
-        HashSet hashSet = new HashSet(arrayList2);
-        hashSet.removeAll(arrayList3);
-        arrayList.addAll(hashSet);
-        f();
+        String str = x87Var.c;
+        pu puVar = this.w;
+        if (puVar == null || !puVar.containsKey(str)) {
+            return null;
+        }
+        return new al3(this.w.get(str), (byte) 22);
     }
 
-    public final void G() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        z87 z87Var = this.x;
-        ArrayList arrayList2 = z87Var.x;
-        Context context = z87Var.H;
-        ArrayList arrayList3 = z87Var.w;
-        this.r = new v87(z87Var.r, 1);
-        ArrayList arrayList4 = z87Var.s;
-        boolean z = false;
-        if (arrayList4.isEmpty()) {
-            arrayList.add(new v87(z87Var.r, 3));
-        } else {
-            int size = arrayList4.size();
+    public final q87 c() {
+        z87.b();
+        return this.a.a;
+    }
+
+    public final boolean d() {
+        z87.b();
+        x87 x87Var = z87.c().v;
+        if (x87Var == null) {
+            ujd.b("There is no default route.  The media router has not yet been fully initialized.");
+            return false;
+        }
+        if (x87Var == this || this.n == 3) {
+            return true;
+        }
+        return TextUtils.equals(((ComponentName) ((jc5) c().d).b).getPackageName(), "android") && m("android.media.intent.category.LIVE_AUDIO") && !m("android.media.intent.category.LIVE_VIDEO");
+    }
+
+    public final boolean e() {
+        return DesugarCollections.unmodifiableList(this.v).size() >= 1;
+    }
+
+    public final boolean f() {
+        return this.u != null && this.g;
+    }
+
+    public final boolean g() {
+        z87.b();
+        return z87.c().e() == this;
+    }
+
+    public final boolean h(r87 r87Var) {
+        if (r87Var == null) {
+            no6.j("selector must not be null");
+            return false;
+        }
+        z87.b();
+        r87Var.a();
+        if (!r87Var.b.isEmpty()) {
+            ArrayList arrayList = this.k;
+            int size = arrayList.size();
             int i = 0;
             while (i < size) {
-                Object obj = arrayList4.get(i);
+                Object obj = arrayList.get(i);
                 i++;
-                arrayList.add(new v87((l97) obj, 3));
-            }
-        }
-        if (!arrayList3.isEmpty()) {
-            int size2 = arrayList3.size();
-            boolean z2 = false;
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList3.get(i2);
-                i2++;
-                l97 l97Var = (l97) obj2;
-                if (!arrayList4.contains(l97Var)) {
-                    if (!z2) {
-                        z87Var.r.getClass();
-                        c97 a = l97.a();
-                        String j = a != null ? a.j() : null;
-                        if (TextUtils.isEmpty(j)) {
-                            j = context.getString(R.string.mr_dialog_groupable_header);
+                IntentFilter intentFilter = (IntentFilter) obj;
+                if (intentFilter != null) {
+                    Iterator it = r87Var.b.iterator();
+                    while (it.hasNext()) {
+                        if (intentFilter.hasCategory((String) it.next())) {
+                            return true;
                         }
-                        arrayList.add(new v87(j, 2));
-                        z2 = true;
                     }
-                    arrayList.add(new v87(l97Var, 3));
                 }
             }
         }
-        if (!arrayList2.isEmpty()) {
-            int size3 = arrayList2.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList2.get(i3);
-                i3++;
-                l97 l97Var2 = (l97) obj3;
-                l97 l97Var3 = z87Var.r;
-                if (l97Var3 != l97Var2) {
-                    if (!z) {
-                        l97Var3.getClass();
-                        c97 a2 = l97.a();
-                        String k = a2 != null ? a2.k() : null;
-                        if (TextUtils.isEmpty(k)) {
-                            k = context.getString(R.string.mr_dialog_transferable_header);
-                        }
-                        arrayList.add(new v87(k, 2));
-                        z = true;
-                    }
-                    arrayList.add(new v87(l97Var2, 4));
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x00f8, code lost:
+    
+        if (r5.hasNext() == false) goto L60;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(t77 t77Var) {
+        int i;
+        int i2;
+        x87 x87Var;
+        int countActions;
+        int i3 = 0;
+        if (this.u != t77Var) {
+            this.u = t77Var;
+            if (t77Var != null) {
+                Bundle bundle = t77Var.a;
+                if (Objects.equals(this.d, bundle.getString("name"))) {
+                    i = 0;
+                } else {
+                    this.d = bundle.getString("name");
+                    i = 1;
                 }
+                if (!Objects.equals(this.e, bundle.getString("status"))) {
+                    this.e = bundle.getString("status");
+                    i = 1;
+                }
+                Uri uri = this.f;
+                String string = bundle.getString("iconUri");
+                if (!Objects.equals(uri, string == null ? null : Uri.parse(string))) {
+                    String string2 = bundle.getString("iconUri");
+                    this.f = string2 == null ? null : Uri.parse(string2);
+                    i = 1;
+                }
+                if (this.g != bundle.getBoolean("enabled", true)) {
+                    this.g = bundle.getBoolean("enabled", true);
+                    i = 1;
+                }
+                if (this.i != bundle.getInt("connectionState", 0)) {
+                    this.i = bundle.getInt("connectionState", 0);
+                    i = 1;
+                }
+                ArrayList b = t77Var.b();
+                ArrayList arrayList = this.k;
+                if (arrayList != b) {
+                    ListIterator listIterator = arrayList.listIterator();
+                    ListIterator listIterator2 = b.listIterator();
+                    loop0: while (listIterator.hasNext() && listIterator2.hasNext()) {
+                        IntentFilter intentFilter = (IntentFilter) listIterator.next();
+                        IntentFilter intentFilter2 = (IntentFilter) listIterator2.next();
+                        if (intentFilter != intentFilter2) {
+                            if (intentFilter == null || intentFilter2 == null || (countActions = intentFilter.countActions()) != intentFilter2.countActions()) {
+                                break;
+                            }
+                            int i4 = 0;
+                            while (true) {
+                                if (i4 < countActions) {
+                                    if (!intentFilter.getAction(i4).equals(intentFilter2.getAction(i4))) {
+                                        break loop0;
+                                    }
+                                    i4++;
+                                } else {
+                                    int countCategories = intentFilter.countCategories();
+                                    if (countCategories != intentFilter2.countCategories()) {
+                                        break;
+                                    }
+                                    for (int i5 = 0; i5 < countCategories; i5++) {
+                                        if (!intentFilter.getCategory(i5).equals(intentFilter2.getCategory(i5))) {
+                                            break loop0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (!listIterator.hasNext()) {
+                    }
+                    arrayList.clear();
+                    arrayList.addAll(t77Var.b());
+                    i = 1;
+                }
+                if (this.l != bundle.getInt("playbackType", 1)) {
+                    this.l = bundle.getInt("playbackType", 1);
+                    i = 1;
+                }
+                if (this.m != bundle.getInt("playbackStream", -1)) {
+                    this.m = bundle.getInt("playbackStream", -1);
+                    i = 1;
+                }
+                if (this.n != bundle.getInt("deviceType")) {
+                    this.n = bundle.getInt("deviceType");
+                    i = 1;
+                }
+                int i6 = 3;
+                if (this.o != bundle.getInt("volumeHandling", 0)) {
+                    this.o = bundle.getInt("volumeHandling", 0);
+                    i = 3;
+                }
+                if (this.p != bundle.getInt("volume")) {
+                    this.p = bundle.getInt("volume");
+                    i = 3;
+                }
+                if (this.q != bundle.getInt("volumeMax")) {
+                    this.q = bundle.getInt("volumeMax");
+                } else {
+                    i6 = i;
+                }
+                if (this.r != bundle.getInt("presentationDisplayId", -1)) {
+                    this.r = bundle.getInt("presentationDisplayId", -1);
+                    i6 |= 5;
+                }
+                if (!Objects.equals(this.s, bundle.getBundle("extras"))) {
+                    this.s = bundle.getBundle("extras");
+                    i6 |= 1;
+                }
+                if (!Objects.equals(this.t, (IntentSender) bundle.getParcelable("settingsIntent"))) {
+                    this.t = (IntentSender) bundle.getParcelable("settingsIntent");
+                    i6 |= 1;
+                }
+                if (this.j != bundle.getBoolean("canDisconnect", false)) {
+                    this.j = bundle.getBoolean("canDisconnect", false);
+                    i6 |= 5;
+                }
+                ArrayList c = t77Var.c();
+                ArrayList arrayList2 = new ArrayList();
+                boolean z = c.size() != this.v.size();
+                if (!c.isEmpty()) {
+                    ob5 c2 = z87.c();
+                    int size = c.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj = c.get(i7);
+                        i7++;
+                        c2.getClass();
+                        String str = (String) c2.k.get(new hd8(((ComponentName) this.a.d.b).flattenToShortString(), (String) obj));
+                        ArrayList arrayList3 = c2.j;
+                        int size2 = arrayList3.size();
+                        int i8 = i3;
+                        while (true) {
+                            if (i8 >= size2) {
+                                i2 = i3;
+                                x87Var = null;
+                                break;
+                            }
+                            Object obj2 = arrayList3.get(i8);
+                            i8++;
+                            x87Var = (x87) obj2;
+                            i2 = i3;
+                            if (x87Var.c.equals(str)) {
+                                break;
+                            }
+                            i3 = i2;
+                        }
+                        if (x87Var != null) {
+                            arrayList2.add(x87Var);
+                            if (!z && !this.v.contains(x87Var)) {
+                                z = true;
+                            }
+                        }
+                        i3 = i2;
+                    }
+                }
+                if (!z) {
+                    return i6;
+                }
+                this.v = arrayList2;
+                return i6 | 1;
             }
         }
-        F();
+        return 0;
     }
 
-    @Override // to9
-    public final int b() {
-        return this.c.size() + 1;
-    }
-
-    @Override // to9
-    public final int d(int i) {
-        v87 v87Var;
-        if (i == 0) {
-            v87Var = this.r;
+    public final void j(int i) {
+        p87 p87Var;
+        p87 p87Var2;
+        z87.b();
+        ob5 c = z87.c();
+        int min = Math.min(this.q, Math.max(0, i));
+        HashMap hashMap = c.b;
+        if (this == c.d && (p87Var2 = c.e) != null) {
+            p87Var2.f(min);
         } else {
-            v87Var = (v87) this.c.get(i - 1);
-        }
-        return v87Var.b;
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        bl3 b;
-        b97 b97Var;
-        ArrayList arrayList = this.c;
-        byte b2 = (i == 0 ? this.r : (v87) arrayList.get(i - 1)).b;
-        boolean z = true;
-        v87 v87Var = i == 0 ? this.r : (v87) arrayList.get(i - 1);
-        z87 z87Var = this.x;
-        int i2 = 0;
-        if (b2 == 1) {
-            z87Var.P.put(((l97) v87Var.a).c, (r87) pp9Var);
-            t87 t87Var = (t87) pp9Var;
-            View view = t87Var.a;
-            z87 z87Var2 = t87Var.B.x;
-            if (z87Var2.m0 && DesugarCollections.unmodifiableList(z87Var2.r.v).size() > 1) {
-                i2 = t87Var.A;
-            }
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            layoutParams.height = i2;
-            view.setLayoutParams(layoutParams);
-            l97 l97Var = (l97) v87Var.a;
-            t87Var.t(l97Var);
-            t87Var.z.setText(l97Var.d);
-            return;
-        }
-        if (b2 == 2) {
-            ((u87) pp9Var).v.setText(v87Var.a.toString());
-            return;
-        }
-        if (b2 != 3) {
-            if (b2 != 4) {
-                dld.a();
+            if (hashMap.isEmpty() || (p87Var = (p87) hashMap.get(this.c)) == null) {
                 return;
             }
-            s87 s87Var = (s87) pp9Var;
-            View view2 = s87Var.v;
-            l97 l97Var2 = (l97) v87Var.a;
-            s87Var.A = l97Var2;
-            ImageView imageView = s87Var.w;
-            imageView.setVisibility(0);
-            s87Var.x.setVisibility(4);
-            x87 x87Var = s87Var.B;
-            List unmodifiableList = DesugarCollections.unmodifiableList(x87Var.x.r.v);
-            view2.setAlpha((unmodifiableList.size() == 1 && unmodifiableList.get(0) == l97Var2) ? s87Var.z : 1.0f);
-            view2.setOnClickListener(new h6(s87Var, (byte) 11));
-            imageView.setImageDrawable(x87Var.E(l97Var2));
-            s87Var.y.setText(l97Var2.d);
-            return;
+            p87Var.f(min);
         }
-        z87Var.P.put(((l97) v87Var.a).c, (r87) pp9Var);
-        w87 w87Var = (w87) pp9Var;
-        float f = w87Var.F;
-        h6 h6Var = w87Var.H;
-        ImageView imageView2 = w87Var.A;
-        View view3 = w87Var.z;
-        CheckBox checkBox = w87Var.E;
-        l97 l97Var3 = (l97) v87Var.a;
-        x87 x87Var2 = w87Var.I;
-        z87 z87Var3 = x87Var2.x;
-        if (l97Var3 == z87Var3.r && DesugarCollections.unmodifiableList(l97Var3.v).size() > 0) {
-            Iterator it = DesugarCollections.unmodifiableList(l97Var3.v).iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
+    }
+
+    public final void k(int i) {
+        p87 p87Var;
+        p87 p87Var2;
+        z87.b();
+        if (i != 0) {
+            ob5 c = z87.c();
+            HashMap hashMap = c.b;
+            if (this == c.d && (p87Var2 = c.e) != null) {
+                p87Var2.i(i);
+            } else {
+                if (hashMap.isEmpty() || (p87Var = (p87) hashMap.get(this.c)) == null) {
+                    return;
                 }
-                l97 l97Var4 = (l97) it.next();
-                if (!z87Var3.w.contains(l97Var4)) {
-                    l97Var3 = l97Var4;
-                    break;
+                p87Var.i(i);
+            }
+        }
+    }
+
+    public final void l() {
+        z87.b();
+        z87.c().i(this, 3);
+    }
+
+    public final boolean m(String str) {
+        z87.b();
+        ArrayList arrayList = this.k;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((IntentFilter) obj).hasCategory(str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void n(ArrayList arrayList) {
+        this.v.clear();
+        pu puVar = this.w;
+        int i = 0;
+        if (puVar == null) {
+            puVar = new pu(0);
+            this.w = puVar;
+        }
+        puVar.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            n87 n87Var = (n87) obj;
+            x87 a = this.a.a(n87Var.a.d());
+            if (a != null) {
+                this.w.put(a.c, n87Var);
+                int i2 = n87Var.b;
+                if (i2 == 2 || i2 == 3) {
+                    this.v.add(a);
                 }
             }
         }
-        w87Var.t(l97Var3);
-        imageView2.setImageDrawable(x87Var2.E(l97Var3));
-        w87Var.C.setText(l97Var3.d);
-        checkBox.setVisibility(0);
-        boolean v = w87Var.v(l97Var3);
-        boolean z2 = !z87Var3.y.contains(l97Var3) && (!w87Var.v(l97Var3) || DesugarCollections.unmodifiableList(z87Var3.r.v).size() >= 2) && (!w87Var.v(l97Var3) || ((b = z87Var3.r.b(l97Var3)) != null && ((b97Var = (b97) b.b) == null || b97Var.c)));
-        checkBox.setChecked(v);
-        w87Var.B.setVisibility(4);
-        imageView2.setVisibility(0);
-        view3.setEnabled(z2);
-        checkBox.setEnabled(z2);
-        w87Var.w.setEnabled(z2 || v);
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = w87Var.x;
-        if (!z2 && !v) {
-            z = false;
-        }
-        mediaRouteVolumeSlider.setEnabled(z);
-        view3.setOnClickListener(h6Var);
-        checkBox.setOnClickListener(h6Var);
-        RelativeLayout relativeLayout = w87Var.D;
-        if (v && !w87Var.v.e()) {
-            i2 = w87Var.G;
-        }
-        ViewGroup.LayoutParams layoutParams2 = relativeLayout.getLayoutParams();
-        layoutParams2.height = i2;
-        relativeLayout.setLayoutParams(layoutParams2);
-        view3.setAlpha((z2 || v) ? 1.0f : f);
-        checkBox.setAlpha((z2 || !v) ? 1.0f : f);
+        z87.c().a.b(q28.h4, this);
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i == 1) {
-            return new t87(this, layoutInflater.inflate(R.layout.mr_cast_group_volume_item, viewGroup, false));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
+        sb.append(this.c);
+        sb.append(", name=");
+        sb.append(this.d);
+        sb.append(", description=");
+        sb.append(this.e);
+        sb.append(", iconUri=");
+        sb.append(this.f);
+        sb.append(", enabled=");
+        sb.append(this.g);
+        sb.append(", isSystemRoute=");
+        sb.append(this.h);
+        sb.append(", connectionState=");
+        sb.append(this.i);
+        sb.append(", canDisconnect=");
+        sb.append(this.j);
+        sb.append(", playbackType=");
+        sb.append(this.l);
+        sb.append(", playbackStream=");
+        sb.append(this.m);
+        sb.append(", deviceType=");
+        sb.append(this.n);
+        sb.append(", volumeHandling=");
+        sb.append(this.o);
+        sb.append(", volume=");
+        sb.append(this.p);
+        sb.append(", volumeMax=");
+        sb.append(this.q);
+        sb.append(", presentationDisplayId=");
+        sb.append(this.r);
+        sb.append(", extras=");
+        sb.append(this.s);
+        sb.append(", settingsIntent=");
+        sb.append(this.t);
+        sb.append(", providerPackageName=");
+        sb.append(((ComponentName) this.a.d.b).getPackageName());
+        if (e()) {
+            sb.append(", members=[");
+            int size = this.v.size();
+            for (int i = 0; i < size; i++) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                if (this.v.get(i) != this) {
+                    sb.append(((x87) this.v.get(i)).c);
+                }
+            }
+            sb.append(']');
         }
-        if (i == 2) {
-            return new u87(layoutInflater.inflate(R.layout.mr_cast_header_item, viewGroup, false));
-        }
-        if (i == 3) {
-            return new w87(this, layoutInflater.inflate(R.layout.mr_cast_route_item, viewGroup, false));
-        }
-        if (i == 4) {
-            return new s87(this, layoutInflater.inflate(R.layout.mr_cast_group_item, viewGroup, false));
-        }
-        dld.a();
-        return null;
+        sb.append(" }");
+        return sb.toString();
     }
 }

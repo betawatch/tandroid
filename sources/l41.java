@@ -1,75 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class l41 extends u41 {
-    private k41 button;
-    private int childrenMeasuredWidth;
-    krd resourcesProvider;
-    public j51 timerView;
-    private boolean wrapWidth;
+public interface l41 {
+    boolean a();
 
-    public l41(Context context, krd krdVar) {
-        super(context, krdVar);
-        this.resourcesProvider = krdVar;
-    }
+    void b(float f);
 
-    public k41 getButton() {
-        return this.button;
-    }
+    void c(p51 p51Var);
 
-    @Override // android.view.ViewGroup
-    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        k41 k41Var = this.button;
-        if (k41Var != null && view != k41Var) {
-            i2 = xr1.h(12.0f, k41Var.getMeasuredWidth(), i2);
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-        if (view != this.button) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
-        }
-    }
+    boolean d();
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        this.childrenMeasuredWidth = 0;
-        if (this.wrapWidth) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
-        }
-        super.onMeasure(i, i2);
-        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
-            return;
-        }
-        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
-    }
+    int e(int i);
 
-    public void setButton(k41 k41Var) {
-        k41 k41Var2 = this.button;
-        if (k41Var2 != null) {
-            removeCallback(k41Var2);
-            removeView(this.button);
-        }
-        this.button = k41Var;
-        if (k41Var != null) {
-            addCallback(k41Var);
-            addView(k41Var, 0, tzg.h(-2.0f, -2.0f, 8388629));
-        }
-    }
+    boolean f(int i);
 
-    public void setTimer() {
-        j51 j51Var = new j51(getContext(), this.resourcesProvider);
-        this.timerView = j51Var;
-        j51Var.b = 5000L;
-        addView(j51Var, tzg.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
+    void g(p51 p51Var);
 
-    public void setWrapWidth() {
-        this.wrapWidth = true;
-    }
+    int h(int i);
 }

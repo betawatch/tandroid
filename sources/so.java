@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class so extends kt4 {
+public final class so extends jt4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,7 +14,7 @@ public final class so extends kt4 {
         this.b = obj;
     }
 
-    @Override // kt4
+    @Override // jt4
     public final float a(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
@@ -28,11 +28,11 @@ public final class so extends kt4 {
                 }
                 return 0.0f;
             default:
-                return ((mt4) obj2).a;
+                return ((lt4) obj2).a;
         }
     }
 
-    @Override // kt4
+    @Override // jt4
     public final void b(Object obj, float f) {
         byte b = this.a;
         Object obj2 = this.b;
@@ -49,7 +49,7 @@ public final class so extends kt4 {
                 }
                 break;
             default:
-                ((mt4) obj2).a = f;
+                ((lt4) obj2).a = f;
                 break;
         }
     }

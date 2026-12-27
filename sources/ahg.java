@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ahg implements t68 {
-    public static final ahg a = new ahg();
+public final class ahg extends rhg {
+    public final char[] e;
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)), 6)));
+    public ahg(ugg uggVar) {
+        super(uggVar, (Character) null);
+        this.e = new char[512];
+        if (uggVar.b.length != 16) {
+            le8.d();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = uggVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // rhg
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        sbh.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw null;
     }
 }

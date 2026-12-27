@@ -1,27 +1,12 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class f5c extends e5c {
-    public TLRPC.InputDocument id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputStickeredMediaDocument";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = TLRPC.InputDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(70813275);
-        this.id.serializeToStream(outputSerializedData);
+public abstract class f5c extends TLObject {
+    public static f5c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (f5c) TLObject.TLdeserialize("PasswordKdfAlgo", i != -732254058 ? i != 982592842 ? null : new g5c() : new h5c(), inputSerializedData, i, z);
     }
 }

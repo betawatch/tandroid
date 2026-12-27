@@ -1,55 +1,111 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class q52 extends j2f {
-    public final /* synthetic */ byte x;
-    public final /* synthetic */ no9 y;
+public final class q52 extends g42 {
+    public cw M;
+    public int N;
+    public o52 O;
+    public c11 P;
+    public byte Q;
+    public fy2 R;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q52(c11 c11Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = c11Var;
-    }
-
-    @Override // j2f
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        no9 no9Var = this.y;
-        switch (b) {
-            case 0:
-                gy2 gy2Var = ((r52) ((c11) no9Var).f).R;
-                if (gy2Var != null) {
-                    gy2Var.accept(obj);
-                    break;
-                }
-                break;
-            case 1:
-                ((i3f) no9Var).d.N0(this, obj, i);
-                break;
-            default:
-                ((j3f) no9Var).I.presentFragment(new jud(obj, null, true));
-                break;
+    @Override // g42
+    public final void L(int i, int i2) {
+        cw cwVar = this.M;
+        c11 c11Var = this.P;
+        s42 s42Var = this.d;
+        if (s42Var.m()) {
+            this.Q = (byte) 4;
+        } else if (s42Var.o()) {
+            this.Q = (byte) 4;
+        } else {
+            this.Q = (byte) 3;
+        }
+        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = s42Var.N0();
+        int M = ((i - an.M(12.0f)) - an.M(10.0f)) / this.Q;
+        if (this.N != M) {
+            this.N = M;
+            c11Var.f();
+        }
+        this.O.x1(Math.max(1, ((this.Q - 1) * an.M(5.0f)) + (M * this.Q)));
+        ((ArrayList) c11Var.e).size();
+        s42Var.N0();
+        int M2 = (s42Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - an.M(52.0f);
+        if (M2 < 0) {
+            M2 = 0;
+        }
+        if (cwVar.getPaddingTop() != M2) {
+            cwVar.setPadding(an.M(6.0f), M2, an.M(6.0f), an.M(48.0f));
         }
     }
 
-    @Override // j2f
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((i3f) this.y).d.O0(this, obj, i);
-            default:
-                return super.b(obj, i);
+    @Override // g42
+    public final void T(g42 g42Var) {
+        try {
+            this.d.k2.getTitleTextView().setBuildFullLayout(true);
+        } catch (Exception unused) {
         }
+        setHeaderTitle(oo6.M0(2131745219, null));
+        this.O.g1(0, 0);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q52(no9 no9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = no9Var;
+    @Override // g42
+    public final void V() {
+        this.M.E0(0);
+    }
+
+    @Override // g42
+    public int getCurrentItemTop() {
+        cw cwVar = this.M;
+        if (cwVar.getChildCount() <= 0) {
+            cwVar.setTopGlowOffset(cwVar.getPaddingTop());
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = cwVar.getChildAt(0);
+        zm9 zm9Var = (zm9) cwVar.J(childAt);
+        int top = childAt.getTop();
+        int M = an.M(7.0f);
+        if (top < an.M(7.0f) || zm9Var == null || zm9Var.b() != 0) {
+            top = M;
+        }
+        cwVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override // g42
+    public int getFirstOffset() {
+        return an.M(56.0f) + getListTopPadding();
+    }
+
+    @Override // g42
+    public int getListTopPadding() {
+        return this.M.getPaddingTop();
+    }
+
+    @Override // g42
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.M);
+    }
+
+    @Override // g42
+    public final int r() {
+        return 1;
+    }
+
+    public void setDelegate(fy2 fy2Var) {
+        this.R = fy2Var;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+        invalidate();
     }
 }

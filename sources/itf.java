@@ -1,60 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class itf extends vtf {
-    public final transient vtf r;
+public abstract /* synthetic */ class itf {
+    public static final /* synthetic */ int a = 0;
 
-    public itf(vtf vtfVar) {
-        super((byte) 4);
-        this.r = vtfVar;
+    static {
+        int i = ntf.G;
     }
 
-    @Override // vtf, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        vtf vtfVar = this.r;
-        gdh.a(i, vtfVar.size());
-        return vtfVar.get((vtfVar.size() - 1) - i);
-    }
-
-    @Override // vtf, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    public static String a(Exception exc) {
+        if (exc == null) {
+            return null;
         }
-        return -1;
-    }
-
-    @Override // vtf, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
+        try {
+            String simpleName = exc.getClass().getSimpleName();
+            String message = exc.getMessage();
+            if (message == null) {
+                message = "";
+            }
+            String str = simpleName + ":" + message;
+            int i = grf.a;
+            return str.length() > 40 ? str.substring(0, 40) : str;
+        } catch (Throwable th) {
+            grf.i("BillingLogger", "Unable to get truncated exception info", th);
+            return null;
         }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
+    public static krg b(int i, int i2, yk0 yk0Var, String str, iug iugVar) {
+        try {
+            rsg s = ktg.s();
+            int i3 = yk0Var.a;
+            s.b();
+            ktg.r((ktg) s.b, i3);
+            String str2 = yk0Var.c;
+            s.b();
+            ktg.o((ktg) s.b, str2);
+            int i4 = yk0Var.b;
+            if (i4 != 0) {
+                s.b();
+                ktg.p((ktg) s.b, i4);
+            }
+            if (i != 0) {
+                s.b();
+                ktg.q((ktg) s.b, i);
+            }
+            if (str != null) {
+                s.b();
+                ktg.n((ktg) s.b, str);
+            }
+            yqg u = krg.u();
+            u.c(s);
+            u.b();
+            krg.t((krg) u.b, i2);
+            if (!iugVar.equals(iug.b)) {
+                u.b();
+                krg.p((krg) u.b, iugVar);
+            }
+            return (krg) u.a();
+        } catch (Throwable th) {
+            grf.i("BillingLogger", "Unable to create logging payload", th);
+            return null;
+        }
     }
 
-    @Override // vtf
-    public final vtf y() {
-        return this.r;
-    }
-
-    @Override // vtf, java.util.List
-    /* renamed from: z */
-    public final vtf subList(int i, int i2) {
-        vtf vtfVar = this.r;
-        gdh.b(i, i2, vtfVar.size());
-        return vtfVar.subList(vtfVar.size() - i2, vtfVar.size() - i).y();
+    public static ksg c(int i, iug iugVar) {
+        try {
+            srg s = ksg.s();
+            s.b();
+            ksg.r((ksg) s.b, i);
+            if (!iugVar.equals(iug.b)) {
+                s.b();
+                ksg.o((ksg) s.b, iugVar);
+            }
+            return (ksg) s.a();
+        } catch (Exception e) {
+            grf.i("BillingLogger", "Unable to create logging payload", e);
+            return null;
+        }
     }
 }

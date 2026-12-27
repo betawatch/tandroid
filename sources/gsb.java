@@ -1,39 +1,53 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gsb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ksb b;
+public final class gsb extends kh3 {
+    public final /* synthetic */ lsb F;
 
-    public /* synthetic */ gsb(ksb ksbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
+    public gsb(lsb lsbVar) {
+        this.F = lsbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                t8d t8dVar = new t8d();
-                t8dVar.message = ksbVar.S1.d.getText().toString();
-                ksbVar.c2 = ConnectionsManager.getInstance(ksbVar.a).sendRequest(t8dVar, new sja(ksbVar, (byte) 12));
-                break;
-            case 1:
-                ksbVar.Y0();
-                break;
-            default:
-                q04 q04Var = ksbVar.S1;
-                if (ksbVar.isShowing()) {
-                    q04Var.d.requestFocus();
-                    an.J3(q04Var.d);
-                    break;
-                }
-                break;
-        }
+    @Override // kh3
+    public final void M() {
+        lsb lsbVar = this.F;
+        qsb qsbVar = lsbVar.d0;
+        int i = qsb.W1;
+        qsbVar.b.invalidate();
+        lsbVar.e.invalidate();
+    }
+
+    @Override // kh3
+    public final void O() {
+        lsb lsbVar = this.F;
+        qsb qsbVar = lsbVar.d0;
+        int i = qsb.W1;
+        qsbVar.b.invalidate();
+        lsbVar.e.invalidate();
+    }
+
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        lsb lsbVar = this.F;
+        qsb qsbVar = lsbVar.d0;
+        int i = qsb.W1;
+        qsbVar.b.invalidate();
+        lsbVar.e.invalidate();
+        lsbVar.f.invalidate();
+    }
+
+    @Override // kh3
+    public final void Q() {
+        lsb lsbVar = this.F;
+        qsb qsbVar = lsbVar.d0;
+        int i = qsb.W1;
+        qsbVar.b.invalidate();
+        lsbVar.e.invalidate();
+    }
+
+    @Override // h4b
+    public final boolean t(qo9 qo9Var) {
+        return true;
     }
 }

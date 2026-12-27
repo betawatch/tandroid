@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class su extends szf {
+public abstract class su extends iyf {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class su extends szf {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            xwb.a(sb, obj, null);
+            zvb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,16 +76,16 @@ public abstract class su extends szf {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return s94.a;
+            return r94.a;
         }
         int i = 0;
         if (length == 1) {
-            return cq2.a(Long.valueOf(jArr[0]));
+            return bq2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = kuf.f(i, 1, jArr[i], arrayList);
+            i = vsf.f(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class su extends szf {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new iu(objArr)) : cq2.a(objArr[0]) : s94.a;
+        return length != 0 ? length != 1 ? new ArrayList(new iu(objArr)) : bq2.a(objArr[0]) : r94.a;
     }
 }

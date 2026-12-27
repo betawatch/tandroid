@@ -1,13 +1,14 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface tp3 {
-    boolean I();
+public final class tp3 extends TLRPC.Dialog {
+    public final byte a;
 
-    boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar);
-
-    boolean w(zp3 zp3Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public tp3(int i) {
+        this.a = i;
+    }
 }

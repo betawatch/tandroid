@@ -1,26 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wef extends c4 {
-    public static final Parcelable.Creator<wef> CREATOR = new bdf((byte) 11);
-    public final int a;
-    public final lff b;
+public abstract class wef {
+    public static final ek0 a = new ek0("GoogleSignInCommon", new String[0]);
 
-    public wef(int i, lff lffVar) {
-        this.a = i;
-        this.b = lffVar;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.k(parcel, 2, this.b, i);
-        g6h.s(parcel, r);
+    public static void b(Context context) {
+        xef.d1(context).m1();
+        Set set = zb5.a;
+        synchronized (set) {
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((zb5) it.next()).b();
+        }
+        ac5.a();
     }
 }

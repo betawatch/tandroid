@@ -4,66 +4,42 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class iac extends x9c {
-    public long chat_instance;
-    public String chat_type;
-    public byte[] data;
+public final class iac extends p8c {
     private int flags;
-    public int msg_id;
-    public TLRPC.Peer peer;
-    public long query_id;
-    public qgc query_type;
-    public long user_id;
-    public TL_wallet.card wallet_card;
-    public long widget_id;
+    public TLRPC.DialogPeer peer;
+    public TLRPC.Peer saved_peer_id;
+    public boolean unread;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateBotWidgetQuery";
+        return "updateDialogUnreadMark";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.query_type = qgc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.chat_instance = inputSerializedData.readInt64(z);
-        this.chat_type = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.widget_id = inputSerializedData.readInt64(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unread = TLObject.hasFlag(readInt32, 1);
+        this.peer = TLRPC.DialogPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1284243864);
-        int flag = TLObject.setFlag(this.flags, 2, this.wallet_card != null);
+        outputSerializedData.writeInt32(-1235684802);
+        int flag = TLObject.setFlag(this.flags, 1, this.unread);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.query_id);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.user_id);
+        int flag2 = TLObject.setFlag(flag, 2, this.saved_peer_id != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.chat_instance);
-        outputSerializedData.writeString(this.chat_type);
-        outputSerializedData.writeByteArray(this.data);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.widget_id);
-        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card.serializeToStream(outputSerializedData);
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
     }
 }

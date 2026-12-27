@@ -1,149 +1,75 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import org.telegram.messenger.ImageReceiver;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class nvb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ewb b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class nvb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<nvb> CREATOR = new aa7((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ nvb(ewb ewbVar, byte b) {
-        this.a = b;
-        this.b = ewbVar;
+    static {
+        String str = ufe.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        fn8 x;
-        vj9 vj9Var;
-        byte b = this.a;
-        ewb ewbVar = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                bwb bwbVar = ewbVar.w0;
-                tvb tvbVar = ewbVar.w;
-                if (tvbVar != null) {
-                    tvbVar.a(true);
-                }
-                ewbVar.l();
-                ewbVar.M0.e();
-                zv9 zv9Var = ewbVar.x1;
-                if (zv9Var != null) {
-                    zv9Var.b();
-                    an.F2(ewbVar.x1);
-                    ewbVar.x1 = null;
-                }
-                ImageReceiver imageReceiver = bwbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.u0(true, true);
-                    bwbVar.b = null;
-                }
-                ImageReceiver imageReceiver2 = bwbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.setAlpha(1.0f);
-                    bwbVar.c.u0(true, true);
-                }
-                if (bwbVar.d != null && (x = ewbVar.x()) != null && (vj9Var = x.S0.d) != null) {
-                    vj9 vj9Var2 = bwbVar.d;
-                    vj9Var2.getClass();
-                    vj9Var2.c = vj9Var.c;
-                    vj9Var2.f = vj9Var.f;
-                    vj9Var2.b = vj9Var.b;
-                    vj9Var2.a = System.currentTimeMillis();
-                    vj9Var2.c();
-                }
-                s50 s50Var = ewbVar.J0;
-                if (s50Var != null) {
-                    s50Var.m();
-                }
-                SurfaceView surfaceView = ewbVar.G0;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(4);
-                }
-                ewbVar.M();
-                try {
-                    an.h3(new oub(this, (byte) 3));
-                } catch (Exception unused) {
-                }
-                ewbVar.q0 = false;
-                ewbVar.d = false;
-                pm8 pm8Var = ewbVar.r1;
-                if (pm8Var != null) {
-                    pm8Var.run();
-                    ewbVar.r1 = null;
-                    break;
-                }
-                break;
-            case 1:
-                ewbVar.L = null;
-                ewbVar.d0 = 0.0f;
-                ewbVar.h0 = 0.0f;
-                uvb uvbVar = ewbVar.r0;
-                fn8 currentPeerView = uvbVar != null ? uvbVar.getCurrentPeerView() : null;
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
-                break;
-            default:
-                bwb bwbVar2 = ewbVar.w0;
-                ewbVar.Y = 1.0f;
-                ewbVar.l();
-                ewb.A1 = false;
-                tvb tvbVar2 = ewbVar.w;
-                if (tvbVar2 != null) {
-                    tvbVar2.a(true);
-                }
-                svb svbVar = ewbVar.s;
-                if (svbVar != null) {
-                    svbVar.invalidate();
-                }
-                ImageReceiver imageReceiver3 = bwbVar2.b;
-                if (imageReceiver3 != null && !ewbVar.d) {
-                    imageReceiver3.u0(true, true);
-                    bwbVar2.b = null;
-                }
-                ImageReceiver imageReceiver4 = bwbVar2.c;
-                if (imageReceiver4 != null && !ewbVar.d) {
-                    imageReceiver4.setAlpha(1.0f);
-                    bwbVar2.c.u0(true, true);
-                    bwbVar2.c = null;
-                }
-                fn8 x2 = ewbVar.x();
-                if (x2 != null) {
-                    x2.W0(false);
-                }
-                ym6 ym6Var = ewbVar.E0;
-                if (ym6Var != null) {
-                    ym6Var.F((1.0f - ewbVar.Z) * ewbVar.Y);
-                }
-                if (ewbVar.z1) {
-                    ewbVar.z1 = false;
-                    ewbVar.n();
-                    an.i3(new pm8(ewbVar, b2), 30L);
-                } else if (!pxa.S) {
-                    if (ewbVar.x1 == null && ewbVar.w != null) {
-                        zv9 zv9Var2 = new zv9(ewbVar.w.getContext(), ewbVar.s);
-                        ewbVar.x1 = zv9Var2;
-                        zv9Var2.setAlpha(0.0f);
-                        ewbVar.w.addView(ewbVar.x1);
-                    }
-                    zv9 zv9Var3 = ewbVar.x1;
-                    if (zv9Var3 != null) {
-                        zv9Var3.setOnClickListener(new nta(this, (byte) 23));
-                        ewbVar.x1.animate().alpha(1.0f).setDuration(150L).setListener(new xvb(this, b2)).start();
-                    }
-                    pxa.H(true);
-                }
-                ewbVar.U();
-                ewbVar.M0.e();
-                break;
+    public nvb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        nvb nvbVar = (nvb) obj;
+        int i = this.a - nvbVar.a;
+        return (i == 0 && (i = this.b - nvbVar.b) == 0) ? this.c - nvbVar.c : i;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && nvb.class == obj.getClass()) {
+            nvb nvbVar = (nvb) obj;
+            if (this.a == nvbVar.a && this.b == nvbVar.b && this.c == nvbVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
+
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public nvb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

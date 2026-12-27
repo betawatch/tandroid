@@ -1,22 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ttd extends jud {
-    public final /* synthetic */ rx1 p2;
-    public final /* synthetic */ boolean q2;
+import android.os.Handler;
+import android.os.Looper;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ttd(Object obj, rx1 rx1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = rx1Var;
-        this.q2 = z;
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class ttd {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        px1 px1Var = this.p2.Na;
-        px1Var.s(px1Var.f, px1Var.g, false, Boolean.valueOf(this.q2), false);
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
+        }
     }
 }

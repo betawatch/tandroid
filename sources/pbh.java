@@ -1,72 +1,74 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pbh extends c4 {
-    public static final Parcelable.Creator<pbh> CREATOR = new vbh((byte) 6);
-    public final int a;
-    public final Bundle b;
+public enum pbh {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    H(12),
+    I(13),
+    J(14),
+    K(15),
+    L(16),
+    M(17),
+    N(18),
+    O(19),
+    P(20),
+    Q(21),
+    R(22),
+    S(23),
+    T(24),
+    U(25),
+    V(26),
+    W(27),
+    X(28),
+    Y(29),
+    Z(30),
+    a0(31),
+    b0(32),
+    c0(33),
+    d0(34),
+    e0(35),
+    f0(36),
+    g0(37),
+    h0(38),
+    i0(39),
+    j0(40),
+    k0(41),
+    l0(42),
+    m0(43),
+    n0(44),
+    o0(45),
+    p0(46),
+    q0(47),
+    r0(48),
+    s0(49),
+    t0(50),
+    u0(51),
+    v0(52),
+    w0(53),
+    x0(54),
+    y0(55);
 
-    public pbh(int i, Bundle bundle) {
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    pbh(int i) {
         this.a = i;
-        this.b = bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof pbh)) {
-            return false;
-        }
-        pbh pbhVar = (pbh) obj;
-        Bundle bundle = pbhVar.b;
-        if (this.a != pbhVar.a) {
-            return false;
-        }
-        Bundle bundle2 = this.b;
-        if (bundle2 == null) {
-            return bundle == null;
-        }
-        if (bundle == null || bundle2.size() != bundle.size()) {
-            return false;
-        }
-        for (String str : bundle2.keySet()) {
-            if (!bundle.containsKey(str) || !a3h.a(bundle2.getString(str), bundle.getString(str))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.b(parcel, 2, this.b);
-        g6h.s(parcel, r);
+    @Override // java.lang.Enum
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

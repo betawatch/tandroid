@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class xcb {
-    public final int a;
-    public final float b;
-    public final float c;
-    public final byte d;
-    public final int e;
-    public final float f;
-    public final ddb g;
-    public final p89 h;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xcb(int i, float f, float f2, int i2, int i3, float f3, ddb ddbVar, p89 p89Var) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-        this.d = i2;
-        this.e = i3;
-        this.f = f3;
-        this.g = ddbVar;
-        this.h = p89Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class xcb extends u71 {
+    public final bqd T;
+    public String U;
+    public int V;
+
+    public xcb(Context context, bqd bqdVar) {
+        super(context);
+        this.T = bqdVar;
+        hrd.X(this, fqd.A6, bqdVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, an.M(4.0f), 0, an.M(4.0f));
+    }
+
+    public final void f(String str, int i, u9b u9bVar) {
+        if (str == this.U && this.V == i) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(o24.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) v71.b(fc.R0(i), u9bVar != null ? new q79(this, u9bVar, i, (byte) 18) : null, this.T, null));
+        setText(spannableStringBuilder);
+        this.U = str;
+        this.V = i;
     }
 }

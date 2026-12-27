@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class u5g {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
-        }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
-    }
+public final class u5g implements f68 {
+    public static final u5g a = new u5g();
+    public static final bj4 b = new bj4("errorCode", w50.o(vsf.i(uuf.class, new mtf(1))));
+    public static final bj4 c = new bj4("isColdCall", w50.o(vsf.i(uuf.class, new mtf(2))));
+    public static final bj4 d = new bj4("imageInfo", w50.o(vsf.i(uuf.class, new mtf(3))));
+    public static final bj4 e = new bj4("detectorOptions", w50.o(vsf.i(uuf.class, new mtf(4))));
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        jzf jzfVar = (jzf) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, jzfVar.a);
+        g68Var.a(c, jzfVar.b);
+        g68Var.a(d, null);
+        g68Var.a(e, jzfVar.c);
     }
 }

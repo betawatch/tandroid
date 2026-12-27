@@ -1,38 +1,38 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class peb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ seb b;
+    public final /* synthetic */ tfb b;
+    public final /* synthetic */ zmc c;
 
-    public /* synthetic */ peb(seb sebVar, byte b) {
+    public /* synthetic */ peb(tfb tfbVar, zmc zmcVar, byte b) {
         this.a = b;
-        this.b = sebVar;
+        this.b = tfbVar;
+        this.c = zmcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        seb sebVar = this.b;
+        zmc zmcVar = this.c;
+        tfb tfbVar = this.b;
         switch (b) {
             case 0:
-                sebVar.invalidate();
-                an.h3(new peb(sebVar, (byte) 1));
+                wp7.w1(tfbVar.a).f4(zmcVar.updates, false);
+                break;
+            case 1:
+                wp7.w1(tfbVar.a).f4(zmcVar.updates, false);
+                break;
+            case 2:
+                wp7.w1(tfbVar.a).f4(zmcVar.updates, false);
+                break;
+            case 3:
+                wp7.w1(tfbVar.a).f4(zmcVar.updates, false);
                 break;
             default:
-                reb rebVar = sebVar.e;
-                if (rebVar != null) {
-                    sebVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((b69) rebVar).b;
-                    RectF rectF = ProfileActivity.o7;
-                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
-                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
-                    break;
-                }
+                wp7.w1(tfbVar.a).f4(zmcVar.updates, false);
                 break;
         }
     }

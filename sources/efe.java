@@ -1,102 +1,118 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import android.widget.TextView;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class efe extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final d93 h = new d93(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class efe {
+    public final Activity a;
+    public final int b;
+    public final vz4 c;
+    public final String d;
+    public final TL_fragment.TL_collectibleInfo e;
+    public final bqd f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList i = new ArrayList();
+    public final long j;
+    public final TLRPC.User k;
+    public boolean l;
+    public yee m;
+    public vvd n;
+    public w51 o;
+    public boolean p;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
-                }
+    public efe(Activity activity, int i, vz4 vz4Var, String str, TL_fragment.TL_collectibleInfo tL_collectibleInfo, bqd bqdVar) {
+        this.a = activity;
+        this.b = i;
+        this.c = vz4Var;
+        this.d = str;
+        this.e = tL_collectibleInfo;
+        this.f = bqdVar;
+        TLRPC.Peer peer = tL_collectibleInfo.assigned_to;
+        this.j = peer == null ? 0L : cm3.n(peer);
+        wp7 w1 = wp7.w1(i);
+        ArrayList arrayList = w1.y;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
+            if (cm3.y(dialog.id)) {
+                b(w1.O0(Long.valueOf(-dialog.id)));
+            }
+        }
+        long j = this.j;
+        if (j < 0) {
+            TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
+            if (O0 == null || this.g.contains(O0) || this.h.contains(O0)) {
+                return;
+            }
+            (xg2.V(O0) ? this.g : this.h).add(0, O0);
+            return;
+        }
+        if (j <= 0 || j == aee.h(i).e()) {
+            return;
+        }
+        TLRPC.User b2 = w1.b2(Long.valueOf(this.j));
+        if (b2 == null || !b2.bot) {
+            this.k = b2;
+        } else {
+            this.i.add(b2);
+        }
+    }
+
+    public final void a(bfe bfeVar) {
+        ArrayList arrayList = bfeVar.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            b(wp7.w1(this.b).O0(Long.valueOf(((TLRPC.Chat) obj).id)));
+        }
+        ArrayList arrayList2 = bfeVar.b;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            TLRPC.User user = (TLRPC.User) obj2;
+            ArrayList arrayList3 = this.i;
+            int size3 = arrayList3.size();
+            boolean z = false;
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
                 i3++;
+                z |= ((TLRPC.User) obj3).id == user.id;
             }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
+            if (!z) {
+                arrayList3.add(user);
             }
-            efe efeVar = new efe();
-            efeVar.a = textView;
-            efeVar.n = false;
-            spannableStringBuilder.setSpan(efeVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = an.V1(f8, sw2.i(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = an.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : kl4.y(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = an.V1(f8, sw2.i(measureText, i7 - 1, f, f7), this.d);
-                }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public final void b(TLRPC.Chat chat) {
+        if (chat == null || !xg2.T(chat) || xg2.r0(chat) || !xg2.t0(chat) || xg2.p0(chat)) {
+            return;
+        }
+        if (chat.creator || chat.admin_rights != null) {
+            ArrayList arrayList = xg2.V(chat) ? this.g : this.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (((TLRPC.Chat) obj).id == chat.id) {
+                    return;
+                }
+            }
+            arrayList.add(chat);
+        }
     }
 }

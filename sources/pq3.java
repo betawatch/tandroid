@@ -1,38 +1,46 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq3 b;
+public final class pq3 {
+    public final int a;
+    public final mq3 b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public long f;
+    public String g;
+    public final ArrayList h = new ArrayList();
+    public boolean i = false;
 
-    public /* synthetic */ pq3(qq3 qq3Var, byte b) {
-        this.a = b;
-        this.b = qq3Var;
+    public pq3(int i, mq3 mq3Var) {
+        this.a = i;
+        this.b = mq3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qq3 qq3Var = this.b;
-        switch (b) {
-            case 0:
-                qq3Var.c = false;
-                qq3Var.b.run();
-                ArrayList arrayList = qq3Var.h;
-                if (arrayList.isEmpty() || System.currentTimeMillis() - qq3Var.f > 3600000) {
-                    arrayList.clear();
-                    qq3Var.e = false;
-                    qq3Var.g = null;
-                    qq3Var.a();
-                    break;
-                }
-                break;
-            default:
-                qq3Var.i = false;
-                break;
+    public final void a() {
+        if (this.c || this.e) {
+            return;
         }
+        this.c = true;
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            oq3 oq3Var = new oq3(this, (byte) 0);
+            ms7 b0 = ms7.b0(i);
+            b0.a.b(new o33(this, b0, oq3Var, (byte) 5));
+            return;
+        }
+        bwc bwcVar = new bwc();
+        bwcVar.limit = 20;
+        String str = this.g;
+        if (str == null) {
+            str = "";
+        }
+        bwcVar.offset = str;
+        ConnectionsManager.getInstance(i).sendRequest(bwcVar, new sg(this, (byte) 18));
     }
 }

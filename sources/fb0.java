@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fb0 extends r43 {
+public final class fb0 extends q43 {
     public final String a;
     public final String b;
     public final String c;
@@ -55,10 +55,10 @@ public final class fb0 extends r43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof r43)) {
+        if (!(obj instanceof q43)) {
             return false;
         }
-        fb0 fb0Var = (fb0) ((r43) obj);
+        fb0 fb0Var = (fb0) ((q43) obj);
         if (!this.a.equals(fb0Var.a) || !this.b.equals(fb0Var.b)) {
             return false;
         }
@@ -167,6 +167,6 @@ public final class fb0 extends r43 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return ayb.j(sb, this.l, "}");
+        return uwb.j(sb, this.l, "}");
     }
 }

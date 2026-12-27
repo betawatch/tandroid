@@ -1,28 +1,66 @@
 // default package
 
-import android.media.MediaCodec;
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class f07 extends re3 {
-    public final int a;
+public final class f07 implements Handler.Callback {
+    public final Handler a;
+    public final /* synthetic */ g07 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public f07(IllegalStateException illegalStateException, g07 g07Var) {
-        super(r0.toString(), illegalStateException);
-        int i;
-        StringBuilder sb = new StringBuilder("Decoder failed: ");
-        sb.append(g07Var == null ? null : g07Var.a);
-        if (illegalStateException instanceof MediaCodec.CodecException) {
-            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
-            codecException.getDiagnosticInfo();
-            i = codecException.getErrorCode();
-        } else {
-            i = 0;
+    public f07(g07 g07Var, oz6 oz6Var) {
+        this.b = g07Var;
+        Handler r = ufe.r(this);
+        this.a = r;
+        oz6Var.s(this, r);
+    }
+
+    public final void a(long j) {
+        Surface surface;
+        g07 g07Var = this.b;
+        m7b m7bVar = g07Var.f1;
+        if (this != g07Var.T1 || g07Var.f0 == null) {
+            return;
         }
-        this.a = i;
+        if (j == Long.MAX_VALUE) {
+            g07Var.P0 = true;
+            return;
+        }
+        try {
+            g07Var.I0(j);
+            cle cleVar = g07Var.O1;
+            if (!cleVar.equals(cle.d) && !cleVar.equals(g07Var.P1)) {
+                g07Var.P1 = cleVar;
+                m7bVar.E(cleVar);
+            }
+            g07Var.R0.e++;
+            vie vieVar = g07Var.i1;
+            boolean z = vieVar.e != 3;
+            vieVar.e = 3;
+            vieVar.k.getClass();
+            vieVar.g = ufe.X(SystemClock.elapsedRealtime());
+            if (z && (surface = g07Var.y1) != null) {
+                m7bVar.C(surface);
+                g07Var.B1 = true;
+            }
+            g07Var.n0(j);
+        } catch (bd4 e) {
+            g07Var.Q0 = e;
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
+        }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = ufe.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

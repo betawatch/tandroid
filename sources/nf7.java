@@ -1,28 +1,23 @@
 // default package
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nf7 extends FrameLayout implements vp2 {
-    public final CollapsibleActionView a;
+public interface nf7 {
+    boolean b(vwb vwbVar);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nf7(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
-    }
+    boolean c();
 
-    @Override // vp2
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
-    }
+    void e(te7 te7Var, boolean z);
 
-    @Override // vp2
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
-    }
+    boolean g(xe7 xe7Var);
+
+    void h(mf7 mf7Var);
+
+    boolean i(xe7 xe7Var);
+
+    void j();
+
+    void k(Context context, te7 te7Var);
 }

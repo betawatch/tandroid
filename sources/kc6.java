@@ -1,91 +1,62 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class kc6 extends c4 {
-    public static final Parcelable.Creator<kc6> CREATOR = new qrh((byte) 2);
-    public final long a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class kc6 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
     public final int b;
-    public final boolean c;
-    public final String d;
-    public final zyf e;
+    public final int c;
+    public final int d;
 
-    public kc6(long j, int i, boolean z, String str, zyf zyfVar) {
-        this.a = j;
+    public kc6(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
         this.b = i;
-        this.c = z;
-        this.d = str;
-        this.e = zyfVar;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kc6)) {
-            return false;
-        }
-        kc6 kc6Var = (kc6) obj;
-        return this.a == kc6Var.a && this.b == kc6Var.b && this.c == kc6Var.c && a3h.a(this.d, kc6Var.d) && a3h.a(this.e, kc6Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder s = kl4.s("LastLocationRequest[");
-        long j = this.a;
-        if (j != Long.MAX_VALUE) {
-            s.append("maxAge=");
-            o1g.a(j, s);
-        }
-        int i = this.b;
-        if (i != 0) {
-            s.append(", ");
-            if (i == 0) {
-                str = "GRANULARITY_PERMISSION_LEVEL";
-            } else if (i == 1) {
-                str = "GRANULARITY_COARSE";
-            } else {
-                if (i != 2) {
-                    lf8.d();
-                    return null;
+    public static kc6 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (kc6.class) {
+                        try {
+                            if (!e) {
+                                JLatexMathAndroid.init(a.b);
+                                e = true;
+                            }
+                        } finally {
+                        }
+                    }
                 }
-                str = "GRANULARITY_FINE";
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        try {
+                            i = build.icon().getIconDepth();
+                        } catch (Throwable th) {
+                            lk4.g(th, true);
+                        }
+                    }
+                    return new kc6(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                }
+            } catch (Throwable th2) {
+                lk4.g(th2, true);
             }
-            s.append(str);
         }
-        if (this.c) {
-            s.append(", bypass");
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            s.append(", moduleId=");
-            s.append(str2);
-        }
-        zyf zyfVar = this.e;
-        if (zyfVar != null) {
-            s.append(", impersonation=");
-            s.append(zyfVar);
-        }
-        s.append(']');
-        return s.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        g6h.l(parcel, 4, this.d);
-        g6h.k(parcel, 5, this.e, i);
-        g6h.s(parcel, r);
+        return null;
     }
 }

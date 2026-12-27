@@ -6,9 +6,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class y01 extends fz7 {
+public final class y01 extends ry7 {
     public final /* synthetic */ boolean g0;
     public final /* synthetic */ e11 h0;
 
@@ -44,7 +44,7 @@ public final class y01 extends fz7 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // fz7, android.widget.FrameLayout, android.view.View
+    @Override // ry7, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i2);
         e11 e11Var = this.h0;

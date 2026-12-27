@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class lk extends LinearLayout {
     public final /* synthetic */ byte a;
     public boolean b;
-    public final /* synthetic */ c68 c;
+    public final /* synthetic */ o58 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lk(Context context, c68 c68Var, byte b) {
+    public /* synthetic */ lk(Context context, o58 o58Var, byte b) {
         super(context);
         this.a = b;
-        this.c = c68Var;
+        this.c = o58Var;
         this.b = false;
     }
 
@@ -23,10 +23,10 @@ public final class lk extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         int i3;
         byte b = this.a;
-        c68 c68Var = this.c;
+        o58 o58Var = this.c;
         switch (b) {
             case 0:
-                kk kkVar = (kk) c68Var;
+                kk kkVar = (kk) o58Var;
                 this.b = true;
                 Point point = an.q;
                 i3 = point.x > point.y ? 3 : 5;
@@ -36,7 +36,7 @@ public final class lk extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             default:
-                qk qkVar = (qk) c68Var;
+                qk qkVar = (qk) o58Var;
                 this.b = true;
                 Point point2 = an.q;
                 i3 = point2.x > point2.y ? 3 : 5;

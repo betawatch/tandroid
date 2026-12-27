@@ -1,118 +1,121 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ys8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ PhotoViewer c;
+public interface ys8 {
+    void A(int i);
 
-    public /* synthetic */ ys8(PhotoViewer photoViewer, boolean z, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = z;
-    }
+    CharSequence B(int i);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.P)) {
-                    photoViewer.P = null;
-                    break;
-                }
-                break;
-            case 3:
-                photoViewer.e8 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
+    void C();
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    photoViewer.l3.setVisibility(8);
-                    break;
-                }
-                break;
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    if (!z) {
-                        photoViewer.b1.setVisibility(4);
-                    }
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.P)) {
-                    if (!z) {
-                        photoViewer.J.setVisibility(4);
-                        if (photoViewer.m0.getTag() != null) {
-                            photoViewer.m0.setVisibility(4);
-                        }
-                        if (photoViewer.U1.getTag() != null) {
-                            photoViewer.U1.setVisibility(4);
-                        }
-                    }
-                    photoViewer.P = null;
-                    break;
-                }
-                break;
-            default:
-                if (animator.equals(photoViewer.e8)) {
-                    photoViewer.e8 = new AnimatorSet();
-                    if (z) {
-                        photoViewer.Y7.setVisibility(0);
-                        photoViewer.Z7.setVisibility(0);
-                        AnimatorSet animatorSet = photoViewer.e8;
-                        au8 au8Var = photoViewer.Y7;
-                        Property property = View.TRANSLATION_Y;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(au8Var, (Property<au8, Float>) property, 0.0f), ObjectAnimator.ofFloat(photoViewer.Z7, (Property<ne2, Float>) property, 0.0f));
-                    } else {
-                        if (photoViewer.U4) {
-                            photoViewer.n0.setVisibility(8);
-                            photoViewer.n0.setAlpha(0.0f);
-                            photoViewer.n0.setBackgroundColor(photoViewer.g2 == 11 ? -16777216 : 2130706432);
-                        }
-                        photoViewer.Y7.setVisibility(4);
-                        photoViewer.Z7.setVisibility(4);
-                        AnimatorSet animatorSet2 = photoViewer.e8;
-                        dr0 dr0Var = photoViewer.T0;
-                        Property property2 = View.TRANSLATION_Y;
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(dr0Var, (Property<dr0, Float>) property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.T0, (Property<dr0, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.W0, (Property<jo3, Float>) property2, 0.0f));
-                    }
-                    photoViewer.e8.addListener(new j58(this, (byte) 21));
-                    photoViewer.e8.setDuration(200L);
-                    photoViewer.e8.setInterpolator(an.F);
-                    photoViewer.e8.start();
-                    break;
-                }
-                break;
-        }
-    }
+    int D(int i, die dieVar);
+
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2);
+
+    zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    hh7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(qx1 qx1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(die dieVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    oz5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

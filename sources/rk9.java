@@ -1,140 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rk9 extends FrameLayout {
-    public final it4 a;
-    public final TextView b;
-    public final bf0 c;
-    public final ImageView d;
-    public final vg0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final vh7 s;
-    public int w;
-    public gy2 x;
+public final class rk9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uk9 b;
 
-    public rk9(Context context, int i, vh7 vh7Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = vh7Var;
-        it4 it4Var = new it4(context, null);
-        this.a = it4Var;
-        it4Var.e(ord.A8, ord.c6, -1);
-        it4Var.setViewType(13);
-        it4Var.setIsSingleCell(false);
-        addView(it4Var, tzg.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        qsd.X(textView, ord.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tzg.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        bf0 bf0Var = new bf0(context, false);
-        this.c = bf0Var;
-        bf0Var.setStyle(11);
-        bf0Var.setAvatarsTextSize(an.M(22.0f));
-        addView(bf0Var, tzg.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, tzg.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        qsd.x(this, mutate, ord.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        vg0 vg0Var = new vg0(context);
-        this.e = vg0Var;
-        addView(vg0Var, tzg.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        bf0Var.setAlpha(0.0f);
-        setBackground(ord.L0(false));
+    public /* synthetic */ rk9(uk9 uk9Var, byte b) {
+        this.a = b;
+        this.b = uk9Var;
     }
 
-    public final void a() {
-        int i = this.f;
-        kq7 w1 = kq7.w1(i);
-        a7d a7dVar = new a7d();
-        vh7 vh7Var = this.s;
-        a7dVar.peer = w1.n1(vh7.E0(vh7Var.k));
-        a7dVar.id = vh7Var.i1();
-        a7dVar.limit = 3;
-        a7dVar.reaction = null;
-        a7dVar.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(a7dVar, new lk5(this, (byte) 23), 64);
-    }
-
-    public List<qk9> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        kq7 w1 = kq7.w1(i);
-        vh7 vh7Var = this.s;
-        TLRPC.Chat O0 = w1.O0(Long.valueOf(vh7Var.y0()));
-        TLRPC.ChatFull P0 = w1.P0(vh7Var.y0());
-        if (O0 == null || !vh7Var.a4() || !vh7Var.B4() || vh7Var.k3() || vh7Var.z4() || vh7Var.y4() || vh7Var.k.media_unread || vh7Var.R4() || ConnectionsManager.getInstance(i).getCurrentTime() - vh7Var.k.date >= 604800 || ((!yg2.n0(O0) && yg2.T(O0)) || P0 == null || P0.participants_count > kq7.w1(i).r4.e1.f() || (vh7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                if (this.b.a.getImageReceiver().x() != null && !this.b.a.getImageReceiver().x().m0 && !this.b.a.getImageReceiver().x().u()) {
+                    this.b.a.getImageReceiver().x().start();
+                }
+                this.b.I = false;
+                break;
+            default:
+                uk9 uk9Var = this.b;
+                wk9 wk9Var = uk9Var.T;
+                try {
+                    uk9Var.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                wk9Var.q0 = wk9Var.a0.indexOf(uk9Var.e);
+                wk9Var.p0 = uk9Var.e;
+                wk9Var.invalidate();
+                break;
         }
-        b7d b7dVar = new b7d();
-        b7dVar.msg_id = vh7Var.i1();
-        b7dVar.peer = kq7.w1(i).n1(vh7.E0(vh7Var.k));
-        TLRPC.Peer peer = vh7Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(b7dVar, new zl7((Object) this, peer != null ? peer.user_id : 0L, (Object) O0, (byte) 14), 64);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        it4 it4Var = this.a;
-        if (it4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.h = true;
-        it4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        it4Var.getLayoutParams().width = getMeasuredWidth();
-        it4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(gy2 gy2Var) {
-        this.x = gy2Var;
     }
 }

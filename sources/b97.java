@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class b97 {
-    public final h87 a;
-    public final int b;
+    public final byte a;
+    public final boolean b;
     public final boolean c;
     public final boolean d;
-    public final boolean e;
+    public final Bundle e;
 
-    public b97(h87 h87Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = h87Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    public b97(a97 a97Var) {
+        this.a = a97Var.a;
+        this.b = a97Var.b;
+        this.c = a97Var.c;
+        this.d = a97Var.d;
+        Bundle bundle = a97Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

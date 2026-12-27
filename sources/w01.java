@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class w01 {
     public final RectF a = new RectF();
@@ -25,7 +25,7 @@ public final class w01 {
     public final float[] h;
     public float i;
     public ValueAnimator j;
-    public final p71 k;
+    public final o71 k;
     public final Paint l;
     public final RectF m;
     private final Path n;
@@ -51,7 +51,7 @@ public final class w01 {
         this.b = x01Var;
         this.c = o01Var;
         this.d = m01Var;
-        this.k = new p71(x01Var);
+        this.k = new o71(x01Var);
         paint.setColor(o01Var.r);
     }
 
@@ -69,7 +69,7 @@ public final class w01 {
         if (abs < 0.1f) {
             an.n(valueAnimator2, 285.0d, 20.0d);
         } else {
-            valueAnimator2.setInterpolator(d93.h);
+            valueAnimator2.setInterpolator(c93.h);
         }
         this.j.start();
     }
@@ -91,7 +91,7 @@ public final class w01 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(an.M(30.0f), 0.0f, an.M(10.0f), ord.q1(f2 * i * 1.0f, TLObject.FLAG_29));
+            paint2.setShadowLayer(an.M(30.0f), 0.0f, an.M(10.0f), fqd.q1(f2 * i * 1.0f, TLObject.FLAG_29));
             canvas.drawRoundRect(rectF, Y1, Y1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, Y1, Y1, paint);
@@ -102,7 +102,7 @@ public final class w01 {
         this.n.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(an.M(30.0f), 0.0f, an.M(10.0f), ord.q1(i * f2 * 1.0f, TLObject.FLAG_29));
+        paint2.setShadowLayer(an.M(30.0f), 0.0f, an.M(10.0f), fqd.q1(i * f2 * 1.0f, TLObject.FLAG_29));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;
@@ -110,7 +110,7 @@ public final class w01 {
         paint.setAlpha(i2);
         canvas.drawRoundRect(rectF, Y1, Y1, paint);
         canvas.save();
-        canvas.translate(rectF.left, sw2.i(an.M(50.0f), V1, rectF.top, currentActionBarHeight));
+        canvas.translate(rectF.left, rw2.i(an.M(50.0f), V1, rectF.top, currentActionBarHeight));
         canvas.scale(1.0f, an.V1(1.0f, 1.25f, f4));
         o01 o01Var = this.c;
         if (o01Var != null && o01Var.m != null) {

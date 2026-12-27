@@ -1,31 +1,39 @@
 // default package
 
-import android.view.TextureView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fk5 implements vu8 {
-    public final /* synthetic */ pl5 a;
+public final class fk5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nm5 b;
+    public final /* synthetic */ nl5 c;
 
-    public fk5(pl5 pl5Var) {
-        this.a = pl5Var;
+    public /* synthetic */ fk5(nl5 nl5Var, nm5 nm5Var, byte b) {
+        this.a = b;
+        this.c = nl5Var;
+        this.b = nm5Var;
     }
 
-    @Override // vu8
-    public final void M(vh7 vh7Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override // vu8
-    public final void k(vh7 vh7Var) {
-        pl5 pl5Var = this.a;
-        pl5Var.I1.P0(true);
-        pl5Var.U3.f.q0(an.M(13.0f), an.M(13.0f), 0, 0);
-        pl5Var.b.invalidate();
-    }
-
-    @Override // vu8
-    public final TextureView z() {
-        return null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nl5 nl5Var = this.c;
+        nm5 nm5Var = this.b;
+        switch (b) {
+            case 0:
+                if (nm5Var.getParent() != null) {
+                    nl5Var.b.removeView(nm5Var);
+                    break;
+                }
+                break;
+            default:
+                if (nm5Var.getParent() != null) {
+                    nl5Var.b.removeView(nm5Var);
+                    break;
+                }
+                break;
+        }
     }
 }

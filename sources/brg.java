@@ -1,53 +1,34 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.util.Log;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class brg extends mrg {
-    public final String a;
-
-    public brg(String str) {
-        this.a = str;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        mrg mrgVar = (mrg) obj;
-        int zza = mrgVar.zza();
-        int c = mrg.c((byte) 96);
-        if (c != zza) {
-            return c - mrgVar.zza();
+public abstract class brg {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        String str = ((brg) mrgVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
+        if (i == 1) {
+            return context.getString(R.string.fingerprint_error_hw_not_available);
         }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (i != 7) {
+            switch (i) {
+                case 9:
+                    break;
+                case 10:
+                    return context.getString(R.string.fingerprint_error_user_canceled);
+                case 11:
+                    return context.getString(R.string.fingerprint_error_no_fingerprints);
+                case 12:
+                    return context.getString(R.string.fingerprint_error_hw_not_present);
+                default:
+                    Log.e("BiometricUtils", "Unknown error code: " + i);
+                    return context.getString(R.string.default_error_msg);
+            }
         }
-        if (obj == null || brg.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((brg) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(mrg.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return w50.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // mrg
-    public final int zza() {
-        return mrg.c((byte) 96);
+        return context.getString(R.string.fingerprint_error_lockout);
     }
 }

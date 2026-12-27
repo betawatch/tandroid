@@ -1,38 +1,20 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class rc1 {
-    public Serializable a;
-    public tc1 b;
-    public zu9 c;
-    public boolean d;
+public final class rc1 extends b4 {
+    public final /* synthetic */ sc1 n;
 
-    public final void a() {
-        this.d = true;
-        tc1 tc1Var = this.b;
-        if (tc1Var == null || !tc1Var.b.k(null)) {
-            return;
-        }
-        this.a = null;
-        this.b = null;
-        this.c = null;
+    public rc1(sc1 sc1Var) {
+        this.n = sc1Var;
     }
 
-    public final void finalize() {
-        zu9 zu9Var;
-        tc1 tc1Var = this.b;
-        if (tc1Var != null) {
-            sc1 sc1Var = tc1Var.b;
-            if (!sc1Var.isDone()) {
-                sc1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
+    @Override // b4
+    public final String i() {
+        qc1 qc1Var = (qc1) this.n.a.get();
+        if (qc1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
-        if (this.d || (zu9Var = this.c) == null) {
-            return;
-        }
-        zu9Var.k(null);
+        return "tag=[" + qc1Var.a + "]";
     }
 }

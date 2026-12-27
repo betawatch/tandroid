@@ -1,89 +1,68 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class g77 extends c4 {
-    public static final Parcelable.Creator<g77> CREATOR = new gsf((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
+public final class g77 implements Animation.AnimationListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q77 b;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i == 0) {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            } else if (i == 1) {
-                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((s67) obj).e());
+    public /* synthetic */ g77(q77 q77Var, byte b) {
+        this.a = b;
+        this.b = q77Var;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                break;
+        }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                q77 q77Var = this.b;
+                OverlayListView overlayListView = q77Var.Y;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    aa8 aa8Var = (aa8) obj;
+                    if (!aa8Var.j) {
+                        aa8Var.i = overlayListView.getDrawingTime();
+                        aa8Var.j = true;
+                    }
                 }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", ghf.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
+                q77Var.Y.postDelayed(q77Var.I0, q77Var.B0);
+                break;
         }
-        return jSONObject;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof g77)) {
-            return false;
-        }
-        g77 g77Var = (g77) obj;
-        return this.a == g77Var.a && TextUtils.equals(this.b, g77Var.b) && a3h.a(this.c, g77Var.c) && a3h.a(this.d, g77Var.d) && this.e == g77Var.e;
+    private final void a(Animation animation) {
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
+    private final void b(Animation animation) {
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        int i2 = this.a;
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        g6h.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        g6h.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
-        ArrayList arrayList2 = this.d;
-        g6h.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
-        double d = this.e;
-        g6h.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        g6h.s(parcel, r);
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

@@ -24,7 +24,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class qx0 extends WebViewClient {
     public boolean a = true;
@@ -41,17 +41,17 @@ public final class qx0 extends WebViewClient {
 
     @Override // android.webkit.WebViewClient
     public final void doUpdateVisitedHistory(WebView webView, String str, boolean z) {
-        h31 h31Var;
+        g31 g31Var;
         boolean z2 = this.c;
         cy0 cy0Var = this.e;
-        if (!z2 && ((h31Var = cy0Var.e) == null || !TextUtils.equals(h31Var.c, str))) {
-            h31 h31Var2 = new h31();
-            cy0Var.e = h31Var2;
-            h31Var2.a = Utilities.c.nextLong();
+        if (!z2 && ((g31Var = cy0Var.e) == null || !TextUtils.equals(g31Var.c, str))) {
+            g31 g31Var2 = new g31();
+            cy0Var.e = g31Var2;
+            g31Var2.a = Utilities.c.nextLong();
             cy0Var.e.b = System.currentTimeMillis();
             cy0Var.e.c = hy0.r(cy0Var.getUrl());
-            cy0Var.e.d = e5f.a(cy0Var);
-            d2g.c(cy0Var.e);
+            cy0Var.e.d = p3f.a(cy0Var);
+            p0g.c(cy0Var.e);
         }
         cy0Var.b("doUpdateVisitedHistory " + str + " " + z);
         hy0 hy0Var = cy0Var.U;
@@ -67,7 +67,7 @@ public final class qx0 extends WebViewClient {
         cy0 cy0Var = this.e;
         cy0Var.b("onPageCommitVisible " + str);
         boolean z = this.c;
-        if (z && !k6f.a("DOCUMENT_START_SCRIPT") && (hy0Var = cy0Var.U) != null) {
+        if (z && !v4f.a("DOCUMENT_START_SCRIPT") && (hy0Var = cy0Var.U) != null) {
             boolean z2 = hy0.U0;
             if (hy0Var.o()) {
                 cy0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -76,12 +76,12 @@ public final class qx0 extends WebViewClient {
         if (z) {
             cy0Var.R = true;
             String z22 = an.z2(null, R.raw.webview_app_ext);
-            boolean z3 = a41.a;
+            boolean z3 = z31.a;
             cy0Var.c(z22.replace("$DEBUG$", "true"));
         } else {
             cy0Var.R = true;
             String z23 = an.z2(null, R.raw.webview_ext);
-            boolean z4 = a41.a;
+            boolean z4 = z31.a;
             cy0Var.c(z23.replace("$DEBUG$", "true"));
             cy0Var.c(an.z2(null, R.raw.webview_share));
         }
@@ -95,7 +95,7 @@ public final class qx0 extends WebViewClient {
         cy0Var.b = true;
         cy0Var.b("onPageFinished");
         boolean z = this.c;
-        if (z && !k6f.a("DOCUMENT_START_SCRIPT") && (hy0Var = cy0Var.U) != null) {
+        if (z && !v4f.a("DOCUMENT_START_SCRIPT") && (hy0Var = cy0Var.U) != null) {
             boolean z2 = hy0.U0;
             if (hy0Var.o()) {
                 cy0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -110,12 +110,12 @@ public final class qx0 extends WebViewClient {
         if (z) {
             cy0Var.R = true;
             String z22 = an.z2(null, R.raw.webview_app_ext);
-            boolean z3 = a41.a;
+            boolean z3 = z31.a;
             cy0Var.c(z22.replace("$DEBUG$", "true"));
         } else {
             cy0Var.R = true;
             String z23 = an.z2(null, R.raw.webview_ext);
-            boolean z4 = a41.a;
+            boolean z4 = z31.a;
             cy0Var.c(z23.replace("$DEBUG$", "true"));
             cy0Var.c(an.z2(null, R.raw.webview_share));
         }
@@ -264,14 +264,14 @@ public final class qx0 extends WebViewClient {
             hy0 hy0Var = cy0Var.U;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hy0Var == null ? null : hy0Var.e, context);
             df dfVar = alertDialog$Builder.a;
-            dfVar.V = qo6.M0(2131752027, null);
-            dfVar.X = an.S2(qo6.M0(2131752028, null), -1, 0, new px0(this, (byte) 2), null);
-            alertDialog$Builder.j(qo6.M0(2131747396, null), null);
+            dfVar.V = oo6.M0(2131752027, null);
+            dfVar.X = an.S2(oo6.M0(2131752028, null), -1, 0, new px0(this, (byte) 2), null);
+            alertDialog$Builder.j(oo6.M0(2131747396, null), null);
             dfVar.setOnDismissListener(new n1(this, (byte) 7));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
             return false;
         }
     }
@@ -345,7 +345,7 @@ public final class qx0 extends WebViewClient {
             } catch (Exception e2) {
                 e = e2;
                 httpURLConnection2 = httpURLConnection;
-                mk4.g(e, true);
+                lk4.g(e, true);
                 if (httpURLConnection2 != null) {
                     httpURLConnection2.disconnect();
                 }
@@ -377,13 +377,13 @@ public final class qx0 extends WebViewClient {
                         }
                     }
                 }
-                g31.u(context, str);
+                f31.u(context, str);
                 return true;
             }
             Uri parse = Uri.parse(str);
             boolean z = this.c;
             if (!z) {
-                if (g31.n(context, str, true)) {
+                if (f31.n(context, str, true)) {
                     cy0Var.b("shouldOverrideUrlLoading(" + str + ") = true (openInExternalBrowser)");
                     if (!cy0Var.b && !cy0Var.canGoBack()) {
                         kx0 kx0Var3 = cy0Var.U.c;
@@ -407,16 +407,16 @@ public final class qx0 extends WebViewClient {
                             return true;
                         }
                     } catch (Exception e) {
-                        mk4.g(e, true);
+                        lk4.g(e, true);
                     }
                 }
                 if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
                     cy0Var.b("shouldOverrideUrlLoading(" + str + ") = true (browser open)");
-                    g31.r(cy0Var.getContext(), parse, true, true);
+                    f31.r(cy0Var.getContext(), parse, true, true);
                     return true;
                 }
             }
-            if (cy0Var.U == null || !g31.g(parse, false, null)) {
+            if (cy0Var.U == null || !f31.g(parse, false, null)) {
                 if (parse != null) {
                     parse.toString();
                 }
@@ -424,7 +424,7 @@ public final class qx0 extends WebViewClient {
                 return false;
             }
             if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
-                if (kq7.w1(cy0Var.U.Q).P3 != null && kq7.w1(cy0Var.U.Q).P3.contains(parse.getScheme())) {
+                if (wp7.w1(cy0Var.U.Q).P3 != null && wp7.w1(cy0Var.U.Q).P3.contains(parse.getScheme())) {
                     hy0 hy0Var = cy0Var.U;
                     if (cy0Var.f != null) {
                         kx0 kx0Var4 = hy0Var.c;

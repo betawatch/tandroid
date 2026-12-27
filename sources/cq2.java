@@ -1,24 +1,12 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.Collection;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class cq2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
-    }
-
-    public static List b(Object... objArr) {
-        if (objArr.length <= 0) {
-            return s94.a;
-        }
-        List asList = Arrays.asList(objArr);
-        asList.getClass();
-        return asList;
+public abstract class cq2 extends bq2 {
+    public static int d(Iterable iterable, int i) {
+        iterable.getClass();
+        return iterable instanceof Collection ? ((Collection) iterable).size() : i;
     }
 }

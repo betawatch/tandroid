@@ -1,74 +1,49 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vef extends cef {
-    public final lnd b;
-    public final TaskCompletionSource c;
-    public final mlb d;
+public final class vef extends tef {
+    public static final vef w = new vef(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
 
-    public vef(int i, lnd lndVar, TaskCompletionSource taskCompletionSource, mlb mlbVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = lndVar;
-        this.d = mlbVar;
-        if (i == 2 && lndVar.b) {
-            po6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public vef(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // xef
-    public final void a(Status status) {
-        this.c.trySetException(this.d.e(status));
+    @Override // java.util.List
+    public final Object get(int i) {
+        wah.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // xef
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
+    @Override // tef, v9f
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
-    @Override // xef
-    public final void c(l8b l8bVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) l8bVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new x5b(l8bVar, taskCompletionSource));
+    @Override // v9f
+    public final int m() {
+        return this.s ? 1 : 0;
     }
 
-    @Override // xef
-    public final void d(udf udfVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(udfVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(xef.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
-        }
+    @Override // v9f
+    public final Object[] o() {
+        return this.r;
     }
 
-    @Override // cef
-    public final ig4[] f(udf udfVar) {
-        return this.b.a;
-    }
-
-    @Override // cef
-    public final boolean g(udf udfVar) {
-        return this.b.b;
-    }
-
-    @Override // cef
-    public final int h(udf udfVar) {
-        return this.b.c;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

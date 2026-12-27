@@ -1,29 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y52 implements e62 {
+public final /* synthetic */ class y52 implements d62 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yz2 b;
+    public final /* synthetic */ TLRPC.User b;
 
-    public /* synthetic */ y52(yz2 yz2Var, byte b) {
+    public /* synthetic */ y52(TLRPC.User user, byte b) {
         this.a = b;
-        this.b = yz2Var;
+        this.b = user;
     }
 
-    @Override // e62
+    @Override // d62
     public final String run() {
+        wm8 g;
+        StringBuilder sb;
+        String str;
         byte b = this.a;
-        yz2 yz2Var = this.b;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = yz2Var.e;
-                return !arrayList.isEmpty() ? wn8.g().f((String) arrayList.get(0)) : "";
+                g = wm8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
             default:
-                ArrayList arrayList2 = yz2Var.e;
-                return !arrayList2.isEmpty() ? wn8.g().f((String) arrayList2.get(0)) : "";
+                g = wm8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
         }
+        return uwb.k(sb, str, g);
     }
 }

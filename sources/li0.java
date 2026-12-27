@@ -3,7 +3,7 @@
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class li0 {
     public final String a;
@@ -29,9 +29,9 @@ public final class li0 {
             RoundingMode roundingMode = RoundingMode.UNNECESSARY;
             RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
             if (length > 0) {
-                switch (u36.a[roundingMode2.ordinal()]) {
+                switch (s36.a[roundingMode2.ordinal()]) {
                     case 1:
-                        v0h.b((length > 0) & (((length + (-1)) & length) == 0));
+                        hzg.b((length > 0) & (((length + (-1)) & length) == 0));
                     case 2:
                     case 3:
                         i = 31 - Integer.numberOfLeadingZeros(length);
@@ -47,7 +47,7 @@ public final class li0 {
                         i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
                         break;
                     default:
-                        ye5.i();
+                        we5.i();
                         break;
                 }
                 this.d = i;
@@ -61,11 +61,11 @@ public final class li0 {
                 for (int i3 = 0; i3 < this.f; i3++) {
                     int i4 = this.d;
                     RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[pxg.b(i3 << 3, i4)] = true;
+                    zArr[fwg.b(i3 << 3, i4)] = true;
                 }
                 this.h = z;
             }
-            po6.j(kl4.p(length, "x (", ") must be > 0"));
+            no6.j(jl4.p(length, "x (", ") must be > 0"));
             i = 0;
             this.d = i;
             int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
@@ -110,11 +110,11 @@ public final class li0 {
         for (int i = 0; i < cArr.length; i++) {
             char c = cArr[i];
             if (!(c < 128)) {
-                po6.j(h7h.a("Non-ASCII character: %s", Character.valueOf(c)));
+                no6.j(t5h.a("Non-ASCII character: %s", Character.valueOf(c)));
                 throw null;
             }
             if (!(bArr[c] == -1)) {
-                po6.j(h7h.a("Duplicate character: %s", Character.valueOf(c)));
+                no6.j(t5h.a("Duplicate character: %s", Character.valueOf(c)));
                 throw null;
             }
             bArr[c] = (byte) i;

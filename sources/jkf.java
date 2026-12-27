@@ -1,34 +1,55 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class jkf extends tif {
-    public final /* synthetic */ nkf r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jkf(nkf nkfVar) {
-        super((byte) 2);
-        this.r = nkfVar;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        nkf nkfVar = this.r;
-        pih.a(i, nkfVar.w);
-        Object[] objArr = nkfVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.w;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public abstract class jkf {
+    public static n25[] a(n25[] n25VarArr, n25[] n25VarArr2, long[] jArr) {
+        int i;
+        n25[] n25VarArr3 = (n25[]) n25VarArr2.clone();
+        Arrays.sort(n25VarArr3, new u43((byte) 22));
+        long[] jArr2 = new long[n25VarArr3.length];
+        for (int i2 = 0; i2 < n25VarArr3.length; i2++) {
+            jArr2[i2] = n25VarArr3[i2].b();
+        }
+        n25[] n25VarArr4 = new n25[n25VarArr.length];
+        int i3 = 0;
+        boolean z = false;
+        for (n25 n25Var : n25VarArr) {
+            long b = n25Var.b();
+            int binarySearch = Arrays.binarySearch(jArr2, b);
+            if (binarySearch >= 0) {
+                if (n25Var.c(n25VarArr3[binarySearch])) {
+                    n25VarArr3[binarySearch] = n25Var;
+                }
+                z = true;
+            } else {
+                if (Arrays.binarySearch(jArr, b) >= 0) {
+                    n25VarArr4[i3] = n25Var;
+                    i3++;
+                }
+                z = true;
+            }
+        }
+        n25[] n25VarArr5 = new n25[n25VarArr3.length];
+        int i4 = 0;
+        for (n25 n25Var2 : n25VarArr3) {
+            if (Arrays.binarySearch(jArr, n25Var2.b()) >= 0) {
+                n25VarArr5[i4] = n25Var2;
+                i4++;
+            }
+        }
+        u43 u43Var = n25.k;
+        Arrays.sort(n25VarArr5, 0, i4, u43Var);
+        if (!z) {
+            for (0; i < i4; i + 1) {
+                n25 n25Var3 = n25VarArr5[i];
+                int binarySearch2 = Arrays.binarySearch(n25VarArr, n25Var3, u43Var);
+                i = (binarySearch2 >= 0 && n25VarArr[binarySearch2] == n25Var3) ? i + 1 : 0;
+            }
+            return n25VarArr;
+        }
+        return n35.e(n25VarArr4, i3, n25VarArr5, 0, i4);
     }
 }

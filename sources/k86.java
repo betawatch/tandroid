@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k86 extends w15 implements m15 {
-    public static final k86 a = new k86(3, n86.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final /* synthetic */ class k86 extends v15 implements l15 {
+    public static final k86 a = new k86(3, l86.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    @Override // m15
+    @Override // l15
     public final Object a(Object obj, Object obj2, Object obj3) {
         Object v;
-        n86 n86Var = (n86) obj;
+        l86 l86Var = (l86) obj;
         if (obj2 != null) {
             throw new ClassCastException();
         }
-        int i = n86.c;
+        int i = l86.c;
         do {
-            v = n86Var.v();
-            if (!(v instanceof n16)) {
+            v = l86Var.v();
+            if (!(v instanceof l16)) {
                 throw null;
             }
-        } while (n86Var.K(v) < 0);
-        xyg.c(n86Var, true, new h86(n86Var));
+        } while (l86Var.K(v) < 0);
+        pxg.c(l86Var, true, new g86());
         throw null;
     }
 }

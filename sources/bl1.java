@@ -1,89 +1,72 @@
 // default package
 
 import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bl1 extends tj9 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+public final class bl1 extends RadialProgressView {
+    public final /* synthetic */ byte R;
+    public final /* synthetic */ Object S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bl1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public /* synthetic */ bl1(b06 b06Var, Context context, byte b) {
+        super(context, null);
+        this.R = b;
+        this.S = b06Var;
     }
 
     @Override // android.view.View
     public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((fl1) obj).f.invalidate();
-                break;
-            case 1:
-            default:
-                super.invalidate();
-                break;
-            case 2:
-                super.invalidate();
-                ((ul5) obj).invalidate();
-                break;
+        switch (this.R) {
             case 3:
                 super.invalidate();
-                ((ap5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((jt6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((ti2) this.s).F1) {
-                    accessibilityNodeInfo.setText(qo6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(qo6.M0(2131754746, null));
+                us8 us8Var = ((PhotoViewer) this.S).i0;
+                if (us8Var != null) {
+                    us8Var.invalidate();
                     break;
                 }
+                break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                super.invalidate();
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.R;
+        Object obj = this.S;
         switch (b) {
             case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((fl1) obj).f.invalidate();
+                super.setAlpha(f);
+                ((el1) obj).f.invalidate();
                 break;
             case 1:
+                super.setAlpha(f);
+                ((yo5) obj).e.invalidate();
+                break;
             case 2:
+                super.setAlpha(f);
+                ((ht6) obj).h.invalidate();
+                break;
             default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((ap5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((jt6) obj).h.invalidate();
+                super.setAlpha(f);
+                us8 us8Var = ((PhotoViewer) obj).i0;
+                if (us8Var != null) {
+                    us8Var.invalidate();
+                    break;
+                }
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bl1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, bqd bqdVar) {
+        super(contextThemeWrapper, bqdVar);
+        this.R = (byte) 3;
+        this.S = photoViewer;
     }
 }

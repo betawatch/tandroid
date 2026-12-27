@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class ic5 implements uv5 {
-    public final mm0 a;
+    public LatLngBounds a;
 
-    public ic5(mm0 mm0Var) {
-        this.a = mm0Var;
+    public final aw5 a() {
+        LatLngBounds latLngBounds = this.a;
+        LatLng latLng = latLngBounds.a;
+        double d = latLng.a;
+        LatLng latLng2 = latLngBounds.b;
+        double d2 = (d + latLng2.a) / 2.0d;
+        double d3 = latLng2.b;
+        double d4 = latLng.b;
+        if (d4 > d3) {
+            d3 += 360.0d;
+        }
+        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
+        return new aw5(latLng3.a, latLng3.b);
     }
 }

@@ -1,157 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class aj4 extends vb5 implements xm9 {
-    public static final zp l = new zp("Fido.FIDO2_API", new f46(22), new xp());
-    public static final zp m = new zp("IdentityCredentials.API", new f46(0), new xp());
-    public static final zp n = new zp("ClientNotification.API", new f46(5), new xp());
-    public static final zp o = new zp("ClientTelemetry.API", new f46(6), new xp());
-    public static final zp p = new zp("ModuleInstall.API", new f46(4), new xp());
-    public static final zp q = new zp("SmsRetriever.API", new f46(11), new xp());
-    public static final zp r = new zp("LocationServices.API", new f46(14), new xp());
-    public static final zp s = new zp("RecaptchaBase.API", new f46(19), new xp());
-    public static final zp t = new zp("CloudMessaging.API", new f46(17), new xp());
-    public static final zp u = new zp("CastApi.API", new f46(20), new xp());
-    public static byte v = 1;
+public final class aj4 extends c4 {
+    public static final Parcelable.Creator<aj4> CREATOR = new bqh((byte) 11);
+    public final String a;
 
-    public aj4(Context context, ub5 ub5Var) {
-        super(context, v3f.a, u3f.a, ub5Var);
+    public aj4(String str) {
+        t2h.h(str);
+        this.a = str;
     }
 
-    public final Task f(ka8... ka8VarArr) {
-        g4h.a("Please provide at least one OptionalModuleApi.", ka8VarArr.length > 0);
-        for (ka8 ka8Var : ka8VarArr) {
-            g4h.i(ka8Var, "Requested API must not be null.");
+    public final boolean equals(Object obj) {
+        if (obj instanceof aj4) {
+            return this.a.equals(((aj4) obj).a);
         }
-        eq b = eq.b(Arrays.asList(ka8VarArr), false);
-        if (b.a.isEmpty()) {
-            return Tasks.forResult(new mu7(0, true));
-        }
-        knd b2 = lnd.b();
-        b2.c = new ig4[]{dqf.a};
-        b2.d = (char) 27301;
-        b2.b = false;
-        b2.a = new l8b(this, b, (byte) 13);
-        return e(0, b2.a());
+        return false;
     }
 
-    public final Task g(GetCredentialRequest getCredentialRequest) {
-        knd b = lnd.b();
-        b.c = new ig4[]{vqf.a};
-        b.a = new tee((Object) getCredentialRequest, (byte) 15);
-        b.d = (char) 32701;
-        Task e = e(0, b.a());
-        e.getClass();
-        return e;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    public final Intent h() {
-        int l2 = l();
-        int i = l2 - 1;
-        if (l2 == 0) {
-            throw null;
-        }
-        wp wpVar = this.e;
-        Context context = this.a;
-        if (i == 2) {
-            lgf.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a = lgf.a(context, (GoogleSignInOptions) wpVar);
-            a.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
-            return a;
-        }
-        if (i == 3) {
-            return lgf.a(context, (GoogleSignInOptions) wpVar);
-        }
-        lgf.a.a("getNoImplementationSignInIntent()", new Object[0]);
-        Intent a2 = lgf.a(context, (GoogleSignInOptions) wpVar);
-        a2.setAction("com.google.android.gms.auth.NO_IMPL");
-        return a2;
+    public final String toString() {
+        return w50.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
     }
 
-    public final Task i(vnd vndVar) {
-        knd b = lnd.b();
-        b.c = new ig4[]{cqf.a};
-        b.b = false;
-        b.a = new c89(vndVar, (byte) 29);
-        return e(2, b.a());
-    }
-
-    public final void j(LocationRequest locationRequest, fc5 fc5Var, Looper looper) {
-        if (looper == null) {
-            looper = Looper.myLooper();
-            g4h.i(looper, "invalid null looper");
-        }
-        al6 z = hk3.z(looper, fc5Var, fc5.class.getSimpleName());
-        rz rzVar = new rz(this, z);
-        l8b l8bVar = new l8b(rzVar, locationRequest, (byte) 17);
-        qq9 qq9Var = new qq9();
-        qq9Var.e = true;
-        qq9Var.a = l8bVar;
-        qq9Var.b = rzVar;
-        qq9Var.c = z;
-        qq9Var.f = (short) 2436;
-        b(qq9Var.a());
-    }
-
-    public final Task k() {
-        BasePendingResult basePendingResult;
-        byte b = 0;
-        boolean z = l() == 3;
-        lgf.a.a("Signing out", new Object[0]);
-        lgf.b(this.a);
-        xdf xdfVar = this.i;
-        if (z) {
-            BasePendingResult nlbVar = new nlb(xdfVar, b);
-            nlbVar.a(Status.e);
-            basePendingResult = nlbVar;
-        } else {
-            jgf jgfVar = new jgf(xdfVar, (byte) 0);
-            xdfVar.b.d(1, jgfVar);
-            basePendingResult = jgfVar;
-        }
-        return gof.a(basePendingResult, new jff());
-    }
-
-    public final synchronized int l() {
-        byte b;
-        b = v;
-        if (b == 1) {
-            Context context = this.a;
-            wb5 wb5Var = wb5.e;
-            int c = wb5Var.c(context, 12451000);
-            if (c == 0) {
-                b = 4;
-                v = (byte) 4;
-            } else if (wb5Var.a(c, context, null) != null || lz3.a(context, "com.google.android.gms.auth.api.fallback") == 0) {
-                b = 2;
-                v = (byte) 2;
-            } else {
-                b = 3;
-                v = (byte) 3;
-            }
-        }
-        return b;
-    }
-
-    public final Task m(String[] strArr) {
-        knd b = lnd.b();
-        b.a = new tee(this, strArr);
-        b.c = new ig4[]{oqf.b};
-        b.b = false;
-        b.d = (char) 8425;
-        return e(0, b.a());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.s(parcel, r);
     }
 }

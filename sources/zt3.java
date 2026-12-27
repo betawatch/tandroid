@@ -1,25 +1,34 @@
 // default package
 
-import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zt3 {
-    public final String a;
-    public final float b;
-    public final boolean c;
+public final /* synthetic */ class zt3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CountDownLatch b;
 
-    public zt3(String str, float f, boolean z) {
-        this.a = str;
-        this.b = f;
-        this.c = z;
+    public /* synthetic */ zt3(CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = countDownLatch;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
-        sb.append(this.c ? " sure" : "");
-        return sb.toString();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CountDownLatch countDownLatch = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
+                    break;
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            default:
+                countDownLatch.countDown();
+                break;
+        }
     }
 }

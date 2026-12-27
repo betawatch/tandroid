@@ -1,44 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mw8 implements Parcelable {
-    public static final Parcelable.Creator<mw8> CREATOR = new oa7((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+public final class mw8 extends ox4 {
+    public final mud f;
 
-    public mw8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(sa7.class.getClassLoader());
+    public mw8(nud nudVar) {
+        super(nudVar);
+        this.f = new mud();
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    @Override // ox4, nud
+    public final kud f(int i, kud kudVar, boolean z) {
+        nud nudVar = this.e;
+        kud f = nudVar.f(i, kudVar, z);
+        if (!nudVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
+        }
+        Object obj = kudVar.a;
+        Object obj2 = kudVar.b;
+        int i2 = kudVar.c;
+        long j = kudVar.d;
+        long j2 = kudVar.e;
+        ha haVar = ha.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

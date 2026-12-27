@@ -1,41 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class m9d extends TLMethod {
-    public int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
-    public int top_msg_id;
+    public NativeByteBuffer data;
+    private int flags;
+    public e3c peer;
+    public long random_id;
+    public boolean silent;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
+        return bmc.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.data) == null) {
+            return;
+        }
+        nativeByteBuffer.reuse();
+        this.data = null;
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.readReactions";
+        return "messages.sendEncrypted";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1631301741);
-        int flag = TLObject.setFlag(this.flags, 2, this.saved_peer_id != null);
+        outputSerializedData.writeInt32(1157265941);
+        int flag = TLObject.setFlag(this.flags, 1, this.silent);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeByteBuffer(this.data);
     }
 }

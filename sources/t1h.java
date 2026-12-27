@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class t1h extends ydg {
-    private static final t1h zzb;
-    private int zzd;
-    private zug zze;
-    private long zzf;
-
-    static {
-        t1h t1hVar = new t1h();
-        zzb = t1hVar;
-        ydg.k(t1h.class, t1hVar);
+public abstract class t1h {
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
     }
 
-    public static /* synthetic */ void n(t1h t1hVar, zug zugVar) {
-        t1hVar.zze = zugVar;
-        t1hVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void o(t1h t1hVar, long j) {
-        t1hVar.zzd |= 2;
-        t1hVar.zzf = j;
-    }
-
-    public static i1h p() {
-        return (i1h) zzb.f();
-    }
-
-    @Override // ydg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static long b(byte b, byte b2) {
+        int i;
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
+            }
+        } else {
+            i = 1;
         }
-        if (i2 == 2) {
-            return new pmg(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new t1h();
-        }
-        if (i2 == 4) {
-            return new i1h(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

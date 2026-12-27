@@ -1,49 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class eb6 implements ud8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hpd b;
-    public final /* synthetic */ float c;
+public final class eb6 extends qx1 {
+    public final /* synthetic */ pb6 je;
 
-    public /* synthetic */ eb6(hpd hpdVar, float f, byte b) {
-        this.a = b;
-        this.b = hpdVar;
-        this.c = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eb6(pb6 pb6Var) {
+        super(null);
+        this.je = pb6Var;
     }
 
-    @Override // ud8
-    public final void N1(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        hpd hpdVar = this.b;
-        switch (b) {
-            case 0:
-                hpdVar.E0 = true;
-                hpdVar.setBaseFontSize((int) (f2 * f));
-                break;
-            default:
-                hpdVar.E0 = true;
-                hpdVar.setBaseFontSize((int) (f2 * f));
-                break;
-        }
+    @Override // qx1, i22
+    public final long a() {
+        return 0L;
     }
 
-    @Override // ud8
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+    @Override // qx1
+    public final boolean g8() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        return an.X(this.je.getContext());
+    }
+
+    @Override // qx1, org.telegram.ui.ActionBar.e
+    public final bqd getResourceProvider() {
+        return this.je.v1;
+    }
+
+    @Override // qx1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
+    }
+
+    @Override // qx1, i22
+    public final TLRPC.User j() {
+        return aee.h(this.currentAccount).f();
     }
 }

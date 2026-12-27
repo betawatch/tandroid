@@ -1,38 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class th8 implements nbe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ rhe c;
-    public final /* synthetic */ ex0 d;
-    public final /* synthetic */ yh8 e;
-    public final /* synthetic */ lhe f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ x94 r;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
 
-    public /* synthetic */ th8(int i, rhe rheVar, ex0 ex0Var, yh8 yh8Var, lhe lheVar, boolean z, boolean z2, x94 x94Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class th8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+
+    public /* synthetic */ th8(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = rheVar;
-        this.d = ex0Var;
-        this.e = yh8Var;
-        this.f = lheVar;
-        this.h = z;
-        this.n = z2;
-        this.r = x94Var;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
-    @Override // nbe
-    public final void e(d4c d4cVar) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
+        switch (b) {
             case 0:
-                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
+                pVar.i0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.e0 = password;
+                    byte b2 = 1;
+                    if (!TwoStepVerificationActivity.j0(password, false)) {
+                        dl.u0(pVar.getParentActivity(), oo6.M0(2131743269, null), true);
+                        break;
+                    } else {
+                        TLRPC.PaymentForm paymentForm = pVar.G0;
+                        if (paymentForm != null && pVar.e0.has_password) {
+                            paymentForm.password_missing = false;
+                            paymentForm.can_save_credentials = true;
+                            pVar.Y0();
+                        }
+                        TwoStepVerificationActivity.n0(pVar.e0);
+                        p pVar2 = pVar.j0;
+                        if (pVar2 != null) {
+                            pVar2.Q0(pVar.e0);
+                        }
+                        if (!pVar.e0.has_password && pVar.h0 == null) {
+                            oh8 oh8Var = new oh8(pVar, b2);
+                            pVar.h0 = oh8Var;
+                            an.i3(oh8Var, 5000L);
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
+                pVar.E0(tLObject, tL_error);
                 break;
         }
     }

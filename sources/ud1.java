@@ -1,15 +1,22 @@
 // default package
 
-import android.os.CancellationSignal;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ud1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
+public final class ud1 extends iu2 {
+    public static final /* synthetic */ long c = cz.a.objectFieldOffset(ud1.class.getDeclaredField("_resumed$volatile"));
+    private volatile /* synthetic */ int _resumed$volatile;
 
-    public static CancellationSignal b() {
-        return new CancellationSignal();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ud1(sd1 sd1Var, Throwable th, boolean z) {
+        super(th, z);
+        if (th == null) {
+            th = new CancellationException("Continuation " + sd1Var + " was cancelled normally");
+        }
+        this._resumed$volatile = 0;
     }
 }

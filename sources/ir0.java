@@ -6,23 +6,23 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class ir0 extends View {
-    public final gra a;
+    public final hqa a;
     public final jr0 b;
-    public final f2e c;
+    public final s0e c;
     public int d;
     public float e;
 
-    public ir0(int i, krd krdVar, Context context) {
+    public ir0(int i, bqd bqdVar, Context context) {
         super(context);
-        gra graVar = new gra(krdVar);
-        this.a = graVar;
-        this.b = new jr0(context, i, krdVar, graVar);
-        f2e f2eVar = new f2e(i, this, krdVar, graVar, true);
-        this.c = f2eVar;
-        f2eVar.f = new eod("", 14.0f, an.o());
+        hqa hqaVar = new hqa(bqdVar);
+        this.a = hqaVar;
+        this.b = new jr0(context, i, bqdVar, hqaVar);
+        s0e s0eVar = new s0e(i, this, bqdVar, hqaVar, true);
+        this.c = s0eVar;
+        s0eVar.f = new vmd("", 14.0f, an.o());
     }
 
     public final void a(float f, int i) {
@@ -56,21 +56,21 @@ public abstract class ir0 extends View {
 
     public void setDialogId(long j) {
         jr0 jr0Var = this.b;
-        eod eodVar = jr0Var.e;
-        TLRPC.User b2 = kq7.w1(jr0Var.b).b2(Long.valueOf(j));
-        eod eodVar2 = jr0Var.f;
-        eodVar2.l(1);
-        eodVar2.o(9999.0f);
-        eodVar2.p(qo6.a0(null, null, 2131753025, zfe.r(b2)));
-        float b = (eodVar2.b() / 2.0f) * 1.2f;
-        eodVar2.l(4);
+        vmd vmdVar = jr0Var.e;
+        TLRPC.User b2 = wp7.w1(jr0Var.b).b2(Long.valueOf(j));
+        vmd vmdVar2 = jr0Var.f;
+        vmdVar2.l(1);
+        vmdVar2.o(9999.0f);
+        vmdVar2.p(oo6.a0(null, null, 2131753025, nee.r(b2)));
+        float b = (vmdVar2.b() / 2.0f) * 1.2f;
+        vmdVar2.l(4);
         float f = (int) (an.q.x * 0.95f);
-        eodVar2.o(Math.min(f, b));
-        if (eodVar2.b.getLineCount() > 2) {
-            eodVar2.o(Math.min(f, b * 1.2f));
+        vmdVar2.o(Math.min(f, b));
+        if (vmdVar2.b.getLineCount() > 2) {
+            vmdVar2.o(Math.min(f, b * 1.2f));
         }
-        float min = Math.min(Math.max(Math.max(0.0f, eodVar2.b()), eodVar.b()) + an.M(32.0f), f);
-        float h = eodVar2.h() + eodVar.h() + an.M(17.0f) + 0.0f + an.M(70.0f) + an.M(14.0f) + an.M(4.0f) + an.M(2.0f) + an.M(20.0f) + an.M(5.0f);
+        float min = Math.min(Math.max(Math.max(0.0f, vmdVar2.b()), vmdVar.b()) + an.M(32.0f), f);
+        float h = vmdVar2.h() + vmdVar.h() + an.M(17.0f) + 0.0f + an.M(70.0f) + an.M(14.0f) + an.M(4.0f) + an.M(2.0f) + an.M(20.0f) + an.M(5.0f);
         jr0Var.i = (int) min;
         jr0Var.j = (int) h;
     }

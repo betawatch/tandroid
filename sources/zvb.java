@@ -1,10 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public interface zvb {
-    void k(Canvas canvas, RectF rectF, float f);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class zvb {
+    public static void a(StringBuilder sb, Object obj, v05 v05Var) {
+        if (v05Var != null) {
+            sb.append((CharSequence) v05Var.invoke(obj));
+            return;
+        }
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
+        }
+    }
 }

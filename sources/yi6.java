@@ -1,56 +1,29 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yi6 implements jhe {
+public final /* synthetic */ class yi6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ej6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ cj6 b;
 
-    public /* synthetic */ yi6(ej6 ej6Var, String str, byte b) {
+    public /* synthetic */ yi6(cj6 cj6Var, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = str;
+        this.b = cj6Var;
     }
 
-    @Override // jhe
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String str = this.c;
-        ej6 ej6Var = this.b;
+        cj6 cj6Var = this.b;
         switch (b) {
             case 0:
-                ghc ghcVar = (ghc) obj;
-                ej6Var.c();
-                if (ghcVar != null) {
-                    ej6Var.v(new PasskeysActivity(ghcVar.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        ej6Var.y("addPasskeyRow");
-                        break;
-                    }
-                }
+                cj6Var.b();
+                break;
+            case 1:
+                cj6Var.v(new bwe(), false);
                 break;
             default:
-                sg5 sg5Var = (sg5) obj;
-                String str2 = (String) obj2;
-                ej6Var.c();
-                if (sg5Var != null) {
-                    e T = LaunchActivity.T();
-                    if (T != null && T.getContext() != null) {
-                        wg5.D(T.getContext(), ej6Var.b, sg5Var, null, T.getResourceProvider(), null, new xi6(ej6Var, str, (byte) 2));
-                        break;
-                    }
-                } else {
-                    if (str2 == null) {
-                        str2 = qo6.M0(2131742351, null);
-                    }
-                    x51.c0(str2);
-                    break;
-                }
+                cj6Var.c();
                 break;
         }
     }

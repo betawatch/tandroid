@@ -1,43 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cme implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l8b b;
-    public final /* synthetic */ qe3 c;
+public final class cme {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public /* synthetic */ cme(l8b l8bVar, qe3 qe3Var, byte b) {
-        this.a = b;
-        this.b = l8bVar;
-        this.c = qe3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                l8b l8bVar = this.b;
-                qe3 qe3Var = this.c;
-                dme dmeVar = (dme) l8bVar.c;
-                String str = ghe.a;
-                ff3 ff3Var = ((nd4) dmeVar).a.s;
-                nl U = ff3Var.U();
-                ff3Var.V(U, 1015, new bf3(U, qe3Var, (byte) 28));
-                break;
-            default:
-                l8b l8bVar2 = this.b;
-                qe3 qe3Var2 = this.c;
-                synchronized (qe3Var2) {
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
                 }
-                dme dmeVar2 = (dme) l8bVar2.c;
-                String str2 = ghe.a;
-                td4 td4Var = ((nd4) dmeVar2).a;
-                ff3 ff3Var2 = td4Var.s;
-                nl R = ff3Var2.R((xc7) ff3Var2.d.e);
-                ff3Var2.V(R, 1020, new oq2(R, qe3Var2, (byte) 18));
-                td4Var.S = null;
-                break;
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                mvd.f();
+            }
         }
+        return null;
     }
 }

@@ -1,182 +1,116 @@
 // default package
 
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class pi1 implements wn1 {
-    public final /* synthetic */ ri1 a;
+public final class pi1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public pi1(ri1 ri1Var) {
-        this.a = ri1Var;
+    public /* synthetic */ pi1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
-    @Override // wn1
-    public final boolean Y0(zn1 zn1Var, float f, float f2) {
-        ui1 ui1Var = this.a.n;
-        int i = ui1.U0;
-        return ui1Var.U0(zn1Var, 0.0f, 0.0f);
-    }
-
-    @Override // wn1
-    public final long a() {
-        return -this.a.n.f.id;
-    }
-
-    @Override // wn1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // wn1
-    public final void c0(long j) {
-        int i;
-        int i2;
-        ui1 ui1Var = this.a.n;
-        if (j < 0) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -j);
-            i2 = ((e) ui1Var).currentAccount;
-            if (kq7.w1(i2).C(bundle, ui1Var, null, null)) {
-                ui1Var.presentFragment(new rx1(bundle), true);
-                return;
-            }
-            return;
-        }
-        i = ((e) ui1Var).currentAccount;
-        if (j != mfe.h(i).e()) {
-            Bundle j2 = qz6.j(j, "user_id");
-            ui1Var.R0(j2, j);
-            ProfileActivity profileActivity = new ProfileActivity(j2, null);
-            profileActivity.V3(0);
-            ui1Var.presentFragment(profileActivity);
-        }
-    }
-
-    @Override // wn1
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // wn1
-    public final void p(zn1 zn1Var) {
-        ui1 ui1Var = this.a.n;
-        vh7 messageObject = zn1Var.getMessageObject();
-        if (messageObject.D == 22) {
-            uk1 uk1Var = new uk1(a());
-            uk1Var.p0 = ui1Var;
-            ui1Var.presentFragment(uk1Var);
-            return;
-        }
-        PhotoViewer.s0().U1(null, ui1Var, null);
-        TLRPC.PhotoSize y = hk4.y(messageObject.p0, 640, false, null, false);
-        if (y == null) {
-            PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, ui1Var.G0);
-        } else {
-            PhotoViewer.s0().l1(y.location, oz5.i(y, messageObject.k.action.photo), ui1Var.G0);
-        }
-    }
-
-    @Override // wn1
-    public final void w0(zn1 zn1Var) {
-        ui1 ui1Var = this.a.n;
-        if (ui1Var.w != null) {
-            ViewParent parent = zn1Var.getParent();
-            cw cwVar = ui1Var.w;
-            if (parent == cwVar) {
-                cwVar.getClass();
-                int U = RecyclerView.U(zn1Var);
-                if (U != -1) {
-                    ui1Var.I.g(U);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                ti1 ti1Var = ((qi1) obj2).n;
+                int measuredHeight = ti1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                int i = top < 0 ? -top : 0;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i + measuredHeight;
                 }
-            }
+                View view2 = ((qo9) obj).a;
+                if (!(view2 instanceof vf2)) {
+                    if (view2 instanceof yn1) {
+                        aVar = ((e) ti1Var).actionBar;
+                        if (aVar != null && ti1Var.b0 != null) {
+                            float y = view.getY();
+                            aVar2 = ((e) ti1Var).actionBar;
+                            ((yn1) view).g0((y + aVar2.getMeasuredHeight()) - ti1Var.b0.getBackgroundTranslationY(), ti1Var.b0.getBackgroundSizeY());
+                            break;
+                        }
+                    }
+                } else {
+                    int i2 = measuredHeight2 - i;
+                    int heightWithKeyboard = (ti1Var.b0.getHeightWithKeyboard() - an.M(48.0f)) - ti1Var.w.getTop();
+                    float y2 = view.getY();
+                    aVar3 = ((e) ti1Var).actionBar;
+                    ((vf2) view).U3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - ti1Var.b0.getBackgroundTranslationY(), ti1Var.b0.getMeasuredWidth(), ti1Var.b0.getBackgroundSizeY(), 0, 0, 0);
+                    break;
+                }
+                break;
+            default:
+                final s42 s42Var = (s42) obj2;
+                s42Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                g42 g42Var = (g42) view;
+                if (s42Var.L1 == g42Var) {
+                    pt0 pt0Var = (pt0) obj;
+                    m72 m72Var = s42Var.l2;
+                    AnimatorSet animatorSet = s42Var.s2;
+                    if (animatorSet != null) {
+                        s42Var.s2 = null;
+                        animatorSet.cancel();
+                    }
+                    int currentItemTop = g42Var.getCurrentItemTop();
+                    if (currentItemTop == Integer.MAX_VALUE) {
+                        z = m72Var.f;
+                    } else if (dd9.f(13.0f, s42Var.q0(), currentItemTop) <= g42Var.getButtonsHideOffset()) {
+                        z = true;
+                    }
+                    final float f = m72Var.d;
+                    final float f2 = z ? 1.0f : 0.0f;
+                    a8b a8bVar = new a8b(new lt4(0.0f));
+                    a8bVar.b(new fz3() { // from class: e32
+                        @Override // fz3
+                        public final void a(a8b a8bVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            s42 s42Var2 = s42.this;
+                            y32 y32Var = s42Var2.m1;
+                            g42 g42Var2 = s42Var2.K1;
+                            Float valueOf = Float.valueOf(f5);
+                            y32Var.getClass();
+                            y32Var.a(g42Var2, valueOf);
+                            s42Var2.l2.b(an.V1(f, f2, f5));
+                            s42Var2.q1(s42Var2.K1, 0);
+                            s42Var2.q1(s42Var2.L1, 0);
+                        }
+                    });
+                    a8bVar.a(new r41(s42Var, pt0Var, b2));
+                    b8b b8bVar = new b8b(500.0f);
+                    a8bVar.m = b8bVar;
+                    b8bVar.a(1.0f);
+                    a8bVar.m.b(1000.0f);
+                    a8bVar.h();
+                    s42Var.C2 = a8bVar;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // wn1
-    public final e y() {
-        return this.a.n;
-    }
-
-    @Override // wn1
-    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        int i;
-        ui1 ui1Var = this.a.n;
-        if (ui1Var.F0) {
-            return;
-        }
-        Object obj = ui1Var.D0.containsKey(tL_chatInviteExported.link) ? ui1Var.D0.get(tL_chatInviteExported.link) : null;
-        if (obj != null) {
-            if (obj instanceof slc) {
-                ui1Var.m1((slc) obj, ui1Var.E0);
-                return;
-            } else {
-                sw2.v(null, 2131748552, x51.b0(ui1Var), R.raw.linkbroken, 36);
-                return;
-            }
-        }
-        j6d j6dVar = new j6d();
-        j6dVar.peer = ui1Var.getMessagesController().n1(-ui1Var.f.id);
-        j6dVar.link = tL_chatInviteExported.link;
-        ui1Var.F0 = true;
-        final boolean[] zArr = new boolean[1];
-        df dfVar = new df(3, null, ui1Var.getParentActivity());
-        dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: oi1
-            @Override // android.content.DialogInterface.OnCancelListener
-            public final void onCancel(DialogInterface dialogInterface) {
-                pi1.this.a.n.F0 = false;
-                zArr[0] = true;
-            }
-        });
-        dfVar.r(300L);
-        int sendRequest = ui1Var.getConnectionsManager().sendRequest(j6dVar, new rw0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) dfVar, (byte) 2));
-        ConnectionsManager connectionsManager = ui1Var.getConnectionsManager();
-        i = ((e) ui1Var).classGuid;
-        connectionsManager.bindRequestToGuid(sendRequest, i);
-    }
-
-    @Override // wn1
-    public final void h0(zn1 zn1Var) {
-    }
-
-    @Override // wn1
-    public final void k(zn1 zn1Var) {
-    }
-
-    @Override // wn1
-    public final void x0(zn1 zn1Var) {
-    }
-
-    @Override // wn1
-    public final void G(zn1 zn1Var, int i) {
-    }
-
-    @Override // wn1
-    public final void m(zn1 zn1Var, String str) {
-    }
-
-    @Override // wn1
-    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // wn1
-    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // wn1
-    public final void o(zn1 zn1Var, int i, int i2) {
-    }
-
-    @Override // wn1
-    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+        return true;
     }
 }

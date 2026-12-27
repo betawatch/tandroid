@@ -1,108 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gca extends Drawable {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class gca implements oca {
+    public final /* synthetic */ xy2 a;
 
-    public gca(View view, View view2, gra graVar, int i) {
-        this.a = (byte) 1;
-        this.d = view;
-        this.e = view2;
-        this.f = graVar;
-        this.b = i;
-        this.c = new RectF();
+    public gca(xy2 xy2Var) {
+        this.a = xy2Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                fj6 fj6Var = (fj6) obj4;
-                if (this.b > 0) {
-                    RectF rectF = an.P;
-                    rectF.set(getBounds());
-                    float f = rectF.left;
-                    CornerPathEffect cornerPathEffect = fj6.w;
-                    rectF.left = f - (an.M(5.0f) / 2.0f);
-                    canvas.save();
-                    canvas.saveLayerAlpha(rectF, this.b, 31);
-                    int[] iArr = (int[]) obj3;
-                    canvas.translate(iArr[0], iArr[1]);
-                    canvas.drawPath(fj6Var, (Paint) obj2);
-                    canvas.clipPath(fj6Var);
-                    ((StaticLayout) obj).draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                Rect bounds = getBounds();
-                RectF rectF2 = (RectF) obj4;
-                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                gra graVar = (gra) obj;
-                ord.H1((View) obj3, (View) obj2, graVar);
-                float f2 = this.b;
-                canvas.drawRoundRect(rectF2, f2, f2, graVar.b(1.0f, 1));
-                break;
+    @Override // oca
+    public final dv6 F() {
+        return null;
+    }
+
+    @Override // oca
+    public final dv6 H() {
+        return null;
+    }
+
+    @Override // oca
+    public final boolean J(int i) {
+        return true;
+    }
+
+    @Override // oca
+    public final void k(int i) {
+        xy2 xy2Var = this.a;
+        xy2Var.f();
+        if (i != 0) {
+            xy2Var.F();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b = i;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    public gca(fj6 fj6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
-        this.a = (byte) 0;
-        this.c = fj6Var;
-        this.d = iArr;
-        this.e = paint;
-        this.f = staticLayout;
-        this.b = e38.d4;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    @Override // oca
+    public final void L(ArrayList arrayList) {
     }
 }

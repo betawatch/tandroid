@@ -1,54 +1,59 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class dbh {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = fbh.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !qch.a(obj, objArr[i2]) || (objArr2 != null && !qch.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
+                        break;
+                    }
+                    i7 = i2;
+                    b = i3;
+                }
+            }
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
-        return i2;
+        return -1;
     }
 
-    public static g9a b(te8 te8Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, te8Var, false);
-        }
-        te8Var.y((int) te8Var.r(), StandardCharsets.UTF_8);
-        long r = te8Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = te8Var.y((int) te8Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (te8Var.A() & 1) == 0) {
-            throw we8.a("framing bit expected to be set", null);
-        }
-        return new g9a(strArr, (byte) 15);
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
     }
 
-    public static boolean c(int i, te8 te8Var, boolean z) {
-        if (te8Var.a() < 7) {
-            if (z) {
-                return false;
-            }
-            throw we8.a("too short header: " + te8Var.a(), null);
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-        if (te8Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw we8.a("expected header type " + Integer.toHexString(i), null);
+        no6.j(uwb.i(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
-        if (te8Var.A() == 118 && te8Var.A() == 111 && te8Var.A() == 114 && te8Var.A() == 98 && te8Var.A() == 105 && te8Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw we8.a("expected characters 'vorbis'", null);
     }
 }

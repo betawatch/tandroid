@@ -1,82 +1,28 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class j76 implements Iterator {
-    public Iterator a;
-    public Iterator b;
-    public Iterator c;
-    public ArrayDeque d;
+public final class j76 extends xce {
+    public final Object b;
+    public boolean c;
+
+    public j76(Object obj) {
+        super((byte) 0);
+        this.b = obj;
+    }
 
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        Iterator it;
-        while (true) {
-            Iterator it2 = this.b;
-            it2.getClass();
-            if (it2.hasNext()) {
-                return true;
-            }
-            while (true) {
-                Iterator it3 = this.c;
-                if (it3 != null && it3.hasNext()) {
-                    it = this.c;
-                    break;
-                }
-                ArrayDeque arrayDeque = this.d;
-                if (arrayDeque == null || arrayDeque.isEmpty()) {
-                    break;
-                }
-                this.c = (Iterator) this.d.removeFirst();
-            }
-            it = null;
-            this.c = it;
-            if (it == null) {
-                return false;
-            }
-            Iterator it4 = (Iterator) it.next();
-            this.b = it4;
-            if (it4 instanceof j76) {
-                j76 j76Var = (j76) it4;
-                this.b = j76Var.b;
-                ArrayDeque arrayDeque2 = this.d;
-                if (arrayDeque2 == null) {
-                    arrayDeque2 = new ArrayDeque();
-                    this.d = arrayDeque2;
-                }
-                arrayDeque2.addFirst(this.c);
-                if (j76Var.d != null) {
-                    while (!j76Var.d.isEmpty()) {
-                        this.d.addFirst((Iterator) j76Var.d.removeLast());
-                    }
-                }
-                this.c = j76Var.c;
-            }
-        }
+        return !this.c;
     }
 
     @Override // java.util.Iterator
     public final Object next() {
-        if (!hasNext()) {
-            ye5.p();
+        if (this.c) {
+            we5.n();
             return null;
         }
-        Iterator it = this.b;
-        this.a = it;
-        return it.next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Iterator it = this.a;
-        if (it == null) {
-            dld.b("no calls to next() since the last call to remove()");
-        } else {
-            it.remove();
-            this.a = null;
-        }
+        this.c = true;
+        return this.b;
     }
 }

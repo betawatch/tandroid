@@ -1,157 +1,78 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.animation.AnimationUtils;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d36 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+public final class d36 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    private final Path d;
+    private final Path e;
+    public final /* synthetic */ s f;
 
-    public /* synthetic */ d36(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d36(s sVar, Context context) {
+        super(context);
+        this.f = sVar;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new Path();
+        this.e = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                s sVar = this.b;
-                sVar.W1 = false;
-                if (sVar.V != null) {
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    float min = sVar.a2 != 0 ? Math.min(0.033f, (uptimeMillis - r14) / 1000.0f) : 0.016666668f;
-                    sVar.a2 = uptimeMillis;
-                    float[] fArr = b7a.c[sVar.T1];
-                    float[] fArr2 = new float[sVar.U1.length];
-                    int i = 0;
-                    boolean z3 = false;
-                    while (true) {
-                        float[] fArr3 = sVar.U1;
-                        if (i >= fArr3.length) {
-                            if (!z3) {
-                                System.arraycopy(fArr, 0, fArr3, 0, fArr3.length);
-                                Arrays.fill(sVar.V1, 0.0f);
-                                float[] fArr4 = sVar.T1 == 0 ? null : (float[]) fArr.clone();
-                                w4a w4aVar = sVar.V.l;
-                                w4aVar.t1 = fArr4;
-                                m5a m5aVar = w4aVar.v;
-                                if (m5aVar != null) {
-                                    m5aVar.j0 = fArr4;
-                                }
-                                sVar.setShownShape(fArr4);
-                                if (fArr4 != null && sVar.N()) {
-                                    z2 = true;
-                                }
-                                sVar.setShapeMorphByView(z2);
-                                break;
-                            } else {
-                                sVar.setShapeMorphByView(sVar.N());
-                                w4a w4aVar2 = sVar.V.l;
-                                w4aVar2.t1 = fArr2;
-                                m5a m5aVar2 = w4aVar2.v;
-                                if (m5aVar2 != null) {
-                                    m5aVar2.j0 = fArr2;
-                                }
-                                sVar.setShownShape(fArr2);
-                                sVar.W1 = true;
-                                sVar.postOnAnimation(this);
-                                break;
-                            }
-                        } else {
-                            float[] fArr5 = sVar.V1;
-                            float f4 = fArr5[i];
-                            float f5 = ((((fArr[i] - fArr3[i]) * 186.57097f) - (27.318197f * f4)) * min) + f4;
-                            fArr5[i] = f5;
-                            float f6 = (f5 * min) + fArr3[i];
-                            fArr3[i] = f6;
-                            if (Math.abs(fArr[i] - f6) > 0.0015f || Math.abs(sVar.V1[i]) > 0.01f) {
-                                z3 = true;
-                            }
-                            fArr2[i] = Math.min(1.0f, sVar.U1[i]);
-                            i++;
-                        }
-                    }
-                }
-                break;
-            default:
-                s sVar2 = this.b;
-                sVar2.r1 = false;
-                long uptimeMillis2 = SystemClock.uptimeMillis();
-                float min2 = sVar2.p1 != 0 ? Math.min(0.033f, (uptimeMillis2 - r14) / 1000.0f) : 0.016666668f;
-                sVar2.p1 = uptimeMillis2;
-                float f7 = sVar2.c1;
-                float f8 = sVar2.d1;
-                if (sVar2.Z0) {
-                    f = 0.24f;
-                    f2 = 0.8f;
-                    f3 = 1.0f;
-                } else {
-                    f = 0.18f;
-                    f2 = 1.0f;
-                    f3 = 0.0f;
-                }
-                float[] P = s.P(f7, f8, f3, f, f2, min2);
-                float f9 = P[0];
-                sVar2.c1 = f9;
-                sVar2.d1 = P[1];
-                if (Math.abs(f9 - (sVar2.Z0 ? 1.0f : 0.0f)) > 0.002f || Math.abs(sVar2.d1) > 0.01f) {
-                    z = true;
-                } else {
-                    sVar2.c1 = sVar2.Z0 ? 1.0f : 0.0f;
-                    z = false;
-                }
-                if (!sVar2.j1) {
-                    float b = v5h.b(0.44f, sVar2.b1);
-                    float c = v5h.c(0.44f, sVar2.b1);
-                    float[] P2 = s.P(sVar2.e1, sVar2.g1, b, 0.42f, 0.86f, min2);
-                    sVar2.e1 = P2[0];
-                    sVar2.g1 = P2[1];
-                    float[] P3 = s.P(sVar2.f1, sVar2.h1, c, 0.42f, 0.86f, min2);
-                    sVar2.f1 = P3[0];
-                    sVar2.h1 = P3[1];
-                    sVar2.e1 = Math.max(0.19800001f, Math.min(0.802f, sVar2.e1));
-                    sVar2.f1 = Math.max(0.1872f, Math.min(0.7912f, sVar2.f1));
-                    if (Math.abs(sVar2.f1 - c) + Math.abs(sVar2.e1 - b) <= 0.001f) {
-                        if (Math.abs(sVar2.h1) + Math.abs(sVar2.g1) <= 0.01f) {
-                            sVar2.e1 = b;
-                            sVar2.f1 = c;
-                        }
-                    }
-                    z = true;
-                }
-                float f10 = sVar2.a1 ? 1.0f : 0.0f;
-                if (sVar2.t1 != 0) {
-                    float min3 = Math.min(1.0f, (AnimationUtils.currentAnimationTimeMillis() - sVar2.t1) / 460.0f);
-                    float f11 = sVar2.u1;
-                    sVar2.i1 = (g7a.d(min3, 0.3f, 0.0f, 0.2f) * (f10 - f11)) + f11;
-                    if (min3 >= 1.0f) {
-                        sVar2.i1 = f10;
-                        sVar2.t1 = 0L;
-                    } else {
-                        z = true;
-                    }
-                } else if (sVar2.i1 != f10) {
-                    sVar2.i1 = f10;
-                }
-                sVar2.I();
-                sVar2.W();
-                sVar2.V();
-                if (z || sVar2.j1) {
-                    sVar2.r1 = true;
-                    sVar2.postOnAnimation(this);
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        s sVar = this.f;
+        int[] iArr = sVar.z2;
+        dt4 dt4Var = sVar.M;
+        if (sVar.I2 > 0.001f) {
+            dt4Var.getLocationInWindow(iArr);
+            int i = iArr[0];
+            int i2 = iArr[1];
+            getLocationInWindow(iArr);
+            float width = (dt4Var.getWidth() / 2.0f) + (i - iArr[0]);
+            float height = (dt4Var.getHeight() + (i2 - iArr[1])) - an.M(3.0f);
+            float M = an.M(44.0f);
+            float M2 = ((an.M(160.0f) - M) * sVar.I2) + M;
+            float f = M / 2.0f;
+            RectF rectF = this.c;
+            rectF.set(width - f, height - M2, width + f, height);
+            Paint paint = this.b;
+            paint.setColor(-218959120);
+            paint.setShadowLayer(an.M(8.0f), 0.0f, an.M(2.0f), 687865856);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            this.d.rewind();
+            Path path = this.d;
+            Path.Direction direction = Path.Direction.CW;
+            path.addRoundRect(rectF, f, f, direction);
+            this.e.rewind();
+            this.e.addRect(rectF.left - 1.0f, rectF.bottom - (rectF.height() * sVar.H2), rectF.right + 1.0f, rectF.bottom + 1.0f, direction);
+            this.d.op(this.e, Path.Op.INTERSECT);
+            LinearGradient linearGradient = new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, -167772169, -167775545, Shader.TileMode.CLAMP);
+            Paint paint2 = this.a;
+            paint2.setShader(linearGradient);
+            canvas.drawPath(this.d, paint2);
+            Drawable drawable = dt4Var.getDrawable();
+            if (drawable != null) {
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                int intrinsicHeight = drawable.getIntrinsicHeight();
+                canvas.save();
+                dd9.m(intrinsicHeight, 2.0f, height - f, width - (intrinsicWidth / 2.0f), canvas);
+                drawable.draw(canvas);
+                canvas.restore();
+            }
         }
     }
 }

@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class py extends b6b implements v01 {
+public final class py extends c5b implements v01 {
     public final Paint a0;
     public final Paint b0;
     public final Paint c0;
@@ -36,7 +36,7 @@ public final class py extends b6b implements v01 {
         this.c0 = new Paint(1);
         this.d0 = new Paint(1);
         new Paint(1);
-        this.e0 = new go(this, 0L, 420L, d93.h);
+        this.e0 = new go(this, 0L, 420L, c93.h);
         this.g0 = new Path();
         this.h0 = new RectF();
         this.i0 = new RectF();
@@ -90,7 +90,7 @@ public final class py extends b6b implements v01 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(an.M(18.0f), 0.0f, -an.M(3.0f), ord.q1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(an.M(18.0f), 0.0f, -an.M(3.0f), fqd.q1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class py extends b6b implements v01 {
             canvas.save();
             float Y12 = an.Y1(e, an.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, Y12);
-            oVar.l0.a(de9.v(20.0f, y, 1) - Y12, e, canvas, true);
+            oVar.l0.a(dd9.v(20.0f, y, 1) - Y12, e, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class py extends b6b implements v01 {
         }
         canvas.translate(0.0f, max);
         if (e < 1.0f) {
-            int f4 = gr2.f(e, ord.q1(0.15f, an.B(qyVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = fr2.f(e, fqd.q1(0.15f, an.B(qyVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.d0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -183,9 +183,9 @@ public final class py extends b6b implements v01 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            qpd qpdVar = oVar.T0;
-            an.r(qpdVar.f0);
-            qpdVar.z = false;
+            hod hodVar = oVar.T0;
+            an.r(hodVar.f0);
+            hodVar.z = false;
         }
         this.k0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class py extends b6b implements v01 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        qpd qpdVar = oVar.T0;
-        an.r(qpdVar.f0);
-        qpdVar.z = false;
+        hod hodVar = oVar.T0;
+        an.r(hodVar.f0);
+        hodVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -253,7 +253,7 @@ public final class py extends b6b implements v01 {
         paint.setAlpha((int) ((1.0f - qyVar.M) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float Y1 = an.Y1(f, an.M(16.0f), an.M(18.0f));
-        int v0 = ord.v0(null, ord.X5, false);
+        int v0 = fqd.v0(null, fqd.X5, false);
         Paint paint2 = this.c0;
         paint2.setColor(v0);
         this.j0.rewind();

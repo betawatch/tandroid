@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class au extends oa {
     public final /* synthetic */ bu d;
@@ -14,12 +14,12 @@ public final class au extends oa {
         this.d = buVar;
     }
 
-    @Override // to9
+    @Override // un9
     public final int b() {
         return this.d.h.size();
     }
 
-    @Override // to9
+    @Override // un9
     public final int d(int i) {
         ArrayList arrayList = this.d.h;
         if (i < 0 || i >= arrayList.size()) {
@@ -28,8 +28,8 @@ public final class au extends oa {
         return ((zt) arrayList.get(i)).a;
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
         boolean z;
         if (i < 0 || i >= this.d.h.size()) {
             return;
@@ -38,51 +38,51 @@ public final class au extends oa {
         int i2 = i + 1;
         int i3 = 0;
         boolean z2 = i2 < this.d.h.size() && ((zt) this.d.h.get(i2)).a == ztVar.a;
-        int i4 = pp9Var.f;
+        int i4 = qo9Var.f;
         if (i4 == 0) {
-            ((or5) pp9Var.a).setText(ztVar.c);
+            ((mr5) qo9Var.a).setText(ztVar.c);
             return;
         }
         if (i4 == 2) {
-            xod xodVar = (xod) pp9Var.a;
+            ond ondVar = (ond) qo9Var.a;
             if (TextUtils.isEmpty(ztVar.c)) {
-                xodVar.setFixedSize(12);
-                xodVar.setText(null);
+                ondVar.setFixedSize(12);
+                ondVar.setText(null);
                 return;
             } else {
-                xodVar.setFixedSize(0);
-                xodVar.setText(ztVar.c);
+                ondVar.setFixedSize(0);
+                ondVar.setText(ztVar.c);
                 return;
             }
         }
         if (i4 == 1) {
-            lod lodVar = (lod) pp9Var.a;
+            cnd cndVar = (cnd) qo9Var.a;
             byte b = ztVar.d;
             if (b == 1) {
                 z = this.d.d.keep_archived_unmuted;
-                lodVar.setCheckBoxIcon(0);
+                cndVar.setCheckBoxIcon(0);
             } else if (b == 4) {
                 z = this.d.d.keep_archived_folders;
-                lodVar.setCheckBoxIcon(0);
+                cndVar.setCheckBoxIcon(0);
             } else {
                 if (b != 7) {
                     return;
                 }
                 bu buVar = this.d;
                 boolean z3 = buVar.d.archive_and_mute_new_noncontact_peers;
-                if (!buVar.getUserConfig().p() && !this.d.getMessagesController().r4.c1.f) {
+                if (!buVar.getUserConfig().p() && !this.d.getMessagesController().r4.b1.f) {
                     i3 = R.drawable.permission_locked;
                 }
-                lodVar.setCheckBoxIcon(i3);
+                cndVar.setCheckBoxIcon(i3);
                 z = z3;
             }
-            lodVar.f(ztVar.c, z, z2);
+            cndVar.f(ztVar.c, z, z2);
         }
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
         bu buVar = this.d;
-        return new yn9(i == 0 ? new or5(buVar.getParentActivity()) : i == 1 ? new lod(buVar.getParentActivity()) : new xod(buVar.getParentActivity()));
+        return new zm9(i == 0 ? new mr5(buVar.getParentActivity()) : i == 1 ? new cnd(buVar.getParentActivity()) : new ond(buVar.getParentActivity()));
     }
 }

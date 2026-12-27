@@ -6,8 +6,8 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class gm0 extends TLObject {
     public static final /* synthetic */ int b = 0;
     public ArrayList a = new ArrayList();
@@ -25,7 +25,7 @@ public final class gm0 extends TLObject {
         for (int i = 0; i < readInt322; i++) {
             ArrayList arrayList = this.a;
             int readInt323 = inputSerializedData.readInt32(z);
-            arrayList.add((k2c) TLObject.TLdeserialize("contactBirthday", 496600883 != readInt323 ? null : new k2c(), inputSerializedData, readInt323, z));
+            arrayList.add((d1c) TLObject.TLdeserialize("contactBirthday", 496600883 != readInt323 ? null : new d1c(), inputSerializedData, readInt323, z));
         }
     }
 
@@ -36,7 +36,7 @@ public final class gm0 extends TLObject {
         int size = this.a.size();
         outputSerializedData.writeInt32(size);
         for (int i = 0; i < size; i++) {
-            ((k2c) this.a.get(i)).serializeToStream(outputSerializedData);
+            ((d1c) this.a.get(i)).serializeToStream(outputSerializedData);
         }
     }
 }

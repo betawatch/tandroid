@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class tz7 {
-    public static final sz7 a;
-    public static final sz7 b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k08 b;
+    public final /* synthetic */ l08 c;
 
-    static {
-        ce9 ce9Var = ce9.c;
-        sz7 sz7Var = null;
-        try {
-            sz7Var = (sz7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public /* synthetic */ tz7(k08 k08Var, l08 l08Var, byte b) {
+        this.a = b;
+        this.b = k08Var;
+        this.c = l08Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l08 l08Var = this.c;
+        k08 k08Var = this.b;
+        switch (b) {
+            case 0:
+                k08Var.F0(l08Var.g);
+                break;
+            case 1:
+                k08Var.F0(l08Var.h);
+                break;
+            case 2:
+                k08Var.F0(l08Var.d);
+                break;
+            default:
+                k08Var.getClass();
+                if (!l08Var.j) {
+                    l08Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        f08 f08Var = k08Var.b[i].h;
+                        if (f08Var != null) {
+                            f08Var.j3.O(true);
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        a = sz7Var;
-        b = new sz7();
     }
 }

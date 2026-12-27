@@ -1,72 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class ay1 extends FrameLayout {
-    public final zx1 a;
-    public final yw5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public final class ay1 {
+    public ot1 a;
+    public int b;
+    public long c;
+    public TLRPC.Message d;
+    public int e;
+    public boolean f;
 
-    public ay1(Context context, yw5 yw5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = yw5Var;
-        zx1 zx1Var = new zx1(this, bundle);
-        this.a = zx1Var;
-        zx1Var.yb = true;
-    }
-
-    public void a() {
-        int i;
-        zx1 zx1Var = this.a;
-        if (zx1Var.onFragmentCreate()) {
-            this.c = zx1Var.fragmentView;
-            zx1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = zx1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    zx1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            pt1 pt1Var = zx1Var.E0;
-            if (pt1Var != null && (i = this.d) != 0) {
-                pt1Var.setPadding(0, i, 0, 0);
-            }
-            zx1Var.Ra();
-            addView(this.c, tzg.c(-1.0f, -1));
-            if (this.e) {
-                zx1Var.onResume();
-            }
+    public final boolean a(hh7 hh7Var) {
+        if (hh7Var == null) {
+            return false;
         }
+        if (hh7Var.i1() == this.b) {
+            return true;
+        }
+        TLRPC.Message message = this.d;
+        if (message == null || hh7Var.k != message) {
+            return this.c != 0 && hh7Var.g1() == this.c;
+        }
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final boolean b(int i, long j) {
+        this.d = null;
+        if (this.b == i && this.c == j) {
+            return false;
+        }
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
+        }
+        this.f = false;
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    public final void c(hh7 hh7Var) {
+        b(hh7Var.i1(), hh7Var.g1());
+        this.d = hh7Var.k;
     }
 }

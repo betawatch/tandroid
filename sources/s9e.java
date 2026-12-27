@@ -1,68 +1,54 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class s9e {
-    public static volatile ra3 e;
-    public final xn2 a;
-    public final xn2 b;
-    public final ei3 c;
-    public final tc0 d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class s9e extends jv2 {
+    public final gua d;
+    public final Matrix e;
+    public final Matrix f;
 
-    public s9e(xn2 xn2Var, xn2 xn2Var2, ei3 ei3Var, tc0 tc0Var, ira iraVar) {
-        this.a = xn2Var;
-        this.b = xn2Var2;
-        this.c = ei3Var;
-        this.d = tc0Var;
-        ((Executor) iraVar.b).execute(new t7f(iraVar, (byte) 3));
+    public s9e() {
+        super((byte) 3);
+        this.d = new gua(Shader.TileMode.CLAMP);
+        this.e = new Matrix();
+        this.f = new Matrix();
     }
 
-    public static s9e a() {
-        ra3 ra3Var = e;
-        if (ra3Var != null) {
-            return (s9e) ra3Var.f.get();
-        }
-        dld.b("Not initialized!");
-        return null;
-    }
-
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (s9e.class) {
-                if (e == null) {
-                    qa3 qa3Var = new qa3();
-                    context.getClass();
-                    qa3Var.a = context;
-                    e = qa3Var.a();
-                }
-            }
-        }
-    }
-
-    public final q9e c(n81 n81Var) {
-        byte[] bytes;
-        Set unmodifiableSet = g19.B(n81Var) ? DesugarCollections.unmodifiableSet(n81.d) : Collections.singleton(new la4("proto"));
-        ta7 a = ld0.a();
-        n81Var.getClass();
-        a.b = "cct";
-        String str = n81Var.a;
-        String str2 = n81Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = qz6.o("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new q9e(unmodifiableSet, a.q(), this);
+    @Override // j1f
+    public final void i0(Canvas canvas, x0f x0fVar) {
+        Bitmap bitmap = x0fVar.h;
+        Paint paint = (Paint) this.a;
+        paint.setAlpha(x0fVar.a);
+        canvas.save();
+        Matrix matrix = x0fVar.c;
+        canvas.concat(matrix);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        canvas.restore();
+        Bitmap d = x0fVar.d();
+        gua guaVar = this.d;
+        guaVar.c(d);
+        Matrix matrix2 = x0fVar.d;
+        Matrix matrix3 = this.f;
+        matrix2.invert(matrix3);
+        Matrix matrix4 = this.e;
+        matrix4.set(matrix);
+        matrix4.postConcat(matrix3);
+        BitmapShader bitmapShader = guaVar.d;
+        bitmapShader.setLocalMatrix(matrix4);
+        Paint paint2 = (Paint) this.c;
+        paint2.setShader(bitmapShader);
+        Bitmap bitmap2 = x0fVar.k;
+        paint2.setAlpha(x0fVar.a);
+        canvas.save();
+        canvas.concat(matrix2);
+        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
+        canvas.restore();
     }
 }

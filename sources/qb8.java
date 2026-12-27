@@ -1,36 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qb8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rtb b;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class qb8 extends View {
-    public final Paint a;
-    public float b;
-
-    public qb8(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(2.0f));
+    public /* synthetic */ qb8(rtb rtbVar, byte b) {
+        this.a = b;
+        this.b = rtbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, 0.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rtb rtbVar = this.b;
+        switch (b) {
+            case 0:
+                ic8 ic8Var = rtbVar.U1;
+                if (ic8Var != null) {
+                    ic8Var.E0();
+                    break;
+                }
+                break;
+            default:
+                rtbVar.k2.t1.setVisibility(8);
+                break;
+        }
     }
 }

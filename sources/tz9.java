@@ -1,95 +1,135 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class tz9 {
-    public final ix9 a;
-    public final int b;
-    public final int c;
-    public final i0a d;
-    public final TL_iv.RichText e;
-    public final /* synthetic */ uz9 f;
+public final class tz9 implements m28 {
+    public final int a;
+    public final sg8 b;
+    public hh7 c;
+    public die d;
+    public String e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
 
-    public tz9(uz9 uz9Var, ix9 ix9Var, int i, int i2, i0a i0aVar) {
-        TL_iv.textButton textbutton;
-        this.f = uz9Var;
-        this.a = ix9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i0aVar;
-        if (i0aVar == null || (textbutton = i0aVar.a) == null) {
-            this.e = r3a.f(new SpannableStringBuilder(ix9Var.getText().subSequence(i, i2)));
-        } else {
-            this.e = textbutton.text;
-        }
+    public tz9(int i, f17 f17Var, sg8 sg8Var) {
+        this.a = i;
+        this.b = sg8Var;
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        ix9 ix9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (!i0a.c(inlineButtonType) || (text = (ix9Var = this.a).getText()) == null || (i = this.b) < 0) {
+    public static boolean c(f17 f17Var) {
+        if (!f17Var.b) {
+            ArrayList arrayList = f17Var.q;
+            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? f17Var.p : f17Var.q;
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    bie bieVar = (bie) arrayList2.get(i);
+                    if (bieVar != null) {
+                        if (bieVar.a == 0) {
+                            byte b = bieVar.b;
+                            if ((b & 1) != 0 || (b & 4) != 0) {
+                                return true;
+                            }
+                        }
+                        ArrayList arrayList3 = bieVar.k;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void a() {
+        if (this.n || this.h) {
             return;
         }
-        int length = text.length();
-        int i2 = this.c;
-        if (i2 > length || i >= i2) {
+        this.h = true;
+        if (this.c != null && this.d != null) {
+            try {
+                MediaController.x().c(this.c);
+            } catch (Throwable unused) {
+            }
+        }
+        d();
+    }
+
+    public final void b() {
+        if (this.n) {
             return;
         }
-        uz9 uz9Var = this.f;
-        iy9 iy9Var = uz9Var.U3;
-        if (iy9Var != null) {
-            iy9Var.d();
+        this.n = true;
+        d();
+        sg8 sg8Var = this.b;
+        uy9 uy9Var = (uy9) sg8Var.d;
+        IdentityHashMap identityHashMap = uy9Var.l4;
+        ed7 ed7Var = (ed7) sg8Var.b;
+        identityHashMap.remove(ed7Var);
+        ed7Var.a = (byte) 3;
+        uy9Var.A4((jn0) sg8Var.c, ed7Var);
+        uy9Var.s3.onContentChanged();
+    }
+
+    public final void d() {
+        q28 f = q28.f(this.a);
+        f.n(this, q28.c2);
+        f.n(this, q28.d2);
+        f.n(this, q28.e2);
+    }
+
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        sg8 sg8Var = this.b;
+        jn0 jn0Var = (jn0) sg8Var.c;
+        ed7 ed7Var = (ed7) sg8Var.b;
+        uy9 uy9Var = (uy9) sg8Var.d;
+        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
+            return;
         }
-        iz9 iz9Var = uz9Var.y3;
-        if (iz9Var != null) {
-            iz9Var.e(false);
-        }
-        ix9Var.setLocked(false);
-        for (i0a i0aVar : (i0a[]) text.getSpans(i, i2, i0a.class)) {
-            text.removeSpan(i0aVar);
-        }
-        r3a.n(text, i, i2);
-        r3a.m(text, i, i2);
-        i0a i0aVar2 = this.d;
-        if (i0aVar2 == null || (textbutton = i0aVar2.a) == null) {
-            textbutton = new TL_iv.textButton();
-        }
-        textbutton.text = this.e;
-        textbutton.type = inlineButtonType;
-        if (textbutton.style == null) {
-            textbutton.style = new TL_keyboard.RichButtonStyle();
-        }
-        i0a i0aVar3 = new i0a(textbutton);
-        i0aVar3.a(uz9Var.q3, uz9Var.r3, ix9Var);
-        text.setSpan(i0aVar3, i, i2, 33);
-        i0aVar3.d(text);
-        ix9Var.setSelection(Math.min(i2, ix9Var.length()));
-        uz9Var.T3 = true;
-        try {
-            m04 m04Var = ix9Var.X1;
-            if (m04Var != null) {
-                m04Var.h();
+        if (i != q28.d2) {
+            if (i == q28.e2) {
+                b();
+                return;
             }
-            ix9Var.z2 = true;
-            ix9Var.invalidate();
-            ix9Var.requestLayout();
-            ix9Var.f();
-            uz9Var.T3 = false;
-            iy9 iy9Var2 = uz9Var.U3;
-            if (iy9Var2 != null) {
-                iy9Var2.h();
+            return;
+        }
+        long longValue = ((Long) objArr[3]).longValue();
+        ed7Var.f = ((Float) objArr[4]).floatValue();
+        View L1 = uy9Var.L1(jn0Var);
+        if (L1 instanceof rz9) {
+            L1.requestLayout();
+            L1.invalidate();
+        }
+        if (longValue > 0) {
+            this.n = true;
+            d();
+            String str = this.e;
+            die dieVar = this.d;
+            int i3 = dieVar.k;
+            int i4 = dieVar.l;
+            int ceil = (int) Math.ceil(dieVar.r / 1000.0d);
+            uy9Var.l4.remove(ed7Var);
+            ed7Var.b = true;
+            ed7Var.e = str;
+            if (i3 > 0) {
+                ed7Var.j = i3;
             }
-            uz9Var.s3.onContentChanged();
-        } catch (Throwable th) {
-            uz9Var.T3 = false;
-            throw th;
+            if (i4 > 0) {
+                ed7Var.k = i4;
+            }
+            ed7Var.l = 0;
+            ed7Var.m = 0;
+            ed7Var.f = 0.0f;
+            uy9Var.x4(jn0Var);
+            uy9Var.X4((jn0) sg8Var.c, ed7Var, str, true, ed7Var.j, ed7Var.k, ceil);
         }
     }
 }

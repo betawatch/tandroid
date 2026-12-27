@@ -14,48 +14,48 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9, eo9 {
+public final /* synthetic */ class ap implements fp, uk0, ve, ds7, ey2, b06, ve9, fn9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ ap(int i, rv1 rv1Var, yw5 yw5Var, e06 e06Var) {
+    public /* synthetic */ ap(int i, qv1 qv1Var, ww5 ww5Var, c06 c06Var) {
         this.a = (byte) 7;
         this.c = i;
-        this.d = rv1Var;
-        this.b = yw5Var;
-        this.e = e06Var;
+        this.d = qv1Var;
+        this.b = ww5Var;
+        this.e = c06Var;
     }
 
-    @Override // d06
+    @Override // b06
     public final boolean A() {
         return false;
     }
 
-    @Override // vf9
+    @Override // ve9
     public final void a(yk0 yk0Var, List list) {
         an.h3(new og((Object) yk0Var, this.d, (Object) list, this.c, this.b, this.e, (byte) 11));
     }
 
-    @Override // fy2
+    @Override // ey2
     public final void accept(Object obj) {
         jr jrVar = (jr) this.d;
-        ((bd7) obj).O(jrVar.b, (xc7) jrVar.c, (kn6) this.b, (p67) this.e, this.c);
+        ((nc7) obj).O(jrVar.b, (jc7) jrVar.c, (in6) this.b, (b67) this.e, this.c);
     }
 
     @Override // uk0
     public final void b(yk0 yk0Var, List list) {
         ArrayList arrayList = (ArrayList) this.b;
         TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        qhe qheVar = (qhe) this.e;
+        ege egeVar = (ege) this.e;
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            w59 w59Var = (w59) it.next();
-            t59 a = w59Var.a();
+            x49 x49Var = (x49) it.next();
+            u49 a = x49Var.a();
             int size = arrayList.size();
             int i = 0;
             while (true) {
@@ -64,7 +64,7 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
                     i++;
                     TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
                     String str = tL_premiumGiftCodeOption.store_product;
-                    if (str != null && str.equals(w59Var.c)) {
+                    if (str != null && str.equals(x49Var.c)) {
                         tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, vk0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
                         tL_premiumGiftCodeOption.currency = a.c;
                         break;
@@ -72,39 +72,39 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
                 }
             }
         }
-        an.h3(new bq0(chat, this.c, arrayList, qheVar, (byte) 0));
+        an.h3(new bq0(chat, this.c, arrayList, egeVar, (byte) 0));
     }
 
-    @Override // d06
+    @Override // b06
     public final void b0(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
-        final rv1 rv1Var = (rv1) this.d;
-        final yw5 yw5Var = (yw5) this.b;
-        final e06 e06Var = (e06) this.e;
+        final qv1 qv1Var = (qv1) this.d;
+        final ww5 ww5Var = (ww5) this.b;
+        final c06 c06Var = (c06) this.e;
         final int i = this.c;
-        an.h3(new Runnable() { // from class: kq8
+        an.h3(new Runnable() { // from class: kp8
             @Override // java.lang.Runnable
             public final void run() {
-                ghd ghdVar = new ghd();
+                wfd wfdVar = new wfd();
                 TLRPC.InputFile inputFile3 = TLRPC.InputFile.this;
                 if (inputFile3 != null) {
-                    ghdVar.file = inputFile3;
-                    ghdVar.flags |= 1;
+                    wfdVar.file = inputFile3;
+                    wfdVar.flags |= 1;
                 }
                 TLRPC.InputFile inputFile4 = inputFile2;
                 if (inputFile4 != null) {
-                    ghdVar.video = inputFile4;
-                    int i2 = ghdVar.flags;
-                    ghdVar.video_start_ts = d;
-                    ghdVar.flags = i2 | 6;
+                    wfdVar.video = inputFile4;
+                    int i2 = wfdVar.flags;
+                    wfdVar.video_start_ts = d;
+                    wfdVar.flags = i2 | 6;
                 }
                 TLRPC.VideoSize videoSize2 = videoSize;
                 if (videoSize2 != null) {
-                    ghdVar.video_emoji_markup = videoSize2;
-                    ghdVar.flags |= 16;
+                    wfdVar.video_emoji_markup = videoSize2;
+                    wfdVar.flags |= 16;
                 }
                 int i3 = i;
-                ConnectionsManager.getInstance(i3).sendRequest(ghdVar, new vw0(i3, photoSize2, photoSize, rv1Var, yw5Var, (byte) 9));
-                e06Var.i();
+                ConnectionsManager.getInstance(i3).sendRequest(wfdVar, new vw0(i3, photoSize2, photoSize, qv1Var, ww5Var, (byte) 9));
+                c06Var.i();
             }
         });
     }
@@ -127,27 +127,27 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
         hpVar.g(epVar2);
     }
 
-    @Override // eo9
+    @Override // fn9
     public final boolean e(int i, View view) {
-        mea meaVar = (mea) this.d;
+        nda ndaVar = (nda) this.d;
         e eVar = (e) this.b;
-        krd krdVar = (krd) this.e;
-        ArrayList arrayList = meaVar.r;
+        bqd bqdVar = (bqd) this.e;
+        ArrayList arrayList = ndaVar.r;
         if (i >= 0 && i < arrayList.size()) {
             int i2 = this.c;
-            if (mfe.h(i2).p()) {
-                if (!mfe.h(i2).p()) {
-                    new w19(eVar, 24, true).show();
+            if (aee.h(i2).p()) {
+                if (!aee.h(i2).p()) {
+                    new w09(eVar, 24, true).show();
                     return true;
                 }
-                kea keaVar = ((lea) view).a;
-                if (keaVar != null) {
-                    keaVar.q();
+                lda ldaVar = ((mda) view).a;
+                if (ldaVar != null) {
+                    ldaVar.q();
                 }
-                jea jeaVar = (jea) arrayList.get(i);
-                y66 K = y66.K(eVar, view);
+                kda kdaVar = (kda) arrayList.get(i);
+                w66 K = w66.K(eVar, view);
                 K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, qo6.M0(TextUtils.isEmpty(jeaVar.c) ? 2131745443 : 2131745431, null), new wg6((Object) meaVar, i2, (Object) jeaVar, (Object) krdVar, (byte) 26), false);
+                K.b(R.drawable.menu_tag_rename, oo6.M0(TextUtils.isEmpty(kdaVar.c) ? 2131745443 : 2131745431, null), new ug6((Object) ndaVar, i2, (Object) kdaVar, (Object) bqdVar, (byte) 26), false);
                 K.c0();
                 return true;
             }
@@ -155,17 +155,17 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
         return false;
     }
 
-    @Override // d06
+    @Override // b06
     public final boolean g() {
         return true;
     }
 
-    @Override // d06
-    public final zt8 getCloseIntoObject() {
+    @Override // b06
+    public final zs8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // d06
+    @Override // b06
     public final String getInitialSearchString() {
         return null;
     }
@@ -174,7 +174,7 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
     @Override // ve
     public final void o(df dfVar, int i) {
         int i2;
-        vxc vxcVar;
+        nwc nwcVar;
         byte b = this.a;
         int i3 = this.c;
         Object obj = this.e;
@@ -183,50 +183,50 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
         byte b2 = 1;
         switch (b) {
             case 2:
-                mh1 mh1Var = (mh1) obj3;
-                cgc cgcVar = (cgc) obj2;
+                lh1 lh1Var = (lh1) obj3;
+                uec uecVar = (uec) obj2;
                 View view = (View) obj;
-                boolean z = cgcVar.active;
-                String str = cgcVar.username;
+                boolean z = uecVar.active;
+                String str = uecVar.username;
                 boolean z2 = !z;
-                uh1 uh1Var = mh1Var.a;
-                long j = uh1Var.y;
+                th1 th1Var = lh1Var.a;
+                long j = th1Var.y;
                 if (j == 0) {
-                    quc qucVar = new quc();
-                    qucVar.username = str;
-                    qucVar.active = z2;
-                    vxcVar = qucVar;
+                    itc itcVar = new itc();
+                    itcVar.username = str;
+                    itcVar.active = z2;
+                    nwcVar = itcVar;
                 } else {
-                    vxc vxcVar2 = new vxc();
-                    i2 = ((e) uh1Var).currentAccount;
-                    vxcVar2.bot = kq7.w1(i2).s1(j);
-                    vxcVar2.username = str;
-                    vxcVar2.active = z2;
-                    vxcVar = vxcVar2;
+                    nwc nwcVar2 = new nwc();
+                    i2 = ((e) th1Var).currentAccount;
+                    nwcVar2.bot = wp7.w1(i2).s1(j);
+                    nwcVar2.username = str;
+                    nwcVar2.active = z2;
+                    nwcVar = nwcVar2;
                 }
-                uh1Var.getConnectionsManager().sendRequest(vxcVar, new kh1(mh1Var, str, this.c, z2, cgcVar, z));
-                uh1Var.x.add(cgcVar.username);
-                ((qh1) view).setLoading(true);
+                th1Var.getConnectionsManager().sendRequest(nwcVar, new jh1(lh1Var, str, this.c, z2, uecVar, z));
+                th1Var.x.add(uecVar.username);
+                ((ph1) view).setLoading(true);
                 break;
             case 3:
-                q63 q63Var = (q63) obj3;
-                z71 z71Var = (z71) obj2;
-                fgd fgdVar = (fgd) obj;
-                if (!z71Var.U) {
-                    z71Var.setLoading(true);
-                    fgdVar.revoke = true;
-                    ConnectionsManager.getInstance(i3).sendRequest(fgdVar, new o63(q63Var, z71Var, b2));
+                p63 p63Var = (p63) obj3;
+                y71 y71Var = (y71) obj2;
+                ved vedVar = (ved) obj;
+                if (!y71Var.U) {
+                    y71Var.setLoading(true);
+                    vedVar.revoke = true;
+                    ConnectionsManager.getInstance(i3).sendRequest(vedVar, new n63(p63Var, y71Var, b2));
                     break;
                 }
                 break;
             case 4:
             case 5:
             default:
-                s1b s1bVar = (s1b) obj3;
-                vh7 vh7Var = (vh7) obj;
-                df[] dfVarArr = {new df(3, (krd) obj2, s1bVar.getContext())};
-                a5d a5dVar = new a5d();
-                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) vh7Var.k.media;
+                t0b t0bVar = (t0b) obj3;
+                hh7 hh7Var = (hh7) obj;
+                df[] dfVarArr = {new df(3, (bqd) obj2, t0bVar.getContext())};
+                s3d s3dVar = new s3d();
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) hh7Var.k.media;
                 TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
                 TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
                 tL_inputMediaPoll.poll = tL_poll;
@@ -235,33 +235,33 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
                 tL_poll.question = poll.question;
                 tL_poll.answers = poll.answers;
                 tL_poll.closed = true;
-                a5dVar.media = tL_inputMediaPoll;
+                s3dVar.media = tL_inputMediaPoll;
                 int i4 = this.c;
-                a5dVar.peer = kq7.w1(i4).n1(s1bVar.c1);
-                a5dVar.id = vh7Var.i1();
-                an.i3(new sya(dfVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(a5dVar, new fj((Object) s1bVar, (Object) dfVarArr, i4, (Object) a5dVar, (byte) 9)), b2), 500L);
+                s3dVar.peer = wp7.w1(i4).n1(t0bVar.c1);
+                s3dVar.id = hh7Var.i1();
+                an.i3(new txa(dfVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(s3dVar, new fj((Object) t0bVar, (Object) dfVarArr, i4, (Object) s3dVar, (byte) 9)), b2), 500L);
                 break;
             case 6:
-                ((PasskeysActivity) obj3).k0((m6c) obj2, (String) obj, i3);
+                ((PasskeysActivity) obj3).k0((e5c) obj2, (String) obj, i3);
                 break;
         }
     }
 
-    @Override // rs7
+    @Override // ds7
     public final void p(boolean z) {
-        zp3 zp3Var = (zp3) this.d;
+        yp3 yp3Var = (yp3) this.d;
         ArrayList arrayList = (ArrayList) this.b;
         HashSet hashSet = (HashSet) this.e;
         if (arrayList.isEmpty()) {
             return;
         }
         ArrayList arrayList2 = new ArrayList(arrayList);
-        UndoView D3 = zp3Var.D3();
+        UndoView D3 = yp3Var.D3();
         int i = this.c;
         if (D3 != null) {
-            D3.n(arrayList2, i == 102 ? 27 : 26, null, null, new hn3(zp3Var, i, arrayList2, z, hashSet), null);
+            D3.n(arrayList2, i == 102 ? 27 : 26, null, null, new gn3(yp3Var, i, arrayList2, z, hashSet), null);
         }
-        zp3Var.H3(i == 103);
+        yp3Var.H3(i == 103);
     }
 
     public /* synthetic */ ap(Object obj, int i, Object obj2, Object obj3, byte b) {
@@ -288,23 +288,23 @@ public final /* synthetic */ class ap implements fp, uk0, ve, rs7, fy2, d06, vf9
         this.c = i;
     }
 
-    public /* synthetic */ ap(ArrayList arrayList, TLRPC.Chat chat, int i, qhe qheVar) {
+    public /* synthetic */ ap(ArrayList arrayList, TLRPC.Chat chat, int i, ege egeVar) {
         this.a = (byte) 1;
         this.b = arrayList;
         this.d = chat;
         this.c = i;
-        this.e = qheVar;
+        this.e = egeVar;
     }
 
-    @Override // d06
+    @Override // b06
     public final void a0() {
     }
 
-    @Override // d06
+    @Override // b06
     public final void L(float f) {
     }
 
-    @Override // d06
+    @Override // b06
     public final void U(boolean z, boolean z2) {
     }
 }

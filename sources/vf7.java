@@ -1,16 +1,13 @@
 // default package
 
-import android.transition.Transition;
-import android.widget.PopupWindow;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class vf7 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
-    }
+public final class vf7 {
+    public final jc7 a;
+    public final o67 b;
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
+    public vf7(jc7 jc7Var, o67 o67Var) {
+        this.a = jc7Var;
+        this.b = o67Var;
     }
 }

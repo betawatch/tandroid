@@ -6,13 +6,11 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class kfd extends TLMethod {
-    private int flags;
-    public boolean keep_on_profile;
-    public t4c stargift;
-    public byte[] tmp_password;
+    public TLRPC.InputGroupCall call;
+    public byte[] encrypted_message;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -21,16 +19,13 @@ public final class kfd extends TLMethod {
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.withdrawStarGift";
+        return "phone.sendGroupCallEncryptedMessage";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-333434706);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_on_profile);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(-441473683);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.encrypted_message);
     }
 }

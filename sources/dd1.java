@@ -1,29 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dd1 implements gz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jd1 b;
+public final class dd1 extends id1 {
+    public final /* synthetic */ ed1 l0;
 
-    public /* synthetic */ dd1(jd1 jd1Var, byte b) {
-        this.a = b;
-        this.b = jd1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dd1(ed1 ed1Var, int i) {
+        super(i);
+        this.l0 = ed1Var;
     }
 
-    @Override // gz3
-    public final void a(z8b z8bVar, float f, float f2) {
-        byte b = this.a;
-        jd1 jd1Var = this.b;
-        switch (b) {
-            case 0:
-                jd1Var.g0 = jd1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
-                jd1Var.fragmentView.invalidate();
-                break;
-            default:
-                jd1Var.J = f / 500.0f;
-                jd1Var.fragmentView.invalidate();
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
     }
 }

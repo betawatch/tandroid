@@ -1,50 +1,96 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import android.os.Message;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fv3 implements z5e {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final /* synthetic */ class fv3 implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // z5e
-    public final void b(te8 te8Var, int i, int i2) {
-        te8Var.O(i);
+    public /* synthetic */ fv3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // z5e
-    public final int c(wb3 wb3Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = wb3Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((jv3) obj).handleMessage(message);
+                return true;
+            case 1:
+                cl6 cl6Var = (cl6) obj;
+                al6 al6Var = cl6Var.d;
+                al6Var.getClass();
+                Iterator it = cl6Var.e.iterator();
+                while (it.hasNext()) {
+                    bl6 bl6Var = (bl6) it.next();
+                    if (!bl6Var.d && bl6Var.c) {
+                        zs4 f = bl6Var.b.f();
+                        bl6Var.b = new g61();
+                        bl6Var.c = false;
+                        al6Var.g(bl6Var.a, f);
+                    }
+                    tzb tzbVar = cl6Var.c;
+                    tzbVar.getClass();
+                    if (tzbVar.a.hasMessages(1)) {
+                        return true;
+                    }
+                }
+                return true;
+            case 2:
+                ic0 ic0Var = (ic0) obj;
+                int i = message.what;
+                if (i == 1) {
+                    ((pwb) ic0Var.g).a();
+                } else if (i == 2) {
+                    ((qwb) ic0Var.h).a();
+                } else if (i == 3) {
+                    ((rwb) ic0Var.i).a();
+                } else {
+                    if (i != 4) {
+                        return false;
+                    }
+                    ((swb) ic0Var.j).a();
+                }
+                return true;
+            default:
+                u5e u5eVar = (u5e) obj;
+                if (!u5eVar.B || message.what == 4) {
+                    try {
+                        int i2 = message.what;
+                        if (i2 == 1) {
+                            ArrayList arrayList = u5eVar.j;
+                            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                                ((ppa) arrayList.get(i3)).start();
+                            }
+                        } else if (i2 == 2) {
+                            u5eVar.m.add((q9a) message.obj);
+                            if (!u5eVar.v) {
+                                u5eVar.i.j(3);
+                                u5eVar.v = true;
+                            }
+                        } else if (i2 == 3) {
+                            u5eVar.a();
+                        } else {
+                            if (i2 != 4) {
+                                return false;
+                            }
+                            u5eVar.b(message.arg1, (pe4) message.obj);
+                        }
+                    } catch (RuntimeException e) {
+                        u5eVar.b(2, pe4.d(e));
+                    } catch (pe4 e2) {
+                        u5eVar.b(2, e2);
+                    }
+                }
+                return true;
         }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // z5e
-    public final /* synthetic */ void e(int i, te8 te8Var) {
-        ayb.e(this, te8Var, i);
-    }
-
-    @Override // z5e
-    public final int f(wb3 wb3Var, int i, boolean z) {
-        return c(wb3Var, i, z);
-    }
-
-    @Override // z5e
-    public final void d(long j) {
-    }
-
-    @Override // z5e
-    public final void g(cx4 cx4Var) {
-    }
-
-    @Override // z5e
-    public final void a(long j, int i, int i2, int i3, y5e y5eVar) {
     }
 }

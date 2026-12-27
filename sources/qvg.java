@@ -1,77 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class qvg {
-    public static r45 a(String str, String str2) {
-        Exception a;
-        try {
-            x45 x45Var = new x45(new h1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = erg.a(new h1((byte) 0), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = erg.a(new h1((byte) 1), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = erg.a(new h1((byte) 2), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = erg.a(new h1((byte) 3), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = erg.a(new h1((byte) 4), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = erg.a(new h1((byte) 5), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = erg.a(new h1((byte) 6), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = erg.a(new h1((byte) 7), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = erg.a(new h1((byte) 8), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = erg.a(new h1((byte) 9), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = erg.a(new h1((byte) 10), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = erg.a(new h1((byte) 11), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = erg.a(new h1((byte) 12), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = erg.a(new h1((byte) 13), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = erg.a(new h1((byte) 14), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = erg.a(new h1((byte) 15), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = erg.a(new h1((byte) 16), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = erg.a(new h1((byte) 17), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = erg.a(new h1((byte) 18), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = erg.a(new h1((byte) 19), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = erg.a(new h1((byte) 20), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = erg.a(new h1((byte) 21), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = erg.a(new h1((byte) 22), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = erg.a(new h1((byte) 23), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = erg.a(new h1((byte) 24), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = erg.a(new h1((byte) 25), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = erg.a(new h1((byte) 26), str2, x45Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = erg.a(new h1((byte) 27), str2, x45Var);
-            } else {
-                if (!str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                    throw new o05();
-                }
-                a = erg.a(new h1((byte) 28), str2, x45Var);
-            }
-            return (r45) a;
-        } catch (o05 unused) {
-            return new q45(str2, str);
+public final class qvg extends jcg {
+    private static final qvg zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
+
+    static {
+        qvg qvgVar = new qvg();
+        zzb = qvgVar;
+        jcg.k(qvg.class, qvgVar);
+    }
+
+    public static /* synthetic */ void n(qvg qvgVar, int i) {
+        qvgVar.zzd |= 128;
+        qvgVar.zzl = i;
+    }
+
+    public static /* synthetic */ void o(qvg qvgVar, int i) {
+        qvgVar.zzd |= 256;
+        qvgVar.zzm = i;
+    }
+
+    public static /* synthetic */ void p(qvg qvgVar, int i) {
+        qvgVar.zzd |= 8;
+        qvgVar.zzh = i;
+    }
+
+    public static /* synthetic */ void q(qvg qvgVar, long j) {
+        qvgVar.zzd |= 16;
+        qvgVar.zzi = j;
+    }
+
+    public static /* synthetic */ void r(qvg qvgVar, long j) {
+        qvgVar.zzd |= 32;
+        qvgVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(qvg qvgVar) {
+        qvgVar.zzd |= 512;
+        qvgVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(qvg qvgVar, String str) {
+        str.getClass();
+        qvgVar.zzd |= 4;
+        qvgVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(qvg qvgVar) {
+        qvgVar.zzd |= 64;
+        qvgVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(qvg qvgVar) {
+        qvgVar.zzd |= 1;
+        qvgVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(qvg qvgVar, String str) {
+        qvgVar.zzd |= 2;
+        qvgVar.zzf = str;
+    }
+
+    public static fvg x() {
+        return (fvg) zzb.f();
+    }
+
+    @Override // jcg
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new alg(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        }
+        if (i2 == 3) {
+            return new qvg();
+        }
+        if (i2 == 4) {
+            return new fvg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

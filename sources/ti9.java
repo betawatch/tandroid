@@ -1,123 +1,304 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.widget.ImageView;
+import java.util.HashMap;
+import java.util.Map;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ti9 implements ValueAnimator.AnimatorUpdateListener {
-    public final xi9 a;
-    public final wf2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public vn0 e;
-    public vn0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+public class ti9 extends ImageView {
+    public HashMap a;
+    public qi9 b;
+    public ri9 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Integer h;
+    public boolean n;
 
-    public ti9(xi9 xi9Var, long j) {
-        ImageReceiver imageReceiver;
+    public final void a() {
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.stop();
+        }
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.J();
+            this.c = null;
+        }
+        this.b = null;
+        setImageDrawable(null);
+    }
+
+    public final boolean b() {
+        qi9 qi9Var = this.b;
+        return qi9Var != null && qi9Var.m0;
+    }
+
+    public final void d() {
+        qi9 qi9Var = this.b;
+        if (qi9Var == null && this.c == null) {
+            return;
+        }
+        this.f = true;
+        if (this.e) {
+            if (qi9Var != null) {
+                qi9Var.start();
+            }
+            ri9 ri9Var = this.c;
+            if (ri9Var != null) {
+                ri9Var.v0(false);
+            }
+        }
+    }
+
+    public final void e(int i, int i2, int i3) {
+        f(i, i2, i3, null);
+    }
+
+    public final void f(int i, int i2, int i3, int[] iArr) {
+        setAnimation(new qi9(i, an.M(i2), an.M(i3), false, iArr));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x011c  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0137  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0121  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0113  */
+    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r1v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r1v6 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(int i, int i2, TLRPC.Document document) {
+        mz5 mz5Var;
         String str;
-        String str2;
-        je0 je0Var = new je0((krd) null);
-        int i = mfe.w0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(xi9Var.a);
-        this.c = imageReceiver2;
-        this.a = xi9Var;
-        wf2 wf2Var = xi9Var.H;
-        this.b = wf2Var;
-        this.d = j;
-        je0Var.p = 1.0f;
-        if (dm3.D(j)) {
-            TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(j));
-            je0Var.q(b2);
-            if (zfe.D(b2)) {
-                str2 = qo6.M0(2131745463, null);
-                je0Var.f(1);
-                je0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.Y(null, null, null, null, je0Var, 0L, null, b2, 0);
-                imageReceiver.p0(an.M(21.0f));
-                imageReceiver.h0(0.0f, 0.0f, an.M(42.0f), an.M(42.0f));
-                Paint h2 = wf2Var.h2("paintChatActionText");
-                if (str2 != null || h2 == null) {
+        ?? r1;
+        boolean z;
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.J();
+            this.c = null;
+        }
+        if (document == null) {
+            return;
+        }
+        ri9 ri9Var2 = new ri9(this);
+        this.c = ri9Var2;
+        ri9Var2.C1 = true;
+        String str2 = document.localThumbPath;
+        if (str2 != null) {
+            mz5Var = mz5.g(str2);
+            str = jl4.o(i, i2, "_");
+        } else {
+            mz5Var = null;
+            str = null;
+        }
+        TLRPC.PhotoSize y = gk4.y(document.thumbs, 90, false, null, false);
+        if (this.n) {
+            this.c.X(mz5.b(document), i + "_" + i2 + "_lastframe", mz5.c(y, document), jl4.o(i, i2, "_"), mz5Var, str, null, 0L, null, document, 1);
+        } else {
+            if (!"video/webm".equals(document.mime_type)) {
+                czb d = aw3.d(document.thumbs, fqd.g6, 0.2f, false);
+                if (d != null) {
+                    d.d = 512;
+                    d.e = 512;
                 }
-                int M = an.q.x - an.M(48.0f);
-                TextPaint textPaint = new TextPaint(h2);
-                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                r1 = 0;
+                this.c.X(mz5.b(document), i + "_" + i2 + "", mz5.c(y, document), jl4.o(i, i2, "_"), mz5Var, str, d, 0L, null, document, 1);
+                ri9 ri9Var3 = this.c;
+                ri9Var3.V0 = true;
+                ri9Var3.o0(this);
+                z = this.d;
+                ri9 ri9Var4 = this.c;
+                if (z) {
+                    ri9Var4.L(r1);
+                } else {
+                    ri9Var4.L(1);
+                    ri9 ri9Var5 = this.c;
+                    ri9Var5.y0 = true;
+                    ri9Var5.x0 = true;
+                }
+                ri9 ri9Var6 = this.c;
+                Integer num = this.h;
+                ri9Var6.l0(num == null ? num.intValue() : 7);
+                this.c.E1 = r1;
+                setImageDrawable(new si9(this, i, i2));
+                if (this.e) {
+                    return;
+                }
+                this.c.H();
                 return;
             }
-            imageReceiver = imageReceiver2;
-            str = b2 != null ? b03.m(0, b2.first_name, b2.last_name) : "";
-            imageReceiver.T(b2, je0Var, null);
-        } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-j));
-            str = O0 != null ? O0.title : "";
-            je0Var.p(O0);
-            imageReceiver.T(O0, je0Var, null);
+            ri9 ri9Var7 = this.c;
+            mz5 b = mz5.b(document);
+            String str3 = i + "_" + i2 + "_g";
+            if (mz5Var == null) {
+                mz5Var = mz5.c(y, document);
+            }
+            ri9Var7.Y(b, str3, mz5Var, str, null, document.size, null, document, 1);
         }
-        str2 = str;
-        imageReceiver.p0(an.M(21.0f));
-        imageReceiver.h0(0.0f, 0.0f, an.M(42.0f), an.M(42.0f));
-        Paint h22 = wf2Var.h2("paintChatActionText");
-        if (str2 != null) {
+        r1 = 0;
+        ri9 ri9Var32 = this.c;
+        ri9Var32.V0 = true;
+        ri9Var32.o0(this);
+        z = this.d;
+        ri9 ri9Var42 = this.c;
+        if (z) {
+        }
+        ri9 ri9Var62 = this.c;
+        Integer num2 = this.h;
+        ri9Var62.l0(num2 == null ? num2.intValue() : 7);
+        this.c.E1 = r1;
+        setImageDrawable(new si9(this, i, i2));
+        if (this.e) {
         }
     }
 
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 <= f8) {
-            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
-        }
-        float f9 = (f3 + f4) / 2.0f;
-        float f10 = f2 - f8;
-        float max = Math.max(0.0f, f3 - f6);
-        float max2 = Math.max(0.0f, f7 - f4);
-        float f11 = max + max2;
-        return f11 < 0.1f ? f9 : w50.B(f10, 2.0f, (max - max2) / f11, f9);
+    public qi9 getAnimatedDrawable() {
+        return this.b;
     }
 
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / an.M(21.0f), f3 / an.M(21.0f));
-        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(f5);
-        imageReceiver.g(canvas);
-        canvas.restore();
+    public ImageReceiver getImageReceiver() {
+        return this.c;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    public final void h(int i, String str) {
+        HashMap hashMap = this.a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.a = hashMap;
         }
-        this.a.invalidateSelf();
+        hashMap.put(str, Integer.valueOf(i));
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.M(i, str);
+        }
+    }
+
+    public final void i() {
+        qi9 qi9Var = this.b;
+        if (qi9Var == null && this.c == null) {
+            return;
+        }
+        this.f = false;
+        if (this.e) {
+            if (qi9Var != null) {
+                qi9Var.stop();
+            }
+            ri9 ri9Var = this.c;
+            if (ri9Var != null) {
+                ri9Var.w0();
+            }
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.H();
+            if (this.f) {
+                this.c.v0(false);
+            }
+        }
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.setCallback(this);
+            if (this.f) {
+                this.b.start();
+            }
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.stop();
+        }
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.J();
+        }
+    }
+
+    public void setAnimation(qi9 qi9Var) {
+        if (this.b == qi9Var) {
+            return;
+        }
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.J();
+            this.c = null;
+        }
+        this.b = qi9Var;
+        qi9Var.N(this);
+        if (this.d) {
+            this.b.G(1);
+        }
+        HashMap hashMap = this.a;
+        if (hashMap != null) {
+            this.b.d0 = true;
+            for (Map.Entry entry : hashMap.entrySet()) {
+                qi9 qi9Var2 = this.b;
+                String str = (String) entry.getKey();
+                Integer num = (Integer) entry.getValue();
+                num.getClass();
+                qi9Var2.s.put(str, num);
+                qi9Var2.C();
+            }
+            this.b.j();
+        }
+        this.b.F(true);
+        setImageDrawable(this.b);
+    }
+
+    public void setAutoRepeat(boolean z) {
+        this.d = z;
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageResource(int i) {
+        super.setImageResource(i);
+        this.b = null;
+    }
+
+    public void setLayerNum(Integer num) {
+        this.h = num;
+        ri9 ri9Var = this.c;
+        if (ri9Var != null) {
+            ri9Var.l0(num.intValue());
+        }
+    }
+
+    public void setOnAnimationEndListener(Runnable runnable) {
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.v0 = runnable;
+        }
+    }
+
+    public void setOnlyLastFrame(boolean z) {
+        this.n = z;
+    }
+
+    public void setProgress(float f) {
+        qi9 qi9Var = this.b;
+        if (qi9Var != null) {
+            qi9Var.P(true, f);
+        }
+    }
+
+    public void c() {
     }
 }

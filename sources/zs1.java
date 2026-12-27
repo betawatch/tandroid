@@ -1,46 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zs1 extends AnimatorListenerAdapter {
-    public int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ rx1 d;
+public final class zs1 extends FrameLayout {
+    public final /* synthetic */ qx1 a;
 
-    public zs1(rx1 rx1Var, boolean z, Runnable runnable) {
-        this.d = rx1Var;
-        this.b = z;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zs1(qx1 qx1Var, Activity activity) {
+        super(activity);
+        this.a = qx1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        rx1 rx1Var = this.d;
-        rx1Var.l6 = true;
-        ((e) rx1Var).fragmentBeginToShow = true;
-        rx1Var.Ea = null;
-        if (this.b) {
-            rx1Var.Ta = false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.T5(true);
         }
-        aVar = ((e) rx1Var).actionBar;
-        aVar.invalidate();
-        rx1Var.q1.invalidate();
-        an.i3(new tq1(this, (byte) 6), 32L);
-        this.c.run();
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = e38.f(i).p(null, this.a, true);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), an.M(300.0f));
+        if (min == 0) {
+            min = an.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

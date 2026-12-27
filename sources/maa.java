@@ -1,22 +1,54 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
+import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface maa {
-    Surface a();
+public final class maa implements qaa {
+    public final nq a;
+    public boolean b;
+    public Bundle c;
+    public final pzb d;
 
-    te3 b();
+    public maa(nq nqVar, ome omeVar) {
+        nqVar.getClass();
+        this.a = nqVar;
+        this.d = new pzb(new ml4(omeVar, (byte) 3));
+    }
 
-    int d();
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        if (c != null) {
+            bundle.putAll(c);
+        }
+        this.c = bundle;
+        this.b = true;
+    }
 
-    int e(Bitmap bitmap, by2 by2Var);
-
-    void f();
-
-    boolean g();
-
-    boolean h(long j);
+    @Override // qaa
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((naa) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((kaa) entry.getValue()).e.c();
+            if (!g46.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
+    }
 }

@@ -1,13 +1,22 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class fp9 {
-    public void a(RecyclerView recyclerView, int i) {
+public final class fp9 implements Serializable {
+    public final Pattern a;
+
+    public fp9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    public void b(RecyclerView recyclerView, int i, int i2) {
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

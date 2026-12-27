@@ -1,50 +1,54 @@
 // default package
 
-import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ye8 implements pn6 {
-    public final long a;
-    public final kc3 b;
-    public final byte c;
-    public final jlb d;
-    public final xe8 e;
-    public volatile Object f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ye8 implements xfe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
 
-    public ye8(ira iraVar) {
-        this.d = new jlb((ec3) iraVar.c);
-        this.b = (kc3) iraVar.d;
-        this.c = (byte) 4;
-        this.e = (xe8) iraVar.e;
-        this.a = kn6.h.getAndIncrement();
+    public /* synthetic */ ye8(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
-    @Override // pn6
-    public final void a() {
-        this.d.b = 0L;
-        ic3 ic3Var = new ic3(this.d, this.b);
-        try {
-            ic3Var.a.open(ic3Var.b);
-            ic3Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.Y0(uri, ic3Var);
-        } finally {
-            ghe.h(ic3Var);
+    @Override // xfe
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = oo6.M0(2131747194, null);
+                zae zaeVar = new zae(2);
+                zaeVar.m = M0;
+                zaeVar.k = R.raw.passkey;
+                arrayList.add(zaeVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    e5c e5cVar = (e5c) arrayList2.get(i);
+                    nw6 nw6Var = new nw6(passkeysActivity, (byte) 13);
+                    int i2 = ze8.b;
+                    zae M = zae.M(ze8.class);
+                    M.H = e5cVar;
+                    M.E = nw6Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.L.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    zae c = zae.c(-1, R.drawable.menu_passkey_add, oo6.M0(2131747215, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(zae.E(an.I2(an.S2(oo6.M0(2131747200, null), -1, 0, new e28(passkeysActivity, (byte) 13), null), true)));
+                break;
+            default:
+                passkeysActivity.j0((e5c) obj, (String) obj2);
+                break;
         }
-    }
-
-    @Override // pn6
-    public final void p() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ye8(ec3 ec3Var, kc3 kc3Var, int i, xe8 xe8Var) {
-        this.d = new jlb(ec3Var);
-        this.b = kc3Var;
-        this.c = i;
-        this.e = xe8Var;
-        this.a = kn6.h.getAndIncrement();
     }
 }

@@ -1,85 +1,109 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class n77 extends MediaRouter2$TransferCallback {
-    public final /* synthetic */ o77 a;
+public final class n77 implements IBinder.DeathRecipient {
+    public final n17 a = new n17(this);
+    public wf3 b;
+    public o17 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ cr e;
 
-    public n77(o77 o77Var) {
-        this.a = o77Var;
+    public n77(cr crVar, byte b) {
+        this.d = b;
+        this.e = crVar;
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        o77 o77Var = this.a;
-        d97 d97Var = (d97) o77Var.w.remove(routingController);
-        if (d97Var == null) {
-            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
-            return;
-        }
-        pb5 pb5Var = (pb5) o77Var.s.b;
-        if (d97Var != pb5Var.e) {
-            int i = pb5.F;
-            return;
-        }
-        l97 c = pb5Var.c();
-        if (pb5Var.e() != c) {
-            pb5Var.j(c, 2);
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        cr crVar = this.e;
+        switch (b) {
+            case 0:
+                q77 q77Var = (q77) crVar;
+                q77Var.p0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                q77Var.r();
+                q77Var.q(false);
+                break;
+            default:
+                l87 l87Var = (l87) crVar;
+                l87Var.f0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                l87Var.f();
+                l87Var.k();
+                break;
         }
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        l97 l97Var;
-        o77 o77Var = this.a;
-        o77Var.w.remove(routingController);
-        if (routingController2 == o77Var.r.getSystemController()) {
-            pb5 pb5Var = (pb5) o77Var.s.b;
-            l97 c = pb5Var.c();
-            if (pb5Var.e() != c) {
-                pb5Var.j(c, 3);
-                return;
-            }
-            return;
-        }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
-        }
-        int i = 0;
-        String id = po6.f(selectedRoutes.get(0)).getId();
-        o77Var.w.put(routingController2, new k77(o77Var, routingController2, id));
-        pb5 pb5Var2 = (pb5) o77Var.s.b;
-        ArrayList arrayList = pb5Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i >= size) {
-                l97Var = null;
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                q77 q77Var = (q77) this.e;
+                q77Var.o0 = playbackStateCompat;
+                q77Var.q(false);
                 break;
-            }
-            Object obj = arrayList.get(i);
-            i++;
-            l97Var = (l97) obj;
-            if (l97Var.c() == pb5Var2.r && TextUtils.equals(id, l97Var.b)) {
-                break;
-            }
         }
-        if (l97Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cr crVar = this.e;
+        switch (b) {
+            case 0:
+                q77 q77Var = (q77) crVar;
+                si4 si4Var = q77Var.m0;
+                if (si4Var != null) {
+                    si4Var.D(q77Var.n0);
+                    q77Var.m0 = null;
+                    break;
+                }
+                break;
+            default:
+                l87 l87Var = (l87) crVar;
+                si4 si4Var2 = l87Var.d0;
+                if (si4Var2 != null) {
+                    si4Var2.D(l87Var.e0);
+                    l87Var.d0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        wf3 wf3Var = this.b;
+        if (wf3Var != null) {
+            Message obtainMessage = wf3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            wf3 wf3Var = new wf3(this, handler.getLooper());
+            this.b = wf3Var;
+            wf3Var.b = true;
         } else {
-            pb5Var2.j(l97Var, 3);
+            wf3 wf3Var2 = this.b;
+            if (wf3Var2 != null) {
+                wf3Var2.b = false;
+                wf3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
         }
-        o77Var.r(routingController2);
     }
 
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

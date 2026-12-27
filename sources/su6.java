@@ -1,89 +1,98 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class su6 implements z23, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ wu6 a;
+public final class su6 extends AnimatedPhoneNumberEditText {
+    public final /* synthetic */ byte g2;
+    public final /* synthetic */ uu6 h2;
 
-    public /* synthetic */ su6(wu6 wu6Var) {
-        this.a = wu6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ su6(uu6 uu6Var, Context context, byte b) {
+        super(context);
+        this.g2 = b;
+        this.h2 = uu6Var;
     }
 
-    @Override // z23
-    public final void D0(w23 w23Var) {
-        wu6 wu6Var = this.a;
-        wu6Var.O = true;
-        String str = w23Var.c;
-        wu6Var.a.setText(str);
-        wu6Var.u(str, w23Var);
-        wu6Var.J = w23Var;
-        wu6Var.I = (byte) 0;
-        wu6Var.O = false;
-        kq7.g1().edit().putString("phone_code_last_matched_" + w23Var.c, w23Var.d).apply();
-        an.i3(new nu6(wu6Var, (byte) 3), 300L);
-        uu6 uu6Var = wu6Var.b;
-        uu6Var.requestFocus();
-        uu6Var.setSelection(uu6Var.length());
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        int i;
-        wu6 wu6Var = this.a;
-        xu6 xu6Var = wu6Var.m0;
-        if (wu6Var.f0) {
-            return;
-        }
-        if (exc instanceof ConnectionsManager.RequestException) {
-            String message = exc.getMessage();
-            if (message != null) {
-                if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                    psc pscVar = new psc();
-                    i = ((e) xu6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(pscVar, new ru6(wu6Var, (byte) 1), 10);
-                    return;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.g2;
+        float f = 1.0f;
+        uu6 uu6Var = this.h2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                y98 y98Var = uu6Var.f;
+                if (!z && !uu6Var.b.isFocused()) {
+                    f = 0.0f;
                 }
-                boolean z = a41.a;
-                new x51(xu6Var.d0, null).f0(message, false);
-            }
-        } else if (!(exc instanceof CancellationException)) {
-            mk4.g(exc, true);
-        }
-        if (wu6Var.o()) {
-            wu6Var.t(false);
+                y98Var.b(f, f, true);
+                if (z) {
+                    uu6Var.m0.c.setEditText(this);
+                    break;
+                }
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                vu6 vu6Var = uu6Var.m0;
+                y98 y98Var2 = uu6Var.f;
+                if (!z && !uu6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                y98Var2.b(f, f, true);
+                if (!z) {
+                    if (uu6Var.I == 2) {
+                        uu6Var.setCountryButtonText(null);
+                        break;
+                    }
+                } else {
+                    vu6Var.c.setEditText(this);
+                    vu6Var.c.setDispatchBackWhenEmpty(true);
+                    if (uu6Var.I == 2) {
+                        uu6Var.setCountryButtonText(oo6.M0(2131742205, null));
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-        wu6 wu6Var = this.a;
-        xu6 xu6Var = wu6Var.m0;
-        if (wu6Var.f0) {
-            return;
+    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.g2) {
+            case 1:
+                uu6 uu6Var = this.h2;
+                su6 su6Var = uu6Var.a;
+                if (i == 67 && uu6Var.b.length() == 0) {
+                    su6Var.requestFocus();
+                    su6Var.setSelection(su6Var.length());
+                    su6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
         }
-        if (!(auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired)) {
-            if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
-                xu6Var.S1((TLRPC.TL_auth_authorization) auth_authorization, false);
-                return;
-            } else {
-                wu6Var.t(false);
-                return;
-            }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    vu6 vu6Var = this.h2.m0;
+                    short s = vu6.G0;
+                    if (!vu6Var.d2(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                break;
         }
-        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization;
-        xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-        if (tL_help_termsOfService != null) {
-            xu6Var.y0 = tL_help_termsOfService;
-        }
-        xu6Var.a2(5, true, sw2.m("fromFirebasePhoneNumberVerification", true), false);
+        return super.onTouchEvent(motionEvent);
     }
 }

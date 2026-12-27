@@ -1,31 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import java.security.SecureRandom;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class u8a extends eo0 {
-    public final RectF m0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class u8a {
+    public static final /* synthetic */ int a = 0;
 
-    public u8a(v8a v8aVar) {
-        super(v8aVar, v8aVar, v8aVar);
-        this.m0 = new RectF();
-    }
-
-    @Override // eo0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.V.m;
-        if (rect.isEmpty() || this.c == 0) {
-            return;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = lt7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        RectF rectF = this.m0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        ug9.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
     }
 }

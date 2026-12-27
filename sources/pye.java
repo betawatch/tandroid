@@ -1,146 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.Choreographer;
-import android.view.MotionEvent;
-import android.view.Surface;
-import android.view.TextureView;
+import android.text.SpannableStringBuilder;
 import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class pye extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
-    public static final mye[] y = new mye[3];
-    public final mye a;
-    public final Rect b;
-    public final Runnable c;
-    public final short d;
-    public oye e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
-    public boolean x;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class pye extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public pye(Context context, Runnable runnable, int i) {
-        super(context);
-        this.b = new Rect();
-        this.h = true;
-        this.c = runnable;
-        mye[] myeVarArr = y;
-        if (myeVarArr[i] == null) {
-            myeVarArr[i] = new mye(context.getApplicationContext(), i);
+    static {
+        yae.h(new pye());
+    }
+
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        qye qyeVar = (qye) view;
+        String charSequence = zaeVar.m.toString();
+        long j = zaeVar.C;
+        int i = zaeVar.A;
+        boolean z2 = zaeVar.r;
+        TextView textView = qyeVar.c;
+        TextView textView2 = qyeVar.b;
+        textView2.setText(kye.i0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) oo6.M0(2131748418, null));
+            spannableStringBuilder.setSpan(new xn6(an.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.y(j, false));
         }
-        mye myeVar = myeVarArr[i];
-        this.a = myeVar;
-        myeVar.getClass();
-        this.d = (short) 378;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
-    }
-
-    public abstract void a();
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        if (!this.f || this.h) {
-            return;
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(oo6.V(null, null, 2131742473, spannableStringBuilder, oo6.Q(i)));
         }
-        this.c.run();
-        if (this.e != null) {
-            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
-            this.e.e = z ? new nye(this.r, this.s, this.w, this.x) : null;
-            this.a.c();
-        }
-        Choreographer.getInstance().postFrameCallback(this);
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        qyeVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f = true;
-        setPaused(this.h);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        this.n = false;
-        this.f = false;
-        Choreographer.getInstance().removeFrameCallback(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.n = false;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        oye oyeVar = new oye(this, new Surface(surfaceTexture), this.d);
-        this.e = oyeVar;
-        mye myeVar = this.a;
-        myeVar.e.add(oyeVar);
-        myeVar.f = (oye[]) myeVar.e.toArray(new oye[0]);
-        myeVar.c();
-        setPaused(this.h);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        this.n = false;
-        oye oyeVar = this.e;
-        this.e = null;
-        if (oyeVar == null) {
-            return true;
-        }
-        mye myeVar = this.a;
-        myeVar.getClass();
-        oyeVar.c = false;
-        myeVar.e.remove(oyeVar);
-        myeVar.f = (oye[]) myeVar.e.toArray(new oye[0]);
-        myeVar.b.post(new lse(myeVar, oyeVar, (byte) 18));
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        oye oyeVar;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        if (this.n || (oyeVar = this.e) == null || !oyeVar.d) {
-            return;
-        }
-        this.n = true;
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public void setPaused(boolean z) {
-        this.h = z;
-        Choreographer.getInstance().removeFrameCallback(this);
-        if (this.f && !z) {
-            Choreographer.getInstance().postFrameCallback(this);
-            return;
-        }
-        oye oyeVar = this.e;
-        if (oyeVar != null) {
-            oyeVar.e = null;
-            this.a.c();
-        }
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        return new qye(context, bqdVar);
     }
 }

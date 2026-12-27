@@ -1,53 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum pyd extends u0e {
+public enum pyd extends izd {
     public pyd() {
-        super("Data", 0);
+        super("AfterDoctypeName", 53);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = in1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // u0e
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(eyd eydVar, in1 in1Var) {
-        char c;
-        char i = in1Var.i();
-        if (i == 0) {
-            eydVar.m(this);
-            eydVar.f(in1Var.d());
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        boolean j = hn1Var.j();
+        dxd dxdVar = izd.a;
+        if (j) {
+            swdVar.l(this);
+            swdVar.j();
+            swdVar.c = dxdVar;
             return;
         }
-        if (i == '&') {
-            eydVar.a(u0e.b);
+        if (hn1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            hn1Var.a();
             return;
         }
-        if (i == '<') {
-            eydVar.a(u0e.h);
-            return;
+        if (hn1Var.m('>')) {
+            swdVar.j();
+            swdVar.a(dxdVar);
+        } else if (hn1Var.l("PUBLIC")) {
+            swdVar.c = izd.v0;
+        } else if (hn1Var.l("SYSTEM")) {
+            swdVar.c = izd.B0;
+        } else {
+            swdVar.m(this);
+            swdVar.a(izd.G0);
         }
-        if (i == 65535) {
-            eydVar.g(new wxd());
-            return;
-        }
-        in1Var.b();
-        int i2 = in1Var.e;
-        int i3 = in1Var.c;
-        char[] cArr = in1Var.a;
-        while (true) {
-            int i4 = in1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                in1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        eydVar.h(str);
     }
 }

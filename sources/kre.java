@@ -1,43 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class kre extends x86 {
-    public final /* synthetic */ TLRPC.User l1;
-    public final /* synthetic */ TLRPC.Chat m1;
-    public final /* synthetic */ String n1;
-    public final /* synthetic */ TLRPC.InputPeer o1;
-    public final /* synthetic */ boolean p1;
-    public final /* synthetic */ boolean q1;
-    public final /* synthetic */ boolean r1;
-    public final /* synthetic */ Activity s1;
-    public final /* synthetic */ e t1;
-    public final /* synthetic */ k5 u1;
-    public final /* synthetic */ boolean v1;
+public final /* synthetic */ class kre implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lre b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kre(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.l1 = user;
-        this.m1 = chat2;
-        this.n1 = str;
-        this.o1 = inputPeer;
-        this.p1 = z;
-        this.q1 = z2;
-        this.r1 = z3;
-        this.s1 = activity;
-        this.t1 = eVar;
-        this.u1 = k5Var;
-        this.v1 = z4;
+    public /* synthetic */ kre(lre lreVar, byte b) {
+        this.a = b;
+        this.b = lreVar;
     }
 
-    @Override // x86
-    public final void z0() {
-        lre.b(this.l1, this.m1, this.n1, this.o1, false, this.p1, this.q1, this.r1, this.s1, this.t1, this.u1, false, true, this.v1);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lre lreVar = this.b;
+        switch (b) {
+            case 0:
+                lreVar.getClass();
+                lreVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lreVar.a(lreVar.V, lreVar.W);
+                break;
+            default:
+                lreVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lreVar.invalidate();
+                break;
+        }
     }
 }

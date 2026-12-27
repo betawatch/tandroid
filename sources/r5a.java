@@ -1,28 +1,27 @@
 // default package
 
-import android.opengl.GLES20;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class r5a {
+    public static final r5a a;
+    public static final r5a b;
+    public static final /* synthetic */ r5a[] c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public class r5a extends jf0 {
-    public final int d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r5a(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                break;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                break;
-        }
+    static {
+        r5a r5aVar = new r5a("FRONT", 0);
+        a = r5aVar;
+        r5a r5aVar2 = new r5a("BACK", 1);
+        b = r5aVar2;
+        c = new r5a[]{r5aVar, r5aVar2};
     }
 
-    public r5a() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", v5a.M);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    public static r5a valueOf(String str) {
+        return (r5a) Enum.valueOf(r5a.class, str);
+    }
+
+    public static r5a[] values() {
+        return (r5a[]) c.clone();
     }
 }

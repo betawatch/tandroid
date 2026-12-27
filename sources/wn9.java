@@ -1,31 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class wn9 extends no9 {
-    public boolean E(oo9 oo9Var) {
-        return true;
+public abstract class wn9 {
+    public abstract void a();
+
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
     }
 
-    public String F(int i) {
-        return null;
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
     }
 
-    public void G(oo9 oo9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(oo9 oo9Var) {
-        return oo9Var.computeVerticalScrollOffset() / ((e() * oo9Var.getChildAt(0).getMeasuredHeight()) - oo9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(oo9 oo9Var) {
+    public void e(int i, int i2) {
     }
 }

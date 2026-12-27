@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class y0g {
-    public final s4h a;
-    public final Boolean b;
-    public final d9h c;
+public final class y0g implements f68 {
+    public static final y0g a = new y0g();
 
-    public /* synthetic */ y0g(nof nofVar) {
-        this.a = (s4h) nofVar.b;
-        this.b = (Boolean) nofVar.c;
-        this.c = (d9h) nofVar.d;
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof y0g)) {
-            return false;
-        }
-        y0g y0gVar = (y0g) obj;
-        return a3h.a(this.a, y0gVar.a) && a3h.a(this.b, y0gVar.b) && a3h.a(null, null) && a3h.a(this.c, y0gVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

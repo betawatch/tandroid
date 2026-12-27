@@ -1,23 +1,33 @@
 // default package
 
-import android.content.Context;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class g0h {
-    public static qu2 a(String str, String str2) {
-        sc0 sc0Var = new sc0(str, str2);
-        pu2 b = qu2.b(sc0.class);
-        b.e = true;
-        b.f = new ou2(sc0Var, (byte) 1);
-        return b.b();
-    }
-
-    public static qu2 b(String str, ar4 ar4Var) {
-        pu2 b = qu2.b(sc0.class);
-        b.e = true;
-        b.a(xk3.b(Context.class));
-        b.f = new j04(str, ar4Var, (byte) 20);
-        return b.b();
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((n4e) obj).a.g.t;
+            if (ht7.m(str2)) {
+                return "video/mp4";
+            }
+            if (ht7.i(str2)) {
+                z = true;
+            } else if (ht7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        return z ? "audio/mp4" : str != null ? str : "application/mp4";
     }
 }

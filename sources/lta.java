@@ -1,64 +1,101 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class lta implements id1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class lta extends uyb implements j15 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ nta c;
 
-    public lta(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lta(nta ntaVar, o13 o13Var, byte b) {
+        super(2, o13Var);
+        this.a = b;
+        this.c = ntaVar;
     }
 
-    @Override // id1
-    public final boolean C(String str, bd1 bd1Var) {
-        this.a = null;
-        this.b = null;
-        an.i3(new kta((Object) this, (Object) str, (Object) bd1Var, (byte) 0), 750L);
-        return true;
-    }
-
-    @Override // id1
-    public final String Y() {
-        return null;
-    }
-
-    @Override // id1
-    public final void t(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_authorization)) {
-            if (this.b != null) {
-                an.h3(new jta(this, b));
-                return;
-            }
-            return;
+    @Override // hi0
+    public final o13 create(Object obj, o13 o13Var) {
+        byte b = this.a;
+        nta ntaVar = this.c;
+        switch (b) {
+            case 0:
+                return new lta(ntaVar, o13Var, (byte) 0);
+            default:
+                return new lta(ntaVar, o13Var, (byte) 1);
         }
-        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-        boolean z = tL_authorization.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, tL_authorization);
-            sessionsActivity.Y = 4;
-            sessionsActivity.x0(false);
-        } else {
-            sessionsActivity.d.add(0, tL_authorization);
+    }
+
+    @Override // j15
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fce fceVar = fce.a;
+        j23 j23Var = (j23) obj;
+        o13 o13Var = (o13) obj2;
+        switch (b) {
         }
-        sessionsActivity.z0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
+        return ((lta) create(j23Var, o13Var)).invokeSuspend(fceVar);
     }
 
-    @Override // id1
-    public final void onDismiss() {
-    }
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        nta ntaVar = this.c;
+        k23 k23Var = k23.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    c4h.b(obj);
+                    bv4 data = ntaVar.b.getData();
+                    final AtomicReference atomicReference = ntaVar.c;
+                    cv4 cv4Var = new cv4() { // from class: kta
+                        @Override // cv4
+                        public final Object c(Object obj2, o13 o13Var) {
+                            atomicReference.set((ara) obj2);
+                            return fce.a;
+                        }
 
-    @Override // id1
-    public final void C0(xv7 xv7Var) {
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof cv4) && (obj2 instanceof kta)) {
+                                return new ja(atomicReference).equals(new ja(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.f(cv4Var, this) == k23Var) {
+                        return k23Var;
+                    }
+                } else {
+                    if (!z) {
+                        ujd.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    c4h.b(obj);
+                }
+                return fce.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        c4h.b(obj);
+                        return obj;
+                    }
+                    ujd.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                c4h.b(obj);
+                bv4 data2 = ntaVar.b.getData();
+                this.b = true;
+                Object a = htg.a(data2, this);
+                return a == k23Var ? k23Var : a;
+        }
     }
 }

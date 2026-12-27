@@ -1,212 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class xeg {
-    public static final xeg b = new xeg(0);
-    public static final xeg c = new xeg(1);
-    public static final xeg d = new xeg(2);
-    public static final xeg e = new xeg(3);
-    public static final xeg f = new xeg(4);
-    public static final xeg g = new xeg(5);
-    public static final xeg h = new xeg(6);
-    public static final xeg i = new xeg(7);
-    public final /* synthetic */ byte a;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ xeg(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class xeg extends v9f implements Set, j$.util.Set {
+    public static final /* synthetic */ int r = 0;
+    public transient beg n;
+
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        }
+        if (max < 1073741824) {
+            return TLObject.FLAG_30;
+        }
+        no6.j("collection too large");
+        return 0;
     }
 
-    public final boolean a(int i2) {
-        vzg vzgVar = null;
-        switch (this.a) {
-            case 0:
-                if (i2 == 0) {
-                    vzgVar = zcg.b;
-                } else if (i2 == 1) {
-                    vzgVar = zcg.c;
-                } else if (i2 == 2) {
-                    vzgVar = zcg.d;
-                } else if (i2 == 3) {
-                    vzgVar = zcg.e;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 1:
-                if (i2 == 0) {
-                    vzgVar = bdg.b;
-                } else if (i2 == 1) {
-                    vzgVar = bdg.c;
-                } else if (i2 == 2) {
-                    vzgVar = bdg.d;
-                } else if (i2 == 3) {
-                    vzgVar = bdg.e;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 2:
-                if (i2 == 0) {
-                    vzgVar = edg.b;
-                } else if (i2 == 1) {
-                    vzgVar = edg.c;
-                } else if (i2 == 2) {
-                    vzgVar = edg.d;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 3:
-                if (i2 == 0) {
-                    vzgVar = fdg.b;
-                } else if (i2 == 1) {
-                    vzgVar = fdg.c;
-                } else if (i2 == 2) {
-                    vzgVar = fdg.d;
-                } else if (i2 == 3) {
-                    vzgVar = fdg.e;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0) {
-                    vzgVar = gdg.b;
-                } else if (i2 == 1) {
-                    vzgVar = gdg.c;
-                } else if (i2 == 2) {
-                    vzgVar = gdg.d;
-                } else if (i2 == 3) {
-                    vzgVar = gdg.e;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 5:
-                if (i2 == 0) {
-                    vzgVar = ldg.b;
-                } else if (i2 == 1) {
-                    vzgVar = ldg.c;
-                } else if (i2 == 2) {
-                    vzgVar = ldg.d;
-                } else if (i2 == 3) {
-                    vzgVar = ldg.e;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            case 6:
-                switch (i2) {
-                    case 0:
-                        vzgVar = ung.b;
-                        break;
-                    case 1:
-                        vzgVar = ung.c;
-                        break;
-                    case 2:
-                        vzgVar = ung.d;
-                        break;
-                    case 3:
-                        vzgVar = ung.e;
-                        break;
-                    case 4:
-                        vzgVar = ung.f;
-                        break;
-                    case 5:
-                        vzgVar = ung.h;
-                        break;
-                    case 6:
-                        vzgVar = ung.n;
-                        break;
-                    case 7:
-                        vzgVar = ung.r;
-                        break;
-                    case 8:
-                        vzgVar = ung.s;
-                        break;
-                    case 9:
-                        vzgVar = ung.w;
-                        break;
-                    case 10:
-                        vzgVar = ung.x;
-                        break;
-                    case 11:
-                        vzgVar = ung.y;
-                        break;
-                    case 12:
-                        vzgVar = ung.H;
-                        break;
-                    case 13:
-                        vzgVar = ung.I;
-                        break;
-                    case 14:
-                        vzgVar = ung.J;
-                        break;
-                    case 16:
-                        vzgVar = ung.K;
-                        break;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
-            default:
-                switch (i2) {
-                    case 0:
-                        vzgVar = log.b;
-                        break;
-                    case 1:
-                        vzgVar = log.c;
-                        break;
-                    case 2:
-                        vzgVar = log.d;
-                        break;
-                    case 3:
-                        vzgVar = log.e;
-                        break;
-                    case 4:
-                        vzgVar = log.f;
-                        break;
-                    case 5:
-                        vzgVar = log.h;
-                        break;
-                    case 6:
-                        vzgVar = log.n;
-                        break;
-                    case 7:
-                        vzgVar = log.r;
-                        break;
-                    case 8:
-                        vzgVar = log.s;
-                        break;
-                    case 9:
-                        vzgVar = log.w;
-                        break;
-                    case 10:
-                        vzgVar = log.x;
-                        break;
-                    case 11:
-                        vzgVar = log.y;
-                        break;
-                    case 12:
-                        vzgVar = log.H;
-                        break;
-                    case 13:
-                        vzgVar = log.I;
-                        break;
-                }
-                if (vzgVar != null) {
-                    break;
-                }
-                break;
+    public static xeg z(int i, Object... objArr) {
+        if (i == 0) {
+            return lhg.J;
         }
-        return true;
+        if (i == 1) {
+            Object obj = objArr[0];
+            obj.getClass();
+            return new xhg(obj);
+        }
+        int y = y(i);
+        Object[] objArr2 = new Object[y];
+        int i2 = y - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                j9f.i(uwb.i(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = odh.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
+                }
+                if (!obj3.equals(obj2)) {
+                    a++;
+                }
+            }
+        }
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new xhg(obj4);
+        }
+        if (y(i4) < y / 2) {
+            return z(i4, objArr);
+        }
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new lhg(i3, i2, i4, objArr, objArr2);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof xeg) && (this instanceof lhg) && (((xeg) obj) instanceof lhg) && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

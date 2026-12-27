@@ -1,130 +1,353 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class nib extends kce {
-    public static final /* synthetic */ int b = 0;
+public final class nib extends View implements ypd {
+    public PorterDuffColorFilter a;
+    public int b;
+    public final boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final Paint f;
+    public final go h;
+    public float n;
+    public mib r;
+    public ege s;
+    public final /* synthetic */ oib w;
 
-    static {
-        kce.h(new nib());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nib(oib oibVar, Context context, boolean z) {
+        super(context);
+        this.w = oibVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new go(this, 0L, 320L, c93.h);
+        this.c = z;
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(an.M(3.0f));
+        paint.setColor(fqd.u0(fqd.b5, oibVar.k1));
     }
 
-    @Override // kce
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        String r;
-        boolean z2;
-        boolean z3;
-        long j;
-        oib oibVar = (oib) view;
-        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) lceVar.H;
-        i5b i5bVar = oibVar.d;
-        vg0 vg0Var = oibVar.c;
-        krd krdVar = oibVar.b;
-        TextView textView = oibVar.f;
-        TextView textView2 = oibVar.e;
-        TextView textView3 = oibVar.h;
-        TextView textView4 = oibVar.n;
-        long n = dm3.n(starsSubscription.peer);
-        oibVar.r = !TextUtils.isEmpty(starsSubscription.title);
-        int i = oibVar.a;
-        if (n < 0) {
-            TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-n));
-            je0 je0Var = new je0((krd) null);
-            je0Var.p(O0);
-            vg0Var.g(O0, je0Var);
-            r = O0 != null ? O0.title : null;
-            z2 = false;
-        } else {
-            TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(n));
-            je0 je0Var2 = new je0((krd) null);
-            je0Var2.q(b2);
-            vg0Var.g(b2, je0Var2);
-            r = zfe.r(b2);
-            z2 = !zfe.v(b2);
-        }
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        i5bVar.l(w50.f(i5bVar, r, false, null, 0), false);
-        if (TextUtils.isEmpty(starsSubscription.title)) {
-            z3 = z2;
-            j = currentTime;
-            textView2.setVisibility(8);
-        } else {
-            textView2.setVisibility(0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (starsSubscription.photo != null) {
-                wz5 wz5Var = new wz5(14.0f, i, textView2);
-                wz5Var.a(4.0f);
-                wz5Var.f = false;
-                SpannableString spannableString = new SpannableString("x");
-                z3 = z2;
-                j = currentTime;
-                spannableString.setSpan(wz5Var, 0, 1, 33);
-                wz5Var.b.c0(oz5.p(r4f.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
-                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
-            } else {
-                z3 = z2;
-                j = currentTime;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.d;
+        this.n = this.h.f(false, arrayList.size());
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                break;
             }
-            spannableStringBuilder.append(w50.f(i5bVar, starsSubscription.title, false, null, 0));
-            textView2.setText(spannableStringBuilder);
+            ((mib) arrayList2.get(i)).a(canvas);
+            i++;
         }
-        textView.setTextSize(1, oibVar.r ? 13.0f : 14.0f);
-        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
-            long j2 = starsSubscription.until_date;
-            textView.setText(qo6.a0(null, null, j2 >= j ? 2131744437 : 2131744443, qo6.u(j2, false)));
-            textView3.setVisibility(8);
-            qsd.X(textView4, ord.fk, krdVar);
-            textView4.setText(qo6.M0(starsSubscription.bot_canceled ? z3 ? 2131744428 : 2131744427 : 2131744426, null));
-        } else {
-            long j3 = starsSubscription.until_date;
-            if (j3 < j) {
-                textView.setText(qo6.a0(null, null, 2131744443, qo6.u(j3, false)));
-                textView3.setVisibility(8);
-                g19.y(textView4, ord.fk, krdVar, null, 2131744425);
-            } else {
-                textView.setText(qo6.a0(null, null, 2131744430, qo6.u(j3, false)));
-                textView3.setVisibility(0);
-                textView3.setText(wib.j1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
-                qsd.X(textView4, ord.t6, krdVar);
-                int i2 = starsSubscription.pricing.period;
-                if (i2 == 2592000) {
-                    textView4.setText(qo6.M0(2131744509, null));
-                } else if (i2 == 60) {
-                    textView4.setText("per minute");
-                } else if (i2 == 300) {
-                    textView4.setText("per 5 minutes");
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((mib) arrayList.get(i2)).a(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((mib) arrayList.get(i)).k.H();
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((mib) arrayList.get(i)).k.J();
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        mib mibVar;
+        ege egeVar;
+        if (motionEvent.getAction() == 0) {
+            mib mibVar2 = this.r;
+            if (mibVar2 != null) {
+                mibVar2.q.c(false);
+            }
+            this.r = null;
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (((mib) arrayList.get(i)).b.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.r = (mib) arrayList.get(i);
+                    break;
+                }
+                i++;
+            }
+            mib mibVar3 = this.r;
+            if (mibVar3 != null) {
+                mibVar3.q.c(true);
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (motionEvent.getAction() == 1 && (mibVar = this.r) != null && !mibVar.p && mibVar.b.contains(motionEvent.getX(), motionEvent.getY()) && (egeVar = this.s) != null) {
+                egeVar.a(Long.valueOf(this.r.j));
+            }
+            mib mibVar4 = this.r;
+            if (mibVar4 != null) {
+                mibVar4.q.c(false);
+            }
+            this.r = null;
+        }
+        return this.r != null;
+    }
+
+    public void setMyPrivacy(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            mib mibVar = (mib) arrayList.get(i);
+            if (mibVar.i) {
+                mibVar.b(j);
+                return;
+            }
+            i++;
+        }
+    }
+
+    public void setOnSenderClickListener(ege egeVar) {
+        this.s = egeVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v3, types: [go] */
+    /* JADX WARN: Type inference failed for: r11v4, types: [go] */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v11 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r2v8, types: [android.graphics.Typeface] */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r7v0, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r8v0 */
+    /* JADX WARN: Type inference failed for: r8v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r9v16 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v3 */
+    /* JADX WARN: Type inference failed for: r9v4 */
+    /* JADX WARN: Type inference failed for: r9v5, types: [mib] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [java.lang.Object, mib] */
+    /* JADX WARN: Type inference failed for: r9v7, types: [java.lang.Object, mib] */
+    /* JADX WARN: Type inference failed for: r9v9, types: [mib] */
+    public void setSenders(ArrayList<jib> arrayList) {
+        ArrayList arrayList2;
+        gr2[] gr2VarArr;
+        ?? r7;
+        ?? r8;
+        ?? r9;
+        ?? r2;
+        String s;
+        ArrayList<jib> arrayList3 = arrayList;
+        int i = 0;
+        while (true) {
+            arrayList2 = this.d;
+            int size = arrayList2.size();
+            gr2VarArr = null;
+            jib jibVar = null;
+            r7 = this.e;
+            r8 = 1;
+            if (i >= size) {
+                break;
+            }
+            mib mibVar = (mib) arrayList2.get(i);
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                jib jibVar2 = arrayList3.get(i2);
+                boolean z = jibVar2.b;
+                if ((z && mibVar.i) || (!mibVar.i && !z && jibVar2.c == mibVar.j)) {
+                    jibVar = arrayList3.get(i2);
+                    break;
                 }
             }
+            if (jibVar == null) {
+                mibVar.k.J();
+                arrayList2.remove(i);
+                i--;
+                mibVar.a = -1;
+                r7.add(mibVar);
+            }
+            i++;
         }
-        oibVar.s = z;
-        oibVar.setWillNotDraw(!z);
+        int i3 = 0;
+        while (i3 < arrayList3.size()) {
+            jib jibVar3 = arrayList3.get(i3);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                mib mibVar2 = (mib) arrayList2.get(i4);
+                if (!mibVar2.i) {
+                    if (!jibVar3.b && mibVar2.j == jibVar3.c) {
+                        r9 = (mib) arrayList2.get(i4);
+                        break;
+                    }
+                } else {
+                    if (jibVar3.b) {
+                        r9 = (mib) arrayList2.get(i4);
+                        break;
+                    }
+                }
+            }
+            r9 = gr2VarArr;
+            if (r9 == null) {
+                for (int i5 = 0; i5 < r7.size(); i5++) {
+                    mib mibVar3 = (mib) r7.get(i5);
+                    if (!mibVar3.i) {
+                        if (!jibVar3.b && mibVar3.j == jibVar3.c) {
+                            r9 = (mib) r7.get(i5);
+                            break;
+                        }
+                    } else {
+                        if (jibVar3.b) {
+                            r9 = (mib) r7.get(i5);
+                            break;
+                        }
+                    }
+                }
+                if (r9 != null) {
+                    r7.remove(r9);
+                    r9.k.H();
+                    arrayList2.add(r9);
+                }
+            }
+            if (r9 == null) {
+                r9 = new mib(this, jibVar3.b, jibVar3.c);
+                r9.d.f(r8, 0.0f);
+                arrayList2.add(r9);
+                r9.c.f(r8, (arrayList3.size() - r8) - i3);
+            }
+            nib nibVar = r9.w;
+            oib oibVar = nibVar.w;
+            r9.a = (arrayList3.size() - r8) - i3;
+            long j = jibVar3.d;
+            Paint paint = r9.h;
+            r9.o = new vmd(xhb.c1("⭐️".concat(oo6.E(j, ',')), 0.85f, gr2VarArr), 12.0f, an.r1("fonts/num.otf"));
+            boolean z2 = nibVar.c;
+            int i6 = oibVar.l1;
+            if (z2) {
+                int i7 = (int) j;
+                r9.f = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(16.0f), new int[]{es5.b(i6, i7, 4), es5.b(i6, i7, 3)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                r9.r = fr2.f(0.5f, es5.b(i6, i7, 4), es5.b(i6, i7, 3));
+                paint.setShader(r9.f);
+            } else {
+                paint.setShader(null);
+                r9.r = -1002750;
+                paint.setColor(-1002750);
+            }
+            Drawable drawable = r9.s;
+            if (drawable != null) {
+                drawable.setColorFilter(new PorterDuffColorFilter(r9.r, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.c) {
+                int i8 = i3 + 1;
+                r9.v = i8;
+                r9.u = new vmd(String.valueOf(i8), 10.0f, an.r1("fonts/num.otf"));
+                if (i8 > 0 && r9.s == null) {
+                    Drawable mutate = nibVar.getContext().getResources().getDrawable(R.drawable.filled_stream_crown).mutate();
+                    r9.s = mutate;
+                    int i9 = r9.r;
+                    PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                    mutate.setColorFilter(new PorterDuffColorFilter(i9, mode));
+                    Drawable mutate2 = nibVar.getContext().getResources().getDrawable(R.drawable.filled_stream_crown_outline).mutate();
+                    r9.t = mutate2;
+                    mutate2.setColorFilter(new PorterDuffColorFilter(fqd.u0(fqd.b5, oibVar.k1), mode));
+                }
+            }
+            if (jibVar3.b) {
+                r9.b(this.w.x1);
+            } else {
+                boolean z3 = jibVar3.a;
+                if (!r9.i && r9.p != z3) {
+                    r9.p = z3;
+                    if (z3) {
+                        r2 = null;
+                        s = oo6.M0(2131744501, null);
+                    } else {
+                        r2 = null;
+                        s = cm3.s(r9.j);
+                    }
+                    r9.n = new vmd(s, 12.0f, r2);
+                    nibVar.invalidate();
+                    i3++;
+                    arrayList3 = arrayList;
+                    gr2VarArr = r2;
+                    r8 = 1;
+                }
+            }
+            r2 = null;
+            i3++;
+            arrayList3 = arrayList;
+            gr2VarArr = r2;
+            r8 = 1;
+        }
+        invalidate();
     }
 
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new oib(i, krdVar, context);
+    @Override // ypd
+    public final void updateColors() {
+        Drawable drawable;
+        ArrayList arrayList = this.d;
+        try {
+            int u0 = fqd.u0(fqd.b5, this.w.k1);
+            this.f.setColor(u0);
+            if (this.a == null || u0 != this.b) {
+                this.b = u0;
+                this.a = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                mib mibVar = (mib) arrayList.get(i);
+                if (mibVar != null && (drawable = mibVar.t) != null) {
+                    ColorFilter colorFilter = drawable.getColorFilter();
+                    PorterDuffColorFilter porterDuffColorFilter = this.a;
+                    if (colorFilter != porterDuffColorFilter) {
+                        mibVar.t.setColorFilter(porterDuffColorFilter);
+                    }
+                }
+            }
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 
-    @Override // kce
-    public final boolean e(lce lceVar, lce lceVar2) {
-        Object obj = lceVar.H;
-        if (!(obj instanceof TL_stars.StarsSubscription)) {
-            return false;
-        }
-        Object obj2 = lceVar2.H;
-        if (obj2 instanceof TL_stars.StarsSubscription) {
-            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
-        }
-        return false;
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

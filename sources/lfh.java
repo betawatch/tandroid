@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import android.util.Log;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lfh extends oqh {
-    private static final lfh zzb;
-    private int zzd;
-    private int zze;
+public abstract class lfh {
+    public static final uxf a;
+    public static final uxf b;
+    public static Context c;
 
     static {
-        lfh lfhVar = new lfh();
-        zzb = lfhVar;
-        oqh.e(lfh.class, lfhVar);
+        new uxf(bxg.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new uxf(bxg.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new uxf(bxg.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new uxf(bxg.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new uxf(bxg.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new uxf(bxg.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    @Override // oqh
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static synchronized void a(Context context) {
+        synchronized (lfh.class) {
+            if (c != null) {
+                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+            } else {
+                if (context != null) {
+                    c = context.getApplicationContext();
+                }
+            }
         }
-        if (i2 == 2) {
-            return new lsh(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", sr5.h});
-        }
-        if (i2 == 3) {
-            return new lfh();
-        }
-        if (i2 == 4) {
-            return new pkg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

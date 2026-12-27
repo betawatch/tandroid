@@ -1,116 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rka extends na {
-    public TLRPC.User c;
-    public TLRPC.InputPeer d;
-    public TLRPC.TL_help_country e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public tld l;
-    public tld m;
-    public cge n;
-    public cge o;
-    public View p;
+public final class rka extends bda {
+    public wz9 f;
+    public final /* synthetic */ ela h;
 
-    public rka(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rka(ela elaVar, Context context, ta3 ta3Var) {
+        super(context, 13.0f, ta3Var);
+        this.h = elaVar;
     }
 
-    public static rka b(String str) {
-        rka rkaVar = new rka(8, false);
-        rkaVar.f = str;
-        return rkaVar;
-    }
-
-    public static rka c(TLRPC.User user, boolean z) {
-        rka rkaVar = new rka(3, true);
-        rkaVar.c = user;
-        rkaVar.d = null;
-        rkaVar.j = z;
-        return rkaVar;
-    }
-
-    @Override // na
-    public final boolean a(na naVar) {
-        if (this != naVar) {
-            if (rka.class == naVar.getClass()) {
-                rka rkaVar = (rka) naVar;
-                if (this.j == rkaVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, rkaVar.g)) {
-                            if ((this.l == null) != (rkaVar.l == null)) {
-                            }
-                        }
-                    }
-                }
+    @Override // bda
+    public final void a(String str) {
+        wz9 wz9Var = this.f;
+        if (wz9Var != null) {
+            an.r(wz9Var);
+        }
+        this.f = new wz9(this, str, (byte) 29);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        wz9 wz9Var2 = this.f;
+        if (isEmpty) {
+            wz9Var2.run();
+        } else {
+            an.i3(wz9Var2, 300L);
+        }
+        if (this.f != null) {
+            ela elaVar = this.h;
+            if (elaVar.U) {
+                return;
             }
-            return false;
+            elaVar.U = true;
+            elaVar.x.E();
+            elaVar.y.g1(0, -elaVar.r.getPaddingTop());
         }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        long m;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || rka.class != obj.getClass()) {
-            return false;
-        }
-        rka rkaVar = (rka) obj;
-        int i = this.a;
-        if (i != rkaVar.a) {
-            return false;
-        }
-        if (i == -1 && this.k != rkaVar.k) {
-            return false;
-        }
-        if (i == 3) {
-            TLRPC.User user = this.c;
-            long j = 0;
-            if (user != null) {
-                m = user.id;
-            } else {
-                TLRPC.InputPeer inputPeer = this.d;
-                m = inputPeer != null ? dm3.m(inputPeer) : 0L;
-            }
-            TLRPC.User user2 = rkaVar.c;
-            if (user2 != null) {
-                j = user2.id;
-            } else {
-                TLRPC.InputPeer inputPeer2 = rkaVar.d;
-                if (inputPeer2 != null) {
-                    j = dm3.m(inputPeer2);
-                }
-            }
-            if (m != j) {
-                return false;
-            }
-        }
-        int i2 = this.a;
-        if (i2 == 6 && this.e != rkaVar.e) {
-            return false;
-        }
-        if (i2 == 7 && !TextUtils.equals(this.f, rkaVar.f)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.f, rkaVar.f)) {
-            return false;
-        }
-        if (this.a != 9 || (TextUtils.equals(this.f, rkaVar.f) && this.h == rkaVar.h && this.i == rkaVar.i)) {
-            return this.a != 10 || this.p == rkaVar.p;
-        }
-        return false;
     }
 }

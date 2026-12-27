@@ -1,71 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lc2 extends pja {
-    public boolean i2;
-    public final /* synthetic */ nc2 j2;
+public final class lc2 extends ao {
+    public final Bitmap a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lc2(nc2 nc2Var, nc2 nc2Var2, Activity activity, krd krdVar, int i) {
-        super(nc2Var2, activity, false, null, 6, false, krdVar, 16, i);
-        this.j2 = nc2Var;
-        this.i2 = true;
-        setDrawBackground(false);
+    public lc2(mc2 mc2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(an.M(24.0f), an.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = mc2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
+        mutate.setBounds(0, 0, an.M(24.0f), an.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
-    @Override // pja
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        nc2 nc2Var = this.j2;
-        int i = nc2Var.R;
-        ArrayList arrayList = nc2Var.M;
-        LinkedHashMap linkedHashMap = nc2Var.L;
-        if (linkedHashMap.containsKey(l)) {
-            arrayList.remove(l);
-            ao aoVar = (ao) linkedHashMap.remove(l);
-            aoVar.setRemoved(new v02(this, aoVar, (byte) 24));
-            nc2Var.k0(aoVar);
-            nc2Var.b.w(l, true);
-            nc2Var.m0(false);
-            return;
-        }
-        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            x51.b0(nc2Var).t(qo6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
-            return;
-        }
-        try {
-            int editTextSelectionEnd = nc2Var.h.getEditTextSelectionEnd();
-            SpannableString spannableString = new SpannableString("b");
-            ao e = mm9.e(document, l, nc2Var.h.getFontMetricsInt());
-            e.cacheType = pn.f();
-            e.setAdded();
-            arrayList.add(x0h.b(editTextSelectionEnd, 0, arrayList.size()), l);
-            linkedHashMap.put(l, e);
-            spannableString.setSpan(e, 0, spannableString.length(), 33);
-            nc2Var.h.getText().insert(editTextSelectionEnd, spannableString);
-            nc2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
-            nc2Var.b.w(l, true);
-            nc2Var.m0(true);
-            nc2Var.k0(e);
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
+    @Override // ao, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - an.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + an.M(12.0f), an.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
-    @Override // pja, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.b.q(null);
-        }
+    @Override // ao, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

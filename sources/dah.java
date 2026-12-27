@@ -1,37 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dah implements ke9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q9e b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public /* synthetic */ dah(q9e q9eVar, byte b) {
-        this.a = b;
-        this.b = q9eVar;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class dah extends rb5 {
+    @Override // aj0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        return queryLocalInterface instanceof x8g ? (x8g) queryLocalInterface : new x8g(iBinder);
     }
 
-    @Override // ke9
-    public final Object get() {
-        byte b = this.a;
-        q9e q9eVar = this.b;
-        switch (b) {
-            case 0:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("json"), ihh.y);
-            case 1:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("proto"), bbh.y);
-            case 2:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("json"), zn2.H);
-            case 3:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("proto"), wph.H);
-            case 4:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("json"), yhg.y);
-            case 5:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("proto"), ju7.y);
-            case 6:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("json"), ceh.I);
-            default:
-                return q9eVar.a("FIREBASE_ML_SDK", new la4("proto"), bbh.I);
-        }
+    @Override // aj0
+    public final hg4[] f() {
+        return juf.c;
+    }
+
+    @Override // aj0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override // aj0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // aj0
+    public final boolean x() {
+        return false;
     }
 }

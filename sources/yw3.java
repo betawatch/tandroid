@@ -1,76 +1,96 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yw3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cx3 b;
+    public final /* synthetic */ bx3 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ hh7 d;
 
-    public /* synthetic */ yw3(cx3 cx3Var, byte b) {
+    public /* synthetic */ yw3(bx3 bx3Var, TLRPC.Document document, hh7 hh7Var, byte b) {
         this.a = b;
-        this.b = cx3Var;
+        this.b = bx3Var;
+        this.c = document;
+        this.d = hh7Var;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        cx3 cx3Var = this.b;
-        switch (b) {
+        byte b;
+        TLRPC.Document I0;
+        TLRPC.Document I02;
+        byte b2 = this.a;
+        hh7 hh7Var = this.d;
+        TLRPC.Document document = this.c;
+        bx3 bx3Var = this.b;
+        byte b3 = 1;
+        switch (b2) {
             case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    cx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = cx3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, mfe.h(cx3Var.currentAccount).n);
-                                vh7 vh7Var = new vh7(cx3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(vh7Var);
-                                if (intValue == 0) {
-                                    arrayList.add(vh7Var);
-                                } else {
-                                    arrayList2.add(vh7Var);
-                                }
+                ArrayList arrayList = bx3Var.L;
+                ArrayList arrayList2 = bx3Var.K;
+                int i = 0;
+                while (true) {
+                    if (i < arrayList.size()) {
+                        hh7 hh7Var2 = (hh7) arrayList.get(i);
+                        if (hh7Var2 == null || (I02 = hh7Var2.I0()) == null || I02.id != document.id) {
+                            i++;
+                        } else {
+                            b = 1;
+                        }
+                    } else {
+                        b = 0;
+                    }
+                }
+                if (b == 0) {
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        hh7 hh7Var3 = (hh7) arrayList2.get(i2);
+                        if (hh7Var3 != null && (I0 = hh7Var3.I0()) != null && I0.id == document.id) {
+                            if (b3 == 0) {
+                                arrayList2.add(0, hh7Var);
+                                bx3Var.getMessagesStorage().a.b(new ww3(bx3Var, hh7Var, (byte) 2));
                             }
-                            byteBufferValue.reuse();
+                            bx3Var.getNotificationCenter().k(q28.k5, new Object[0]);
+                            break;
                         }
                     }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    mk4.g(e, true);
                 }
-                cx3Var.getFileLoader().m(arrayList);
-                cx3Var.getFileLoader().m(arrayList2);
-                an.h3(new p33(cx3Var, arrayList, arrayList2, (byte) 12));
-                break;
-            case 1:
-                cx3Var.getNotificationCenter().a(cx3Var, e38.b2);
-                cx3Var.getNotificationCenter().a(cx3Var, e38.a2);
-                cx3Var.getNotificationCenter().a(cx3Var, e38.Z1);
-                cx3Var.getNotificationCenter().a(cx3Var, e38.Y1);
-                cx3Var.getNotificationCenter().a(cx3Var, e38.T1);
-                cx3Var.getNotificationCenter().a(cx3Var, e38.U1);
-                cx3Var.s(false);
+                b3 = b;
+                if (b3 == 0) {
+                }
+                bx3Var.getNotificationCenter().k(q28.k5, new Object[0]);
                 break;
             default:
-                try {
-                    cx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
+                ArrayList arrayList3 = bx3Var.L;
+                ArrayList arrayList4 = bx3Var.K;
+                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                    if (((hh7) arrayList4.get(i3)).I0() != null && ((hh7) arrayList4.get(i3)).I0().id == document.id) {
+                        arrayList4.remove(i3);
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= arrayList3.size()) {
+                                arrayList3.add(0, hh7Var);
+                                bx3Var.M.put(hh7Var.i1(), hh7Var);
+                                o1 o1Var = bx3Var.W;
+                                an.r(o1Var);
+                                an.i3(o1Var, 60000L);
+                            } else if (((hh7) arrayList3.get(i4)).I0() == null || ((hh7) arrayList3.get(i4)).I0().id != document.id) {
+                                i4++;
+                            }
+                        }
+                        bx3Var.getNotificationCenter().k(q28.k5, new Object[0]);
+                        bx3Var.getMessagesStorage().a.b(new ww3(bx3Var, hh7Var, b3));
+                        break;
+                    }
                 }
+                break;
         }
     }
 }

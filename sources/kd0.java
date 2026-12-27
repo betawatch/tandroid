@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class kd0 {
     public final String a;
@@ -35,7 +35,7 @@ public final class kd0 {
         }
         int i = kd0Var.c;
         int i2 = this.c;
-        return i2 == 0 ? i == 0 : g19.c(i2, i);
+        return i2 == 0 ? i == 0 : g09.c(i2, i);
     }
 
     public final int hashCode() {
@@ -44,7 +44,7 @@ public final class kd0 {
         long j = this.b;
         int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         int i2 = this.c;
-        return i ^ (i2 != 0 ? g19.F(i2) : 0);
+        return i ^ (i2 != 0 ? g09.F(i2) : 0);
     }
 
     public final String toString() {

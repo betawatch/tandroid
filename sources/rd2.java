@@ -1,42 +1,60 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rd2 extends ac2 {
-    @Override // ac2, bc2, zn1
-    public ImageReceiver getAvatarImage() {
-        return null;
+public final class rd2 extends TextView {
+    public ndb a;
+    private final Path b;
+
+    public rd2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // ac2, bc2, zn1, rw5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // ac2, bc2, zn1
-    public nh7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // zn1
-    public xd2 getItemType() {
-        return xd2.H;
-    }
-
-    @Override // ac2, bc2, zn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // ac2, bc2, zn1, rw5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // ac2
-    public final s71 l0() {
-        return new j55(this, getCurrentAccount(), getResourcesProvider());
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ndb ndbVar = new ndb(10);
+        this.a = ndbVar;
+        ndbVar.N = 100;
+        ndbVar.I = false;
+        ndbVar.L = true;
+        ndbVar.G = false;
+        ndbVar.J = true;
+        ndbVar.H = true;
+        ndbVar.r = (byte) 1;
+        ndbVar.w = 0.98f;
+        ndbVar.v = 0.98f;
+        ndbVar.u = 0.98f;
+        ndbVar.g = false;
+        ndbVar.o = 0.0f;
+        ndbVar.x = (short) 750;
+        ndbVar.y = (short) 750;
+        ndbVar.c();
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

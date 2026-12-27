@@ -1,198 +1,259 @@
 // default package
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Process;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBox;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class en3 implements View.OnClickListener {
+public final /* synthetic */ class en3 implements en9, fn9, dp4, ve, z95, v68, aa5, jwa, tm9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zp3 b;
+    public final /* synthetic */ yp3 b;
 
-    public /* synthetic */ en3(zp3 zp3Var, byte b) {
+    public /* synthetic */ en3(yp3 yp3Var, byte b) {
         this.a = b;
-        this.b = zp3Var;
+        this.b = yp3Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        oo3 oo3Var;
-        oo3 oo3Var2;
-        ArrayList arrayList;
-        int i = 0;
-        byte b = 1;
-        switch (this.a) {
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
+        yp3 yp3Var = this.b;
+        yp3Var.w.j(h8fVar);
+        r26 J0 = an.J0(h8fVar, false);
+        yp3Var.o4 = J0.b;
+        yp3Var.p4 = J0.d;
+        int i = h8fVar.a.f(8).d;
+        if (yp3Var.q4 != i) {
+            yp3Var.q4 = i;
+            yp3Var.fragmentView.requestLayout();
+        }
+        yp3Var.J0.setPadding(0, yp3Var.o4, 0, 0);
+        yp3Var.C5();
+        for (UndoView undoView : yp3Var.C0) {
+            if (undoView != null) {
+                int i2 = yp3Var.p4 + yp3Var.r4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
+            }
+        }
+        qo3 qo3Var = yp3Var.K3;
+        if (qo3Var != null) {
+            dme.b(qo3Var, h8fVar);
+        }
+        return h8f.b;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
+    @Override // en9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(float f, float f2, int i, View view) {
+        TLRPC.Chat chat;
+        byte b = this.a;
+        yp3 yp3Var = this.b;
+        switch (b) {
             case 0:
-                zp3 zp3Var = this.b;
-                zp3Var.s5(true, false, true, false);
-                zp3Var.c0.b(true);
-                an.i3(new zm3(zp3Var, (byte) 24), 100L);
-                break;
-            case 1:
-                zp3 zp3Var2 = this.b;
-                if (zp3Var2.K0 && (oo3Var = zp3Var2.I0) != null && !oo3Var.g()) {
-                    zp3Var2.Z4(true, true);
-                    break;
-                } else {
-                    zp3Var2.t5();
-                    break;
-                }
-                break;
-            case 2:
-                zp3 zp3Var3 = this.b;
-                if (zp3Var3.K0 && (oo3Var2 = zp3Var3.I0) != null && !oo3Var2.g()) {
-                    zp3Var3.Z4(true, true);
-                    break;
-                } else {
-                    zp3Var3.t5();
-                    break;
-                }
-                break;
-            case 3:
-                zp3 zp3Var4 = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", zp3Var4.d3);
-                zp3Var4.presentFragment(new us2(bundle));
-                break;
-            case 4:
-                zp3 zp3Var5 = this.b;
-                ArrayList arrayList2 = zp3Var5.N2;
-                if (zp3Var5.H2 != null && !arrayList2.isEmpty()) {
-                    zp3Var5.R2 = false;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (i < arrayList2.size()) {
-                        arrayList3.add(zs7.a(((Long) arrayList2.get(i)).longValue(), 0L));
-                        i++;
-                    }
-                    zp3Var5.H2.s(zp3Var5, arrayList3, zp3Var5.G1.getFieldText(), false, zp3Var5.O2, zp3Var5.P2, zp3Var5.Q2, null);
-                    break;
-                }
-                break;
-            case 5:
-                this.b.H3(true);
-                break;
-            case 6:
-                this.b.finishPreviewFragment();
-                break;
-            case 7:
-                zp3 zp3Var6 = this.b;
-                zp3Var6.D0.setIsEditing(false);
-                zp3Var6.l5(false);
-                break;
-            case 8:
-                zp3 zp3Var7 = this.b;
-                zp3Var7.showDialog(new w19((e) zp3Var7, 2, true));
-                break;
-            case 9:
-                zp3 zp3Var8 = this.b;
-                zp3Var8.getContactsController().B();
-                zp3Var8.n5();
-                break;
-            case 10:
-                this.b.M4(view);
-                break;
-            case 11:
-                zp3 zp3Var9 = this.b;
-                if (zp3Var9.G3() && (arrayList = zp3Var9.I2) != null && !arrayList.isEmpty() && zp3Var9.getParentActivity() != null) {
-                    t17 t17Var = (t17) zp3Var9.I2.get(0);
-                    ho3 ho3Var = zp3Var9.G1;
-                    CharSequence fieldText = ho3Var != null ? ho3Var.getFieldText() : t17Var.a;
-                    ArrayList arrayList4 = zp3Var9.I2;
-                    int size = arrayList4.size();
-                    while (i < size) {
-                        Object obj = arrayList4.get(i);
-                        i++;
-                        ((t17) obj).a = fieldText;
-                    }
-                    PhotoViewer.s0().U1(null, zp3Var9, zp3Var9.getResourceProvider());
-                    PhotoViewer.s0().z7 = true;
-                    PhotoViewer.s0().A7 = fieldText;
-                    ArrayList arrayList5 = new ArrayList(zp3Var9.I2);
-                    boolean[] zArr = new boolean[zp3Var9.I2.size()];
-                    Arrays.fill(zArr, true);
-                    PhotoViewer.s0().p1(arrayList5, 0, 0, false, new cp3(zp3Var9, zArr), null);
-                    PhotoViewer s0 = PhotoViewer.s0();
-                    s0.i4 = true;
-                    CheckBox checkBox = s0.R0;
-                    if (checkBox != null) {
-                        checkBox.setVisibility(8);
-                    }
-                    PhotoViewer.CounterView counterView = s0.S0;
-                    if (counterView != null) {
-                        counterView.setVisibility(8);
+                zae G = yp3Var.G0.p0.G(i);
+                Object obj = G != null ? G.H : null;
+                if (!(obj instanceof TLRPC.Chat)) {
+                    if (obj instanceof hh7) {
+                        hh7 hh7Var = (hh7) obj;
+                        Bundle bundle = new Bundle();
+                        long E0 = hh7.E0(hh7Var.k);
+                        TLRPC.Message message = hh7Var.k;
+                        if (E0 >= 0) {
+                            bundle.putLong("user_id", hh7.E0(message));
+                        } else {
+                            bundle.putLong("chat_id", -hh7.E0(message));
+                        }
+                        bundle.putInt("message_id", hh7Var.i1());
+                        qx1 qx1Var = new qx1(bundle);
+                        yp3.J3(qx1Var, hh7Var);
+                        yp3Var.presentFragment(qx1Var);
                         break;
                     }
+                } else {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("chat_id", ((TLRPC.Chat) obj).id);
+                    qx1 qx1Var2 = new qx1(bundle2);
+                    gea geaVar = yp3Var.G0.p0;
+                    geaVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        i++;
+                        if (i >= geaVar.H.size()) {
+                            qx1Var2.jc = arrayList;
+                            yp3Var.presentFragment(qx1Var2);
+                            break;
+                        } else {
+                            zae G2 = geaVar.G(i);
+                            if (G2 != null) {
+                                Object obj2 = G2.H;
+                                if (obj2 instanceof TLRPC.Chat) {
+                                    chat = (TLRPC.Chat) obj2;
+                                    if (chat == null) {
+                                        arrayList.add(chat);
+                                    }
+                                }
+                            }
+                            chat = null;
+                            if (chat == null) {
+                            }
+                        }
+                    }
                 }
                 break;
-            case 12:
-                this.b.p4();
-                break;
-            case 13:
-                this.b.u4();
-                break;
-            case 14:
-                this.b.w4();
-                break;
-            case 15:
-                zp3 zp3Var10 = this.b;
-                zp3Var10.showDialog((d01) dl.l(zp3Var10.getParentActivity(), qo6.M0(2131751161, null), qo6.M0(2131751166, null), null, new an3(zp3Var10, (byte) 1), new zm3(zp3Var10, (byte) 6), false, false, zp3Var10.getResourceProvider()).b);
-                break;
-            case 16:
-                this.b.z4();
-                break;
-            case 17:
-                this.b.A4();
-                break;
-            case 18:
-                zp3 zp3Var11 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment.n0 = true;
-                zp3Var11.presentFragment(premiumPreviewFragment);
-                an.i3(new zm3(zp3Var11, (byte) 20), 250L);
-                break;
-            case 19:
-                this.b.O4();
-                break;
-            case 20:
-                this.b.q4();
-                break;
-            case 21:
-                zp3 zp3Var12 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment2.n0 = true;
-                zp3Var12.presentFragment(premiumPreviewFragment2);
-                an.i3(new zm3(zp3Var12, (byte) 3), 250L);
-                break;
-            case 22:
-                zp3 zp3Var13 = this.b;
-                zp3Var13.presentFragment(new x91());
-                an.i3(new zm3(zp3Var13, b), 250L);
-                break;
-            case 23:
-                this.b.N4();
-                break;
-            case 24:
-                this.b.D4();
-                break;
-            case 25:
-                this.b.r4();
-                break;
-            case 26:
-                zp3 zp3Var14 = this.b;
-                g31.u(zp3Var14.getParentActivity(), zp3Var14.getMessagesController().r4.F2.f);
-                break;
-            case 27:
-                this.b.s4();
+            case 1:
+                yp3Var.U3(i);
                 break;
             default:
-                this.b.X3();
-                break;
+                Object I = yp3Var.G0.h0.I(i);
+                if (!(I instanceof TLRPC.TL_sponsoredPeer)) {
+                    if (view instanceof qb9) {
+                        qb9 qb9Var = (qb9) view;
+                        if (qb9Var.r0) {
+                            yp3Var.q5(qb9Var.getDialogId(), view);
+                            break;
+                        }
+                    }
+                    int i2 = yp3Var.W0;
+                    fp3 fp3Var = yp3Var.G0;
+                    if (i2 != 10) {
+                        yp3Var.K4(view, i, fp3Var.h0);
+                        break;
+                    } else {
+                        uca ucaVar = fp3Var.e0;
+                        yp3Var.L4(view, i, f, fp3Var.h0);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) I;
+                    yp3Var.presentFragment(qx1.ra(cm3.n(tL_sponsoredPeer.peer)));
+                    eea eeaVar = yp3Var.G0.h0;
+                    eeaVar.getClass();
+                    m2d m2dVar = new m2d();
+                    m2dVar.random_id = tL_sponsoredPeer.random_id;
+                    ConnectionsManager.getInstance(eeaVar.w0).sendRequest(m2dVar, null);
+                    break;
+                }
         }
+    }
+
+    @Override // fn9
+    public final boolean e(int i, View view) {
+        this.b.V3(i);
+        return false;
+    }
+
+    @Override // tm9
+    public final void f() {
+        yp3 yp3Var = this.b;
+        yp3Var.U = true;
+        yp3Var.fragmentView.invalidate();
+    }
+
+    public final void g(int i) {
+        go3 go3Var = this.b.G1;
+        if (go3Var == null) {
+            return;
+        }
+        if (i == 0) {
+            go3Var.U0(true);
+        } else {
+            go3Var.s2(true, false);
+        }
+    }
+
+    @Override // aa5
+    public final int h() {
+        return this.b.getThemedColor(fqd.X5);
+    }
+
+    public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.B5(z, arrayList, arrayList2, z2, true);
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        yp3 yp3Var = this.b;
+        switch (b) {
+            case 5:
+                yp3Var.o4();
+                break;
+            case 6:
+            case 7:
+            default:
+                yp3Var.getMessagesController().k2();
+                yp3Var.H3(false);
+                break;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        yp3Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        yp3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    yp3Var.getParentActivity().startActivity(intent3);
+                    break;
+                } catch (Exception e2) {
+                    lk4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    @Override // en9
+    public final void q(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override // z95
+    public final void r(int i) {
+        this.b.K3(i);
+    }
+
+    @Override // en9
+    public final boolean u(View view) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(View view, float f, float f2) {
+    }
+
+    private final void b(View view, float f, float f2) {
+    }
+
+    private final void c(View view, float f, float f2) {
     }
 }

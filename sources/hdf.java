@@ -1,25 +1,26 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hdf extends zcf {
-    public final WeakReference c;
+public final class hdf extends c4 {
+    public static final Parcelable.Creator<hdf> CREATOR = new mbf((byte) 11);
+    public final int a;
+    public final wdf b;
 
-    public hdf(jdf jdfVar) {
-        super((byte) 1);
-        this.c = new WeakReference(jdfVar);
+    public hdf(int i, wdf wdfVar) {
+        this.a = i;
+        this.b = wdfVar;
     }
 
-    @Override // zcf
-    public final void U(cff cffVar) {
-        jdf jdfVar = (jdf) this.c.get();
-        if (jdfVar == null) {
-            return;
-        }
-        fdf fdfVar = new fdf(this, jdfVar, jdfVar, cffVar);
-        kdf kdfVar = jdfVar.a.e;
-        kdfVar.sendMessage(kdfVar.obtainMessage(1, fdfVar));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.k(parcel, 2, this.b, i);
+        s4h.s(parcel, r);
     }
 }

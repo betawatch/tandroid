@@ -1,92 +1,244 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.Surface;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class jv2 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public int d;
-    public int e;
-    public final ArrayList c = new ArrayList();
-    public boolean f = false;
-    public final go g = new go(new xc2(this, 16), 420, d93.h);
-    public int h = e38.d4;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class jv2 implements j1f, k95 {
+    public final Object a;
+    public final Object b;
+    public Object c;
 
-    public jv2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-    }
-
-    public final void a(int i, int i2) {
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final void b(boolean z) {
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.g.e(this.f);
-        int i = this.h;
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        if (e > 0.0f) {
-            Drawable drawable2 = this.b;
-            drawable2.setAlpha((int) (this.h * e));
-            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
-            float V1 = an.V1(0.5f, 1.0f, e);
-            canvas.save();
-            canvas.scale(V1, V1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            drawable2.draw(canvas);
-            canvas.restore();
+    public jv2(byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicInteger(0);
+                this.c = new AtomicBoolean(false);
+                this.a = new lq4((byte) 13);
+                break;
+            case 2:
+            default:
+                this.a = new Paint(2);
+                this.b = new gua(Shader.TileMode.REPEAT);
+                this.c = new float[4];
+                break;
+            case 3:
+                this.a = new Paint(2);
+                this.b = new Paint();
+                this.c = new Paint(2);
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    @Override // k95
+    public final void M0() {
+        ((qie) this.a).f(new lj3(this, (byte) 3), true);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
+        t2h.k(((AtomicInteger) this.b).get() > 0);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
+        }
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        ((lq4) this.a).J(new Runnable() { // from class: adh
+            @Override // java.lang.Runnable
+            public final void run() {
+                Callable callable2 = callable;
+                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
+                jv2 jv2Var = jv2.this;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) jv2Var.c;
+                CancellationToken cancellationToken2 = cancellationToken;
+                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
+                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
+                try {
+                    if (isCancellationRequested) {
+                        cancellationTokenSource2.cancel();
+                        return;
+                    }
+                    try {
+                        if (!atomicBoolean.get()) {
+                            jv2Var.h();
+                            atomicBoolean.set(true);
+                        }
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                            return;
+                        }
+                        Object call = callable2.call();
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                        } else {
+                            taskCompletionSource2.setResult(call);
+                        }
+                    } catch (RuntimeException e) {
+                        throw new ot7("Internal error has occurred when executing ML Kit tasks", e);
+                    }
+                } catch (Exception e2) {
+                    if (cancellationToken2.isCancellationRequested()) {
+                        cancellationTokenSource2.cancel();
+                    } else {
+                        taskCompletionSource2.setException(e2);
+                    }
+                }
+            }
+        }, new Executor() { // from class: hah
+            @Override // java.util.concurrent.Executor
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        });
+        return taskCompletionSource.getTask();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final void b(Canvas canvas, Bitmap bitmap, x0f x0fVar) {
+        Paint paint = (Paint) this.c;
+        paint.setShader(null);
+        paint.setColor(-16777216);
+        paint.setAlpha(x0fVar.a);
+        RectF rectF = x0fVar.b;
+        float f = x0fVar.e;
+        float width = bitmap.getWidth() * f;
+        float height = bitmap.getHeight() * f;
+        int floor = (int) Math.floor((rectF.left - x0fVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - x0fVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - x0fVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - x0fVar.g) / height); floor2 < ceil2; floor2++) {
+            for (int i = floor; i < ceil; i++) {
+                canvas.save();
+                canvas.translate((i * width) + x0fVar.f, (floor2 * height) + x0fVar.g);
+                canvas.scale(f, f);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i;
+    public final void c(Canvas canvas, x0f x0fVar) {
+        int i = x0fVar.a;
+        Paint paint = (Paint) this.a;
+        if (i >= 255) {
+            paint.setXfermode(nv2.a);
+            paint.setAlpha(q28.d4);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(x0fVar.a);
+        }
+        canvas.drawRect(x0fVar.b, paint);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public void e() {
+        synchronized (this.b) {
+            lj3 lj3Var = (lj3) this.c;
+            if (lj3Var != null) {
+                ((qie) this.a).g(lj3Var);
+            }
+        }
+    }
+
+    public Surface f() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int g() {
+        return 0;
+    }
+
+    public abstract void h();
+
+    public void i(Bitmap bitmap, i05 i05Var, ay2 ay2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void j(int i, long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void k(i05 i05Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final void o(lj3 lj3Var) {
+        synchronized (this.b) {
+            this.c = lj3Var;
+        }
+    }
+
+    public void p(kw7 kw7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract void q(gi3 gi3Var);
+
+    public final boolean r(Bitmap bitmap, x0f x0fVar) {
+        gua guaVar = (gua) this.b;
+        boolean c = guaVar.c(bitmap);
+        guaVar.d.setLocalMatrix(x0fVar.d);
+        Matrix matrix = x0fVar.d;
+        float[] fArr = (float[]) this.c;
+        gua.d(matrix, fArr);
+        boolean z = false;
+        if (gua.a(fArr[0]) && gua.a(fArr[1])) {
+            z = true;
+        }
+        guaVar.b(z);
+        return c;
+    }
+
+    public void s() {
+        ((qie) this.a).f(new lj3(this, (byte) 1), true);
+    }
+
+    public final void t(Executor executor) {
+        t2h.k(((AtomicInteger) this.b).get() > 0);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        ((lq4) this.a).J(new y15((Object) this, (Object) taskCompletionSource, (byte) 22), executor);
+        taskCompletionSource.getTask();
+    }
+
+    public void d() {
+    }
+
+    public void l() {
+    }
+
+    public void m() {
+    }
+
+    @Override // k95
+    public void M(n95 n95Var) {
+    }
+
+    public void n(i05 i05Var, boolean z) {
+    }
+
+    public jv2(qie qieVar) {
+        this.a = qieVar;
+        this.b = new Object();
     }
 }

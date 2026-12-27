@@ -1,90 +1,49 @@
 // default package
 
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class wpf {
-    public static final lr6 i = new lr6("SessionTransController", null);
-    public final kg1 a;
-    public psa f;
-    public rc1 g;
-    public vsa h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final lq9 c = new lq9(Looper.getMainLooper(), (byte) 3);
-    public final ipf d = new ipf(this, 0);
+public final /* synthetic */ class wpf {
+    public byte a;
+    public Object b;
 
-    public wpf(kg1 kg1Var) {
-        this.a = kg1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ wpf(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    public final fr9 a() {
-        psa psaVar = this.f;
-        lr6 lr6Var = i;
-        if (psaVar == null) {
-            lr6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
-        }
-        lg1 c = psaVar.c();
-        if (c == null) {
-            lr6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        g4h.e("Must be called from the main thread.");
-        return c.j;
-    }
-
-    public final void b(int i2) {
-        rc1 rc1Var = this.g;
-        if (rc1Var != null) {
-            rc1Var.d = true;
-            tc1 tc1Var = rc1Var.b;
-            if (tc1Var != null && tc1Var.b.cancel(true)) {
-                rc1Var.a = null;
-                rc1Var.b = null;
-                rc1Var.c = null;
+    public final String a(lhh lhhVar) {
+        usf usfVar = (usf) this.b;
+        byte b = this.a;
+        try {
+            if (usfVar.E == null) {
+                throw null;
             }
-        }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            syg sygVar = (syg) it.next();
-            byte b = this.e;
-            switch (sygVar.a) {
-                case 0:
-                    y3h.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    y3h y3hVar = (y3h) sygVar.b;
-                    y3hVar.c();
-                    qfh b2 = y3hVar.c.b(y3hVar.g);
-                    efh m = ffh.m(b2.d());
-                    m.c();
-                    ffh.v((ffh) m.b, b);
-                    m.c();
-                    ffh.w((ffh) m.b, i2);
-                    b2.e((ffh) m.a());
-                    y3hVar.a.a((sfh) b2.a(), e38.I3);
-                    y3hVar.i = false;
-                    break;
-                default:
-                    kv8 kv8Var = new kv8(11);
-                    kv8Var.b = Integer.valueOf(i2);
-                    jq2 jq2Var = (jq2) sygVar.b;
-                    kv8Var.c = Boolean.valueOf(((rif) jq2Var.c).c == 2);
-                    jq2.K(jq2Var, new qth(kv8Var));
-                    break;
+            lkf lkfVar = usfVar.E;
+            String packageName = usfVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            esf esfVar = new esf(lhhVar);
+            pjf pjfVar = (pjf) lkfVar;
+            Parcel X = pjfVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = njf.a;
+            X.writeStrongBinder(esfVar);
+            try {
+                pjfVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
             }
+        } catch (Exception e) {
+            usfVar.E(95, 28, auf.p);
+            grf.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            lhhVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        c();
-    }
-
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
     }
 }

@@ -2,20 +2,20 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class dd0 {
-    public final xn2 a;
+    public final wn2 a;
     public final HashMap b;
 
-    public dd0(xn2 xn2Var, HashMap hashMap) {
-        this.a = xn2Var;
+    public dd0(wn2 wn2Var, HashMap hashMap) {
+        this.a = wn2Var;
         this.b = hashMap;
     }
 
-    public final long a(q39 q39Var, long j, int i) {
+    public final long a(q29 q29Var, long j, int i) {
         long t = j - this.a.t();
-        ed0 ed0Var = (ed0) this.b.get(q39Var);
+        ed0 ed0Var = (ed0) this.b.get(q29Var);
         long j2 = ed0Var.a;
         return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), t), ed0Var.b);
     }

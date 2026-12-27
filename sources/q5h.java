@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.text.Spannable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class q5h {
-    public static final ov9 a(Throwable th) {
-        th.getClass();
-        return new ov9(th);
-    }
-
-    public static final void b(Object obj) {
-        if (obj instanceof ov9) {
-            throw ((ov9) obj).a;
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
+            }
         }
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

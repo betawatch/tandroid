@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.lang.reflect.Constructor;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zzkf implements zzjt {
     public static final zzkf zza = new zzkf();
@@ -15,7 +15,7 @@ public final class zzkf implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length == 0) {
-            yaf.d(4, 3, null);
+            j9f.d(4, 3, null);
             return;
         }
         Constructor<?> zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -23,7 +23,7 @@ public final class zzkf implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            yaf.d(4, 5, null);
+            j9f.d(4, 5, null);
             return;
         }
         Constructor<?> constructor = zza2 instanceof Constructor ? zza2 : zza2.getClass().getConstructor(null);
@@ -31,7 +31,7 @@ public final class zzkf implements zzjt {
         try {
             zzizVar.zzc().zze(i, constructor.newInstance(Arrays.copyOf(zzg, zzg.length)));
         } catch (Exception e) {
-            yaf.d(6, 14, e);
+            j9f.d(6, 14, e);
         }
     }
 }

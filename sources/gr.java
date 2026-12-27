@@ -22,24 +22,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gr extends EditText implements l88, exd {
-    public final t35 a;
+public final class gr extends EditText implements o78, rvd {
+    public final s35 a;
     public final os b;
     public final gs c;
-    public final kqd d;
-    public final sl2 e;
+    public final bpd d;
+    public final rl2 e;
     public fr f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public gr(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.editTextStyle);
-        cxd.a(context);
-        yud.a(getContext(), this);
-        t35 t35Var = new t35(this);
-        this.a = t35Var;
-        t35Var.h(attributeSet, R.attr.editTextStyle);
+        pvd.a(context);
+        otd.a(getContext(), this);
+        s35 s35Var = new s35(this);
+        this.a = s35Var;
+        s35Var.h(attributeSet, R.attr.editTextStyle);
         os osVar = new os(this);
         this.b = osVar;
         osVar.f(attributeSet, R.attr.editTextStyle);
@@ -47,10 +47,10 @@ public final class gr extends EditText implements l88, exd {
         gs gsVar = new gs();
         gsVar.a = this;
         this.c = gsVar;
-        this.d = new kqd();
-        sl2 sl2Var = new sl2(this);
-        this.e = sl2Var;
-        sl2Var.W(attributeSet, R.attr.editTextStyle);
+        this.d = new bpd();
+        rl2 rl2Var = new rl2(this);
+        this.e = rl2Var;
+        rl2Var.W(attributeSet, R.attr.editTextStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -59,7 +59,7 @@ public final class gr extends EditText implements l88, exd {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener U = sl2Var.U(keyListener);
+        KeyListener U = rl2Var.U(keyListener);
         if (U != keyListener) {
             super.setKeyListener(U);
             setRawInputType(inputType);
@@ -79,18 +79,18 @@ public final class gr extends EditText implements l88, exd {
         return frVar2;
     }
 
-    @Override // l88
-    public final r03 a(r03 r03Var) {
+    @Override // o78
+    public final q03 a(q03 q03Var) {
         this.d.getClass();
-        return kqd.a(this, r03Var);
+        return bpd.a(this, q03Var);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.b();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.b();
         }
         os osVar = this.b;
         if (osVar != null) {
@@ -100,21 +100,21 @@ public final class gr extends EditText implements l88, exd {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return g9h.d(super.getCustomSelectionActionModeCallback());
+        return u7h.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.f();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.g();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.g();
         }
         return null;
     }
@@ -148,10 +148,10 @@ public final class gr extends EditText implements l88, exd {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         os.h(editorInfo, onCreateInputConnection, this);
-        qyf.a(editorInfo, onCreateInputConnection, this);
-        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = sne.g(this)) != null) {
-            q14.b(editorInfo, g);
-            onCreateInputConnection = lxg.a(onCreateInputConnection, editorInfo, new t55((Object) this, (byte) 17));
+        fxf.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = dme.g(this)) != null) {
+            p14.b(editorInfo, g);
+            onCreateInputConnection = awg.a(onCreateInputConnection, editorInfo, new s55((Object) this, (byte) 17));
         }
         return this.e.X(onCreateInputConnection, editorInfo);
     }
@@ -161,7 +161,7 @@ public final class gr extends EditText implements l88, exd {
         Activity activity;
         int i = Build.VERSION.SDK_INT;
         boolean z = false;
-        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && sne.g(this) != null) {
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && dme.g(this) != null) {
             Context context = getContext();
             while (true) {
                 if (!(context instanceof ContextWrapper)) {
@@ -188,24 +188,24 @@ public final class gr extends EditText implements l88, exd {
 
     @Override // android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
-        n03 n03Var;
+        m03 m03Var;
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 || sne.g(this) == null || !(i == 16908322 || i == 16908337)) {
+        if (i2 >= 31 || dme.g(this) == null || !(i == 16908322 || i == 16908337)) {
             return super.onTextContextMenuItem(i);
         }
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         ClipData primaryClip = clipboardManager == null ? null : clipboardManager.getPrimaryClip();
         if (primaryClip != null && primaryClip.getItemCount() > 0) {
             if (i2 >= 31) {
-                n03Var = new m03(primaryClip, 1);
+                m03Var = new l03(primaryClip, 1);
             } else {
-                o03 o03Var = new o03();
-                o03Var.b = primaryClip;
-                o03Var.c = (byte) 1;
-                n03Var = o03Var;
+                n03 n03Var = new n03();
+                n03Var.b = primaryClip;
+                n03Var.c = (byte) 1;
+                m03Var = n03Var;
             }
-            n03Var.d(i == 16908322 ? 0 : 1);
-            sne.j(this, n03Var.build());
+            m03Var.d(i == 16908322 ? 0 : 1);
+            dme.j(this, m03Var.build());
         }
         return true;
     }
@@ -213,18 +213,18 @@ public final class gr extends EditText implements l88, exd {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.i();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.j(i);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.j(i);
         }
     }
 
@@ -248,7 +248,7 @@ public final class gr extends EditText implements l88, exd {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(g9h.e(callback, this));
+        super.setCustomSelectionActionModeCallback(u7h.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -261,27 +261,27 @@ public final class gr extends EditText implements l88, exd {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.p(colorStateList);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.q(mode);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.q(mode);
         }
     }
 
-    @Override // exd
+    @Override // rvd
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         os osVar = this.b;
         osVar.l(colorStateList);
         osVar.b();
     }
 
-    @Override // exd
+    @Override // rvd
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         os osVar = this.b;
         osVar.m(mode);

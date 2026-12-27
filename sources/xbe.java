@@ -1,123 +1,32 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class xbe implements z13, a23 {
+    public static final xbe a = new xbe();
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class xbe implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ybe b;
-
-    public /* synthetic */ xbe(ybe ybeVar, byte b) {
-        this.a = b;
-        this.b = ybeVar;
+    @Override // b23
+    public final Object fold(Object obj, j15 j15Var) {
+        return j15Var.invoke(obj, this);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        qj9 qj9Var;
-        byte b = this.a;
-        ybe ybeVar = this.b;
-        switch (b) {
-            case 0:
-                if (ybeVar.L) {
-                    if (ybeVar.K.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        an.Y3(ybeVar.K, true, 0.1f, true, true);
-                    } else if (ybeVar.K.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        an.Y3(ybeVar.K, false, 0.1f, true, true);
-                    }
-                }
-                q4b q4bVar = ybeVar.H;
-                if (q4bVar != null && ybeVar.R != 2) {
-                    q4bVar.a(!TextUtils.isEmpty(editable), true);
-                    break;
-                }
-                break;
-            default:
-                if (!ybeVar.P) {
-                    byte b2 = ybeVar.R;
-                    if (b2 == 0) {
-                        qj9 animatedDrawable = ybeVar.a.getAnimatedDrawable();
-                        if (ybeVar.n.length() <= 0) {
-                            if (animatedDrawable != ybeVar.f0[3] || ybeVar.n.getTransformationMethod() != null) {
-                                qj9[] qj9VarArr = ybeVar.f0;
-                                if (animatedDrawable != qj9VarArr[5]) {
-                                    qj9VarArr[2].L(-1);
-                                    qj9 qj9Var2 = ybeVar.f0[2];
-                                    if (animatedDrawable != qj9Var2) {
-                                        ybeVar.a.setAnimation(qj9Var2);
-                                        ybeVar.f0[2].J(49, false, false);
-                                    }
-                                    ybeVar.a.d();
-                                    break;
-                                }
-                            }
-                            ybeVar.a.setAnimation(ybeVar.f0[4]);
-                            ybeVar.f0[4].P(false, 0.0f);
-                            ybeVar.a.d();
-                            break;
-                        } else {
-                            TransformationMethod transformationMethod = ybeVar.n.getTransformationMethod();
-                            qj9[] qj9VarArr2 = ybeVar.f0;
-                            if (transformationMethod != null) {
-                                if (animatedDrawable != qj9VarArr2[3]) {
-                                    qj9 qj9Var3 = qj9VarArr2[2];
-                                    if (animatedDrawable == qj9Var3) {
-                                        if (qj9Var3.e0 < 49) {
-                                            qj9Var3.L(49);
-                                            break;
-                                        }
-                                    } else {
-                                        ybeVar.a.setAnimation(qj9Var3);
-                                        ybeVar.f0[2].L(49);
-                                        ybeVar.f0[2].P(false, 0.0f);
-                                        ybeVar.a.d();
-                                        break;
-                                    }
-                                }
-                            } else if (animatedDrawable != qj9VarArr2[3] && animatedDrawable != (qj9Var = qj9VarArr2[5])) {
-                                ybeVar.a.setAnimation(qj9Var);
-                                ybeVar.f0[5].P(false, 0.0f);
-                                ybeVar.a.d();
-                                break;
-                            }
-                        }
-                    } else if (b2 == 1) {
-                        try {
-                            ybeVar.f0[6].L((int) ((Math.min(1.0f, ybeVar.n.getLayout().getLineWidth(0) / ybeVar.n.getWidth()) * 142.0f) + 18.0f));
-                            ybeVar.a.d();
-                            break;
-                        } catch (Exception e) {
-                            mk4.g(e, true);
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // b23
+    public final z13 get(a23 a23Var) {
+        return wkg.a(this, a23Var);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // b23
+    public final b23 minusKey(a23 a23Var) {
+        return wkg.b(this, a23Var);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // b23
+    public final b23 plus(b23 b23Var) {
+        return wkg.c(this, b23Var);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // z13
+    public final a23 getKey() {
+        return this;
     }
 }

@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class owf implements t68 {
-    public static final owf a = new owf();
+import android.os.Parcel;
+import com.google.android.gms.location.LocationResult;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class owf extends o9f implements elh {
+    public static final /* synthetic */ int c = 0;
+    public final rz b;
+
+    public owf(rz rzVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = rzVar;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void T() {
+        this.b.j().a(new hde((Object) this, (byte) 10));
+    }
+
+    public final void U(yk6 yk6Var) {
+        rz rzVar = this.b;
+        synchronized (rzVar) {
+            yk6 yk6Var2 = (yk6) rzVar.c;
+            if (yk6Var2 != yk6Var) {
+                yk6Var2.b = null;
+                rzVar.c = yk6Var;
+            }
         }
-        throw null;
+    }
+
+    @Override // o9f
+    public final boolean e(Parcel parcel, int i) {
+        byte b = 2;
+        rz rzVar = this.b;
+        if (i == 1) {
+            LocationResult locationResult = (LocationResult) arf.a(parcel, LocationResult.CREATOR);
+            arf.b(parcel);
+            rzVar.j().a(new eff(locationResult, b));
+            return true;
+        }
+        if (i != 2) {
+            if (i != 3) {
+                return false;
+            }
+            T();
+            return true;
+        }
+        arf.b(parcel);
+        rzVar.j().a(new b6f(b));
+        return true;
     }
 }

@@ -11,38 +11,38 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a implements qhe {
-    public final /* synthetic */ twd a;
+public final /* synthetic */ class a implements ege {
+    public final /* synthetic */ gvd a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ uwd c;
-    public final /* synthetic */ z4f d;
-    public final /* synthetic */ qhe e;
+    public final /* synthetic */ hvd c;
+    public final /* synthetic */ k3f d;
+    public final /* synthetic */ ege e;
 
-    public /* synthetic */ a(twd twdVar, boolean[] zArr, uwd uwdVar, z4f z4fVar, qhe qheVar) {
-        this.a = twdVar;
+    public /* synthetic */ a(gvd gvdVar, boolean[] zArr, hvd hvdVar, k3f k3fVar, ege egeVar) {
+        this.a = gvdVar;
         this.b = zArr;
-        this.c = uwdVar;
-        this.d = z4fVar;
-        this.e = qheVar;
+        this.c = hvdVar;
+        this.d = k3fVar;
+        this.e = egeVar;
     }
 
-    @Override // qhe
+    @Override // ege
     public final void a(Object obj) {
-        twd twdVar = this.a;
+        gvd gvdVar = this.a;
         boolean[] zArr = this.b;
-        uwd uwdVar = this.c;
-        z4f z4fVar = this.d;
-        qhe qheVar = this.e;
+        hvd hvdVar = this.c;
+        k3f k3fVar = this.d;
+        ege egeVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        uwd.a(twdVar);
+        hvd.a(gvdVar);
         if (zArr[0]) {
             return;
         }
-        twd d = uwd.d(uwdVar, "readHTML");
-        String str = z4fVar.a;
-        final yw0 yw0Var = new yw0(d, zArr, uwdVar, z4fVar, qheVar, (byte) 9);
+        gvd d = hvd.d(hvdVar, "readHTML");
+        String str = k3fVar.a;
+        final yw0 yw0Var = new yw0(d, zArr, hvdVar, k3fVar, egeVar, (byte) 9);
         if (inputStream == null) {
             yw0Var.a(null);
             return;
@@ -61,8 +61,8 @@ public final /* synthetic */ class a implements qhe {
             yw0Var.a(null);
             return;
         }
-        final k79 k79Var = new k79(context, (byte) 24);
-        ((ViewGroup) rootView).addView(k79Var);
+        final l69 l69Var = new l69(context, (byte) 24);
+        ((ViewGroup) rootView).addView(l69Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -74,14 +74,14 @@ public final /* synthetic */ class a implements qhe {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new u4f(z4fVar, inputStream));
-        webView.setWebChromeClient(new v4f());
-        k79Var.addView(webView, tzg.c(-1.0f, -1));
+        webView.setWebViewClient(new e3f(k3fVar, inputStream));
+        webView.setWebChromeClient(new f3f());
+        l69Var.addView(webView, hyg.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                an.h3(new pfb(zArr2, webView, k79Var, str2, yw0Var));
+                an.h3(new qeb(zArr2, webView, l69Var, str2, yw0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

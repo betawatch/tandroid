@@ -1,20 +1,18 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class ptd {
+    public static final ThreadLocal a = new ThreadLocal();
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ptd extends AnimatorListenerAdapter {
-    public final /* synthetic */ jud a;
-
-    public ptd(jud judVar) {
-        this.a = judVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        jud judVar = this.a;
-        judVar.O0[judVar.b1 != null ? (char) 0 : (char) 2].setVisibility(4);
+    public static tb4 a() {
+        ThreadLocal threadLocal = a;
+        tb4 tb4Var = (tb4) threadLocal.get();
+        if (tb4Var != null) {
+            return tb4Var;
+        }
+        nn0 nn0Var = new nn0(Thread.currentThread());
+        threadLocal.set(nn0Var);
+        return nn0Var;
     }
 }

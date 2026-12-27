@@ -1,28 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class yxd extends zxd {
-    @Override // zxd
-    /* renamed from: B */
-    public final zxd s() {
-        super.s();
-        this.m = new u00();
-        return this;
+public enum yxd extends izd {
+    public yxd() {
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // zxd, b76
-    public final /* bridge */ /* synthetic */ b76 s() {
-        s();
-        return this;
-    }
-
-    @Override // b76
-    public final String toString() {
-        u00 u00Var = this.m;
-        if (u00Var == null || u00Var.a <= 0) {
-            return "<" + z() + ">";
+    @Override // izd
+    public final void c(swd swdVar, hn1 hn1Var) {
+        String g = hn1Var.g(izd.I0);
+        int length = g.length();
+        nwd nwdVar = swdVar.i;
+        if (length > 0) {
+            nwdVar.w(g);
+        } else {
+            nwdVar.j = true;
         }
-        return "<" + z() + " " + this.m.toString() + ">";
+        char d = hn1Var.d();
+        if (d == 0) {
+            swdVar.m(this);
+            swdVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            swdVar.l(this);
+            swdVar.c = izd.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                swdVar.i.v(d);
+                return;
+            } else {
+                swdVar.c = izd.h0;
+                return;
+            }
+        }
+        int[] c = swdVar.c('\'', true);
+        nwd nwdVar2 = swdVar.i;
+        if (c != null) {
+            nwdVar2.x(c);
+        } else {
+            nwdVar2.v('&');
+        }
     }
 }

@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public interface m60 {
     void D();
 
-    void I0();
-
     void K();
 
-    void M0(long j, int i, long j2);
+    void K0();
 
-    void Z(yhg yhgVar);
+    void N0(long j, int i, long j2);
+
+    void Z(jgg jggVar);
 
     void h(int i);
 
@@ -25,5 +25,5 @@ public interface m60 {
 
     void o0();
 
-    void r0(yhg yhgVar);
+    void s0(jgg jggVar);
 }

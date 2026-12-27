@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class fyg extends ydg {
-    private static final fyg zzb;
-    private int zzd;
-    private int zze;
+public final class fyg implements f68 {
+    public static final fyg a = new fyg();
 
     static {
-        fyg fygVar = new fyg();
-        zzb = fygVar;
-        ydg.k(fyg.class, fygVar);
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
     }
 
-    @Override // ydg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new pmg(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", u2g.g});
-        }
-        if (i2 == 3) {
-            return new fyg();
-        }
-        if (i2 == 4) {
-            return new a1g(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

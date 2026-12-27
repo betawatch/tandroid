@@ -1,522 +1,145 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class tk9 extends FrameLayout implements hrd {
-    public static final bj7 L;
-    public static final bj7 M;
-    public static final bj7 N;
-    public static final bj7 O;
-    public long H;
-    public final rb2 I;
-    public float J;
-    public ValueAnimator K;
-    public boolean a;
-    public final int b;
-    public final sk9 c;
-    public final xh0 d;
-    public final i5b e;
-    public final vg0 f;
-    public final vg0 h;
-    public int n;
-    public final je0 r;
-    public final View s;
-    public final klb w;
-    public final krd x;
-    public final boolean y;
+public final class tk9 extends vg0 {
+    public final /* synthetic */ byte K;
+    public final /* synthetic */ uk9 L;
 
-    static {
-        int i = ord.s6;
-        L = new bj7(R.drawable.msg_mini_checks, i);
-        bj7 bj7Var = new bj7(R.drawable.msg_reactions, i);
-        bj7Var.g = 16;
-        bj7Var.h = 16;
-        bj7Var.i = 5.66f;
-        M = bj7Var;
-        int i2 = ord.Qk;
-        N = new bj7(R.drawable.mini_repost_story, i2);
-        O = new bj7(R.drawable.mini_forward_story, i2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public tk9(int i, int i2, krd krdVar, Context context, boolean z, boolean z2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tk9(uk9 uk9Var, Context context, byte b) {
         super(context);
-        float f;
-        float f2;
-        this.r = new je0((krd) null);
-        this.J = 1.0f;
-        this.y = i;
-        this.b = i2;
-        this.x = krdVar;
-        this.I = new rb2(this, krdVar);
-        setLayoutParams(new bp9(-1, an.M(50.0f)));
-        int i3 = i == 1 ? 48 : 34;
-        sk9 sk9Var = new sk9(this, context, i);
-        this.c = sk9Var;
-        float f3 = i3;
-        sk9Var.setRoundRadius(an.M(f3));
-        addView(sk9Var, tzg.i(f3, f3, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
-        if (i == 1) {
-            setClipChildren(false);
-        }
-        xh0 xh0Var = new xh0(context, (byte) 4);
-        this.d = xh0Var;
-        e38.i(xh0Var);
-        xh0Var.setTextSize(16);
-        qsd.W(xh0Var, ord.y8, krdVar);
-        xh0Var.setEllipsizeByGradient(true);
-        xh0Var.setImportantForAccessibility(2);
-        xh0Var.setRightPadding(an.M(30.0f));
-        xh0Var.setTranslationX(qo6.a0 ? an.M(30.0f) : 0.0f);
-        xh0Var.setRightDrawableOutside(true);
-        if (i == 1) {
-            f = 7.66f;
-            f2 = 73.0f;
-        } else {
-            f = 5.33f;
-            f2 = 55.0f;
-        }
-        float f4 = f2;
-        addView(xh0Var, tzg.i(-1.0f, -2.0f, 55, f4, f, 12.0f, 0.0f));
-        klb klbVar = new klb(this);
-        this.w = klbVar;
-        xh0Var.setDrawablePadding(an.M(3.0f));
-        xh0Var.i(klbVar.a);
-        i5b i5bVar = new i5b(context);
-        this.e = i5bVar;
-        i5bVar.setTextSize(13);
-        qsd.W(i5bVar, ord.s6, krdVar);
-        i5bVar.setEllipsizeByGradient(true);
-        i5bVar.setImportantForAccessibility(2);
-        i5bVar.setTranslationX(qo6.a0 ? an.M(30.0f) : 0.0f);
-        addView(i5bVar, tzg.i(-1.0f, -2.0f, 55, f4, i == 1 ? 24.0f : 19.0f, 20.0f, 0.0f));
-        if (z2) {
-            vg0 vg0Var = new vg0(context);
-            this.f = vg0Var;
-            addView(vg0Var, tzg.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
-            vg0 vg0Var2 = new vg0(context);
-            this.h = vg0Var2;
-            addView(vg0Var2, tzg.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
-        }
-        if (z) {
-            View view = new View(context);
-            this.s = view;
-            view.setBackground(ord.L0(false));
-            addView(view, tzg.c(-1.0f, -1));
-        }
+        this.K = b;
+        this.L = uk9Var;
     }
 
-    public final void a(boolean z, float f) {
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.K = null;
+    @Override // vg0
+    public final ImageReceiver d() {
+        switch (this.K) {
+            case 0:
+                return new sk9(this, (byte) 0);
+            case 1:
+                return new sk9(this, (byte) 1);
+            default:
+                return super.d();
         }
-        if (!z) {
-            this.J = f;
-            invalidate();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
-        this.K = ofFloat;
-        ofFloat.addUpdateListener(new d79(this, (byte) 9));
-        this.K.addListener(new v7(this, f, (byte) 6));
-        this.K.setInterpolator(d93.h);
-        this.K.setDuration(420L);
-        this.K.start();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:128:0x0053, code lost:
-    
-        if (r1 != 0) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0040, code lost:
-    
-        if (r1 != 0) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0055, code lost:
-    
-        r4 = r1;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x009d  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0133  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x01aa  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0291  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x02a2  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x02cf  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x02db  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02f1  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0302  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x02d1  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0299  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x02bc  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0199  */
-    /* JADX WARN: Type inference failed for: r19v0, types: [android.view.View, tk9] */
-    /* JADX WARN: Type inference failed for: r1v3, types: [android.graphics.drawable.BitmapDrawable] */
-    /* JADX WARN: Type inference failed for: r1v47, types: [android.graphics.drawable.BitmapDrawable] */
-    /* JADX WARN: Type inference failed for: r21v0, types: [org.telegram.tgnet.TLRPC$Chat] */
-    /* JADX WARN: Type inference failed for: r6v1, types: [android.view.View, i5b] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(TLRPC.User user, TLRPC.Chat chat, TLRPC.Reaction reaction, boolean z, long j, TL_stories.StoryItem storyItem, boolean z2, boolean z3, boolean z4) {
-        String a0;
-        boolean z5;
-        boolean z6;
-        String str;
-        long j2;
-        long j3;
-        float f;
-        float f2;
-        TL_stories.StoryFwdHeader storyFwdHeader;
-        je0 je0Var;
-        TLRPC.User user2 = user == null ? chat : user;
-        if (user2 == null) {
-            return;
-        }
-        int i = this.y ? ord.A6 : ord.t9;
-        krd krdVar = this.x;
-        this.w.b(user, chat, ord.u0(i, krdVar), false);
-        je0 je0Var2 = this.r;
-        je0Var2.o(user2);
-        xh0 xh0Var = this.d;
-        if (user == null) {
-            this.H = -chat.id;
-            xh0Var.k(chat.title);
-            TLRPC.ChatPhoto chatPhoto = chat.photo;
-            if (chatPhoto != null) {
-                ?? r1 = chatPhoto.strippedBitmap;
-                je0Var = r1;
-            }
-            int i2 = this.b;
-            this.c.m(oz5.m(i2, 1, user2), "50_50", je0Var2, user2);
-            vg0 vg0Var = this.f;
-            if (!z) {
-            }
-            vg0 vg0Var2 = this.h;
-            if (storyItem == null) {
-            }
-            j3 = j;
-            if (j3 != j2) {
-            }
-            setContentDescription(a0);
-            f = 0.0f;
-            ?? r6 = this.e;
-            if (j3 != j2) {
-            }
-            xh0Var.setRightPadding(an.M(z5 ? 30.0f : 0.0f));
-            xh0Var.setTranslationX((z5 || !qo6.a0) ? 0.0f : an.M(30.0f));
-            ((ViewGroup.MarginLayoutParams) r6.getLayoutParams()).rightMargin = an.M((z5 || qo6.a0) ? 12.0f : 36.0f);
-            if (z5) {
-            }
-            r6.setTranslationX(f);
-        }
-        this.H = user.id;
-        xh0Var.k(zfe.r(user));
-        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-        if (userProfilePhoto != null) {
-            ?? r12 = userProfilePhoto.strippedBitmap;
-            je0Var = r12;
-        }
-        int i22 = this.b;
-        this.c.m(oz5.m(i22, 1, user2), "50_50", je0Var2, user2);
-        vg0 vg0Var3 = this.f;
-        if (!z) {
-            if (vg0Var3 != null) {
-                vg0Var3.setAnimatedEmojiDrawable(null);
-            }
-            Drawable mutate = getContext().getDrawable(R.drawable.media_like_active).mutate();
-            vg0Var3.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-            vg0Var3.setImageDrawable(mutate);
-            a0 = qo6.a0("AccDescrLike", null, 2131754846, new Object[0]);
-            z5 = true;
-        } else if (reaction != null) {
-            jm9 d = jm9.d(reaction);
-            if (d.f != null) {
-                if (vg0Var3 != null) {
-                    vg0Var3.setAnimatedEmojiDrawable(null);
-                }
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) q57.e0(i22).r.get(d.f);
-                if (vg0Var3 != null) {
-                    if (tL_availableReaction != null) {
-                        vg0Var3.o(oz5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", bw3.d(tL_availableReaction.static_icon.thumbs, ord.U6, 1.0f, false), tL_availableReaction);
-                        z6 = true;
-                    } else {
-                        vg0Var3.setImageDrawable(null);
-                        z6 = false;
-                    }
-                    vg0Var3.setColorFilter(null);
-                } else {
-                    z6 = false;
-                }
-            } else {
-                pn pnVar = new pn(0, i22, d.g);
-                pnVar.setColorFilter(ord.m0(krdVar));
-                if (vg0Var3 != null) {
-                    vg0Var3.setAnimatedEmojiDrawable(pnVar);
-                }
-                z6 = true;
-            }
-            CharSequence text = xh0Var.getText();
-            Object obj = d.f;
-            if (obj == null) {
-                obj = reaction;
-            }
-            z5 = z6;
-            a0 = qo6.a0("AccDescrReactedWith", null, 2131754786, text, obj);
-        } else {
-            if (vg0Var3 != null) {
-                vg0Var3.setAnimatedEmojiDrawable(null);
-                vg0Var3.setImageDrawable(null);
-            }
-            a0 = qo6.a0("AccDescrPersonHasSeen", null, 2131754807, xh0Var.getText());
-            z5 = false;
-        }
-        vg0 vg0Var22 = this.h;
-        if (storyItem == null) {
-            this.n = storyItem.id;
-            if (vg0Var22 != null) {
-                TLRPC.MessageMedia messageMedia = storyItem.media;
-                if (messageMedia != null) {
-                    TLRPC.Photo photo = messageMedia.photo;
-                    if (photo != null) {
-                        str = null;
-                        j2 = 0;
-                        vg0Var22.j(oz5.i(hk4.y(photo.sizes, 35, false, null, true), storyItem.media.photo), "22_35", null, null, -1, storyItem);
-                    } else {
-                        str = null;
-                        j2 = 0;
-                        TLRPC.Document document = messageMedia.document;
-                        if (document != null) {
-                            vg0Var22.j(oz5.c(hk4.y(document.thumbs, 35, false, null, true), storyItem.media.document), "22_35", null, null, -1, storyItem);
-                        }
-                    }
-                } else {
-                    str = null;
-                    j2 = 0;
-                }
-                vg0Var22.setRoundRadius(an.M(3.33f));
-            } else {
-                str = null;
-                j2 = 0;
-            }
-            if (j <= j2) {
-                j3 = storyItem.date;
-                if (j3 != j2) {
-                    StringBuilder l = w50.l(a0, " ");
-                    l.append(qo6.O(j3));
-                    a0 = l.toString();
-                }
-                setContentDescription(a0);
-                f = 0.0f;
-                ?? r62 = this.e;
-                if (j3 != j2) {
-                    r62.setVisibility(0);
-                    bj7 bj7Var = storyItem != null ? z2 ? O : N : z3 ? L : M;
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append(bj7Var.a(getContext(), krdVar));
-                    spannableStringBuilder.append((CharSequence) qo6.O(j3));
-                    if (z2 || storyItem == null) {
-                        f2 = 9.0f;
-                    } else {
-                        f2 = 9.0f;
-                        if (!TextUtils.isEmpty(storyItem.caption)) {
-                            spannableStringBuilder.append((CharSequence) "\u2004");
-                            spannableStringBuilder.append((CharSequence) ".");
-                            ew3 ew3Var = new ew3();
-                            ew3Var.c = 2.33333f;
-                            ew3Var.b = an.M(5.0f);
-                            spannableStringBuilder.setSpan(ew3Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                            spannableStringBuilder.append((CharSequence) "\u2004");
-                            int length = spannableStringBuilder.length();
-                            spannableStringBuilder.append((CharSequence) qo6.M0(2131743940, str));
-                            spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length, spannableStringBuilder.length(), 33);
-                            r62.l(spannableStringBuilder, false);
-                            r62.setTranslationY(z3 ? an.M(-1.0f) : 0.0f);
-                            xh0Var.setTranslationY(0.0f);
-                            if (z4) {
-                                xh0Var.setTranslationY(an.M(f2));
-                                xh0Var.animate().translationY(0.0f);
-                                r62.setAlpha(0.0f);
-                                r62.animate().alpha(1.0f);
-                            }
-                        }
-                    }
-                    if (!z2 && storyItem != null && (storyFwdHeader = storyItem.fwd_from) != null && storyFwdHeader.modified) {
-                        spannableStringBuilder.append((CharSequence) "\u2004");
-                        spannableStringBuilder.append((CharSequence) ".");
-                        ew3 ew3Var2 = new ew3();
-                        ew3Var2.c = 2.33333f;
-                        ew3Var2.b = an.M(5.0f);
-                        spannableStringBuilder.setSpan(ew3Var2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                        spannableStringBuilder.append((CharSequence) "\u2004");
-                        int length2 = spannableStringBuilder.length();
-                        spannableStringBuilder.append((CharSequence) "edited");
-                        spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length2, spannableStringBuilder.length(), 33);
-                    }
-                    r62.l(spannableStringBuilder, false);
-                    r62.setTranslationY(z3 ? an.M(-1.0f) : 0.0f);
-                    xh0Var.setTranslationY(0.0f);
-                    if (z4) {
-                    }
-                } else {
-                    r62.setVisibility(8);
-                    xh0Var.setTranslationY(an.M(9.0f));
-                }
-                xh0Var.setRightPadding(an.M(z5 ? 30.0f : 0.0f));
-                xh0Var.setTranslationX((z5 || !qo6.a0) ? 0.0f : an.M(30.0f));
-                ((ViewGroup.MarginLayoutParams) r62.getLayoutParams()).rightMargin = an.M((z5 || qo6.a0) ? 12.0f : 36.0f);
-                if (z5 && qo6.a0) {
-                    f = an.M(30.0f);
-                }
-                r62.setTranslationX(f);
-            }
-        } else {
-            str = null;
-            j2 = 0;
-            this.n = -1;
-            if (vg0Var22 != null) {
-                vg0Var22.setImageDrawable(null);
-            }
-        }
-        j3 = j;
-        if (j3 != j2) {
-        }
-        setContentDescription(a0);
-        f = 0.0f;
-        ?? r622 = this.e;
-        if (j3 != j2) {
-        }
-        xh0Var.setRightPadding(an.M(z5 ? 30.0f : 0.0f));
-        xh0Var.setTranslationX((z5 || !qo6.a0) ? 0.0f : an.M(30.0f));
-        ((ViewGroup.MarginLayoutParams) r622.getLayoutParams()).rightMargin = an.M((z5 || qo6.a0) ? 12.0f : 36.0f);
-        if (z5) {
-            f = an.M(30.0f);
-        }
-        r622.setTranslationX(f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        if (this.J < 1.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (this.J * 255.0f), 31);
-            z = true;
-        } else {
-            z = false;
-        }
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            float M2 = an.M(this.y ? 73.0f : 55.0f);
-            boolean z2 = qo6.a0;
-            krd krdVar = this.x;
-            if (z2) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M2, getMeasuredHeight() - 1, ord.V0(krdVar));
-            } else {
-                canvas.drawLine(M2, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ord.V0(krdVar));
-            }
-        }
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    public float getAlphaInternal() {
-        return this.J;
-    }
-
-    public krd getResourcesProvider() {
-        return this.x;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.w.a.b();
-        this.I.g();
     }
 
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(!this.y ? 50 : 58), TLObject.FLAG_30));
-    }
-
-    public void setUserReaction(TLRPC.MessagePeerReaction messagePeerReaction) {
-        TLRPC.Chat O0;
-        TLRPC.User user;
-        if (messagePeerReaction == null) {
-            return;
-        }
-        long F1 = vh7.F1(messagePeerReaction.peer_id);
-        int i = this.b;
-        if (F1 > 0) {
-            user = kq7.w1(i).b2(Long.valueOf(F1));
-            O0 = null;
-        } else {
-            O0 = kq7.w1(i).O0(Long.valueOf(-F1));
-            user = null;
-        }
-        c(user, O0, messagePeerReaction.reaction, false, messagePeerReaction.date, null, false, messagePeerReaction.dateIsSeen, false);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        klb klbVar = this.w;
-        if (klbVar != null) {
-            try {
-                nn nnVar = klbVar.a;
-                if (!(nnVar != null) || nnVar.J == null) {
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.K) {
+            case 0:
+                uk9 uk9Var = this.L;
+                tk9 tk9Var = uk9Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.x() != null && !uk9Var.I) {
+                    this.a.x().start();
                 }
-                nnVar.k(Integer.valueOf(ord.u0(this.y ? ord.A6 : ord.t9, this.x)));
-                xh0 xh0Var = this.d;
-                if (xh0Var != null) {
-                    xh0Var.invalidate();
+                if (uk9Var.s && !uk9Var.w && this.a.x() != null && this.a.x().w() && tk9Var.a.x() != null && tk9Var.a.x().q()) {
+                    uk9Var.w = true;
+                    tk9Var.a.x().J(0, false, true);
+                    tk9Var.setVisibility(0);
+                    Runnable runnable = uk9Var.T.T0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    an.h3(new e89(this, (byte) 15));
                 }
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
+                invalidate();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.K;
+        uk9 uk9Var = this.L;
+        switch (b) {
+            case 0:
+                wk9 wk9Var = uk9Var.T;
+                if (!ru5.c(this, wk9Var)) {
+                    super.invalidate();
+                    wk9Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                if (!ru5.c(this)) {
+                    super.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                uk9Var.T.invalidate();
+                break;
+        }
     }
 
-    public void b(long j) {
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.K) {
+            case 1:
+                this.L.a();
+                super.onDraw(canvas);
+                break;
+            case 2:
+                pn pnVar = this.e;
+                ImageReceiver imageReceiver = pnVar != null ? pnVar.k : this.a;
+                if (imageReceiver != null && imageReceiver.x() != null) {
+                    imageReceiver.x().start();
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.K) {
+            case 0:
+                if (!ru5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            case 1:
+                if (!ru5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        switch (this.K) {
+            case 0:
+                wk9 wk9Var = this.L.T;
+                if (!ru5.c(this, wk9Var)) {
+                    super.invalidate(rect);
+                    wk9Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(rect);
+                break;
+        }
     }
 }

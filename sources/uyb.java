@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface uyb {
-    jyb p(int i, int i2, byte[] bArr);
+public abstract class uyb extends p13 implements t15 {
+    private final int arity;
 
-    void reset();
+    public uyb(int i, o13 o13Var) {
+        super(o13Var);
+        this.arity = i;
+    }
 
-    void u(byte[] bArr, int i, int i2, tyb tybVar, fy2 fy2Var);
+    @Override // t15
+    public int getArity() {
+        return this.arity;
+    }
 
-    int w();
+    @Override // hi0
+    public String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        dp9.a.getClass();
+        return ep9.a(this);
+    }
 }

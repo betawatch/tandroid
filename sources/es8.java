@@ -1,51 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class es8 extends xme {
-    private final Path w0;
-    public final to0 x0;
-    public final /* synthetic */ PhotoViewer y0;
+public final class es8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fs8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public es8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.y0 = photoViewer;
-        this.w0 = new Path();
-        this.x0 = new to0(photoViewer.f0, this, 0, false);
+    public /* synthetic */ es8(fs8 fs8Var, byte b) {
+        this.a = b;
+        this.b = fs8Var;
     }
 
-    @Override // xme
-    public final void c(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        float f = -getX();
-        PhotoViewer photoViewer = this.y0;
-        canvas.translate(f - photoViewer.b8.getX(), (-getY()) - photoViewer.b8.getY());
-        photoViewer.Q(canvas, this.x0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (pxa.X && ((b = this.y0.p4) == 1 || b == 2 || b == 3)) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fs8 fs8Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) fs8Var.b;
+                photoViewer.U1.getNextView().setText((CharSequence) null);
+                cs8 cs8Var = photoViewer.X1;
+                cs8Var.o0 = false;
+                if (cs8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) cs8Var.r0.getLayoutParams()).topMargin = cs8Var.p0;
+                    cs8Var.p0 = -1;
+                    cs8Var.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                ((PhotoViewer) fs8Var.b).U1.setTranslationY(0.0f);
+                break;
         }
-        super.invalidate();
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.y0.i0.invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                cs8 cs8Var = ((PhotoViewer) this.b.b).X1;
+                Method method = cs8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(cs8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        lk4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

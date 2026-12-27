@@ -17,15 +17,15 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class ss0 extends View {
     public final RectF H;
     public final RectF I;
-    public final p71 J;
+    public final o71 J;
     public final RectF K;
     public final RectF L;
-    public final p71 M;
+    public final o71 M;
     public final long N;
     public boolean O;
     public final go P;
@@ -33,11 +33,11 @@ public final class ss0 extends View {
     public final go R;
     public boolean S;
     public final go T;
-    public final eod U;
-    public final eod V;
-    public final t63 W;
+    public final vmd U;
+    public final vmd V;
+    public final s63 W;
     public final Paint a;
-    public eod a0;
+    public vmd a0;
     public final Paint b;
     public Drawable b0;
     public final Paint c;
@@ -55,10 +55,10 @@ public final class ss0 extends View {
     public WebView j0;
     public int k0;
     public final RectF n;
-    public final p71 r;
+    public final o71 r;
     public final RectF s;
     public final RectF w;
-    public final p71 x;
+    public final o71 x;
     public final RectF y;
 
     public ss0(Context context) {
@@ -74,31 +74,31 @@ public final class ss0 extends View {
         this.f = path;
         this.h = new RectF();
         this.n = new RectF();
-        this.r = new p71((View) null);
+        this.r = new o71((View) null);
         this.s = new RectF();
         this.w = new RectF();
-        this.x = new p71(this);
+        this.x = new o71(this);
         this.y = new RectF();
         this.H = new RectF();
         this.I = new RectF();
-        this.J = new p71(this);
+        this.J = new o71(this);
         this.K = new RectF();
         this.L = new RectF();
-        this.M = new p71(this);
-        d93 d93Var = d93.h;
-        this.P = new go(this, 0L, 320L, d93Var);
+        this.M = new o71(this);
+        c93 c93Var = c93.h;
+        this.P = new go(this, 0L, 320L, c93Var);
         this.Q = true;
-        this.R = new go(this, 0L, 420L, d93Var);
+        this.R = new go(this, 0L, 420L, c93Var);
         this.S = false;
-        this.T = new go(this, 0L, 420L, d93Var);
-        this.W = new t63((byte) 13);
+        this.T = new go(this, 0L, 420L, c93Var);
+        this.W = new s63((byte) 13);
         this.e0 = new f00(this, (byte) 25);
         this.N = System.currentTimeMillis();
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        this.U = new eod(qo6.M0(2131753018, null), 13.0f, an.o());
-        this.V = new eod(qo6.M0(2131753017, null), 13.0f, an.o());
+        this.U = new vmd(oo6.M0(2131753018, null), 13.0f, an.o());
+        this.V = new vmd(oo6.M0(2131753017, null), 13.0f, an.o());
         paint2.setPathEffect(new CornerPathEffect(an.M(1.0f)));
         path.rewind();
         path.moveTo(-an.O(1.33f), an.O(0.16f));
@@ -111,7 +111,7 @@ public final class ss0 extends View {
         path.close();
     }
 
-    public final p71 a(int i) {
+    public final o71 a(int i) {
         return i != 1 ? i != 2 ? i != 3 ? this.r : this.M : this.J : this.x;
     }
 
@@ -169,13 +169,13 @@ public final class ss0 extends View {
         float e = this.P.e(this.O);
         float e2 = this.R.e(this.Q);
         float M7 = (rectF2.left - an.M(18.0f)) - (rectF.left + an.M(38.0f));
-        eod eodVar = this.a0;
-        if (eodVar == null) {
+        vmd vmdVar = this.a0;
+        if (vmdVar == null) {
             f = 38.0f;
             M = 0.0f;
         } else {
             f = 38.0f;
-            M = eodVar.c + an.M(this.b0 != null ? 30.0f : 12.0f);
+            M = vmdVar.c + an.M(this.b0 != null ? 30.0f : 12.0f);
         }
         float min = Math.min(M7, M);
         float V1 = an.V1(an.V1(this.V.c, this.U.c, e) + an.M(12.0f), min, e2);
@@ -197,7 +197,7 @@ public final class ss0 extends View {
         Object obj = this.i0;
         Paint paint3 = this.a;
         if (obj == null || Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated() || !((webView = this.j0) == null || webView.getLayerType() == 2)) {
-            paint3.setColor(ord.q1(0.35f, -16777216));
+            paint3.setColor(fqd.q1(0.35f, -16777216));
             canvas.drawPath(this.d, paint3);
         } else {
             if (this.d0 == null) {
@@ -217,14 +217,14 @@ public final class ss0 extends View {
             canvas.translate(an.M(8.0f), 0.0f);
             canvas.drawRenderNode(this.d0);
             canvas.restore();
-            paint3.setColor(ord.q1(0.22f, -16777216));
+            paint3.setColor(fqd.q1(0.22f, -16777216));
             canvas.drawPaint(paint3);
             canvas.restore();
         }
         canvas.save();
         canvas.translate(rectF6.centerX(), rectF6.centerY());
-        p71 p71Var = this.x;
-        float a = p71Var.a(0.1f);
+        o71 o71Var = this.x;
+        float a = o71Var.a(0.1f);
         canvas.scale(a, a);
         canvas.translate((-an.M(6.5f)) * e, 0.0f);
         float V12 = an.V1(an.M(4.66f), an.M(5.5f), e);
@@ -236,17 +236,17 @@ public final class ss0 extends View {
         }
         canvas.restore();
         Canvas canvas2 = canvas;
-        canvas2.saveLayerAlpha((rectF5.left + an.M(30.0f)) - an.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, e38.d4, 31);
+        canvas2.saveLayerAlpha((rectF5.left + an.M(30.0f)) - an.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, q28.d4, 31);
         if (e2 <= 0.0f || this.a0 == null) {
             f2 = e2;
             f3 = 1.0f;
         } else {
             canvas2.save();
-            canvas2.translate(de9.d(1.0f, e2, min, rectF5.left + an.M(30.0f)), rectF5.centerY());
-            eod eodVar2 = this.a0;
-            eodVar2.p = ((rectF5.right - an.M(this.b0 != null ? 30.0f : 12.0f)) - (rectF5.left + an.M(30.0f))) + 2.0f;
+            canvas2.translate(dd9.d(1.0f, e2, min, rectF5.left + an.M(30.0f)), rectF5.centerY());
+            vmd vmdVar2 = this.a0;
+            vmdVar2.p = ((rectF5.right - an.M(this.b0 != null ? 30.0f : 12.0f)) - (rectF5.left + an.M(30.0f))) + 2.0f;
             f3 = 1.0f;
-            eodVar2.c(0.0f, 0.0f, e2, -1, canvas);
+            vmdVar2.c(0.0f, 0.0f, e2, -1, canvas);
             f2 = e2;
             canvas2 = canvas;
             canvas2.translate(this.a0.j() + an.M(5.0f), 0.0f);
@@ -270,7 +270,7 @@ public final class ss0 extends View {
         }
         if (f2 < f3) {
             canvas2.save();
-            float a2 = p71Var.a(0.1f);
+            float a2 = o71Var.a(0.1f);
             canvas2.scale(a2, a2, rectF6.centerX(), rectF6.centerY());
             float f13 = f3 - e;
             if (f13 > 0.0f) {
@@ -307,7 +307,7 @@ public final class ss0 extends View {
             canvas.translate(-an.O(8.166f), an.O(3.5f));
             float f15 = (e3 * 0.5f) + 0.5f;
             canvas.scale(f15, f15);
-            int q1 = ord.q1(0.4f, -1);
+            int q1 = fqd.q1(0.4f, -1);
             Paint paint4 = this.e;
             paint4.setColor(q1);
             canvas.drawPath(this.f, paint4);
@@ -315,13 +315,13 @@ public final class ss0 extends View {
             float f16 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), currentTimeMillis), an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), f16));
-            paint4.setColor(ord.q1(f3, -1));
+            paint4.setColor(fqd.q1(f3, -1));
             canvas.drawPath(this.f, paint4);
             canvas.restore();
             if (f16 > f3) {
                 canvas.save();
                 canvas.clipRect(-an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), 0.0f), an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), f16 - f3));
-                paint4.setColor(ord.q1(f3, -1));
+                paint4.setColor(fqd.q1(f3, -1));
                 canvas.drawPath(this.f, paint4);
                 canvas.restore();
             }

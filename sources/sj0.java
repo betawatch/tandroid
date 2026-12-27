@@ -3,29 +3,29 @@
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class sj0 extends te3 {
+public final class sj0 extends se3 {
     public long r;
     public int s;
     public byte w;
 
-    @Override // te3, q31
+    @Override // se3, p31
     public final void clear() {
         super.clear();
         this.s = 0;
     }
 
-    public final boolean e(te3 te3Var) {
+    public final boolean e(se3 se3Var) {
         ByteBuffer byteBuffer;
-        i4h.f(!te3Var.getFlag(TLObject.FLAG_30));
-        i4h.f(!te3Var.hasSupplementalData());
-        i4h.f(!te3Var.isEndOfStream());
+        v2h.f(!se3Var.getFlag(TLObject.FLAG_30));
+        v2h.f(!se3Var.hasSupplementalData());
+        v2h.f(!se3Var.isEndOfStream());
         if (f()) {
             if (this.s >= this.w) {
                 return false;
             }
-            ByteBuffer byteBuffer2 = te3Var.c;
+            ByteBuffer byteBuffer2 = se3Var.c;
             if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
                 if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
                     return false;
@@ -35,17 +35,17 @@ public final class sj0 extends te3 {
         int i = this.s;
         this.s = i + 1;
         if (i == 0) {
-            this.e = te3Var.e;
-            if (te3Var.isKeyFrame()) {
+            this.e = se3Var.e;
+            if (se3Var.isKeyFrame()) {
                 setFlags(1);
             }
         }
-        ByteBuffer byteBuffer3 = te3Var.c;
+        ByteBuffer byteBuffer3 = se3Var.c;
         if (byteBuffer3 != null) {
             b(byteBuffer3.remaining());
             this.c.put(byteBuffer3);
         }
-        this.r = te3Var.e;
+        this.r = se3Var.e;
         return true;
     }
 

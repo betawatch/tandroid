@@ -1,48 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class p2f implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ r2f b;
-    public final /* synthetic */ q2f c;
-    public final /* synthetic */ f2f d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tv b;
 
-    public /* synthetic */ p2f(r2f r2fVar, f2f f2fVar, q2f q2fVar) {
-        this.b = r2fVar;
-        this.d = f2fVar;
-        this.c = q2fVar;
+    public /* synthetic */ p2f(tv tvVar, byte b) {
+        this.a = b;
+        this.b = tvVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        f2f f2fVar = this.d;
-        q2f q2fVar = this.c;
-        r2f r2fVar = this.b;
+        tv tvVar = this.b;
         switch (b) {
             case 0:
-                if (f2fVar == null) {
-                    if (q2fVar.e == null) {
-                        r2fVar.e(q2fVar);
-                        break;
-                    } else {
-                        r2fVar.c(q2fVar);
-                        break;
-                    }
+                boolean z = tvVar.d0;
+                ad adVar = tvVar.f0;
+                if (!z) {
+                    adVar.clearFocus();
+                    an.x1(adVar);
+                    break;
                 } else {
-                    r2fVar.a(q2fVar, f2fVar);
+                    adVar.requestFocus();
+                    an.J3(adVar);
                     break;
                 }
             default:
-                r2fVar.a(q2fVar, f2fVar);
-                break;
+                tvVar.E0 = true;
+                if (tvVar.getParent() != null) {
+                    tvVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    tvVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-    }
-
-    public /* synthetic */ p2f(r2f r2fVar, q2f q2fVar, f2f f2fVar) {
-        this.b = r2fVar;
-        this.c = q2fVar;
-        this.d = f2fVar;
     }
 }

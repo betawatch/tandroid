@@ -1,32 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r92 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oa2 b;
-    public final /* synthetic */ int c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ r92(oa2 oa2Var, int i, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r92 implements x72, ve, ks7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ege b;
+
+    public /* synthetic */ r92(ege egeVar, byte b) {
         this.a = b;
-        this.b = oa2Var;
-        this.c = i;
+        this.b = egeVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ks7
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override // x72
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new cx8(messageMedia));
+    }
+
+    @Override // ve
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        oa2 oa2Var = this.b;
+        ege egeVar = this.b;
         switch (b) {
-            case 0:
-                oa2Var.w0(i, null);
-                break;
             case 1:
-                oa2Var.s0(i);
+                if (egeVar != null) {
+                    egeVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                oa2Var.w0(i, null);
+                egeVar.a(dfVar.h(i, true, true));
                 break;
         }
     }

@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yb extends neb {
+public final class yb extends odb {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,87 +13,87 @@ public final class yb extends neb {
         this.r = b;
     }
 
-    @Override // neb
+    @Override // odb
     public final void a() {
         switch (this.r) {
             case 0:
                 super.a();
-                meb mebVar = this.a;
-                mebVar.q = true;
-                mebVar.J = false;
-                mebVar.K = true;
-                mebVar.H = true;
-                mebVar.c();
+                ndb ndbVar = this.a;
+                ndbVar.q = true;
+                ndbVar.J = false;
+                ndbVar.K = true;
+                ndbVar.H = true;
+                ndbVar.c();
                 break;
             case 1:
                 super.a();
-                meb mebVar2 = this.a;
-                mebVar2.q = true;
-                mebVar2.J = false;
-                mebVar2.K = true;
-                mebVar2.H = true;
-                mebVar2.c();
+                ndb ndbVar2 = this.a;
+                ndbVar2.q = true;
+                ndbVar2.J = false;
+                ndbVar2.K = true;
+                ndbVar2.H = true;
+                ndbVar2.c();
                 break;
             case 2:
-                meb mebVar3 = this.a;
-                mebVar3.q = true;
-                mebVar3.J = false;
-                mebVar3.H = true;
-                mebVar3.I = true;
-                mebVar3.k = an.M(-14.0f);
-                meb mebVar4 = this.a;
-                mebVar4.x = (short) 2000;
-                mebVar4.y = (short) 3000;
-                mebVar4.r = (byte) 16;
-                mebVar4.G = false;
-                mebVar4.N = 28;
-                mebVar4.P = ord.vk;
-                mebVar4.c();
+                ndb ndbVar3 = this.a;
+                ndbVar3.q = true;
+                ndbVar3.J = false;
+                ndbVar3.H = true;
+                ndbVar3.I = true;
+                ndbVar3.k = an.M(-14.0f);
+                ndb ndbVar4 = this.a;
+                ndbVar4.x = (short) 2000;
+                ndbVar4.y = (short) 3000;
+                ndbVar4.r = (byte) 16;
+                ndbVar4.G = false;
+                ndbVar4.N = 28;
+                ndbVar4.P = fqd.vk;
+                ndbVar4.c();
                 break;
             case 3:
-                zc5 zc5Var = new zc5(50);
-                this.a = zc5Var;
-                zc5Var.N = 100;
-                zc5Var.L = false;
-                zc5Var.G = false;
-                zc5Var.J = true;
-                zc5Var.H = true;
-                zc5Var.I = false;
-                zc5Var.r = (byte) 4;
-                zc5Var.w = 0.98f;
-                zc5Var.v = 0.98f;
-                zc5Var.u = 0.98f;
-                zc5Var.c();
+                yc5 yc5Var = new yc5(50);
+                this.a = yc5Var;
+                yc5Var.N = 100;
+                yc5Var.L = false;
+                yc5Var.G = false;
+                yc5Var.J = true;
+                yc5Var.H = true;
+                yc5Var.I = false;
+                yc5Var.r = (byte) 4;
+                yc5Var.w = 0.98f;
+                yc5Var.v = 0.98f;
+                yc5Var.u = 0.98f;
+                yc5Var.c();
                 break;
             case 4:
-                meb mebVar5 = this.a;
-                mebVar5.q = true;
-                mebVar5.J = false;
-                mebVar5.H = true;
-                mebVar5.I = true;
-                mebVar5.k = an.M(-14.0f);
-                meb mebVar6 = this.a;
-                mebVar6.x = (short) 2000;
-                mebVar6.y = (short) 3000;
-                mebVar6.r = (byte) 16;
-                mebVar6.G = false;
-                mebVar6.N = 28;
-                mebVar6.P = ord.vk;
-                mebVar6.c();
+                ndb ndbVar5 = this.a;
+                ndbVar5.q = true;
+                ndbVar5.J = false;
+                ndbVar5.H = true;
+                ndbVar5.I = true;
+                ndbVar5.k = an.M(-14.0f);
+                ndb ndbVar6 = this.a;
+                ndbVar6.x = (short) 2000;
+                ndbVar6.y = (short) 3000;
+                ndbVar6.r = (byte) 16;
+                ndbVar6.G = false;
+                ndbVar6.N = 28;
+                ndbVar6.P = fqd.vk;
+                ndbVar6.c();
                 break;
             default:
                 super.a();
-                meb mebVar7 = this.a;
-                mebVar7.q = true;
-                mebVar7.J = false;
-                mebVar7.K = true;
-                mebVar7.H = true;
-                mebVar7.c();
+                ndb ndbVar7 = this.a;
+                ndbVar7.q = true;
+                ndbVar7.J = false;
+                ndbVar7.K = true;
+                ndbVar7.H = true;
+                ndbVar7.c();
                 break;
         }
     }
 
-    @Override // neb
+    @Override // odb
     public final int getStarsRectWidth() {
         switch (this.r) {
             case 0:
@@ -108,7 +108,7 @@ public final class yb extends neb {
         }
     }
 
-    @Override // neb, android.view.View
+    @Override // odb, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.r) {
             case 2:

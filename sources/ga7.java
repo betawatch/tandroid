@@ -1,73 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class ga7 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public fa7 k;
-    public ub7 l;
+public final /* synthetic */ class ga7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ma7 b;
 
-    public ga7(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
+    public /* synthetic */ ga7(ma7 ma7Var, byte b) {
+        this.a = b;
+        this.b = ma7Var;
     }
 
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final fa7 b() {
-        fa7 fa7Var;
-        synchronized (this.d) {
-            fa7Var = this.k;
-        }
-        return fa7Var;
-    }
-
-    public ub7 c() {
-        ub7 ub7Var;
-        synchronized (this.d) {
-            ub7Var = this.l;
-        }
-        return ub7Var;
-    }
-
-    public final void d(fa7 fa7Var, Handler handler) {
-        synchronized (this.d) {
-            this.k = fa7Var;
-            this.a.setCallback(fa7Var == null ? null : (ea7) fa7Var.e, handler);
-            if (fa7Var != null) {
-                fa7Var.c0(this, handler);
-            }
-        }
-    }
-
-    public void e(ub7 ub7Var) {
-        synchronized (this.d) {
-            this.l = ub7Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ma7 ma7Var = this.b;
+        switch (b) {
+            case 0:
+                ma7Var.getClass();
+                return;
+            case 1:
+                synchronized (ma7Var.a) {
+                    if (ma7Var.v) {
+                        return;
+                    }
+                    final sra R0 = ma7Var.t.R0();
+                    if (!ma7Var.c.hasMessages(1)) {
+                        sra sraVar = ma7Var.s.c;
+                        yv8 yv8Var = R0.a;
+                        int i = yv8Var.b;
+                        yv8 yv8Var2 = sraVar.a;
+                        if (i == yv8Var2.b && yv8Var.e == yv8Var2.e && yv8Var.h == yv8Var2.h && yv8Var.i == yv8Var2.i) {
+                            fa7 fa7Var = ma7Var.g.b;
+                            r06 K = fa7Var.K();
+                            for (int i2 = 0; i2 < K.size(); i2++) {
+                                final l97 l97Var = (l97) K.get(i2);
+                                fa7Var.L0();
+                                final boolean c0 = fa7Var.c0(l97Var, 16);
+                                final boolean c02 = fa7Var.c0(l97Var, 17);
+                                ma7Var.c(l97Var, new la7() { // from class: ha7
+                                    @Override // la7
+                                    public final void d(k97 k97Var, int i3) {
+                                        k97Var.j(i3, sra.this, c0, c02, l97Var.c);
+                                    }
+                                });
+                            }
+                            try {
+                                ma7Var.h.l.j(0, R0, true, true, 0);
+                            } catch (RemoteException e) {
+                                flf.e("MediaSessionImpl", "Exception in using media1 API", e);
+                            }
+                        }
+                    }
+                    ma7Var.r();
+                    return;
+                }
+            default:
+                ma7Var.r();
+                return;
         }
     }
 }

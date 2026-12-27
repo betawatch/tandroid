@@ -1,33 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uac extends x9c {
-    public TLRPC.TL_chatBannedRights default_banned_rights;
-    public TLRPC.Peer peer;
-    public int version;
+public final class uac extends p8c {
+    public ArrayList<c2c> folder_peers;
+    public int pts;
+    public int pts_count;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateChatDefaultBannedRights";
+        return "updateFolderPeers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.folder_peers = Vector.deserialize(inputSerializedData, new uzb((byte) 8), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1421875280);
-        this.peer.serializeToStream(outputSerializedData);
-        this.default_banned_rights.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(422972864);
+        Vector.serialize(outputSerializedData, this.folder_peers);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

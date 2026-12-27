@@ -1,264 +1,123 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class io3 implements t12, dvb {
-    public final /* synthetic */ zp3 a;
+public final class io3 extends y12 {
+    public final /* synthetic */ byte C0 = 4;
+    public final /* synthetic */ Object D0;
 
-    public /* synthetic */ io3(zp3 zp3Var) {
-        this.a = zp3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io3(zy9 zy9Var, Context context, bqd bqdVar) {
+        super(R.drawable.send_plane_24, bqdVar, context, true);
+        this.D0 = zy9Var;
     }
 
-    @Override // t12
-    public final void A0(CharSequence charSequence, boolean z, boolean z2) {
-        zp3 zp3Var = this.a;
-        an.i3(new kn3(zp3Var, (byte) 18), 100L);
-        kxa kxaVar = zp3Var.L2;
-        if (kxaVar != null) {
-            if (z) {
-                if (kxaVar.h) {
-                    kxaVar.e(charSequence, true);
-                }
-            } else {
-                uj3 uj3Var = zp3Var.M2;
-                if (uj3Var != null) {
-                    an.r(uj3Var);
-                }
-                uj3 uj3Var2 = new uj3(this, charSequence, (byte) 5);
-                zp3Var.M2 = uj3Var2;
-                an.i3(uj3Var2, 1000L);
-            }
+    @Override // y12
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((fx9) this.D0).q0();
+            default:
+                return super.b();
         }
     }
 
-    @Override // t12
-    public final gx1 D() {
-        return null;
-    }
-
-    @Override // t12
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override // t12
-    public final boolean N() {
+    @Override // y12
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 2:
+                if (((fx9) obj).P0 || this.w > 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if (((zy9) obj).d0 || this.w > 0) {
+                    break;
+                }
+                break;
+        }
         return true;
     }
 
-    @Override // t12
-    public final boolean V0() {
-        return false;
-    }
-
-    @Override // dvb
-    public final hvb b(long j) {
-        oo3 oo3Var = this.a.I0;
-        return hvb.c(oo3Var != null ? oo3Var.e(j) : null);
-    }
-
-    @Override // t12
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // t12
-    public final int e() {
-        return 0;
-    }
-
-    @Override // t12
-    public final TLRPC.Peer f() {
-        return null;
-    }
-
-    @Override // dvb
-    public final void i(long j, l6a l6aVar) {
-        zp3 zp3Var = this.a;
-        if (zp3Var.I0 == null) {
-            l6aVar.run();
-            return;
+    @Override // y12
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = fqd.ig;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return fqd.u0(fqd.M5, ((bwa) obj).K0);
+            default:
+                return super.getFillColor();
         }
-        zp3Var.Z4(false, true);
-        zp3Var.U = true;
-        zp3Var.fragmentView.invalidate();
-        if (j == 0 || j == zp3Var.getUserConfig().e()) {
-            zp3Var.I0.W.g1(0, 0);
-        } else {
-            zp3Var.I0.k(j);
+    }
+
+    @Override // y12
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
         }
-        zp3Var.i0[0].a.getViewTreeObserver().addOnPreDrawListener(new y(this, l6aVar, (byte) 2));
     }
 
-    @Override // t12
-    public final void o(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        zp3 zp3Var = this.a;
-        ArrayList arrayList = zp3Var.N2;
-        if (zp3Var.H2 == null || arrayList.isEmpty()) {
-            return;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(oo6.G(((yp3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(zs7.a(((Long) zp3Var.N2.get(i3)).longValue(), 0L));
-        }
-        zp3Var.H2.s(zp3Var, arrayList2, charSequence, false, z, i, i2, null);
     }
 
-    @Override // t12
-    public final TLRPC.TL_channels_sendAsPeers p() {
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io3(fx9 fx9Var, Context context, int i, bqd bqdVar) {
+        super(i, bqdVar, context, true);
+        this.D0 = fx9Var;
     }
 
-    @Override // t12
-    public final int s0() {
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io3(bwa bwaVar, Context context, bqd bqdVar) {
+        super(R.drawable.send_plane_24, bqdVar, context, false);
+        this.D0 = bwaVar;
     }
 
-    @Override // t12
-    public final TL_stories.StoryItem w0() {
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io3(yp3 yp3Var, Context context, bqd bqdVar) {
+        super(R.drawable.send_plane_24, bqdVar, context, false);
+        this.D0 = yp3Var;
     }
 
-    @Override // t12
-    public final boolean x0(long j) {
-        return false;
-    }
-
-    @Override // t12
-    public final boolean z0() {
-        return false;
-    }
-
-    @Override // t12
-    public final void C0() {
-    }
-
-    @Override // t12
-    public final void F0() {
-    }
-
-    @Override // t12
-    public final void G0() {
-    }
-
-    @Override // t12
-    public final void H0() {
-    }
-
-    @Override // t12
-    public final void I() {
-    }
-
-    @Override // t12
-    public final void S() {
-    }
-
-    @Override // t12
-    public final void X0() {
-    }
-
-    @Override // t12
-    public final void Y() {
-    }
-
-    @Override // t12
-    public final void a() {
-    }
-
-    @Override // t12
-    public final void a1() {
-    }
-
-    @Override // t12
-    public final void c() {
-    }
-
-    @Override // t12
-    public final void c0() {
-    }
-
-    @Override // t12
-    public final void d1() {
-    }
-
-    @Override // t12
-    public final void g() {
-    }
-
-    @Override // t12
-    public final void l() {
-    }
-
-    @Override // t12
-    public final void m() {
-    }
-
-    @Override // t12
-    public final void n1() {
-    }
-
-    @Override // t12
-    public final void q1() {
-    }
-
-    @Override // t12
-    public final void t1() {
-    }
-
-    @Override // t12
-    public final void v() {
-    }
-
-    @Override // t12
-    public final void z() {
-    }
-
-    @Override // t12
-    public final void z1() {
-    }
-
-    @Override // t12
-    public final void K0(CharSequence charSequence) {
-    }
-
-    @Override // t12
-    public final void e1(int i) {
-    }
-
-    @Override // t12
-    public final void h(float f) {
-    }
-
-    @Override // t12
-    public final void k(boolean z) {
-    }
-
-    @Override // t12
-    public final void m0(int i) {
-    }
-
-    @Override // t12
-    public final void o1(boolean z) {
-    }
-
-    @Override // t12
-    public final void x(boolean z) {
-    }
-
-    @Override // t12
-    public final void s(float f, int i) {
-    }
-
-    @Override // t12
-    public final void J0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // t12
-    public final void p1(int i, int i2, int i3, long j, long j2, boolean z) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public io3(PhotoViewer photoViewer, Context context, bqd bqdVar) {
+        super(R.drawable.send_plane_24, bqdVar, context, false);
+        this.D0 = photoViewer;
     }
 }

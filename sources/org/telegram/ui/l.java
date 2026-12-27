@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class l extends hy0 {
     public final /* synthetic */ m X0;
@@ -23,21 +23,21 @@ public final class l extends hy0 {
                 gy gyVar = mVar.e;
                 zx zxVar = new zx(mVar.getContext());
                 mVar.r = zxVar;
-                gyVar.addView(zxVar, tzg.c(-1.0f, -1));
+                gyVar.addView(zxVar, hyg.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new j1(mVar, (byte) 13));
                 an.Y3(mVar.r, mVar.n, 1.0f, true, false);
             }
             zx zxVar2 = mVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
             TextView textView = zxVar2.e;
-            zxVar2.d.setText(qo6.M0(2131742268, null));
+            zxVar2.d.setText(oo6.M0(2131742268, null));
             String r = hy0.r(url);
-            textView.setText(p24.m(an.X2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? qo6.M0(2131742271, null) : qo6.a0(null, null, 2131742269, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(o24.m(an.X2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? oo6.M0(2131742271, null) : oo6.a0(null, null, 2131742269, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
             zxVar2.f.setText(str);
             zx zxVar3 = mVar.r;
-            int i = ord.yl;
-            zxVar3.b(an.B(ord.v0(null, i, false)) <= 0.721f, false);
-            qsd.h(i, null, mVar.r);
+            int i = fqd.yl;
+            zxVar3.b(an.B(fqd.v0(null, i, false)) <= 0.721f, false);
+            hrd.h(i, null, mVar.r);
         }
         zx zxVar4 = mVar.r;
         mVar.n = z;
@@ -91,10 +91,10 @@ public final class l extends hy0 {
 
     @Override // hy0
     public final void S(String str, boolean z) {
-        x4f x4fVar;
+        i3f i3fVar;
         m mVar = this.X0;
         o oVar = mVar.P;
-        if (oVar.l0 != null && mVar == oVar.y0[0] && (x4fVar = mVar.I) != null && x4fVar.b() == null) {
+        if (oVar.l0 != null && mVar == oVar.y0[0] && (i3fVar = mVar.I) != null && i3fVar.b() == null) {
             mVar.I.d(getWebView());
         }
         super.S(str, z);

@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class bng {
-    public static final void a(c23 c23Var, Throwable th) {
-        try {
-            xl xlVar = (xl) c23Var.get(ju7.a);
-            if (xlVar != null) {
-                xlVar.d(th);
-            } else {
-                wmg.a(c23Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                qsg.a(runtimeException, th);
-                th = runtimeException;
-            }
-            wmg.a(c23Var, th);
-        }
+public final class bng implements f68 {
+    public static final bng a = new bng();
+    public static final bj4 b = new bj4("detectorOptions", w50.o(vsf.i(uuf.class, new mtf(1))));
+    public static final bj4 c = new bj4("errorCodes", w50.o(vsf.i(uuf.class, new mtf(2))));
+    public static final bj4 d = new bj4("totalInitializationMs", w50.o(vsf.i(uuf.class, new mtf(3))));
+    public static final bj4 e = new bj4("loggingInitializationMs", w50.o(vsf.i(uuf.class, new mtf(4))));
+    public static final bj4 f = new bj4("otherErrors", w50.o(vsf.i(uuf.class, new mtf(5))));
+
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        f7h f7hVar = (f7h) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, f7hVar.a);
+        g68Var.a(c, f7hVar.b);
+        g68Var.a(d, null);
+        g68Var.a(e, null);
+        g68Var.a(f, null);
     }
 }

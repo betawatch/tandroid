@@ -1,187 +1,110 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.WindowManager;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class iu4 extends m45 {
-    public float a;
-    public float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ mu4 d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class iu4 {
+    public static iu4 b;
+    public static iu4 c;
+    public final SharedPreferences a;
 
-    public iu4(mu4 mu4Var, int i) {
-        this.d = mu4Var;
-        this.c = i;
+    public iu4(String str, int i, int i2) {
+        this.a = a.b.getSharedPreferences(w50.h(i, i2, str, "_"), 0);
     }
 
-    @Override // m45
-    public final boolean a() {
-        mu4 mu4Var = this.d;
-        return (mu4Var.d || mu4Var.O || mu4Var.L || !mu4Var.c()) ? false : true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        mu4 mu4Var = this.d;
-        yje yjeVar = mu4Var.J;
-        ev8 ev8Var = mu4Var.b;
-        if (mu4Var.b() && mu4Var.c()) {
-            boolean z = motionEvent.getX() >= ((float) mu4Var.B) * 0.5f;
-            long duration = ev8Var.getDuration();
-            long j = ev8Var.j();
-            long j2 = (z ? 10000 : -10000) + j;
-            if (j2 > duration) {
-                j2 = duration;
-            } else if (j2 < 0) {
-                if (j2 >= -9000) {
-                    j2 = 0;
-                }
-                return true;
+    public static iu4 c(boolean z) {
+        if (z) {
+            iu4 iu4Var = c;
+            if (iu4Var != null) {
+                return iu4Var;
             }
-            if (j != j2) {
-                yjeVar.c(true);
-                yjeVar.b(!z);
-                long j3 = yjeVar.o + 10000;
-                yjeVar.o = j3;
-                yjeVar.p = qo6.G((int) (j3 / 1000), "Seconds", new Object[0]);
-                ev8Var.c(j2);
-                yjeVar.e(0L);
-                mu4Var.M = j2 / duration;
-                dd ddVar = mu4Var.r;
-                if (ddVar != null) {
-                    ddVar.invalidate();
-                }
-                eu4 eu4Var = mu4Var.p;
-                if (eu4Var != null) {
-                    eu4Var.invalidate();
-                }
-                if (!mu4Var.y) {
-                    mu4Var.y = true;
-                    mu4Var.q(true);
-                    if (!mu4Var.A) {
-                        mu4Var.A = true;
-                        an.i3(mu4Var.W, 2500L);
+            Point point = an.q;
+            iu4 iu4Var2 = new iu4("pip_round_", point.x, point.y);
+            c = iu4Var2;
+            return iu4Var2;
+        }
+        iu4 iu4Var3 = b;
+        if (iu4Var3 != null) {
+            return iu4Var3;
+        }
+        Point point2 = an.q;
+        iu4 iu4Var4 = new iu4("pip_floating_", point2.x, point2.y);
+        b = iu4Var4;
+        return iu4Var4;
+    }
+
+    public final void a(long j) {
+        HashMap b2 = b();
+        Integer num = (Integer) b2.get(Long.valueOf(j));
+        b2.put(Long.valueOf(j), Integer.valueOf(num != null ? 1 + num.intValue() : 1));
+        f(b2);
+    }
+
+    public final HashMap b() {
+        HashMap hashMap = new HashMap();
+        String string = this.a.getString("market_search_collections", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split(",")) {
+                int indexOf = str.indexOf(58);
+                if (indexOf > 0) {
+                    try {
+                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
+                    } catch (NumberFormatException unused) {
                     }
                 }
-                return true;
             }
         }
-        return false;
+        return hashMap;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        mu4 mu4Var = this.d;
-        if (mu4Var.y) {
-            for (int i = 1; i < mu4Var.l.getChildCount(); i++) {
-                View childAt = mu4Var.l.getChildAt(i);
-                if (childAt.dispatchTouchEvent(motionEvent)) {
-                    mu4Var.x = childAt;
-                    return true;
+    public final ArrayList d() {
+        ArrayList arrayList = new ArrayList();
+        String string = this.a.getString("market_search_recent", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("\n")) {
+                if (!TextUtils.isEmpty(str)) {
+                    arrayList.add(str);
                 }
             }
         }
-        this.a = mu4Var.F;
-        this.b = mu4Var.G;
-        return true;
+        return arrayList;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        mu4 mu4Var = this.d;
-        if (mu4Var.d && mu4Var.v && mu4Var.h() > 0.0f && Math.abs(f) > an.M(800.0f)) {
-            if ((f < 0.0f) == ((((float) mu4Var.B) / 2.0f) + mu4Var.F < ((float) an.q.x) / 2.0f)) {
-                mu4Var.o();
-                return true;
+    public final void e(String str) {
+        ArrayList d = d();
+        boolean z = false;
+        for (int size = d.size() - 1; size >= 0; size--) {
+            if (((String) d.get(size)).equalsIgnoreCase(str)) {
+                d.remove(size);
+                z = true;
             }
         }
-        if (!mu4Var.v || mu4Var.w) {
-            return false;
+        if (z) {
+            this.a.edit().putString("market_search_recent", TextUtils.join("\n", d)).apply();
         }
-        z8b z8bVar = mu4Var.H;
-        z8bVar.a = f;
-        z8bVar.b = mu4Var.F;
-        z8bVar.c = true;
-        z8bVar.m.i = mu4.p((f / 7.0f) + r6, mu4Var.B);
-        mu4Var.H.h();
-        z8b z8bVar2 = mu4Var.I;
-        z8bVar2.a = f2;
-        z8bVar2.b = mu4Var.G;
-        z8bVar2.c = true;
-        z8bVar2.m.i = mu4.e((f2 / 10.0f) + r6, mu4Var.C);
-        mu4Var.I.h();
-        return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        mu4 mu4Var = this.d;
-        WindowManager.LayoutParams layoutParams = mu4Var.g;
-        if (!mu4Var.v && mu4Var.z == null && !mu4Var.w) {
-            float abs = Math.abs(f);
-            float f3 = this.c;
-            if (abs >= f3 || Math.abs(f2) >= f3) {
-                mu4Var.v = true;
-                mu4Var.H.d();
-                mu4Var.I.d();
-                mu4Var.S = false;
-                mu4Var.b.P();
-                an.r(mu4Var.U);
+    public final void f(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(',');
             }
+            sb.append(entry.getKey());
+            sb.append(':');
+            sb.append(entry.getValue());
         }
-        if (mu4Var.v && motionEvent != null) {
-            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            mu4Var.G = rawY;
-            z8b z8bVar = mu4Var.H;
-            if (z8bVar.f) {
-                z8bVar.m.i = rawX;
-            } else {
-                mu4Var.F = rawX;
-                layoutParams.x = (int) rawX;
-            }
-            layoutParams.y = (int) rawY;
-            mu4Var.v();
-            if (mu4Var.d) {
-                mu4Var.k.setAlpha(1.0f - (x0h.a(mu4Var.h() / (mu4Var.B / 2.0f), 0.0f, 1.0f) * 0.5f));
-            }
-        }
-        return true;
+        this.a.edit().putString("market_search_collections", sb.toString()).apply();
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        mu4 mu4Var = this.d;
-        fu4 fu4Var = mu4Var.W;
-        if (mu4Var.d) {
-            mu4Var.r();
-            return true;
-        }
-        if (mu4Var.z == null) {
-            if (mu4Var.A) {
-                an.r(fu4Var);
-                mu4Var.A = false;
-            }
-            boolean z = !mu4Var.y;
-            mu4Var.y = z;
-            mu4Var.q(z);
-            if (mu4Var.y) {
-                an.i3(fu4Var, 2500L);
-                mu4Var.A = true;
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        if (a()) {
-            return super.onSingleTapUp(motionEvent);
-        }
-        onSingleTapConfirmed(motionEvent);
-        return true;
+    public iu4(int i) {
+        this.a = wp7.w1(i).d4;
     }
 }

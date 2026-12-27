@@ -1,32 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class dif extends c4 {
-    public static final Parcelable.Creator<dif> CREATOR = new zgf((byte) 14);
-    public final boolean a;
+public final class dif extends nhf {
+    public static final dif w = new dif(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public dif(boolean z) {
-        this.a = z;
+    public dif(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof dif) && this.a == ((dif) obj).a;
+    @Override // java.util.List
+    public final Object get(int i) {
+        ugh.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // v9f
+    public final Object[] r() {
+        return this.r;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        g6h.s(parcel, r);
+    @Override // v9f
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // v9f
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // nhf, v9f
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

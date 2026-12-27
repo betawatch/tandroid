@@ -1,18 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lf2 extends sga {
-    public final /* synthetic */ wf2 H;
+public final class lf2 extends oo {
+    public final /* synthetic */ vf2 p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lf2(wf2 wf2Var, wf2 wf2Var2) {
-        super(wf2Var2);
-        this.H = wf2Var;
+    public lf2(vf2 vf2Var) {
+        this.p = vf2Var;
     }
 
-    @Override // sga
-    public final void d(pce pceVar) {
-        this.H.G3(pceVar);
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        this.p.invalidate();
     }
 }

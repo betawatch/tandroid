@@ -16,9 +16,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ri implements a68, ey2, ve, OnFailureListener, vf9, yvb, n57, uk0 {
+public final /* synthetic */ class ri implements m58, dy2, ve, OnFailureListener, ve9, avb, z47, uk0 {
     public final /* synthetic */ Object a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -33,32 +33,32 @@ public final /* synthetic */ class ri implements a68, ey2, ve, OnFailureListener
         this.e = obj5;
     }
 
-    @Override // vf9
+    @Override // ve9
     public final void a(yk0 yk0Var, List list) {
-        an.h3(new bo7(this.a, (Object) yk0Var, (Object) list, this.b, this.c, this.d, this.e, (byte) 13));
+        an.h3(new mn7(this.a, (Object) yk0Var, (Object) list, this.b, this.c, this.d, this.e, (byte) 13));
     }
 
     @Override // uk0
     public final void b(yk0 yk0Var, List list) {
-        an.h3(new bo7(this.a, (Object) list, this.b, this.c, this.d, (Object) yk0Var, this.e, (byte) 18));
+        an.h3(new mn7(this.a, (Object) list, this.b, this.c, this.d, (Object) yk0Var, this.e, (byte) 18));
     }
 
-    @Override // n57
+    @Override // z47
     public final void c(String str, ArrayList arrayList) {
         TLRPC.TL_availableReaction tL_availableReaction;
-        pja pjaVar = (pja) this.a;
+        pia piaVar = (pia) this.a;
         LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
         HashMap hashMap = (HashMap) this.c;
         ArrayList arrayList2 = (ArrayList) this.d;
         Runnable runnable = (Runnable) this.e;
         for (int i = 0; i < arrayList.size(); i++) {
             try {
-                if (((m57) arrayList.get(i)).a.startsWith("animated_")) {
-                    linkedHashSet.add(Long.valueOf(Long.parseLong(((m57) arrayList.get(i)).a.substring(9))));
+                if (((y47) arrayList.get(i)).a.startsWith("animated_")) {
+                    linkedHashSet.add(Long.valueOf(Long.parseLong(((y47) arrayList.get(i)).a.substring(9))));
                 } else {
-                    int i2 = pjaVar.d0;
-                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((m57) arrayList.get(i)).a)) != null) {
-                        arrayList2.add(jm9.c(tL_availableReaction));
+                    int i2 = piaVar.d0;
+                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((y47) arrayList.get(i)).a)) != null) {
+                        arrayList2.add(kl9.c(tL_availableReaction));
                     }
                 }
             } catch (Exception unused) {
@@ -67,44 +67,44 @@ public final /* synthetic */ class ri implements a68, ey2, ve, OnFailureListener
         runnable.run();
     }
 
-    @Override // ey2
+    @Override // dy2
     public final void e(yk0 yk0Var) {
         Purchase purchase = (Purchase) this.a;
         ArrayList arrayList = (ArrayList) this.b;
         String str = (String) this.c;
         AtomicInteger atomicInteger = (AtomicInteger) this.d;
-        ul7 ul7Var = (ul7) this.e;
+        fl7 fl7Var = (fl7) this.e;
         if (yk0Var.a == 0) {
-            mk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
+            lk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
             arrayList.add(str);
             if (atomicInteger.get() == arrayList.size()) {
-                ul7Var.run();
+                fl7Var.run();
                 return;
             }
             return;
         }
-        mk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + yk0Var.a + " " + yk0Var.c);
+        lk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + yk0Var.a + " " + yk0Var.c);
         arrayList.add(null);
         if (atomicInteger.get() == arrayList.size()) {
-            ul7Var.run();
+            fl7Var.run();
         }
     }
 
-    @Override // a68
-    public final void f(c68 c68Var, int i) {
-        dl.c((z71) this.a, (c68) this.b, (c68) this.c, (c68) this.d, (c68) this.e);
+    @Override // m58
+    public final void f(o58 o58Var, int i) {
+        dl.c((y71) this.a, (o58) this.b, (o58) this.c, (o58) this.d, (o58) this.e);
     }
 
-    @Override // yvb
-    public final void l(float f, Canvas canvas, RectF rectF, boolean z) {
-        c89 c89Var = (c89) this.a;
+    @Override // avb
+    public final void k(float f, Canvas canvas, RectF rectF, boolean z) {
+        d79 d79Var = (d79) this.a;
         RectF rectF2 = (RectF) this.b;
-        vc9 vc9Var = (vc9) this.c;
+        wb9 wb9Var = (wb9) this.c;
         RectF rectF3 = (RectF) this.d;
-        vc9 vc9Var2 = (vc9) this.e;
-        RectF rectF4 = vc9Var.m;
+        wb9 wb9Var2 = (wb9) this.e;
+        RectF rectF4 = wb9Var.m;
         rectF2.set(rectF4);
-        RectF rectF5 = vc9Var2.m;
+        RectF rectF5 = wb9Var2.m;
         rectF3.set(rectF5);
         rectF4.set(rectF);
         try {
@@ -116,9 +116,9 @@ public final /* synthetic */ class ri implements a68, ey2, ve, OnFailureListener
             rectF5.set(centerX - width2, centerY - height, centerX + width2, centerY + height);
         } catch (Exception unused) {
         }
-        q79 q79Var = (q79) c89Var.b;
+        r69 r69Var = (r69) d79Var.b;
         int i = ProfileStoriesView.w0;
-        q79Var.a(canvas, vc9Var, vc9Var2);
+        r69Var.a(canvas, wb9Var, wb9Var2);
         rectF4.set(rectF2);
         rectF5.set(rectF3);
     }
@@ -128,27 +128,27 @@ public final /* synthetic */ class ri implements a68, ey2, ve, OnFailureListener
         p01 p01Var = (p01) this.a;
         boolean[] zArr = (boolean[]) this.b;
         o01 o01Var = (o01) this.c;
-        qhe qheVar = (qhe) this.d;
+        ege egeVar = (ege) this.d;
         df[] dfVarArr = (df[]) this.e;
         zArr[0] = true;
         p01Var.h(p01Var.x, o01Var, true);
-        qheVar.a(Boolean.TRUE);
+        egeVar.a(Boolean.TRUE);
         dfVarArr[0].dismiss();
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        t45 t45Var = (t45) this.a;
-        p45 p45Var = (p45) this.b;
-        a73 a73Var = (a73) this.c;
+        s45 s45Var = (s45) this.a;
+        o45 o45Var = (o45) this.b;
+        z63 z63Var = (z63) this.c;
         Executor executor = (Executor) this.d;
         CancellationSignal cancellationSignal = (CancellationSignal) this.e;
         exc.getClass();
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        t45Var.getClass();
-        for (c73 c73Var : t45Var.a) {
+        s45Var.getClass();
+        for (b73 b73Var : s45Var.a) {
         }
         Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
-        new h73(p45Var.e).g(t45Var, cancellationSignal, executor, a73Var);
+        new g73(o45Var.e).g(s45Var, cancellationSignal, executor, z63Var);
     }
 }

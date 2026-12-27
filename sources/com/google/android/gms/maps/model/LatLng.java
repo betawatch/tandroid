@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class LatLng extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLng> CREATOR = new mag((byte) 6);
+    public static final Parcelable.Creator<LatLng> CREATOR = new y8g((byte) 6);
     public final double a;
     public final double b;
 
@@ -43,11 +43,11 @@ public final class LatLng extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 8);
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 2, 8);
         parcel.writeDouble(this.a);
-        g6h.q(parcel, 3, 8);
+        s4h.q(parcel, 3, 8);
         parcel.writeDouble(this.b);
-        g6h.s(parcel, r);
+        s4h.s(parcel, r);
     }
 }

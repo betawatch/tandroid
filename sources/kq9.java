@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface kq9 {
-    int a();
+public final class kq9 extends p13 {
+    public ex7 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ lq9 c;
+    public int d;
 
-    void b(jq9 jq9Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kq9(lq9 lq9Var, p13 p13Var) {
+        super(p13Var);
+        this.c = lq9Var;
+    }
 
-    void c();
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(this);
+    }
 }

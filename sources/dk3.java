@@ -1,37 +1,144 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dk3 implements ik3 {
+public final /* synthetic */ class dk3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
+    public final /* synthetic */ fk3 b;
     public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+    public final /* synthetic */ gk3 d;
 
-    public /* synthetic */ dk3(gk3 gk3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public /* synthetic */ dk3(fk3 fk3Var, Runnable runnable, gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = gk3Var;
+        this.b = fk3Var;
         this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.d = gk3Var;
     }
 
-    @Override // ik3
-    public final ScheduledFuture b(hk3 hk3Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        gk3 gk3Var = this.b;
+        final gk3 gk3Var = this.d;
+        final Runnable runnable = this.c;
+        fk3 fk3Var = this.b;
         switch (b) {
             case 0:
-                return gk3Var.b.scheduleAtFixedRate(new ek3(gk3Var, runnable, hk3Var, (byte) 0), this.d, this.e, this.f);
+                final byte b2 = 0;
+                fk3Var.a.execute(new Runnable() { // from class: bk3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        gk3 gk3Var2 = gk3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ik3) gk3Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ik3) gk3Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ik3 ik3Var = (ik3) gk3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ik3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ik3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 2;
+                fk3Var.a.execute(new Runnable() { // from class: bk3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        gk3 gk3Var2 = gk3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ik3) gk3Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ik3) gk3Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ik3 ik3Var = (ik3) gk3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ik3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ik3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
             default:
-                return gk3Var.b.scheduleWithFixedDelay(new ek3(gk3Var, runnable, hk3Var, (byte) 2), this.d, this.e, this.f);
+                final byte b4 = 1;
+                fk3Var.a.execute(new Runnable() { // from class: bk3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        gk3 gk3Var2 = gk3Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((ik3) gk3Var2.b).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((ik3) gk3Var2.b).l(e2);
+                                    return;
+                                }
+                            default:
+                                ik3 ik3Var = (ik3) gk3Var2.b;
+                                try {
+                                    runnable2.run();
+                                    ik3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    ik3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

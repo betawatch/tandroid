@@ -1,57 +1,71 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tc1 implements xk6 {
-    public final WeakReference a;
-    public final sc1 b = new sc1(this);
+public final class tc1 {
+    public ArrayList a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public tc1(rc1 rc1Var) {
-        this.a = new WeakReference(rc1Var);
-    }
-
-    @Override // xk6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        rc1 rc1Var = (rc1) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && rc1Var != null) {
-            rc1Var.a = null;
-            rc1Var.b = null;
-            rc1Var.c.k(null);
+    public final String a(String str) {
+        String str2;
+        String str3;
+        String str4;
+        String str5 = null;
+        if (str.startsWith(this.b)) {
+            str4 = this.b;
+            str3 = str.substring(str4.length());
+        } else {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    str2 = null;
+                    break;
+                }
+                Object obj = arrayList.get(i);
+                i++;
+                str2 = (String) obj;
+                if (str.startsWith(str2)) {
+                    break;
+                }
+            }
+            if (str2 != null) {
+                str3 = str.substring(str2.length());
+                str4 = null;
+                str5 = str2;
+            } else {
+                str3 = str;
+                str4 = null;
+            }
         }
-        return cancel;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof u3;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            String a = ((r8a) obj2).a(str3, str4, str5, true);
+            if (a != null) {
+                return a;
+            }
+        }
+        ArrayList arrayList3 = this.e;
+        int size3 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList3.get(i3);
+            i3++;
+            String a2 = ((r8a) obj3).a(str3, str4, str5, false);
+            if (a2 != null) {
+                return a2;
+            }
+        }
+        return (str4 == null || str3.length() == 0) ? str : cz6.n(str4, " ", str3);
     }
 }

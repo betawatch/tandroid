@@ -14,15 +14,15 @@ import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class e10 extends o04 {
+public final class e10 extends n04 {
     public final /* synthetic */ byte i2;
     public final /* synthetic */ Object j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e10(Context context, krd krdVar, Drawable drawable) {
-        super(context, krdVar);
+    public e10(Context context, bqd bqdVar, Drawable drawable) {
+        super(context, bqdVar);
         this.i2 = (byte) 0;
         this.j2 = drawable;
     }
@@ -42,7 +42,7 @@ public final class e10 extends o04 {
         }
     }
 
-    @Override // s04
+    @Override // r04
     public final int e() {
         switch (this.i2) {
             case 1:
@@ -57,7 +57,7 @@ public final class e10 extends o04 {
     public final void invalidate() {
         switch (this.i2) {
             case 3:
-                if (!tu5.b) {
+                if (!ru5.b) {
                     super.invalidate();
                     break;
                 }
@@ -77,7 +77,7 @@ public final class e10 extends o04 {
                 return onCreateInputConnection;
             case 2:
                 InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((vy8) this.j2).s) {
+                if (((vx8) this.j2).s) {
                     editorInfo.imeOptions &= -1073741825;
                 }
                 return onCreateInputConnection2;
@@ -93,12 +93,12 @@ public final class e10 extends o04 {
         switch (b) {
             case 2:
                 super.onFocusChanged(z, i, rect);
-                ((vy8) obj).j(z);
+                ((vx8) obj).j(z);
                 break;
             case 3:
                 if (z) {
-                    ((hia) obj).J.o();
-                    an.i3(new dja(this, (byte) 0), 200L);
+                    ((hha) obj).J.o();
+                    an.i3(new dia(this, (byte) 0), 200L);
                 }
                 super.onFocusChanged(z, i, rect);
                 break;
@@ -108,12 +108,12 @@ public final class e10 extends o04 {
         }
     }
 
-    @Override // s04, android.view.View
+    @Override // r04, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         switch (this.i2) {
             case 1:
                 super.onSizeChanged(i, i2, i3, i4);
-                postOnAnimation(new jr1(this, (byte) 1));
+                postOnAnimation(new ir1(this, (byte) 1));
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -121,7 +121,7 @@ public final class e10 extends o04 {
         }
     }
 
-    @Override // o04, android.widget.EditText, android.widget.TextView
+    @Override // n04, android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
         ClipData primaryClip;
         switch (this.i2) {
@@ -142,7 +142,7 @@ public final class e10 extends o04 {
                     if (!TextUtils.isEmpty(sb)) {
                         arrayList.add(sb);
                     }
-                    if (((vy8) this.j2).m(arrayList)) {
+                    if (((vx8) this.j2).m(arrayList)) {
                     }
                 }
                 break;
@@ -159,16 +159,16 @@ public final class e10 extends o04 {
             case 2:
                 if (isEnabled()) {
                     if (motionEvent.getAction() == 1) {
-                        ((vy8) obj).l(this);
+                        ((vx8) obj).l(this);
                     }
                     break;
                 }
                 break;
             case 3:
-                if (motionEvent.getAction() != 1 || !((hia) obj).J.s()) {
+                if (motionEvent.getAction() != 1 || !((hha) obj).J.s()) {
                     break;
                 } else {
-                    an.i3(new dja(this, b2), 200L);
+                    an.i3(new dia(this, b2), 200L);
                     break;
                 }
                 break;
@@ -176,12 +176,12 @@ public final class e10 extends o04 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // o04, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // n04, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
         switch (this.i2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback, i);
-                ((vy8) this.j2).h(this, startActionMode);
+                ((vx8) this.j2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback, i);
@@ -189,18 +189,18 @@ public final class e10 extends o04 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e10(FrameLayout frameLayout, Context context, krd krdVar, byte b) {
-        super(context, krdVar);
+    public /* synthetic */ e10(FrameLayout frameLayout, Context context, bqd bqdVar, byte b) {
+        super(context, bqdVar);
         this.i2 = b;
         this.j2 = frameLayout;
     }
 
-    @Override // o04, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // n04, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback) {
         switch (this.i2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback);
-                ((vy8) this.j2).h(this, startActionMode);
+                ((vx8) this.j2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback);

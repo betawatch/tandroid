@@ -1,20 +1,37 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mef extends BasePendingResult {
-    public final Status o;
+public final class mef implements wp {
+    public static final mef c;
+    public final boolean a;
+    public final String b;
 
-    public mef(Status status) {
-        super(null);
-        this.o = status;
+    static {
+        m7b m7bVar = new m7b((byte) 14, false);
+        m7bVar.b = Boolean.FALSE;
+        c = new mef(m7bVar);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final qv9 d(Status status) {
-        return this.o;
+    public mef(m7b m7bVar) {
+        this.a = ((Boolean) m7bVar.b).booleanValue();
+        this.b = (String) m7bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof mef)) {
+            return false;
+        }
+        mef mefVar = (mef) obj;
+        return m1h.a(null, null) && this.a == mefVar.a && m1h.a(this.b, mefVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

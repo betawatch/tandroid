@@ -1,53 +1,16 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vx5 implements kt7 {
-    public final byte[] a;
-    public final String b;
-    public final String c;
+public final class vx5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    public vx5(byte[] bArr, String str, String str2) {
-        this.a = bArr;
-        this.b = str;
-        this.c = str2;
-    }
-
-    @Override // kt7
-    public final cx4 a() {
-        return null;
-    }
-
-    @Override // kt7
-    public final void b(r67 r67Var) {
-        String str = this.b;
-        if (str != null) {
-            r67Var.a = str;
-        }
-    }
-
-    @Override // kt7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vx5.class != obj.getClass()) {
-            return false;
-        }
-        return Arrays.equals(this.a, ((vx5) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return ayb.j(ayb.m("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
+    /* JADX WARN: Multi-variable type inference failed */
+    public vx5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

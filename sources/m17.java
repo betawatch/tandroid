@@ -1,84 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.Parcel;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class m17 {
-    public l17 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public vh7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public v17 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public sje s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class m17 extends Binder implements jw5 {
+    public final WeakReference a;
 
-    public abstract String a();
+    public m17() {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(null);
+    }
 
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
+    @Override // jw5
+    public final void g(int i) {
+        if (this.a.get() == null) {
+            return;
         }
-        sje sjeVar = this.s;
-        if (sjeVar != null && (sjeVar.u || sjeVar.a > 0 || sjeVar.b > 0)) {
+        mvd.f();
+    }
+
+    @Override // jw5
+    public final void i(int i) {
+        if (this.a.get() == null) {
+            return;
+        }
+        mvd.f();
+    }
+
+    @Override // jw5
+    public final void j(nv8 nv8Var) {
+        if (this.a.get() == null) {
+            return;
+        }
+        mvd.f();
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 3) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            j(parcel.readInt() != 0 ? nv8.CREATOR.createFromParcel(parcel) : null);
             return true;
         }
-        l17 l17Var = this.A;
-        return ((l17Var == null || l17Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
+        if (i == 9) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            g(parcel.readInt());
+            return true;
+        }
+        if (i == 1598968902) {
+            parcel2.getClass();
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        WeakReference weakReference = this.a;
+        switch (i) {
+            case 11:
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                parcel.readInt();
+                if (weakReference.get() != null) {
+                    mvd.f();
+                    return false;
+                }
+                return true;
+            case 12:
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                i(parcel.readInt());
+                return true;
+            case 13:
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                if (weakReference.get() != null) {
+                    mvd.f();
+                    return false;
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? pxa.d1 : bool.booleanValue();
-    }
-
-    public boolean d() {
-        return (this instanceof t17) && ((t17) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

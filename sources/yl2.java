@@ -1,27 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class yl2 implements pn6 {
-    public final long a = kn6.h.getAndIncrement();
-    public final kc3 b;
-    public final byte c;
-    public final cx4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final jlb r;
+import java.util.Arrays;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yl2(ec3 ec3Var, kc3 kc3Var, int i, cx4 cx4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new jlb(ec3Var);
-        this.b = kc3Var;
-        this.c = i;
-        this.d = cx4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class yl2 implements bga {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
+
+    public yl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+        }
+    }
+
+    @Override // bga
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // bga
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // bga
+    public final aga e(long j) {
+        long[] jArr = this.e;
+        int f = ufe.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        dga dgaVar = new dga(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new aga(dgaVar, dgaVar);
+        }
+        int i = f + 1;
+        return new aga(dgaVar, new dga(jArr[i], jArr2[i]));
+    }
+
+    @Override // bga
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

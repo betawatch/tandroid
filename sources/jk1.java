@@ -1,58 +1,111 @@
 // default package
 
 import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jk1 extends no9 {
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ krd d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ lk1 f;
+public final class jk1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final o71 r;
+    public boolean s;
+    public final go w;
+    public final /* synthetic */ kk1 x;
 
-    public jk1(lk1 lk1Var, Activity activity, krd krdVar, int i) {
-        this.f = lk1Var;
-        this.c = activity;
-        this.d = krdVar;
-        this.e = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jk1(kk1 kk1Var, Activity activity) {
+        super(activity);
+        this.x = kk1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new o71(this);
+        this.w = new go(this, 0L, 320L, c93.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
-
-    @Override // to9
-    public final int b() {
-        bq7 bq7Var = kq7.w1(this.e).K3;
-        if (bq7Var == null) {
-            return 0;
+    public final void a(mp7 mp7Var) {
+        bqd bqdVar = this.x.a;
+        boolean a = bqdVar != null ? bqdVar.a() : fqd.I.o();
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (a && mp7Var.g() != mp7Var.f() && mp7Var.i() == mp7Var.f()) {
+            paint2.setColor(mp7Var.e(1, bqdVar));
+            paint.setColor(mp7Var.e(0, bqdVar));
+        } else {
+            paint2.setColor(mp7Var.e(0, bqdVar));
+            paint.setColor(mp7Var.e(1, bqdVar));
         }
-        return bq7Var.c.size();
+        this.d.setColor(mp7Var.e(2, bqdVar));
+        this.h = mp7Var.g() != mp7Var.f();
+        this.n = mp7Var.i() != mp7Var.f();
     }
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        kk1 kk1Var = (kk1) pp9Var.a;
-        qsd.h(ord.X5, this.d, kk1Var);
-        boolean z = i == this.f.e;
-        kk1Var.s = z;
-        kk1Var.w.g(z, true);
-        kk1Var.invalidate();
-        bq7 bq7Var = kq7.w1(this.e).K3;
-        if (bq7Var != null) {
-            ArrayList arrayList = bq7Var.c;
-            if (i < 0 || i >= arrayList.size()) {
-                return;
-            }
-            kk1Var.a((aq7) arrayList.get(i));
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
         }
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = an.P;
+            rectF.set((getMeasuredWidth() - an.M(12.4f)) / 2.0f, (getMeasuredHeight() - an.M(12.4f)) / 2.0f, (an.M(12.4f) + getMeasuredWidth()) / 2.0f, (an.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, an.M(2.33f), an.M(2.33f), this.d);
+            canvas.restore();
+        }
+        float e = this.w.e(this.s);
+        if (e > 0.0f) {
+            float O = an.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, an.V1((paint.getStrokeWidth() * 0.5f) + an.M(20.0f), an.M(20.0f) - (paint.getStrokeWidth() * 2.0f), e), paint);
+        }
+        canvas.restore();
     }
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        return new yn9(new kk1(this.f, this.c));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(an.M(56.0f), an.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, an.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
+    }
+
+    @Override // android.view.View
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

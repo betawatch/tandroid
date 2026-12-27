@@ -1,43 +1,47 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Typeface;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z98 b;
+public final class x98 extends y98 {
+    public final n7 P;
 
-    public /* synthetic */ x98(z98 z98Var, byte b) {
-        this.a = b;
-        this.b = z98Var;
+    public x98(Context context) {
+        super(context, null);
+        n7 n7Var = new n7((byte) 5, context, this);
+        this.P = n7Var;
+        n7Var.setTextSize(1, 18.0f);
+        hrd.X(n7Var, fqd.A6, null);
+        hrd.D(n7Var, fqd.B6, null);
+        n7Var.setBackground(null);
+        n7Var.setSingleLine(true);
+        n7Var.setInputType(1);
+        n7Var.setTypeface(Typeface.DEFAULT);
+        hrd.l(n7Var, 30, fqd.f6, null);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setPadding(an.M(15.0f), 0, an.M(15.0f), 0);
+        e(n7Var);
+        addView(n7Var, hyg.e(-1, -2, 16));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z98 z98Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = z98Var.q1;
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
-                break;
-            case 1:
-                mab mabVar = z98Var.m1;
-                if (mabVar != null) {
-                    mabVar.run();
-                }
-                z98Var.dismiss();
-                break;
-            default:
-                int i = z98Var.a;
-                String str = z98Var.k1.slug;
-                HashMap hashMap = b98.a;
-                at7 b0 = at7.b0(i);
-                b0.a.b(new vq7(b0, str, (byte) 12));
-                break;
+    public EditTextBoldCursor getEditText() {
+        return this.P;
+    }
+
+    public void setHint(String str) {
+        setText(str);
+    }
+
+    @Override // y98, ypd
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
     }
 }

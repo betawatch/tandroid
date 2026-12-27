@@ -1,39 +1,35 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class rkb {
-    public boolean a;
-    public String b;
-    public long c;
-    public on1 d;
-    public on1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+    public final String a;
+    public final v06 b;
+    public final v06 c;
+    public final v06 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rkb(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public rkb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = v06.b(hashMap);
+        this.c = v06.b(hashMap2);
+        this.d = v06.b(hashMap3);
     }
 
-    public final void a(int i, int i2, int i3, ihe iheVar) {
-        if (this.k) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.k = true;
-        rhd rhdVar = new rhd();
-        rhdVar.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(rhdVar, new x3b(this, iheVar, (byte) 8), null, null, 0, i3, 1, true), i2);
+        if (!(obj instanceof rkb)) {
+            return false;
+        }
+        rkb rkbVar = (rkb) obj;
+        return Objects.equals(this.a, rkbVar.a) && this.b.equals(rkbVar.b) && this.c.equals(rkbVar.c) && this.d.equals(rkbVar.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

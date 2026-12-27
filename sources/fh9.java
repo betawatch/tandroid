@@ -1,48 +1,82 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class fh9 extends sg9 {
-    public final /* synthetic */ hh9 Q;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class fh9 implements mk4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public eh9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fh9(hh9 hh9Var, Activity activity, int i, eh9 eh9Var) {
-        super(activity, i, eh9Var);
-        this.Q = hh9Var;
+    public fh9(File file) {
+        this.a = file;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        hh9 hh9Var = this.Q;
-        float min = Math.min(height, hh9Var.w - (getTranslationY() + getTop()));
-        k54 k54Var = hh9Var.y;
-        if (k54Var != null) {
-            k54Var.K = min;
-        }
-        hh9Var.O = min;
-        if (k54Var != null) {
-            k54Var.b0 = hh9Var.s - k54Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
+    @Override // mk4
+    public final void b() {
+        sr2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        hh9 hh9Var = this.Q;
-        vh9 vh9Var = hh9Var.d;
-        if (vh9Var == null || (vh9Var.p1 <= 0.5f && vh9Var.o1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
+    @Override // mk4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String c() {
+        vh0 vh0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new eh9(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+                }
+            }
+            eh9 eh9Var = this.b;
+            if (eh9Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (eh9Var.c != 0) {
+                    bh9 bh9Var = eh9Var.e;
+                    int i2 = bh9Var.b;
+                    int i3 = eh9Var.d.b;
+                    int i4 = bh9Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + eh9Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    eh9Var.a(new si4(bArr2, iArr, (byte) 23));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                vh0Var = new vh0(iArr[0], bArr2);
+                if (vh0Var != null) {
+                    bArr = null;
+                } else {
+                    int i5 = vh0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(vh0Var.a, 0, bArr, 0, i5);
+                }
+                if (bArr == null) {
+                    return new String(bArr, c);
+                }
+                return null;
+            }
         }
-        if (motionEvent.getActionMasked() == 1) {
-            vh9 vh9Var2 = hh9Var.d;
-            vh9Var2.p1 = 0.0f;
-            vh9Var2.invalidate();
+        vh0Var = null;
+        if (vh0Var != null) {
         }
-        return true;
+        if (bArr == null) {
+        }
     }
 }

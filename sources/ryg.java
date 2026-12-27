@@ -1,27 +1,80 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ryg extends c4 {
-    public static final Parcelable.Creator<ryg> CREATOR = new ltg((byte) 17);
-    public Bundle a;
-    public ig4[] b;
-    public int c;
-    public px2 d;
+public abstract class ryg {
+    public static void a(dxb dxbVar, int i, ey2 ey2Var) {
+        long u = dxbVar.u(i);
+        List C = dxbVar.C(u);
+        if (C.isEmpty()) {
+            return;
+        }
+        if (i == dxbVar.Q() - 1) {
+            ujd.a();
+            return;
+        }
+        long u2 = dxbVar.u(i + 1) - dxbVar.u(i);
+        if (u2 > 0) {
+            ey2Var.accept(new h93(u, u2, C));
+        }
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.b(parcel, 1, this.a);
-        g6h.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        g6h.k(parcel, 4, this.d, i);
-        g6h.s(parcel, r);
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(dxb dxbVar, mxb mxbVar, ey2 ey2Var) {
+        int d;
+        boolean z;
+        int i;
+        long j = mxbVar.a;
+        if (j == -9223372036854775807L) {
+            d = 0;
+        } else {
+            d = dxbVar.d(j);
+            if (d == -1) {
+                d = dxbVar.Q();
+            }
+            if (d > 0 && dxbVar.u(d - 1) == j) {
+                d--;
+            }
+        }
+        if (j != -9223372036854775807L && d < dxbVar.Q()) {
+            List C = dxbVar.C(j);
+            long u = dxbVar.u(d);
+            if (!C.isEmpty()) {
+                long j2 = mxbVar.a;
+                if (j2 < u) {
+                    ey2Var.accept(new h93(j2, u - j2, C));
+                    z = true;
+                    for (i = d; i < dxbVar.Q(); i++) {
+                        a(dxbVar, i, ey2Var);
+                    }
+                    if (mxbVar.b) {
+                        return;
+                    }
+                    if (z) {
+                        d--;
+                    }
+                    for (int i2 = 0; i2 < d; i2++) {
+                        a(dxbVar, i2, ey2Var);
+                    }
+                    if (z) {
+                        ey2Var.accept(new h93(dxbVar.u(d), j - dxbVar.u(d), dxbVar.C(j)));
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+        z = false;
+        while (i < dxbVar.Q()) {
+        }
+        if (mxbVar.b) {
+        }
     }
 }

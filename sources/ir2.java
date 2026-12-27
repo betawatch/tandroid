@@ -1,67 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ir2 implements k15 {
-    public final /* synthetic */ byte a;
+import java.io.Serializable;
 
-    public /* synthetic */ ir2(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ir2 implements b23, Serializable {
+    public final b23 a;
+    public final z13 b;
+
+    public ir2(z13 z13Var, b23 b23Var) {
+        b23Var.getClass();
+        this.a = b23Var;
+        this.b = z13Var;
     }
 
-    @Override // k15
-    public final Object invoke(Object obj, Object obj2) {
-        jr2 jr2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                a23 a23Var = (a23) obj2;
-                str.getClass();
-                a23Var.getClass();
-                if (str.length() == 0) {
-                    return a23Var.toString();
-                }
-                return str + ", " + a23Var;
-            case 1:
-                c23 c23Var = (c23) obj;
-                a23 a23Var2 = (a23) obj2;
-                c23Var.getClass();
-                a23Var2.getClass();
-                c23 minusKey = c23Var.minusKey(a23Var2.getKey());
-                p94 p94Var = p94.a;
-                if (minusKey == p94Var) {
-                    return a23Var2;
-                }
-                sr5 sr5Var = sr5.a;
-                f23 f23Var = (f23) minusKey.get(sr5Var);
-                if (f23Var == null) {
-                    jr2Var = new jr2(a23Var2, minusKey);
-                } else {
-                    c23 minusKey2 = minusKey.minusKey(sr5Var);
-                    if (minusKey2 == p94Var) {
-                        return new jr2(f23Var, a23Var2);
-                    }
-                    jr2Var = new jr2(f23Var, new jr2(a23Var2, minusKey2));
-                }
-                return jr2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((c23) obj).plus((a23) obj2);
-            case 4:
-                return ((c23) obj).plus((a23) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                zwd.f();
-                return null;
-            default:
-                return (bvd) obj;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof ir2) {
+            ir2 ir2Var = (ir2) obj;
+            int i = 2;
+            ir2 ir2Var2 = ir2Var;
+            int i2 = 2;
+            while (true) {
+                b23 b23Var = ir2Var2.a;
+                ir2Var2 = b23Var instanceof ir2 ? (ir2) b23Var : null;
+                if (ir2Var2 == null) {
+                    break;
+                }
+                i2++;
+            }
+            ir2 ir2Var3 = this;
+            while (true) {
+                b23 b23Var2 = ir2Var3.a;
+                ir2Var3 = b23Var2 instanceof ir2 ? (ir2) b23Var2 : null;
+                if (ir2Var3 == null) {
+                    break;
+                }
+                i++;
+            }
+            if (i2 == i) {
+                while (true) {
+                    z13 z13Var = this.b;
+                    if (!g46.a(ir2Var.get(z13Var.getKey()), z13Var)) {
+                        z = false;
+                        break;
+                    }
+                    b23 b23Var3 = this.a;
+                    if (!(b23Var3 instanceof ir2)) {
+                        b23Var3.getClass();
+                        z13 z13Var2 = (z13) b23Var3;
+                        z = g46.a(ir2Var.get(z13Var2.getKey()), z13Var2);
+                        break;
+                    }
+                    this = (ir2) b23Var3;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // b23
+    public final Object fold(Object obj, j15 j15Var) {
+        return j15Var.invoke(this.a.fold(obj, j15Var), this.b);
+    }
+
+    @Override // b23
+    public final z13 get(a23 a23Var) {
+        a23Var.getClass();
+        while (true) {
+            z13 z13Var = this.b.get(a23Var);
+            if (z13Var != null) {
+                return z13Var;
+            }
+            b23 b23Var = this.a;
+            if (!(b23Var instanceof ir2)) {
+                return b23Var.get(a23Var);
+            }
+            this = (ir2) b23Var;
+        }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override // b23
+    public final b23 minusKey(a23 a23Var) {
+        a23Var.getClass();
+        z13 z13Var = this.b;
+        z13 z13Var2 = z13Var.get(a23Var);
+        b23 b23Var = this.a;
+        if (z13Var2 != null) {
+            return b23Var;
+        }
+        b23 minusKey = b23Var.minusKey(a23Var);
+        return minusKey == b23Var ? this : minusKey == o94.a ? z13Var : new ir2(z13Var, minusKey);
+    }
+
+    @Override // b23
+    public final b23 plus(b23 b23Var) {
+        b23Var.getClass();
+        return b23Var == o94.a ? this : (b23) b23Var.fold(this, new hr2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new hr2((byte) 0))) + ']';
     }
 }

@@ -1,34 +1,29 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ch3 extends jc4 implements Executor {
-    public static final ch3 c = new ch3();
-    public static final f23 d;
+public final /* synthetic */ class ch3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kh3 b;
 
-    static {
-        gee geeVar = gee.c;
-        int i = g1c.a;
-        if (64 >= i) {
-            i = 64;
+    public /* synthetic */ ch3(kh3 kh3Var, qo9 qo9Var, byte b) {
+        this.a = b;
+        this.b = kh3Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        kh3 kh3Var = this.b;
+        switch (b) {
+            case 0:
+                kh3Var.Q();
+                break;
+            default:
+                kh3Var.M();
+                break;
         }
-        d = geeVar.f(u7h.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        d(p94.a, runnable);
-    }
-
-    @Override // f23
-    public final String toString() {
-        return "Dispatchers.IO";
     }
 }

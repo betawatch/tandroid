@@ -1,73 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class alh extends lnd implements dj0 {
-    public TaskCompletionSource d;
-    public final /* synthetic */ dtf[] e;
+public final class alh extends zoh {
+    private static final alh zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public alh(dtf[] dtfVarArr) {
-        super(null, false, 9004);
-        this.e = dtfVarArr;
+    static {
+        alh alhVar = new alh();
+        zzb = alhVar;
+        zoh.e(alh.class, alhVar);
     }
 
-    @Override // dj0
-    public final void a(qv9 qv9Var) {
-        Exception zq4Var;
-        Status status = (Status) qv9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
+    @Override // zoh
+    public final Object h(int i, zoh zohVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        String str = status.b;
-        if (str == null || str.isEmpty()) {
-            str = "User Action indexing error, please try again.";
+        if (i2 == 2) {
+            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", nch.H, "zzf", "zzg"});
         }
-        switch (status.a) {
-            case 17510:
-                zq4Var = new zq4(str);
-                break;
-            case 17511:
-                zq4Var = new zq4(str);
-                break;
-            case 17512:
-            default:
-                zq4Var = new uq4(str);
-                break;
-            case 17513:
-                zq4Var = new zq4(str);
-                break;
-            case 17514:
-                zq4Var = new ehf(str);
-                break;
+        if (i2 == 3) {
+            return new alh();
         }
-        taskCompletionSource.setException(zq4Var);
-    }
-
-    @Override // lnd
-    public final void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        mhf mhfVar = (mhf) ((kif) sb5Var).k();
-        ia3 ia3Var = new ia3(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = nsf.a;
-        obtain.writeStrongBinder(ia3Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            mhfVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+        if (i2 == 4) {
+            return new zih(zzb);
         }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -2,9 +2,9 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vv extends f9h {
+public final class vv extends r7h {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -13,7 +13,7 @@ public final class vv extends f9h {
         this.b = oVar;
     }
 
-    @Override // f9h
+    @Override // r7h
     public final void a(boolean z) {
         byte b = this.a;
         o oVar = this.b;
@@ -34,12 +34,12 @@ public final class vv extends f9h {
         }
     }
 
-    @Override // f9h
+    @Override // r7h
     public final void b() {
         switch (this.a) {
             case 0:
                 if (an.H3()) {
-                    new x51(this.b.k0, null).i(qo6.M0(2131743643, null)).j();
+                    new w51(this.b.k0, null).i(oo6.M0(2131743643, null)).j();
                     break;
                 }
                 break;

@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class qhh {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = vhh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    po6.j(ayb.i(i2, "negative size: "));
-                    return;
-                }
-                a = vhh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class qhh extends p9f {
+    public final ax5 Z(h68 h68Var, String str, int i) {
+        Parcel R = R();
+        vqf.b(R, h68Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        ax5 T = h68.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : vhh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public final ax5 a0(h68 h68Var, String str, int i) {
+        Parcel R = R();
+        vqf.b(R, h68Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        ax5 T = h68.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return vhh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return vhh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        po6.j(ayb.i(i2, "negative size: "));
-        return null;
+    public final ax5 b0(h68 h68Var, String str, boolean z, long j) {
+        Parcel R = R();
+        vqf.b(R, h68Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        ax5 T = h68.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final ax5 c0(h68 h68Var, String str, int i, h68 h68Var2) {
+        Parcel R = R();
+        vqf.b(R, h68Var);
+        R.writeString(str);
+        R.writeInt(i);
+        vqf.b(R, h68Var2);
+        Parcel P = P(R, 8);
+        ax5 T = h68.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

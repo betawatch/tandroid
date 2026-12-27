@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-final class zzel extends b0c implements k15 {
+final class zzel extends uyb implements j15 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,23 +12,23 @@ final class zzel extends b0c implements k15 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, p13 p13Var) {
-        super(2, p13Var);
+    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, o13 o13Var) {
+        super(2, o13Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
     @Override // hi0
-    public final p13 create(Object obj, p13 p13Var) {
-        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, p13Var);
+    public final o13 create(Object obj, o13 o13Var) {
+        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, o13Var);
         zzelVar.zze = obj;
         return zzelVar;
     }
 
-    @Override // k15
+    @Override // j15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzel) create((zzhk) obj, (p13) obj2)).invokeSuspend(rde.a);
+        return ((zzel) create((zzhk) obj, (o13) obj2)).invokeSuspend(fce.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0042, code lost:
@@ -50,13 +50,13 @@ final class zzel extends b0c implements k15 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        l23 l23Var = l23.a;
+        k23 k23Var = k23.a;
         try {
         } catch (zzcg e) {
-            obj = q5h.a(e.zzc());
+            obj = c4h.a(e.zzc());
         }
         if (i == 0) {
-            q5h.b(obj);
+            c4h.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzeq zzeqVar = this.zzb;
             long j = this.zzc;
@@ -66,11 +66,11 @@ final class zzel extends b0c implements k15 {
             obj = new zzhf(9, new zzeo(zzeqVar, j, recaptchaAction, null), null);
         } else {
             if (i != 1) {
-                q5h.b(obj);
-                return new pv9(obj);
+                c4h.b(obj);
+                return new qu9(obj);
             }
             zzhkVar = (zzhk) this.zze;
-            q5h.b(obj);
+            c4h.b(obj);
         }
         this.zze = null;
         this.zza = 2;

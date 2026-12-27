@@ -1,100 +1,47 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class due implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lue b;
+public final class due extends un6 {
+    public final Paint M;
+    public final /* synthetic */ fue N;
 
-    public /* synthetic */ due(lue lueVar, byte b) {
-        this.a = b;
-        this.b = lueVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public due(fue fueVar, bqd bqdVar) {
+        super(bqdVar);
+        this.N = fueVar;
+        Paint paint = new Paint(1);
+        this.M = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        oue oueVar;
-        int M0;
-        byte b = this.a;
-        byte b2 = 0;
-        lue lueVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                if (lueVar.c == 3 && (oueVar = lueVar.h) != null) {
-                    oueVar.setBusy(false);
-                    if (str != null && !str.trim().isEmpty()) {
-                        lueVar.n = str;
-                        lueVar.h.r(str);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!lueVar.n.trim().isEmpty()) {
-                    c cVar = lueVar.b;
-                    String trim = lueVar.n.trim();
-                    if (!trim.isEmpty() && lueVar.h != null) {
-                        an.r(lueVar.s0);
-                        an.r(lueVar.r0);
-                        Drawable drawable = null;
-                        if (zah.a == lueVar) {
-                            zah.a = null;
-                        }
-                        ru3 ru3Var = lueVar.f;
-                        if (ru3Var != null) {
-                            ru3Var.c();
-                            lueVar.f = null;
-                        }
-                        et3 et3Var = lueVar.d;
-                        if (et3Var != null) {
-                            et3Var.d();
-                            lueVar.d = null;
-                        }
-                        lueVar.e = null;
-                        lueVar.c = (byte) 3;
-                        mk4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        lueVar.h.setListening(false);
-                        cVar.e();
-                        if (lueVar.N == null) {
-                            lueVar.N = trim;
-                        }
-                        boolean z = obj instanceof hs3;
-                        lueVar.h.setStyleLabel(z ? ((hs3) obj).a() : null);
-                        oue oueVar2 = lueVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            hs3 hs3Var = (hs3) obj;
-                            long j = hs3Var.b;
-                            if (j != 0) {
-                                drawable = pn.m(chatActivityEnterView.U, j, null, 2);
-                            } else if (hs3Var.d) {
-                                drawable = new ud(chatActivityEnterView.getContext());
-                                if (ord.I.o()) {
-                                    M0 = -1;
-                                } else {
-                                    int i = ord.A6;
-                                    float f = ChatActivityEnterView.s9;
-                                    M0 = chatActivityEnterView.M0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        oueVar2.setStyleIcon(drawable);
-                        lueVar.h.setReview(true);
-                        lueVar.h.setBusy(true);
-                        cVar.f(obj, lueVar.N, new due(lueVar, b2));
-                        an.i3(lueVar.O, 400L);
-                        break;
-                    }
-                }
-                break;
+    @Override // un6
+    public final void b(Canvas canvas, Path path) {
+        super.b(canvas, path);
+        fue fueVar = this.N;
+        RectF rectF = fueVar.f;
+        if (fueVar.o0 != null) {
+            canvas.saveLayer(rectF, null);
+            fueVar.o0.c((fueVar.getWidth() - fueVar.o0.j()) / 2.0f, (rectF.bottom - an.M(7.0f)) - fueVar.o0.h(), 1.0f, -1, canvas);
+            Shader shader = this.x.getShader();
+            Paint paint = this.M;
+            paint.setShader(shader);
+            canvas.drawRect(rectF, paint);
+            canvas.restore();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.N.a.invalidate();
     }
 }

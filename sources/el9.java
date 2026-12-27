@@ -1,125 +1,81 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.view.View;
-import j$.util.Objects;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class el9 {
-    public final ImageReceiver a;
-    public pn b;
-    public jm9 e;
-    public View f;
-    public boolean g;
-    public boolean i;
-    public int j;
-    public PorterDuffColorFilter k;
-    public final Rect c = new Rect();
-    public final int d = mfe.w0;
-    public float h = 1.0f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class el9 extends vg0 {
+    public boolean K;
+    public pn L;
+    public rn M;
+    public boolean N;
+    public final /* synthetic */ gl9 O;
 
-    public el9(View view) {
-        this.f = view;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.C1 = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public el9(gl9 gl9Var, Context context) {
+        super(context);
+        this.O = gl9Var;
+        getImageReceiver().R(3);
     }
 
-    public final void a(Canvas canvas) {
-        pn pnVar = this.b;
-        Rect rect = this.c;
+    @Override // vg0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.N = true;
+        pn pnVar = this.L;
         if (pnVar != null) {
-            gn gnVar = pnVar.k;
-            if (gnVar != null) {
-                gnVar.p0((int) (rect.width() * 0.1f));
-            }
-            this.b.setColorFilter(this.k);
-            this.b.setBounds(rect);
-            this.b.setAlpha((int) (this.h * 255.0f));
-            this.b.draw(canvas);
-            return;
+            pnVar.b(this);
         }
-        float f = rect.left;
-        float f2 = rect.top;
-        float width = rect.width();
-        float height = rect.height();
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(f, f2, width, height);
-        imageReceiver.setAlpha(this.h);
-        imageReceiver.g(canvas);
-    }
-
-    public final void b(boolean z) {
-        this.g = z;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.H();
-            pn pnVar = this.b;
-            if (pnVar != null) {
-                pnVar.b(this.f);
-                return;
-            }
-            return;
-        }
-        imageReceiver.J();
-        pn pnVar2 = this.b;
-        if (pnVar2 != null) {
-            pnVar2.o(this.f);
+        rn rnVar = this.M;
+        if (rnVar != null) {
+            rnVar.f(this);
         }
     }
 
-    public final void c(Rect rect) {
-        this.c.set(rect);
-    }
-
-    public final void d(int i) {
-        if (this.j != i) {
-            this.j = i;
-            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
-            View view = this.f;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public final void e(jm9 jm9Var) {
-        if (Objects.equals(this.e, jm9Var)) {
-            return;
-        }
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.f();
-        pn pnVar = this.b;
+    @Override // vg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.N = false;
+        pn pnVar = this.L;
         if (pnVar != null) {
-            pnVar.o(this.f);
-            this.b = null;
+            pnVar.o(this);
         }
-        this.e = jm9Var;
-        boolean z = this.i;
-        String str = z ? "60_60_firstframe" : "60_60";
-        if (jm9Var.f != null) {
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) q57.e0(this.d).r.get(jm9Var.f);
-            if (tL_availableReaction != null) {
-                imageReceiver.Y(oz5.b(tL_availableReaction.select_animation), str, null, null, bw3.f(tL_availableReaction.select_animation, ord.g6, 0.2f, null), 0L, "tgs", jm9Var, 0);
-                return;
-            }
+        rn rnVar = this.M;
+        if (rnVar != null) {
+            rnVar.d(this);
+        }
+    }
+
+    @Override // vg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        pn pnVar = this.L;
+        if (pnVar != null) {
+            pnVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.L.setAlpha(q28.d4);
+            this.L.draw(canvas);
+            this.K = true;
             return;
         }
-        pn pnVar2 = new pn(z ? 13 : 1, mfe.w0, jm9Var.g);
-        this.b = pnVar2;
-        if (this.g) {
-            pnVar2.b(this.f);
+        rn rnVar = this.M;
+        if (rnVar != null) {
+            rnVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.M.b(canvas);
+            this.K = true;
+            return;
         }
-        pn pnVar3 = this.b;
-        this.j = -16777216;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
-        this.k = porterDuffColorFilter;
-        pnVar3.setColorFilter(porterDuffColorFilter);
+        if (getImageReceiver().x() != null && getImageReceiver().x().m0) {
+            this.K = true;
+        }
+        if (!this.K && getImageReceiver().x() != null && !getImageReceiver().x().m0) {
+            gl9 gl9Var = this.O;
+            if (gl9Var.a != 2 || gl9Var.z) {
+                getImageReceiver().x().J(0, false, false);
+                getImageReceiver().x().start();
+            } else {
+                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
+            }
+        }
+        super.onDraw(canvas);
     }
 }

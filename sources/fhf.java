@@ -4,22 +4,20 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class fhf extends c4 {
-    public static final Parcelable.Creator<fhf> CREATOR = new klf(16);
+    public static final Parcelable.Creator<fhf> CREATOR = new kff((byte) 18);
     public final String a;
 
     public fhf(String str) {
+        t2h.h(str);
         this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
         if (obj instanceof fhf) {
-            return pg1.d(this.a, ((fhf) obj).a);
+            return this.a.equals(((fhf) obj).a);
         }
         return false;
     }
@@ -30,8 +28,8 @@ public final class fhf extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.s(parcel, r);
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 1, this.a);
+        s4h.s(parcel, r);
     }
 }

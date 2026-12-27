@@ -15,9 +15,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class mz0 extends b6b implements v01 {
+public final class mz0 extends c5b implements v01 {
     public final Paint a0;
     public boolean b0;
     public final RectF c0;
@@ -36,16 +36,16 @@ public final class mz0 extends b6b implements v01 {
         this.d0 = new Path();
     }
 
-    @Override // b6b, hrd
+    @Override // c5b, ypd
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.X5));
-        hashSet.add(Integer.valueOf(ord.U6));
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.o8));
-        hashSet.add(Integer.valueOf(ord.A8));
-        hashSet.add(Integer.valueOf(ord.y8));
-        hashSet.add(Integer.valueOf(ord.z8));
-        hashSet.add(Integer.valueOf(ord.C5));
+        hashSet.add(Integer.valueOf(fqd.X5));
+        hashSet.add(Integer.valueOf(fqd.U6));
+        hashSet.add(Integer.valueOf(fqd.A6));
+        hashSet.add(Integer.valueOf(fqd.o8));
+        hashSet.add(Integer.valueOf(fqd.A8));
+        hashSet.add(Integer.valueOf(fqd.y8));
+        hashSet.add(Integer.valueOf(fqd.z8));
+        hashSet.add(Integer.valueOf(fqd.C5));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -53,18 +53,18 @@ public final class mz0 extends b6b implements v01 {
         boolean z;
         Paint paint;
         nz0 nz0Var = this.e0;
-        vf8 vf8Var = nz0Var.x0;
+        ve8 ve8Var = nz0Var.x0;
         Rect rect = nz0Var.n;
         Rect rect2 = nz0Var.h;
         if (this.b0) {
             return;
         }
-        int visibility = vf8Var.getVisibility();
+        int visibility = ve8Var.getVisibility();
         Paint paint2 = this.a0;
         if (visibility != 0) {
             float f = nz0Var.k0;
             if (f < 1.0f && f > 0.0f) {
-                paint2.setColor(ord.q1(nz0Var.V0, nz0Var.W));
+                paint2.setColor(fqd.q1(nz0Var.V0, nz0Var.W));
                 int i = rect2.left;
                 if (i > 0) {
                     canvas.drawRect(0.0f, 0.0f, i, getHeight(), paint2);
@@ -96,8 +96,8 @@ public final class mz0 extends b6b implements v01 {
         if (z) {
             canvas.restore();
         }
-        if (vf8Var.getVisibility() != 0) {
-            paint2.setColor(ord.q1(nz0Var.V0, nz0Var.W));
+        if (ve8Var.getVisibility() != 0) {
+            paint2.setColor(fqd.q1(nz0Var.V0, nz0Var.W));
             int i2 = rect2.left;
             if (i2 > 0) {
                 paint = paint2;
@@ -115,7 +115,7 @@ public final class mz0 extends b6b implements v01 {
                 canvas.drawRect(0.0f, height - (f2 * ((jz0Var == null || jz0Var.getTotalHeight() <= 0) ? 1.0f - nz0Var.k0 : 1.0f)), getWidth(), getHeight(), paint);
             }
             if (rect2.right > 0) {
-                canvas.drawRect(de9.d(1.0f, nz0Var.k0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
+                canvas.drawRect(dd9.d(1.0f, nz0Var.k0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
             }
         }
     }
@@ -193,13 +193,13 @@ public final class mz0 extends b6b implements v01 {
         return rectF;
     }
 
-    @Override // b6b, android.view.ViewGroup, android.view.View
+    @Override // c5b, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         setTag(R.id.bulletin_delegate_tag, new d10((byte) 2));
     }
 
-    @Override // b6b, android.view.ViewGroup, android.view.View
+    @Override // c5b, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         setTag(R.id.bulletin_delegate_tag, null);
@@ -228,7 +228,7 @@ public final class mz0 extends b6b implements v01 {
                 canvas2 = canvas;
             }
             if (!nz0Var.a0) {
-                int u0 = ord.u0(ord.X5, nz0Var.J);
+                int u0 = fqd.u0(fqd.X5, nz0Var.J);
                 paint2.setColor(u0);
                 nz0Var.H.setFlickerViewColor(u0);
                 zx zxVar = nz0Var.c1;
@@ -278,14 +278,14 @@ public final class mz0 extends b6b implements v01 {
         }
     }
 
-    @Override // b6b, hrd
+    @Override // c5b, ypd
     public final void updateColors() {
         int u0;
         nz0 nz0Var = this.e0;
         Paint paint = nz0Var.U;
         mz0 mz0Var = nz0Var.f;
         kz0 kz0Var = nz0Var.b0;
-        krd krdVar = nz0Var.J;
+        bqd bqdVar = nz0Var.J;
         if (kz0Var == null || mz0Var == null) {
             return;
         }
@@ -296,9 +296,9 @@ public final class mz0 extends b6b implements v01 {
             if (!nz0Var.Z) {
                 int i = nz0Var.z0;
                 if (i < 0) {
-                    i = ord.X5;
+                    i = fqd.X5;
                 }
-                int u02 = ord.u0(i, krdVar);
+                int u02 = fqd.u0(i, bqdVar);
                 int i2 = nz0Var.V;
                 if (u02 != i2) {
                     nz0Var.V = u02;
@@ -307,18 +307,18 @@ public final class mz0 extends b6b implements v01 {
                     }
                 }
             }
-            if (nz0Var.M0 && nz0Var.q0 != null && (u0 = ord.u0(ord.U6, krdVar)) != nz0Var.W) {
+            if (nz0Var.M0 && nz0Var.q0 != null && (u0 = fqd.u0(fqd.U6, bqdVar)) != nz0Var.W) {
                 nz0Var.D(u0, false);
                 nz0Var.M0 = true;
             }
             if (nz0Var.a == nz0Var.b) {
-                int v0 = ord.v0(null, ord.rj, false);
+                int v0 = fqd.v0(null, fqd.rj, false);
                 nz0Var.b = v0;
                 nz0Var.a = v0;
             }
             int color = paint.getColor();
             if (!nz0Var.Z) {
-                color = (((((((((((color * 31) + ord.u0(ord.A6, krdVar)) * 31) + ord.u0(ord.o8, krdVar)) * 31) + ord.u0(ord.A8, krdVar)) * 31) + ord.u0(ord.y8, krdVar)) * 31) + ord.u0(ord.z8, krdVar)) * 31) + ord.u0(ord.C5, krdVar);
+                color = (((((((((((color * 31) + fqd.u0(fqd.A6, bqdVar)) * 31) + fqd.u0(fqd.o8, bqdVar)) * 31) + fqd.u0(fqd.A8, bqdVar)) * 31) + fqd.u0(fqd.y8, bqdVar)) * 31) + fqd.u0(fqd.z8, bqdVar)) * 31) + fqd.u0(fqd.C5, bqdVar);
             }
             if (!nz0Var.N0 || color != nz0Var.O0) {
                 nz0Var.N0 = true;
@@ -328,7 +328,7 @@ public final class mz0 extends b6b implements v01 {
             nz0Var.J();
             mz0Var.invalidate();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 

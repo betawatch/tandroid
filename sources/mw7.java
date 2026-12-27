@@ -1,27 +1,39 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mw7 extends q13 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ ju7 d;
-    public int e;
+public final class mw7 implements cje {
+    public final /* synthetic */ byte a;
+    public final sie b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mw7(ju7 ju7Var, p13 p13Var) {
-        super(p13Var);
-        this.d = ju7Var;
+    public mw7() {
+        this.a = (byte) 1;
+        this.b = new rv8();
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.i(null, this);
+    @Override // cje
+    public final eje a(Context context, kq2 kq2Var, dje djeVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        sie sieVar = this.b;
+        switch (b) {
+            case 0:
+                return new nw7(context, (oj3) sieVar, kq2Var, djeVar, executor, z);
+            default:
+                try {
+                    return ((cje) SingleInputVideoGraph$Factory.class.getConstructor(sie.class).newInstance((rv8) sieVar)).a(context, kq2Var, djeVar, executor, j, z);
+                } catch (Exception e) {
+                    pfa.r(e);
+                    return null;
+                }
+        }
+    }
+
+    public mw7(oj3 oj3Var) {
+        this.a = (byte) 0;
+        this.b = oj3Var;
     }
 }

@@ -1,31 +1,82 @@
 // default package
 
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ao7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wp7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ ao7(wp7 wp7Var, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ ao7(Object obj, boolean z, long j, long j2, byte b) {
         this.a = b;
-        this.b = wp7Var;
-        this.c = tL_error;
+        this.e = obj;
+        this.b = z;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        wp7 wp7Var = this.b;
-        switch (b) {
+        TLRPC.ChatFull P0;
+        long j;
+        switch (this.a) {
             case 0:
-                wp7Var.b(tL_error);
+                wp7 wp7Var = (wp7) this.e;
+                boolean z = this.b;
+                long j2 = this.c;
+                long j3 = this.d;
+                if (z && (P0 = wp7Var.P0(j2)) != null) {
+                    P0.flags2 = wzf.b(P0.flags2, TLObject.FLAG_23, j3 != 0);
+                    P0.guard_bot_id = j3;
+                    wp7Var.getMessagesStorage().T1(P0, false);
+                    q28 notificationCenter = wp7Var.getNotificationCenter();
+                    Boolean bool = Boolean.FALSE;
+                    notificationCenter.k(33, P0, 0, bool, bool);
+                }
+                wp7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
                 break;
             default:
-                wp7Var.b(tL_error);
+                y5a y5aVar = (y5a) this.e;
+                boolean z2 = this.b;
+                long j4 = this.c;
+                long j5 = this.d;
+                if (y5aVar.l0 == 6) {
+                    long j6 = 1000;
+                    if (z2) {
+                        long j7 = j4 + j5;
+                        ArrayList arrayList = y5aVar.Q;
+                        ArrayList arrayList2 = y5aVar.P;
+                        int size = arrayList2.size() - 1;
+                        while (size >= 0) {
+                            long longValue = ((Long) arrayList.get(size)).longValue();
+                            long j8 = j4 * j6;
+                            if (longValue < j8 || longValue > j7 * j6) {
+                                j = j6;
+                                ((Bitmap) arrayList2.remove(size)).recycle();
+                                arrayList.remove(size);
+                            } else {
+                                j = j6;
+                                arrayList.set(size, Long.valueOf(Math.max(0L, longValue - j8)));
+                            }
+                            size--;
+                            j6 = j;
+                        }
+                    }
+                    y5aVar.N = j5;
+                    y5aVar.W = 0L;
+                    y5aVar.S = 0L;
+                    y5aVar.T = j5;
+                    y5aVar.F(2);
+                    y5aVar.l.a0(y5aVar.c0, y5aVar.N * j6, y5aVar.u);
+                    break;
+                }
                 break;
         }
     }

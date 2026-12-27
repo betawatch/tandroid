@@ -1,43 +1,42 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qx2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ xfe b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TLRPC.TL_error d;
 
-    public /* synthetic */ qx2(ConnectionsManager connectionsManager, int i, byte b) {
+    public /* synthetic */ qx2(xfe xfeVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+        this.b = xfeVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        xfe xfeVar = this.b;
         switch (b) {
             case 0:
-                connectionsManager.lambda$failNotRunningRequest$0(i);
+                xfeVar.a(tLObject, tL_error);
                 break;
             case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$10(i);
+                xfeVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
                 break;
             case 2:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
+                xfeVar.a(tLObject instanceof TL_fragment.TL_collectibleInfo ? (TL_fragment.TL_collectibleInfo) tLObject : null, tL_error);
                 break;
             default:
-                connectionsManager.cancelRequest(i, true);
+                xfeVar.a(tLObject, tL_error);
                 break;
         }
     }

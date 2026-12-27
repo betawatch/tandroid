@@ -1,47 +1,68 @@
 // default package
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class dsb implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ esb a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dsb implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lsb b;
 
-    public dsb(esb esbVar) {
-        this.a = esbVar;
+    public /* synthetic */ dsb(lsb lsbVar, byte b) {
+        this.a = b;
+        this.b = lsbVar;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        esb esbVar = this.a;
-        asb asbVar = esbVar.b;
-        Rect rect = esbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        lsb lsbVar = this.b;
+        switch (b) {
+            case 0:
+                qsb qsbVar = lsbVar.d0;
+                qsbVar.l1 = (TLRPC.InputPeer) obj;
+                HashSet hashSet = qsbVar.t1;
+                hashSet.clear();
+                if (qsbVar.D1 && qsbVar.z1) {
+                    qsbVar.z1 = false;
+                }
+                ege egeVar = qsbVar.P1;
+                if (egeVar != null) {
+                    egeVar.a(qsbVar.l1);
+                }
+                wsb wsbVar = qsbVar.Q1;
+                if (wsbVar != null) {
+                    wsbVar.a(new HashSet(hashSet));
+                }
+                lsbVar.h(true);
+                break;
+            case 1:
+                qsb qsbVar2 = lsbVar.d0;
+                int i = qsb.W1;
+                qsbVar2.C0(new osb(5, qsbVar2.a, (ArrayList) obj), new tl8(qsbVar2, b2), false);
+                break;
+            case 2:
+                qsb qsbVar3 = lsbVar.d0;
+                HashSet hashSet2 = qsbVar3.t1;
+                hashSet2.add(Integer.valueOf(((hob) obj).a));
+                lsbVar.h(true);
+                wsb wsbVar2 = qsbVar3.Q1;
+                if (wsbVar2 != null) {
+                    wsbVar2.a(new HashSet(hashSet2));
+                    break;
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
+                }
+                lsbVar.M = str;
+                lsbVar.h(false);
+                break;
         }
-        asbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        asbVar.requestLayout();
-        if (i5 < 30) {
-            return windowInsets.consumeSystemWindowInsets();
-        }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
     }
 }

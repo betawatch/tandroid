@@ -1,96 +1,44 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bhh implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final reh e;
-    public ComponentName f;
-    public final /* synthetic */ clh h;
-
-    public bhh(clh clhVar, reh rehVar) {
-        this.h = clhVar;
-        this.e = rehVar;
-    }
-
-    public final nx2 a(String str) {
-        try {
-            Intent a = bjf.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(ftf.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                clh clhVar = this.h;
-                kb5 kb5Var = clhVar.d;
-                Context context = clhVar.b;
-                reh rehVar = this.e;
-                boolean X0 = kb5Var.X0(context, str, a, this, 4225);
-                this.c = X0;
-                if (X0) {
-                    clhVar.c.sendMessageDelayed(clhVar.c.obtainMessage(1, rehVar), clhVar.f);
-                    return nx2.f;
+public abstract class bhh {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = ehh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    no6.j(uwb.i(i2, "negative size: "));
+                    return;
                 }
-                this.b = (byte) 2;
-                try {
-                    clhVar.d.W0(clhVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new nx2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
+                a = ehh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-        } catch (qif e) {
-            return e.a;
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        clh clhVar = this.h;
-        synchronized (clhVar.a) {
-            clhVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            av3.f(d(i, i2, "index"));
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        clh clhVar = this.h;
-        synchronized (clhVar.a) {
-            clhVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : ehh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return ehh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return ehh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        no6.j(uwb.i(i2, "negative size: "));
+        return null;
     }
 }

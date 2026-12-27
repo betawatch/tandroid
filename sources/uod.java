@@ -1,24 +1,46 @@
 // default package
 
-import java.util.regex.Pattern;
-import org.telegram.messenger.voip.CallAudioDevice;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class uod {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final f16 e = f16.p(2, CallAudioDevice.NAME_AUTO, "none");
-    public static final f16 f = f16.p(3, "dot", "sesame", "circle");
-    public static final f16 g = f16.p(2, "filled", "open");
-    public static final f16 h = f16.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uod implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vod b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uod(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public /* synthetic */ uod(vod vodVar, byte b) {
+        this.a = b;
+        this.b = vodVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vod vodVar = this.b;
+        switch (b) {
+            case 0:
+                vodVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vodVar.invalidate();
+                break;
+            case 1:
+                vodVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vodVar.invalidate();
+                break;
+            case 2:
+                vodVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vodVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vodVar.s = floatValue;
+                vodVar.x = (int) ((vodVar.h * floatValue) + 0.0f);
+                vodVar.invalidate();
+                break;
+            default:
+                vodVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vodVar.y = vodVar.r + ((int) Math.ceil((vodVar.n - r0) * r4));
+                vodVar.invalidate();
+                break;
+        }
     }
 }

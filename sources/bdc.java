@@ -2,31 +2,56 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bdc extends x9c {
-    public TLRPC.Message message;
+public final class bdc extends p8c {
+    private int flags;
+    public int folder_id;
+    public int max_id;
+    public TLRPC.Peer peer;
     public int pts;
     public int pts_count;
+    public int still_unread_count;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateNewChannelMessage";
+        return "updateReadHistoryInbox";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.max_id = inputSerializedData.readInt32(z);
+        this.still_unread_count = inputSerializedData.readInt32(z);
         this.pts = inputSerializedData.readInt32(z);
         this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1656358105);
-        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1635468135);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.folder_id);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.still_unread_count);
         outputSerializedData.writeInt32(this.pts);
         outputSerializedData.writeInt32(this.pts_count);
     }

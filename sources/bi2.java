@@ -1,56 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi2 implements Runnable {
+public final /* synthetic */ class bi2 implements ege {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ti2 b;
+    public final /* synthetic */ si2 b;
 
-    public /* synthetic */ bi2(ti2 ti2Var, byte b) {
+    public /* synthetic */ bi2(si2 si2Var, byte b) {
         this.a = b;
-        this.b = ti2Var;
+        this.b = si2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ege
+    public final void a(Object obj) {
         byte b = this.a;
-        ti2 ti2Var = this.b;
+        si2 si2Var = this.b;
         switch (b) {
             case 0:
-                ti2Var.p1.f();
-                break;
-            case 1:
-                ti2Var.A0(true);
-                break;
-            case 2:
-                rx1 rx1Var = ti2Var.t1;
-                e m0 = elb.m0(rx1Var.getMessagesController().O0(Long.valueOf(-rx1Var.a())), true);
-                ti0 ti0Var = new ti0();
-                ti0Var.a = true;
-                m0.setResourceProvider(rx1Var.getResourceProvider());
-                ti0Var.c = new wd((byte) 23);
-                ti0Var.d = new bi2(ti2Var, (byte) 3);
-                ti0Var.b = new bi2(ti2Var, (byte) 4);
-                ti0Var.e = true;
-                ti2Var.P1 = m0;
-                rx1Var.showAsSheet(m0, ti0Var);
-                break;
-            case 3:
-                ti2Var.E0();
-                break;
-            case 4:
-                ti2Var.P1 = null;
-                break;
-            case 5:
-                ti2Var.E0();
-                break;
-            case 6:
-                ti2Var.P1 = null;
+                si2Var.X1 = (goc) obj;
+                si2Var.W1 = true;
+                si2Var.Q0(true);
+                si2Var.V1 = false;
                 break;
             default:
-                ti2Var.M1.c(ti2Var.y1);
+                tj1 tj1Var = (tj1) obj;
+                if (si2Var.getContext() != null) {
+                    qx1 qx1Var = si2Var.t1;
+                    ih6 ih6Var = new ih6(22, si2Var.a, si2Var.K0, si2Var.getContext(), qx1Var);
+                    ih6Var.n1(tj1Var);
+                    ih6Var.m1(si2Var.X1, true);
+                    ih6Var.o1(si2Var.t1.a());
+                    ih6Var.K2 = new ai2(si2Var, (byte) 2);
+                    ih6Var.show();
+                    break;
+                }
                 break;
         }
     }

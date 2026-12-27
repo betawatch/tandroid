@@ -1,32 +1,22 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class o57 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public r06 g;
+    public byte[] h;
+    public v06 c = zp9.h;
+    public boolean e = true;
 
-    public o57(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || o57.class != obj.getClass()) {
-            return false;
-        }
-        o57 o57Var = (o57) obj;
-        return this.a == o57Var.a && Objects.equals(this.b, o57Var.b) && Objects.equals(this.c, o57Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+    public o57() {
+        uv4 uv4Var = r06.b;
+        this.g = up9.e;
     }
 }

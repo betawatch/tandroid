@@ -11,22 +11,22 @@ import android.util.AttributeSet;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class ir extends ImageButton {
-    public final t35 a;
+    public final s35 a;
     public final jr b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ir(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        cxd.a(context);
+        pvd.a(context);
         this.c = false;
-        yud.a(getContext(), this);
-        t35 t35Var = new t35(this);
-        this.a = t35Var;
-        t35Var.h(attributeSet, i);
+        otd.a(getContext(), this);
+        s35 s35Var = new s35(this);
+        this.a = s35Var;
+        s35Var.h(attributeSet, i);
         jr jrVar = new jr(this);
         this.b = jrVar;
         jrVar.u(attributeSet, i);
@@ -35,9 +35,9 @@ public class ir extends ImageButton {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.b();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.b();
         }
         jr jrVar = this.b;
         if (jrVar != null) {
@@ -46,37 +46,37 @@ public class ir extends ImageButton {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.f();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.g();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportImageTintList() {
-        x94 x94Var;
+        w94 w94Var;
         jr jrVar = this.b;
-        if (jrVar == null || (x94Var = (x94) jrVar.d) == null) {
+        if (jrVar == null || (w94Var = (w94) jrVar.d) == null) {
             return null;
         }
-        return (ColorStateList) x94Var.d;
+        return (ColorStateList) w94Var.d;
     }
 
     public PorterDuff.Mode getSupportImageTintMode() {
-        x94 x94Var;
+        w94 w94Var;
         jr jrVar = this.b;
-        if (jrVar == null || (x94Var = (x94) jrVar.d) == null) {
+        if (jrVar == null || (w94Var = (w94) jrVar.d) == null) {
             return null;
         }
-        return (PorterDuff.Mode) x94Var.e;
+        return (PorterDuff.Mode) w94Var.e;
     }
 
     @Override // android.widget.ImageView, android.view.View
@@ -87,18 +87,18 @@ public class ir extends ImageButton {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.i();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.j(i);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.j(i);
         }
     }
 
@@ -141,9 +141,9 @@ public class ir extends ImageButton {
         jr jrVar = this.b;
         ImageView imageView = (ImageView) jrVar.c;
         if (i != 0) {
-            Drawable a = uyf.a(imageView.getContext(), i);
+            Drawable a = gxf.a(imageView.getContext(), i);
             if (a != null) {
-                tx3.a(a);
+                sx3.a(a);
             }
             imageView.setImageDrawable(a);
         } else {
@@ -162,29 +162,29 @@ public class ir extends ImageButton {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.p(colorStateList);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.q(mode);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.q(mode);
         }
     }
 
     public void setSupportImageTintList(ColorStateList colorStateList) {
         jr jrVar = this.b;
         if (jrVar != null) {
-            x94 x94Var = (x94) jrVar.d;
-            if (x94Var == null) {
-                x94Var = new x94();
-                jrVar.d = x94Var;
+            w94 w94Var = (w94) jrVar.d;
+            if (w94Var == null) {
+                w94Var = new w94();
+                jrVar.d = w94Var;
             }
-            x94Var.d = colorStateList;
-            x94Var.c = true;
+            w94Var.d = colorStateList;
+            w94Var.c = true;
             jrVar.d();
         }
     }
@@ -192,13 +192,13 @@ public class ir extends ImageButton {
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
         jr jrVar = this.b;
         if (jrVar != null) {
-            x94 x94Var = (x94) jrVar.d;
-            if (x94Var == null) {
-                x94Var = new x94();
-                jrVar.d = x94Var;
+            w94 w94Var = (w94) jrVar.d;
+            if (w94Var == null) {
+                w94Var = new w94();
+                jrVar.d = w94Var;
             }
-            x94Var.e = mode;
-            x94Var.b = true;
+            w94Var.e = mode;
+            w94Var.b = true;
             jrVar.d();
         }
     }

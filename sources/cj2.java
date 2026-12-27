@@ -1,69 +1,45 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cj2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
+public final class cj2 implements ResultCallback {
+    public final /* synthetic */ mrd a;
+    public final /* synthetic */ ao1 b;
 
-    public /* synthetic */ cj2(byte b) {
-        this.a = b;
+    public cj2(mrd mrdVar, ao1 ao1Var) {
+        this.a = mrdVar;
+        this.b = ao1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                an.h3(new wd((byte) 10));
-                break;
-            case 2:
-                an.h3(new ul1(tL_error, b));
-                break;
-            case 3:
-                an.h3(new xm7(tLObject, b));
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.o7;
-                break;
-            case 5:
-                an.h3(new wd((byte) 10));
-                break;
-            case 6:
-                an.h3(new wd((byte) 10));
-                break;
-            case 7:
-                an.h3(new wd((byte) 10));
-                break;
-            case 8:
-                an.h3(new wd((byte) 10));
-                break;
-            case 9:
-                an.h3(new wd((byte) 10));
-                break;
-            case 10:
-                an.h3(new wd((byte) 10));
-                break;
-            case 11:
-                an.h3(new wd((byte) 10));
-                break;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ao1 ao1Var;
+        a64 a64Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            ao1Var = this.b;
+            if (!hasNext) {
+                ao1Var.onComplete(null);
+                return;
+            }
+            a64Var = (a64) it.next();
+        } while (!this.a.equals(a64Var.c));
+        a64Var.l();
+        ao1Var.onComplete(a64Var);
     }
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

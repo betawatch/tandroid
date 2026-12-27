@@ -2,16 +2,16 @@
 
 import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class um0 {
     public final Bitmap a;
-    public final j05 b;
-    public final by2 c;
+    public final i05 b;
+    public final ay2 c;
 
-    public um0(Bitmap bitmap, j05 j05Var, by2 by2Var) {
+    public um0(Bitmap bitmap, i05 i05Var, ay2 ay2Var) {
         this.a = bitmap;
-        this.b = j05Var;
-        this.c = by2Var;
+        this.b = i05Var;
+        this.c = ay2Var;
     }
 }

@@ -1,30 +1,56 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class wld {
-    public static final wld a;
-    public static final wld b;
-    public static final wld c;
-    public static final /* synthetic */ wld[] d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        wld wldVar = new wld("LEFT", 0);
-        a = wldVar;
-        wld wldVar2 = new wld("CENTER", 1);
-        b = wldVar2;
-        wld wldVar3 = new wld("RIGHT", 2);
-        c = wldVar3;
-        d = new wld[]{wldVar, wldVar2, wldVar3};
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class wld extends c5b {
+    public final s63 a0;
+    public final /* synthetic */ uld b0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wld(Context context, uld uldVar) {
+        super(context, null);
+        this.b0 = uldVar;
+        this.a0 = new s63((byte) 13);
     }
 
-    public static wld valueOf(String str) {
-        return (wld) Enum.valueOf(wld.class, str);
+    @Override // c5b
+    public final boolean H() {
+        return false;
     }
 
-    public static wld[] values() {
-        return (wld[]) d.clone();
+    @Override // c5b
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.b0) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), q28.d4, 31);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, an.M(45.0f), getHeight());
+        this.a0.l(canvas, rectF, 0, 1.0f);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.q.x, TLObject.FLAG_30);
+        uld uldVar = this.b0;
+        uldVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), uldVar.getMeasuredHeight() + an.M(24.0f));
     }
 }

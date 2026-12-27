@@ -1,36 +1,17 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class qp6 extends s1b {
-    public final /* synthetic */ xp6 n2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qp6(xp6 xp6Var, Context context, k1b k1bVar, xp6 xp6Var2, pp6 pp6Var, krd krdVar) {
-        super(context, 0L, k1bVar, 0, null, null, null, 8, 0, xp6Var2, pp6Var, 0, krdVar, null);
-        this.n2 = xp6Var;
-    }
-
-    @Override // s1b
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // s1b
-    public final int O0() {
-        return 32;
-    }
-
-    @Override // s1b
-    public final int f1() {
-        return 3;
-    }
-
-    @Override // s1b
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.n2.W0;
-    }
+public final class qp6 {
+    public long a;
+    public TLRPC.Message b;
+    public TLRPC.User c;
+    public TLRPC.Chat d;
+    public kc5 e;
+    public kc5 f;
+    public boolean g;
+    public ImageReceiver h;
 }

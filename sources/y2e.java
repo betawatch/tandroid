@@ -1,206 +1,104 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class y2e extends xh6 {
-    public boolean I;
-    public final /* synthetic */ u3e J;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class y2e extends FrameLayout {
+    public final vg0 a;
+    public final Paint b;
+    public final RectF c;
+    public final go d;
+    public x2e e;
+    public String f;
+    public pn h;
+    public int n;
+    public boolean r;
+    public final /* synthetic */ a3e s;
 
-    public y2e(u3e u3eVar) {
-        this.J = u3eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y2e(a3e a3eVar, Context context) {
+        super(context);
+        this.s = a3eVar;
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new go(this, 0L, 260L, c93.h);
+        setWillNotDraw(false);
+        y4h.a(this);
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        addView(vg0Var, hyg.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // xh6, ap9
-    public final void a0(vl2 vl2Var, mp9 mp9Var) {
-        boolean z = a41.a;
-        try {
-            super.a0(vl2Var, mp9Var);
-        } catch (IndexOutOfBoundsException e) {
-            mk4.g(e, true);
-            an.h3(new oub(this, (byte) 25));
-        }
-    }
-
-    @Override // xh6
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override // xh6
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.R.getPaddingTop();
-        }
-        super.g1(i, i2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00c6  */
-    @Override // xh6, ap9
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
-        int i2;
-        h3e h3eVar;
-        do3 do3Var;
-        float f;
-        int i3;
-        View m;
-        u3e u3eVar = this.J;
-        h3e h3eVar2 = u3eVar.R;
-        boolean z = false;
-        if (h3eVar2.Z1) {
-            return 0;
+    public final void a(boolean z) {
+        boolean z2;
+        x2e x2eVar = this.e;
+        if (x2eVar != null) {
+            long j = x2eVar.a;
+            a3e a3eVar = this.s;
+            if (j == 0 ? x2eVar.b.equals(a3eVar.c0) : j == a3eVar.b0) {
+                z2 = true;
+                this.r = z2;
+                if (!z) {
+                    this.d.f(true, z2 ? 1.0f : 0.0f);
+                }
+                invalidate();
+            }
         }
-        boolean z2 = h3eVar2.getScrollState() == 1;
-        int paddingTop = u3eVar.R.getPaddingTop();
-        if (i < 0 && u3eVar.y > 0 && u3eVar.H == 2) {
-            u3eVar.R.setOverScrollMode(0);
-            int K0 = u3eVar.J.K0();
-            if (K0 == 0 && (m = u3eVar.J.m(K0)) != null) {
-                m.setTranslationX(0.0f);
-                if (m.getBottom() - paddingTop <= an.M(1.0f)) {
-                    K0 = 1;
-                }
-            }
-            if (!z2) {
-                View m2 = u3eVar.J.m(K0);
-                if (m2 != null) {
-                    int i4 = xr1.i(K0, 1, an.M(pxa.l1 ? 78.0f : 72.0f) + 1, -(m2.getTop() - paddingTop));
-                    if (i4 < Math.abs(i)) {
-                        i2 = -i4;
-                    }
-                }
-            } else if (K0 == 0) {
-                View m3 = u3eVar.J.m(K0);
-                float top = ((m3.getTop() - paddingTop) / m3.getMeasuredHeight()) + 1.0f;
-                if (top > 1.0f) {
-                    top = 1.0f;
-                }
-                u3eVar.R.setOverScrollMode(2);
-                i2 = (int) ayb.B(top, 0.25f, 0.45f, i);
-                if (i2 > -1) {
-                    i2 = -1;
-                }
-            }
-            h3eVar = u3eVar.R;
-            if (h3eVar.p3 != 0.0f && i > 0 && z2) {
-                f = ((int) r14) - i;
-                if (f >= 0.0f) {
-                    i3 = (int) f;
-                    f = 0.0f;
-                } else {
-                    i3 = 0;
-                }
-                h3eVar.setViewsOffset(f);
-                i2 = i3;
-            }
-            if (u3eVar.H != 0 || u3eVar.y <= 0) {
-                return super.n0(i2, vl2Var, mp9Var);
-            }
-            int n0 = super.n0(i2, vl2Var, mp9Var);
-            do3 do3Var2 = u3eVar.x;
-            if (do3Var2 != null) {
-                do3Var2.a = n0;
-            }
-            int K02 = u3eVar.J.K0();
-            View m4 = K02 == 0 ? u3eVar.J.m(K02) : null;
-            if (m4 != null) {
-                m4.setTranslationX(0.0f);
-            }
-            if (K02 != 0 || m4 == null || m4.getBottom() - paddingTop < an.M(4.0f)) {
-                u3eVar.c0 = 0L;
-                u3eVar.d0 = false;
-                u3eVar.H = (byte) 2;
-                do3 do3Var3 = u3eVar.x;
-                if (do3Var3 != null) {
-                    ValueAnimator valueAnimator = do3Var3.z;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    vl3 vl3Var = do3Var3.H;
-                    if (vl3Var != null) {
-                        vl3Var.removeCallbacks(do3Var3.d0);
-                    }
-                    do3Var3.x = 0.0f;
-                    do3Var3.y = false;
-                    do3Var3.e0 = false;
-                    u3eVar.x.f(0.0f);
-                    u3eVar.x.I = u3eVar.R;
-                }
-            } else {
-                if (u3eVar.c0 == 0) {
-                    u3eVar.c0 = System.currentTimeMillis();
-                }
-                if (u3eVar.H == 2 && (do3Var = u3eVar.x) != null) {
-                    do3Var.g();
-                }
-                float top2 = ((m4.getTop() - paddingTop) / m4.getMeasuredHeight()) + 1.0f;
-                if (top2 > 1.0f) {
-                    top2 = 1.0f;
-                }
-                long currentTimeMillis = System.currentTimeMillis() - u3eVar.c0;
-                if (top2 > 0.85f && currentTimeMillis > 220) {
-                    z = true;
-                }
-                if (u3eVar.d0 != z) {
-                    u3eVar.d0 = z;
-                    if (u3eVar.H == 2) {
-                        try {
-                            u3eVar.R.performHapticFeedback(3, 2);
-                        } catch (Exception unused) {
-                        }
-                        do3 do3Var4 = u3eVar.x;
-                        if (do3Var4 != null) {
-                            do3Var4.a(z);
-                        }
-                    }
-                }
-                if (u3eVar.H == 2 && i2 - n0 != 0 && i < 0 && z2) {
-                    float M = 1.0f - (u3eVar.R.p3 / an.M(72.0f));
-                    h3e h3eVar3 = u3eVar.R;
-                    h3eVar3.setViewsOffset(h3eVar3.p3 - ((i * 0.2f) * M));
-                }
-                do3 do3Var5 = u3eVar.x;
-                if (do3Var5 != null) {
-                    do3Var5.f(top2);
-                    u3eVar.x.I = u3eVar.R;
-                }
-            }
-            if (m4 != null) {
-                m4.invalidate();
-            }
-            return n0;
+        z2 = false;
+        this.r = z2;
+        if (!z) {
         }
-        i2 = i;
-        h3eVar = u3eVar.R;
-        if (h3eVar.p3 != 0.0f) {
-            f = ((int) r14) - i;
-            if (f >= 0.0f) {
-            }
-            h3eVar.setViewsOffset(f);
-            i2 = i3;
-        }
-        if (u3eVar.H != 0) {
-        }
-        return super.n0(i2, vl2Var, mp9Var);
+        invalidate();
     }
 
-    @Override // ap9
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, mp9Var, i);
-            return;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a3e a3eVar = this.s;
+        TextPaint textPaint = a3eVar.o0;
+        bqd bqdVar = a3eVar.e;
+        float f = this.d.f(false, this.r ? 1.0f : 0.0f);
+        int u0 = fqd.u0(fqd.lk, bqdVar);
+        RectF rectF = this.c;
+        rectF.set(an.M(3.0f), (getHeight() - an.M(28.0f)) / 2.0f, getWidth() - an.M(3.0f), (an.M(28.0f) + getHeight()) / 2.0f);
+        int f2 = fr2.f(f, fqd.u0(fqd.I5, bqdVar), u0);
+        Paint paint = this.b;
+        paint.setColor(f2);
+        canvas.drawRoundRect(rectF, an.M(10.0f), an.M(10.0f), paint);
+        int f3 = fr2.f(f, fqd.u0(fqd.A6, bqdVar), fqd.u0(fqd.ok, bqdVar));
+        pn pnVar = this.h;
+        if (pnVar != null && this.n != f3) {
+            this.n = f3;
+            pnVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
         }
-        zh6 zh6Var = new zh6(recyclerView.getContext(), 0);
-        zh6Var.a = i;
-        v0(zh6Var);
+        if (this.f != null) {
+            textPaint.setColor(f3);
+            canvas.drawText(this.f, an.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        if (this.f == null) {
+            M = an.M(44.0f);
+        } else {
+            M = an.M(15.0f) + an.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
     }
 }

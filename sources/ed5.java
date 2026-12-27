@@ -1,33 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ed5 implements RequestDelegate {
+public final /* synthetic */ class ed5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jhe b;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public /* synthetic */ ed5(jhe jheVar, byte b) {
+    public /* synthetic */ ed5(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = jheVar;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jhe jheVar = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                an.h3(new rx2(jheVar, tLObject, tL_error, (byte) 1));
-                break;
-            case 1:
-                an.h3(new rx2(jheVar, tLObject, tL_error, (byte) 3));
+                eVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                an.h3(new rx2(jheVar, tLObject, tL_error, (byte) 2));
+                ti0 ti0Var = new ti0();
+                ti0Var.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, ti0Var);
                 break;
         }
     }

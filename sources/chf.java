@@ -1,105 +1,75 @@
 // default package
 
-import android.os.IInterface;
+import android.content.Context;
+import android.os.Looper;
 import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class chf extends dbf implements IInterface {
+public final class chf extends o9f {
+    public static final jr6 d = new jr6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
+
     public chf() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
-    public void T(yog yogVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // dbf
+    @Override // o9f
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw ayb.n(parcel);
-            case 3:
-                throw ayb.n(parcel);
-            case 4:
-                throw ayb.n(parcel);
-            case 5:
-                throw ayb.n(parcel);
-            case 6:
-                throw ayb.n(parcel);
-            case 7:
-                yog yogVar = (yog) zsf.a(parcel, yog.CREATOR);
-                zsf.b(parcel);
-                T(yogVar);
-                break;
-            case 8:
-                throw ayb.n(parcel);
-            case 9:
-                throw ayb.n(parcel);
-            case 10:
-                throw ayb.n(parcel);
-            case 11:
-                zsf.b(parcel);
-                U();
-                break;
-            case 12:
-                throw ayb.n(parcel);
-            case 13:
-                throw ayb.n(parcel);
-            case 14:
-                throw ayb.n(parcel);
-            case 15:
-                throw ayb.n(parcel);
-            case 16:
-                throw ayb.n(parcel);
-            case 17:
-                throw ayb.n(parcel);
-            case 18:
-                throw ayb.n(parcel);
-            case 19:
-                throw ayb.n(parcel);
-            case 20:
-                throw ayb.n(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
+        if (i == 1) {
+            h68 h68Var = new h68(this);
+            parcel2.writeNoException();
+            sqf.d(parcel2, h68Var);
+            return true;
+        }
+        Set set = this.b;
+        jr6 jr6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(jr6Var.a, jr6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((alf) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i != 3) {
+            if (i != 4) {
                 return false;
-            case 22:
-                throw ayb.n(parcel);
-            case 23:
-                throw ayb.n(parcel);
-            case 26:
-                throw ayb.n(parcel);
-            case 27:
-                throw ayb.n(parcel);
-            case 28:
-                throw ayb.n(parcel);
-            case 29:
-                throw ayb.n(parcel);
-            case e38.S /* 30 */:
-                throw ayb.n(parcel);
-            case 34:
-                throw ayb.n(parcel);
-            case 35:
-                throw ayb.n(parcel);
-            case 36:
-                throw ayb.n(parcel);
-            case 37:
-                throw ayb.n(parcel);
-            case 38:
-                throw ayb.n(parcel);
-            case 39:
-                throw ayb.n(parcel);
-            case 40:
-                throw ayb.n(parcel);
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
+        }
+        Log.i(jr6Var.a, jr6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            dlf dlfVar = ((alf) it2.next()).a;
+            dlf.f.b("Stopping RouteDiscovery.", new Object[0]);
+            dlfVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                y4b y4bVar = dlfVar.e;
+                z87 z87Var = (z87) y4bVar.c;
+                if (z87Var == null) {
+                    z87Var = z87.d((Context) y4bVar.b);
+                    y4bVar.c = z87Var;
+                }
+                z87Var.h(dlfVar);
+            } else {
+                new mp9(Looper.getMainLooper(), (byte) 3).post(new hkf(dlfVar, b));
+            }
         }
         parcel2.writeNoException();
         return true;

@@ -1,68 +1,55 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class oo4 {
-    public int a;
-    public CharSequence b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final /* synthetic */ so4 h;
+public final class oo4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public oo4(so4 so4Var, int i, CharSequence charSequence, boolean z) {
-        this.h = so4Var;
-        this.a = i;
-        this.b = charSequence;
-        this.g = z;
+    public oo4(lib libVar, float f, int i) {
+        this.a = (byte) 1;
+        this.d = libVar;
+        this.b = f;
+        this.c = i;
     }
 
-    public final int a(boolean z) {
-        int i;
-        int i2;
-        CharSequence charSequence = this.b;
-        so4 so4Var = this.h;
-        int ceil = (int) Math.ceil(ns5.h(charSequence, so4Var.b));
-        this.c = ceil;
-        int i3 = 0;
-        if (z) {
-            i = so4Var.N.r(this.a);
-            if (i < 0) {
-                i = 0;
-            }
-            if (z) {
-                this.d = i;
-            }
-        } else {
-            i = this.d;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                po4 po4Var = (po4) view;
+                po4Var.b(i == 5 ? 0.0f : -f, i + 1);
+                po4Var.H = 0.0f;
+                po4Var.invalidate();
+                break;
+            case 1:
+                lib libVar = (lib) view;
+                libVar.g0 = f;
+                if (libVar.getValue() != i) {
+                    libVar.e(libVar.getValue());
+                }
+                libVar.invalidate();
+                break;
+            default:
+                ((v2f) view).c(i, f, false);
+                break;
         }
-        if (i > 0) {
-            i2 = an.M(-2.0f) + an.M(10.0f) + Math.max(an.M(7.333f), (int) Math.ceil(so4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
-        } else {
-            if (!this.e && so4Var.n) {
-                i3 = an.M(12.333f);
-            }
-            i2 = i3;
-        }
-        return Math.max(an.M(16.0f), ceil + i2);
     }
 
-    public final void b(String str) {
-        TextPaint textPaint = this.h.b;
-        if (TextUtils.equals(this.b, str)) {
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        this.b = spannableStringBuilder;
-        CharSequence m = p24.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.b = m;
-        this.b = vh7.O5(m, null, textPaint.getFontMetricsInt(), false);
-        this.g = false;
+    public /* synthetic */ oo4(View view, int i, float f, byte b) {
+        this.a = b;
+        this.d = view;
+        this.c = i;
+        this.b = f;
     }
 }

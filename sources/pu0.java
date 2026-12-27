@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pu0 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -23,12 +23,12 @@ public final /* synthetic */ class pu0 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ pu0(int i, df dfVar, Context context, long j, krd krdVar, sw0 sw0Var, o oVar) {
+    public /* synthetic */ pu0(int i, df dfVar, Context context, long j, bqd bqdVar, sw0 sw0Var, o oVar) {
         this.b = i;
         this.d = dfVar;
         this.e = context;
         this.c = j;
-        this.f = krdVar;
+        this.f = bqdVar;
         this.g = sw0Var;
         this.h = oVar;
     }
@@ -44,31 +44,31 @@ public final /* synthetic */ class pu0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                an.h3(new ru0(tLObject, this.b, (df) obj5, (Context) obj3, this.c, (krd) obj4, (sw0) obj2, (o) obj));
+                an.h3(new ru0(tLObject, this.b, (df) obj5, (Context) obj3, this.c, (bqd) obj4, (sw0) obj2, (o) obj));
                 break;
             case 1:
-                an.h3(new ru0(this.b, tL_error, (iv0) obj5, (d4c) obj3, (TwoStepVerificationActivity) obj4, (k10) obj2, (e) obj, this.c));
+                an.h3(new ru0(this.b, tL_error, (iv0) obj5, (w2c) obj3, (TwoStepVerificationActivity) obj4, (k10) obj2, (e) obj, this.c));
                 break;
             case 2:
-                pl5 pl5Var = (pl5) obj5;
+                nl5 nl5Var = (nl5) obj5;
                 HashSet hashSet = (HashSet) obj3;
                 AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                wg2 wg2Var = (wg2) obj2;
+                vg2 vg2Var = (vg2) obj2;
                 String str = (String) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 long j = this.c;
                 if (z) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    kq7.w1(pl5Var.a).f4(updates, false);
-                    an.h3(new zi2(pl5Var, updates, j, (byte) 26));
+                    wp7.w1(nl5Var.a).f4(updates, false);
+                    an.h3(new yi2(nl5Var, updates, j, (byte) 26));
                 } else {
-                    pl5Var.getClass();
+                    nl5Var.getClass();
                     if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
                         hashSet.add(Long.valueOf(j));
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    an.h3(new oi5((Object) pl5Var, (Object) hashSet, (Object) wg2Var, (Object) str, (byte) 0));
+                    an.h3(new mi5((Object) nl5Var, (Object) hashSet, (Object) vg2Var, (Object) str, (byte) 0));
                     break;
                 }
                 break;
@@ -78,60 +78,60 @@ public final /* synthetic */ class pu0 implements RequestDelegate {
                 break;
             default:
                 Activity activity = (Activity) obj5;
-                krd krdVar = (krd) obj4;
+                bqd bqdVar = (bqd) obj4;
                 byte[] bArr = (byte[]) obj3;
-                rx1 rx1Var = (rx1) obj2;
-                vh7 vh7Var = (vh7) obj;
+                qx1 qx1Var = (qx1) obj2;
+                hh7 hh7Var = (hh7) obj;
                 if (tLObject == null) {
                     if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        an.i3(new qs9(rx1Var, activity, krdVar, vh7Var, (byte) 1), 200L);
+                        an.i3(new rr9(qx1Var, activity, bqdVar, hh7Var, (byte) 1), 200L);
                         break;
                     }
-                } else if (!(tLObject instanceof tic)) {
-                    if (!(tLObject instanceof uic)) {
-                        if (tLObject instanceof sic) {
-                            an.i3(new po1(rx1Var, i, vh7Var), 200L);
+                } else if (!(tLObject instanceof lhc)) {
+                    if (!(tLObject instanceof mhc)) {
+                        if (tLObject instanceof khc) {
+                            an.i3(new oo1(qx1Var, i, hh7Var), 200L);
                             break;
                         }
                     } else {
-                        an.i3(new qs9(rx1Var, activity, krdVar, vh7Var, (byte) 0), 200L);
+                        an.i3(new rr9(qx1Var, activity, bqdVar, hh7Var, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    an.h3(new w27(tLObject, (Object) activity, (Object) krdVar, this.c, (Object) bArr, (Object) rx1Var, (Object) vh7Var, (byte) 4));
+                    an.h3(new i27(tLObject, (Object) activity, (Object) bqdVar, this.c, (Object) bArr, (Object) qx1Var, (Object) hh7Var, (byte) 4));
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ pu0(int i, iv0 iv0Var, d4c d4cVar, TwoStepVerificationActivity twoStepVerificationActivity, k10 k10Var, e eVar, long j) {
+    public /* synthetic */ pu0(int i, iv0 iv0Var, w2c w2cVar, TwoStepVerificationActivity twoStepVerificationActivity, k10 k10Var, e eVar, long j) {
         this.b = i;
         this.d = iv0Var;
-        this.e = d4cVar;
+        this.e = w2cVar;
         this.f = twoStepVerificationActivity;
         this.g = k10Var;
         this.h = eVar;
         this.c = j;
     }
 
-    public /* synthetic */ pu0(pl5 pl5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, wg2 wg2Var, String str) {
-        this.d = pl5Var;
+    public /* synthetic */ pu0(nl5 nl5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, vg2 vg2Var, String str) {
+        this.d = nl5Var;
         this.c = j;
         this.e = hashSet;
         this.f = atomicInteger;
         this.b = i;
-        this.g = wg2Var;
+        this.g = vg2Var;
         this.h = str;
     }
 
-    public /* synthetic */ pu0(Activity activity, krd krdVar, long j, byte[] bArr, rx1 rx1Var, vh7 vh7Var, int i) {
+    public /* synthetic */ pu0(Activity activity, bqd bqdVar, long j, byte[] bArr, qx1 qx1Var, hh7 hh7Var, int i) {
         this.d = activity;
-        this.f = krdVar;
+        this.f = bqdVar;
         this.c = j;
         this.e = bArr;
-        this.g = rx1Var;
-        this.h = vh7Var;
+        this.g = qx1Var;
+        this.h = hh7Var;
         this.b = i;
     }
 

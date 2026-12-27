@@ -1,32 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ft7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final dt7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ft7(long j, String str, String str2, dt7 dt7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = dt7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ft7 extends c4 {
+    public static final Parcelable.Creator<ft7> CREATOR = new mbf(13);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final String f;
+    public final String h;
+    public final int n;
+    public final int r;
+
+    public ft7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = j2;
+        this.f = str;
+        this.h = str2;
+        this.n = i4;
+        this.r = i5;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        s4h.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        s4h.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        s4h.l(parcel, 6, this.f);
+        s4h.l(parcel, 7, this.h);
+        s4h.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        s4h.q(parcel, 9, 4);
+        parcel.writeInt(this.r);
+        s4h.s(parcel, r);
     }
 }

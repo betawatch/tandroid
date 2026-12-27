@@ -1,59 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class g6e {
-    public static final g6e b;
-    public static final String c;
-    public final t06 a;
+import android.content.Context;
 
-    static {
-        vv4 vv4Var = t06.b;
-        b = new g6e(tq9.e);
-        String str = ghe.a;
-        c = "0";
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class g6e extends o6e {
+    public final /* synthetic */ ptb S1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g6e(Context context, String str, String str2, CharSequence charSequence, ptb ptbVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.S1 = ptbVar;
     }
 
-    public g6e(tq9 tq9Var) {
-        this.a = t06.q(tq9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            t06 t06Var = this.a;
-            if (i2 >= t06Var.size()) {
-                return false;
-            }
-            f6e f6eVar = (f6e) t06Var.get(i2);
-            boolean[] zArr = f6eVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                }
-                if (!zArr[i3]) {
-                    i3++;
-                } else if (f6eVar.b.c == i) {
-                    return true;
-                }
-            }
-            i2++;
+    @Override // o6e, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        ptb ptbVar = this.S1;
+        if (ptbVar != null) {
+            ptbVar.run();
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || g6e.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((g6e) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

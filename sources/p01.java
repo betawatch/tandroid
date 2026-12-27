@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class p01 extends FrameLayout {
     public static final HashMap O = new HashMap();
@@ -56,19 +56,19 @@ public final class p01 extends FrameLayout {
         this.a = new Paint(1);
         this.b = true;
         this.c = false;
-        d93 d93Var = d93.h;
-        this.h = new en(this, 200L, d93Var, 0);
-        this.r = new en(this, 200L, d93Var, 0);
-        this.w = new go(this, 0L, 200L, d93Var);
-        this.x = mfe.w0;
+        c93 c93Var = c93.h;
+        this.h = new en(this, 200L, c93Var, 0);
+        this.r = new en(this, 200L, c93Var, 0);
+        this.w = new go(this, 0L, 200L, c93Var);
+        this.x = aee.w0;
         this.I = new RectF();
         this.M = new HashSet();
         this.N = new HashSet();
         this.d = actionBarLayout;
-        setNavigationBarColor(ord.v0(null, ord.U6, false));
+        setNavigationBarColor(fqd.v0(null, fqd.U6, false));
         n01 n01Var = new n01(this, this);
         this.e = n01Var;
-        sne.l(this, n01Var);
+        dme.l(this, n01Var);
         n();
         o(false);
     }
@@ -184,25 +184,25 @@ public final class p01 extends FrameLayout {
     }
 
     public final void e(o01 o01Var) {
-        rx1 rx1Var;
-        eu1 eu1Var;
+        qx1 qx1Var;
+        du1 du1Var;
         e R = LaunchActivity.R();
         if (R == null || R.getParentActivity() == null) {
             return;
         }
-        boolean z = R instanceof rx1;
-        if (z && (eu1Var = (rx1Var = (rx1) R).e0) != null) {
-            eu1Var.W();
-            rx1Var.e0.R0(true, false, true);
+        boolean z = R instanceof qx1;
+        if (z && (du1Var = (qx1Var = (qx1) R).e0) != null) {
+            du1Var.W();
+            qx1Var.e0.R0(true, false, true);
         }
         if (o01Var.J == null) {
             new x0(this, o01Var, (byte) 10).a(R);
             if (o01Var.C) {
-                if (z && ((rx1) R).a() == o01Var.a.c) {
+                if (z && ((qx1) R).a() == o01Var.a.c) {
                     return;
                 }
                 this.c = true;
-                an.i3(new fy0(this, R, rx1.ra(o01Var.a.c), (byte) 2), 220L);
+                an.i3(new fy0(this, R, qx1.ra(o01Var.a.c), (byte) 2), 220L);
                 return;
             }
             return;
@@ -251,35 +251,35 @@ public final class p01 extends FrameLayout {
         tabs.isEmpty();
     }
 
-    public final void g(o01 o01Var, qhe qheVar) {
+    public final void g(o01 o01Var, ege egeVar) {
         String str;
         if (o01Var == null) {
-            qheVar.a(Boolean.TRUE);
+            egeVar.a(Boolean.TRUE);
             return;
         }
         if (!o01Var.y) {
             h(this.x, o01Var, true);
-            qheVar.a(Boolean.TRUE);
+            egeVar.a(Boolean.TRUE);
             return;
         }
-        TLRPC.User b2 = kq7.w1(o01Var.a.a).b2(Long.valueOf(o01Var.a.c));
+        TLRPC.User b2 = wp7.w1(o01Var.a.a).b2(Long.valueOf(o01Var.a.c));
         if (b2 != null) {
-            str = b03.m(0, b2.first_name, b2.last_name);
+            str = a03.m(0, b2.first_name, b2.last_name);
         } else {
-            o6f o6fVar = o01Var.a;
-            str = o6fVar.g == 6 ? o6fVar.e : null;
+            z4f z4fVar = o01Var.a;
+            str = z4fVar.g == 6 ? z4fVar.e : null;
         }
         boolean[] zArr = {false};
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
         df dfVar = alertDialog$Builder.a;
         dfVar.V = str;
-        dfVar.X = qo6.M0(2131752860, null);
-        alertDialog$Builder.j(qo6.M0(2131752859, null), new ri(this, zArr, o01Var, qheVar, r9));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), new dg(zArr, (Object) qheVar, (Object) r9, (byte) 8));
+        dfVar.X = oo6.M0(2131752860, null);
+        alertDialog$Builder.j(oo6.M0(2131752859, null), new ri(this, zArr, o01Var, egeVar, r9));
+        alertDialog$Builder.g(oo6.M0(2131752532, null), new dg(zArr, (Object) egeVar, (Object) r9, (byte) 8));
         df[] dfVarArr = {dfVar};
-        dfVar.setOnDismissListener(new j01(zArr, qheVar));
+        dfVar.setOnDismissListener(new j01(zArr, egeVar));
         dfVarArr[0].show();
-        qsd.X((TextView) dfVarArr[0].d(-1), ord.k7, null);
+        hrd.X((TextView) dfVarArr[0].d(-1), fqd.k7, null);
     }
 
     public Paint getBackgroundPaint() {
@@ -370,7 +370,7 @@ public final class p01 extends FrameLayout {
                 z = false;
             }
             this.f = i;
-            int s = ord.s(i, ord.q1((an.B(i) > 0.721f ? 1 : (an.B(i) == 0.721f ? 0 : -1)) < 0 ? 0.08f : 0.75f, -1));
+            int s = fqd.s(i, fqd.q1((an.B(i) > 0.721f ? 1 : (an.B(i) == 0.721f ? 0 : -1)) < 0 ? 0.08f : 0.75f, -1));
             this.n = s;
             this.s = an.B(s) < 0.721f;
             if (!z) {
@@ -389,16 +389,16 @@ public final class p01 extends FrameLayout {
             o01 o01Var = tabs.isEmpty() ? null : tabs.get(0);
             m01 c = c(o01Var);
             if (c != null) {
-                e4a e4aVar = c.l;
+                f3a f3aVar = c.l;
                 float c2 = c.c();
                 RectF rectF = this.I;
                 d(rectF, c2);
                 byte b = 2;
                 if (i == 0 || i == 2) {
-                    boolean contains = e4aVar.getBounds().contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()));
+                    boolean contains = f3aVar.getBounds().contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()));
                     this.y = contains;
                     this.H = !contains && rectF.contains(f, f2);
-                    e4aVar.setState(this.y ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
+                    f3aVar.setState(this.y ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
                 } else if (i == 1 || i == 3) {
                     if (this.H && i == 1) {
                         b();
@@ -407,7 +407,7 @@ public final class p01 extends FrameLayout {
                     }
                     this.y = false;
                     this.H = false;
-                    e4aVar.setState(new int[0]);
+                    f3aVar.setState(new int[0]);
                 }
                 for (int i2 = 0; i2 < tabDrawables.size(); i2++) {
                     if (tabDrawables.get(i2) != c) {
@@ -425,17 +425,17 @@ public final class p01 extends FrameLayout {
         return this.H || this.y;
     }
 
-    public final o01 k(vh7 vh7Var) {
+    public final o01 k(hh7 hh7Var) {
         TLRPC.Message message;
         TLRPC.MessageMedia messageMedia;
         TLRPC.WebPage webPage;
-        if (vh7Var == null || (message = vh7Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
+        if (hh7Var == null || (message = hh7Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
             return null;
         }
         return m(webPage);
     }
 
-    public final o01 l(o6f o6fVar) {
+    public final o01 l(z4f z4fVar) {
         Integer valueOf = Integer.valueOf(this.x);
         HashMap hashMap = O;
         ArrayList arrayList = (ArrayList) hashMap.get(valueOf);
@@ -447,7 +447,7 @@ public final class p01 extends FrameLayout {
         }
         for (int i = 0; i < arrayList.size(); i++) {
             o01 o01Var = (o01) arrayList.get(i);
-            if (o6fVar.equals(o01Var.a)) {
+            if (z4fVar.equals(o01Var.a)) {
                 e(o01Var);
                 return o01Var;
             }
@@ -482,27 +482,27 @@ public final class p01 extends FrameLayout {
         for (int i = 0; i < tabDrawables.size(); i++) {
             m01 m01Var = tabDrawables.get(i);
             if (tabs.size() <= 1 || m01Var.c != 0) {
-                m = p24.m(m01Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
+                m = o24.m(m01Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
                 m01Var.v = null;
             } else {
-                m = p24.m(qo6.G(tabs.size() - 1, "BotMoreTabs", m01Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
+                m = o24.m(oo6.G(tabs.size() - 1, "BotMoreTabs", m01Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
                 if (m == null) {
                     m01Var.v = null;
                 } else {
-                    m01Var.v = new eod(m, 17.0f, an.o());
+                    m01Var.v = new vmd(m, 17.0f, an.o());
                 }
             }
             charSequence = m;
         }
         if (tabs.isEmpty()) {
             setImportantForAccessibility(2);
-            setContentDescription(qo6.a0(null, null, 2131754744, ""));
+            setContentDescription(oo6.a0(null, null, 2131754744, ""));
         } else {
             setImportantForAccessibility(1);
             if (charSequence == null) {
                 charSequence = "";
             }
-            setContentDescription(qo6.a0(null, null, 2131754744, charSequence));
+            setContentDescription(oo6.a0(null, null, 2131754744, charSequence));
         }
     }
 
@@ -532,8 +532,8 @@ public final class p01 extends FrameLayout {
             }
             Object parent = getParent();
             if (parent instanceof View) {
-                WeakHashMap weakHashMap = sne.a;
-                ine.c((View) parent);
+                WeakHashMap weakHashMap = dme.a;
+                tle.c((View) parent);
             }
         }
     }

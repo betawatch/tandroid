@@ -1,57 +1,201 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zv8 extends qv6 {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+public interface zv8 {
+    int A();
 
-    public zv8(int i, int i2, int i3, int i4, int i5, int i6) {
-        super(i5, i6);
-        if (i3 < 0 || i4 < 0 || i5 < 0 || i6 < 0 || i5 > i - i3 || i6 > i2 - i4) {
-            po6.j("Crop rectangle does not fit within image data.");
-            throw null;
-        }
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-    }
+    void A0(int i, x57 x57Var);
 
-    @Override // qv6
-    public final byte[] a() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i == i3 && i2 == this.d) {
-            return null;
-        }
-        int i4 = i * i2;
-        byte[] bArr = new byte[i4];
-        int i5 = (this.f * i3) + this.e;
-        if (i == i3) {
-            System.arraycopy(null, i5, bArr, 0, i4);
-            throw null;
-        }
-        if (i2 <= 0) {
-            return bArr;
-        }
-        System.arraycopy(null, i5, bArr, 0, i);
-        throw null;
-    }
+    cle B();
 
-    @Override // qv6
-    public final byte[] b(int i, byte[] bArr) {
-        if (i < 0 || i >= this.b) {
-            throw new IllegalArgumentException(ayb.i(i, "Requested row is outside the image: "));
-        }
-        int i2 = this.a;
-        if (bArr == null || bArr.length < i2) {
-            bArr = new byte[i2];
-        }
-        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
-        throw null;
-    }
+    Looper B0();
+
+    void C();
+
+    void C0();
+
+    float D();
+
+    void D0(x57 x57Var);
+
+    void E();
+
+    void E0();
+
+    c20 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    r4e G0();
+
+    dl3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(r4e r4eVar);
+
+    f67 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    bd4 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a(jv8 jv8Var);
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(long j);
+
+    boolean c0();
+
+    void d();
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    u4e f0();
+
+    boolean g();
+
+    f67 g0();
+
+    long getDuration();
+
+    int h();
+
+    f93 h0();
+
+    void i();
+
+    void i0(c20 c20Var, boolean z);
+
+    long j();
+
+    void j0(f67 f67Var);
+
+    jv8 k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(xv8 xv8Var);
+
+    vv8 q();
+
+    void q0(x57 x57Var);
+
+    void r(x57 x57Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    x57 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(xv8 xv8Var);
+
+    nud y0();
+
+    long z();
+
+    boolean z0();
 }

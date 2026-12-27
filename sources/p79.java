@@ -1,66 +1,49 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class p79 extends dn {
-    public final /* synthetic */ ProfileActivity Z0;
+public final /* synthetic */ class p79 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c89 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p79(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public /* synthetic */ p79(c89 c89Var, byte b) {
+        this.a = b;
+        this.b = c89Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
-    }
-
-    @Override // i5b
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = gr2.f(profileActivity.R5, i, ord.u0(ord.s6, profileActivity.D0));
-        super.setTextColor(f);
-        n99 n99Var = profileActivity.U6;
-        if (n99Var == null || n99Var.c == (q1 = ord.q1(1.4f, ord.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        n99Var.c = q1;
-        n99Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        seb sebVar = profileActivity.W;
-        if (sebVar != null) {
-            sebVar.setTranslationX(f - profileActivity.B2());
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            an.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        seb sebVar = profileActivity.W;
-        if (sebVar != null) {
-            sebVar.setTranslationY(f - an.M(7.0f));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        c89 c89Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = c89Var.e;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.w3();
+                break;
+            case 1:
+                ProfileActivity profileActivity2 = c89Var.e;
+                profileActivity2.getMessagesController().N3(profileActivity2, profileActivity2.getMessagesController().b2(Long.valueOf(profileActivity2.h1)), null, profileActivity2.getClassGuid(), null, false, false);
+                break;
+            default:
+                ProfileActivity profileActivity3 = c89Var.e;
+                profileActivity3.a5 = !profileActivity3.a5;
+                if (!profileActivity3.Z4) {
+                    profileActivity3.Z4 = true;
+                }
+                profileActivity3.G3();
+                view.requestLayout();
+                profileActivity3.d.g(profileActivity3.S3);
+                int i = profileActivity3.F6;
+                if (i >= 0) {
+                    profileActivity3.c.g1(i, profileActivity3.G6 - profileActivity3.a.getPaddingTop());
+                    break;
+                }
+                break;
         }
     }
 }

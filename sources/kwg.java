@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class kwg implements t68 {
-    public static final kwg a = new kwg();
+public final class kwg {
+    public final u6h a;
+    public final zvg b;
+    public final cvg c;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ kwg(ymf ymfVar) {
+        this.a = (u6h) ymfVar.b;
+        this.b = (zvg) ymfVar.c;
+        this.c = (cvg) ymfVar.d;
     }
 }

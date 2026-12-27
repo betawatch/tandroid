@@ -1,66 +1,94 @@
 // default package
 
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class e13 extends no9 {
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ h13 d;
+public interface e13 {
+    void A(Object obj, Object obj2, boolean z, int i, int i2);
 
-    public e13(h13 h13Var, ArrayList arrayList) {
-        this.d = h13Var;
-        this.c = arrayList;
-    }
+    void B(String str);
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
+    hh7 D();
 
-    @Override // to9
-    public final int b() {
-        return this.c.size();
-    }
+    boolean E();
 
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        g13 g13Var = (g13) pp9Var.a;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.c.get(i);
-        vg0 vg0Var = g13Var.a;
-        g13Var.d = stickerSetCovered;
-        boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
-        i5b i5bVar = g13Var.b;
-        if (z) {
-            i5bVar.l(qo6.M0(2131747896, null), false);
-            vg0Var.setImageResource(R.drawable.msg_addbot);
-            return;
-        }
-        i5bVar.l(stickerSetCovered.set.title, false);
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null) {
-            vg0Var.k(null, null, null, null, null, 0);
-            return;
-        }
-        TLRPC.PhotoSize y = hk4.y(document.thumbs, 90, false, null, false);
-        j0c f = bw3.f(stickerSetCovered.cover, ord.U6, 1.0f, g13Var.c);
-        TLRPC.Document document2 = stickerSetCovered.cover;
-        if (f == null) {
-            vg0Var.o(oz5.c(y, document2), null, "webp", null, stickerSetCovered);
-        } else if (y != null) {
-            vg0Var.o(oz5.c(y, document2), null, "webp", f, stickerSetCovered);
-        } else {
-            vg0Var.o(oz5.b(document2), null, "webp", f, stickerSetCovered);
-        }
-    }
+    void F(TLRPC.Document document);
 
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        g13 g13Var = new g13(viewGroup.getContext(), this.d.c0);
-        g13Var.setLayoutParams(new bp9(-2, an.M(48.0f)));
-        return new yn9(g13Var);
-    }
+    boolean G();
+
+    boolean H(TLRPC.Document document);
+
+    void I(TLRPC.Document document);
+
+    String J(boolean z);
+
+    void K(TLRPC.Document document);
+
+    boolean L();
+
+    w66 N(ViewGroup viewGroup);
+
+    void O(qoa qoaVar);
+
+    void P(Object obj, Object obj2);
+
+    boolean Q();
+
+    void R();
+
+    void T();
+
+    void U(TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    boolean V(TLRPC.Document document);
+
+    void W(String str);
+
+    Boolean Y(TLRPC.Document document);
+
+    boolean Z();
+
+    long a();
+
+    boolean b();
+
+    boolean d();
+
+    TLRPC.TL_messageMediaPoll e();
+
+    boolean f(TLRPC.Document document);
+
+    boolean g();
+
+    TLRPC.PollAnswer h();
+
+    boolean k();
+
+    boolean m();
+
+    boolean n(int i);
+
+    void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+
+    void p(String str);
+
+    void q(CharSequence charSequence, String str, ow1 ow1Var);
+
+    void r(TLRPC.Document document);
+
+    boolean s();
+
+    void u(TLRPC.Document document);
+
+    void v();
+
+    void w();
+
+    void x(TLRPC.Document document);
+
+    void y(TLRPC.StickerSet stickerSet, String str);
+
+    boolean z();
 }

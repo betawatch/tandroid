@@ -1,46 +1,76 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.PopupWindow;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class mm4 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewTreeObserver.OnPreDrawListener d;
-    public final /* synthetic */ ViewGroup e;
+public final class mm4 extends FrameLayout implements ypd {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public /* synthetic */ mm4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
-        this.a = b;
-        this.e = viewGroup;
-        this.c = view;
-        this.b = frameLayout;
-        this.d = onPreDrawListener;
+    public mm4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(fqd.v0(null, fqd.xi, false));
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        byte b = this.a;
-        View view = this.c;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                ((um4) viewGroup).y = null;
-                ya1 ya1Var = (ya1) view;
-                ya1Var.animate().cancel();
-                ya1Var.animate().alpha(0.0f).setDuration(150L).setListener(new qi2(this, (byte) 29));
-                break;
-            default:
-                ((ji6) viewGroup).s = null;
-                ya1 ya1Var2 = (ya1) view;
-                ya1Var2.animate().cancel();
-                ya1Var2.animate().alpha(0.0f).setDuration(150L).setListener(new jo4(this, (byte) 21));
-                break;
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - an.Y1(this.d, 0, an.M(4.0f)), getMeasuredHeight());
+        a(an.M(8.0f), an.Y1(this.d, 0, an.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + an.Y1(this.d, 0, an.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(an.Y1(this.d, 0, an.M(8.0f)), an.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        try {
+            this.a.setColor(fqd.v0(null, fqd.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
+    }
+
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

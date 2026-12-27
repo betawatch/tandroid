@@ -1,18 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ozg implements t68 {
-    public static final ozg a = new ozg();
+public final class ozg extends jcg {
+    private static final ozg zzb;
+    private int zzd;
+    private int zzf;
+    private hdg zze = ukg.e;
+    private String zzg = "";
 
     static {
-        ayb.w(kuf.h(euf.class, new zrf(1)));
+        ozg ozgVar = new ozg();
+        zzb = ozgVar;
+        jcg.k(ozg.class, ozgVar);
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // jcg
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new alg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new ozg();
+        }
+        if (i2 == 4) {
+            return new lzf(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

@@ -1,88 +1,238 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l68 implements qhe {
-    public final /* synthetic */ int[] a;
-    public final /* synthetic */ z71 b;
-    public final /* synthetic */ z71 c;
-    public final /* synthetic */ jad d;
-    public final /* synthetic */ d01 e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ String g;
-    public final /* synthetic */ TLRPC.UrlAuthResult h;
-    public final /* synthetic */ String[] i;
-    public final /* synthetic */ boolean j;
-    public final /* synthetic */ hy0 k;
-    public final /* synthetic */ String l;
-    public final /* synthetic */ krd m;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class l68 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    public /* synthetic */ l68(int[] iArr, z71 z71Var, z71 z71Var2, jad jadVar, d01 d01Var, boolean z, String str, TLRPC.UrlAuthResult urlAuthResult, String[] strArr, boolean z2, hy0 hy0Var, String str2, krd krdVar) {
-        this.a = iArr;
-        this.b = z71Var;
-        this.c = z71Var2;
-        this.d = jadVar;
-        this.e = d01Var;
-        this.f = z;
-        this.g = str;
-        this.h = urlAuthResult;
-        this.i = strArr;
-        this.j = z2;
-        this.k = hy0Var;
-        this.l = str2;
-        this.m = krdVar;
-    }
-
-    @Override // qhe
-    public final void a(Object obj) {
-        int[] iArr = this.a;
-        z71 z71Var = this.b;
-        z71 z71Var2 = this.c;
-        final jad jadVar = this.d;
-        final d01 d01Var = this.e;
-        final boolean z = this.f;
-        final String str = this.g;
-        final TLRPC.UrlAuthResult urlAuthResult = this.h;
-        final String[] strArr = this.i;
-        final boolean z2 = this.j;
-        final hy0 hy0Var = this.k;
-        final String str2 = this.l;
-        final krd krdVar = this.m;
-        final Integer num = (Integer) obj;
-        byte b = 0;
-        if (iArr[0] == num.intValue() || z71Var.U || z71Var2.U) {
-            return;
-        }
-        final df dfVar = new df(3, null, a.b);
-        dfVar.r(200L);
-        ConnectionsManager.getInstance(num.intValue()).sendRequestTyped(jadVar, new oc(b), new jhe() { // from class: h68
-            @Override // jhe
-            public final void a(Object obj2, Object obj3) {
-                TLRPC.UrlAuthResult urlAuthResult2 = (TLRPC.UrlAuthResult) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                df.this.dismiss();
-                d01 d01Var2 = d01Var;
-                if (urlAuthResult2 != null) {
-                    d01Var2.dismiss();
-                    o68.b(z, num.intValue(), jadVar, urlAuthResult2, str, urlAuthResult, strArr[0], z2, hy0Var);
-                } else if (tL_error != null) {
-                    if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        g19.v(d01Var2.H, d01Var2.K0, tL_error, false);
-                        return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    public l68(k68 k68Var) {
+        int i;
+        int i2;
+        boolean z;
+        ?? r8;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        boolean z5;
+        byte b4 = k68Var.a;
+        ByteBuffer byteBuffer = k68Var.b;
+        boolean z6 = true;
+        v2h.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        wg1 wg1Var = new wg1(remaining, bArr);
+        this.g = wg1Var.f(3);
+        wg1Var.m();
+        boolean e2 = wg1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = wg1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
+            i = 0;
+        } else {
+            if (wg1Var.e()) {
+                wg1Var.n(64);
+                if (wg1Var.e()) {
+                    int i3 = 0;
+                    while (!wg1Var.e()) {
+                        i3++;
                     }
-                    d01Var2.dismiss();
-                    x51 a = o68.a();
-                    String M0 = qo6.M0(2131753083, null);
-                    String str3 = str2;
-                    a.I(R.raw.error, M0, TextUtils.isEmpty(str3) ? qo6.M0(2131753084, null) : an.Q2(ord.u0(ord.pj, krdVar), qo6.a0(null, null, 2131753085, str3))).j();
+                    if (i3 < 32) {
+                        wg1Var.n(i3);
+                    }
                 }
+                boolean e3 = wg1Var.e();
+                this.b = e3;
+                if (e3) {
+                    wg1Var.n(47);
+                }
+            } else {
+                this.b = false;
             }
-        });
+            this.j = wg1Var.e();
+            int f = wg1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z7 = false;
+            i = 0;
+            while (i5 <= f) {
+                wg1Var.n(12);
+                if (i5 == 0) {
+                    i4 = wg1Var.f(5);
+                    z = z7;
+                    if (i4 > 7) {
+                        z = wg1Var.e();
+                    }
+                } else {
+                    z = z7;
+                    if (wg1Var.f(5) > 7) {
+                        wg1Var.m();
+                        z = z7;
+                    }
+                }
+                if (this.b) {
+                    wg1Var.m();
+                }
+                if (this.j && wg1Var.e()) {
+                    if (i5 == 0) {
+                        i = wg1Var.f(4);
+                    } else {
+                        wg1Var.n(4);
+                    }
+                }
+                i5++;
+                z7 = z;
+            }
+            i2 = i4;
+            r8 = z7;
+        }
+        int f2 = wg1Var.f(4);
+        int f3 = wg1Var.f(4);
+        wg1Var.n(f2 + 1);
+        wg1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z2 = false;
+        } else {
+            z2 = wg1Var.e();
+            this.c = z2;
+        }
+        if (z2) {
+            wg1Var.n(4);
+            wg1Var.n(3);
+        }
+        wg1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            wg1Var.n(4);
+            boolean e4 = wg1Var.e();
+            if (e4) {
+                wg1Var.n(2);
+            }
+            if (wg1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = wg1Var.e();
+                this.d = e;
+            }
+            if (!e) {
+                this.e = true;
+            } else if (wg1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = wg1Var.e();
+            }
+            if (e4) {
+                this.f = wg1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        wg1Var.n(3);
+        boolean e5 = wg1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z3 = wg1Var.e();
+            this.m = z3;
+        } else {
+            this.m = false;
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = wg1Var.e();
+            this.n = z4;
+        } else {
+            this.n = false;
+            z4 = false;
+        }
+        if (wg1Var.e()) {
+            b2 = (byte) wg1Var.f(8);
+            b3 = (byte) wg1Var.f(8);
+            b = (byte) wg1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            wg1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            wg1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z5 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z5 = false;
+                z6 = false;
+            } else {
+                if (z3) {
+                    z6 = wg1Var.e();
+                    this.o = z6;
+                    if (z6) {
+                        z5 = wg1Var.e();
+                        this.p = z5;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
+                }
+                z5 = false;
+            }
+            if (z6 && z5) {
+                this.q = wg1Var.f(2);
+            } else {
+                this.q = 0;
+            }
+        }
+        wg1Var.m();
     }
 }

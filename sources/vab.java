@@ -1,70 +1,30 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vab implements qhe {
-    public final /* synthetic */ geb a;
-    public final /* synthetic */ g75 b;
-    public final /* synthetic */ il c;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_textWithEntities f;
-    public final /* synthetic */ boolean g;
+public final /* synthetic */ class vab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ zmc c;
 
-    public /* synthetic */ vab(geb gebVar, g75 g75Var, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = gebVar;
-        this.b = g75Var;
-        this.c = ilVar;
-        this.d = tL_starGiftUnique;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public /* synthetic */ vab(hdb hdbVar, zmc zmcVar, byte b) {
+        this.a = b;
+        this.b = hdbVar;
+        this.c = zmcVar;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-        final geb gebVar = this.a;
-        gebVar.e2.setLoading(false);
-        final g75 g75Var = this.b;
-        if (g75Var != null) {
-            g75Var.A0(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zmc zmcVar = this.c;
+        hdb hdbVar = this.b;
+        switch (b) {
+            case 0:
+                wp7.w1(hdbVar.a).f4(zmcVar.updates, false);
+                break;
+            default:
+                wp7.w1(hdbVar.a).f4(zmcVar.updates, false);
+                break;
         }
-        if (tL_payments_paymentFormStarGift == null) {
-            return;
-        }
-        jdb jdbVar = new jdb(this.c, tL_payments_paymentFormStarGift);
-        Context context = gebVar.getContext();
-        krd krdVar = gebVar.K0;
-        int i = gebVar.a;
-        String r1 = gebVar.r1();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        ldb ldbVar = new ldb(context, krdVar, tL_starGiftUnique, jdbVar, i, j, r1, false, new jhe() { // from class: kbb
-            @Override // jhe
-            public final void a(Object obj2, Object obj3) {
-                jdb jdbVar2 = (jdb) obj2;
-                f31 f31Var = (f31) obj3;
-                f31Var.d();
-                geb gebVar2 = geb.this;
-                sgb u = sgb.u(gebVar2.a, jdbVar2.a);
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = jdbVar2.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                long j2 = j;
-                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new zj8(gebVar2, f31Var, tL_starGiftUnique2, j2, g75Var, (byte) 1));
-            }
-        });
-        ldbVar.p = tL_textWithEntities;
-        ldbVar.q = z;
-        if (u98.g(gebVar.a, tL_starGiftUnique, j)) {
-            ldbVar.k = new mv0(gebVar, tL_starGiftUnique, j, tL_textWithEntities, z, g75Var, (byte) 7);
-        }
-        ldbVar.b();
     }
 }

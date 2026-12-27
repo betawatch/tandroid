@@ -1,71 +1,40 @@
 // default package
 
-import java.util.Iterator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class caa extends faa implements Iterator {
-    public daa a;
-    public daa b;
-    public final /* synthetic */ byte c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class caa extends ip {
+    public boolean s;
+    public final go w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public caa(daa daaVar, daa daaVar2, byte b) {
-        this.c = b;
-        this.a = daaVar2;
-        this.b = daaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public caa(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new go(this);
+        getDrawable().K = true;
     }
 
-    @Override // faa
-    public final void a(daa daaVar) {
-        daa daaVar2;
-        daa daaVar3 = this.a;
-        daa daaVar4 = null;
-        if (daaVar3 == daaVar && daaVar == this.b) {
-            this.b = null;
-            this.a = null;
-            daaVar3 = null;
-        }
-        daa daaVar5 = daaVar3;
-        if (daaVar3 == daaVar) {
-            switch (this.c) {
-                case 0:
-                    daaVar2 = daaVar3.d;
-                    break;
-                default:
-                    daaVar2 = daaVar3.c;
-                    break;
-            }
-            daaVar5 = daaVar2;
-            this.a = daaVar5;
-        }
-        daa daaVar6 = this.b;
-        if (daaVar6 == daaVar) {
-            if (daaVar6 != daaVar5 && daaVar5 != null) {
-                daaVar4 = b(daaVar6);
-            }
-            this.b = daaVar4;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        go goVar = this.w;
+        goVar.f(false, f);
+        int i = fqd.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(fr2.f(goVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(fqd.h6)));
+        super.dispatchDraw(canvas);
     }
 
-    public final daa b(daa daaVar) {
-        switch (this.c) {
-            case 0:
-                return daaVar.c;
-            default:
-                return daaVar.d;
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.f(z2, z ? 1.0f : 0.0f);
+            invalidate();
         }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != null;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        daa daaVar = this.b;
-        daa daaVar2 = this.a;
-        this.b = (daaVar == daaVar2 || daaVar2 == null) ? null : b(daaVar);
-        return daaVar;
     }
 }

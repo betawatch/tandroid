@@ -9,10 +9,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class bu extends e implements a38 {
-    public oo9 a;
+public final class bu extends e implements m28 {
+    public pn9 a;
     public au b;
     public boolean c;
     public TLRPC.GlobalPrivacySettings d;
@@ -34,28 +34,28 @@ public final class bu extends e implements a38 {
         byte b = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(qo6.M0(2131754096, null));
+        this.simpleActionBar.setTitle(oo6.M0(2131754096, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, b));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        oo9 oo9Var = new oo9(context, null);
-        this.a = oo9Var;
-        oo9Var.z1();
+        pn9 pn9Var = new pn9(context, null);
+        this.a = pn9Var;
+        pn9Var.z1();
         this.a.setLayoutManager(new yt((byte) 0, b, 0 == true ? 1 : 0));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        oo9 oo9Var2 = this.a;
+        pn9 pn9Var2 = this.a;
         au auVar = new au(this);
         this.b = auVar;
-        oo9Var2.setAdapter(auVar);
-        lh3 lh3Var = new lh3();
-        lh3Var.n(350L);
-        lh3Var.o(d93.h);
-        lh3Var.C = false;
-        lh3Var.m = false;
-        this.a.setItemAnimator(lh3Var);
-        frameLayout.addView(this.a, tzg.c(-1.0f, -1));
+        pn9Var2.setAdapter(auVar);
+        kh3 kh3Var = new kh3();
+        kh3Var.n(350L);
+        kh3Var.o(c93.h);
+        kh3Var.C = false;
+        kh3Var.m = false;
+        this.a.setItemAnimator(kh3Var);
+        frameLayout.addView(this.a, hyg.c(-1.0f, -1));
         this.a.setOnItemClickListener(new t(this, (byte) 4));
         getContactsController().B();
         TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().b0;
@@ -67,10 +67,10 @@ public final class bu extends e implements a38 {
         return this.fragmentView;
     }
 
-    @Override // a38
+    @Override // m28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != e38.m0) {
-            if (i == e38.P2) {
+        if (i != q28.m0) {
+            if (i == q28.P2) {
                 h0(true);
                 return;
             }
@@ -91,11 +91,11 @@ public final class bu extends e implements a38 {
                     if (U < arrayList.size()) {
                         byte b = ((zt) arrayList.get(U)).d;
                         if (b == 1) {
-                            ((lod) childAt).setChecked(this.d.keep_archived_unmuted);
+                            ((cnd) childAt).setChecked(this.d.keep_archived_unmuted);
                         } else if (b == 4) {
-                            ((lod) childAt).setChecked(this.d.keep_archived_folders);
+                            ((cnd) childAt).setChecked(this.d.keep_archived_folders);
                         } else if (b == 7) {
-                            ((lod) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            ((cnd) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                         }
                     }
                 }
@@ -105,7 +105,7 @@ public final class bu extends e implements a38 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final oo9 getListViewForSimpleGlass() {
+    public final pn9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -115,17 +115,17 @@ public final class bu extends e implements a38 {
         ArrayList arrayList2 = this.h;
         arrayList.addAll(arrayList2);
         arrayList2.clear();
-        arrayList2.add(new zt(0, 0, qo6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new zt(1, 1, qo6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new zt(2, 2, qo6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        arrayList2.add(new zt(0, 0, oo6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new zt(1, 1, oo6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new zt(2, 2, oo6.N0("ArchiveSettingUnmutedFoldersInfo")));
         if (getMessagesController().V0().size() > 1) {
-            arrayList2.add(new zt(0, 3, qo6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new zt(1, 4, qo6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new zt(2, 5, qo6.N0("ArchiveSettingUnmutedChatsInfo")));
+            arrayList2.add(new zt(0, 3, oo6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new zt(1, 4, oo6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new zt(2, 5, oo6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        arrayList2.add(new zt(0, 6, qo6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new zt(1, 7, qo6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new zt(2, 8, qo6.N0("ArchiveAndMuteInfo")));
+        arrayList2.add(new zt(0, 6, oo6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new zt(1, 7, oo6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new zt(2, 8, oo6.N0("ArchiveAndMuteInfo")));
         au auVar = this.b;
         if (auVar == null) {
             return;
@@ -144,18 +144,18 @@ public final class bu extends e implements a38 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, e38.m0);
+        getNotificationCenter().b(this, q28.m0);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, e38.m0);
+        getNotificationCenter().n(this, q28.m0);
         super.onFragmentDestroy();
         if (this.c) {
-            juc jucVar = new juc();
-            jucVar.settings = this.d;
-            getConnectionsManager().sendRequest(jucVar, new cj2((byte) 0));
+            btc btcVar = new btc();
+            btcVar.settings = this.d;
+            getConnectionsManager().sendRequest(btcVar, new bj2((byte) 0));
             this.c = false;
         }
     }

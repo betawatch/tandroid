@@ -1,51 +1,65 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nl1 implements g3b, ve, ohe {
-    public final /* synthetic */ jm1 a;
+public final /* synthetic */ class nl1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ im1 b;
 
-    public /* synthetic */ nl1(jm1 jm1Var) {
-        this.a = jm1Var;
+    public /* synthetic */ nl1(im1 im1Var, byte b) {
+        this.a = b;
+        this.b = im1Var;
     }
 
-    @Override // g3b
-    public final int b() {
-        return this.a.U0;
-    }
-
-    @Override // ohe
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        jm1 jm1Var = this.a;
-        ol1 ol1Var = jm1Var.v1;
-        int i = jm1Var.r0;
-        long j = jm1Var.s0;
-        int i2 = ((lce) obj).d;
-        if (i2 != 1) {
-            if (i2 == 4) {
-                jm1Var.p0.presentFragment(new lj1(j));
-            }
-        } else {
-            if (jm1Var.u0 >= kq7.w1(i).r4.k2.f()) {
-                jm1Var.m1 = !jm1Var.m1;
-                an.r(ol1Var);
-                an.i3(ol1Var, 1000L);
-                jm1Var.a1.j3.O(true);
-                return;
-            }
-            if (jm1Var.t0 != null) {
-                kh6 kh6Var = new kh6(30, jm1Var.r0, jm1Var.q0, jm1Var.getContext(), jm1Var.p0);
-                kh6Var.o1(j);
-                kh6Var.m1(jm1Var.t0, true);
-                kq7.w1(i).I0().b(j, jm1Var.t0, new x0(jm1Var, kh6Var, (byte) 18));
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = 0;
+        im1 im1Var = this.b;
+        switch (b) {
+            case 0:
+                f31.u(im1Var.getContext(), oo6.M0(2131748038, null));
+                break;
+            case 1:
+                f31.u(im1Var.getContext(), oo6.M0(2131748004, null));
+                break;
+            case 2:
+                qce qceVar = im1Var.a1;
+                if (qceVar != null) {
+                    boolean z = im1Var.i0;
+                    qceVar.j3.O((im1Var.U0 != -1) == im1Var.d1.a());
+                    if (z && im1Var.U0 != -1) {
+                        im1Var.a();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                im1Var.n1 = im1Var.m1;
+                break;
+            case 4:
+                im1Var.M0.setLoading(false);
+                break;
+            case 5:
+                im1Var.b1.setVisibility(8);
+                break;
+            case 6:
+                im1Var.b1.setVisibility(8);
+                break;
+            default:
+                int i = im1Var.r0;
+                an.r(im1Var.v1);
+                if (im1Var.m1 != im1Var.n1) {
+                    yxc yxcVar = new yxc();
+                    yxcVar.channel = wp7.w1(i).j1(-im1Var.s0);
+                    yxcVar.restricted = im1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(yxcVar, new rl1(im1Var, objArr == true ? 1 : 0));
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        this.a.p0.presentFragment(new ybe(6, null));
     }
 }

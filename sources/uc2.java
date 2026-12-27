@@ -1,88 +1,52 @@
 // default package
 
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uc2 implements ve, us7, rs7, tp6 {
+public final /* synthetic */ class uc2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cd2 b;
+    public final /* synthetic */ bd2 b;
 
-    public /* synthetic */ uc2(cd2 cd2Var, byte b) {
+    public /* synthetic */ uc2(bd2 bd2Var, byte b) {
         this.a = b;
-        this.b = cd2Var;
+        this.b = bd2Var;
     }
 
-    @Override // tp6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        b2c b2cVar = new b2c();
-        b2cVar.address = messageMedia.address;
-        b2cVar.geo_point = messageMedia.geo;
-        cd2 cd2Var = this.b;
-        TLRPC.ChatFull chatFull = cd2Var.C0;
-        chatFull.location = b2cVar;
-        chatFull.flags |= 32768;
-        cd2Var.C0(false, true);
-        cd2Var.getMessagesController().j3(0, cd2Var.A0, true);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        cd2 cd2Var = this.b;
+        bd2 bd2Var = this.b;
         switch (b) {
             case 0:
-                cd2Var.w0();
+                bd2Var.t0();
                 break;
             case 1:
-                cd2Var.finishFragment();
+                bd2Var.b.dismiss();
+                bd2Var.finishFragment();
                 break;
             case 2:
-                cd2Var.w0();
+                bd2Var.s0();
                 break;
-            default:
-                cd2Var.finishFragment();
-                break;
-        }
-    }
-
-    @Override // rs7
-    public final void p(boolean z) {
-        boolean S1 = an.S1();
-        int i = e38.s;
-        cd2 cd2Var = this.b;
-        if (S1) {
-            cd2Var.getNotificationCenter().k(i, Long.valueOf(-cd2Var.A0));
-        } else {
-            cd2Var.getNotificationCenter().k(i, new Object[0]);
-        }
-        cd2Var.finishFragment();
-        cd2Var.getNotificationCenter().k(e38.L2, Long.valueOf(-cd2Var.B0.id), null, cd2Var.B0, Boolean.valueOf(z));
-    }
-
-    @Override // us7
-    public final void run(long j) {
-        byte b = this.a;
-        cd2 cd2Var = this.b;
-        switch (b) {
-            case 4:
-                cd2Var.G0(Long.valueOf(j));
-                break;
-            default:
-                if (j != 0) {
-                    cd2Var.A0 = j;
-                    cd2Var.B0 = cd2Var.getMessagesController().O0(Long.valueOf(j));
-                    cd2Var.S0 = false;
-                    TLRPC.ChatFull chatFull = cd2Var.C0;
-                    if (chatFull != null) {
-                        chatFull.hidden_prehistory = true;
-                    }
-                    cd2Var.w0();
-                    break;
-                } else {
-                    cd2Var.S0 = false;
-                    break;
+            case 3:
+                bd2Var.e.setImageDrawable(bd2Var.r);
+                bd2Var.g0.o(R.drawable.msg_addphoto, oo6.M0(2131752136, "ChatSetPhotoOrVideo"), true);
+                TLRPC.User user = bd2Var.H0;
+                if (user != null) {
+                    user.photo = null;
+                    bd2Var.getMessagesController().p4(bd2Var.H0, true, false);
                 }
+                bd2Var.T0 = true;
+                if (bd2Var.W0 == null) {
+                    bd2Var.W0 = new qi9(R.raw.camera_outline, an.M(50.0f), an.M(50.0f), false, null);
+                }
+                bd2Var.g0.e.setTranslationX(-an.M(8.0f));
+                bd2Var.g0.e.setAnimation(bd2Var.W0);
+                break;
+            default:
+                bd2Var.R.setChecked(bd2Var.B0.autotranslation);
+                break;
         }
     }
 }

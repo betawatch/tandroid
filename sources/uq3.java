@@ -1,59 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uq3 implements ViewSwitcher.ViewFactory {
+public final /* synthetic */ class uq3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ wq3 b;
 
-    public /* synthetic */ uq3(Object obj, byte b) {
+    public /* synthetic */ uq3(wq3 wq3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = wq3Var;
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
+        wq3 wq3Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = new TextView((Context) obj);
-                qsd.X(textView, ord.a9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(an.M(2.0f), 1.0f);
-                return textView;
-            case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(an.M(16.0f), an.M(12.0f), an.M(16.0f), an.M(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                qsd.X(textView2, ord.A6, null);
-                qsd.D(textView2, ord.B6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((qo6.a0 ? 5 : 3) | 1);
-                return textView2;
-            case 2:
-                TextView textView3 = new TextView((Context) obj);
-                qsd.X(textView3, ord.x6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(an.M(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
+                wq3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wq3Var.requestLayout();
+                fy2 fy2Var = wq3Var.c;
+                if (fy2Var != null) {
+                    fy2Var.accept(Float.valueOf(wq3Var.a));
+                    break;
+                }
+                break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return new pt8(photoViewer.I, photoViewer.X1, photoViewer.U, new yq8(photoViewer, (byte) 0), new qu6(photoViewer, b2));
+                wq3Var.getClass();
+                wq3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wq3Var.requestLayout();
+                fy2 fy2Var2 = wq3Var.c;
+                if (fy2Var2 != null) {
+                    fy2Var2.accept(Float.valueOf(wq3Var.a));
+                    break;
+                }
+                break;
         }
     }
 }

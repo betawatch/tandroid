@@ -1,46 +1,46 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lyg extends vdh {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+public abstract class lyg {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    public lyg(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw kzg.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw kzg.a();
+            }
+        } catch (kzg e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // vdh
-    public final void a(rbh rbhVar, rbh rbhVar2) {
-        this.b.lazySet(rbhVar, rbhVar2);
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    @Override // vdh
-    public final void b(rbh rbhVar, Thread thread) {
-        this.a.lazySet(rbhVar, thread);
-    }
-
-    @Override // vdh
-    public final boolean c(sgh sghVar, aog aogVar, aog aogVar2) {
-        return ngh.a(this.d, sghVar, aogVar, aogVar2);
-    }
-
-    @Override // vdh
-    public final boolean d(sgh sghVar, Object obj, Object obj2) {
-        return ngh.a(this.e, sghVar, obj, obj2);
-    }
-
-    @Override // vdh
-    public final boolean e(sgh sghVar, rbh rbhVar, rbh rbhVar2) {
-        return ngh.a(this.c, sghVar, rbhVar, rbhVar2);
+    public static sxg b(Object obj, Object obj2) {
+        sxg sxgVar = (sxg) ((vng) obj);
+        oxg oxgVar = (oxg) sxgVar.d(5);
+        oxgVar.a(sxgVar);
+        vng vngVar = (vng) obj2;
+        if (oxgVar.a.getClass().isInstance(vngVar)) {
+            oxgVar.a((sxg) vngVar);
+            return oxgVar.e();
+        }
+        no6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

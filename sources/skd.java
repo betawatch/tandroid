@@ -1,56 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class skd extends TLMethod {
+public final class skd {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ skd(byte b) {
         this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        brc brcVar;
+    public final int a(zkd zkdVar, int i) {
         switch (this.a) {
             case 0:
-                if (236939414 != i) {
-                    brcVar = null;
-                } else {
-                    brcVar = new brc();
-                    brcVar.sessions = new ArrayList<>();
-                }
-                return (brc) TLObject.TLdeserialize("wallet.tonConnectSessions", brcVar, inputSerializedData, i, z);
+            case 3:
             default:
-                return (wqc) TLObject.TLdeserialize("wallet.proofChallenge", -1713105145 != i ? null : new wqc(), inputSerializedData, i, z);
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
+    public final int b(zkd zkdVar, int i) {
         switch (this.a) {
             case 0:
-                return "wallet.tonConnectGetSessions";
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
             default:
-                return "wallet.getProofChallenge";
+                return 0;
+            case 2:
+                return i;
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+    public final int c(int i, int i2) {
         switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-1476414098);
-                break;
+            case 4:
+                return i2;
             default:
-                outputSerializedData.writeInt32(539354775);
-                break;
+                return i;
         }
     }
 }

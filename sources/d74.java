@@ -1,63 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class d74 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ a38 h;
-    public boolean d = false;
-    public long f = -1;
+public final class d74 extends h54 {
+    public final /* synthetic */ TLRPC.StickerSet P1;
+    public final /* synthetic */ i94 Q1;
 
-    public d74(a38 a38Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = a38Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d74(i94 i94Var, e eVar, Context context, bqd bqdVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, bqdVar, arrayList);
+        this.Q1 = i94Var;
+        this.P1 = stickerSet;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        a38 a38Var = this.h;
-        switch (b) {
-            case 0:
-                j94 j94Var = (j94) a38Var;
-                if (j94Var.x1 == null || j94Var.getVisibility() != 0 || !j94Var.O0) {
-                    z = false;
-                    break;
-                } else {
-                    z = true;
-                    break;
-                }
-                break;
-            default:
-                z = ((ue7) a38Var).N();
-                break;
+    @Override // h54
+    public final void B0(boolean z) {
+        i94 i94Var = this.Q1;
+        ArrayList arrayList = i94Var.t1;
+        TLRPC.StickerSet stickerSet = this.P1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
-        this.d = z;
-        if (z) {
-            return;
-        }
-        if (this.e) {
-            kq7.w1(this.a).W4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
+        i94Var.T();
     }
 
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                kq7.w1(this.a).W4(10, 0, this.b, this.c, null);
-            }
-        }
+    @Override // h54, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        this.Q1.y2 = false;
+        super.dismiss();
     }
 }

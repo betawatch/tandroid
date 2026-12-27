@@ -1,43 +1,48 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class o4e {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public sh8 b;
-    public final ScheduledThreadPoolExecutor c;
+    public static final String c;
+    public static final String d;
+    public final i4e a;
+    public final r06 b;
 
-    public o4e(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    static {
+        String str = ufe.a;
+        c = "0";
+        d = "1";
     }
 
-    public final synchronized c2e a() {
-        c2e c2eVar;
-        String U = this.b.U();
-        Pattern pattern = c2e.d;
-        c2eVar = null;
-        if (!TextUtils.isEmpty(U)) {
-            String[] split = U.split("!", -1);
-            if (split.length == 2) {
-                c2eVar = new c2e(split[0], split[1]);
+    public o4e(i4e i4eVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= i4eVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = i4eVar;
+        this.b = r06.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && o4e.class == obj.getClass()) {
+            o4e o4eVar = (o4e) obj;
+            if (this.a.equals(o4eVar.a) && this.b.equals(o4eVar.b)) {
+                return true;
             }
         }
-        return c2eVar;
+        return false;
     }
 
-    public final synchronized void b() {
-        this.b = sh8.F(this.a, this.c);
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
     }
 
-    public final synchronized void c(c2e c2eVar) {
-        this.b.Y(c2eVar.c);
+    public o4e(i4e i4eVar, int i) {
+        this(i4eVar, r06.u(Integer.valueOf(i)));
     }
 }

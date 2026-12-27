@@ -1,71 +1,71 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class klb {
-    public final nn a;
-    public kr2 b;
+public abstract class klb extends View {
+    public final Paint a;
+    private final Path b;
 
-    public klb(int i, View view) {
-        this.a = new nn(an.M(i), view);
+    public klb(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    public final nn a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
-    }
-
-    public final nn b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        nn nnVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                kr2 kr2Var = this.b;
-                if (kr2Var == null) {
-                    kr2Var = new kr2(ord.c1, ord.g1);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = an.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = an.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = an.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
                 }
-                this.b = kr2Var;
-                nnVar.g(kr2Var, z);
-                nnVar.k(null);
-                return nnVar;
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
             }
-            if (dm3.f(chat.emoji_status) != 0) {
-                nnVar.j(dm3.f(chat.emoji_status), z);
-                nnVar.k(Integer.valueOf(i));
-                return nnVar;
-            }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
-        if (user != null) {
-            if (user.verified) {
-                kr2 kr2Var2 = this.b;
-                if (kr2Var2 == null) {
-                    kr2Var2 = new kr2(ord.c1, ord.g1);
-                }
-                this.b = kr2Var2;
-                nnVar.g(kr2Var2, z);
-                nnVar.k(null);
-                return nnVar;
-            }
-            if (dm3.f(user.emoji_status) != 0) {
-                nnVar.j(dm3.f(user.emoji_status), z);
-                nnVar.k(Integer.valueOf(i));
-                return nnVar;
-            }
-            if (user.premium) {
-                nnVar.g(a29.d().e, z);
-                nnVar.k(Integer.valueOf(i));
-                return nnVar;
-            }
-        }
-        nnVar.g(null, z);
-        nnVar.k(null);
-        return nnVar;
-    }
-
-    public klb(FrameLayout frameLayout) {
-        this(18, frameLayout);
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

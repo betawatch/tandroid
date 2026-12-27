@@ -1,40 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class sag extends c4 {
-    public static final Parcelable.Creator<sag> CREATOR = new mag((byte) 12);
-    public final kmg a;
-    public final kmg b;
+public abstract class sag {
+    public static final dbg a;
 
-    public sag(kmg kmgVar, kmg kmgVar2) {
-        this.a = kmgVar;
-        this.b = kmgVar2;
+    static {
+        a = (bag.f && bag.e) ? new dbg((byte) 1) : new dbg((byte) 0);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sag)) {
-            return false;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
         }
-        sag sagVar = (sag) obj;
-        return a3h.a(this.a, sagVar.a) && a3h.a(this.b, sagVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        kmg kmgVar = this.a;
-        g6h.c(parcel, 1, kmgVar == null ? null : kmgVar.p());
-        kmg kmgVar2 = this.b;
-        g6h.c(parcel, 2, kmgVar2 != null ? kmgVar2.p() : null);
-        g6h.s(parcel, r);
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                we5.i();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

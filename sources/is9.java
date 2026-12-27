@@ -1,24 +1,20 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
+import android.os.Process;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class is9 implements Iterable {
-    public final bk6 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class is9 extends Thread {
+    public final byte a;
 
-    public is9(hs9 hs9Var, Interpolator interpolator, long j) {
-        this.a = new bk6(new us4(this, hs9Var, false, (byte) 25), interpolator, j);
+    public is9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
-    public final void c(Object obj, boolean z) {
-        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

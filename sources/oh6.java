@@ -5,18 +5,18 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class oh6 extends gi0 {
     @Override // gi0
-    public final nh6 h(nn1 nn1Var) {
-        return new nh6(nn1Var, true, null);
+    public final lh6 h(mn1 mn1Var) {
+        return new lh6(mn1Var, false, null);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x01d1  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x01de  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x01e5  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x01d7  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0157  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0164  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x015d  */
     @Override // gi0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -35,9 +35,9 @@ public final class oh6 extends gi0 {
             return;
         }
         float f8 = this.J0;
-        un1 un1Var = this.k0;
-        float f9 = un1Var.l;
-        float f10 = un1Var.k;
+        tn1 tn1Var = this.k0;
+        float f9 = tn1Var.l;
+        float f10 = tn1Var.k;
         float f11 = f8 / (f9 - f10);
         float f12 = gi0.o1;
         float f13 = (f10 * f11) - f12;
@@ -48,16 +48,16 @@ public final class oh6 extends gi0 {
             if (i3 >= arrayList.size()) {
                 return;
             }
-            nh6 nh6Var = (nh6) arrayList.get(i3);
-            boolean z2 = nh6Var.n;
-            float[] fArr = nh6Var.k;
-            Paint paint = nh6Var.c;
-            if (z2 || nh6Var.o != 0.0f) {
+            lh6 lh6Var = (lh6) arrayList.get(i3);
+            boolean z2 = lh6Var.n;
+            float[] fArr = lh6Var.k;
+            Paint paint = lh6Var.c;
+            if (z2 || lh6Var.o != 0.0f) {
                 float[] fArr2 = this.l0.b;
                 float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
-                long[] jArr = nh6Var.a.a;
+                long[] jArr = lh6Var.a.a;
                 int i4 = ((int) (f12 / f14)) + 1;
-                nh6Var.f.reset();
+                lh6Var.f.reset();
                 int max = Math.max(i2, this.J - i4);
                 int min = Math.min(this.l0.b.length - 1, this.K + i4);
                 boolean z3 = true;
@@ -67,81 +67,46 @@ public final class oh6 extends gi0 {
                     if (max > min) {
                         break;
                     }
-                    boolean z4 = z3;
-                    long j = jArr[max];
+                    int i6 = max;
+                    long j = jArr[i6];
                     if (j < 0) {
                         f5 = f11;
                         f6 = f13;
                         f7 = f12;
                     } else {
-                        f5 = f11;
-                        float f15 = (this.l0.b[max] * f5) - f13;
+                        float f15 = (this.l0.b[i6] * f11) - f13;
                         float f16 = this.x;
+                        f5 = f11;
                         float f17 = (j - f16) / (this.w - f16);
                         float strokeWidth = paint.getStrokeWidth() / 2.0f;
                         f6 = f13;
                         f7 = f12;
-                        float d = de9.d((getMeasuredHeight() - this.s) - gi0.r1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
-                        if (!z) {
-                            Path path = nh6Var.f;
-                            float f18 = f15 - (f14 / 2.0f);
-                            if (z4) {
-                                path.moveTo(f18, d);
+                        float d = dd9.d((getMeasuredHeight() - this.s) - gi0.r1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
+                        if (z) {
+                            int i7 = i5 + 1;
+                            if (i5 == 0) {
+                                fArr[i5] = f15;
+                                i5 += 2;
+                                fArr[i7] = d;
+                            } else {
+                                fArr[i5] = f15;
+                                fArr[i7] = d;
+                                int i8 = i5 + 3;
+                                fArr[i5 + 2] = f15;
+                                i5 += 4;
+                                fArr[i8] = d;
+                            }
+                        } else {
+                            Path path = lh6Var.f;
+                            if (z3) {
+                                path.moveTo(f15, d);
                                 z3 = false;
                             } else {
-                                path.lineTo(f18, d);
-                                z3 = z4;
+                                path.lineTo(f15, d);
                             }
-                            nh6Var.f.lineTo((f14 / 2.0f) + f15, d);
-                            max++;
-                            f11 = f5;
-                            f13 = f6;
-                            f12 = f7;
-                        } else if (i5 == 0) {
-                            float f19 = f14 / 2.0f;
-                            fArr[i5] = f15 - f19;
-                            fArr[i5 + 1] = d;
-                            float f20 = f15 + f19;
-                            fArr[i5 + 2] = f20;
-                            fArr[i5 + 3] = d;
-                            int i6 = i5 + 5;
-                            fArr[i5 + 4] = f20;
-                            i5 += 6;
-                            fArr[i6] = d;
-                        } else if (max == min) {
-                            float f21 = f14 / 2.0f;
-                            float f22 = f15 - f21;
-                            fArr[i5] = f22;
-                            fArr[i5 + 1] = d;
-                            fArr[i5 + 2] = f22;
-                            fArr[i5 + 3] = d;
-                            float f23 = f15 + f21;
-                            fArr[i5 + 4] = f23;
-                            fArr[i5 + 5] = d;
-                            fArr[i5 + 6] = f23;
-                            fArr[i5 + 7] = d;
-                            int i7 = i5 + 9;
-                            fArr[i5 + 8] = f23;
-                            i5 += 10;
-                            fArr[i7] = (getMeasuredHeight() - this.s) - strokeWidth;
-                        } else {
-                            float f24 = f14 / 2.0f;
-                            float f25 = f15 - f24;
-                            fArr[i5] = f25;
-                            fArr[i5 + 1] = d;
-                            fArr[i5 + 2] = f25;
-                            fArr[i5 + 3] = d;
-                            float f26 = f15 + f24;
-                            fArr[i5 + 4] = f26;
-                            fArr[i5 + 5] = d;
-                            int i8 = i5 + 7;
-                            fArr[i5 + 6] = f26;
-                            i5 += 8;
-                            fArr[i8] = d;
                         }
                     }
-                    z3 = z4;
-                    max++;
+                    max = i6 + 1;
                     f11 = f5;
                     f13 = f6;
                     f12 = f7;
@@ -151,31 +116,31 @@ public final class oh6 extends gi0 {
                 f3 = f12;
                 canvas.save();
                 byte b = this.C0;
-                float f27 = 1.0f;
+                float f18 = 1.0f;
                 if (b == 2) {
-                    h7e h7eVar = this.D0;
-                    float f28 = h7eVar.f;
-                    f4 = f28 > 0.5f ? 0.0f : 1.0f - (f28 * 2.0f);
-                    canvas.scale((f28 * 2.0f) + 1.0f, 1.0f, h7eVar.d, h7eVar.e);
+                    v5e v5eVar = this.D0;
+                    float f19 = v5eVar.f;
+                    f4 = f19 > 0.5f ? 0.0f : 1.0f - (f19 * 2.0f);
+                    canvas.scale((f19 * 2.0f) + 1.0f, 1.0f, v5eVar.d, v5eVar.e);
                 } else if (b == 1) {
-                    float f29 = this.D0.f;
-                    f4 = f29 < 0.3f ? 0.0f : f29;
+                    float f20 = this.D0.f;
+                    f4 = f20 < 0.3f ? 0.0f : f20;
                     canvas.save();
-                    h7e h7eVar2 = this.D0;
-                    float f30 = h7eVar2.f;
-                    canvas.scale(f30, f30, h7eVar2.d, h7eVar2.e);
+                    v5e v5eVar2 = this.D0;
+                    float f21 = v5eVar2.f;
+                    canvas.scale(f21, f21, v5eVar2.d, v5eVar2.e);
                 } else {
                     if (b == 3) {
-                        f27 = this.D0.f;
+                        f18 = this.D0.f;
                     }
-                    paint.setAlpha((int) (nh6Var.o * 255.0f * f27));
+                    paint.setAlpha((int) (lh6Var.o * 255.0f * f18));
                     if (this.K - this.J <= 100) {
                         paint.setStrokeCap(Paint.Cap.SQUARE);
                     } else {
                         paint.setStrokeCap(Paint.Cap.ROUND);
                     }
                     if (z) {
-                        canvas.drawPath(nh6Var.f, paint);
+                        canvas.drawPath(lh6Var.f, paint);
                         i = 0;
                     } else {
                         i = 0;
@@ -183,8 +148,8 @@ public final class oh6 extends gi0 {
                     }
                     canvas.restore();
                 }
-                f27 = f4;
-                paint.setAlpha((int) (nh6Var.o * 255.0f * f27));
+                f18 = f4;
+                paint.setAlpha((int) (lh6Var.o * 255.0f * f18));
                 if (this.K - this.J <= 100) {
                 }
                 if (z) {
@@ -209,138 +174,104 @@ public final class oh6 extends gi0 {
         boolean z;
         ArrayList arrayList;
         int i;
-        int i2;
         float f;
         ArrayList arrayList2;
-        int i3;
+        int i2;
         float f2;
         float f3;
         getMeasuredHeight();
         getMeasuredHeight();
         ArrayList arrayList3 = this.d;
         int size = arrayList3.size();
-        on1 on1Var = this.l0;
-        if (on1Var != null) {
-            float[] fArr = on1Var.b;
-            float f4 = fArr.length < 2 ? 1.0f : fArr[1] * this.G0;
-            int i4 = 0;
-            while (i4 < size) {
-                nh6 nh6Var = (nh6) arrayList3.get(i4);
-                boolean z2 = nh6Var.n;
-                Paint paint = nh6Var.b;
-                float[] fArr2 = nh6Var.l;
-                float f5 = 0.0f;
-                if (z2 || nh6Var.o != 0.0f) {
-                    nh6Var.e.reset();
+        if (this.l0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                lh6 lh6Var = (lh6) arrayList3.get(i3);
+                boolean z2 = lh6Var.n;
+                float[] fArr = lh6Var.l;
+                Paint paint = lh6Var.b;
+                float f4 = 0.0f;
+                if (z2 || lh6Var.o != 0.0f) {
+                    lh6Var.e.reset();
                     int length = this.l0.b.length;
-                    long[] jArr = nh6Var.a.a;
-                    nh6Var.f.reset();
+                    long[] jArr = lh6Var.a.a;
+                    lh6Var.f.reset();
+                    int i4 = 0;
                     int i5 = 0;
-                    int i6 = 0;
                     while (true) {
                         z = gi0.E1;
-                        if (i5 >= length) {
+                        if (i4 >= length) {
                             break;
                         }
-                        int i7 = i4;
-                        long j = jArr[i5];
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
                         if (j < 0) {
                             arrayList2 = arrayList3;
-                            i3 = size;
+                            i2 = size;
                             f = f5;
                         } else {
                             f = f5;
-                            on1 on1Var2 = this.l0;
+                            nn1 nn1Var = this.l0;
                             arrayList2 = arrayList3;
-                            float f6 = on1Var2.b[i5] * this.G0;
+                            float f6 = nn1Var.b[i4] * this.G0;
                             if (gi0.F1) {
                                 f3 = this.n0;
                                 f2 = this.o0;
-                                i3 = size;
+                                i2 = size;
                             } else {
-                                i3 = size;
-                                float f7 = on1Var2.e;
-                                f2 = on1Var2.f;
+                                i2 = size;
+                                float f7 = nn1Var.e;
+                                f2 = nn1Var.f;
                                 f3 = f7;
                             }
                             float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.F0;
-                            if (!z) {
-                                Path path = nh6Var.e;
-                                float f9 = f6 - (f4 / 2.0f);
+                            if (z) {
+                                int i6 = i5 + 1;
                                 if (i5 == 0) {
-                                    path.moveTo(f9, f8);
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
                                 } else {
-                                    path.lineTo(f9, f8);
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
                                 }
-                                nh6Var.e.lineTo((f4 / 2.0f) + f6, f8);
-                            } else if (i6 == 0) {
-                                float f10 = f4 / 2.0f;
-                                fArr2[i6] = f6 - f10;
-                                fArr2[i6 + 1] = f8;
-                                float f11 = f6 + f10;
-                                fArr2[i6 + 2] = f11;
-                                fArr2[i6 + 3] = f8;
-                                int i8 = i6 + 5;
-                                fArr2[i6 + 4] = f11;
-                                i6 += 6;
-                                fArr2[i8] = f8;
-                            } else if (i5 == length - 1) {
-                                float f12 = f4 / 2.0f;
-                                float f13 = f6 - f12;
-                                fArr2[i6] = f13;
-                                fArr2[i6 + 1] = f8;
-                                fArr2[i6 + 2] = f13;
-                                fArr2[i6 + 3] = f8;
-                                float f14 = f6 + f12;
-                                fArr2[i6 + 4] = f14;
-                                fArr2[i6 + 5] = f8;
-                                fArr2[i6 + 6] = f14;
-                                fArr2[i6 + 7] = f8;
-                                int i9 = i6 + 9;
-                                fArr2[i6 + 8] = f14;
-                                i6 += 10;
-                                fArr2[i9] = f;
                             } else {
-                                float f15 = f4 / 2.0f;
-                                float f16 = f6 - f15;
-                                fArr2[i6] = f16;
-                                fArr2[i6 + 1] = f8;
-                                fArr2[i6 + 2] = f16;
-                                fArr2[i6 + 3] = f8;
-                                float f17 = f6 + f15;
-                                fArr2[i6 + 4] = f17;
-                                fArr2[i6 + 5] = f8;
-                                int i10 = i6 + 7;
-                                fArr2[i6 + 6] = f17;
-                                i6 += 8;
-                                fArr2[i10] = f8;
+                                Path path = lh6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
                             }
                         }
-                        i5++;
-                        i4 = i7;
-                        f5 = f;
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
                         arrayList3 = arrayList2;
-                        size = i3;
+                        size = i2;
                     }
                     arrayList = arrayList3;
                     i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    nh6Var.j = i6;
-                    if (nh6Var.n || nh6Var.o != f18) {
-                        paint.setAlpha((int) (nh6Var.o * 255.0f));
+                    float f9 = f4;
+                    lh6Var.j = i5;
+                    if (lh6Var.n || lh6Var.o != f9) {
+                        paint.setAlpha((int) (lh6Var.o * 255.0f));
                         if (z) {
-                            canvas.drawLines(fArr2, 0, nh6Var.j, paint);
+                            canvas.drawLines(fArr, 0, lh6Var.j, paint);
                         } else {
-                            canvas.drawPath(nh6Var.e, paint);
+                            canvas.drawPath(lh6Var.e, paint);
                         }
                     }
                 } else {
                     arrayList = arrayList3;
                     i = size;
-                    i2 = i4;
                 }
-                i4 = i2 + 1;
+                i3++;
                 arrayList3 = arrayList;
                 size = i;
             }

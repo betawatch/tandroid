@@ -1,256 +1,335 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.MediaController;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jo4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class jo4 extends kh3 {
+    public final /* synthetic */ ro4 F;
 
-    public jo4(y66 y66Var, RectF rectF) {
-        this.a = (byte) 16;
-        this.b = y66Var;
+    public jo4(ro4 ro4Var) {
+        this.F = ro4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 24:
-                ((jt6) this.b).s = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // kh3
+    public final void C(qo9 qo9Var, jh3 jh3Var) {
+        super.C(qo9Var, jh3Var);
+        View view = qo9Var.a;
+        if (view instanceof po4) {
+            po4 po4Var = (po4) view;
+            if (po4Var.x) {
+                ValueAnimator valueAnimator = po4Var.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    po4Var.a.removeAllUpdateListeners();
+                    po4Var.a.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new ho4(po4Var, (byte) 0));
+                ofFloat.addListener(new io4(po4Var, (byte) 0));
+                po4Var.a = ofFloat;
+                ofFloat.setDuration(this.e);
+                ofFloat.start();
+            }
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qo4) obj).a();
-                break;
-            case 1:
-                dw4 dw4Var = (dw4) obj;
-                dw4Var.w = 1.0f;
-                dw4Var.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                k25 k25Var = ((f25) obj).b;
-                k25Var.b.d = 0.0f;
-                k25Var.h0 = null;
-                k25Var.j(k25Var.P);
-                break;
-            case 3:
-                c35 c35Var = (c35) ((yo0) obj).c;
-                c35Var.J.setVisibility(8);
-                c35Var.d.setVisibility(8);
-                break;
-            case 4:
-                v55 v55Var = (v55) obj;
-                if (v55Var.w == animator) {
-                    v55Var.w = null;
-                    break;
-                }
-                break;
-            case 5:
-                n65 n65Var = (n65) obj;
-                if (n65Var.F == animator) {
-                    n65Var.F = null;
-                    if (!n65Var.E) {
-                        n65Var.w.setVisibility(8);
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                ((d75) obj).b.v1.setVisibility(8);
-                break;
-            case 7:
-                xh5 xh5Var = (xh5) obj;
-                if (xh5Var.k == animator) {
-                    xh5Var.k = null;
-                    if (xh5Var.e == 2) {
-                        xh5Var.e();
-                        break;
-                    }
-                }
-                break;
-            case 8:
-                pl5 pl5Var = ((tk5) obj).p;
-                pl5 pl5Var2 = pl5.r5;
-                pl5Var.N0();
-                pl5Var.b.invalidate();
-                pl5Var.I1.invalidate();
-                if (pl5Var.k2) {
-                    pl5Var.k2 = false;
-                    pl5Var.z0(true);
-                    break;
-                }
-                break;
-            case 9:
-                super.onAnimationEnd(animator);
-                fl5 fl5Var = (fl5) obj;
-                fl5Var.G = null;
-                pl5 pl5Var3 = fl5Var.L;
-                pl5Var3.I1.invalidate();
-                pl5Var3.S3.invalidate();
-                pl5Var3.b.invalidate();
-                pl5Var3.B1();
-                fl5Var.H.clear();
-                fl5Var.I.clear();
-                break;
-            case 10:
-                pm5 pm5Var = ((lm5) obj).w0;
-                if (pm5Var.A0.getParent() != null) {
-                    pm5Var.a.removeView(pm5Var.A0);
-                    break;
-                }
-                break;
-            case 11:
-                dn5 dn5Var = (dn5) obj;
-                dn5Var.s = null;
-                dn5Var.r = 1.0f;
-                dn5Var.a();
-                dn5Var.d();
-                break;
-            case 12:
-                ((dp5) obj).K = null;
-                break;
-            case 13:
-                ns5 ns5Var = (ns5) obj;
-                ns5Var.D0 = 1.0f;
-                ns5Var.invalidate();
-                break;
-            case 14:
-                h26 h26Var = (h26) obj;
-                h26Var.a.getPainting().c(null, h26Var.a.getCurrentColor(), true, null);
-                h26Var.r = null;
-                break;
-            case 15:
-                x46 x46Var = (x46) obj;
-                x46Var.a = null;
-                x46Var.b = false;
-                break;
-            case 16:
-                y66 y66Var = (y66) obj;
-                u66 u66Var = y66Var.E;
-                if (u66Var != null) {
-                    u66Var.setProgress(1.0f);
-                    y66Var.E.invalidate();
-                }
-                y66Var.y(1.0f);
-                y66Var.F0 = null;
-                break;
-            case 17:
-                ne2 ne2Var = (ne2) obj;
-                ((v86) ne2Var.e).z1 = false;
-                TextView[] textViewArr = (TextView[]) ne2Var.b;
-                TextView textView = textViewArr[0];
-                textViewArr[0] = textViewArr[1];
-                textViewArr[1] = textView;
-                break;
-            case 18:
-                h96 h96Var = (h96) obj;
-                if (!h96Var.f) {
-                    h96Var.c.setVisibility(8);
-                    break;
-                }
-                break;
-            case 19:
-                super.onAnimationEnd(animator);
-                pb6 pb6Var = (pb6) obj;
-                ImageView imageView = pb6Var.c;
-                pb6Var.c = pb6Var.d;
-                pb6Var.d = imageView;
-                imageView.bringToFront();
-                pb6Var.d.setVisibility(8);
-                pb6Var.h = null;
-                break;
-            case 20:
-                ((nf6) obj).h.setVisibility(8);
-                break;
-            case 21:
-                mm4 mm4Var = (mm4) obj;
-                FrameLayout frameLayout = mm4Var.b;
-                ya1 ya1Var = (ya1) mm4Var.c;
-                if (ya1Var.getParent() != null) {
-                    frameLayout.removeView(ya1Var);
-                }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((jb) mm4Var.d);
-                break;
-            case 22:
-                jm6 jm6Var = (jm6) obj;
-                om6 om6Var = jm6Var.O;
-                if (om6Var != null && jm6Var.M == om6Var.a) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    jm6Var.N = ofFloat;
-                    ofFloat.addUpdateListener(new lg6(this, (byte) 5));
-                    jm6Var.N.setStartDelay(3000L);
-                    jm6Var.N.setDuration(550L);
-                    jm6Var.N.setInterpolator(new LinearInterpolator());
-                    jm6Var.N.start();
-                    break;
-                }
-                break;
-            case 23:
-                xp6 xp6Var = (xp6) obj;
-                xp6Var.H = false;
-                xp6Var.G0();
-                break;
-            case 24:
-                jt6 jt6Var = (jt6) obj;
-                if (jt6Var.s != null && jt6Var.n != null) {
-                    jt6Var.r.setVisibility(4);
-                    jt6Var.s = null;
-                    break;
-                }
-                break;
-            case 25:
-                rle rleVar = ((MediaController) obj).m0;
-                if (rleVar != null) {
-                    rleVar.f0();
-                    break;
-                }
-                break;
-            case 26:
-                try {
-                    ((rle) obj).l0();
-                    break;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            case 27:
-                ri7 ri7Var = (ri7) obj;
-                ri7Var.g0.h = null;
-                ri7Var.e(ri7Var.W, ri7Var.V);
-                break;
-            case 28:
-                ((gk7) obj).X.setVisibility(8);
-                break;
-            default:
-                m48 m48Var = (m48) obj;
-                m48Var.f = 1.0f;
-                m48Var.invalidate();
-                break;
+    @Override // kh3, zn9
+    public final void f(qo9 qo9Var) {
+        super.f(qo9Var);
+        View view = qo9Var.a;
+        view.setTranslationX(0.0f);
+        if (view instanceof po4) {
+            ((po4) view).a();
         }
     }
 
-    public /* synthetic */ jo4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // kh3, zn9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
+            ofFloat.addUpdateListener(new fh4(this, (byte) 7));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+        }
+        super.m();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x0326, code lost:
+    
+        if (r1.getMeasuredWidth() != r1.n0) goto L100;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v18 */
+    /* JADX WARN: Type inference failed for: r4v3 */
+    /* JADX WARN: Type inference failed for: r4v35 */
+    /* JADX WARN: Type inference failed for: r4v4, types: [boolean, int] */
+    @Override // kh3, h4b
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean r(qo9 qo9Var, bh9 bh9Var, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        ?? r4;
+        boolean z;
+        int i9;
+        String str;
+        int i10;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        CharSequence charSequence;
+        CharSequence charSequence2;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        int i11;
+        int i12;
+        View view = qo9Var.a;
+        if (!(view instanceof po4)) {
+            return super.r(qo9Var, bh9Var, i, i2, i3, i4);
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(qo9Var);
+        int i13 = i3 - translationX;
+        int i14 = i4 - translationY;
+        if (i13 != 0) {
+            view.setTranslationX(-i13);
+        }
+        if (i14 != 0) {
+            view.setTranslationY(-i14);
+        }
+        po4 po4Var = (po4) view;
+        ro4 ro4Var = po4Var.q0;
+        TextPaint textPaint = ro4Var.b;
+        TextPaint textPaint2 = ro4Var.c;
+        int i15 = po4Var.b.d;
+        int i16 = po4Var.M;
+        if (i15 != i16) {
+            po4Var.L = true;
+            po4Var.N = i16;
+            po4Var.j0 = po4Var.h0;
+            po4Var.k0 = po4Var.i0;
+            if (i16 <= 0 || i15 <= 0) {
+                i5 = translationX;
+                i6 = translationY;
+                i7 = i13;
+                z7 = true;
+                z8 = false;
+            } else {
+                String valueOf = String.valueOf(i16);
+                String valueOf2 = String.valueOf(po4Var.b.d);
+                if (valueOf.length() == valueOf2.length()) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(valueOf);
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(valueOf2);
+                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(valueOf2);
+                    int i17 = 0;
+                    while (i17 < valueOf.length()) {
+                        int i18 = translationX;
+                        if (valueOf.charAt(i17) == valueOf2.charAt(i17)) {
+                            int i19 = i17 + 1;
+                            i11 = translationY;
+                            spannableStringBuilder.setSpan(new u23((byte) 1), i17, i19, 0);
+                            i12 = i13;
+                            spannableStringBuilder2.setSpan(new u23((byte) 1), i17, i19, 0);
+                        } else {
+                            i11 = translationY;
+                            i12 = i13;
+                            spannableStringBuilder3.setSpan(new u23((byte) 1), i17, i17 + 1, 0);
+                        }
+                        i17++;
+                        i13 = i12;
+                        translationY = i11;
+                        translationX = i18;
+                    }
+                    i5 = translationX;
+                    i6 = translationY;
+                    i7 = i13;
+                    z8 = false;
+                    int ceil = (int) Math.ceil(fqd.I0.measureText(valueOf));
+                    Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+                    z7 = true;
+                    po4Var.P = new StaticLayout(spannableStringBuilder, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                    po4Var.Q = new StaticLayout(spannableStringBuilder3, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                    po4Var.O = new StaticLayout(spannableStringBuilder2, textPaint2, ceil, alignment, 1.0f, 0.0f, false);
+                } else {
+                    i5 = translationX;
+                    i6 = translationY;
+                    i7 = i13;
+                    z7 = true;
+                    z8 = false;
+                    int ceil2 = (int) Math.ceil(fqd.I0.measureText(valueOf));
+                    Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+                    po4Var.P = new StaticLayout(valueOf, textPaint2, ceil2, alignment2, 1.0f, 0.0f, false);
+                    po4Var.O = new StaticLayout(valueOf2, textPaint2, (int) Math.ceil(fqd.I0.measureText(valueOf2)), alignment2, 1.0f, 0.0f, false);
+                }
+            }
+            z = z7;
+            i8 = z7;
+            r4 = z8;
+        } else {
+            i5 = translationX;
+            i6 = translationY;
+            i7 = i13;
+            i8 = 1;
+            r4 = 0;
+            z = false;
+        }
+        int i20 = po4Var.b.d;
+        if (i20 > 0) {
+            Object[] objArr = new Object[i8];
+            objArr[r4] = Integer.valueOf(i20);
+            str = String.format("%d", objArr);
+            i9 = Math.max(an.M(7.333f), (int) Math.ceil(textPaint2.measureText(str))) + an.M(10.0f);
+        } else {
+            i9 = r4;
+            str = null;
+        }
+        int i21 = po4Var.b.c;
+        if (i9 != 0) {
+            i10 = an.M((str != null ? 1.0f : ro4Var.x) * 6.0f) + i9;
+        } else {
+            i10 = r4;
+        }
+        int i22 = i10 + i21;
+        float measuredWidth = (po4Var.getMeasuredWidth() - i22) / 2;
+        float f = po4Var.I;
+        if (measuredWidth != f) {
+            po4Var.K = i8;
+            po4Var.J = f;
+            z2 = i8;
+        } else {
+            z2 = z;
+        }
+        CharSequence charSequence3 = po4Var.R;
+        if (charSequence3 == null || po4Var.b.b.equals(charSequence3)) {
+            z3 = r4;
+            z4 = z2;
+        } else {
+            if (po4Var.R.length() > po4Var.b.b.length()) {
+                charSequence = po4Var.R;
+                charSequence2 = po4Var.b.b;
+                z6 = i8;
+            } else {
+                charSequence = po4Var.b.b;
+                charSequence2 = po4Var.R;
+                z6 = r4;
+            }
+            int t = an.t(charSequence, charSequence2);
+            if (t >= 0) {
+                CharSequence m = o24.m(charSequence, textPaint.getFontMetricsInt(), r4, null, r4);
+                CharSequence charSequence4 = charSequence2;
+                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder(m);
+                SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(m);
+                if (t != 0) {
+                    spannableStringBuilder5.setSpan(new u23(i8), r4, t, r4);
+                }
+                if (charSequence4.length() + t != charSequence.length()) {
+                    spannableStringBuilder5.setSpan(new u23(i8), charSequence4.length() + t, charSequence.length(), r4);
+                }
+                spannableStringBuilder4.setSpan(new u23(i8), t, charSequence4.length() + t, r4);
+                boolean z9 = z6;
+                int M = an.M(400.0f);
+                Layout.Alignment alignment3 = Layout.Alignment.ALIGN_NORMAL;
+                z3 = r4;
+                StaticLayout staticLayout = new StaticLayout(spannableStringBuilder4, textPaint, M, alignment3, 1.0f, 0.0f, false);
+                po4Var.T = staticLayout;
+                if (po4Var.p0) {
+                    int i23 = po4Var.b.g ? 26 : z3 ? 1 : 0;
+                    wn wnVar = po4Var.S;
+                    Layout[] layoutArr = new Layout[i8];
+                    layoutArr[z3 ? 1 : 0] = staticLayout;
+                    po4Var.S = ao.update(i23, po4Var, wnVar, layoutArr);
+                }
+                StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder5, textPaint, an.M(400.0f), alignment3, 1.0f, 0.0f, false);
+                po4Var.a0 = staticLayout2;
+                if (po4Var.p0) {
+                    int i24 = po4Var.b.g ? 26 : z3 ? 1 : 0;
+                    wn wnVar2 = po4Var.W;
+                    Layout[] layoutArr2 = new Layout[i8];
+                    layoutArr2[z3 ? 1 : 0] = staticLayout2;
+                    po4Var.W = ao.update(i24, po4Var, wnVar2, layoutArr2);
+                }
+                po4Var.b0 = i8;
+                po4Var.c0 = z9;
+                po4Var.e0 = t == 0 ? 0.0f : -po4Var.a0.getPrimaryHorizontal(t);
+                po4Var.g0 = po4Var.f0;
+                po4Var.V = null;
+                ao.release(po4Var, po4Var.U);
+            } else {
+                z3 = r4;
+                CharSequence charSequence5 = po4Var.b.b;
+                int M2 = an.M(400.0f);
+                Layout.Alignment alignment4 = Layout.Alignment.ALIGN_NORMAL;
+                StaticLayout staticLayout3 = new StaticLayout(charSequence5, textPaint, M2, alignment4, 1.0f, 0.0f, false);
+                po4Var.T = staticLayout3;
+                if (po4Var.p0) {
+                    int i25 = po4Var.b.g ? 26 : z3 ? 1 : 0;
+                    wn wnVar3 = po4Var.S;
+                    Layout[] layoutArr3 = new Layout[i8];
+                    layoutArr3[z3 ? 1 : 0] = staticLayout3;
+                    po4Var.S = ao.update(i25, po4Var, wnVar3, layoutArr3);
+                }
+                StaticLayout staticLayout4 = new StaticLayout(po4Var.R, textPaint, an.M(400.0f), alignment4, 1.0f, 0.0f, false);
+                po4Var.V = staticLayout4;
+                if (po4Var.p0) {
+                    int i26 = po4Var.b.g ? 26 : z3 ? 1 : 0;
+                    wn wnVar4 = po4Var.U;
+                    Layout[] layoutArr4 = new Layout[i8];
+                    layoutArr4[z3 ? 1 : 0] = staticLayout4;
+                    po4Var.U = ao.update(i26, po4Var, wnVar4, layoutArr4);
+                }
+                po4Var.a0 = null;
+                ao.release(po4Var, po4Var.W);
+                po4Var.b0 = i8;
+                po4Var.e0 = 0.0f;
+                po4Var.g0 = po4Var.f0;
+            }
+            z4 = i8;
+        }
+        if (i22 == po4Var.l0) {
+            z5 = z4;
+        }
+        po4Var.d0 = i8;
+        po4Var.m0 = po4Var.l0;
+        z5 = i8;
+        if (z5) {
+            po4Var.y = 0.0f;
+            po4Var.x = i8;
+            ro4 ro4Var2 = this.F;
+            ro4Var2.J.invalidate();
+            ro4Var2.invalidate();
+        }
+        if (i7 == 0 && i14 == 0 && !z5) {
+            v(qo9Var);
+            return z3;
+        }
+        boolean z10 = i8;
+        this.r.add(new jh3(qo9Var, i5, i6, i3, i4));
+        return z10;
+    }
+
+    @Override // h4b
+    public final void x(qo9 qo9Var) {
+        qo9Var.a.setTranslationX(0.0f);
+        View view = qo9Var.a;
+        if (view instanceof po4) {
+            ((po4) view).a();
+        }
     }
 }

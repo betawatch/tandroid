@@ -3,50 +3,41 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hac extends x9c {
-    public byte[] data;
+public final class hac extends p8c {
     private int flags;
-    public long query_id;
-    public qgc query_type;
-    public long user_id;
-    public TL_wallet.card wallet_card;
-    public long widget_id;
+    public int folder_id;
+    public TLRPC.DialogPeer peer;
+    public boolean pinned;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateBotWidgetCopyQuery";
+        return "updateDialogPinned";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.query_type = qgc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.data = inputSerializedData.readByteArray(z);
-        this.widget_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.folder_id = inputSerializedData.readInt32(z);
         }
+        this.peer = TLRPC.DialogPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-91635977);
-        int flag = TLObject.setFlag(this.flags, 2, this.wallet_card != null);
+        outputSerializedData.writeInt32(1852826908);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.query_id);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeByteArray(this.data);
-        outputSerializedData.writeInt64(this.widget_id);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.folder_id);
         }
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

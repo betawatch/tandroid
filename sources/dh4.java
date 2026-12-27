@@ -1,27 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dh4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qh4 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ dh4(qh4 qh4Var, byte b) {
-        this.a = b;
-        this.b = qh4Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dh4 implements uh4, rz5 {
+    public final /* synthetic */ ph4 a;
+
+    public /* synthetic */ dh4(ph4 ph4Var) {
+        this.a = ph4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qh4 qh4Var = this.b;
-        switch (b) {
-            case 0:
-                qh4Var.C();
-                break;
-            default:
-                qh4Var.requestLayout();
-                break;
+    @Override // rz5
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (!z || z2) {
+            return;
         }
+        ph4 ph4Var = this.a;
+        if (ph4Var.h0 >= 1.0f) {
+            ph4Var.post(new ch4(ph4Var, (byte) 1));
+        }
+    }
+
+    @Override // rz5
+    public final void v(ImageReceiver imageReceiver) {
+    }
+
+    @Override // rz5
+    public final void N(int i, Drawable drawable) {
     }
 }

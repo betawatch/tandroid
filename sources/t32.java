@@ -1,79 +1,115 @@
 // default package
 
-import android.content.Context;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class t32 extends b14 {
-    public final /* synthetic */ t42 g0;
+public final class t32 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ s42 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t32(t42 t42Var, Context context, c42 c42Var, krd krdVar) {
-        super(context, c42Var, null, 1, true, krdVar);
-        this.g0 = t42Var;
+    public t32(s42 s42Var, e eVar) {
+        this.d = s42Var;
+        this.c = eVar;
     }
 
-    @Override // b14
-    public final void g() {
-        super.g();
-        j94 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.g0.W.e);
-        }
-    }
-
-    @Override // b14
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.g0.n1;
-        if (eVar instanceof rx1) {
-            rx1.M6(menu, ((rx1) eVar).h, true, true, true, true);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        t42 t42Var = this.g0;
-        t32 t32Var = t42Var.b2;
-        if (!t42Var.D2) {
-            if (motionEvent.getX() <= t32Var.getEditText().getLeft() || motionEvent.getX() >= t32Var.getEditText().getRight() || motionEvent.getY() <= t32Var.getEditText().getTop() || motionEvent.getY() >= t32Var.getEditText().getBottom()) {
-                t42Var.A0(t32Var.getEditText(), false);
-            } else {
-                t42Var.A0(t32Var.getEditText(), true);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        s42 s42Var = this.d;
+        bqd bqdVar = s42Var.a;
+        ip ipVar = s42Var.D0;
+        s32 s32Var = s42Var.b2;
+        int i2 = s42Var.Q2;
+        ip ipVar2 = s42Var.E0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            g42 g42Var = s42Var.K1;
+            if (g42Var != null) {
+                g42Var.N(g42Var.getSelectedItemsCount());
             }
+            this.b = !this.b;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        boolean z2 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            o24.l(editable, s32Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        s42Var.P0 = codePointCount;
+        s42Var.y0.a(codePointCount > 0, true);
+        int i3 = s42Var.O0;
+        if (i3 <= 0 || (i = i3 - s42Var.P0) > 100) {
+            ipVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new k01(this, (byte) 17));
+            ipVar.setAlpha(0.0f);
+            z = true;
+        } else {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            ipVar2.c(oo6.E(j, ','), ipVar2.getVisibility() == 0, true);
+            if (ipVar2.getVisibility() != 0) {
+                ipVar2.setVisibility(0);
+                ipVar2.setAlpha(0.0f);
+                ipVar2.setScaleX(0.5f);
+                ipVar2.setScaleY(0.5f);
+            }
+            ipVar2.animate().setListener(null).cancel();
+            ipVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                hrd.U(ipVar2, fqd.j7, bqdVar);
+                z = false;
+            } else {
+                hrd.U(ipVar2, fqd.s6, bqdVar);
+                z = true;
+            }
+            ipVar.c(oo6.E(j, ','), false, true);
+            ipVar.setAlpha(1.0f);
+        }
+        if (s42Var.g2 != z) {
+            s42Var.g2 = z;
+            s42Var.U1.invalidate();
+        }
+        if (!s42Var.l3 && !wp7.w1(i2).T3() && !aee.h(i2).p() && s42Var.P0 > wp7.w1(i2).r4.w1.f() && s42Var.P0 < wp7.w1(i2).r4.x1.f()) {
+            s42Var.l3 = true;
+            s42Var.b1(this.c);
+        }
+        if (s42Var.k1) {
+            if (s32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(s32Var.getText().toString().trim())) {
+                z2 = true;
+            }
+            s42Var.Z0(z2);
+        }
+        s42Var.N(true);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.g0.w1();
-    }
-
-    @Override // b14
-    public final void r() {
-        this.g0.i1();
-    }
-
-    @Override // b14
-    public final void t(int i, int i2) {
-        t42 t42Var = this.g0;
-        t42Var.w1();
-        if (t42Var.k1) {
-            t42Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        s42 s42Var = this.d;
+        if (s42Var.J4 == null) {
+            s42Var.T();
+        }
+        if (s42Var.J4.getAdapter() != null) {
+            s42Var.J4.setReversed(true);
+            s42Var.J4.getAdapter().U(charSequence, s42Var.b2.getEditText().getSelectionStart(), null, false, false);
+            s42Var.l1();
         }
     }
 
-    @Override // b14
-    public final void x() {
-        this.g0.t3 = true;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

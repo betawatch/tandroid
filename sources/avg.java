@@ -1,59 +1,42 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class avg extends chf {
-    public mcg b;
+public final class avg extends jcg {
+    private static final avg zzb;
+    private int zzd;
+    private int zzf;
+    private ktg zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private ddg zzg = ocg.e;
+    private hdg zzh = ukg.e;
 
-    @Override // chf
-    public final void T(yog yogVar) {
-        String str;
-        int i = yogVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = qkg.a(i);
-                break;
+    static {
+        avg avgVar = new avg();
+        zzb = avgVar;
+        jcg.k(avg.class, avgVar);
+    }
+
+    @Override // jcg
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ieg iegVar = new ieg(new Status(i, str, null, null), yogVar.b);
-        mcg mcgVar = this.b;
-        if (mcgVar != null) {
-            mcgVar.a(iegVar);
-            this.b = null;
+        if (i2 == 2) {
+            return new alg(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", f1g.f, "zzg", f1g.e, "zzh", ozg.class, "zzi", "zzj", "zzk"});
         }
+        if (i2 == 3) {
+            return new avg();
+        }
+        if (i2 == 4) {
+            return new lzf(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

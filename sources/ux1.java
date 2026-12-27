@@ -1,213 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ux1 extends FrameLayout implements ag4, hrd {
-    public final bp0 a;
-    public final bp0 b;
-    public ImageView c;
-    public ImageView d;
-    public lm2 e;
-    public krd f;
-    public float h;
-    public int n;
-    public eo0 r;
+public final class ux1 extends FrameLayout {
+    public final bqd a;
+    public tx1 b;
+    public t23 c;
+    public boolean d;
 
-    public ux1(Context context) {
+    public ux1(Context context, bqd bqdVar) {
         super(context);
-        d93 d93Var = d93.h;
-        this.a = new bp0(0, this, d93Var, 320L, false);
-        this.b = new bp0(1, this, d93Var, 320L, true);
-        this.h = 1.0f;
+        this.a = bqdVar;
     }
 
-    public static ux1 c(go0 go0Var, et1 et1Var, krd krdVar, Context context) {
-        int i = ord.Fl;
-        int u0 = ord.u0(i, krdVar);
-        ux1 ux1Var = new ux1(context);
-        ux1Var.f = krdVar;
-        ux1Var.setBlurredBackgroundDrawable(go0Var.c(ux1Var, et1Var, false));
-        ux1Var.setIconColor(u0);
-        int M = an.M(22.0f);
-        int q1 = ord.q1(0.15f, u0);
-        int M2 = an.M(6.0f);
-        e4a U = ord.U(M, q1, M2, M2, M2, M2);
-        msd K = qsd.K(0.15f, i);
-        ux1Var.setBackground(U);
-        qsd.j(ux1Var, U, null, K, krdVar);
-        return ux1Var;
-    }
-
-    public static ux1 d(Context context, go0 go0Var, wn0 wn0Var, krd krdVar, int i, int i2) {
-        int i3 = ord.Fl;
-        int u0 = ord.u0(i3, krdVar);
-        ux1 ux1Var = new ux1(context);
-        ux1Var.f = krdVar;
-        ux1Var.setBlurredBackgroundDrawable(go0Var.c(ux1Var, wn0Var, false));
-        ux1Var.f(i, i2);
-        ux1Var.setIconColor(u0);
-        int M = an.M(22.0f);
-        int q1 = ord.q1(0.15f, u0);
-        int M2 = an.M(6.0f);
-        e4a U = ord.U(M, q1, M2, M2, M2, M2);
-        msd K = qsd.K(0.15f, i3);
-        ux1Var.setBackground(U);
-        qsd.j(ux1Var, U, null, K, krdVar);
-        return ux1Var;
-    }
-
-    @Override // ag4
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    public final void a() {
-        float f = 1.0f - this.a.e;
-        float V1 = an.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.c.setScaleX(an.V1(0.4f, 1.0f, f));
-            this.c.setScaleY(an.V1(0.4f, 1.0f, f) * this.h);
-            this.c.setVisibility(f > 0.0f ? 0 : 8);
-        }
-    }
-
-    public final void b() {
-        float f = this.a.e;
-        float V1 = an.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.d.setScaleX(an.V1(0.4f, 1.0f, f));
-            this.d.setScaleY(an.V1(0.4f, 1.0f, f));
-            int i = f > 0.0f ? 0 : 8;
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
+    public final void a(int i, boolean z) {
         if (this.c == null) {
-            if (i == 0) {
+            t23 t23Var = new t23(getContext(), this.a);
+            this.c = t23Var;
+            t23Var.setReverse(this.d);
+            addView(this.c, hyg.e(-1, 28, 48));
+        }
+        this.c.a.c(i, z);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        tx1 tx1Var = this.b;
+        if (tx1Var.d == null) {
+            if (!z) {
                 return;
             }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, tzg.e(i2, i2, 17));
-            a();
+            km2 km2Var = new km2(an.M(18.0f), an.M(1.7f), -9079435);
+            tx1Var.e = km2Var;
+            km2Var.f = 90.0f;
+            ImageView imageView = new ImageView(tx1Var.getContext());
+            tx1Var.d = imageView;
+            imageView.setBackground(tx1Var.e);
+            tx1Var.d.setVisibility(8);
+            tx1Var.addView(tx1Var.d, hyg.e(46, 46, 17));
         }
-        this.c.setImageResource(i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(eo0 eo0Var) {
-        this.r = eo0Var;
-        eo0Var.r(an.M(6.0f));
-        this.r.s(an.M(22.0f));
+        bp0 bp0Var = tx1Var.a;
+        if (!bp0Var.f && bp0Var.e == 0.0f) {
+            tx1Var.e.c = -1L;
+        }
+        bp0Var.a(z, z2);
     }
 
     @Override // android.view.View
     public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
-            return;
-        }
-        this.n = i;
-        if (Build.VERSION.SDK_INT < 29) {
-            imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        tx1.j();
-        blendMode = BlendMode.SRC_IN;
-        imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
-        }
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        eo0 eo0Var = this.r;
-        if (eo0Var != null) {
-            eo0Var.updateColors();
-            invalidate();
-        }
-        int u0 = ord.u0(ord.Fl, this.f);
-        if (this.c != null && u0 != this.n) {
-            setIconColor(u0);
-        }
-        int M = an.M(22.0f);
-        int q1 = ord.q1(0.15f, u0);
-        if (getBackground() instanceof RippleDrawable) {
-            ord.G1(getBackground(), q1, true);
-        } else {
-            int M2 = an.M(6.0f);
-            setBackground(ord.U(M, q1, M2, M2, M2, M2));
-        }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // ag4
-    public final void e0(float f, int i) {
+        b(z, false);
     }
 }

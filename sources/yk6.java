@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class yk6 {
-    public final Object a;
-    public final String b;
+    public final nq5 a;
+    public volatile wk6 b;
 
-    public yk6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    public yk6(Looper looper, Object obj, String str) {
+        this.a = new nq5(looper);
+        t2h.i(obj, "Listener must not be null");
+        t2h.f(str);
+        this.b = new wk6(obj, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yk6)) {
-            return false;
-        }
-        yk6 yk6Var = (yk6) obj;
-        return this.a == yk6Var.a && this.b.equals(yk6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    public final void a(xk6 xk6Var) {
+        this.a.execute(new dwf((Object) this, (Object) xk6Var, (byte) 13));
     }
 }

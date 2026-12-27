@@ -1,249 +1,36 @@
 // default package
 
-import android.os.Looper;
-import android.util.AndroidRuntimeException;
-import android.view.Choreographer;
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class z8b {
-    public static final ez3 o = new ez3((byte) 1);
-    public static final ez3 p = new ez3((byte) 2);
-    public static final ez3 q = new ez3((byte) 3);
-    public static final ez3 r = new ez3((byte) 4);
-    public static final ez3 s = new ez3((byte) 5);
-    public static final ez3 t = new ez3((byte) 6);
-    public static final ez3 u = new ez3((byte) 7);
-    public static final ez3 v = new ez3((byte) 0);
-    public float a;
-    public float b;
-    public boolean c;
-    public final Object d;
-    public final kt4 e;
-    public boolean f;
-    public float g;
-    public float h;
-    public long i;
-    public float j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public a9b m;
-    public float n;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class z8b extends e11 {
+    public qq3 R1;
 
-    public z8b(Object obj, kt4 kt4Var, int i) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = obj;
-        this.e = kt4Var;
-        if (kt4Var == s || kt4Var == t || kt4Var == u) {
-            this.j = 0.1f;
-            return;
-        }
-        if (kt4Var == v) {
-            this.j = 0.00390625f;
-        } else if (kt4Var == q || kt4Var == r) {
-            this.j = 0.00390625f;
-        } else {
-            this.j = 1.0f;
-        }
+    public z8b(Context context) {
+        super(context, (e) null, true, false, (bqd) null);
+        D();
+        this.x1 = true;
+        this.w1 = true;
+        P0();
+        pn9 pn9Var = this.m1;
+        int i = this.v0;
+        pn9Var.setPadding(i, 0, i, 0);
+        this.m1.l(new nj7(this, (byte) 28));
+        this.m1.setOnItemClickListener(new if9(this, (byte) 12));
     }
 
-    public final void a(fz3 fz3Var) {
-        ArrayList arrayList = this.k;
-        if (arrayList.contains(fz3Var)) {
-            return;
-        }
-        arrayList.add(fz3Var);
+    @Override // e11
+    public final on9 C0(pn9 pn9Var) {
+        qq3 qq3Var = new qq3(pn9Var, getContext(), this.a, 0, true, this.K0);
+        this.R1 = qq3Var;
+        qq3Var.r = false;
+        return qq3Var;
     }
 
-    public final void b(gz3 gz3Var) {
-        if (this.f) {
-            y5f.c("Error: Update listeners must be added beforethe animation.");
-            return;
-        }
-        ArrayList arrayList = this.l;
-        if (arrayList.contains(gz3Var)) {
-            return;
-        }
-        arrayList.add(gz3Var);
-    }
-
-    public final void c(float f) {
-        if (this.f) {
-            this.n = f;
-            return;
-        }
-        a9b a9bVar = this.m;
-        if (a9bVar == null) {
-            a9bVar = new a9b(f);
-            this.m = a9bVar;
-        }
-        a9bVar.i = f;
-        h();
-    }
-
-    public final void d() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
-        }
-        if (this.f) {
-            e(true);
-        }
-    }
-
-    public final void e(boolean z) {
-        ArrayList arrayList;
-        int i = 0;
-        this.f = false;
-        ThreadLocal threadLocal = op.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new op());
-        }
-        op opVar = (op) threadLocal.get();
-        opVar.a.remove(this);
-        ArrayList arrayList2 = opVar.b;
-        int indexOf = arrayList2.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList2.set(indexOf, null);
-            opVar.e = true;
-        }
-        this.i = 0L;
-        this.c = false;
-        while (true) {
-            arrayList = this.k;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((fz3) arrayList.get(i)).a(this, z, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void f(float f) {
-        if (f > 0.0f) {
-            this.j = f;
-        } else {
-            po6.j("Minimum visible change must be positive.");
-        }
-    }
-
-    public final void g(float f) {
-        ArrayList arrayList;
-        this.e.b(this.d, f);
-        int i = 0;
-        while (true) {
-            arrayList = this.l;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((gz3) arrayList.get(i)).a(this, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void h() {
-        a9b a9bVar = this.m;
-        if (a9bVar == null) {
-            y5f.c("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
-            return;
-        }
-        double d = (float) a9bVar.i;
-        if (d > this.g) {
-            y5f.c("Final position of the spring cannot be greater than the max value.");
-            return;
-        }
-        if (d < this.h) {
-            y5f.c("Final position of the spring cannot be less than the min value.");
-            return;
-        }
-        double abs = Math.abs(this.j * 0.75f);
-        a9bVar.d = abs;
-        a9bVar.e = abs * 62.5d;
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be started on the main thread");
-        }
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        this.f = true;
-        if (!this.c) {
-            this.b = this.e.a(this.d);
-        }
-        float f = this.b;
-        if (f > this.g || f < this.h) {
-            po6.j("Starting value need to be in between min value and max value");
-            return;
-        }
-        ThreadLocal threadLocal = op.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new op());
-        }
-        op opVar = (op) threadLocal.get();
-        ArrayList arrayList = opVar.b;
-        if (arrayList.size() == 0) {
-            ta7 ta7Var = opVar.d;
-            if (ta7Var == null) {
-                ta7Var = new ta7(opVar.c);
-                opVar.d = ta7Var;
-            }
-            ((Choreographer) ta7Var.c).postFrameCallback((np) ta7Var.d);
-        }
-        if (arrayList.contains(this)) {
-            return;
-        }
-        arrayList.add(this);
-    }
-
-    public z8b(Object obj, kt4 kt4Var, float f) {
-        this(obj, kt4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-        this.m = new a9b(f);
-    }
-
-    public z8b(mt4 mt4Var) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = null;
-        this.e = new so(mt4Var, (byte) 1);
-        this.j = 1.0f;
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-    }
-
-    public z8b(Object obj, kt4 kt4Var) {
-        this(obj, kt4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
+    @Override // e11
+    public final CharSequence F0() {
+        return oo6.M0(2131745383, null);
     }
 }

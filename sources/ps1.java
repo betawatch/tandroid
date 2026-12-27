@@ -1,26 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ps1 implements c09 {
-    public boolean a = true;
-    public final /* synthetic */ vl9 b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    public ps1(vl9 vl9Var) {
-        this.b = vl9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ps1 extends h54 {
+    public final /* synthetic */ qx1 P1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ps1(qx1 qx1Var, e eVar, Activity activity, bqd bqdVar, ArrayList arrayList) {
+        super(eVar, activity, bqdVar, arrayList);
+        this.P1 = qx1Var;
     }
 
-    @Override // c09
-    public final void a(float f, float f2) {
-        vl9 vl9Var = this.b;
-        if (f == 0.0f && !this.a) {
-            vl9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            vl9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    @Override // h54, d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.F6(false, true, 0.0f);
     }
 }

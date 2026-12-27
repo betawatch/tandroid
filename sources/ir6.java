@@ -1,22 +1,22 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ir6 {
-    public static final /* synthetic */ int c = 0;
-    public final String a;
-    public final List b;
-
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+public abstract class ir6 {
+    public static ir6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            yl ylVar = new yl((byte) 0);
+            ylVar.b = simpleName;
+            return ylVar;
+        }
+        String simpleName2 = cls.getSimpleName();
+        yl ylVar2 = new yl((byte) 1);
+        ylVar2.b = Logger.getLogger(simpleName2);
+        return ylVar2;
     }
 
-    public ir6(String str, List list) {
-        this.a = str;
-        this.b = list;
-    }
+    public abstract void b(String str);
 }

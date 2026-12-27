@@ -1,28 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class j56 extends ji6 {
-    public final /* synthetic */ n56 Q;
+public final class j56 implements ti6 {
+    public final /* synthetic */ k56 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j56(n56 n56Var, Context context, e eVar, d01 d01Var, boolean z) {
-        super(context, eVar, d01Var, false, z);
-        this.Q = n56Var;
+    public j56(k56 k56Var) {
+        this.a = k56Var;
     }
 
-    @Override // ji6
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        s56 s56Var = this.Q.c;
-        uz0 uz0Var = s56Var.c;
-        int i = s56.g2;
-        q51 Q = new x51(uz0Var, s56Var.K0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // ti6
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        ji1 ji1Var = this.a.a.c.c2;
+        if (ji1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            ti1 ti1Var = ji1Var.a;
+            tL_channelAdminLogEvent.user_id = aee.h(ti1Var.getAccountInstance().a).n;
+            i = ((e) ti1Var).currentAccount;
+            if (new hh7(i, tL_channelAdminLogEvent, ti1Var.s0, ti1Var.r0, ti1Var.f, ti1Var.X, true).U != wd2.y) {
+                ti1Var.W0();
+                ti1Var.I.f();
+                ti1Var.g1();
+            }
+        }
+    }
+
+    @Override // ti6
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // ti6
+    public final void c(TLObject tLObject) {
     }
 }

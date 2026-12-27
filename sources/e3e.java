@@ -1,25 +1,45 @@
 // default package
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class e3e extends c66 {
-    public final /* synthetic */ long t2;
-    public final /* synthetic */ g3e u2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class e3e extends BroadcastReceiver {
+    public f3e a;
+    public final /* synthetic */ f3e b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e3e(g3e g3eVar, Context context, int i, fv6 fv6Var, long j, e eVar, long j2) {
-        super(context, i, fv6Var, j, eVar, null);
-        this.u2 = g3eVar;
-        this.t2 = j2;
+    public e3e(f3e f3eVar, f3e f3eVar2) {
+        this.b = f3eVar;
+        this.a = f3eVar2;
     }
 
-    @Override // c66
-    public final boolean I0() {
-        TLRPC.Chat O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
-        return O0 != null && yg2.y(3, O0);
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final synchronized void onReceive(Context context, Intent intent) {
+        f3e f3eVar = this.a;
+        if (f3eVar == null) {
+            return;
+        }
+        if (f3eVar.d()) {
+            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+            }
+            f3e f3eVar2 = this.a;
+            f3eVar2.d.e.schedule(f3eVar2, 0L, TimeUnit.SECONDS);
+            context.unregisterReceiver(this);
+            this.a = null;
+        }
     }
 }

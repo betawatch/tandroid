@@ -1,43 +1,40 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public final class ctf implements OnCompleteListener, Runnable {
-    public static final lq9 d = new lq9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public ezf b;
-    public Task c;
+public final class ctf implements w0g {
+    public static final ctf b = new ctf(0);
+    public final /* synthetic */ byte a;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        ezf ezfVar = this.b;
-        if (ezfVar != null) {
-            Task task = this.c;
-            int i = ezf.d;
-            ezfVar.a(task);
+    public /* synthetic */ ctf(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // w0g
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return ftf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    @Override // w0g
+    public final n4g zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!ftf.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (n4g) ftf.d(cls.asSubclass(ftf.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

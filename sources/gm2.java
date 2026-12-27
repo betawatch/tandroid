@@ -1,87 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class gm2 {
-    public float g;
-    public float j;
-    private Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class gm2 extends c4 {
+    public static final Parcelable.Creator<gm2> CREATOR = new rqf((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    public gm2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
-        }
-    }
-
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        float f3 = this.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = this.e;
-        float f7 = max * f6 * 1.0f;
-        this.a.reset();
-        int i = 0;
-        while (true) {
-            byte b = this.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(this.a, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = this.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = this.j;
-            float[] fArr = this.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = this.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = w50.y(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = this.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = this.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = w50.y(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                this.a.moveTo(fArr2[0], fArr2[1]);
-            }
-            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 2, this.a, i);
+        double d = this.b;
+        s4h.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        s4h.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        s4h.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        s4h.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        s4h.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        s4h.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        s4h.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        s4h.p(parcel, 10, this.r);
+        s4h.s(parcel, r);
     }
 }

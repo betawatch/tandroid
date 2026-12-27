@@ -1,112 +1,36 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import java.util.AbstractList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v07 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class v07 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final f17 d;
+    public final AbstractList e;
+    public final k25 f;
+    public final g35 g;
 
-    public /* synthetic */ v07(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public v07(k25 k25Var, g35 g35Var) {
+        this.a = k25Var.b;
+        this.c = k25Var.c;
+        this.b = k25Var.a == 2;
+        n25 n25Var = k25Var.d;
+        this.d = n25Var != null ? g35Var.a(n25Var) : null;
+        this.e = new d35(k25Var.e, g35Var);
+        this.f = k25Var;
+        this.g = g35Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                try {
-                    mediaController.t0 = kq7.g1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.u0 = kq7.g1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.v0 = kq7.g1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.w0 = kq7.g1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (a41.a) {
-                            mk4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-                try {
-                    g17 g17Var = new g17(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(g17Var, 32);
-                        break;
-                    }
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                for (int i = 0; i < 4; i++) {
-                    e38.f(i).a(mediaController, e38.a2);
-                    e38.f(i).a(mediaController, e38.T1);
-                    e38.f(i).a(mediaController, 1);
-                    e38.f(i).a(mediaController, 7);
-                    e38.f(i).a(mediaController, 44);
-                    e38.f(i).a(mediaController, 76);
-                    e38.f(i).a(mediaController, 35);
-                    e38.f(i).a(mediaController, e38.a4);
-                    e38.e().a(mediaController, e38.Q4);
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                break;
-        }
+    public v07() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

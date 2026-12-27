@@ -1,489 +1,188 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class lja extends Dialog {
-    public final int H;
-    public final int I;
-    public final int J;
-    public final int[] K;
-    public boolean L;
-    public float M;
-    public boolean N;
-    public ValueAnimator O;
-    public float P;
-    public boolean Q;
-    public ValueAnimator R;
-    public boolean S;
-    public final /* synthetic */ pja T;
-    public final zia a;
-    public final ImageReceiver b;
-    public final Rect c;
-    public final Rect d;
-    public final Rect e;
-    public final fja f;
-    public final View h;
-    public Bitmap n;
-    public Paint r;
-    public final af6 s;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout w;
-    public d01 x;
-    public boolean y;
+public final class lja extends e11 implements m28 {
+    public final int R1;
+    public final kfb S1;
+    public final HashSet T1;
+    public final ve4 U1;
+    public final FrameLayout V1;
+    public final y71 W1;
+    public w66 X1;
+    public final ab5 Y1;
+    public final ab5 Z1;
+    public kce a2;
+    public r26 b2;
+    public boolean c2;
+    public int d2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lja(pja pjaVar, Context context, fja fjaVar, View view, zia ziaVar, krd krdVar) {
-        super(context);
-        boolean z;
-        oz5 b;
-        String str;
-        ColorFilter colorFilter;
-        this.T = pjaVar;
-        Rect rect = new Rect();
-        this.c = rect;
-        Rect rect2 = new Rect();
-        this.d = rect2;
-        Rect rect3 = new Rect();
-        this.e = rect3;
-        int[] iArr = new int[2];
-        this.K = iArr;
-        this.L = false;
-        this.S = false;
-        this.a = ziaVar;
-        this.f = fjaVar;
-        this.h = view;
-        final fia fiaVar = (fia) this;
-        af6 af6Var = new af6((byte) 21, context, fiaVar);
-        this.s = af6Var;
-        setContentView(af6Var, new ViewGroup.LayoutParams(-1, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(new u79((byte) 5, context, fiaVar), tzg.t(e38.p2, e38.p2, 17, 0, 0, 0, 16));
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, krdVar, context);
-        this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, tzg.t(-2, -2, 17, 0, 0, 0, 0));
-        final byte b2 = 0;
-        t7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qo6.M0(2131745088, null), false, krdVar).setOnClickListener(new View.OnClickListener() { // from class: hja
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b2;
-                fia fiaVar2 = fiaVar;
-                switch (b3) {
-                    case 0:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b3 = 1;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qo6.M0(2131745086, null), false, krdVar).setOnClickListener(new View.OnClickListener() { // from class: hja
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b3;
-                fia fiaVar2 = fiaVar;
-                switch (b32) {
-                    case 0:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b4 = 2;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qo6.M0(2131745085, null), false, krdVar).setOnClickListener(new View.OnClickListener() { // from class: hja
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b4;
-                fia fiaVar2 = fiaVar;
-                switch (b32) {
-                    case 0:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b5 = 3;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qo6.M0(2131745087, null), false, krdVar).setOnClickListener(new View.OnClickListener() { // from class: hja
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b5;
-                fia fiaVar2 = fiaVar;
-                switch (b32) {
-                    case 0:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fiaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        t7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qo6.M0(2131745083, null), false, krdVar).setOnClickListener(new n69(fiaVar, context, (byte) 9));
-        af6Var.addView(linearLayout, tzg.e(-2, -2, 17));
-        Window window = getWindow();
-        if (window != null) {
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            attributes.width = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.flags = (attributes.flags & (-3)) | (-2147286784);
-            af6Var.setOnApplyWindowInsetsListener(new tu(fiaVar));
-            attributes.flags |= 1024;
-            z = true;
-            af6Var.setFitsSystemWindows(true);
-            af6Var.setSystemUiVisibility(1284);
-            attributes.height = -1;
-            if (Build.VERSION.SDK_INT >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-        } else {
-            z = true;
-        }
-        ziaVar.b = z;
-        f();
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        imageReceiver.o0(af6Var);
-        imageReceiver.l0(7);
-        TLRPC.Document document = ziaVar.d;
-        if (document == null) {
-            Drawable drawable = ziaVar.H;
-            if (drawable instanceof pn) {
-                document = ((pn) drawable).e;
-            }
-        }
-        if (document != null) {
-            j0c d = bw3.d(document.thumbs, ord.g6, 0.2f, false);
-            TLRPC.PhotoSize y = hk4.y(document.thumbs, 90, false, null, false);
-            if ("video/webm".equals(document.mime_type)) {
-                b = oz5.b(document);
-                if (d != null) {
-                    d.d = 512;
-                    d.e = 512;
-                }
-                str = "160_160_g";
-            } else {
-                if (d != null && vh7.U2(document, false)) {
-                    d.d = 512;
-                    d.e = 512;
-                }
-                b = oz5.b(document);
-                str = "160_160";
-            }
-            TLRPC.Document document2 = document;
-            imageReceiver.X(b, str, oz5.c(y, document), "160_160", null, null, d, document.size, null, document2, 1);
-            if ((ziaVar.H instanceof pn) && (vh7.N4(document2) || ((pn) ziaVar.H).c())) {
-                if (!vh7.N4(document2)) {
-                    pn pnVar = (pn) ziaVar.H;
-                    SparseArray sparseArray = pn.r;
-                    if (pnVar == null || !pnVar.k()) {
-                        colorFilter = ord.m0(krdVar);
-                        imageReceiver.r1 = colorFilter;
-                    }
-                }
-                colorFilter = pjaVar.o1;
-                imageReceiver.r1 = colorFilter;
-            }
-        }
-        ziaVar.getLocationOnScreen(iArr);
-        rect.left = ziaVar.getPaddingLeft() + iArr[0];
-        rect.top = ziaVar.getPaddingTop() + iArr[1];
-        rect.right = (ziaVar.getWidth() + iArr[0]) - ziaVar.getPaddingRight();
-        rect.bottom = (ziaVar.getHeight() + iArr[1]) - ziaVar.getPaddingBottom();
-        an.a2(rect, rect2, this.M, rect3);
-        view.getLocationOnScreen(iArr);
-        this.H = iArr[0];
-        int i = iArr[1];
-        this.I = i;
-        this.J = view.getHeight() + i;
-    }
-
-    public static /* synthetic */ WindowInsets e(View view, WindowInsets windowInsets) {
-        view.requestLayout();
-        return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : windowInsets.consumeSystemWindowInsets();
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.R;
-        if (valueAnimator != null) {
-            if (this.Q == z) {
-                return;
-            } else {
-                valueAnimator.cancel();
-            }
-        }
-        this.Q = z;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.P, z ? 1.0f : 0.0f);
-        this.R = ofFloat;
-        ofFloat.addUpdateListener(new fga(this, (byte) 3));
-        this.R.addListener(new pp4((byte) 28, this, z));
-        ValueAnimator valueAnimator2 = this.R;
-        if (z) {
-            valueAnimator2.setDuration(360L);
-            this.R.setInterpolator(d93.h);
-        } else {
-            valueAnimator2.setDuration(240L);
-            this.R.setInterpolator(d93.g);
-        }
-        this.R.start();
-    }
-
-    public final void b(final boolean z, jja jjaVar, final jja jjaVar2, final boolean z2) {
-        zia ziaVar = this.a;
-        if (ziaVar == null) {
-            if (jjaVar != null) {
-                jjaVar.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            if (this.N == z) {
-                return;
-            } else {
-                valueAnimator.cancel();
-            }
-        }
-        this.N = z;
-        if (z) {
-            ziaVar.b = true;
-        }
-        final boolean[] zArr = new boolean[1];
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M, z ? 1.0f : 0.0f);
-        this.O = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ija
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                jja jjaVar3;
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                lja ljaVar = lja.this;
-                ljaVar.M = floatValue;
-                an.a2(ljaVar.c, ljaVar.d, floatValue, ljaVar.e);
-                ljaVar.s.invalidate();
-                boolean z3 = z;
-                if (!z3) {
-                    ljaVar.w.setAlpha(ljaVar.M);
-                }
-                if (ljaVar.M < 0.025f && !z3) {
-                    if (z2) {
-                        ljaVar.a.b = false;
-                        ljaVar.T.l0.invalidate();
-                    }
-                    e38.e().k(e38.m1, 4);
-                }
-                if (ljaVar.M >= 0.5f || z3 || (jjaVar3 = jjaVar2) == null) {
-                    return;
-                }
-                boolean[] zArr2 = zArr;
-                if (zArr2[0]) {
-                    return;
-                }
-                zArr2[0] = true;
-                jjaVar3.run();
-            }
-        });
-        this.O.addListener(new kja(this, z, jjaVar2, zArr, z2, jjaVar));
-        this.O.setDuration(420L);
-        this.O.setInterpolator(d93.h);
-        this.O.start();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0037  */
+    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c(Integer num) {
-        boolean z;
-        fja fjaVar;
-        if (this.L) {
-            return;
-        }
-        byte b = 1;
-        this.L = true;
-        byte b2 = 0;
-        Rect rect = this.c;
-        if (num != null) {
-            gia giaVar = ((fia) this).W;
-            pja pjaVar = giaVar.e;
-            if (pjaVar.s1 != null && giaVar.d != null) {
-                rect.set(pjaVar.t1);
-                z = true;
-                this.y = z;
-                int[] iArr = this.K;
-                if (z) {
-                    zia ziaVar = this.a;
-                    ziaVar.getLocationOnScreen(iArr);
-                    rect.left = ziaVar.getPaddingLeft() + iArr[0];
-                    rect.top = ziaVar.getPaddingTop() + iArr[1];
-                    rect.right = (ziaVar.getWidth() + iArr[0]) - ziaVar.getPaddingRight();
-                    rect.bottom = (ziaVar.getHeight() + iArr[1]) - ziaVar.getPaddingBottom();
-                } else {
-                    this.h.getLocationOnScreen(iArr);
-                    rect.offset(iArr[0], iArr[1]);
+    public lja(e eVar, long j, int i, e91 e91Var) {
+        super(r3, eVar, new d11(r4));
+        Activity parentActivity = eVar.getParentActivity();
+        d11 d11Var = new d11();
+        d11Var.f = 2;
+        d11Var.b = 3;
+        d11Var.g = eVar.getResourceProvider();
+        this.T1 = new HashSet();
+        this.b2 = r26.e;
+        Context context = getContext();
+        ab5 ab5Var = new ab5();
+        this.Y1 = ab5Var;
+        ab5Var.a(fqd.u0(fqd.X5, this.K0));
+        go0 go0Var = new go0(ab5Var, ab5Var, ab5Var);
+        ab5 ab5Var2 = new ab5();
+        this.Z1 = ab5Var2;
+        int i2 = fqd.U6;
+        ab5Var2.a(fqd.u0(i2, this.K0));
+        go0 go0Var2 = new go0(ab5Var2, ab5Var2, ab5Var2);
+        this.E1 = false;
+        this.D1 = an.M(12.0f);
+        p0(fqd.u0(i2, this.K0));
+        P0();
+        this.R1 = i;
+        this.S1 = new kfb(this.a, j, true);
+        this.n1.setActionBarMenuOnItemClick(new kja(this, this.n1.y().a(1, R.drawable.ic_ab_other), j));
+        y71 y71Var = new y71(this.K0, getContext(), true);
+        this.W1 = y71Var;
+        y71Var.i(oo6.M0(2131750128, null), false, true);
+        y71Var.setEnabled(false);
+        y71Var.setStateListAnimator(null);
+        y71Var.f();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.V1 = frameLayout;
+        int i3 = this.v0;
+        frameLayout.setPadding(i3, 0, i3, 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(an.M(8.0f), an.M(8.0f), an.M(8.0f), an.M(8.0f));
+        frameLayout2.addView(y71Var, hyg.c(-1.0f, -1));
+        frameLayout2.setOnClickListener(new o59(this, e91Var, (byte) 10));
+        eo0 c = go0Var.c(frameLayout2, null, false);
+        c.q(d0g.j(this.K0));
+        c.s(an.M(28.0f));
+        c.r(an.M(5.0f));
+        frameLayout2.setBackground(c);
+        y4h.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, hyg.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        no0 no0Var = new no0(go0Var2.c(frameLayout, null, false));
+        no0Var.b(an.M(40.0f), true);
+        no0Var.K = q28.w3;
+        frameLayout.setBackground(no0Var);
+        this.b.addView(frameLayout, hyg.e(-1, -2, 80));
+        getContext();
+        ve4 ve4Var = new ve4(3, false);
+        this.U1 = ve4Var;
+        ve4Var.O = new rt0(this, (byte) 16);
+        this.m1.setPadding(an.M(9.0f) + this.v0, 0, an.M(9.0f) + this.v0, 0);
+        this.m1.setClipToPadding(false);
+        this.m1.setSelectorType(9);
+        this.m1.setSelectorDrawableColor(0);
+        this.m1.setLayoutManager(ve4Var);
+        this.m1.setOnItemClickListener(new if9(this, (byte) 7));
+        this.m1.l(new nj7(this, (byte) 21));
+        kh3 kh3Var = new kh3();
+        kh3Var.m = false;
+        kh3Var.C = false;
+        kh3Var.o(c93.h);
+        kh3Var.n(350L);
+        this.m1.setItemAnimator(kh3Var);
+        this.a2.O(true);
+        q28.f(this.a).b(this, q28.M3);
+        U0();
+    }
+
+    @Override // e11
+    public final on9 C0(pn9 pn9Var) {
+        kce kceVar = new kce(pn9Var, getContext(), this.a, 0, false, new hy8(this, (byte) 20), this.K0);
+        this.a2 = kceVar;
+        kceVar.r = false;
+        return kceVar;
+    }
+
+    @Override // e11
+    public final CharSequence F0() {
+        return oo6.M0(2131750127, null);
+    }
+
+    public final void U0() {
+        this.m1.setPadding(an.M(9.0f) + this.b2.a + this.v0, 0, an.M(9.0f) + this.b2.c + this.v0, this.b2.d);
+        r26 r26Var = this.b2;
+        int i = r26Var.a;
+        int i2 = this.v0;
+        int i3 = r26Var.c + i2;
+        int i4 = r26Var.d;
+        this.V1.setPadding(i + i2, 0, i3, i4);
+    }
+
+    @Override // d01
+    public final h8f V(h8f h8fVar) {
+        this.b2 = an.J0(h8fVar, false);
+        U0();
+        return h8f.b;
+    }
+
+    public final boolean V0() {
+        pn9 pn9Var = this.m1;
+        if (pn9Var != null && pn9Var.K) {
+            for (int i = 0; i < pn9Var.getChildCount(); i++) {
+                if (pn9Var.getChildAt(i) instanceof ht4) {
+                    return true;
                 }
-                if (num != null && (fjaVar = this.f) != null) {
-                    fjaVar.run();
-                }
-                b(false, new jja(this, num, b2), new jja(this, num, b), !z);
-                a(false);
             }
         }
-        z = false;
-        this.y = z;
-        int[] iArr2 = this.K;
-        if (z) {
-        }
-        if (num != null) {
-            fjaVar.run();
-        }
-        b(false, new jja(this, num, b2), new jja(this, num, b), !z);
-        a(false);
-    }
-
-    public final void d(Integer num) {
-        fja fjaVar;
-        fia fiaVar = (fia) this;
-        if (num != null && (fjaVar = fiaVar.W.e.Y1) != null) {
-            fjaVar.run();
-        }
-        try {
-            super.dismiss();
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public void dismiss() {
-        if (this.S) {
-            return;
-        }
-        c(null);
-        this.S = true;
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-        if (dispatchTouchEvent || motionEvent.getAction() != 0) {
-            return dispatchTouchEvent;
-        }
-        dismiss();
         return false;
     }
 
-    public final void f() {
-        Activity activity;
-        Context context = getContext();
-        while (true) {
-            if (!(context instanceof ContextWrapper)) {
-                activity = null;
-                break;
-            } else {
-                if (context instanceof Activity) {
-                    activity = (Activity) context;
-                    break;
-                }
-                context = ((ContextWrapper) context).getBaseContext();
-            }
-        }
-        if (activity == null) {
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kce kceVar;
+        if (i != q28.M3 || (kceVar = this.a2) == null) {
             return;
         }
-        View decorView = activity.getWindow().getDecorView();
-        int measuredWidth = (int) (decorView.getMeasuredWidth() / 12.0f);
-        int measuredHeight = (int) (decorView.getMeasuredHeight() / 12.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.083333336f, 0.083333336f);
-        canvas.drawColor(ord.v0(null, ord.X5, false));
-        decorView.draw(canvas);
-        if (activity instanceof LaunchActivity) {
-            LaunchActivity launchActivity = (LaunchActivity) activity;
-            if (launchActivity.O().getLastFragment().getVisibleDialog() != null) {
-                launchActivity.O().getLastFragment().getVisibleDialog().getWindow().getDecorView().draw(canvas);
-            }
+        kceVar.O(true);
+        if (V0()) {
+            this.S1.a();
         }
-        View view = this.h;
-        if (view != null) {
-            view.getLocationOnScreen(this.K);
-            canvas.save();
-            canvas.translate(r2[0], r2[1]);
-            view.draw(canvas);
-            canvas.restore();
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(10, Math.max(measuredWidth, measuredHeight) / e38.J2));
-        this.r = new Paint(1);
-        this.n = createBitmap;
     }
 
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        e38.e().k(e38.l1, 4);
-        b(true, null, null, true);
-        a(true);
+    @Override // d01, android.app.Dialog, android.content.DialogInterface, si0
+    public final void dismiss() {
+        q28.f(this.a).n(this, q28.M3);
+        super.dismiss();
+    }
+
+    @Override // d01
+    public final void m0() {
+        super.m0();
+        try {
+            ab5 ab5Var = this.Y1;
+            if (ab5Var != null) {
+                ab5Var.a(fqd.u0(fqd.X5, this.K0));
+            }
+            ab5 ab5Var2 = this.Z1;
+            if (ab5Var2 != null) {
+                ab5Var2.a(fqd.u0(fqd.U6, this.K0));
+            }
+            int u0 = fqd.u0(fqd.U6, this.K0);
+            if (this.c2 && u0 == this.d2) {
+                return;
+            }
+            this.c2 = true;
+            this.d2 = u0;
+            p0(u0);
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 }

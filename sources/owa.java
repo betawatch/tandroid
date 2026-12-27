@@ -1,51 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class owa extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final /* synthetic */ bxa c;
+public final class owa {
+    public yd9 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public owa(bxa bxaVar) {
-        this.c = bxaVar;
+    public owa(yd9 yd9Var) {
+        this.a = yd9Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = an.M(25.0f);
-        float f = bounds.top;
-        bxa bxaVar = this.c;
-        float min = Math.min(f, bxaVar.q1 - bxaVar.k1.getY());
-        int u0 = ord.u0(ord.b5, bxaVar.K0);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static owa a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        kj6 a = yd9.a();
+        String readString = serializedData.readString(false);
+        if (readString == null) {
+            readString = "";
+        }
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
+        }
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        a.f = readString4 != null ? readString4 : "";
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(yd9.f(serializedData.readInt32(false)));
+        } else {
+            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
+        }
+        owa owaVar = new owa(a.c());
+        owaVar.e = j2;
+        owaVar.b = j;
+        owaVar.d = j > 0;
+        return owaVar;
     }
 }

@@ -1,19 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class gmg implements t68 {
-    public static final gmg a = new gmg();
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
+/* loaded from: classes.dex */
+public final class gmg extends cj0 {
+    public final u3g q;
+
+    public gmg(u3g u3gVar, icf icfVar) {
+        super(in2.j, icfVar);
+        this.q = u3gVar;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // cj0
+    public final void n(rb5 rb5Var) {
+        u3g u3gVar = this.q;
+        exg exgVar = (exg) rb5Var;
+        zrg zrgVar = new zrg(this);
+        try {
+            ymg ymgVar = u3gVar.r;
+            int c = ymgVar.c();
+            byte[] bArr = new byte[c];
+            seg.b(ymgVar, bArr, c);
+            u3gVar.b = bArr;
+            ofh ofhVar = (ofh) exgVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = tqf.a;
+            obtain.writeStrongBinder(zrgVar);
+            obtain.writeInt(1);
+            u3gVar.writeToParcel(obtain, 0);
+            try {
+                ofhVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-        throw null;
     }
 }

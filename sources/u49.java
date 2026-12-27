@@ -1,280 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class u49 extends e implements a38 {
-    public final boolean H;
-    public oo9 a;
-    public xh6 b;
-    public t49 c;
-    public w94 d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public final boolean y;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class u49 {
+    public final String a;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final wte g;
 
-    public u49() {
-        super(null);
-        this.H = true;
-        this.y = true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ord.p6));
-        hashSet.add(Integer.valueOf(ord.o6));
-        hashSet.add(Integer.valueOf(ord.g6));
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.F6));
-        hashSet.add(Integer.valueOf(ord.O7));
-        hashSet.add(Integer.valueOf(ord.N7));
-        hashSet.add(Integer.valueOf(ord.M7));
-        hashSet.add(Integer.valueOf(ord.L7));
-        hashSet.add(Integer.valueOf(ord.K7));
-        hashSet.add(Integer.valueOf(ord.J7));
-        hashSet.add(Integer.valueOf(ord.I7));
-        hashSet.add(Integer.valueOf(ord.D7));
-        hashSet.add(Integer.valueOf(ord.V6));
-        hashSet.add(Integer.valueOf(ord.c6));
-        hashSet.add(Integer.valueOf(ord.n8));
-        hashSet.add(Integer.valueOf(ord.u8));
-        hashSet.add(Integer.valueOf(ord.p8));
-        hashSet.add(Integer.valueOf(ord.m8));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        n4b n4bVar = this.simpleActionBar;
-        boolean z = this.H;
-        if (z == 1) {
-            n4bVar.setTitle(qo6.M0(2131753635, null));
-        } else if (z == 2) {
-            n4bVar.setTitle(qo6.M0(2131750652, null));
-        } else {
-            n4bVar.setTitle(qo6.M0(2131747924, null));
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new q49(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        w94 w94Var = new w94(context, null);
-        this.d = w94Var;
-        if (z == 1) {
-            w94Var.setText(qo6.M0(2131747808, null));
-        } else {
-            w94Var.setText(qo6.M0(2131747792, null));
-        }
-        oo9 oo9Var = new oo9(context, null);
-        this.a = oo9Var;
-        oo9Var.z1();
-        this.a.setItemSelectorColorProvider(new s49(this));
-        this.a.setSectionsDrawBackground(true);
-        this.a.setEmptyView(this.d);
-        oo9 oo9Var2 = this.a;
-        xh6 xh6Var = new xh6(1, false);
-        this.b = xh6Var;
-        oo9Var2.setLayoutManager(xh6Var);
-        this.a.setVerticalScrollBarEnabled(false);
-        oo9 oo9Var3 = this.a;
-        t49 t49Var = new t49(this, context);
-        this.c = t49Var;
-        oo9Var3.setAdapter(t49Var);
-        this.a.setVerticalScrollbarPosition(qo6.a0 ? 1 : 2);
-        frameLayout.addView(this.a, tzg.c(-1.0f, -1));
-        frameLayout.addView(this.d, tzg.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new uo4(this, (byte) 27));
-        this.a.setOnItemLongClickListener(new s49(this));
-        if (z == 1) {
-            this.a.setOnScrollListener(new bk7(this, (byte) 10));
-            int i = getMessagesController().D0;
-            w94 w94Var2 = this.d;
-            if (i < 0) {
-                w94Var2.b();
-            } else {
-                w94Var2.c();
+    public u49(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        wte wteVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
             }
         }
-        i0();
-        return this.fragmentView;
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        oo9 oo9Var;
-        if (i != 2) {
-            if (i == e38.i0) {
-                this.d.c();
-                i0();
-                return;
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
             }
-            return;
-        }
-        int intValue = ((Integer) objArr[0]).intValue();
-        int i3 = kq7.A5;
-        if (((intValue & 2) == 0 && (intValue & 1) == 0) || (oo9Var = this.a) == null) {
-            return;
-        }
-        int childCount = oo9Var.getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = this.a.getChildAt(i4);
-            if (childAt instanceof sw6) {
-                ((sw6) childAt).d(intValue);
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
             }
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final oo9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        be2 be2Var = new be2(this, (byte) 6);
-        arrayList.add(new ssd(this.a, 16, new Class[]{sw6.class, ow6.class, or5.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.X5));
-        arrayList.add(new ssd(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.W6));
-        arrayList.add(new ssd(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.b6));
-        arrayList.add(new ssd(this.a, 0, new Class[]{sw6.class}, new String[]{"statusColor"}, (Drawable[]) null, be2Var, ord.s6));
-        arrayList.add(new ssd(this.a, 0, new Class[]{sw6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, be2Var, ord.h6));
-        return arrayList;
-    }
-
-    public final void h0(Long l, View view) {
-        if (getParentActivity() == null) {
-            return;
-        }
-        y66 K = y66.K(this, view);
-        K.Z(new ColorDrawable(ord.v0(null, ord.X5, false)));
-        boolean z = this.H;
-        K.l(0, qo6.M0(2131743360, null), new g49(this, l, (byte) 3), z);
-        boolean z2 = !z;
-        K.m(z ? 0 : R.drawable.msg_user_remove, new w07(this, l), qo6.M0(2131745885, null), z2, true);
-        K.j0 = e38.T2;
-        K.c0();
-    }
-
-    public final void i0() {
-        this.e = 0;
-        this.f = -1;
-        this.n = -1;
-        this.h = -1;
-        this.x = -1;
-        if (!this.y || getMessagesController().D0 >= 0) {
-            int i = this.e;
-            int i2 = i + 1;
-            this.e = i2;
-            this.f = i;
-            boolean z = this.H;
-            if (!z) {
-                throw null;
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
             }
-            this.e = i + 2;
-            this.h = i2;
-            int size = getMessagesController().C0.size();
-            if (size != 0) {
-                if (z) {
-                    int i3 = this.e;
-                    this.e = i3 + 1;
-                    this.n = i3;
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            wteVar = new wte();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = wteVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new v49(optJSONObject8));
                 }
-                int i4 = this.e;
-                this.r = i4;
-                int i5 = i4 + size;
-                this.s = i5;
-                int i6 = i5 + 1;
-                this.e = i6;
-                this.w = i5;
-                if (!z) {
-                    this.e = i5 + 2;
-                    this.x = i6;
-                }
-            } else {
-                this.n = -1;
-                this.r = -1;
-                this.s = -1;
-                this.w = -1;
-                this.x = -1;
             }
         }
-        t49 t49Var = this.c;
-        if (t49Var != null) {
-            t49Var.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        e38.f(this.currentAccount).b(this, 2);
-        if (this.H) {
-            e38.f(this.currentAccount).b(this, e38.i0);
-        }
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        e38.f(this.currentAccount).n(this, 2);
-        if (this.H) {
-            e38.f(this.currentAccount).n(this, e38.i0);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        t49 t49Var = this.c;
-        if (t49Var != null) {
-            t49Var.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            w94 w94Var = this.d;
-            if (w94Var != null) {
-                w94Var.setProgressBarColor(ord.v0(null, ord.b6, false));
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

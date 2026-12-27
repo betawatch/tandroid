@@ -1,48 +1,103 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vsa extends c4 {
-    public static final Parcelable.Creator<vsa> CREATOR = new n1g((byte) 4);
-    public final q67 a;
-    public String b;
-    public final JSONObject c;
+public abstract class vsa extends AbstractSet {
+    public final /* synthetic */ byte a;
 
-    public vsa(q67 q67Var, JSONObject jSONObject) {
-        this.a = q67Var;
-        this.c = jSONObject;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.add(obj);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.addAll(collection);
         }
-        if (!(obj instanceof vsa)) {
-            return false;
-        }
-        vsa vsaVar = (vsa) obj;
-        if (t96.a(this.c, vsaVar.c)) {
-            return a3h.a(this.a, vsaVar.a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public void clear() {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                super.clear();
+                return;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.c;
-        this.b = jSONObject == null ? null : jSONObject.toString();
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 2, this.a, i);
-        g6h.l(parcel, 3, this.b);
-        g6h.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof b16) {
+                    collection = ((aq9) ((b16) collection)).o();
+                }
+                boolean z = false;
+                if (!(collection instanceof Set) || collection.size() <= size()) {
+                    Iterator it = collection.iterator();
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                } else {
+                    Iterator<E> it2 = iterator();
+                    while (it2.hasNext()) {
+                        if (collection.contains(it2.next())) {
+                            it2.remove();
+                            z = true;
+                        }
+                    }
+                }
+                return z;
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                return vbh.a(this, collection);
+            default:
+                return ach.a(this, collection);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
+        }
     }
 }

@@ -2,17 +2,17 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y66 b;
+    public final /* synthetic */ w66 b;
     public final /* synthetic */ boolean c;
     public final /* synthetic */ Runnable d;
 
-    public /* synthetic */ p(y66 y66Var, boolean z, Runnable runnable, byte b) {
+    public /* synthetic */ p(w66 w66Var, boolean z, Runnable runnable, byte b) {
         this.a = b;
-        this.b = y66Var;
+        this.b = w66Var;
         this.c = z;
         this.d = runnable;
     }
@@ -22,17 +22,17 @@ public final /* synthetic */ class p implements View.OnClickListener {
         byte b = this.a;
         Runnable runnable = this.d;
         boolean z = this.c;
-        y66 y66Var = this.b;
+        w66 w66Var = this.b;
         switch (b) {
             case 0:
-                y66Var.v();
+                w66Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     break;
                 }
                 break;
             default:
-                y66Var.v();
+                w66Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     break;

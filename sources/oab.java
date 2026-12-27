@@ -1,70 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ geb b;
-    public final /* synthetic */ long c;
+import android.view.View;
+import android.widget.TextView;
 
-    public /* synthetic */ oab(geb gebVar, long j, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oab implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextView b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ oab(TextView textView, Object obj, byte b) {
         this.a = b;
-        this.b = gebVar;
-        this.c = j;
+        this.b = textView;
+        this.c = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
-        long j = this.c;
-        geb gebVar = this.b;
+        byte b2 = 0;
+        Object obj = this.c;
+        TextView textView = this.b;
         switch (b) {
             case 0:
-                gebVar.Y1(j);
-                break;
-            case 1:
-                gebVar.Y1(j);
-                break;
-            case 2:
-                mab mabVar = gebVar.y3;
-                gebVar.D2(1, true, null);
-                if (j > 0) {
-                    an.r(mabVar);
-                    an.h3(mabVar);
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    an.h3(new uab(textView, charSequence, b2));
                     break;
                 }
                 break;
-            case 3:
-                gebVar.Y1(j);
-                break;
-            case 4:
-                lib libVar = new lib(gebVar.getContext(), gebVar.K0, this.c, 10, null, new jbb(gebVar, new boolean[]{false}, (byte) 8), 0L);
-                libVar.setOnDismissListener(new vbb(gebVar, (byte) 0));
-                libVar.show();
-                break;
-            case 5:
-                gebVar.Y1(j);
-                break;
-            case 6:
-                gebVar.U1(j);
-                break;
-            case 7:
-                gebVar.Y1(j);
-                break;
-            case 8:
-                gebVar.U1(j);
-                break;
-            case 9:
-                gebVar.Y1(j);
-                break;
-            case 10:
-                gebVar.U1(j);
-                break;
-            case 11:
-                gebVar.Y1(j);
-                break;
             default:
-                gebVar.U1(j);
+                nj6 nj6Var = (nj6) textView;
+                u71 u71Var = (u71) obj;
+                if (nj6Var.getLayout() != null && nj6Var.getLayout().getLineCount() > 0) {
+                    u71Var.setTranslationX(Math.min(0.0f, ((nj6Var.getLayout().getLineRight(0) + (nj6Var.getPaddingLeft() + nj6Var.getLeft())) + an.M(6.0f)) - u71Var.getLeft()));
+                    break;
+                }
                 break;
         }
     }

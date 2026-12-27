@@ -1,31 +1,18 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class blf extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public abstract class blf {
+    public static final cy2 a = new cy2("COMPLETING_ALREADY", (byte) 3);
+    public static final cy2 b = new cy2("COMPLETING_WAITING_CHILDREN", (byte) 3);
+    public static final cy2 c = new cy2("COMPLETING_RETRY", (byte) 3);
+    public static final cy2 d = new cy2("TOO_LATE_TO_CANCEL", (byte) 3);
+    public static final cy2 e = new cy2("SEALED", (byte) 3);
+    public static final k94 f = new k94(false);
+    public static final k94 g = new k94(true);
 
-    public blf(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public static final Object a(Object obj) {
+        m16 m16Var = obj instanceof m16 ? (m16) obj : null;
+        return m16Var != null ? m16Var.a : obj;
     }
 }

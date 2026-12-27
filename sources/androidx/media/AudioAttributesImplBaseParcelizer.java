@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(cje cjeVar) {
+    public static AudioAttributesImplBase read(nhe nheVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = cjeVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = cjeVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = cjeVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = cjeVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = nheVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = nheVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = nheVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = nheVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, cje cjeVar) {
-        cjeVar.getClass();
-        cjeVar.j(audioAttributesImplBase.a, 1);
-        cjeVar.j(audioAttributesImplBase.b, 2);
-        cjeVar.j(audioAttributesImplBase.c, 3);
-        cjeVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, nhe nheVar) {
+        nheVar.getClass();
+        nheVar.j(audioAttributesImplBase.a, 1);
+        nheVar.j(audioAttributesImplBase.b, 2);
+        nheVar.j(audioAttributesImplBase.c, 3);
+        nheVar.j(audioAttributesImplBase.d, 4);
     }
 }

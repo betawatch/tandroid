@@ -1,33 +1,38 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class n9c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long document_id;
-    public ArrayList<String> keyword;
+public final class n9c extends p8c {
+    public long chat_id;
+    public int date;
+    public long inviter_id;
+    public long user_id;
+    public int version;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stickerKeyword";
+        return "updateChatParticipantAdd";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.document_id = inputSerializedData.readInt64(z);
-        this.keyword = Vector.deserializeString(inputSerializedData, z);
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.inviter_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-50416996);
-        outputSerializedData.writeInt64(this.document_id);
-        Vector.serializeString(outputSerializedData, this.keyword);
+        outputSerializedData.writeInt32(1037718609);
+        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.inviter_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.version);
     }
 }

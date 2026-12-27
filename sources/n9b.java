@@ -1,1082 +1,642 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
+import org.json.JSONObject;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public class n9b extends gi0 {
-    public final Matrix H1;
-    public final float[] I1;
-    Path J1;
-    public boolean[] K1;
-    public float[] L1;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n9b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdb b;
 
-    public n9b(Context context) {
-        super(context, null);
-        this.H1 = new Matrix();
-        this.I1 = new float[2];
-        this.J1 = new Path();
-        this.A0 = true;
-        this.B0 = true;
-        this.e = false;
+    public /* synthetic */ n9b(hdb hdbVar, byte b) {
+        this.a = b;
+        this.b = hdbVar;
     }
 
-    @Override // gi0
-    /* renamed from: L, reason: merged with bridge method [inline-methods] */
-    public o9b h(nn1 nn1Var) {
-        return new o9b(nn1Var);
-    }
-
-    public final int M(float f, float f2) {
-        RectF rectF = this.L0;
-        float centerX = rectF.centerX();
-        float centerY = rectF.centerY() + an.M(16.0f);
-        if (f >= centerX) {
-            if (f2 <= centerY) {
-                return 0;
-            }
-            if (f2 >= centerY) {
-                return 1;
-            }
-        }
-        return (f >= centerX || f2 < centerY) ? 3 : 2;
-    }
-
-    @Override // gi0
-    public float getMinDistance() {
-        return 0.1f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:101:0x03ec A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x044c  */
-    /* JADX WARN: Removed duplicated region for block: B:168:0x0428  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x043a  */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x0441  */
-    /* JADX WARN: Removed duplicated region for block: B:177:0x03e8  */
-    /* JADX WARN: Removed duplicated region for block: B:179:0x03db  */
-    /* JADX WARN: Removed duplicated region for block: B:193:0x0238  */
-    /* JADX WARN: Removed duplicated region for block: B:195:0x01f4  */
-    /* JADX WARN: Removed duplicated region for block: B:202:0x0590 A[EDGE_INSN: B:202:0x0590->B:203:0x0590 BREAK  A[LOOP:1: B:29:0x013a->B:201:0x057e], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:205:0x05ad  */
-    /* JADX WARN: Removed duplicated region for block: B:208:0x05c2 A[LOOP:5: B:207:0x05c0->B:208:0x05c2, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:213:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x01ee  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0200 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0235  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x024d A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x038a  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x03e5  */
-    @Override // gi0
+    /* JADX WARN: Code restructure failed: missing block: B:143:0x01b5, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r3) == false) goto L82;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x01a2, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r3) == false) goto L82;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x01b7, code lost:
+    
+        r7 = true;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x0216  */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x022c  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x025e  */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0244  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x027e  */
+    /* JADX WARN: Removed duplicated region for block: B:123:0x02b5  */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x02ba  */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x02fc  */
+    /* JADX WARN: Removed duplicated region for block: B:133:0x0298  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x01e8  */
+    /* JADX WARN: Type inference failed for: r5v1 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, byte] */
+    /* JADX WARN: Type inference failed for: r5v5 */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void k(Canvas canvas) {
-        ArrayList arrayList;
-        float f;
-        float f2;
-        float f3;
+    public final void run() {
+        ?? r5;
+        TL_stars.StarGift starGift;
+        TLRPC.Document document;
+        ocb ocbVar;
+        String str;
+        LinearLayout linearLayout;
         int i;
-        int min;
-        int i2;
         boolean z;
-        int i3;
+        TLRPC.Document document2;
         boolean z2;
-        int size;
-        float f4;
-        ArrayList arrayList2;
-        float f5;
-        float f6;
-        int i4;
-        float measuredHeight;
-        float measuredHeight2;
-        byte b;
-        ArrayList arrayList3;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float f11;
-        float f12;
-        float f13;
-        float f14;
-        float[] fArr;
-        int i5;
-        int i6;
-        char c;
-        int i7;
-        float f15;
-        float[] fArr2;
-        double degrees;
-        int M;
-        int M2;
-        float f16;
+        jfb C;
+        TLRPC.Message message;
+        long j;
+        int i2;
+        long n;
+        long j2;
+        long j3;
+        long j4;
+        String str2;
         boolean z3;
-        float f17;
-        float f18;
-        float f19;
-        double degrees2;
-        float f20;
-        int i8;
-        float f21;
-        if (this.l0 != null) {
-            float f22 = this.J0;
-            un1 un1Var = this.k0;
-            float f23 = un1Var.l;
-            float f24 = un1Var.k;
-            float f25 = f22 / (f23 - f24);
-            float f26 = gi0.o1;
-            float f27 = (f24 * f25) - f26;
-            RectF rectF = this.L0;
-            float centerX = rectF.centerX();
-            float centerY = rectF.centerY() + an.M(16.0f);
-            int i9 = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i9 >= arrayList.size()) {
+        y7c y7cVar;
+        int i3;
+        fdb fdbVar;
+        JSONObject u;
+        TLRPC.Message message2;
+        byte b = this.a;
+        byte b2 = 14;
+        byte b3 = 0;
+        byte b4 = 1;
+        long j5 = 0;
+        hdb hdbVar = this.b;
+        switch (b) {
+            case 0:
+                ddb ddbVar = hdbVar.Z1;
+                y71 y71Var = hdbVar.e2;
+                pcb pcbVar = hdbVar.M2.h;
+                ImageReceiver imageReceiver = (pcbVar == null || (ocbVar = pcbVar.c) == null) ? null : ((rcb) ocbVar).d;
+                vg0 vg0Var = ddbVar.d[0];
+                if (imageReceiver != null && vg0Var != null && vg0Var.getImageReceiver() != null) {
+                    qi9 x = imageReceiver.x();
+                    qi9 x2 = vg0Var.getImageReceiver().x();
+                    if (x2 != null) {
+                        if (x != null) {
+                            x2.P(false, x.p());
+                        }
+                    } else if (x != null) {
+                        imageReceiver.f();
+                        vg0Var.setImageDrawable(x);
+                    }
+                }
+                ddbVar.b.setAlpha(1.0f);
+                ddbVar.c.setAlpha(0.0f);
+                if (!hdbVar.o2 || hdbVar.T1 == null || hdbVar.D2 == null || hdbVar.v1() < 0 || hdbVar.D2.b(hdbVar.v1()) < 0) {
+                    y71Var.setFilled(true);
+                    y71Var.i(oo6.M0(2131747396, null), true, true);
+                    y71Var.g(null, true);
+                    y71Var.setOnClickListener(new k9b(hdbVar, (byte) 16));
+                    break;
+                } else {
+                    y71Var.setFilled(false);
+                    int b5 = hdbVar.D2.b(hdbVar.v1());
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) oo6.M0(2131749721, null));
+                    Object obj = hdbVar.D2.get(b5);
+                    if (!(obj instanceof TL_stars.SavedStarGift) || (starGift = ((TL_stars.SavedStarGift) obj).gift) == null || (document = starGift.getDocument()) == null) {
+                        r5 = 1;
+                    } else {
+                        spannableStringBuilder.append((CharSequence) " e");
+                        r5 = 1;
+                        spannableStringBuilder.setSpan(new ao(document, y71Var.getTextPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                    }
+                    y71Var.i(spannableStringBuilder, r5, r5);
+                    y71Var.g(null, r5);
+                    y71Var.setOnClickListener(new m9b(hdbVar, b5, r5));
                     break;
                 }
-                ((o9b) arrayList.get(i9)).f.reset();
-                ((o9b) arrayList.get(i9)).g.reset();
-                i9++;
-            }
-            canvas.save();
-            boolean[] zArr = this.K1;
-            if (zArr == null || zArr.length < ((m9b) this.l0).d.size()) {
-                this.K1 = new boolean[((m9b) this.l0).d.size()];
-                this.L1 = new float[((m9b) this.l0).d.size()];
-            }
-            byte b2 = this.C0;
-            if (b2 == 2) {
-                f3 = this.D0.f / 0.6f;
-                if (f3 > 1.0f) {
-                    f3 = 1.0f;
+                break;
+            case 1:
+                if (hdbVar.q1() != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(hdbVar.q1().title);
+                    sb.append(" #");
+                    str = cz6.l(hdbVar.q1().num, ',', sb);
+                } else {
+                    str = "";
                 }
-                this.J1.reset();
-                float width = rectF.width() > rectF.height() ? rectF.width() : rectF.height();
-                float height = (rectF.width() > rectF.height() ? rectF.height() : rectF.width()) * 0.45f;
-                f2 = 0.0f;
-                float z4 = kl4.z(1.0f, this.D0.f, (width - height) / 2.0f, height);
-                RectF rectF2 = new RectF();
-                f = 1.0f;
-                rectF2.set(centerX - z4, centerY - z4, centerX + z4, centerY + z4);
-                this.J1.addRoundRect(rectF2, z4, z4, Path.Direction.CW);
-                canvas.clipPath(this.J1);
-            } else {
-                f = 1.0f;
-                f2 = 0.0f;
-                if (b2 == 3) {
-                    i = (int) (this.D0.f * 255.0f);
-                    f3 = 0.0f;
-                    float[] fArr3 = ((m9b) this.l0).b;
-                    int i10 = ((int) (f26 / (fArr3.length >= 2 ? f : fArr3[1] * f25))) + 1;
-                    int max = Math.max(0, (this.J - i10) - 1);
-                    min = Math.min(((m9b) this.l0).b.length - 1, this.K + i10 + 1);
-                    i2 = max;
-                    float f28 = f2;
-                    float f29 = f28;
-                    z = false;
+                p51 I = hdbVar.j().I(R.raw.gift_upgrade, oo6.M0(2131749715, null), an.X2(oo6.a0(null, null, 2131749716, str)));
+                I.j = 5000;
+                I.u = true;
+                I.j();
+                gs4 gs4Var = hdbVar.U1;
+                if (gs4Var != null) {
+                    gs4Var.c(true);
+                    break;
+                }
+                break;
+            case 2:
+                hdbVar.m1.B0(((hdb) hdbVar.S2.d).R2.length - 1);
+                break;
+            case 3:
+                hdbVar.dismiss();
+                break;
+            case 4:
+                if (hdbVar.w3 != null) {
+                    long j6 = 0;
+                    for (int i4 = 0; i4 < hdbVar.w3.invoice.prices.size(); i4++) {
+                        j6 += hdbVar.w3.invoice.prices.get(i4).amount;
+                    }
+                    Context context = hdbVar.getContext();
+                    ArrayList arrayList = hdbVar.t3;
+                    bqd bqdVar = hdbVar.K0;
+                    fdb fdbVar2 = new fdb(context, bqdVar);
+                    fdbVar2.U1 = arrayList;
+                    float f = fdbVar2.v0 / an.p;
+                    LimitPreviewView limitPreviewView = new LimitPreviewView(fdbVar2.getContext(), R.drawable.star, 0, 0, bqdVar);
+                    fdbVar2.V1 = limitPreviewView;
+                    float f2 = 14.0f;
+                    limitPreviewView.setTranslationY(-an.M(14.0f));
+                    limitPreviewView.setIconScale(1.8f);
+                    LinearLayout.LayoutParams s = hyg.s(-1, -2, 17, f, 20.0f, f, 10.0f);
+                    LinearLayout linearLayout2 = fdbVar2.R1;
+                    linearLayout2.addView(limitPreviewView, s);
+                    fdbVar2.U0(j6);
+                    int i5 = fqd.A6;
+                    TextView b6 = q7h.b(context, 20.0f, i5, true, null);
+                    dd9.p(b6, 17, null, 2131749734);
+                    fdbVar2.setTitle(oo6.M0(2131749734, null));
+                    linearLayout2.addView(b6, hyg.t(-1, -2, 17, 32, 0, 32, 0));
+                    TextView b7 = q7h.b(context, 14.0f, i5, false, null);
+                    dd9.p(b7, 17, null, 2131749735);
+                    linearLayout2.addView(b7, hyg.t(-1, -2, 17, 32, 10, 32, 10));
+                    int currentTime = ConnectionsManager.getInstance(fdbVar2.a).getCurrentTime();
+                    nld nldVar = new nld(context, bqdVar);
+                    int i6 = 0;
+                    boolean z4 = false;
                     while (true) {
-                        i3 = gi0.r1;
-                        if (i2 <= min) {
+                        float f3 = f2;
+                        if (i6 >= arrayList.size()) {
+                            LinearLayout linearLayout3 = linearLayout2;
+                            if (!z4) {
+                                int size = arrayList.size();
+                                int i7 = 0;
+                                while (i7 < size) {
+                                    Object obj2 = arrayList.get(i7);
+                                    i7++;
+                                    y7c y7cVar2 = (y7c) obj2;
+                                    Date date = new Date(y7cVar2.date * 1000);
+                                    nldVar.g(oo6.D0().o0().format(date) + ", " + oo6.D0().p0().format(date), xhb.j1(false, "⭐️ ".concat(oo6.E((int) y7cVar2.upgrade_stars, ',')), 0.8f, null), null, null);
+                                }
+                            }
+                            float f4 = f + f3;
+                            linearLayout3.addView(nldVar, hyg.s(-1, -2, 7, f4, 16.0f, f4, 15.0f));
+                            TextView b8 = q7h.b(context, 12.0f, fqd.s6, false, null);
+                            dd9.p(b8, 17, null, 2131749737);
+                            linearLayout3.addView(b8, hyg.t(-1, -2, 17, 32, 0, 32, 15));
+                            float f5 = fdbVar2.v0 / an.p;
+                            FrameLayout frameLayout = new FrameLayout(fdbVar2.getContext());
+                            fdbVar2.S1 = frameLayout;
+                            hrd.h(fqd.b5, fdbVar2.K0, frameLayout);
+                            View view = new View(fdbVar2.getContext());
+                            hrd.h(fqd.X6, fdbVar2.K0, view);
+                            fdbVar2.S1.addView(view, hyg.a(-1.0f, 1.0f / an.p, 55));
+                            y71 y71Var2 = new y71(fdbVar2.K0, fdbVar2.getContext(), true);
+                            fdbVar2.T1 = y71Var2;
+                            float f6 = f5 + 16.0f;
+                            fdbVar2.S1.addView(y71Var2, hyg.d(-1, 48.0f, q28.D1, f6, 16.0f, f6, 16.0f));
+                            fdbVar2.b.addView(fdbVar2.S1, hyg.e(-1, -2, 87));
+                            pn9 pn9Var = fdbVar2.m1;
+                            pn9Var.setPadding(pn9Var.getPaddingLeft(), pn9Var.getPaddingTop(), pn9Var.getPaddingRight(), an.M(80.0f) + pn9Var.getPaddingBottom());
+                            fdbVar2.T1.i(hdb.k2(oo6.M0(2131743337, null)), false, true);
+                            fdbVar2.T1.setOnClickListener(new nsa(fdbVar2, (byte) 12));
+                            hdbVar.n2 = fdbVar2;
+                            fdbVar2.show();
+                            break;
+                        } else {
+                            if (currentTime <= ((y7c) arrayList.get(i6)).date || ((i = i6 + 1) < arrayList.size() && currentTime <= ((y7c) arrayList.get(i)).date)) {
+                                linearLayout = linearLayout2;
+                                Date date2 = new Date(r12.date * 1000);
+                                nldVar.g(oo6.D0().o0().format(date2) + ", " + oo6.D0().p0().format(date2), xhb.j1(false, "⭐️ ".concat(oo6.E((int) r12.upgrade_stars, ',')), 0.8f, null), null, null);
+                                z4 = true;
+                            } else {
+                                linearLayout = linearLayout2;
+                            }
+                            i6++;
+                            linearLayout2 = linearLayout;
+                            f2 = f3;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                e T = LaunchActivity.T();
+                hdbVar.dismiss();
+                if (T != null) {
+                    T.presentFragment(new zjd());
+                    break;
+                }
+                break;
+            case 6:
+                hdbVar.dismiss();
+                break;
+            case 7:
+                new w09((e) new hx0(hdbVar, b2), 12, false).show();
+                break;
+            case 8:
+                ba9 ba9Var = hdbVar.o3;
+                if (ba9Var != null) {
+                    ba9Var.run();
+                }
+                hdbVar.dismiss();
+                break;
+            case 9:
+                ba9 ba9Var2 = hdbVar.o3;
+                if (ba9Var2 != null) {
+                    ba9Var2.run();
+                }
+                hdbVar.dismiss();
+                break;
+            case 10:
+                new xp5(hdbVar.getContext()).show();
+                break;
+            case 11:
+                ba9 ba9Var3 = hdbVar.o3;
+                if (ba9Var3 != null) {
+                    ba9Var3.run();
+                }
+                hdbVar.dismiss();
+                break;
+            case 12:
+                hdb hdbVar2 = this.b;
+                y71 y71Var3 = hdbVar2.e2;
+                if (!y71Var3.U) {
+                    m3c t1 = hdbVar2.t1();
+                    hh7 hh7Var = hdbVar2.E2;
+                    if (hh7Var == null || (message = hh7Var.k) == null) {
+                        TL_stars.SavedStarGift savedStarGift = hdbVar2.C2;
+                        if (savedStarGift != null) {
+                            z = !savedStarGift.unsaved;
+                            document2 = savedStarGift.gift.getDocument();
+                        }
+                    } else {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            z = tL_messageActionStarGift.saved;
+                            document2 = tL_messageActionStarGift.gift.getDocument();
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            z = tL_messageActionStarGiftUnique.saved;
+                            document2 = tL_messageActionStarGiftUnique.gift.getDocument();
+                        }
+                    }
+                    TLRPC.Document document3 = document2;
+                    boolean z5 = z;
+                    y71Var3.setLoading(true);
+                    ndd nddVar = new ndd();
+                    nddVar.unsave = z5;
+                    nddVar.stargift = t1;
+                    if (hdbVar2.C2 == null || (C = tfb.v(hdbVar2.a, false).C(hdbVar2.R1, false)) == null) {
+                        z2 = false;
+                    } else {
+                        C.n(hdbVar2.C2, nddVar.unsave);
+                        z2 = true;
+                    }
+                    ConnectionsManager.getInstance(hdbVar2.a).sendRequest(nddVar, new ld7(hdbVar2, z2, document3, z5, nddVar));
+                    break;
+                }
+                break;
+            case 13:
+                hdbVar.e2.setLoading(false);
+                hdbVar.D2(0, true, null);
+                break;
+            case 14:
+                final hdb hdbVar3 = this.b;
+                long e = aee.h(hdbVar3.a).e();
+                final m3c t12 = hdbVar3.t1();
+                if (t12 != null) {
+                    hh7 hh7Var2 = hdbVar3.E2;
+                    if (hh7Var2 != null) {
+                        i2 = hh7Var2.k.date;
+                        boolean a4 = hh7Var2.a4();
+                        TLRPC.Message message3 = hdbVar3.E2.k;
+                        if (message3 != null) {
+                            TLRPC.MessageAction messageAction2 = message3.action;
+                            if (messageAction2 instanceof TLRPC.TL_messageActionStarGift) {
+                                TLRPC.TL_messageActionStarGift tL_messageActionStarGift2 = (TLRPC.TL_messageActionStarGift) messageAction2;
+                                TLRPC.Peer peer = tL_messageActionStarGift2.peer;
+                                long n2 = peer != null ? cm3.n(peer) : a4 ? hh7.E0(message3) : e;
+                                TLRPC.Peer peer2 = tL_messageActionStarGift2.from_id;
+                                n = peer2 != null ? cm3.n(peer2) : a4 ? e : hh7.E0(hdbVar3.E2.k);
+                                j = 2666000;
+                                j2 = tL_messageActionStarGift2.convert_stars;
+                                long j7 = n2;
+                                j3 = e;
+                                j4 = j7;
+                            }
+                        }
+                    } else {
+                        j = 2666000;
+                        TL_stars.SavedStarGift savedStarGift2 = hdbVar3.C2;
+                        if (savedStarGift2 != null) {
+                            i2 = savedStarGift2.date;
+                            n = ((savedStarGift2.flags & 2) == 0 || savedStarGift2.name_hidden) ? 2666000L : cm3.n(savedStarGift2.from_id);
+                            j2 = hdbVar3.C2.convert_stars;
+                            j3 = e;
+                            j4 = hdbVar3.R1;
+                        }
+                    }
+                    int max = Math.max(1, (((int) wp7.w1(hdbVar3.a).r4.L3.g(TimeUnit.SECONDS)) - (ConnectionsManager.getInstance(hdbVar3.a).getCurrentTime() - i2)) / 86400);
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hdbVar3.K0, hdbVar3.getContext());
+                    String M0 = oo6.M0(2131750104, null);
+                    df dfVar = alertDialog$Builder.a;
+                    dfVar.V = M0;
+                    dfVar.X = an.X2(oo6.G(max, "Gift2ConvertText2", (nee.C(n) || n == j) ? oo6.M0(2131744402, null) : cm3.s(n), oo6.H(',', "Gift2ConvertStars", (int) j2)));
+                    final long j8 = j4;
+                    final long j9 = j3;
+                    final long j10 = j2;
+                    alertDialog$Builder.j(oo6.M0(2131750111, null), new ve() { // from class: dbb
+                        @Override // ve
+                        public final void o(df dfVar2, int i8) {
+                            hdb hdbVar4 = hdb.this;
+                            m3c m3cVar = t12;
+                            long j11 = j8;
+                            long j12 = j9;
+                            long j13 = j10;
+                            hdbVar4.getClass();
+                            df dfVar3 = new df(3, null, a.b);
+                            dfVar3.r(500L);
+                            rbd rbdVar = new rbd();
+                            rbdVar.stargift = m3cVar;
+                            ConnectionsManager.getInstance(hdbVar4.a).sendRequest(rbdVar, new t9b(hdbVar4, dfVar3, j11, j12, j13));
+                        }
+                    });
+                    g09.z(null, 2131752532, alertDialog$Builder, null);
+                    break;
+                }
+                break;
+            case 15:
+                gr2[] gr2VarArr = hdbVar.x3;
+                y71 y71Var4 = hdbVar.e2;
+                if (hdbVar.c3.b == 1 && !hdbVar.L) {
+                    m3c t13 = hdbVar.t1();
+                    hh7 hh7Var3 = hdbVar.E2;
+                    if (hh7Var3 != null) {
+                        TLRPC.MessageAction messageAction3 = hh7Var3.k.action;
+                        if (messageAction3 instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift3 = (TLRPC.TL_messageActionStarGift) messageAction3;
+                            long j11 = tL_messageActionStarGift3.upgrade_stars;
+                            str2 = tL_messageActionStarGift3.prepaid_upgrade_hash;
+                            if (j11 <= 0) {
+                                break;
+                            }
+                            z3 = false;
+                        }
+                    } else {
+                        TL_stars.SavedStarGift savedStarGift3 = hdbVar.C2;
+                        if (savedStarGift3 != null) {
+                            long j12 = savedStarGift3.upgrade_stars;
+                            str2 = savedStarGift3.prepaid_upgrade_hash;
+                            if (j12 <= 0) {
+                                break;
+                            }
+                            z3 = false;
+                        }
+                    }
+                    int currentTime2 = ConnectionsManager.getInstance(hdbVar.a).getCurrentTime();
+                    if (hdbVar.u3 != null) {
+                        for (int i8 = 0; i8 < hdbVar.u3.size(); i8++) {
+                            y7cVar = (y7c) hdbVar.u3.get(i8);
+                            if (y7cVar.date >= currentTime2) {
+                                i3 = i8;
+                                if (hdbVar.w3 != null) {
+                                    for (int i9 = 0; i9 < hdbVar.w3.invoice.prices.size(); i9++) {
+                                        j5 += hdbVar.w3.invoice.prices.get(i9).amount;
+                                    }
+                                }
+                                long j13 = j5;
+                                if (i3 > 0 && !hdbVar.v3) {
+                                    hdbVar.v3 = true;
+                                    if (hdbVar.u3 != null) {
+                                        for (int i10 = 0; i10 < i3; i10++) {
+                                            hdbVar.u3.remove(0);
+                                        }
+                                    }
+                                    icd icdVar = new icd();
+                                    if (TextUtils.isEmpty(str2)) {
+                                        TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade tL_inputInvoiceStarGiftPrepaidUpgrade = new TLRPC.TL_inputInvoiceStarGiftPrepaidUpgrade();
+                                        tL_inputInvoiceStarGiftPrepaidUpgrade.hash = str2;
+                                        tL_inputInvoiceStarGiftPrepaidUpgrade.peer = wp7.w1(hdbVar.a).n1(hdbVar.R1);
+                                        icdVar.invoice = tL_inputInvoiceStarGiftPrepaidUpgrade;
+                                    } else {
+                                        TLRPC.TL_inputInvoiceStarGiftUpgrade tL_inputInvoiceStarGiftUpgrade = new TLRPC.TL_inputInvoiceStarGiftUpgrade();
+                                        tL_inputInvoiceStarGiftUpgrade.keep_original_details = hdbVar.t2.a.q;
+                                        tL_inputInvoiceStarGiftUpgrade.stargift = t13;
+                                        icdVar.invoice = tL_inputInvoiceStarGiftUpgrade;
+                                    }
+                                    u = nz0.u(hdbVar.K0, false);
+                                    if (u != null) {
+                                        e1c e1cVar = new e1c();
+                                        icdVar.theme_params = e1cVar;
+                                        e1cVar.data = u.toString();
+                                    }
+                                    ConnectionsManager.getInstance(hdbVar.a).sendRequest(icdVar, new ebb(hdbVar, b4));
+                                }
+                                if (z3) {
+                                    y71Var4.i(xhb.c1(oo6.a0(null, null, 2131749743, Long.valueOf(j13)), 1.13f, gr2VarArr), true, true);
+                                } else {
+                                    y71Var4.i(xhb.c1(oo6.a0(null, null, 2131749944, Long.valueOf(j13)), 1.13f, gr2VarArr), true, true);
+                                }
+                                fdbVar = hdbVar.n2;
+                                if (fdbVar != null) {
+                                    fdbVar.U0(j13);
+                                }
+                                if (y7cVar == null) {
+                                    int i11 = y7cVar.date - currentTime2;
+                                    String h0 = i11 < 86400 ? an.h0(i11, false, true) : oo6.G(Math.round(i11 / 86400.0f), "Days", new Object[0]);
+                                    hp hpVar = y71Var4.e;
+                                    hpVar.E = false;
+                                    hpVar.F = true;
+                                    hpVar.G = true;
+                                    hpVar.H = false;
+                                    hpVar.I = false;
+                                    y71Var4.g(oo6.a0(null, null, 2131749742, h0), true);
+                                    an.i3(hdbVar.y3, 1000L);
+                                    break;
+                                } else {
+                                    y71Var4.g(null, true);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    y7cVar = null;
+                    i3 = -1;
+                    if (hdbVar.w3 != null) {
+                    }
+                    long j132 = j5;
+                    if (i3 > 0) {
+                        hdbVar.v3 = true;
+                        if (hdbVar.u3 != null) {
+                        }
+                        icd icdVar2 = new icd();
+                        if (TextUtils.isEmpty(str2)) {
+                        }
+                        u = nz0.u(hdbVar.K0, false);
+                        if (u != null) {
+                        }
+                        ConnectionsManager.getInstance(hdbVar.a).sendRequest(icdVar2, new ebb(hdbVar, b4));
+                    }
+                    if (z3) {
+                    }
+                    fdbVar = hdbVar.n2;
+                    if (fdbVar != null) {
+                    }
+                    if (y7cVar == null) {
+                    }
+                }
+                break;
+            case 16:
+                hdbVar.onBackPressed();
+                break;
+            case 17:
+                TL_stars.SavedStarGift savedStarGift4 = hdbVar.C2;
+                if (savedStarGift4.unsaved) {
+                    savedStarGift4.unsaved = false;
+                    jfb C2 = tfb.v(hdbVar.a, false).C(hdbVar.R1, false);
+                    if (C2 != null) {
+                        TL_stars.SavedStarGift savedStarGift5 = hdbVar.C2;
+                        C2.n(savedStarGift5, savedStarGift5.unsaved);
+                    }
+                    ndd nddVar2 = new ndd();
+                    nddVar2.stargift = hdbVar.t1();
+                    nddVar2.unsave = hdbVar.C2.unsaved;
+                    ConnectionsManager.getInstance(hdbVar.a).sendRequest(nddVar2, null, 64);
+                }
+                TL_stars.SavedStarGift savedStarGift6 = hdbVar.C2;
+                boolean z6 = savedStarGift6.pinned_to_top;
+                if (((kfb) hdbVar.D2).r(savedStarGift6, !z6, false)) {
+                    new oa9(hdbVar.getContext(), hdbVar.R1, hdbVar.C2, hdbVar.K0, new v9b(hdbVar, b3)).show();
+                    break;
+                } else if (z6) {
+                    rw2.v(null, 2131749746, hdbVar.j(), R.raw.ic_unpin, 36);
+                    break;
+                } else {
+                    hdbVar.j().I(R.raw.ic_pin, oo6.M0(2131749953, null), oo6.M0(2131749954, null)).j();
+                    break;
+                }
+            case 18:
+                hdbVar.f2();
+                break;
+            case 19:
+                hdbVar.W1();
+                break;
+            case 20:
+                hdbVar.V1();
+                break;
+            case 21:
+                hdbVar.X1();
+                break;
+            case 22:
+                long p1 = hdbVar.p1();
+                if (p1 != 0) {
+                    hdbVar.Y1(p1);
+                    break;
+                }
+                break;
+            case 23:
+                hdb hdbVar4 = this.b;
+                m3c t14 = hdbVar4.t1();
+                if (t14 != null) {
+                    long e2 = aee.h(hdbVar4.a).e();
+                    hh7 hh7Var4 = hdbVar4.E2;
+                    if (hh7Var4 != null && (message2 = hh7Var4.k) != null) {
+                        TLRPC.MessageAction messageAction4 = message2.action;
+                        if (messageAction4 instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.Peer peer3 = ((TLRPC.TL_messageActionStarGift) messageAction4).peer;
+                            if (peer3 != null) {
+                                e2 = cm3.n(peer3);
+                            }
+                            long j14 = e2;
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, hdbVar4.K0, hdbVar4.getContext());
+                            String M02 = oo6.M0(2131750096, null);
+                            df dfVar2 = alertDialog$Builder2.a;
+                            dfVar2.V = M02;
+                            dfVar2.X = oo6.M0(2131750095, null);
+                            alertDialog$Builder2.j(oo6.M0(2131751521, null), new hv0((Object) hdbVar4, (Object) t14, j14, (byte) 9));
+                            alertDialog$Builder2.g(oo6.M0(2131752532, null), null);
+                            alertDialog$Builder2.c(-1);
+                            alertDialog$Builder2.o();
                             break;
                         }
-                        float f30 = f25;
-                        float f31 = f27;
-                        float f32 = f3;
-                        boolean z5 = z;
-                        float f33 = f2;
-                        int i11 = 0;
-                        int i12 = 0;
-                        int i13 = 0;
-                        while (i13 < arrayList.size()) {
-                            nh6 nh6Var = (nh6) arrayList.get(i13);
-                            int i14 = i13;
-                            if (nh6Var.n || nh6Var.o != f2) {
-                                i8 = i;
-                                f21 = centerX;
-                                long j = nh6Var.a.a[i2];
-                                if (j > 0) {
-                                    f33 = (j * nh6Var.o) + f33;
-                                    i11++;
-                                }
-                                i12 = i14;
-                            } else {
-                                i8 = i;
-                                f21 = centerX;
-                            }
-                            centerX = f21;
-                            i13 = i14 + 1;
-                            i = i8;
-                        }
-                        int i15 = i;
-                        float f34 = centerX;
-                        float f35 = f2;
-                        int i16 = 0;
-                        while (i16 < arrayList.size()) {
-                            nh6 nh6Var2 = (nh6) arrayList.get(i16);
-                            float f36 = f35;
-                            if (nh6Var2.n || nh6Var2.o != f2) {
-                                long[] jArr = nh6Var2.a.a;
-                                if (i11 == 1) {
-                                    if (jArr[i2] != 0) {
-                                        f4 = f34;
-                                        f5 = nh6Var2.o;
-                                        arrayList2 = arrayList;
-                                        float[] fArr4 = ((m9b) this.l0).b;
-                                        f6 = (fArr4[i2] * f30) - f31;
-                                        float measuredWidth = i2 != min ? getMeasuredWidth() : (fArr4[i2 + 1] * f30) - f31;
-                                        if (f5 == f2 && i16 == i12) {
-                                            z5 = true;
-                                        }
-                                        i4 = i11;
-                                        float measuredHeight3 = f5 * ((getMeasuredHeight() - this.s) - i3);
-                                        measuredHeight = ((getMeasuredHeight() - this.s) - measuredHeight3) - f36;
-                                        this.L1[i16] = measuredHeight;
-                                        measuredHeight2 = getMeasuredHeight() - this.s;
-                                        if (i2 != min) {
-                                            f28 = f6;
-                                        } else if (i2 == max) {
-                                            f29 = f6;
-                                        }
-                                        b = this.C0;
-                                        arrayList3 = arrayList2;
-                                        float[] fArr5 = this.I1;
-                                        Matrix matrix = this.H1;
-                                        float f37 = measuredWidth;
-                                        if (b == 2 || i16 == i12) {
-                                            f7 = f28;
-                                            f8 = f4;
-                                            f9 = f29;
-                                            f10 = f2;
-                                            f11 = f6;
-                                            f12 = f11;
-                                            f13 = measuredHeight;
-                                            f14 = measuredHeight2;
-                                        } else {
-                                            h7e h7eVar = this.D0;
-                                            if (f6 < f4) {
-                                                f18 = h7eVar.g[i16];
-                                                f19 = h7eVar.h[i16];
-                                            } else {
-                                                f18 = h7eVar.i[i16];
-                                                f19 = h7eVar.j[i16];
-                                            }
-                                            float f38 = f4 - f18;
-                                            float f39 = centerY - f19;
-                                            float f40 = (((f6 - f18) * f39) / f38) + f19;
-                                            float f41 = f - f32;
-                                            float f42 = measuredHeight * f41;
-                                            float f43 = f40 * f32;
-                                            float f44 = f42 + f43;
-                                            float f45 = (measuredHeight2 * f41) + f43;
-                                            float f46 = f39 / f38;
-                                            if (f46 > f2) {
-                                                f7 = f28;
-                                                degrees2 = Math.toDegrees(-Math.atan(f46));
-                                            } else {
-                                                f7 = f28;
-                                                degrees2 = Math.toDegrees(Math.atan(Math.abs(f46)));
-                                            }
-                                            float f47 = ((float) degrees2) - 90.0f;
-                                            if (f6 >= f4) {
-                                                fArr5[0] = f6;
-                                                fArr5[1] = f44;
-                                                matrix.reset();
-                                                f8 = f4;
-                                                matrix.postRotate(this.D0.f * f47, f8, centerY);
-                                                matrix.mapPoints(fArr5);
-                                                float f48 = fArr5[0];
-                                                f13 = fArr5[1];
-                                                if (f48 < f8) {
-                                                    f48 = f8;
-                                                }
-                                                fArr5[0] = f6;
-                                                fArr5[1] = f45;
-                                                matrix.reset();
-                                                f10 = f47;
-                                                matrix.postRotate(this.D0.f * f10, f8, centerY);
-                                                matrix.mapPoints(fArr5);
-                                                f14 = fArr5[1];
-                                                f11 = f48;
-                                                f9 = f29;
-                                                f12 = f6 < f4 ? f8 : f6;
-                                            } else {
-                                                f10 = f47;
-                                                f8 = f4;
-                                                if (f37 >= f8) {
-                                                    float f49 = (f8 * f32) + (f6 * f41);
-                                                    f14 = (centerY * f32) + (f44 * f41);
-                                                    f13 = f14;
-                                                    f11 = f49;
-                                                    f9 = f29;
-                                                    f12 = f11;
-                                                } else {
-                                                    fArr5[0] = f6;
-                                                    fArr5[1] = f44;
-                                                    matrix.reset();
-                                                    h7e h7eVar2 = this.D0;
-                                                    float f50 = h7eVar2.f;
-                                                    matrix.postRotate((f50 * h7eVar2.k[i16]) + (f50 * f10), f8, centerY);
-                                                    matrix.mapPoints(fArr5);
-                                                    float f51 = fArr5[0];
-                                                    float f52 = fArr5[1];
-                                                    if (f37 >= f8) {
-                                                        f20 = f51;
-                                                        float f53 = this.D0.f;
-                                                        fArr5[0] = (f53 * f8) + ((f - f53) * f6);
-                                                    } else {
-                                                        f20 = f51;
-                                                        fArr5[0] = f6;
-                                                    }
-                                                    fArr5[1] = f45;
-                                                    matrix.reset();
-                                                    h7e h7eVar3 = this.D0;
-                                                    float f54 = h7eVar3.f;
-                                                    matrix.postRotate((f54 * h7eVar3.k[i16]) + (f54 * f10), f8, centerY);
-                                                    matrix.mapPoints(fArr5);
-                                                    f11 = f20;
-                                                    f9 = f29;
-                                                    f12 = fArr5[0];
-                                                    f14 = fArr5[1];
-                                                    f13 = f52;
-                                                }
-                                            }
-                                        }
-                                        if (i2 != max) {
-                                            i5 = max;
-                                            float measuredHeight4 = getMeasuredHeight();
-                                            i6 = i3;
-                                            if (this.C0 != 2 || i16 == i12) {
-                                                z3 = false;
-                                                f17 = f2;
-                                            } else {
-                                                fArr5[0] = f2 - f8;
-                                                fArr5[1] = measuredHeight4;
-                                                matrix.reset();
-                                                h7e h7eVar4 = this.D0;
-                                                float f55 = h7eVar4.f;
-                                                matrix.postRotate((f55 * h7eVar4.k[i16]) + (f10 * f55), f8, centerY);
-                                                matrix.mapPoints(fArr5);
-                                                z3 = false;
-                                                float f56 = fArr5[0];
-                                                measuredHeight4 = fArr5[1];
-                                                f17 = f56;
-                                            }
-                                            float f57 = measuredHeight4;
-                                            fArr = fArr5;
-                                            nh6Var2.f.moveTo(f17, f57);
-                                            this.K1[i16] = z3;
-                                        } else {
-                                            fArr = fArr5;
-                                            i5 = max;
-                                            i6 = i3;
-                                        }
-                                        h7e h7eVar5 = this.D0;
-                                        float f58 = h7eVar5 != null ? f2 : h7eVar5.f;
-                                        if (f5 == f2 || i2 <= 0 || jArr[i2 - 1] != 0 || i2 >= min || jArr[i2 + 1] != 0 || this.C0 == 2) {
-                                            if (this.K1[i16]) {
-                                                Path path = nh6Var2.f;
-                                                if (i16 == i12) {
-                                                    path.lineTo(f12, (f - f58) * f14);
-                                                } else {
-                                                    path.lineTo(f12, f14);
-                                                }
-                                            }
-                                            Path path2 = nh6Var2.f;
-                                            if (i16 != i12) {
-                                                path2.lineTo(f11, (f - f58) * f13);
-                                            } else {
-                                                path2.lineTo(f11, f13);
-                                            }
-                                            c = 0;
-                                            this.K1[i16] = false;
-                                        } else {
-                                            if (!this.K1[i16]) {
-                                                Path path3 = nh6Var2.f;
-                                                if (i16 == i12) {
-                                                    path3.lineTo(f12, (f - f58) * f14);
-                                                } else {
-                                                    path3.lineTo(f12, f14);
-                                                }
-                                            }
-                                            this.K1[i16] = true;
-                                            c = 0;
-                                        }
-                                        if (i2 == min) {
-                                            float measuredWidth2 = getMeasuredWidth();
-                                            float measuredHeight5 = getMeasuredHeight();
-                                            if (this.C0 != 2 || i16 == i12) {
-                                                fArr2 = fArr;
-                                                nh6Var2.f.lineTo(measuredWidth2, measuredHeight5);
-                                            } else {
-                                                fArr[c] = measuredWidth2 + f8;
-                                                fArr[1] = measuredHeight5;
-                                                matrix.reset();
-                                                h7e h7eVar6 = this.D0;
-                                                matrix.postRotate(h7eVar6.f * h7eVar6.k[i16], f8, centerY);
-                                                fArr2 = fArr;
-                                                matrix.mapPoints(fArr2);
-                                                float f59 = fArr2[c];
-                                                float f60 = fArr2[1];
-                                            }
-                                            if (this.C0 == 2 && i16 != i12) {
-                                                h7e h7eVar7 = this.D0;
-                                                float f61 = (centerY - h7eVar7.h[i16]) / (f8 - h7eVar7.g[i16]);
-                                                if (f61 > f2) {
-                                                    i7 = i12;
-                                                    degrees = Math.toDegrees(-Math.atan(f61));
-                                                } else {
-                                                    i7 = i12;
-                                                    degrees = Math.toDegrees(Math.atan(Math.abs(f61)));
-                                                }
-                                                h7e h7eVar8 = this.D0;
-                                                float f62 = h7eVar8.g[i16];
-                                                float f63 = h7eVar8.h[i16];
-                                                fArr2[0] = f62;
-                                                fArr2[1] = f63;
-                                                matrix.reset();
-                                                h7e h7eVar9 = this.D0;
-                                                float f64 = h7eVar9.f;
-                                                matrix.postRotate((f64 * h7eVar9.k[i16]) + ((((float) degrees) - 90.0f) * f64), f8, centerY);
-                                                matrix.mapPoints(fArr2);
-                                                float f65 = fArr2[0];
-                                                float f66 = fArr2[1];
-                                                if (Math.abs(f11 - f65) >= 0.001d || ((f66 >= centerY || f13 >= centerY) && (f66 <= centerY || f13 <= centerY))) {
-                                                    M = M(f11, f13);
-                                                    M2 = M(f65, f66);
-                                                } else if (this.D0.k[i16] == -180.0f) {
-                                                    M = 0;
-                                                    M2 = 0;
-                                                } else {
-                                                    M = 0;
-                                                    M2 = 3;
-                                                }
-                                                while (M <= M2) {
-                                                    if (M == 0) {
-                                                        f16 = f2;
-                                                        nh6Var2.f.lineTo(getMeasuredWidth(), f16);
-                                                    } else {
-                                                        Path path4 = nh6Var2.f;
-                                                        if (M == 1) {
-                                                            path4.lineTo(getMeasuredWidth(), getMeasuredHeight());
-                                                            f16 = 0.0f;
-                                                        } else if (M == 2) {
-                                                            f16 = 0.0f;
-                                                            path4.lineTo(0.0f, getMeasuredHeight());
-                                                        } else {
-                                                            f16 = 0.0f;
-                                                            path4.lineTo(0.0f, 0.0f);
-                                                        }
-                                                    }
-                                                    M++;
-                                                    f2 = f16;
-                                                }
-                                                f15 = f2;
-                                                f36 += measuredHeight3;
-                                                f29 = f9;
-                                            }
-                                        }
-                                        i7 = i12;
-                                        f15 = f2;
-                                        f36 += measuredHeight3;
-                                        f29 = f9;
-                                    }
-                                    f4 = f34;
-                                    arrayList2 = arrayList;
-                                    f5 = f2;
-                                    float[] fArr42 = ((m9b) this.l0).b;
-                                    f6 = (fArr42[i2] * f30) - f31;
-                                    if (i2 != min) {
-                                    }
-                                    if (f5 == f2) {
-                                        z5 = true;
-                                    }
-                                    i4 = i11;
-                                    float measuredHeight32 = f5 * ((getMeasuredHeight() - this.s) - i3);
-                                    measuredHeight = ((getMeasuredHeight() - this.s) - measuredHeight32) - f36;
-                                    this.L1[i16] = measuredHeight;
-                                    measuredHeight2 = getMeasuredHeight() - this.s;
-                                    if (i2 != min) {
-                                    }
-                                    b = this.C0;
-                                    arrayList3 = arrayList2;
-                                    float[] fArr52 = this.I1;
-                                    Matrix matrix2 = this.H1;
-                                    float f372 = measuredWidth;
-                                    if (b == 2) {
-                                    }
-                                    f7 = f28;
-                                    f8 = f4;
-                                    f9 = f29;
-                                    f10 = f2;
-                                    f11 = f6;
-                                    f12 = f11;
-                                    f13 = measuredHeight;
-                                    f14 = measuredHeight2;
-                                    if (i2 != max) {
-                                    }
-                                    h7e h7eVar52 = this.D0;
-                                    if (h7eVar52 != null) {
-                                    }
-                                    if (f5 == f2) {
-                                    }
-                                    if (this.K1[i16]) {
-                                    }
-                                    Path path22 = nh6Var2.f;
-                                    if (i16 != i12) {
-                                    }
-                                    c = 0;
-                                    this.K1[i16] = false;
-                                    if (i2 == min) {
-                                    }
-                                    i7 = i12;
-                                    f15 = f2;
-                                    f36 += measuredHeight32;
-                                    f29 = f9;
-                                } else {
-                                    if (f33 != f2) {
-                                        f4 = f34;
-                                        arrayList2 = arrayList;
-                                        f5 = (jArr[i2] * nh6Var2.o) / f33;
-                                        float[] fArr422 = ((m9b) this.l0).b;
-                                        f6 = (fArr422[i2] * f30) - f31;
-                                        if (i2 != min) {
-                                        }
-                                        if (f5 == f2) {
-                                        }
-                                        i4 = i11;
-                                        float measuredHeight322 = f5 * ((getMeasuredHeight() - this.s) - i3);
-                                        measuredHeight = ((getMeasuredHeight() - this.s) - measuredHeight322) - f36;
-                                        this.L1[i16] = measuredHeight;
-                                        measuredHeight2 = getMeasuredHeight() - this.s;
-                                        if (i2 != min) {
-                                        }
-                                        b = this.C0;
-                                        arrayList3 = arrayList2;
-                                        float[] fArr522 = this.I1;
-                                        Matrix matrix22 = this.H1;
-                                        float f3722 = measuredWidth;
-                                        if (b == 2) {
-                                        }
-                                        f7 = f28;
-                                        f8 = f4;
-                                        f9 = f29;
-                                        f10 = f2;
-                                        f11 = f6;
-                                        f12 = f11;
-                                        f13 = measuredHeight;
-                                        f14 = measuredHeight2;
-                                        if (i2 != max) {
-                                        }
-                                        h7e h7eVar522 = this.D0;
-                                        if (h7eVar522 != null) {
-                                        }
-                                        if (f5 == f2) {
-                                        }
-                                        if (this.K1[i16]) {
-                                        }
-                                        Path path222 = nh6Var2.f;
-                                        if (i16 != i12) {
-                                        }
-                                        c = 0;
-                                        this.K1[i16] = false;
-                                        if (i2 == min) {
-                                        }
-                                        i7 = i12;
-                                        f15 = f2;
-                                        f36 += measuredHeight322;
-                                        f29 = f9;
-                                    }
-                                    f4 = f34;
-                                    arrayList2 = arrayList;
-                                    f5 = f2;
-                                    float[] fArr4222 = ((m9b) this.l0).b;
-                                    f6 = (fArr4222[i2] * f30) - f31;
-                                    if (i2 != min) {
-                                    }
-                                    if (f5 == f2) {
-                                    }
-                                    i4 = i11;
-                                    float measuredHeight3222 = f5 * ((getMeasuredHeight() - this.s) - i3);
-                                    measuredHeight = ((getMeasuredHeight() - this.s) - measuredHeight3222) - f36;
-                                    this.L1[i16] = measuredHeight;
-                                    measuredHeight2 = getMeasuredHeight() - this.s;
-                                    if (i2 != min) {
-                                    }
-                                    b = this.C0;
-                                    arrayList3 = arrayList2;
-                                    float[] fArr5222 = this.I1;
-                                    Matrix matrix222 = this.H1;
-                                    float f37222 = measuredWidth;
-                                    if (b == 2) {
-                                    }
-                                    f7 = f28;
-                                    f8 = f4;
-                                    f9 = f29;
-                                    f10 = f2;
-                                    f11 = f6;
-                                    f12 = f11;
-                                    f13 = measuredHeight;
-                                    f14 = measuredHeight2;
-                                    if (i2 != max) {
-                                    }
-                                    h7e h7eVar5222 = this.D0;
-                                    if (h7eVar5222 != null) {
-                                    }
-                                    if (f5 == f2) {
-                                    }
-                                    if (this.K1[i16]) {
-                                    }
-                                    Path path2222 = nh6Var2.f;
-                                    if (i16 != i12) {
-                                    }
-                                    c = 0;
-                                    this.K1[i16] = false;
-                                    if (i2 == min) {
-                                    }
-                                    i7 = i12;
-                                    f15 = f2;
-                                    f36 += measuredHeight3222;
-                                    f29 = f9;
-                                }
-                            } else {
-                                i4 = i11;
-                                i7 = i12;
-                                i5 = max;
-                                arrayList3 = arrayList;
-                                f7 = f28;
-                                i6 = i3;
-                                f8 = f34;
-                                f15 = f2;
-                            }
-                            i16++;
-                            i12 = i7;
-                            f2 = f15;
-                            f34 = f8;
-                            f35 = f36;
-                            max = i5;
-                            i11 = i4;
-                            i3 = i6;
-                            arrayList = arrayList3;
-                            f28 = f7;
-                        }
-                        float f67 = f34;
-                        i2++;
-                        f25 = f30;
-                        f27 = f31;
-                        f3 = f32;
-                        z = z5;
-                        i = i15;
-                        centerX = f67;
                     }
-                    int i17 = i;
-                    ArrayList arrayList4 = arrayList;
-                    z2 = z;
-                    canvas.save();
-                    canvas.clipRect(f29, i3, f28, getMeasuredHeight() - this.s);
-                    if (z2) {
-                        canvas.drawColor(ord.v0(null, ord.ak, false));
+                    if (hdbVar4.C2 != null) {
+                        e2 = hdbVar4.R1;
+                        long j142 = e2;
+                        AlertDialog$Builder alertDialog$Builder22 = new AlertDialog$Builder(0, hdbVar4.K0, hdbVar4.getContext());
+                        String M022 = oo6.M0(2131750096, null);
+                        df dfVar22 = alertDialog$Builder22.a;
+                        dfVar22.V = M022;
+                        dfVar22.X = oo6.M0(2131750095, null);
+                        alertDialog$Builder22.j(oo6.M0(2131751521, null), new hv0((Object) hdbVar4, (Object) t14, j142, (byte) 9));
+                        alertDialog$Builder22.g(oo6.M0(2131752532, null), null);
+                        alertDialog$Builder22.c(-1);
+                        alertDialog$Builder22.o();
                     }
-                    for (size = arrayList4.size() - 1; size >= 0; size--) {
-                        nh6 nh6Var3 = (nh6) arrayList4.get(size);
-                        Paint paint = nh6Var3.c;
-                        paint.setAlpha(i17);
-                        canvas.drawPath(nh6Var3.f, paint);
-                        paint.setAlpha(e38.d4);
-                    }
-                    canvas.restore();
-                    canvas.restore();
                 }
-                f3 = 0.0f;
-            }
-            i = e38.d4;
-            float[] fArr32 = ((m9b) this.l0).b;
-            int i102 = ((int) (f26 / (fArr32.length >= 2 ? f : fArr32[1] * f25))) + 1;
-            int max2 = Math.max(0, (this.J - i102) - 1);
-            min = Math.min(((m9b) this.l0).b.length - 1, this.K + i102 + 1);
-            i2 = max2;
-            float f282 = f2;
-            float f292 = f282;
-            z = false;
-            while (true) {
-                i3 = gi0.r1;
-                if (i2 <= min) {
-                }
-                float f672 = f34;
-                i2++;
-                f25 = f30;
-                f27 = f31;
-                f3 = f32;
-                z = z5;
-                i = i15;
-                centerX = f672;
-            }
-            int i172 = i;
-            ArrayList arrayList42 = arrayList;
-            z2 = z;
-            canvas.save();
-            canvas.clipRect(f292, i3, f282, getMeasuredHeight() - this.s);
-            if (z2) {
-            }
-            while (size >= 0) {
-            }
-            canvas.restore();
-            canvas.restore();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00eb A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00fc  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0122 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x015a  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x010d  */
-    @Override // gi0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void n(Canvas canvas) {
-        boolean z;
-        float f;
-        int i;
-        float f2;
-        float f3;
-        float f4;
-        on1 on1Var;
-        if (this.l0 != null) {
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                ((o9b) arrayList.get(i2)).g.reset();
-            }
-            on1 on1Var2 = this.l0;
-            int i3 = ((m9b) on1Var2).n;
-            boolean[] zArr = this.K1;
-            if (zArr == null || zArr.length < ((m9b) on1Var2).d.size()) {
-                this.K1 = new boolean[((m9b) this.l0).d.size()];
-            }
-            int i4 = 0;
-            boolean z2 = false;
-            while (true) {
-                boolean z3 = true;
-                if (i4 >= i3) {
+                break;
+            case 24:
+                hdbVar.T1(true);
+                break;
+            case 25:
+                hdbVar.Q1();
+                break;
+            case 26:
+                hdbVar.N1();
+                break;
+            case 27:
+                hdbVar.y2();
+                break;
+            case 28:
+                hdbVar.w2();
+                break;
+            default:
+                hdbVar.dismiss();
+                e T2 = LaunchActivity.T();
+                TL_stars.TL_starGiftUnique A1 = hdbVar.A1();
+                if (T2 != null && A1 != null) {
+                    yp3 yp3Var = new yp3(jl4.k(4, "onlySelect", "dialogsType", true));
+                    yp3Var.H2 = new ek8(hdbVar, A1, yp3Var, b2);
+                    T2.presentFragment(yp3Var);
                     break;
                 }
-                float f5 = 0.0f;
-                float f6 = 0.0f;
-                int i5 = 0;
-                int i6 = 0;
-                for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                    nh6 nh6Var = (nh6) arrayList.get(i7);
-                    if (nh6Var.n || nh6Var.o != 0.0f) {
-                        if (((m9b) this.l0).m[i7][i4] > 0) {
-                            f6 += ((m9b) r12).m[i7][i4] * nh6Var.o;
-                            i5++;
-                        }
-                        i6 = i7;
-                    }
-                }
-                int i8 = i3 - 1;
-                float f7 = (i4 / i8) * this.G0;
-                float f8 = 0.0f;
-                int i9 = 0;
-                while (i9 < arrayList.size()) {
-                    nh6 nh6Var2 = (nh6) arrayList.get(i9);
-                    float f9 = f5;
-                    if (!nh6Var2.n && nh6Var2.o == f9) {
-                        i = i3;
-                        z = z3;
-                        f3 = f6;
-                        f4 = f9;
-                    } else if (i5 == z3) {
-                        if (((m9b) this.l0).m[i9][i4] != 0) {
-                            f = nh6Var2.o;
-                            z = z3;
-                            if (f == f9 && i9 == i6) {
-                                z2 = z;
-                            }
-                            int i10 = this.F0;
-                            i = i3;
-                            float f10 = f * i10;
-                            float f11 = (i10 - f10) - f8;
-                            boolean z4 = z2;
-                            if (i4 != 0) {
-                                f2 = f10;
-                                f3 = f6;
-                                f4 = f9;
-                                nh6Var2.g.moveTo(f4, i10);
-                                this.K1[i9] = false;
-                            } else {
-                                f2 = f10;
-                                f3 = f6;
-                                f4 = f9;
-                            }
-                            on1Var = this.l0;
-                            if (((m9b) on1Var).m[i9][i4] == 0 || i4 <= 0 || ((m9b) on1Var).m[i9][i4 - 1] != 0 || i4 >= i8 || ((m9b) on1Var).m[i9][i4 + 1] != 0) {
-                                if (this.K1[i9]) {
-                                    nh6Var2.g.lineTo(f7, i10);
-                                }
-                                nh6Var2.g.lineTo(f7, f11);
-                                this.K1[i9] = false;
-                            } else {
-                                if (!this.K1[i9]) {
-                                    nh6Var2.g.lineTo(f7, i10);
-                                }
-                                this.K1[i9] = z;
-                            }
-                            if (i4 == i8) {
-                                nh6Var2.g.lineTo(this.G0, i10);
-                            }
-                            f8 += f2;
-                            z2 = z4;
-                        }
-                        z = z3;
-                        f = f9;
-                        if (f == f9) {
-                            z2 = z;
-                        }
-                        int i102 = this.F0;
-                        i = i3;
-                        float f102 = f * i102;
-                        float f112 = (i102 - f102) - f8;
-                        boolean z42 = z2;
-                        if (i4 != 0) {
-                        }
-                        on1Var = this.l0;
-                        if (((m9b) on1Var).m[i9][i4] == 0) {
-                        }
-                        if (this.K1[i9]) {
-                        }
-                        nh6Var2.g.lineTo(f7, f112);
-                        this.K1[i9] = false;
-                        if (i4 == i8) {
-                        }
-                        f8 += f2;
-                        z2 = z42;
-                    } else {
-                        if (f6 != f9) {
-                            z = z3;
-                            f = (((m9b) this.l0).m[i9][i4] * nh6Var2.o) / f6;
-                            if (f == f9) {
-                            }
-                            int i1022 = this.F0;
-                            i = i3;
-                            float f1022 = f * i1022;
-                            float f1122 = (i1022 - f1022) - f8;
-                            boolean z422 = z2;
-                            if (i4 != 0) {
-                            }
-                            on1Var = this.l0;
-                            if (((m9b) on1Var).m[i9][i4] == 0) {
-                            }
-                            if (this.K1[i9]) {
-                            }
-                            nh6Var2.g.lineTo(f7, f1122);
-                            this.K1[i9] = false;
-                            if (i4 == i8) {
-                            }
-                            f8 += f2;
-                            z2 = z422;
-                        }
-                        z = z3;
-                        f = f9;
-                        if (f == f9) {
-                        }
-                        int i10222 = this.F0;
-                        i = i3;
-                        float f10222 = f * i10222;
-                        float f11222 = (i10222 - f10222) - f8;
-                        boolean z4222 = z2;
-                        if (i4 != 0) {
-                        }
-                        on1Var = this.l0;
-                        if (((m9b) on1Var).m[i9][i4] == 0) {
-                        }
-                        if (this.K1[i9]) {
-                        }
-                        nh6Var2.g.lineTo(f7, f11222);
-                        this.K1[i9] = false;
-                        if (i4 == i8) {
-                        }
-                        f8 += f2;
-                        z2 = z4222;
-                    }
-                    i9++;
-                    f5 = f4;
-                    z3 = z;
-                    i3 = i;
-                    f6 = f3;
-                }
-                i4++;
-            }
-            if (z2) {
-                canvas.drawColor(ord.v0(null, ord.ak, false));
-            }
-            for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                nh6 nh6Var3 = (nh6) arrayList.get(size2);
-                canvas.drawPath(nh6Var3.g, nh6Var3.c);
-            }
+                break;
         }
-    }
-
-    @Override // gi0, android.view.View
-    public void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.q0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.r0 = i;
-            int i2 = this.r0;
-            if (i2 >= this.q0) {
-                j(canvas);
-                m(canvas);
-                o(canvas);
-                super.onDraw(canvas);
-                return;
-            }
-            l(canvas, (rn1) arrayList.get(i2));
-            p(canvas, (rn1) arrayList.get(this.r0));
-            i = this.r0 + 1;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0133  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x013c  */
-    @Override // gi0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void q(h7e h7eVar) {
-        ArrayList arrayList;
-        int i;
-        float f;
-        on1 on1Var = this.l0;
-        if (on1Var != null) {
-            float f2 = this.J0;
-            un1 un1Var = this.k0;
-            float f3 = un1Var.l;
-            float f4 = un1Var.k;
-            float f5 = f2 / (f3 - f4);
-            float f6 = gi0.o1;
-            float f7 = (f4 * f5) - f6;
-            int i2 = 2;
-            int i3 = 1;
-            int i4 = ((int) (f6 / (((m9b) on1Var).b.length < 2 ? 1.0f : ((m9b) on1Var).b[1] * f5))) + 1;
-            int i5 = 0;
-            int max = Math.max(0, (this.J - i4) - 1);
-            int min = Math.min(((m9b) this.l0).b.length - 1, this.K + i4 + 1);
-            this.D0.g = new float[((m9b) this.l0).d.size()];
-            this.D0.h = new float[((m9b) this.l0).d.size()];
-            this.D0.i = new float[((m9b) this.l0).d.size()];
-            this.D0.j = new float[((m9b) this.l0).d.size()];
-            this.D0.k = new float[((m9b) this.l0).d.size()];
-            int i6 = 0;
-            while (i6 < i2) {
-                int i7 = i6 == i3 ? min : max;
-                int i8 = i5;
-                int i9 = i8;
-                float f8 = 0.0f;
-                while (true) {
-                    arrayList = this.d;
-                    if (i8 >= arrayList.size()) {
-                        break;
-                    }
-                    nh6 nh6Var = (nh6) arrayList.get(i8);
-                    if (nh6Var.n || nh6Var.o != 0.0f) {
-                        long j = nh6Var.a.a[i7];
-                        if (j > 0) {
-                            f8 += j * nh6Var.o;
-                            i9++;
-                        }
-                    }
-                    i8++;
-                }
-                int i10 = 0;
-                int i11 = 0;
-                while (i10 < arrayList.size()) {
-                    nh6 nh6Var2 = (nh6) arrayList.get(i10);
-                    if (nh6Var2.n || nh6Var2.o != 0.0f) {
-                        long[] jArr = nh6Var2.a.a;
-                        if (i9 == i3) {
-                            if (jArr[i7] != 0) {
-                                f = nh6Var2.o;
-                                i = i6;
-                                float f9 = (((m9b) this.l0).b[i7] * f5) - f7;
-                                float measuredHeight = f * ((getMeasuredHeight() - this.s) - gi0.r1);
-                                float f10 = i11;
-                                float measuredHeight2 = ((getMeasuredHeight() - this.s) - measuredHeight) - f10;
-                                i11 = (int) (f10 + measuredHeight);
-                                h7e h7eVar2 = this.D0;
-                                if (i != 0) {
-                                    h7eVar2.g[i10] = f9;
-                                    h7eVar2.h[i10] = measuredHeight2;
-                                } else {
-                                    h7eVar2.i[i10] = f9;
-                                    h7eVar2.j[i10] = measuredHeight2;
-                                }
-                            }
-                            i = i6;
-                            f = 0.0f;
-                            float f92 = (((m9b) this.l0).b[i7] * f5) - f7;
-                            float measuredHeight3 = f * ((getMeasuredHeight() - this.s) - gi0.r1);
-                            float f102 = i11;
-                            float measuredHeight22 = ((getMeasuredHeight() - this.s) - measuredHeight3) - f102;
-                            i11 = (int) (f102 + measuredHeight3);
-                            h7e h7eVar22 = this.D0;
-                            if (i != 0) {
-                            }
-                        } else {
-                            if (f8 != 0.0f) {
-                                i = i6;
-                                f = (jArr[i7] * nh6Var2.o) / f8;
-                                float f922 = (((m9b) this.l0).b[i7] * f5) - f7;
-                                float measuredHeight32 = f * ((getMeasuredHeight() - this.s) - gi0.r1);
-                                float f1022 = i11;
-                                float measuredHeight222 = ((getMeasuredHeight() - this.s) - measuredHeight32) - f1022;
-                                i11 = (int) (f1022 + measuredHeight32);
-                                h7e h7eVar222 = this.D0;
-                                if (i != 0) {
-                                }
-                            }
-                            i = i6;
-                            f = 0.0f;
-                            float f9222 = (((m9b) this.l0).b[i7] * f5) - f7;
-                            float measuredHeight322 = f * ((getMeasuredHeight() - this.s) - gi0.r1);
-                            float f10222 = i11;
-                            float measuredHeight2222 = ((getMeasuredHeight() - this.s) - measuredHeight322) - f10222;
-                            i11 = (int) (f10222 + measuredHeight322);
-                            h7e h7eVar2222 = this.D0;
-                            if (i != 0) {
-                            }
-                        }
-                    } else {
-                        i = i6;
-                    }
-                    i10++;
-                    i6 = i;
-                    i3 = 1;
-                }
-                i6++;
-                i5 = 0;
-                i2 = 2;
-                i3 = 1;
-            }
-        }
-    }
-
-    @Override // gi0
-    public final long r(int i, int i2) {
-        return 100L;
     }
 }

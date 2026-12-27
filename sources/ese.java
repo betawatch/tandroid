@@ -1,53 +1,272 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ese implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ese extends View {
+    public ValueAnimator H;
+    public final foe I;
+    public ValueAnimator J;
+    public float K;
+    public float L;
+    public float M;
+    public qi9 a;
+    public qi9 b;
+    public qi9 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path h;
+    public final int n;
+    public int r;
+    public int s;
+    public boolean w;
+    public int x;
+    public dse y;
 
-    public /* synthetic */ ese(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public ese(Context context, foe foeVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.h = new Path();
+        int M = an.M(26.0f);
+        this.n = M;
+        this.r = M;
+        this.s = 0;
+        this.w = false;
+        this.x = 0;
+        this.K = 1.0f;
+        this.I = foeVar;
+        foeVar.a(this);
+        setLayerType(1, null);
+        paint2.setColor(-1);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint3.setColor(-16777216);
+        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
+        paint3.setAlpha(35);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
-                break;
-            default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
-                break;
+    private void setPressedBtn(boolean z) {
+        ValueAnimator valueAnimator = this.J;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, z ? 0.8f : 1.0f);
+        this.J = ofFloat;
+        ofFloat.addUpdateListener(new bse(this, (byte) 0));
+        this.J.setDuration(150L);
+        this.J.start();
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            this.H.removeAllUpdateListeners();
+            this.H.cancel();
+            z2 = false;
+        }
+        int i2 = this.n;
+        if (z2) {
+            qi9 qi9Var = this.c;
+            ValueAnimator valueAnimator2 = this.H;
+            if (qi9Var != null) {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.H.cancel();
+                }
+                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
+                this.H = ofInt;
+                ofInt.addUpdateListener(new bse(this, (byte) 1));
+                this.H.setDuration(200L);
+                this.H.start();
+                if (i == 2) {
+                    this.c.J(0, false, false);
+                    this.c.start();
+                }
+            } else {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.H.cancel();
+                }
+                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
+                this.H = ofInt2;
+                if (z) {
+                    this.r = i2;
+                    ofInt2.addUpdateListener(new bse(this, (byte) 2));
+                    this.H.addListener(new cse(this, (byte) 0));
+                    this.H.setDuration(200L);
+                    this.H.start();
+                    this.b.J(0, false, false);
+                    this.b.start();
+                } else {
+                    this.s = i2;
+                    ofInt2.addUpdateListener(new bse(this, (byte) 3));
+                    this.H.setDuration(200L);
+                    this.H.addListener(new cse(this, (byte) 1));
+                    this.H.start();
+                }
+            }
+        } else if (z) {
+            this.s = i2;
+            this.r = 0;
+            this.x = 100;
+            if (i == 3 || i == 1) {
+                qi9 qi9Var2 = this.b;
+                qi9Var2.J(qi9Var2.e[0] - 1, false, false);
+            }
+        } else {
+            this.s = 0;
+            this.r = i2;
+            this.x = 20;
+        }
+        this.w = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        float f = this.K;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
+        foe foeVar = this.I;
+        int i = foeVar.g;
+        Paint paint = foeVar.j;
+        dr drVar = foeVar.a;
+        float f2 = foeVar.g;
+        float f3 = 1.12f * f2;
+        float f4 = (f3 - foeVar.f) / 2.0f;
+        float f5 = (f3 - f2) / 2.0f;
+        float f6 = -x;
+        float f7 = f6 - f4;
+        float f8 = -y;
+        drVar.l(f7, f8 - f5, (i * 1.12f) / ((Bitmap) drVar.c).getHeight(), foeVar.h);
+        foeVar.c.j(f6, f8, foeVar.f - x, foeVar.g - y);
+        qi9 qi9Var = this.c;
+        Paint paint2 = this.e;
+        Paint paint3 = this.d;
+        int i2 = this.n;
+        if (qi9Var != null) {
+            if (this.x > 20) {
+                Paint paint4 = this.f;
+                paint4.setAlpha((int) ((r4 * 35) / 100.0f));
+                paint2.setAlpha((int) ((this.x * q28.d4) / 100.0f));
+                canvas.drawCircle(width, height, i2, paint2);
+                this.c.m(canvas, paint3, 0L);
+                this.c.m(canvas, paint4, 0L);
+                return;
+            }
+            float f9 = i2;
+            if (!foeVar.i) {
+                paint = (Paint) drVar.a;
+            }
+            canvas.drawCircle(width, height, f9, paint);
+            if (foeVar.e) {
+                canvas.drawCircle(width, height, f9, (Paint) foeVar.c.a);
+            }
+            this.c.draw(canvas);
+            return;
+        }
+        if (this.b == null || this.a == null) {
+            return;
+        }
+        int i3 = this.r;
+        boolean z = i3 == i2 && this.s == 0;
+        int i4 = this.s;
+        boolean z2 = i4 == i2 && i3 == 0;
+        if (i4 == i2 && i3 > 0 && i3 != i2) {
+            canvas.drawCircle(width, height, i4, paint2);
+            canvas.drawCircle(width, height, this.r, paint3);
+            this.b.setAlpha(q28.d4);
+            this.b.m(canvas, paint3, 0L);
+            this.b.setAlpha(35);
+            this.b.draw(canvas);
+            this.h.reset();
+            this.h.addCircle(width, height, this.r, Path.Direction.CW);
+            canvas.clipPath(this.h);
+            canvas.drawCircle(width, height, this.r, paint3);
+        }
+        if (z || this.r > 0) {
+            float f10 = this.r;
+            if (!foeVar.i) {
+                paint = (Paint) drVar.a;
+            }
+            canvas.drawCircle(width, height, f10, paint);
+            if (foeVar.e) {
+                canvas.drawCircle(width, height, this.r, (Paint) foeVar.c.a);
+            }
+            this.a.draw(canvas);
+        }
+        if (z2 || (this.s > 0 && this.r == i2)) {
+            this.h.reset();
+            this.h.addCircle(width, height, this.s, Path.Direction.CW);
+            canvas.clipPath(this.h);
+            canvas.drawCircle(width, height, this.s, paint2);
+            this.b.setAlpha(q28.d4);
+            this.b.m(canvas, paint3, 0L);
+            this.b.setAlpha(35);
+            this.b.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        dse dseVar;
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            setPressedBtn(true);
+            this.L = motionEvent.getX();
+            this.M = motionEvent.getY();
+            return true;
+        }
+        boolean z = false;
+        if (action == 1) {
+            setPressedBtn(false);
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float f = this.L;
+            float f2 = this.M;
+            float abs = Math.abs(f - x);
+            float abs2 = Math.abs(f2 - y);
+            if (abs <= an.M(48.0f) && abs2 <= an.M(48.0f)) {
+                int i = this.r;
+                int i2 = this.n;
+                boolean z2 = i == i2 && this.s == 0;
+                if (this.s == i2 && i == 0) {
+                    z = true;
+                }
+                if ((z2 || z) && (dseVar = this.y) != null) {
+                    dseVar.c(this);
+                }
+            }
+        } else if (action == 3) {
+            setPressedBtn(false);
+            return true;
+        }
+        return true;
+    }
+
+    public void setOnBtnClickedListener(dse dseVar) {
+        this.y = dseVar;
     }
 }

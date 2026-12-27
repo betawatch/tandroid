@@ -1,39 +1,26 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class yb7 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final /* synthetic */ class yb7 implements dc7, ey2 {
+    public final /* synthetic */ lr2 a;
 
-    public yb7(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ yb7(lr2 lr2Var) {
+        this.a = lr2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yb7)) {
-            return false;
-        }
-        yb7 yb7Var = (yb7) obj;
-        int i = yb7Var.c;
-        String str = yb7Var.a;
-        int i2 = yb7Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    @Override // ey2
+    public final void accept(Object obj) {
+        this.a.e((kw8) obj);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    @Override // dc7
+    public final Object m(ma7 ma7Var, l97 l97Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        hoh hohVar = ma7Var.e;
+        ma7Var.q(l97Var);
+        hohVar.getClass();
+        return wtg.c(new vra(-6));
     }
 }

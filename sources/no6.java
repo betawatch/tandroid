@@ -1,115 +1,119 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.media.metrics.MediaMetricsManager;
+import android.os.Build;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class no6 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public boolean g;
-    public int h;
-    public int i;
-    public boolean j;
-    public int k;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class no6 implements a07, f45, la7, dc7, ey2 {
+    public final /* synthetic */ byte a;
 
-    public static no6 a(String str) {
-        no6 no6Var = null;
-        if (str != null && str.length() != 0) {
-            String[] split = str.split("\\|");
-            if (split.length >= 4) {
-                no6Var = new no6();
-                no6Var.a = split[0];
-                no6Var.b = split[1];
-                no6Var.c = split[2].toLowerCase();
-                no6Var.d = split[3];
-                if (split.length >= 5) {
-                    no6Var.h = Utilities.z(split[4]).intValue();
-                }
-                no6Var.e = split.length >= 6 ? split[5] : "";
-                no6Var.f = split.length >= 7 ? split[6] : no6Var.c;
-                if (split.length >= 8) {
-                    no6Var.g = Utilities.z(split[7]).intValue() == 1;
-                }
-                if (split.length >= 9) {
-                    no6Var.i = Utilities.z(split[8]).intValue();
-                }
-                if (split.length >= 10) {
-                    no6Var.k = Utilities.z(split[9]).intValue();
-                } else {
-                    no6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                }
-                if (!TextUtils.isEmpty(no6Var.e)) {
-                    no6Var.e = no6Var.e.replace("-", "_");
-                }
-            }
+    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint e(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ MediaRoute2Info f(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ MediaMetricsManager g(Object obj) {
+        return (MediaMetricsManager) obj;
+    }
+
+    public static /* synthetic */ void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static /* synthetic */ void i(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void j(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
+    @Override // a07
+    public final int a(Object obj) {
+        String str = ((sz6) obj).a;
+        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
+            return 1;
         }
-        return no6Var;
+        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
     }
 
-    public final String b() {
-        if (this.d == null || i() || j()) {
-            boolean j = j();
-            String str = this.c;
-            return j ? w50.i("unofficial_", str) : str;
+    @Override // ey2
+    public final void accept(Object obj) {
+        kw8 kw8Var = (kw8) obj;
+        switch (this.a) {
+            case 24:
+                kw8Var.C0();
+                break;
+            case 25:
+                kw8Var.d0();
+                break;
+            case 26:
+            default:
+                kw8Var.C();
+                break;
+            case 27:
+                kw8Var.E0();
+                break;
         }
-        return "local_" + this.c;
     }
 
-    public final String c() {
-        return this.c.replace("_", "-");
-    }
-
-    public final File d() {
-        if (j()) {
-            return new File(a.h(), w50.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
+    @Override // la7
+    public final void d(k97 k97Var, int i) {
+        switch (this.a) {
+            case 19:
+                k97Var.getClass();
+                break;
+            case 20:
+                k97Var.b(i);
+                break;
+            default:
+                k97Var.getClass();
+                break;
         }
-        return null;
     }
 
-    public final File e() {
-        if (i()) {
-            return new File(a.h(), w50.k(new StringBuilder("remote_"), this.c, ".xml"));
+    @Override // f45
+    public final Object k(Object obj) {
+        switch (this.a) {
+            case 13:
+                return new TLRPC.TL_messageEntityBold();
+            case 14:
+                return new TLRPC.TL_messageEntityItalic();
+            case 15:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
         }
-        if (j()) {
-            return new File(a.h(), w50.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+    }
+
+    @Override // dc7
+    public final Object m(ma7 ma7Var, l97 l97Var, int i) {
+        switch (this.a) {
+            case 22:
+                ma7Var.getClass();
+                throw new ClassCastException();
+            case 23:
+                ma7Var.getClass();
+                throw new ClassCastException();
+            case 24:
+            case 25:
+            default:
+                ma7Var.getClass();
+                throw new ClassCastException();
+            case 26:
+                return ma7Var.m(l97Var);
         }
-        if (TextUtils.isEmpty(this.d)) {
-            return null;
-        }
-        return new File(this.d);
     }
 
-    public final String f() {
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        TextUtils.isEmpty(this.f);
-        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
-    }
-
-    public final boolean g() {
-        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
-    }
-
-    public final boolean h() {
-        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
-    }
-
-    public final boolean i() {
-        return "remote".equals(this.d);
-    }
-
-    public final boolean j() {
-        return "unofficial".equals(this.d);
+    public /* synthetic */ no6(byte b) {
+        this.a = b;
     }
 }

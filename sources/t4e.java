@@ -1,63 +1,54 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t4e implements ag4, ohe, phe {
-    public final /* synthetic */ m5e a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class t4e {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final i4e b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public /* synthetic */ t4e(m5e m5eVar) {
-        this.a = m5eVar;
+    static {
+        String str = ufe.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    @Override // ag4
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        this.a.e();
+    public t4e(i4e i4eVar, boolean z, int[] iArr, boolean[] zArr) {
+        int i2 = i4eVar.a;
+        this.a = i2;
+        boolean z2 = false;
+        v2h.f(i2 == iArr.length && i2 == zArr.length);
+        this.b = i4eVar;
+        if (z && i2 > 1) {
+            z2 = true;
+        }
+        this.c = z2;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
     }
 
-    @Override // phe
-    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
-        m5e m5eVar = this.a;
-        boolean z = false;
-        if (!m5eVar.N.n3 && !m5eVar.y.n3) {
-            Object obj = lceVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = m5eVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Boolean.valueOf(z);
+        if (obj == null || t4e.class != obj.getClass()) {
+            return false;
+        }
+        t4e t4eVar = (t4e) obj;
+        return this.c == t4eVar.c && this.b.equals(t4eVar.b) && Arrays.equals(this.d, t4eVar.d) && Arrays.equals(this.e, t4eVar.e);
     }
 
-    @Override // ohe
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        lce lceVar = (lce) obj;
-        m5e m5eVar = this.a;
-        if (m5eVar.n) {
-            jhe jheVar = m5eVar.m0;
-            if (jheVar != null) {
-                jheVar.a(Long.valueOf(lceVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (lceVar.C == -2) {
-            Runnable runnable = m5eVar.l0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        jhe jheVar2 = m5eVar.k0;
-        if (jheVar2 != null) {
-            jheVar2.a(Integer.valueOf(lceVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // ag4
-    public final void e0(float f, int i) {
+    public final int hashCode() {
+        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

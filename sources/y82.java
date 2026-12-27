@@ -1,32 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class y82 extends yh6 {
-    public final /* synthetic */ p52 r;
+public final class y82 extends TextView {
+    public float a;
+    public boolean b;
+    public final /* synthetic */ Paint c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y82(p52 p52Var, Context context) {
+    public y82(Context context, Paint paint) {
         super(context);
-        this.r = p52Var;
+        this.c = paint;
+        this.a = 0.0f;
     }
 
-    @Override // yh6
-    public final int k(int i, View view) {
-        int topScrollOffset;
-        int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.T.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
-    }
-
-    @Override // yh6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (z) {
+            float f2 = f + 0.026666667f;
+            this.a = f2;
+            if (f2 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
+        } else {
+            float f3 = f - 0.026666667f;
+            this.a = f3;
+            if (f3 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
+        }
+        super.onDraw(canvas);
+        canvas.drawCircle(an.M(14.0f), getMeasuredHeight() / 2, an.M(4.0f), paint);
+        invalidate();
     }
 }

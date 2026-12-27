@@ -1,66 +1,22 @@
 // default package
 
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import org.telegram.ui.p;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class si8 implements OnCompleteListener, ve, z23 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class si8 extends c4 {
+    public static final Parcelable.Creator<si8> CREATOR = new kff(13);
+    public int a;
+    public String b;
 
-    public /* synthetic */ si8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
-    }
-
-    @Override // z23
-    public final void D0(w23 w23Var) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 2:
-                pVar.E0 = w23Var;
-                pVar.f[4].setText(w23Var.a);
-                break;
-            default:
-                pVar.E0 = w23Var;
-                pVar.f[4].setText(w23Var.a);
-                pVar.F0 = w23Var.d;
-                break;
-        }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 1:
-                pVar.W0(pVar.V0[0]);
-                break;
-            case 2:
-            default:
-                pVar.R0(true);
-                pVar.M0();
-                break;
-            case 3:
-                pVar.O0(true);
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        if (!task.isSuccessful()) {
-            mk4.e("isReadyToPay failed", task.getException());
-            return;
-        }
-        FrameLayout frameLayout = this.b.S;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(0);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        int i2 = this.a;
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        s4h.l(parcel, 3, this.b);
+        s4h.s(parcel, r);
     }
 }

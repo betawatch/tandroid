@@ -1,36 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u4e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m5e b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class u4e {
+    public static final u4e b;
+    public static final String c;
+    public final r06 a;
 
-    public /* synthetic */ u4e(m5e m5eVar, byte b) {
-        this.a = b;
-        this.b = m5eVar;
+    static {
+        uv4 uv4Var = r06.b;
+        b = new u4e(up9.e);
+        String str = ufe.a;
+        c = "0";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m5e m5eVar = this.b;
-        switch (b) {
-            case 0:
-                if (m5eVar.i()) {
-                    m5eVar.j();
+    public u4e(up9 up9Var) {
+        this.a = r06.q(up9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            r06 r06Var = this.a;
+            if (i2 >= r06Var.size()) {
+                return false;
+            }
+            t4e t4eVar = (t4e) r06Var.get(i2);
+            boolean[] zArr = t4eVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
                     break;
                 }
-                break;
-            default:
-                c5e c5eVar = m5eVar.N;
-                c5eVar.I1(true);
-                a5e a5eVar = m5eVar.y;
-                a5eVar.I1(true);
-                m5eVar.Q.a(true, true);
-                an.a4(a5eVar);
-                an.a4(c5eVar);
-                break;
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (t4eVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || u4e.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((u4e) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

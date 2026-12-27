@@ -1,438 +1,452 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class xh5 {
-    public final oo9 a;
-    public final wh5 b;
-    public final zh5 c;
-    public final yh5 d;
-    public byte e;
-    public int f;
-    public int g;
-    public boolean h;
-    public float i;
-    public int j;
-    public ValueAnimator k;
-    public final float[] l;
-    public final int[] m;
-    public to9 n;
+    public int A;
+    public float B;
+    public float C;
+    public float D;
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public final int a;
+    public final int b;
+    public final int[] c;
+    public final int[] d;
+    public final int[] e;
+    public final int[] f;
+    public final int[] g;
+    public final int[] h;
+    public final int[] i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
     public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public int s;
-    public Object t;
-    public final int[] u;
-    public final vh5 v;
-    public final lb5 w;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public int t;
+    public float u;
+    public int v = -1;
+    public int w = -1;
+    public float x;
+    public float y;
+    public int z;
 
-    public xh5(oo9 oo9Var, wh5 wh5Var, zh5 zh5Var) {
-        this.e = (byte) 0;
-        this.l = new float[2];
-        this.m = new int[2];
-        this.s = TLObject.FLAG_31;
-        this.u = new int[2];
-        this.v = new vh5(this, (byte) 0);
-        this.w = new lb5(this, (byte) 8);
-        this.a = oo9Var;
-        this.b = wh5Var;
-        this.c = zh5Var;
-        this.d = new yh5(oo9Var, this);
-    }
-
-    public final void a(float f, float f2, int i, int i2) {
-        this.r = true;
-        try {
-            this.b.v(f, f2, i, i2);
-        } finally {
-            this.r = false;
+    public xh5(int[] iArr) {
+        if (iArr.length < 2) {
+            no6.j("two counts at least");
+            throw null;
         }
+        for (int i = 1; i < iArr.length; i++) {
+            int i2 = iArr[i];
+            int i3 = iArr[i - 1];
+            if (i2 <= i3 || i3 < 1) {
+                no6.j("counts ascend from 1");
+                throw null;
+            }
+        }
+        this.c = (int[]) iArr.clone();
+        this.a = iArr[0];
+        int i4 = iArr[iArr.length - 1];
+        this.b = i4;
+        int i5 = i4 + 1;
+        this.d = new int[i5];
+        this.e = new int[i5];
+        this.f = new int[i5];
+        this.g = new int[i5];
+        this.h = new int[i5];
+        this.i = new int[i5];
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0057, code lost:
-    
-        if (r9 < r2.k) goto L26;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x005c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0074 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r10v0, types: [boolean] */
+    public static float i(float f, float f2, float f3) {
+        return jl4.z(f2, f, f3, f);
+    }
+
+    public final float a(int i) {
+        float f = this.I;
+        return i == 0 ? (this.z * this.F) + f : f;
+    }
+
+    public final float b(float f, int i) {
+        int i2;
+        float f2 = this.q;
+        if (i < 1) {
+            i2 = 0;
+        } else {
+            i2 = ((((q(i) ? 1 : 0) + (((this.k ? 1 : 0) + this.l) + (this.j ? 1 : 0))) + i) - 1) / i;
+        }
+        float n = f2 - (((n(i) * i2) + this.i[i]) + this.n);
+        if (f < n) {
+            f = n;
+        }
+        float f3 = this.p;
+        return f > f3 ? f3 : f;
+    }
+
+    public final int c(int i) {
+        return i == 0 ? this.v : this.w;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002f  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0039  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(float f, float f2) {
-        float f3;
-        int top;
+    public final int d(int i, int i2) {
+        int c = c(i);
+        if (i2 != -2) {
+            if (i2 != -1) {
+                if (m(c, i2) < 0) {
+                    return 0;
+                }
+                float f = this.G;
+                if (i != 1) {
+                    if (f <= 0.0f) {
+                        return 0;
+                    }
+                    if (f < 1.0f) {
+                        return 3;
+                    }
+                } else {
+                    if (f >= 1.0f) {
+                        return 0;
+                    }
+                    if (f > 0.0f) {
+                        if (i2 == -2) {
+                            return 2;
+                        }
+                        int m = m(c, i2);
+                        int i3 = (m / c) + this.z;
+                        int i4 = (m % c) + this.A;
+                        int i5 = this.w;
+                        if (i4 < 0 || i4 >= i5 || i3 < 0) {
+                            return 2;
+                        }
+                        if ((i3 * i5) + i4 >= (q(i5) ? 1 : 0) + (this.k ? 1 : 0) + this.l + (this.j ? 1 : 0)) {
+                            return 2;
+                        }
+                    }
+                }
+            }
+            if (!this.j) {
+                return 0;
+            }
+        } else if (this.m <= 0) {
+            return 0;
+        }
+        if (this.z == 0 && (i2 == -2 || this.A == 0)) {
+            return i == 0 ? 1 : 0;
+        }
+        float f2 = this.G;
+        if (i != 1) {
+        }
+    }
+
+    public final void e(int i, float[] fArr) {
+        float f = ((i == 0 ? this.A : 0) * this.E) + this.H;
+        fArr[0] = f;
+        fArr[1] = ((i == 0 ? this.z : 0) * this.F) + this.I;
+        fArr[2] = ((c(i) * this.E) + f) - this.D;
+    }
+
+    public final float f() {
+        int i = this.v;
+        int[] iArr = this.g;
+        return i(iArr[i], iArr[this.w], this.G);
+    }
+
+    public final int g(int i) {
+        int i2 = 0;
+        while (true) {
+            int[] iArr = this.c;
+            if (i2 >= iArr.length) {
+                return -1;
+            }
+            if (iArr[i2] == i) {
+                return i2;
+            }
+            i2++;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x006f A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean h(float f, int[] iArr) {
         int i;
-        float n;
-        oo9 oo9Var = this.a;
-        oo9Var.I0();
-        wh5 wh5Var = this.b;
-        zh5 zh5Var = this.c;
-        wh5Var.G(zh5Var);
-        if (zh5Var.l > 0) {
-            int K = wh5Var.K();
-            this.g = K;
-            this.f = K;
-            if (zh5Var.g(K) < 0) {
-                return false;
+        int max;
+        int floor;
+        if (this.l > 0 && this.F > 0.0f) {
+            int i2 = (this.k ? 1 : 0) + (this.j ? 1 : 0);
+            int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i4 = TLObject.FLAG_31;
+            for (0; i <= 1; i + 1) {
+                float f2 = this.G;
+                if (i == 0) {
+                    i = f2 >= 1.0f ? i + 1 : 0;
+                    int c = c(i);
+                    float a = a(i);
+                    max = Math.max(0, (int) Math.floor((0.0f - a) / this.F));
+                    floor = (int) Math.floor((f - a) / this.F);
+                    if (floor < max) {
+                        i3 = Math.min(i3, Math.max(0, k(c, max * c) - i2));
+                        i4 = Math.max(i4, Math.min(this.l - 1, k(c, ((floor + 1) * c) - 1) - i2));
+                    }
+                } else {
+                    if (f2 <= 0.0f) {
+                    }
+                    int c2 = c(i);
+                    float a2 = a(i);
+                    max = Math.max(0, (int) Math.floor((0.0f - a2) / this.F));
+                    floor = (int) Math.floor((f - a2) / this.F);
+                    if (floor < max) {
+                    }
+                }
             }
-            int childCount = oo9Var.getChildCount();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= childCount) {
-                    f3 = Float.NaN;
-                    break;
-                }
-                View childAt = oo9Var.getChildAt(i2);
-                int c = wh5Var.c(childAt);
-                if (c != Integer.MIN_VALUE) {
-                    if (c == -1) {
-                        top = childAt.getTop();
-                        break;
-                    }
-                    if (c == -2) {
-                        top = childAt.getTop() + zh5Var.m;
-                        break;
-                    }
-                    if (c >= 0) {
-                        if (c < zh5Var.l) {
-                            i = (zh5Var.k ? 1 : 0) + c;
-                            if (i >= 0) {
-                                float top2 = childAt.getTop();
-                                int i3 = this.f;
-                                if (zh5Var.m(i3, c) < 0) {
-                                    n = 0.0f;
-                                } else {
-                                    n = zh5Var.n(i3) * (r7 / i3);
-                                }
-                                f3 = top2 - n;
-                            }
-                        }
-                        i = -1;
-                        if (i >= 0) {
-                        }
-                    } else {
-                        if (c <= -3) {
-                            i = (-3) - c;
-                        }
-                        i = -1;
-                        if (i >= 0) {
-                        }
-                    }
-                }
-                i2++;
-            }
-            f3 = top;
-            if (!Float.isNaN(f3)) {
-                boolean g = wh5Var.g();
-                float max = Math.max(wh5Var.I(), f3);
-                float height = oo9Var.getHeight();
-                zh5Var.o = g;
-                zh5Var.p = max;
-                zh5Var.q = height;
-                zh5Var.r = f;
-                zh5Var.s = f2;
-                zh5Var.t = this.f;
-                zh5Var.u = f3;
-                zh5Var.v = -1;
-                zh5Var.o(zh5Var.d[r12]);
-                this.i = zh5Var.B;
-                this.h = false;
-                this.e = (byte) 1;
-                m();
-                to9 adapter = oo9Var.getAdapter();
-                this.n = adapter;
-                if (adapter != null) {
-                    adapter.B(this.v);
-                }
-                k();
-                wh5Var.A();
-                wh5Var.z();
-                oo9Var.invalidate();
+            if (i4 >= i3) {
+                iArr[0] = i3;
+                iArr[1] = i4;
                 return true;
             }
         }
         return false;
     }
 
-    public final void c() {
-        if (this.e != 0) {
-            f();
-            if (this.e == 3) {
-                this.e = (byte) 0;
-                this.h = false;
-                m();
-                int i = this.j;
-                this.b.N(i, i != this.f);
+    public final int j(float f) {
+        int[] iArr = this.c;
+        int i = this.a;
+        float f2 = Float.MAX_VALUE;
+        for (int i2 : iArr) {
+            float abs = Math.abs((float) Math.log(f / this.d[i2]));
+            if (abs < f2) {
+                i = i2;
+                f2 = abs;
             }
         }
+        return i;
     }
 
-    public final void d() {
-        zh5 zh5Var = this.c;
-        int i = zh5Var.G > 0.0f ? zh5Var.w : zh5Var.v;
-        if (i > this.g) {
-            this.g = i;
-            j();
-            return;
+    public final int k(int i, int i2) {
+        int max = Math.max(0, Math.min(((q(i) ? 1 : 0) + (((this.k ? 1 : 0) + this.l) + (this.j ? 1 : 0))) - 1, i2));
+        if (!q(i)) {
+            return max;
         }
-        if (this.h) {
-            return;
+        if (max == i) {
+            return 0;
         }
-        oo9 oo9Var = this.a;
-        float height = oo9Var.getHeight();
-        int[] iArr = this.m;
-        if (zh5Var.h(height, iArr)) {
-            int childCount = oo9Var.getChildCount();
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            int i3 = TLObject.FLAG_31;
-            for (int i4 = 0; i4 < childCount; i4++) {
-                int c = this.b.c(oo9Var.getChildAt(i4));
-                if (c >= 0) {
-                    i2 = Math.min(i2, c);
-                    i3 = Math.max(i3, c);
-                }
-            }
-            if (i2 > iArr[0] || i3 < iArr[1]) {
-                j();
-            }
-        }
+        return max > i ? max - 1 : max;
     }
 
-    public final void e() {
-        int i = this.j;
-        zh5 zh5Var = this.c;
-        o(false, zh5Var.d[i]);
-        this.e = (byte) 3;
-        this.g = this.j;
-        int i2 = zh5Var.c(0) == this.j ? 0 : 1;
-        float a = zh5Var.a(i2);
-        oo9 oo9Var = this.a;
-        float height = oo9Var.getHeight();
-        int[] iArr = this.m;
-        if (zh5Var.h(height, iArr)) {
-            int i3 = iArr[0];
-            float[] fArr = this.l;
-            zh5Var.l(i2, i3, fArr);
-            a(a, fArr[1], this.j, i3);
+    public final boolean l(int i, int i2, float[] fArr) {
+        int i3;
+        int i4;
+        if (i2 == -2) {
+            if (this.m <= 0) {
+                return false;
+            }
+            fArr[0] = f();
+            fArr[1] = (((i == 0 ? this.z : 0) * this.F) + this.I) - this.m;
+            return true;
+        }
+        int c = c(i);
+        int m = m(c, i2);
+        if (m < 0) {
+            return false;
+        }
+        int i5 = m / c;
+        int i6 = m % c;
+        if (i == 0) {
+            i3 = this.z;
+            i4 = this.A;
         } else {
-            a(a, 0.0f, this.j, TLObject.FLAG_31);
+            i3 = 0;
+            i4 = 0;
         }
-        oo9Var.invalidate();
+        fArr[0] = ((i6 + i4) * this.E) + this.H;
+        fArr[1] = ((i5 + i3) * this.F) + this.I;
+        return true;
     }
 
-    public final void f() {
-        byte b = this.e;
-        if (b == 1) {
-            yh5 yh5Var = this.d;
-            if (yh5Var.e == 2) {
-                yh5Var.e = (byte) 3;
-                yh5Var.g = -1;
-                yh5Var.f = -1;
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0019, code lost:
+    
+        if (r1 < r2.k) goto L17;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x001f  */
+    /* JADX WARN: Type inference failed for: r4v1, types: [boolean] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int m(int i, int i2) {
+        int i3;
+        if (i2 == -1) {
+            if (this.j) {
+                return 0;
             }
-            zh5 zh5Var = this.c;
-            this.j = zh5Var.j(zh5Var.B);
-            this.e = (byte) 2;
-            b = 2;
-        }
-        if (b == 2) {
-            ValueAnimator valueAnimator = this.k;
-            if (valueAnimator != null) {
-                this.k = null;
-                valueAnimator.cancel();
+        } else if (i2 >= 0) {
+            if (i2 < this.l) {
+                i3 = (this.k ? 1 : 0) + i2;
+                if (i3 >= 0) {
+                    int i4 = i3 + (this.j ? 1 : 0);
+                    return (!q(i) || i4 < i) ? i4 : i4 + 1;
+                }
             }
-            e();
+            i3 = -1;
+            if (i3 >= 0) {
+            }
+        } else {
+            if (i2 <= -3) {
+                i3 = (-3) - i2;
+            }
+            i3 = -1;
+            if (i3 >= 0) {
+            }
         }
+        return -1;
     }
 
-    public final boolean g() {
-        return this.e != 0;
+    public final float n(int i) {
+        return this.e[i] + this.f[i];
     }
 
-    public final void h() {
-        if (this.r || this.e == 0) {
-            return;
-        }
-        this.o = true;
-        boolean z = this.p;
-        oo9 oo9Var = this.a;
-        if (!z) {
-            this.p = true;
-            oo9Var.postOnAnimation(this.w);
-        }
-        oo9Var.invalidate();
-    }
-
-    public final void i() {
-        this.h = false;
-        if (this.e == 3) {
-            this.e = (byte) 0;
-            m();
-            int i = this.j;
-            this.b.N(i, i != this.f);
-        }
-    }
-
-    public final void j() {
-        this.h = true;
-        float height = this.a.getHeight();
-        zh5 zh5Var = this.c;
-        int[] iArr = this.m;
-        if (!zh5Var.h(height, iArr)) {
-            a(zh5.i(zh5Var.a(0), zh5Var.a(1), zh5Var.G), 0.0f, this.g, TLObject.FLAG_31);
-            return;
-        }
-        int i = (iArr[0] + iArr[1]) / 2;
-        int i2 = zh5Var.G > 0.0f ? 1 : 0;
-        float[] fArr = this.l;
-        zh5Var.l(i2, i, fArr);
-        a(zh5Var.a(i2), fArr[1], this.g, i);
-    }
-
-    /* JADX WARN: Type inference failed for: r6v10, types: [boolean] */
-    public final void k() {
-        if (this.o) {
-            return;
-        }
-        zh5 zh5Var = this.c;
-        int i = zh5Var.v;
-        int i2 = TLObject.FLAG_31;
-        if (i >= 0) {
-            int i3 = zh5Var.G < 0.5f ? 0 : 1;
-            int c = zh5Var.c(i3);
-            int k = zh5Var.k(c, (Math.max(0, (int) Math.floor((zh5Var.s - zh5Var.a(i3)) / zh5Var.F)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((zh5Var.r - zh5Var.H) / zh5Var.E)) - (i3 == 0 ? zh5Var.A : 0))));
-            if (zh5Var.j) {
-                if (k == 0) {
-                    i2 = -1;
+    public final void o(float f) {
+        int[] iArr;
+        int[] iArr2;
+        float f2;
+        float f3;
+        int g;
+        int i;
+        int i2;
+        float f4;
+        float f5;
+        int i3;
+        int[] iArr3 = this.d;
+        int i4 = this.b;
+        float f6 = iArr3[i4];
+        int i5 = this.a;
+        float max = Math.max(f6, Math.min(iArr3[i5], f));
+        this.B = max;
+        while (true) {
+            int i6 = this.v;
+            int[] iArr4 = this.f;
+            iArr = this.g;
+            if (i6 < 0) {
+                int i7 = this.t;
+                float f7 = iArr3[i7];
+                int[] iArr5 = this.c;
+                if ((max > f7 || i7 == i4) && (g = g(i7)) > 0) {
+                    i7 = iArr5[g - 1];
+                }
+                this.v = i7;
+                int g2 = g(i7);
+                int i8 = (g2 < 0 || (i3 = g2 + 1) >= iArr5.length) ? i7 : iArr5[i3];
+                this.w = i8;
+                int i9 = this.t == i7 ? i8 : i7;
+                this.A = this.j ? 0 : Math.round(cz6.y(this.r - iArr[i7], Math.max(1, this.h[i7]), 1.0f, 0.0f) * (i8 - i7));
+                if (this.o) {
+                    this.z = 0;
+                    f4 = this.u;
+                    iArr2 = iArr4;
                 } else {
-                    k--;
+                    float max2 = Math.max(0.0f, (this.s - this.u) / n(this.t));
+                    int floor = (int) Math.floor(max2);
+                    iArr2 = iArr4;
+                    int max3 = Math.max(0, Math.min(this.t - 1, (int) Math.floor((this.r - iArr[r15]) / (iArr3[r15] + iArr4[r15]))));
+                    int i10 = this.t;
+                    int k = k(i10, (floor * i10) + max3);
+                    if (q(i9) && k >= i9) {
+                        k++;
+                    }
+                    int i11 = k / i9;
+                    if (this.t == i7) {
+                        i2 = i11;
+                        i = floor;
+                    } else {
+                        i = i11;
+                        i2 = floor;
+                    }
+                    this.z = i2 - i;
+                    float n = this.s - (n(i9) * ((max2 - floor) + i11));
+                    float b = b(n, i9);
+                    if (b != n) {
+                        int i12 = this.t;
+                        float f8 = this.u;
+                        if (i12 == i7) {
+                            f5 = f8;
+                            f8 = b;
+                        } else {
+                            f5 = b;
+                        }
+                        this.z = Math.round(((f5 - f8) * 2.0f) / (n(i8) + n(i7)));
+                    }
+                    f4 = b;
                 }
-            }
-            ?? r6 = zh5Var.k;
-            if (k < r6) {
-                i2 = (-3) - k;
+                if (this.t == i7) {
+                    this.x = this.u;
+                    this.y = f4;
+                } else {
+                    this.x = f4;
+                    this.y = this.u;
+                }
             } else {
-                int i4 = k - (r6 == true ? 1 : 0);
-                if (i4 >= 0 && i4 < zh5Var.l) {
-                    i2 = i4;
+                iArr2 = iArr4;
+            }
+            int i13 = this.v;
+            f2 = iArr3[i13];
+            if (max <= f2 || i13 <= i5) {
+                int i14 = this.w;
+                f3 = iArr3[i14];
+                if (max >= f3 || i14 >= i4) {
+                    break;
                 }
+                this.t = i14;
+                this.u = this.y;
+                this.v = -1;
+            } else {
+                this.t = i13;
+                this.u = this.x;
+                this.v = -1;
             }
         }
-        this.s = i2;
-        this.t = i2 >= 0 ? this.b.i(i2) : null;
-        int i5 = this.s;
-        for (int i6 = 0; i6 <= 1; i6++) {
-            int c2 = zh5Var.c(i6);
-            int m = zh5Var.v < 0 ? -1 : zh5Var.m(c2, i5);
-            this.u[i6] = m < 0 ? -1 : m / c2;
-        }
+        float max4 = f2 > f3 ? Math.max(0.0f, Math.min(1.0f, (f2 - max) / (f2 - f3))) : 0.0f;
+        this.G = max4;
+        this.D = i(iArr2[this.v], iArr2[this.w], max4);
+        int i15 = this.v;
+        int[] iArr6 = this.e;
+        float i16 = i(iArr6[i15], iArr6[this.w], this.G);
+        this.C = i16;
+        float f9 = this.D;
+        this.E = max + f9;
+        this.F = i16 + f9;
+        int i17 = this.v;
+        this.H = i(iArr[i17] - ((iArr3[i17] + iArr2[i17]) * this.A), iArr[this.w], this.G);
+        this.I = i(this.x - (n(this.v) * this.z), this.y, this.G);
     }
 
-    public final void l(int i) {
-        this.e = (byte) 2;
-        this.j = i;
-        zh5 zh5Var = this.c;
-        float f = zh5Var.B;
-        float f2 = zh5Var.d[i];
-        float log = (float) Math.log(f);
-        float log2 = (float) Math.log(f2);
-        float abs = Math.abs(log2 - log);
-        if (abs < 0.002f) {
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.k = ofFloat;
-        ofFloat.setDuration((long) Math.min(280.0f, (abs * 300.0f) + 160.0f));
-        this.k.setInterpolator(new DecelerateInterpolator(1.5f));
-        this.k.addUpdateListener(new d12(this, log, log2, (byte) 5));
-        this.k.addListener(new jo4((Object) this, (byte) 7));
-        this.k.start();
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
+        this.d[i] = i2;
+        this.e[i] = i3;
+        this.f[i] = i4;
+        this.g[i] = i5;
+        this.h[i] = i6;
+        this.i[i] = i7;
     }
 
-    public final void m() {
-        to9 to9Var = this.n;
-        if (to9Var != null) {
-            to9Var.a.unregisterObserver(this.v);
-            this.n = null;
+    public final boolean q(int i) {
+        if (this.j) {
+            return ((this.k ? 1 : 0) + this.l) + 1 > i;
         }
-        this.a.removeCallbacks(this.w);
-        this.q = false;
-        this.p = false;
-        this.o = false;
-        this.s = TLObject.FLAG_31;
-        this.t = null;
-    }
-
-    public final void n() {
-        if (!this.o || this.e == 0) {
-            return;
-        }
-        this.o = false;
-        zh5 zh5Var = this.c;
-        boolean z = zh5Var.j;
-        boolean z2 = zh5Var.k;
-        int i = zh5Var.m;
-        wh5 wh5Var = this.b;
-        wh5Var.G(zh5Var);
-        if (zh5Var.l <= 0 || zh5Var.j != z || zh5Var.k != z2 || zh5Var.m != i) {
-            this.q = true;
-            return;
-        }
-        int i2 = this.s;
-        if (i2 >= 0) {
-            Object obj = this.t;
-            i2 = obj != null ? wh5Var.E(obj) : Integer.MIN_VALUE;
-            if (i2 == Integer.MIN_VALUE) {
-                i2 = Math.min(this.s, zh5Var.l - 1);
-            }
-        }
-        int i3 = zh5Var.v;
-        if (i3 >= 0) {
-            int i4 = zh5Var.w;
-            if (!zh5Var.o) {
-                int[] iArr = this.u;
-                int m = (iArr[0] < 0 || iArr[1] < 0) ? -1 : zh5Var.m(i3, i2);
-                if (m >= 0) {
-                    int i5 = (m / i3) - iArr[0];
-                    int m2 = (zh5Var.m(i4, i2) / i4) - iArr[1];
-                    zh5Var.x -= zh5Var.n(i3) * i5;
-                    zh5Var.y -= zh5Var.n(i4) * m2;
-                    zh5Var.z -= i5 - m2;
-                }
-                float b = zh5Var.b(zh5Var.x, i3);
-                float b2 = zh5Var.b(zh5Var.y, i4);
-                if (b != zh5Var.x || b2 != zh5Var.y) {
-                    zh5Var.x = b;
-                    zh5Var.y = b2;
-                    zh5Var.z = Math.round(((b - b2) * 2.0f) / (zh5Var.n(i4) + zh5Var.n(i3)));
-                }
-                zh5Var.u = zh5Var.t == i3 ? zh5Var.x : zh5Var.y;
-            }
-            zh5Var.o(zh5Var.B);
-        }
-        k();
-    }
-
-    public final void o(boolean z, float f) {
-        n();
-        this.c.o(f);
-        k();
-        if (z) {
-            d();
-        }
-        this.a.invalidate();
-        this.b.s();
-    }
-
-    public xh5(i1b i1bVar, wh5 wh5Var, int[] iArr) {
-        this(i1bVar, wh5Var, new zh5(iArr));
+        return false;
     }
 }

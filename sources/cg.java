@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cg implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,14 +28,14 @@ public final /* synthetic */ class cg implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ cg(int i, long j, d01 d01Var, j2c j2cVar, krd krdVar, Context context) {
+    public /* synthetic */ cg(int i, long j, d01 d01Var, c1c c1cVar, bqd bqdVar, Context context) {
         this.a = (byte) 1;
         this.b = i;
         this.e = context;
         this.c = j;
-        this.f = j2cVar;
+        this.f = c1cVar;
         this.d = d01Var;
-        this.h = krdVar;
+        this.h = bqdVar;
     }
 
     @Override // java.lang.Runnable
@@ -52,46 +52,46 @@ public final /* synthetic */ class cg implements Runnable {
             case 0:
                 TLObject tLObject = (TLObject) this.e;
                 int i = this.b;
-                z71 z71Var = (z71) this.f;
+                y71 y71Var = (y71) this.f;
                 d01 d01Var = (d01) this.d;
                 long j2 = this.c;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.h;
                 if (tLObject instanceof TLRPC.Updates) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    kq7.w1(i).q4(updates.users, false);
-                    kq7.w1(i).j4(updates.chats, false);
-                    ArrayList z0 = kq7.z0(updates, fcc.class);
+                    wp7.w1(i).q4(updates.users, false);
+                    wp7.w1(i).j4(updates.chats, false);
+                    ArrayList z0 = wp7.z0(updates, xac.class);
                     int size = z0.size();
                     int i2 = 0;
                     while (i2 < size) {
                         Object obj = z0.get(i2);
                         i2++;
-                        groupCall = ((fcc) obj).call;
+                        groupCall = ((xac) obj).call;
                     }
                     Utilities.d.b(new ig(i, updates, (byte) 0));
                     if (groupCall != null && LaunchActivity.N1 != null) {
                         d01Var.dismiss();
-                        wpa.B(i).q0(upa.a(j2, groupCall.invite_link));
+                        xoa.B(i).q0(voa.a(j2, groupCall.invite_link));
                         e T = LaunchActivity.T();
                         if (T != null) {
-                            if (T instanceof rx1) {
-                                rx1 rx1Var = (rx1) T;
-                                if (rx1Var.a() == j2 && rx1Var.k4 == 0) {
+                            if (T instanceof qx1) {
+                                qx1 qx1Var = (qx1) T;
+                                if (qx1Var.a() == j2 && qx1Var.k4 == 0) {
                                 }
                             }
-                            T.presentFragment(rx1.ra(j2));
+                            T.presentFragment(qx1.ra(j2));
                             break;
                         }
                     } else {
-                        z71Var.setLoading(false);
+                        y71Var.setLoading(false);
                         break;
                     }
                 } else if (tLObject instanceof TL_phone.groupCall) {
                     TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-                    kq7.w1(i).q4(groupcall.users, false);
-                    kq7.w1(i).j4(groupcall.chats, false);
+                    wp7.w1(i).q4(groupcall.users, false);
+                    wp7.w1(i).j4(groupcall.chats, false);
                     if (LaunchActivity.N1 == null) {
-                        z71Var.setLoading(false);
+                        y71Var.setLoading(false);
                         break;
                     } else {
                         TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
@@ -99,12 +99,12 @@ public final /* synthetic */ class cg implements Runnable {
                         tL_inputGroupCall.id = groupCall2.id;
                         tL_inputGroupCall.access_hash = groupCall2.access_hash;
                         d01Var.dismiss();
-                        lre.g(LaunchActivity.N1, i, tL_inputGroupCall, false, groupcall.call, null);
-                        wpa.B(i).q0(upa.a(j2, groupcall.call.invite_link));
+                        wpe.g(LaunchActivity.N1, i, tL_inputGroupCall, false, groupcall.call, null);
+                        xoa.B(i).q0(voa.a(j2, groupcall.call.invite_link));
                         break;
                     }
                 } else if (tL_error != null) {
-                    g19.v(d01Var.H, null, tL_error, false);
+                    g09.v(d01Var.H, null, tL_error, false);
                     break;
                 }
                 break;
@@ -112,11 +112,11 @@ public final /* synthetic */ class cg implements Runnable {
                 int i3 = this.b;
                 Context context = (Context) this.e;
                 long j3 = this.c;
-                j2c j2cVar = (j2c) this.f;
-                bw0.g(i3).f(context, j3, j2cVar.bot_id, new aj1(i3, j3, (d01) this.d, j2cVar, (krd) this.h, context));
+                c1c c1cVar = (c1c) this.f;
+                bw0.g(i3).f(context, j3, c1cVar.bot_id, new zi1(i3, j3, (d01) this.d, c1cVar, (bqd) this.h, context));
                 break;
             case 2:
-                final fj7 fj7Var = (fj7) this.f;
+                final ri7 ri7Var = (ri7) this.f;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.h;
                 TLObject tLObject2 = (TLObject) this.e;
                 long j4 = this.c;
@@ -124,7 +124,7 @@ public final /* synthetic */ class cg implements Runnable {
                 TLRPC.Chat chat2 = (TLRPC.Chat) this.d;
                 Integer num3 = 0;
                 if (tL_error2 != null || !(tLObject2 instanceof Vector)) {
-                    fj7Var.b();
+                    ri7Var.b();
                     break;
                 } else {
                     Vector vector2 = (Vector) tLObject2;
@@ -137,14 +137,14 @@ public final /* synthetic */ class cg implements Runnable {
                     while (i5 < size2) {
                         long j5 = j;
                         Object obj2 = vector2.objects.get(i5);
-                        if (obj2 instanceof k7c) {
-                            k7c k7cVar = (k7c) obj2;
-                            int i6 = k7cVar.date;
+                        if (obj2 instanceof c6c) {
+                            c6c c6cVar = (c6c) obj2;
+                            int i6 = c6cVar.date;
                             num = num3;
-                            long j6 = k7cVar.user_id;
+                            long j6 = c6cVar.user_id;
                             Long valueOf = Long.valueOf(j6);
                             if (j4 != j6) {
-                                kq7.w1(i4).b2(valueOf);
+                                wp7.w1(i4).b2(valueOf);
                                 arrayList4.add(new Pair(valueOf, Integer.valueOf(i6)));
                                 arrayList2.add(valueOf);
                             }
@@ -154,7 +154,7 @@ public final /* synthetic */ class cg implements Runnable {
                                 Long l = (Long) obj2;
                                 if (j4 != l.longValue()) {
                                     if (l.longValue() > j5) {
-                                        kq7.w1(i4).b2(l);
+                                        wp7.w1(i4).b2(l);
                                         num2 = num;
                                         arrayList4.add(new Pair(l, num2));
                                         arrayList2.add(l);
@@ -169,7 +169,7 @@ public final /* synthetic */ class cg implements Runnable {
                                         num2 = num;
                                         arrayList = arrayList2;
                                         vector = vector2;
-                                        kq7.w1(i4).O0(Long.valueOf(-l.longValue()));
+                                        wp7.w1(i4).O0(Long.valueOf(-l.longValue()));
                                         arrayList4.add(new Pair(l, num2));
                                         arrayList3.add(l);
                                         i5++;
@@ -193,30 +193,30 @@ public final /* synthetic */ class cg implements Runnable {
                     if (arrayList2.isEmpty()) {
                         for (int i7 = 0; i7 < arrayList4.size(); i7++) {
                             Pair pair = (Pair) arrayList4.get(i7);
-                            fj7Var.a.add((Long) pair.first);
-                            fj7Var.b.add((Integer) pair.second);
-                            fj7Var.c.add((TLObject) hashMap.get(pair.first));
+                            ri7Var.a.add((Long) pair.first);
+                            ri7Var.b.add((Integer) pair.second);
+                            ri7Var.c.add((TLObject) hashMap.get(pair.first));
                         }
-                        fj7Var.b();
+                        ri7Var.b();
                         break;
-                    } else if (yg2.T(chat2)) {
-                        wyc wycVar = new wyc();
-                        wycVar.limit = kq7.w1(i4).r4.e1.f();
-                        wycVar.offset = 0;
-                        wycVar.filter = new TLRPC.TL_channelParticipantsRecent();
-                        wycVar.channel = kq7.w1(i4).j1(chat2.id);
+                    } else if (xg2.T(chat2)) {
+                        oxc oxcVar = new oxc();
+                        oxcVar.limit = wp7.w1(i4).r4.d1.f();
+                        oxcVar.offset = 0;
+                        oxcVar.filter = new TLRPC.TL_channelParticipantsRecent();
+                        oxcVar.channel = wp7.w1(i4).j1(chat2.id);
                         final byte b = 0;
-                        ConnectionsManager.getInstance(i4).sendRequest(wycVar, new RequestDelegate() { // from class: cj7
+                        ConnectionsManager.getInstance(i4).sendRequest(oxcVar, new RequestDelegate() { // from class: oi7
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (b) {
                                     case 0:
                                         final byte b2 = 0;
-                                        final fj7 fj7Var2 = fj7Var;
+                                        final ri7 ri7Var2 = ri7Var;
                                         final int i8 = i4;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList5 = arrayList4;
-                                        an.h3(new Runnable() { // from class: dj7
+                                        an.h3(new Runnable() { // from class: pi7
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b3 = b2;
@@ -225,43 +225,43 @@ public final /* synthetic */ class cg implements Runnable {
                                                 HashMap hashMap3 = hashMap2;
                                                 int i10 = i8;
                                                 TLObject tLObject4 = tLObject3;
-                                                fj7 fj7Var3 = fj7Var2;
+                                                ri7 ri7Var3 = ri7Var2;
                                                 switch (b3) {
                                                     case 0:
                                                         if (tLObject4 != null) {
-                                                            pic picVar = (pic) tLObject4;
-                                                            for (int i11 = 0; i11 < picVar.users.size(); i11++) {
-                                                                TLRPC.User user = picVar.users.get(i11);
-                                                                kq7.w1(i10).p4(user, false, false);
+                                                            hhc hhcVar = (hhc) tLObject4;
+                                                            for (int i11 = 0; i11 < hhcVar.users.size(); i11++) {
+                                                                TLRPC.User user = hhcVar.users.get(i11);
+                                                                wp7.w1(i10).p4(user, false, false);
                                                                 hashMap3.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i9 < arrayList6.size()) {
                                                                 Pair pair2 = (Pair) arrayList6.get(i9);
-                                                                fj7Var3.a.add((Long) pair2.first);
-                                                                fj7Var3.b.add((Integer) pair2.second);
-                                                                fj7Var3.c.add((TLObject) hashMap3.get(pair2.first));
+                                                                ri7Var3.a.add((Long) pair2.first);
+                                                                ri7Var3.b.add((Integer) pair2.second);
+                                                                ri7Var3.c.add((TLObject) hashMap3.get(pair2.first));
                                                                 i9++;
                                                             }
                                                         }
-                                                        fj7Var3.b();
+                                                        ri7Var3.b();
                                                         break;
                                                     default:
                                                         if (tLObject4 != null) {
-                                                            blc blcVar = (blc) tLObject4;
-                                                            for (int i12 = 0; i12 < blcVar.users.size(); i12++) {
-                                                                TLRPC.User user2 = blcVar.users.get(i12);
-                                                                kq7.w1(i10).p4(user2, false, false);
+                                                            tjc tjcVar = (tjc) tLObject4;
+                                                            for (int i12 = 0; i12 < tjcVar.users.size(); i12++) {
+                                                                TLRPC.User user2 = tjcVar.users.get(i12);
+                                                                wp7.w1(i10).p4(user2, false, false);
                                                                 hashMap3.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i9 < arrayList6.size()) {
                                                                 Pair pair3 = (Pair) arrayList6.get(i9);
-                                                                fj7Var3.a.add((Long) pair3.first);
-                                                                fj7Var3.b.add((Integer) pair3.second);
-                                                                fj7Var3.c.add((TLObject) hashMap3.get(pair3.first));
+                                                                ri7Var3.a.add((Long) pair3.first);
+                                                                ri7Var3.b.add((Integer) pair3.second);
+                                                                ri7Var3.c.add((TLObject) hashMap3.get(pair3.first));
                                                                 i9++;
                                                             }
                                                         }
-                                                        fj7Var3.b();
+                                                        ri7Var3.b();
                                                         break;
                                                 }
                                             }
@@ -269,11 +269,11 @@ public final /* synthetic */ class cg implements Runnable {
                                         break;
                                     default:
                                         final byte b3 = 1;
-                                        final fj7 fj7Var3 = fj7Var;
+                                        final ri7 ri7Var3 = ri7Var;
                                         final int i9 = i4;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList6 = arrayList4;
-                                        an.h3(new Runnable() { // from class: dj7
+                                        an.h3(new Runnable() { // from class: pi7
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b32 = b3;
@@ -282,43 +282,43 @@ public final /* synthetic */ class cg implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i10 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                fj7 fj7Var32 = fj7Var3;
+                                                ri7 ri7Var32 = ri7Var3;
                                                 switch (b32) {
                                                     case 0:
                                                         if (tLObject4 != null) {
-                                                            pic picVar = (pic) tLObject4;
-                                                            for (int i11 = 0; i11 < picVar.users.size(); i11++) {
-                                                                TLRPC.User user = picVar.users.get(i11);
-                                                                kq7.w1(i10).p4(user, false, false);
+                                                            hhc hhcVar = (hhc) tLObject4;
+                                                            for (int i11 = 0; i11 < hhcVar.users.size(); i11++) {
+                                                                TLRPC.User user = hhcVar.users.get(i11);
+                                                                wp7.w1(i10).p4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair2 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair2.first);
-                                                                fj7Var32.b.add((Integer) pair2.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ri7Var32.a.add((Long) pair2.first);
+                                                                ri7Var32.b.add((Integer) pair2.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                     default:
                                                         if (tLObject4 != null) {
-                                                            blc blcVar = (blc) tLObject4;
-                                                            for (int i12 = 0; i12 < blcVar.users.size(); i12++) {
-                                                                TLRPC.User user2 = blcVar.users.get(i12);
-                                                                kq7.w1(i10).p4(user2, false, false);
+                                                            tjc tjcVar = (tjc) tLObject4;
+                                                            for (int i12 = 0; i12 < tjcVar.users.size(); i12++) {
+                                                                TLRPC.User user2 = tjcVar.users.get(i12);
+                                                                wp7.w1(i10).p4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair3 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair3.first);
-                                                                fj7Var32.b.add((Integer) pair3.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ri7Var32.a.add((Long) pair3.first);
+                                                                ri7Var32.b.add((Integer) pair3.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                 }
                                             }
@@ -329,20 +329,20 @@ public final /* synthetic */ class cg implements Runnable {
                         });
                         break;
                     } else {
-                        s6d s6dVar = new s6d();
-                        s6dVar.chat_id = chat2.id;
+                        k5d k5dVar = new k5d();
+                        k5dVar.chat_id = chat2.id;
                         final byte b2 = 1;
-                        ConnectionsManager.getInstance(i4).sendRequest(s6dVar, new RequestDelegate() { // from class: cj7
+                        ConnectionsManager.getInstance(i4).sendRequest(k5dVar, new RequestDelegate() { // from class: oi7
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (b2) {
                                     case 0:
                                         final byte b22 = 0;
-                                        final fj7 fj7Var2 = fj7Var;
+                                        final ri7 ri7Var2 = ri7Var;
                                         final int i8 = i4;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList5 = arrayList4;
-                                        an.h3(new Runnable() { // from class: dj7
+                                        an.h3(new Runnable() { // from class: pi7
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b32 = b22;
@@ -351,43 +351,43 @@ public final /* synthetic */ class cg implements Runnable {
                                                 HashMap hashMap32 = hashMap2;
                                                 int i10 = i8;
                                                 TLObject tLObject4 = tLObject3;
-                                                fj7 fj7Var32 = fj7Var2;
+                                                ri7 ri7Var32 = ri7Var2;
                                                 switch (b32) {
                                                     case 0:
                                                         if (tLObject4 != null) {
-                                                            pic picVar = (pic) tLObject4;
-                                                            for (int i11 = 0; i11 < picVar.users.size(); i11++) {
-                                                                TLRPC.User user = picVar.users.get(i11);
-                                                                kq7.w1(i10).p4(user, false, false);
+                                                            hhc hhcVar = (hhc) tLObject4;
+                                                            for (int i11 = 0; i11 < hhcVar.users.size(); i11++) {
+                                                                TLRPC.User user = hhcVar.users.get(i11);
+                                                                wp7.w1(i10).p4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair2 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair2.first);
-                                                                fj7Var32.b.add((Integer) pair2.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ri7Var32.a.add((Long) pair2.first);
+                                                                ri7Var32.b.add((Integer) pair2.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                     default:
                                                         if (tLObject4 != null) {
-                                                            blc blcVar = (blc) tLObject4;
-                                                            for (int i12 = 0; i12 < blcVar.users.size(); i12++) {
-                                                                TLRPC.User user2 = blcVar.users.get(i12);
-                                                                kq7.w1(i10).p4(user2, false, false);
+                                                            tjc tjcVar = (tjc) tLObject4;
+                                                            for (int i12 = 0; i12 < tjcVar.users.size(); i12++) {
+                                                                TLRPC.User user2 = tjcVar.users.get(i12);
+                                                                wp7.w1(i10).p4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair3 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair3.first);
-                                                                fj7Var32.b.add((Integer) pair3.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ri7Var32.a.add((Long) pair3.first);
+                                                                ri7Var32.b.add((Integer) pair3.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                 }
                                             }
@@ -395,11 +395,11 @@ public final /* synthetic */ class cg implements Runnable {
                                         break;
                                     default:
                                         final byte b3 = 1;
-                                        final fj7 fj7Var3 = fj7Var;
+                                        final ri7 ri7Var3 = ri7Var;
                                         final int i9 = i4;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList6 = arrayList4;
-                                        an.h3(new Runnable() { // from class: dj7
+                                        an.h3(new Runnable() { // from class: pi7
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b32 = b3;
@@ -408,43 +408,43 @@ public final /* synthetic */ class cg implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i10 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                fj7 fj7Var32 = fj7Var3;
+                                                ri7 ri7Var32 = ri7Var3;
                                                 switch (b32) {
                                                     case 0:
                                                         if (tLObject4 != null) {
-                                                            pic picVar = (pic) tLObject4;
-                                                            for (int i11 = 0; i11 < picVar.users.size(); i11++) {
-                                                                TLRPC.User user = picVar.users.get(i11);
-                                                                kq7.w1(i10).p4(user, false, false);
+                                                            hhc hhcVar = (hhc) tLObject4;
+                                                            for (int i11 = 0; i11 < hhcVar.users.size(); i11++) {
+                                                                TLRPC.User user = hhcVar.users.get(i11);
+                                                                wp7.w1(i10).p4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair2 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair2.first);
-                                                                fj7Var32.b.add((Integer) pair2.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ri7Var32.a.add((Long) pair2.first);
+                                                                ri7Var32.b.add((Integer) pair2.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                     default:
                                                         if (tLObject4 != null) {
-                                                            blc blcVar = (blc) tLObject4;
-                                                            for (int i12 = 0; i12 < blcVar.users.size(); i12++) {
-                                                                TLRPC.User user2 = blcVar.users.get(i12);
-                                                                kq7.w1(i10).p4(user2, false, false);
+                                                            tjc tjcVar = (tjc) tLObject4;
+                                                            for (int i12 = 0; i12 < tjcVar.users.size(); i12++) {
+                                                                TLRPC.User user2 = tjcVar.users.get(i12);
+                                                                wp7.w1(i10).p4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i92 < arrayList62.size()) {
                                                                 Pair pair3 = (Pair) arrayList62.get(i92);
-                                                                fj7Var32.a.add((Long) pair3.first);
-                                                                fj7Var32.b.add((Integer) pair3.second);
-                                                                fj7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ri7Var32.a.add((Long) pair3.first);
+                                                                ri7Var32.b.add((Integer) pair3.second);
+                                                                ri7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i92++;
                                                             }
                                                         }
-                                                        fj7Var32.b();
+                                                        ri7Var32.b();
                                                         break;
                                                 }
                                             }
@@ -463,41 +463,41 @@ public final /* synthetic */ class cg implements Runnable {
                 long j7 = this.c;
                 String str = (String) this.d;
                 int i8 = this.b;
-                uab uabVar = (uab) this.h;
+                v9b v9bVar = (v9b) this.h;
                 runnable.run();
-                u98.x(tL_starGiftUnique, j7 != 0 ? qo6.a0(null, null, 2131749521, str, dm3.r(i8, j7)) : qo6.a0(null, null, 2131749522, str), uabVar);
+                w88.x(tL_starGiftUnique, j7 != 0 ? oo6.a0(null, null, 2131749521, str, cm3.r(i8, j7)) : oo6.a0(null, null, 2131749522, str), v9bVar);
                 break;
             case 4:
-                mab mabVar = (mab) this.e;
+                n9b n9bVar = (n9b) this.e;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) this.f;
                 Boolean bool = (Boolean) this.d;
                 String str2 = (String) this.h;
                 int i9 = this.b;
                 long j8 = this.c;
-                mabVar.run();
-                u98.x(tL_starGiftUnique2, qo6.a0(null, null, bool.booleanValue() ? 2131749379 : 2131749380, str2), null);
+                n9bVar.run();
+                w88.x(tL_starGiftUnique2, oo6.a0(null, null, bool.booleanValue() ? 2131749379 : 2131749380, str2), null);
                 String str3 = tL_starGiftUnique2.slug;
                 if (!TextUtils.isEmpty(str3)) {
-                    an.i3(new ty1(i9, 0, j8, str3, true), u98.b[0]);
+                    an.i3(new sy1(i9, 0, j8, str3, true), w88.b[0]);
                     break;
                 }
                 break;
             case 5:
-                ((aa9) this.f).c((TLObject) this.e, (at7) this.d, this.c, this.b, (ArrayList) this.h);
+                ((b99) this.f).c((TLObject) this.e, (ms7) this.d, this.c, this.b, (ArrayList) this.h);
                 break;
             case 6:
-                ((qha) this.e).j((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
+                ((vja) this.e).j((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
                 break;
             default:
-                vh7 vh7Var = (vh7) this.e;
+                hh7 hh7Var = (hh7) this.e;
                 TLRPC.Message message = (TLRPC.Message) this.f;
                 String str4 = (String) this.d;
                 int[] iArr = (int[]) this.h;
                 int i10 = this.b;
                 long j9 = this.c;
-                HashMap hashMap2 = v6e.R;
+                HashMap hashMap2 = j5e.R;
                 if (hashMap2 != null) {
-                    hashMap2.remove(Integer.valueOf(v6e.v(vh7Var)));
+                    hashMap2.remove(Integer.valueOf(j5e.v(hh7Var)));
                 }
                 message.voiceTranscription = str4;
                 if (iArr.length <= 0) {
@@ -508,17 +508,17 @@ public final /* synthetic */ class cg implements Runnable {
                 message.voiceTranscriptionFinal = true;
                 message.voiceTranscriptionOpen = true;
                 message.voiceTranscriptionId = 0L;
-                v6e.u(vh7Var);
-                at7 b0 = at7.b0(i10);
-                b0.a.b(new k10((Object) b0, vh7Var.i1(), j9, (Object) message, (Object) str4, (byte) 6));
-                e38 f = e38.f(i10);
+                j5e.u(hh7Var);
+                ms7 b0 = ms7.b0(i10);
+                b0.a.b(new k10((Object) b0, hh7Var.i1(), j9, (Object) message, (Object) str4, (byte) 6));
+                q28 f = q28.f(i10);
                 Boolean bool2 = Boolean.TRUE;
-                f.k(e38.C1, vh7Var, null, null, bool2, bool2);
+                f.k(q28.C1, hh7Var, null, null, bool2, bool2);
                 int[] iArr2 = message.voiceTranscriptionWords;
-                TLRPC.Message message2 = vh7Var.k;
-                if (!TextUtils.isEmpty(str4) && message2 != null && !message2.transcribed && TextUtils.isEmpty(message2.message) && !vh7Var.r1 && vh7.d5(vh7Var.k)) {
-                    int i11 = vh7Var.K1;
-                    kq7 w1 = kq7.w1(i11);
+                TLRPC.Message message2 = hh7Var.k;
+                if (!TextUtils.isEmpty(str4) && message2 != null && !message2.transcribed && TextUtils.isEmpty(message2.message) && !hh7Var.r1 && hh7.d5(hh7Var.k)) {
+                    int i11 = hh7Var.K1;
+                    wp7 w1 = wp7.w1(i11);
                     TLRPC.Peer peer = message2.peer_id;
                     if (peer != null) {
                         long j10 = peer.channel_id;
@@ -526,25 +526,25 @@ public final /* synthetic */ class cg implements Runnable {
                             chat = w1.O0(Long.valueOf(j10));
                         }
                     }
-                    if (vh7Var.u(chat)) {
-                        a5d a5dVar = new a5d();
-                        a5dVar.peer = w1.n1(vh7.E0(vh7Var.k));
-                        a5dVar.id = vh7Var.i1();
-                        a5dVar.message = str4;
-                        a5dVar.transcribed = true;
+                    if (hh7Var.u(chat)) {
+                        s3d s3dVar = new s3d();
+                        s3dVar.peer = w1.n1(hh7.E0(hh7Var.k));
+                        s3dVar.id = hh7Var.i1();
+                        s3dVar.message = str4;
+                        s3dVar.transcribed = true;
                         if (iArr2 != null && iArr2.length >= 4) {
-                            a5dVar.transcription_timestamps = new ArrayList<>();
+                            s3dVar.transcription_timestamps = new ArrayList<>();
                             for (int i12 = 0; i12 + 3 < iArr2.length; i12 += 4) {
                                 TLRPC.TL_transcriptionTimestamp tL_transcriptionTimestamp = new TLRPC.TL_transcriptionTimestamp();
                                 tL_transcriptionTimestamp.offset = iArr2[i12];
                                 tL_transcriptionTimestamp.time_ms = iArr2[i12 + 2];
-                                a5dVar.transcription_timestamps.add(tL_transcriptionTimestamp);
+                                s3dVar.transcription_timestamps.add(tL_transcriptionTimestamp);
                             }
                         }
-                        if (a41.a) {
-                            mk4.b("saving local transcription of msg_id=" + a5dVar.id + " on the server");
+                        if (z31.a) {
+                            lk4.b("saving local transcription of msg_id=" + s3dVar.id + " on the server");
                         }
-                        ConnectionsManager.getInstance(i11).sendRequest(a5dVar, new x3b(w1, a5dVar, (byte) 22));
+                        ConnectionsManager.getInstance(i11).sendRequest(s3dVar, new z2b(w1, s3dVar, (byte) 21));
                         break;
                     }
                 }
@@ -552,9 +552,9 @@ public final /* synthetic */ class cg implements Runnable {
         }
     }
 
-    public /* synthetic */ cg(fj7 fj7Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
+    public /* synthetic */ cg(ri7 ri7Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 2;
-        this.f = fj7Var;
+        this.f = ri7Var;
         this.h = tL_error;
         this.e = tLObject;
         this.c = j;
@@ -562,19 +562,19 @@ public final /* synthetic */ class cg implements Runnable {
         this.d = chat;
     }
 
-    public /* synthetic */ cg(aa9 aa9Var, TLObject tLObject, at7 at7Var, long j, int i, ArrayList arrayList) {
+    public /* synthetic */ cg(b99 b99Var, TLObject tLObject, ms7 ms7Var, long j, int i, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.f = aa9Var;
+        this.f = b99Var;
         this.e = tLObject;
-        this.d = at7Var;
+        this.d = ms7Var;
         this.c = j;
         this.b = i;
         this.h = arrayList;
     }
 
-    public /* synthetic */ cg(qha qhaVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
+    public /* synthetic */ cg(vja vjaVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 6;
-        this.e = qhaVar;
+        this.e = vjaVar;
         this.f = arrayList;
         this.b = i;
         this.c = j;
@@ -592,21 +592,21 @@ public final /* synthetic */ class cg implements Runnable {
         this.c = j;
     }
 
-    public /* synthetic */ cg(Runnable runnable, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i, uab uabVar) {
+    public /* synthetic */ cg(Runnable runnable, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i, v9b v9bVar) {
         this.a = (byte) 3;
         this.e = runnable;
         this.f = tL_starGiftUnique;
         this.c = j;
         this.d = str;
         this.b = i;
-        this.h = uabVar;
+        this.h = v9bVar;
     }
 
-    public /* synthetic */ cg(TLObject tLObject, int i, z71 z71Var, d01 d01Var, long j, TLRPC.TL_error tL_error) {
+    public /* synthetic */ cg(TLObject tLObject, int i, y71 y71Var, d01 d01Var, long j, TLRPC.TL_error tL_error) {
         this.a = (byte) 0;
         this.e = tLObject;
         this.b = i;
-        this.f = z71Var;
+        this.f = y71Var;
         this.d = d01Var;
         this.c = j;
         this.h = tL_error;

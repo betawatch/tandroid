@@ -1,25 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Build;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class w31 {
-    public static final qm1 a = new qm1(-1, null, null, 0);
-    public static final int b = u7h.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = u7h.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final dy2 d = new dy2("BUFFERED", (byte) 3);
-    public static final dy2 e = new dy2("SHOULD_BUFFER", (byte) 3);
-    public static final dy2 f = new dy2("S_RESUMING_BY_RCV", (byte) 3);
-    public static final dy2 g = new dy2("RESUMING_BY_EB", (byte) 3);
-    public static final dy2 h = new dy2("POISONED", (byte) 3);
-    public static final dy2 i = new dy2("DONE_RCV", (byte) 3);
-    public static final dy2 j = new dy2("INTERRUPTED_SEND", (byte) 3);
-    public static final dy2 k = new dy2("INTERRUPTED_RCV", (byte) 3);
-    public static final dy2 l = new dy2("CHANNEL_CLOSED", (byte) 3);
-    public static final dy2 m = new dy2("SUSPEND", (byte) 3);
-    public static final dy2 n = new dy2("SUSPEND_NO_WAITER", (byte) 3);
-    public static final dy2 o = new dy2("FAILED", (byte) 3);
-    public static final dy2 p = new dy2("NO_RECEIVE_RESULT", (byte) 3);
-    public static final dy2 q = new dy2("CLOSE_HANDLER_CLOSED", (byte) 3);
-    public static final dy2 r = new dy2("CLOSE_HANDLER_INVOKED", (byte) 3);
-    public static final dy2 s = new dy2("NO_CLOSE_CAUSE", (byte) 3);
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            z1b.g(30);
+            z1b.g(31);
+            z1b.g(33);
+            z1b.g(1000000);
+        }
+    }
+
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
+        }
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
+                    }
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
 }

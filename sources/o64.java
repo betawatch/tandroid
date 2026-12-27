@@ -1,58 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class o64 extends oo9 {
-    public boolean i3;
-    public boolean j3;
-    public final /* synthetic */ j94 k3;
+public final class o64 extends ao9 {
+    public final /* synthetic */ i94 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o64(j94 j94Var, Context context) {
-        super(context, null);
-        this.k3 = j94Var;
+    public o64(i94 i94Var) {
+        this.a = i94Var;
     }
 
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        h13 e = h13.e();
-        j94 j94Var = this.k3;
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, j94Var.l0, j94Var.j2, this.r2);
-    }
-
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        j94 j94Var = this.k3;
-        if (j94Var.u0 && j94Var.r0.K > 1) {
-            this.i3 = true;
-            j94Var.m0.g1(0, 0);
-            j94Var.s0.setVisibility(0);
-            j94Var.t0.k(0, 0);
-            j94Var.u0 = false;
-            this.i3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        j94Var.k(true);
-    }
-
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.j3) {
+    @Override // ao9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
+        int U = RecyclerView.U(view);
+        i94 i94Var = this.a;
+        un9 adapter = i94Var.l0.getAdapter();
+        n84 n84Var = i94Var.r0;
+        if (adapter == n84Var && U == n84Var.M) {
+            rect.set(0, 0, 0, 0);
             return;
         }
-        this.k3.r0.f();
-        this.j3 = true;
-    }
-
-    @Override // oo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.i3) {
-            return;
+        if (U == 0) {
+            n84Var.getClass();
         }
-        super.requestLayout();
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = an.M(2.0f);
+        o84 o84Var = i94Var.m0;
+        n84Var.getClass();
+        rect.right = o84Var.C1(U) ? 0 : an.M(2.0f);
     }
 }

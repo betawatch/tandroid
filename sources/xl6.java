@@ -1,146 +1,107 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
-import android.util.Property;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class xl6 extends LinearLayout {
-    public final ArrayList a;
-    public RenderNode b;
-    public float c;
-    public wk5 d;
-    public Runnable e;
-    public int f;
-    public final m46 h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xl6 implements en9, yfe {
+    public final /* synthetic */ tk8 a;
 
-    public xl6(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new ArrayList();
-        this.h = new m46(this, (byte) 10);
-        setOrientation(1);
-        setGravity(80);
-        setPadding(an.M(22.0f), 0, an.M(22.0f), 0);
-        setClipToPadding(false);
-        LayoutTransition layoutTransition = new LayoutTransition();
-        layoutTransition.enableTransitionType(4);
-        layoutTransition.setDuration(320L);
-        d93 d93Var = d93.h;
-        layoutTransition.setInterpolator(4, d93Var);
-        layoutTransition.setInterpolator(0, d93Var);
-        layoutTransition.setInterpolator(1, d93Var);
-        Property property = View.ALPHA;
-        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat((Property<?, Float>) property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 0.6f, 1.0f)));
-        layoutTransition.setInterpolator(2, d93Var);
-        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, (Property<Object, Float>) property, 1.0f, 0.0f));
-        layoutTransition.setStartDelay(2, 0L);
-        layoutTransition.setStartDelay(0, 0L);
-        layoutTransition.setStartDelay(3, 0L);
-        layoutTransition.setStartDelay(1, 0L);
-        setLayoutTransition(layoutTransition);
+    public /* synthetic */ xl6(tk8 tk8Var) {
+        this.a = tk8Var;
     }
 
-    public final void a(int i, long j, long j2, String str, boolean z) {
-        wl6 wl6Var;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i2 = 0;
+    @Override // en9
+    public final void d(float f, float f2, int i, View view) {
+        int i2;
+        int i3;
+        int i4;
+        tk8 tk8Var = this.a;
+        cw cwVar = tk8Var.c;
+        ArrayList arrayList = tk8Var.r;
+        nm6 nm6Var = ((lm6) view).f;
+        int i5 = tk8Var.R;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
         while (true) {
-            if (i2 >= size) {
-                wl6Var = null;
+            if (i7 >= nm6Var.f.size()) {
                 break;
             }
-            Object obj = arrayList.get(i2);
-            i2++;
-            wl6Var = (wl6) obj;
-            if (wl6Var.a == j2) {
+            mm6 mm6Var = (mm6) nm6Var.f.get(i7);
+            long j = mm6Var.g;
+            if (j > 0 && currentTime - mm6Var.d <= es5.b(i5, (int) j, 0)) {
+                hashSet.add(Integer.valueOf(mm6Var.a));
+            }
+            i7++;
+        }
+        wm6 wm6Var = tk8Var.T;
+        long m = wm6Var != null ? wm6Var.m() : 0L;
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 >= arrayList.size()) {
+                i3 = -1;
                 break;
             }
-        }
-        if (wl6Var == null) {
-            if (str.trim().isEmpty()) {
-                return;
+            mm6 mm6Var2 = (mm6) arrayList.get(i8);
+            if (mm6Var2.b || !mm6Var2.e || mm6Var2.g >= m) {
+                if (!hashSet.contains(Integer.valueOf(mm6Var2.a)) || (tk8Var.x == nm6Var.b && (i4 = tk8Var.y) != 0 && mm6Var2.a >= i4)) {
+                    i9++;
+                }
             }
-            wl6Var = new wl6(this, getContext(), j2);
-            TLObject f2 = kq7.w1(i).f2(j);
-            String k = f2 instanceof TLRPC.User ? zfe.k((TLRPC.User) f2, true) : f2 instanceof TLRPC.Chat ? ((TLRPC.Chat) f2).title : "";
-            je0 je0Var = new je0((krd) null);
-            je0Var.o(f2);
-            wl6Var.d.T(f2, je0Var, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k);
-            spannableStringBuilder.setSpan(new ice(an.o()), 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) "  ");
-            wl6Var.x = spannableStringBuilder.length();
-            wl6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
-            arrayList.add(wl6Var);
-            addView(wl6Var, tzg.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
-            while (arrayList.size() > 3) {
-                View view = (wl6) arrayList.get(0);
-                arrayList.remove(view);
-                removeView(view);
-            }
+            i8++;
         }
-        wl6Var.f.e(wl6Var.x, -1, str.trim());
-        wl6Var.b = z;
-        wl6Var.c = SystemClock.uptimeMillis();
-        Runnable runnable = this.h;
-        removeCallbacks(runnable);
-        if (arrayList.isEmpty()) {
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                mm6 mm6Var3 = (mm6) arrayList.get(i6);
+                if (mm6Var3.b || !mm6Var3.e || mm6Var3.g >= m) {
+                    if (hashSet.contains(Integer.valueOf(mm6Var3.a))) {
+                        i2 = mm6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
             return;
         }
-        postDelayed(runnable, 500L);
+        tk8Var.x = nm6Var.b;
+        tk8Var.y = i2;
+        tk8Var.H = true;
+        zn9 itemAnimator = cwVar.getItemAnimator();
+        cwVar.setItemAnimator(null);
+        tk8Var.d.h1(i9, cwVar.getHeight() / 2, true);
+        tk8Var.e.g(i9);
+        cwVar.setItemAnimator(itemAnimator);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float height = getHeight();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
-                height = Math.min(height, childAt.getY() - an.M(6.0f));
-            }
-        }
-        int max = Math.max(0, Math.round(getHeight() - height));
-        if (max != this.f) {
-            this.f = max;
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                post(runnable);
-            }
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // yfe
+    public final Object h(Integer num, Object obj) {
+        return this.a.f((Long) obj);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    @Override // en9
+    public final boolean u(View view) {
         return false;
     }
 
-    public int getContentHeight() {
-        return this.f;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.h);
-    }
-
-    public void setOnContentHeightChanged(Runnable runnable) {
-        this.e = runnable;
+    @Override // en9
+    public final void q(View view, float f, float f2) {
     }
 }

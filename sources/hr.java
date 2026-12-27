@@ -4,19 +4,19 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hr {
     public final TextView a;
-    public final bl3 b;
+    public final al3 b;
 
     public hr(TextView textView) {
         this.a = textView;
-        this.b = new bl3(textView);
+        this.b = new al3(textView);
     }
 
     public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, lj9.i, i, 0);
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, li9.i, i, 0);
         try {
             boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
             obtainStyledAttributes.recycle();
@@ -28,10 +28,10 @@ public final class hr {
     }
 
     public final void b(boolean z) {
-        ((csg) this.b.b).b(z);
+        ((sqg) this.b.b).b(z);
     }
 
     public final void c(boolean z) {
-        ((csg) this.b.b).c(z);
+        ((sqg) this.b.b).c(z);
     }
 }

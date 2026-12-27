@@ -1,17 +1,25 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vmc extends tmc {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.reactionsNotModified";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1334846497);
-    }
+public abstract class vmc extends TLObject {
+    public long bot_id;
+    public String credentials_title;
+    public String currency;
+    public int date;
+    public String description;
+    public TLRPC.TL_paymentRequestedInfo info;
+    public TLRPC.TL_invoice invoice;
+    public TLRPC.WebDocument photo;
+    public long provider_id;
+    public m7c shipping;
+    public long tip_amount;
+    public String title;
+    public long total_amount;
+    public String transaction_id;
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 }

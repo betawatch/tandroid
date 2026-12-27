@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class uj0 implements vk6 {
-    public final vk6 a;
+public final class uj0 implements tk6 {
+    public final tk6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public uj0(vk6 vk6Var) {
-        this.a = vk6Var;
+    public uj0(tk6 tk6Var) {
+        this.a = tk6Var;
     }
 
-    @Override // vk6
-    public final void G0(int i, int i2) {
+    @Override // tk6
+    public final void F0(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
             this.d += i2;
@@ -31,19 +31,19 @@ public final class uj0 implements vk6 {
         if (b == 0) {
             return;
         }
-        vk6 vk6Var = this.a;
+        tk6 tk6Var = this.a;
         if (b == 1) {
-            vk6Var.h0(this.c, this.d);
+            tk6Var.g0(this.c, this.d);
         } else if (b == 2) {
-            vk6Var.G0(this.c, this.d);
+            tk6Var.F0(this.c, this.d);
         } else if (b == 3) {
-            vk6Var.o1(this.c, this.d);
+            tk6Var.n1(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // vk6
-    public final void h0(int i, int i2) {
+    @Override // tk6
+    public final void g0(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
             int i4 = this.d;
@@ -59,8 +59,8 @@ public final class uj0 implements vk6 {
         this.b = (byte) 1;
     }
 
-    @Override // vk6
-    public final void o1(int i, int i2) {
+    @Override // tk6
+    public final void n1(int i, int i2) {
         int i3;
         int i4;
         int i5;
@@ -75,7 +75,7 @@ public final class uj0 implements vk6 {
         }
     }
 
-    @Override // vk6
+    @Override // tk6
     public final void y(int i, int i2) {
         a();
         this.a.y(i, i2);

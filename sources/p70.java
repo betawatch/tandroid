@@ -4,36 +4,36 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class p70 extends c4 {
-    public static final Parcelable.Creator<p70> CREATOR = new gsf(26);
-    public final bj4 a;
-    public final qoh b;
-    public final hge c;
-    public final pth d;
-    public final shf e;
-    public final dif f;
-    public final arh h;
-    public final uif n;
-    public final wc5 r;
-    public final yjf s;
-    public final imf w;
-    public final fjf x;
+    public static final Parcelable.Creator<p70> CREATOR = new rqf(26);
+    public final aj4 a;
+    public final bnh b;
+    public final vee c;
+    public final ash d;
+    public final dgf e;
+    public final ogf f;
+    public final lph h;
+    public final fhf n;
+    public final vc5 r;
+    public final jif s;
+    public final tkf w;
+    public final qhf x;
 
-    public p70(bj4 bj4Var, qoh qohVar, hge hgeVar, pth pthVar, shf shfVar, dif difVar, arh arhVar, uif uifVar, wc5 wc5Var, yjf yjfVar, imf imfVar, fjf fjfVar) {
-        this.a = bj4Var;
-        this.c = hgeVar;
-        this.b = qohVar;
-        this.d = pthVar;
-        this.e = shfVar;
-        this.f = difVar;
-        this.h = arhVar;
-        this.n = uifVar;
-        this.r = wc5Var;
-        this.s = yjfVar;
-        this.w = imfVar;
-        this.x = fjfVar;
+    public p70(aj4 aj4Var, bnh bnhVar, vee veeVar, ash ashVar, dgf dgfVar, ogf ogfVar, lph lphVar, fhf fhfVar, vc5 vc5Var, jif jifVar, tkf tkfVar, qhf qhfVar) {
+        this.a = aj4Var;
+        this.c = veeVar;
+        this.b = bnhVar;
+        this.d = ashVar;
+        this.e = dgfVar;
+        this.f = ogfVar;
+        this.h = lphVar;
+        this.n = fhfVar;
+        this.r = vc5Var;
+        this.s = jifVar;
+        this.w = tkfVar;
+        this.x = qhfVar;
     }
 
     public final boolean equals(Object obj) {
@@ -41,7 +41,7 @@ public final class p70 extends c4 {
             return false;
         }
         p70 p70Var = (p70) obj;
-        return a3h.a(this.a, p70Var.a) && a3h.a(this.b, p70Var.b) && a3h.a(this.c, p70Var.c) && a3h.a(this.d, p70Var.d) && a3h.a(this.e, p70Var.e) && a3h.a(this.f, p70Var.f) && a3h.a(this.h, p70Var.h) && a3h.a(this.n, p70Var.n) && a3h.a(this.r, p70Var.r) && a3h.a(this.s, p70Var.s) && a3h.a(this.w, p70Var.w) && a3h.a(this.x, p70Var.x);
+        return m1h.a(this.a, p70Var.a) && m1h.a(this.b, p70Var.b) && m1h.a(this.c, p70Var.c) && m1h.a(this.d, p70Var.d) && m1h.a(this.e, p70Var.e) && m1h.a(this.f, p70Var.f) && m1h.a(this.h, p70Var.h) && m1h.a(this.n, p70Var.n) && m1h.a(this.r, p70Var.r) && m1h.a(this.s, p70Var.s) && m1h.a(this.w, p70Var.w) && m1h.a(this.x, p70Var.x);
     }
 
     public final int hashCode() {
@@ -60,29 +60,29 @@ public final class p70 extends c4 {
         String valueOf9 = String.valueOf(this.r);
         String valueOf10 = String.valueOf(this.s);
         String valueOf11 = String.valueOf(this.w);
-        StringBuilder m = ayb.m("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
-        qz6.w(m, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
-        qz6.w(m, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
-        qz6.w(m, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
-        qz6.w(m, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
+        StringBuilder m = uwb.m("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
+        cz6.w(m, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
+        cz6.w(m, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
+        cz6.w(m, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
+        cz6.w(m, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
         return w50.k(m, valueOf11, "}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 2, this.a, i);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.k(parcel, 4, this.c, i);
-        g6h.k(parcel, 5, this.d, i);
-        g6h.k(parcel, 6, this.e, i);
-        g6h.k(parcel, 7, this.f, i);
-        g6h.k(parcel, 8, this.h, i);
-        g6h.k(parcel, 9, this.n, i);
-        g6h.k(parcel, 10, this.r, i);
-        g6h.k(parcel, 11, this.s, i);
-        g6h.k(parcel, 12, this.w, i);
-        g6h.k(parcel, 13, this.x, i);
-        g6h.s(parcel, r);
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 2, this.a, i);
+        s4h.k(parcel, 3, this.b, i);
+        s4h.k(parcel, 4, this.c, i);
+        s4h.k(parcel, 5, this.d, i);
+        s4h.k(parcel, 6, this.e, i);
+        s4h.k(parcel, 7, this.f, i);
+        s4h.k(parcel, 8, this.h, i);
+        s4h.k(parcel, 9, this.n, i);
+        s4h.k(parcel, 10, this.r, i);
+        s4h.k(parcel, 11, this.s, i);
+        s4h.k(parcel, 12, this.w, i);
+        s4h.k(parcel, 13, this.x, i);
+        s4h.s(parcel, r);
     }
 }

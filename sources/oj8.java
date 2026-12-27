@@ -1,204 +1,62 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class oj8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final /* synthetic */ p d;
+public final class oj8 extends LinearLayout implements ypd {
+    public final nj6 a;
+    public final nj6 b;
+    public final /* synthetic */ qj8 c;
 
-    public oj8(p pVar) {
-        this.d = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oj8(qj8 qj8Var, Context context) {
+        super(context);
+        bqd bqdVar;
+        bqd bqdVar2;
+        this.c = qj8Var;
+        setOrientation(1);
+        int i = fqd.X5;
+        xj8 xj8Var = qj8Var.t0;
+        hrd.h(i, xj8Var.getResourceProvider(), this);
+        vg0 vg0Var = new vg0(getContext());
+        vg0Var.setImageDrawable(new qi9(R.raw.utyan_draw, an.M(120.0f), an.M(120.0f)));
+        addView(vg0Var, hyg.t(q28.E1, q28.E1, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i2 = fqd.s6;
+        bqdVar = ((e) xj8Var).resourceProvider;
+        nj6 a = q7h.a(context2, 14.0f, i2, false, bqdVar);
+        this.a = a;
+        a.setGravity(17);
+        a.setText(oo6.M0(!qj8Var.q0 ? 2131749960 : 2131749959, null));
+        addView(a, hyg.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i3 = fqd.Rc;
+        bqdVar2 = ((e) xj8Var).resourceProvider;
+        nj6 a2 = q7h.a(context3, 14.0f, i3, false, bqdVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(an.K2(an.S2(oo6.M0(2131749961, null), -1, 0, new e28(this, (byte) 22), null), true, an.M(2.6666667f), an.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        addView(a2, hyg.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        int i3;
-        w23 w23Var;
-        p pVar = this.d;
-        if (pVar.s0) {
-            return;
-        }
-        boolean z = true;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[1];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        if (this.a == 3) {
-            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
-            selectionStart--;
-        }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i4 = 0;
-        while (i4 < obj.length()) {
-            int i5 = i4 + 1;
-            String substring = obj.substring(i4, i5);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
-            }
-            i4 = i5;
-        }
-        pVar.s0 = true;
-        qsd.X(pVar.f[1], ord.A6, pVar.c1);
-        if (sb.length() > 4) {
-            sb.setLength(4);
-        }
-        if (sb.length() < 2) {
-            this.b = false;
-        }
-        if (!this.b) {
-            if (sb.length() == 1) {
-                int intValue = Utilities.z(sb.toString()).intValue();
-                if (intValue != 1 && intValue != 0) {
-                    sb.insert(0, "0");
-                    selectionStart++;
-                }
-            } else if (sb.length() == 2) {
-                int intValue2 = Utilities.z(sb.toString()).intValue();
-                if (intValue2 > 12 || intValue2 == 0) {
-                    qsd.X(pVar.f[1], ord.j7, pVar.c1);
-                } else {
-                    z = false;
-                }
-                selectionStart++;
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                pVar.s0 = false;
-            }
-            z = false;
-            if (!z) {
-            }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.s0 = false;
-        }
-        int i6 = sb.length() > 2 ? 2 : 1;
-        String[] strArr = new String[i6];
-        strArr[0] = sb.substring(0, 2);
-        if (i6 == 2) {
-            strArr[1] = sb.substring(2);
-        }
-        if (sb.length() == 4 && i6 == 2) {
-            int intValue3 = Utilities.z(strArr[0]).intValue();
-            int intValue4 = Utilities.z(strArr[1]).intValue() + 2000;
-            Calendar calendar = Calendar.getInstance();
-            i = ((e) pVar).currentAccount;
-            if (mfe.h(i).d().startsWith("7") || ((w23Var = pVar.E0) != null && w23Var.c.equals("7"))) {
-                i2 = 2022;
-                i3 = 1;
-            } else {
-                i2 = calendar.get(1);
-                i3 = calendar.get(2) + 1;
-            }
-            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
-                qsd.X(pVar.f[1], ord.j7, pVar.c1);
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                pVar.s0 = false;
-            }
-            z = false;
-            if (!z) {
-            }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.s0 = false;
-        }
-        int intValue5 = Utilities.z(strArr[0]).intValue();
-        if (intValue5 > 12 || intValue5 == 0) {
-            qsd.X(pVar.f[1], ord.j7, pVar.c1);
-            if (!z && sb.length() == 4) {
-                pVar.f[pVar.m0 ? (char) 2 : (char) 3].requestFocus();
-            }
-            if (sb.length() == 2) {
-                if (sb.length() > 2 && sb.charAt(2) != '/') {
-                    sb.insert(2, '/');
-                }
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                }
-                pVar.s0 = false;
-            }
-            sb.append('/');
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.s0 = false;
-        }
-        z = false;
-        if (!z) {
-            pVar.f[pVar.m0 ? (char) 2 : (char) 3].requestFocus();
-        }
-        if (sb.length() == 2) {
-        }
-        selectionStart++;
-        editTextBoldCursor.setText(sb);
-        if (selectionStart >= 0) {
-        }
-        pVar.s0 = false;
+    @Override // ypd
+    public final void updateColors() {
+        xj8 xj8Var = this.c.t0;
+        setBackgroundColor(xj8Var.getThemedColor(fqd.X5));
+        this.a.setTextColor(xj8Var.getThemedColor(fqd.s6));
+        int i = fqd.Rc;
+        int themedColor = xj8Var.getThemedColor(i);
+        nj6 nj6Var = this.b;
+        nj6Var.setTextColor(themedColor);
+        nj6Var.setLinkTextColor(xj8Var.getThemedColor(i));
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
-            this.a = 1;
-            return;
-        }
-        if (i2 != 1 || i3 != 0) {
-            this.a = -1;
-            return;
-        }
-        if (charSequence.charAt(i) != '/' || i <= 0) {
-            this.a = 2;
-            return;
-        }
-        this.b = false;
-        this.a = 3;
-        this.c = i - 1;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

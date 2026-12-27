@@ -1,68 +1,69 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qd3 implements zn9, ve {
-    public final /* synthetic */ ud3 a;
+public final class qd3 extends v81 {
+    public final /* synthetic */ rd3 i0;
 
-    public /* synthetic */ qd3(ud3 ud3Var) {
-        this.a = ud3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qd3(rd3 rd3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.i0 = rd3Var;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // v81
+    public final int b() {
+        return q28.s3;
+    }
+
+    @Override // v81
+    public final void c(int i, boolean z) {
         int i2;
-        int i3;
-        int i4;
-        ud3 ud3Var = this.a;
-        xd3 xd3Var = ud3Var.z3;
-        ArrayList arrayList = ud3Var.q3;
-        arrayList.clear();
-        int i5 = 0;
+        td3 td3Var = (td3) this.i0.e;
+        if (!z) {
+            td3Var.u1();
+            return;
+        }
+        if (i < 0 || i >= td3Var.r3.length) {
+            return;
+        }
+        int i3 = 0;
         while (true) {
-            td3[] td3VarArr = ud3Var.r3;
-            if (i5 >= td3VarArr.length) {
-                i2 = ((e) xd3Var).currentAccount;
-                ilb.c(i2).l(0);
-                i3 = ((e) xd3Var).currentAccount;
-                ilb.c(i3).l(1);
-                i4 = ((e) xd3Var).currentAccount;
-                ilb.c(i4).l(2);
-                ud3Var.i3 = true;
-                ud3Var.L1();
-                ud3Var.M1(true);
-                return;
+            sd3[] sd3VarArr = td3Var.r3;
+            i2 = -1;
+            if (i3 >= sd3VarArr.length) {
+                i3 = -1;
+                break;
+            } else if (sd3VarArr[i3].d == i) {
+                break;
+            } else {
+                i3++;
             }
-            td3 td3Var = td3VarArr[i5];
-            if (td3Var.c > 0) {
-                arrayList.add(Integer.valueOf(td3Var.d));
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 < td3Var.n3.size()) {
+                od3 od3Var = (od3) td3Var.n3.get(i4);
+                if (od3Var != null && od3Var.a == 2 && od3Var.h == i3) {
+                    i2 = i4;
+                    break;
+                }
+                i4++;
+            } else {
+                break;
             }
-            i5++;
+        }
+        if (i2 >= 0) {
+            td3Var.l1(new uf(i2, (byte) 3), 0, true);
+        } else {
+            td3Var.u1();
         }
     }
 
-    @Override // zn9
-    public final int run() {
-        ud3 ud3Var = this.a;
-        ArrayList arrayList = ud3Var.n3;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            }
-            if (((pd3) arrayList.get(i)).a == 5) {
-                break;
-            }
-            i++;
-        }
-        if (i < 0) {
-            return -1;
-        }
-        ud3Var.k3.g1(i, an.M(60.0f));
-        return i;
+    @Override // v81
+    public final int d() {
+        return 10;
     }
 }

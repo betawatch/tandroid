@@ -2,19 +2,19 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class j60 {
-    public final cx4 a;
-    public final q06 b;
-    public final awd c;
-    public final xc7 d;
+    public final bx4 a;
+    public final o06 b;
+    public final nud c;
+    public final jc7 d;
 
-    public j60(ira iraVar) {
-        this.a = (cx4) iraVar.b;
-        this.b = (q06) iraVar.c;
-        this.c = (awd) iraVar.d;
-        this.d = (xc7) iraVar.e;
+    public j60(jqa jqaVar) {
+        this.a = (bx4) jqaVar.b;
+        this.b = (o06) jqaVar.c;
+        this.c = (nud) jqaVar.d;
+        this.d = (jc7) jqaVar.e;
     }
 
     public final boolean equals(Object obj) {
@@ -30,9 +30,9 @@ public final class j60 {
 
     public final int hashCode() {
         int hashCode = this.a.hashCode() * 961;
-        q06 q06Var = this.b;
-        int hashCode2 = (this.c.hashCode() + ((hashCode + (q06Var == null ? 0 : q06Var.hashCode())) * 31)) * 31;
-        xc7 xc7Var = this.d;
-        return hashCode2 + (xc7Var != null ? xc7Var.hashCode() : 0);
+        o06 o06Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (o06Var == null ? 0 : o06Var.hashCode())) * 31)) * 31;
+        jc7 jc7Var = this.d;
+        return hashCode2 + (jc7Var != null ? jc7Var.hashCode() : 0);
     }
 }

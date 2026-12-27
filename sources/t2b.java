@@ -1,132 +1,118 @@
 // default package
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class t2b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public sn8[] i;
-    public Set j;
-    public cr6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+public final class t2b implements f50 {
+    public long b;
+    public long c;
+    public b50 d;
+    public b50 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public ByteBuffer h;
+    public long i;
+    public long j;
+    public boolean k;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new s2b(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    @Override // f50
+    public final boolean c() {
+        return this.k && this.i >= this.j && !this.h.hasRemaining();
     }
 
-    public final Intent b() {
-        return this.c[r1.length - 1];
+    @Override // f50
+    public final ByteBuffer d() {
+        if (this.k && !this.h.hasRemaining()) {
+            long j = this.i;
+            long j2 = this.j;
+            if (j < j2) {
+                long j3 = (j2 - j) * this.d.d;
+                v2h.q(j3 >= 0);
+                if (this.g.capacity() == 0) {
+                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
+                }
+                this.g.clear();
+                if (j3 < this.g.capacity()) {
+                    this.g.limit((int) j3);
+                }
+                this.i += this.g.remaining() / this.d.d;
+                return this.g;
+            }
+        }
+        ByteBuffer byteBuffer = this.h;
+        this.h = f50.a;
+        return byteBuffer;
     }
 
-    public final ShortcutInfo c() {
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(gxg.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            sn8[] sn8VarArr = this.i;
-            if (sn8VarArr != null && sn8VarArr.length > 0) {
-                int length = sn8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    sn8 sn8Var = this.i[i];
-                    sn8Var.getClass();
-                    personArr[i] = fq.G(sn8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
+    @Override // f50
+    public final void e(d50 d50Var) {
+        b50 b50Var = this.e;
+        this.d = b50Var;
+        long j = this.c;
+        this.b = j;
+        this.j = ufe.s(b50Var.a, j);
+        this.i = 0L;
+        ByteBuffer byteBuffer = f50.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.h = byteBuffer;
+        this.k = false;
+        v2h.q(!isActive() || d50Var.a == 0);
+    }
+
+    @Override // f50
+    public final void f(ByteBuffer byteBuffer) {
+        if (byteBuffer.hasRemaining()) {
+            this.i += byteBuffer.remaining() / this.d.d;
+            int remaining = byteBuffer.remaining();
+            if (this.f.capacity() < remaining) {
+                this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
+            } else {
+                this.f.clear();
             }
-            cr6 cr6Var = this.k;
-            if (cr6Var != null) {
-                intents.setLocusId(cr6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            sn8[] sn8VarArr2 = this.i;
-            if (sn8VarArr2 != null && sn8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", sn8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    sn8 sn8Var2 = this.i[i];
-                    sn8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = sn8Var2.a;
-                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
-                    persistableBundle4.putString("uri", sn8Var2.c);
-                    persistableBundle4.putString("key", sn8Var2.d);
-                    persistableBundle4.putBoolean("isBot", sn8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", sn8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
-                }
-            }
-            cr6 cr6Var2 = this.k;
-            if (cr6Var2 != null) {
-                this.n.putString("extraLocusId", cr6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
+            this.f.put(byteBuffer).flip();
+            this.h = this.f;
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+    }
+
+    @Override // f50
+    public final b50 g(b50 b50Var) {
+        if (!ufe.P(b50Var.c)) {
+            throw new e50(b50Var);
         }
-        return intents.build();
+        this.e = b50Var;
+        return b50Var;
+    }
+
+    @Override // f50
+    public final void h() {
+        this.k = true;
+    }
+
+    @Override // f50
+    public final boolean isActive() {
+        return (this.d.equals(b50.e) || this.b == -9223372036854775807L) ? false : true;
+    }
+
+    @Override // f50
+    public final void reset() {
+        b50 b50Var = b50.e;
+        this.e = b50Var;
+        this.d = b50Var;
+        this.j = 0L;
+        this.b = -9223372036854775807L;
+        this.c = -9223372036854775807L;
+        this.i = 0L;
+        ByteBuffer byteBuffer = f50.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.k = false;
+    }
+
+    @Override // f50
+    public final long i(long j) {
+        return j;
     }
 }

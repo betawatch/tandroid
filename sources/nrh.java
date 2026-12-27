@@ -1,54 +1,48 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nrh extends rrh {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public abstract class nrh extends jjf implements Set {
+    public transient nph f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // rrh
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) zsh.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) zsh.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof lrh ? new jrh(size) : ((list2 instanceof ish) && (list2 instanceof wqh)) ? ((wqh) list2).zzg(size) : new ArrayList(size);
-            zsh.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                zsh.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof xsh) {
-                xsh xshVar = (xsh) list2;
-                jrh jrhVar = new jrh(xshVar.size() + size);
-                jrhVar.addAll(jrhVar.b.size(), xshVar);
-                zsh.i(obj, j, jrhVar);
-                arrayList = jrhVar;
-            } else if ((list2 instanceof ish) && (list2 instanceof wqh)) {
-                wqh wqhVar = (wqh) list2;
-                if (!((dph) wqhVar).a) {
-                    list2 = wqhVar.zzg(list2.size() + size);
-                    zsh.i(obj, j, list2);
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
                 }
+            } catch (ClassCastException | NullPointerException unused) {
             }
-            list2 = arrayList;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        if (size2 > 0) {
-            list = list2;
+        return i;
+    }
+
+    public final nph l() {
+        nph nphVar = this.f;
+        if (nphVar != null) {
+            return nphVar;
         }
-        zsh.i(obj, j, list);
+        dsh dshVar = new dsh((sff) this);
+        this.f = dshVar;
+        return dshVar;
     }
 }

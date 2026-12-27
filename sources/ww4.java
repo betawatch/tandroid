@@ -1,19 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ww4 implements tw4 {
-    public final mw4 a;
-    public final mw4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-    public ww4(mw4 mw4Var, mw4 mw4Var2, int i, int i2, String str) {
-        this.a = mw4Var;
-        this.b = mw4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ww4 {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final boolean c;
+
+    public ww4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
+        } else {
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        }
+        this.c = z;
+    }
+
+    public static ww4 a(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                arrayList.add(bundle2 != null ? new t77(bundle2) : null);
+            }
+        }
+        return new ww4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        z = true;
+                    } else {
+                        t77 t77Var = (t77) list.get(i);
+                        if (t77Var != null && t77Var.e()) {
+                            i++;
+                        }
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public ww4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
+    }
+
+    public ww4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
     }
 }

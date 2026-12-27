@@ -1,184 +1,171 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_agent;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class uzb {
-    public CharSequence A;
-    public CharSequence B;
-    public final /* synthetic */ vzb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public mf7 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uzb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    public uzb(vzb vzbVar, Menu menu) {
-        this.E = vzbVar;
-        this.a = menu;
+    public /* synthetic */ uzb(byte b) {
+        this.a = b;
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
-        }
-    }
-
-    public final void b(MenuItem menuItem) {
-        vzb vzbVar = this.E;
-        Context context = vzbVar.c;
-        boolean z = false;
-        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
-        }
-        if (this.y != null) {
-            if (context.isRestricted()) {
-                dld.b("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-            Object obj = vzbVar.d;
-            if (obj == null) {
-                obj = vzb.a(context);
-                vzbVar.d = obj;
-            }
-            String str = this.y;
-            tzb tzbVar = new tzb();
-            tzbVar.b = obj;
-            Class<?> cls = obj.getClass();
-            try {
-                tzbVar.c = cls.getMethod(str, tzb.d);
-                menuItem.setOnMenuItemClickListener(tzbVar);
-            } catch (Exception e) {
-                StringBuilder p = g19.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                p.append(cls.getName());
-                InflateException inflateException = new InflateException(p.toString());
-                inflateException.initCause(e);
-                throw inflateException;
-            }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof lf7) {
-                lf7 lf7Var = (lf7) menuItem;
-                lf7Var.x = (lf7Var.x & (-5)) | 4;
-            } else if (menuItem instanceof pf7) {
-                pf7 pf7Var = (pf7) menuItem;
-                wzb wzbVar = pf7Var.c;
-                try {
-                    Method method = pf7Var.d;
-                    if (method == null) {
-                        method = wzbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        pf7Var.d = method;
-                    }
-                    method.invoke(wzbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        q0c q0cVar = null;
+        d1c d1cVar = null;
+        l5c l5cVar = null;
+        b1c b1cVar = null;
+        p7c p7cVar = null;
+        tgc tgcVar = null;
+        e5c e5cVar = null;
+        yec yecVar = null;
+        TLObject n5cVar = null;
+        c2c c2cVar = null;
+        l8c l8cVar = null;
+        r4c r4cVar = null;
+        p1c p1cVar = null;
+        switch (this.a) {
+            case 1:
+                if (302717625 != i) {
+                    int i2 = q0c.a;
+                } else {
+                    q0cVar = new q0c();
                 }
-            }
-        }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, vzb.e, vzbVar.a));
-            z = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (z) {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            } else {
-                menuItem.setActionView(i2);
-            }
-        }
-        mf7 mf7Var = this.z;
-        if (mf7Var != null) {
-            if (menuItem instanceof wzb) {
-                ((wzb) menuItem).a(mf7Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z2 = menuItem instanceof wzb;
-        if (z2) {
-            ((wzb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z2) {
-            ((wzb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z2) {
-            ((wzb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z2) {
-            ((wzb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z2) {
-                ((wzb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                z20.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z2) {
-                ((wzb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                z20.m(menuItem, colorStateList);
-            }
+                return (q0c) TLObject.TLdeserialize("businessWeeklyOpen", q0cVar, inputSerializedData, i, z);
+            case 2:
+                int i3 = o1c.a;
+                if (i == -709641735) {
+                    p1c p1cVar2 = new p1c();
+                    p1cVar2.emoticons = new ArrayList<>();
+                    p1cVar = p1cVar2;
+                } else if (i == 594408994) {
+                    q1c q1cVar = new q1c();
+                    q1cVar.emoticons = new ArrayList<>();
+                    p1cVar = q1cVar;
+                }
+                return (o1c) TLObject.TLdeserialize("EmojiKeyword", p1cVar, inputSerializedData, i, z);
+            case 3:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.LangPackString.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                if (2030298073 != i) {
+                    int i4 = r4c.a;
+                } else {
+                    r4cVar = new r4c();
+                }
+                return (r4c) TLObject.TLdeserialize("messageReportOption", r4cVar, inputSerializedData, i, z);
+            case 7:
+                if (-305282981 != i) {
+                    int i5 = l8c.a;
+                } else {
+                    l8cVar = new l8c();
+                }
+                return (l8c) TLObject.TLdeserialize("topPeer", l8cVar, inputSerializedData, i, z);
+            case 8:
+                if (-373643672 != i) {
+                    int i6 = c2c.a;
+                } else {
+                    c2cVar = new c2c();
+                }
+                return (c2c) TLObject.TLdeserialize("folderPeer", c2cVar, inputSerializedData, i, z);
+            case 9:
+                int i7 = m5c.a;
+                if (i == -901375139) {
+                    n5cVar = new n5c();
+                } else if (i == -118740917) {
+                    n5cVar = new o5c();
+                }
+                return (m5c) TLObject.TLdeserialize("PeerLocated", n5cVar, inputSerializedData, i, z);
+            case 10:
+                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return a6c.a(inputSerializedData, i, z);
+            case 12:
+                if (-1083010565 != i) {
+                    int i8 = yec.a;
+                } else {
+                    yecVar = new yec();
+                }
+                return (yec) TLObject.TLdeserialize("videoMessageTrackEvent", yecVar, inputSerializedData, i, z);
+            case 13:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                if (-1738457409 != i) {
+                    int i9 = e5c.a;
+                } else {
+                    e5cVar = new e5c();
+                }
+                return (e5c) TLObject.TLdeserialize("passkey", e5cVar, inputSerializedData, i, z);
+            case 17:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                if (-707511254 != i) {
+                    int i10 = tgc.a;
+                } else {
+                    tgcVar = new tgc();
+                }
+                return (tgc) TLObject.TLdeserialize("agentModel", tgcVar, inputSerializedData, i, z);
+            case 21:
+                return TL_agent.agentProvider.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return j0c.a(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                if (1124938064 != i) {
+                    int i11 = p7c.a;
+                } else {
+                    p7cVar = new p7c();
+                }
+                return (p7c) TLObject.TLdeserialize("sponsoredMessageReportOption", p7cVar, inputSerializedData, i, z);
+            case 26:
+                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                if (2078997125 != i) {
+                    int i12 = b1c.a;
+                } else {
+                    b1cVar = new b1c();
+                }
+                return (b1c) TLObject.TLdeserialize("communityPeerRequest", b1cVar, inputSerializedData, i, z);
+            case 28:
+                if (-386039788 != i) {
+                    int i13 = l5c.a;
+                } else {
+                    l5cVar = new l5c();
+                }
+                return (l5c) TLObject.TLdeserialize("peerBlocked", l5cVar, inputSerializedData, i, z);
+            default:
+                if (496600883 != i) {
+                    int i14 = d1c.a;
+                } else {
+                    d1cVar = new d1c();
+                }
+                return (d1c) TLObject.TLdeserialize("contactBirthday", d1cVar, inputSerializedData, i, z);
         }
     }
 }

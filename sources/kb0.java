@@ -3,7 +3,7 @@
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class kb0 implements lz {
     public byte a;
@@ -34,7 +34,7 @@ public final class kb0 implements lz {
         if (((xb0) this.e) == null) {
             sb.append(" device");
         }
-        dld.b(sw2.o("Missing required properties:", sb));
+        ujd.b(rw2.o("Missing required properties:", sb));
         return null;
     }
 
@@ -42,20 +42,20 @@ public final class kb0 implements lz {
     public final int b(x50 x50Var) {
         if (this.a == 2) {
             long j = this.b / 1000;
-            x50Var.a = ghe.b0(Math.min(((td4) this.f).j(), j), j);
+            x50Var.a = ufe.b0(Math.min(((sd4) this.f).j(), j), j);
         }
         return this.a;
     }
 
     @Override // lz
-    public final x06 e() {
+    public final v06 e() {
         jr jrVar = new jr(4);
-        ta7 ta7Var = (ta7) this.e;
-        String str = (String) ta7Var.c;
+        fa7 fa7Var = (fa7) this.e;
+        String str = (String) fa7Var.c;
         if (str != null) {
             jrVar.x(1, str);
         }
-        String str2 = (String) ta7Var.d;
+        String str2 = (String) fa7Var.d;
         if (str2 != null) {
             jrVar.x(2, str2);
         }
@@ -64,20 +64,20 @@ public final class kb0 implements lz {
 
     @Override // lz
     public final void release() {
-        ((td4) this.f).h1();
+        ((sd4) this.f).h1();
         this.a = (byte) 0;
     }
 
     @Override // lz
     public final void start() {
-        td4 td4Var = (td4) this.f;
-        kj0 d = ((vh3) this.g).d(((l14) this.d).a);
-        td4Var.B1();
+        sd4 sd4Var = (sd4) this.f;
+        kj0 d = ((uh3) this.g).d(((k14) this.d).a);
+        sd4Var.B1();
         List singletonList = Collections.singletonList(d);
-        td4Var.B1();
-        td4Var.B1();
-        td4Var.p1(-1, -9223372036854775807L, singletonList, true);
-        td4Var.d();
+        sd4Var.B1();
+        sd4Var.B1();
+        sd4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        sd4Var.d();
         this.a = (byte) 1;
     }
 }

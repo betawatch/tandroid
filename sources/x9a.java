@@ -1,31 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class x9a extends c4 {
-    public static final Parcelable.Creator<x9a> CREATOR = new ltg((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+public final class x9a {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.k(parcel, 4, this.c, i);
-        long j = this.d;
-        g6h.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        g6h.c(parcel, 6, this.e);
-        g6h.s(parcel, r);
-        this.c = null;
+    public x9a(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || x9a.class != obj.getClass()) {
+            return false;
+        }
+        x9a x9aVar = (x9a) obj;
+        return this.a == x9aVar.a && this.c == x9aVar.c && this.b == x9aVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.c;
+        return i + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

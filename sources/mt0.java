@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class mt0 extends Drawable implements o00 {
     public final Paint a;
@@ -41,23 +41,23 @@ public final class mt0 extends Drawable implements o00 {
         paint2.setColor(-1);
         Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
         this.f = mutate;
-        int v0 = ord.v0(null, ord.F5, false);
+        int v0 = fqd.v0(null, fqd.F5, false);
         this.h = v0;
         mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        je0 je0Var = new je0((krd) null);
+        je0 je0Var = new je0((bqd) null);
         je0Var.q(user);
         imageReceiver.T(user, je0Var, null);
         imageReceiver.p0(an.M(25.0f));
-        je0 je0Var2 = new je0((krd) null);
+        je0 je0Var2 = new je0((bqd) null);
         je0Var2.q(user2);
         imageReceiver2.T(user2, je0Var2, null);
         imageReceiver2.p0(an.M(25.0f));
     }
 
     @Override // o00
-    public final void a(tj9 tj9Var) {
-        this.e.o0(tj9Var);
-        this.d.o0(tj9Var);
+    public final void a(ti9 ti9Var) {
+        this.e.o0(ti9Var);
+        this.d.o0(ti9Var);
     }
 
     @Override // o00
@@ -75,8 +75,8 @@ public final class mt0 extends Drawable implements o00 {
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        int i = ord.F5;
-        int v0 = ord.v0(null, i, false);
+        int i = fqd.F5;
+        int v0 = fqd.v0(null, i, false);
         Paint paint = this.b;
         paint.setColor(v0);
         float M = an.M(136.0f) / 2.0f;
@@ -90,7 +90,7 @@ public final class mt0 extends Drawable implements o00 {
         float M4 = an.M(16.0f) + bounds.centerY();
         canvas.drawCircle(centerX, M4, an.M(14.0f), paint);
         canvas.drawCircle(centerX, M4, an.M(12.0f), this.c);
-        int v02 = ord.v0(null, i, false);
+        int v02 = fqd.v0(null, i, false);
         int i2 = this.h;
         Drawable drawable = this.f;
         if (v02 != i2) {

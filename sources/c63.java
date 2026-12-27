@@ -1,56 +1,39 @@
 // default package
 
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c63 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a73 b;
+    public final /* synthetic */ i63 b;
 
-    public /* synthetic */ c63(a73 a73Var, byte b) {
+    public /* synthetic */ c63(i63 i63Var, byte b) {
         this.a = b;
-        this.b = a73Var;
+        this.b = i63Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        a73 a73Var = this.b;
+        i63 i63Var = this.b;
         switch (b) {
             case 0:
-                a73Var.v(new m53((CharSequence) null, (byte) 2));
-                break;
-            case 1:
-                a73Var.v(new m53((CharSequence) null, (byte) 2));
-                break;
-            case 2:
-                a73Var.onResult(null);
-                break;
-            case 3:
-                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(a73Var);
-                break;
-            case 4:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(a73Var);
-                break;
-            case 5:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(a73Var);
-                break;
-            case 6:
-                a73Var.onResult(null);
-                break;
-            case 7:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(a73Var);
-                break;
-            case 8:
-                a73Var.onResult(null);
-                break;
-            case 9:
-                a73Var.v(new q45("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                break;
+                z63 z63Var = i63Var.f;
+                if (z63Var != null) {
+                    z63Var.v(new l53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    g46.f("callback");
+                    throw null;
+                }
             default:
-                a73Var.v(new q45("No provider data returned.", (byte) 2));
-                break;
+                z63 z63Var2 = i63Var.f;
+                if (z63Var2 != null) {
+                    z63Var2.v(new l53("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    g46.f("callback");
+                    throw null;
+                }
         }
     }
 }

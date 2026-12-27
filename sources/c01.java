@@ -6,15 +6,15 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class c01 extends DrawableWrapper {
     public final /* synthetic */ byte a = 0;
     public Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c01(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, e4a e4aVar) {
-        super(e4aVar);
+    public c01(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, f3a f3aVar) {
+        super(f3aVar);
         this.b = scrollSlidingTextTabStrip;
     }
 

@@ -1,46 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class pif extends sb5 {
-    public final Context F;
+public final class pif {
+    public static final pif a;
+    public static final /* synthetic */ pif[] b;
 
-    public pif(tl4 tl4Var, yb5 yb5Var, zb5 zb5Var, Context context, Looper looper) {
-        super(45, tl4Var, yb5Var, zb5Var, context, looper);
-        this.F = context;
+    static {
+        pif pifVar = new pif("DEFAULT", 0);
+        a = pifVar;
+        b = new pif[]{pifVar, new pif("SIGNED", 1), new pif("FIXED", 2)};
     }
 
-    @Override // aj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof bog ? (bog) queryLocalInterface : new bog(iBinder);
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override // aj0
-    public final boolean x() {
-        return true;
+    public static pif[] values() {
+        return (pif[]) b.clone();
     }
 }

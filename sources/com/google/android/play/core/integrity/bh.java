@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 final class bh extends bm {
     final /* synthetic */ Bundle a;
@@ -25,9 +25,9 @@ final class bh extends bm {
         this.e = bnVar;
     }
 
-    @Override // scf
+    @Override // dbf
     public final void b() {
-        qcf qcfVar;
+        bbf bbfVar;
         at atVar;
         if (bn.l(this.e)) {
             a(new StandardIntegrityException(-2, null));
@@ -35,25 +35,25 @@ final class bh extends bm {
         }
         try {
             bn bnVar = this.e;
-            hbf hbfVar = bnVar.a;
-            ecf ecfVar = (ecf) hbfVar.n;
+            s9f s9fVar = bnVar.a;
+            paf pafVar = (paf) s9fVar.n;
             Bundle bundle = this.a;
             atVar = bnVar.e;
-            as a = atVar.a(this.b, this.c, hbfVar);
-            ccf ccfVar = (ccf) ecfVar;
-            ccfVar.getClass();
+            as a = atVar.a(this.b, this.c, s9fVar);
+            naf nafVar = (naf) pafVar;
+            nafVar.getClass();
             Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken(ccfVar.c);
-            int i = ybf.a;
+            obtain.writeInterfaceToken(nafVar.c);
+            int i = jaf.a;
             obtain.writeInt(1);
             bundle.writeToParcel(obtain, 0);
             obtain.writeStrongBinder(a);
-            ccfVar.b(obtain, 6);
+            nafVar.b(obtain, 6);
         } catch (RemoteException e) {
             bn bnVar2 = this.e;
             int i2 = this.d;
-            qcfVar = bnVar2.b;
-            qcfVar.a(e, "requestAndShowDialog(%s)", Integer.valueOf(i2));
+            bbfVar = bnVar2.b;
+            bbfVar.a(e, "requestAndShowDialog(%s)", Integer.valueOf(i2));
             this.c.trySetException(new StandardIntegrityException(-100, e));
         }
     }

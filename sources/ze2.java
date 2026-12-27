@@ -1,58 +1,26 @@
 // default package
 
-import android.content.Context;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ze2 extends FrameLayout implements hrd {
-    public final pga a;
-    public final RadialProgressView b;
-    public final krd c;
-    public final gra d;
-    public float e;
-    public int f;
+public final class ze2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final /* synthetic */ af2 b;
 
-    public ze2(Context context, krd krdVar) {
-        super(context);
-        this.c = krdVar;
-        this.d = new gra(krdVar);
-        pga pgaVar = new pga(this, context);
-        this.a = pgaVar;
-        pgaVar.setWillNotDraw(false);
-        addView(pgaVar, tzg.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, krdVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(an.M(28.0f));
-        radialProgressView.setProgressColor(ord.u0(ord.h1(krdVar) ? ord.Ea : ord.Tc, krdVar));
-        pgaVar.addView(radialProgressView, tzg.e(32, 32, 17));
+    public ze2(af2 af2Var, TLRPC.User user) {
+        this.b = af2Var;
+        this.a = user;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(44.0f), TLObject.FLAG_30));
-    }
-
-    public void setProgressVisible(boolean z) {
-        this.a.setVisibility(z ? 0 : 4);
-    }
-
-    @Override // hrd
-    public final void updateColors() {
-        krd krdVar = this.c;
-        try {
-            this.b.setProgressColor(ord.u0(ord.h1(krdVar) ? ord.Ea : ord.Tc, krdVar));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        vf2 vf2Var = this.b.a;
+        of2 of2Var = vf2Var.rb;
+        if (of2Var != null) {
+            of2Var.W(vf2Var, this.a, 0.0f, 0.0f);
         }
-    }
-
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

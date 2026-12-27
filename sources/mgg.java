@@ -1,116 +1,83 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class mgg extends kbf implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient qfg n;
+public final class mgg {
+    public static final jr6 i = new jr6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final qra a;
+    public final hof b;
+    public final chf c;
+    public Long e;
+    public f8e g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
 
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        po6.j("collection too large");
-        return 0;
+    public mgg(Context context, zi4 zi4Var, qra qraVar, hof hofVar, chf chfVar) {
+        this.a = qraVar;
+        this.b = hofVar;
+        this.c = chfVar;
     }
 
-    public static mgg z(int i, Object... objArr) {
-        if (i == 0) {
-            return ajg.J;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            obj.getClass();
-            return new mjg(obj);
-        }
-        int y = y(i);
-        Object[] objArr2 = new Object[y];
-        int i2 = y - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                yaf.i(ayb.i(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = bfh.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
+    public final void a(final deh dehVar, final int i2) {
+        this.f.execute(new Runnable() { // from class: f9g
+            /* JADX WARN: Removed duplicated region for block: B:13:0x0075  */
+            /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
+            @Override // java.lang.Runnable
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public final void run() {
+                hc0 hc0Var;
+                f8e f8eVar;
+                beh n = deh.n(dehVar);
+                mgg mggVar = mgg.this;
+                String str = mggVar.d;
+                n.c();
+                deh.v((deh) n.b, str);
+                n.c();
+                deh.w((deh) n.b, str);
+                Long l = mggVar.e;
+                if (l != null) {
+                    int longValue = (int) l.longValue();
+                    n.c();
+                    deh.x((deh) n.b, longValue);
                 }
-                if (!obj3.equals(obj2)) {
-                    a++;
+                deh dehVar2 = (deh) n.a();
+                byte b = mggVar.h;
+                int i3 = b - 1;
+                hc0 hc0Var2 = null;
+                if (b == 0) {
+                    throw null;
+                }
+                short s = i2;
+                if (i3 != 0) {
+                    if (i3 == 1) {
+                        hc0Var = new hc0(Integer.valueOf(s - 1), dehVar2, q29.a, null);
+                    }
+                    mgg.i.b("analytics event: %s", hc0Var2);
+                    t2h.h(hc0Var2);
+                    f8eVar = mggVar.g;
+                    if (f8eVar == null) {
+                        f8eVar.a(hc0Var2, new mvd((byte) 8));
+                        return;
+                    }
+                    return;
+                }
+                hc0Var = new hc0(Integer.valueOf(s - 1), dehVar2, q29.b, null);
+                hc0Var2 = hc0Var;
+                mgg.i.b("analytics event: %s", hc0Var2);
+                t2h.h(hc0Var2);
+                f8eVar = mggVar.g;
+                if (f8eVar == null) {
                 }
             }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new mjg(obj4);
-        }
-        if (y(i4) < y / 2) {
-            return z(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new ajg(i3, i2, i4, objArr, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof mgg) && (this instanceof ajg) && (((mgg) obj) instanceof ajg) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+        });
     }
 }

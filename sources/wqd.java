@@ -1,48 +1,71 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wqd {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+public final class wqd extends ond {
+    public int H;
+    public float I;
+    public ValueAnimator J;
+    public Layout x;
+    public float y;
 
-    public wqd(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public final void d(String str, boolean z) {
+        ValueAnimator valueAnimator = this.J;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.J = null;
+        }
+        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
+            this.x = null;
+            this.H = -1;
+            this.I = 1.0f;
+            getTextView().setAlpha(1.0f);
+            setText(str);
+            return;
+        }
+        this.x = getTextView().getLayout();
+        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
+        this.H = getHeight();
+        this.I = 0.0f;
+        setText(str);
+        getTextView().setAlpha(0.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.J = ofFloat;
+        ofFloat.setDuration(420L);
+        this.J.setInterpolator(uj7.O);
+        this.J.addUpdateListener(new zqb(this, (byte) 6));
+        this.J.addListener(new xbb(this, (byte) 13));
+        this.J.start();
     }
 
-    public wqd(ArrayList arrayList, dr1 dr1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = dr1Var;
-        this.e = null;
-        this.f = null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Layout layout = this.x;
+        if (layout == null || this.I >= 1.0f) {
+            return;
+        }
+        TextPaint paint = layout.getPaint();
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) ((1.0f - this.I) * alpha));
+        canvas.save();
+        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
+        this.x.draw(canvas);
+        canvas.restore();
+        paint.setAlpha(alpha);
     }
 
-    public wqd(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override // ond, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.H >= 0) {
+            setMeasuredDimension(getMeasuredWidth(), Math.round(an.Y1(this.I, this.H, getMeasuredHeight())));
+        }
     }
 }

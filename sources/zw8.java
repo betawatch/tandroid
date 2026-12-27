@@ -1,201 +1,48 @@
 // default package
 
-import android.os.Looper;
-import android.view.SurfaceHolder;
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public interface zw8 {
-    int A();
-
-    void A0(int i, l67 l67Var);
-
-    rme B();
-
-    Looper B0();
-
-    void C();
-
-    void C0();
-
-    float D();
-
-    void D0(l67 l67Var);
-
-    void E();
-
-    void E0();
-
-    c20 F();
-
-    boolean F0();
-
-    void G(int i, boolean z);
-
-    e6e G0();
-
-    el3 H();
-
-    long H0();
-
-    void I();
-
-    void I0(int i);
-
-    void J(int i, int i2);
-
-    void J0();
-
-    void K(int i);
-
-    void K0();
-
-    int L();
-
-    void L0();
-
-    void M(e6e e6eVar);
-
-    t67 M0();
-
-    boolean N();
-
-    void N0(List list);
-
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    cd4 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a(jw8 jw8Var);
-
-    void a0();
-
-    void b();
-
-    long b0();
-
-    void c(long j);
-
-    boolean c0();
-
-    void d();
-
-    void d0();
-
-    void e(float f);
-
-    void e0(int i);
-
-    boolean f();
-
-    g6e f0();
-
-    boolean g();
-
-    t67 g0();
-
-    long getDuration();
-
-    int h();
-
-    g93 h0();
-
-    void i();
-
-    void i0(c20 c20Var, boolean z);
-
-    long j();
-
-    void j0(t67 t67Var);
-
-    jw8 k();
-
-    int k0();
-
-    int l();
-
-    int l0();
-
-    boolean m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(xw8 xw8Var);
-
-    vw8 q();
-
-    void q0(l67 l67Var);
-
-    void r(l67 l67Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    l67 u();
-
-    boolean u0();
-
-    void v(boolean z);
-
-    int v0();
-
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(xw8 xw8Var);
-
-    awd y0();
-
-    long z();
-
-    boolean z0();
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class zw8 extends vw8 {
+    public final f17 b;
+    public final woa c;
+
+    public zw8(woa woaVar) {
+        mz5 mz5Var;
+        this.c = woaVar;
+        f17 f17Var = woaVar.y;
+        this.b = f17Var;
+        this.a.p0(an.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.n0(0, 0, true);
+        String str = f17Var.g;
+        int i = f17Var.C;
+        if (str != null) {
+            mz5Var = mz5.g(str);
+        } else {
+            String str2 = f17Var.c;
+            if (str2 != null) {
+                mz5Var = mz5.g(str2);
+            } else if (f17Var.I == null) {
+                imageReceiver.f();
+                mz5Var = null;
+            } else if (!f17Var.b || f17Var.d()) {
+                StringBuilder l = uwb.l(i, "thumb://", ":");
+                l.append(f17Var.I);
+                mz5Var = mz5.g(l.toString());
+                imageReceiver.n0(f17Var.J, f17Var.K, true);
+            } else {
+                StringBuilder l2 = uwb.l(i, "vthumb://", ":");
+                l2.append(f17Var.I);
+                mz5Var = mz5.g(l2.toString());
+            }
+        }
+        mz5 mz5Var2 = mz5Var;
+        if (mz5Var2 != null) {
+            imageReceiver.c0(mz5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
+        }
+    }
 }

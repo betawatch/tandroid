@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xb0 extends j43 {
+public final class xb0 extends i43 {
     public final Double a;
     public final int b;
     public final boolean c;
@@ -23,11 +23,11 @@ public final class xb0 extends j43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j43) {
-            j43 j43Var = (j43) obj;
+        if (obj instanceof i43) {
+            i43 i43Var = (i43) obj;
             Double d = this.a;
-            if (d != null ? d.equals(((xb0) j43Var).a) : ((xb0) j43Var).a == null) {
-                xb0 xb0Var = (xb0) j43Var;
+            if (d != null ? d.equals(((xb0) i43Var).a) : ((xb0) i43Var).a == null) {
+                xb0 xb0Var = (xb0) i43Var;
                 if (this.b == xb0Var.b && this.c == xb0Var.c && this.d == xb0Var.d && this.e == xb0Var.e && this.f == xb0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class xb0 extends j43 {
         sb.append(", ramUsed=");
         sb.append(this.e);
         sb.append(", diskUsed=");
-        return qz6.q(sb, this.f, "}");
+        return cz6.q(sb, this.f, "}");
     }
 }

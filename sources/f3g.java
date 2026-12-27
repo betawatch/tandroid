@@ -1,16 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class f3g {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return x5b.g(new x5b(str, list));
+public final class f3g implements f68 {
+    public static final f3g a = new f3g();
+
+    static {
+        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        po6.j("applicationId cannot be null");
-        return null;
+        throw null;
     }
 }

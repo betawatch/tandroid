@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i08 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y08 b;
-    public final /* synthetic */ u08 c;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-    public /* synthetic */ i08(y08 y08Var, u08 u08Var, byte b) {
-        this.a = b;
-        this.b = y08Var;
-        this.c = u08Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class i08 extends l69 implements t66 {
+    private final Path b;
+    public final Matrix c;
+
+    public i08(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u08 u08Var = this.c;
-        y08 y08Var = this.b;
-        switch (b) {
-            case 0:
-                y08Var.z1(u08Var);
-                break;
-            default:
-                y08Var.getClass();
-                u08Var.K = null;
-                g2d g2dVar = new g2d();
-                g2dVar.max_position = u08Var.J;
-                y08Var.getConnectionsManager().sendRequest(g2dVar, new c08(y08Var, (byte) 1));
-                break;
+    @Override // t66
+    public final void e(r66 r66Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof eo0)) {
+            return;
         }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((eo0) getBackground()).m().transform(matrix, this.b);
+        r66Var.a(this.b);
     }
 }

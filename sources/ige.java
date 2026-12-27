@@ -1,46 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public enum ige implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
+public final class ige {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static ige c;
+    public final vt7 a;
 
-    public static final Parcelable.Creator<ige> CREATOR = new klf((byte) 21);
-    public final String a;
-
-    ige(String str) {
-        this.a = str;
+    public ige(vt7 vt7Var) {
+        this.a = vt7Var;
     }
 
-    public static ige a(String str) {
-        for (ige igeVar : values()) {
-            if (str.equals(igeVar.a)) {
-                return igeVar;
-            }
+    public final boolean a(ad0 ad0Var) {
+        if (TextUtils.isEmpty(ad0Var.c)) {
+            return true;
         }
-        throw new eof(qz6.n("User verification requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        long j = ad0Var.f + ad0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
     }
 }

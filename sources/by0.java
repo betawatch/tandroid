@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.List;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class by0 implements DownloadListener {
     public final /* synthetic */ cy0 a;
@@ -26,8 +26,8 @@ public final class by0 implements DownloadListener {
     */
     public final void onDownloadStart(String str, String str2, String str3, String str4, long j) {
         String guessFileName;
-        StringBuilder m = ayb.m("onDownloadStart ", str, " ", str2, " ");
-        qz6.w(m, str3, " ", str4, " ");
+        StringBuilder m = uwb.m("onDownloadStart ", str, " ", str2, " ");
+        cz6.w(m, str3, " ", str4, " ");
         m.append(j);
         String sb = m.toString();
         cy0 cy0Var = this.a;
@@ -46,23 +46,23 @@ public final class by0 implements DownloadListener {
             }
             guessFileName = URLUtil.guessFileName(str, str3, str4);
             String V = an.V(guessFileName);
-            yn7 yn7Var = new yn7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
-            if (cx3.q(mfe.w0).c(8, j)) {
-                yn7Var.run();
+            jn7 jn7Var = new jn7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
+            if (bx3.q(aee.w0).c(8, j)) {
+                jn7Var.run();
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cy0Var.getContext());
             df dfVar = alertDialog$Builder.a;
-            dfVar.V = qo6.M0(2131742276, null);
-            dfVar.X = an.X2(j > 0 ? qo6.a0(null, null, 2131742277, V, an.j0(j, false, false)) : qo6.a0(null, null, 2131742278, V));
-            alertDialog$Builder.j(qo6.M0(2131742275, null), new tg0(yn7Var, (byte) 17));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+            dfVar.V = oo6.M0(2131742276, null);
+            dfVar.X = an.X2(j > 0 ? oo6.a0(null, null, 2131742277, V, an.j0(j, false, false)) : oo6.a0(null, null, 2131742278, V));
+            alertDialog$Builder.j(oo6.M0(2131742275, null), new tg0(jn7Var, (byte) 17));
+            alertDialog$Builder.g(oo6.M0(2131752532, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().d(-2);
             if (textView != null) {
-                qsd.X(textView, ord.k7, null);
+                hrd.X(textView, fqd.k7, null);
             }
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 }

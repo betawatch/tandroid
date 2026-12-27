@@ -3,22 +3,22 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class zzeh {
     private final Application zza;
-    private final qx7 zzb = new sx7();
+    private final cx7 zzb = new ex7();
     private zzeq zzc;
-    private final ef6 zzd;
+    private final cf6 zzd;
 
     public zzeh(Application application) {
         this.zza = application;
         int i = zzby.zza;
-        this.zzd = wzg.b(zzef.zza);
+        this.zzd = iyg.b(zzef.zza);
         zzdp.zza(application);
     }
 
-    public static /* synthetic */ Object zzd(zzeh zzehVar, String str, long j, zzdw zzdwVar, zzdq zzdqVar, p13 p13Var, int i, Object obj) {
+    public static /* synthetic */ Object zzd(zzeh zzehVar, String str, long j, zzdw zzdwVar, zzdq zzdqVar, o13 o13Var, int i, Object obj) {
         if ((i & 8) != 0) {
             zzdqVar = zzdq.zza;
         }
@@ -26,7 +26,7 @@ public final class zzeh {
         if ((i & 2) != 0) {
             j = 10000;
         }
-        return zzehVar.zzc(str, j, null, zzdqVar2, p13Var);
+        return zzehVar.zzc(str, j, null, zzdqVar2, o13Var);
     }
 
     public static final /* synthetic */ void zzf(zzeh zzehVar, long j) {
@@ -50,11 +50,11 @@ public final class zzeh {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzc(String str, long j, zzdw zzdwVar, zzdq zzdqVar, p13 p13Var) {
+    public final Object zzc(String str, long j, zzdw zzdwVar, zzdq zzdqVar, o13 o13Var) {
         zzea zzeaVar;
         Object obj;
         int i;
-        l23 l23Var;
+        k23 k23Var;
         String str2;
         zzdq zzdqVar2;
         long j2;
@@ -63,63 +63,63 @@ public final class zzeh {
         int i2;
         int i3;
         try {
-            if (p13Var instanceof zzea) {
-                zzeaVar = (zzea) p13Var;
+            if (o13Var instanceof zzea) {
+                zzeaVar = (zzea) o13Var;
                 int i4 = zzeaVar.zzg;
                 if ((i4 & TLObject.FLAG_31) != 0) {
                     zzeaVar.zzg = i4 - TLObject.FLAG_31;
                     zzea zzeaVar2 = zzeaVar;
                     obj = zzeaVar2.zze;
                     i = zzeaVar2.zzg;
-                    l23Var = l23.a;
+                    k23Var = k23.a;
                     if (i != 0) {
-                        q5h.b(obj);
-                        qx7 qx7Var = this.zzb;
+                        c4h.b(obj);
+                        cx7 cx7Var = this.zzb;
                         str2 = str;
                         zzeaVar2.zza = str2;
                         zzeaVar2.zzb = null;
                         zzdqVar2 = zzdqVar;
                         zzeaVar2.zzh = zzdqVar2;
-                        zzeaVar2.zzc = qx7Var;
+                        zzeaVar2.zzc = cx7Var;
                         j2 = j;
                         zzeaVar2.zzd = j2;
                         zzeaVar2.zzg = 1;
-                        sx7 sx7Var = (sx7) qx7Var;
-                        if (sx7Var.d(zzeaVar2) != l23Var) {
-                            obj2 = sx7Var;
+                        ex7 ex7Var = (ex7) cx7Var;
+                        if (ex7Var.d(zzeaVar2) != k23Var) {
+                            obj2 = ex7Var;
                         }
-                        return l23Var;
+                        return k23Var;
                     }
                     if (i != 1) {
                         if (i != 2) {
-                            dld.b("call to 'resume' before 'invoke' with coroutine");
+                            ujd.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        obj3 = (qx7) zzeaVar2.zza;
+                        obj3 = (cx7) zzeaVar2.zza;
                         try {
-                            q5h.b(obj);
+                            c4h.b(obj);
                             zzeq zzeqVar = (zzeq) obj;
-                            ((sx7) obj3).f(null);
+                            ((ex7) obj3).f(null);
                             return zzeqVar;
                         } catch (Throwable th) {
                             th = th;
-                            ((sx7) obj3).f(null);
+                            ((ex7) obj3).f(null);
                             throw th;
                         }
                     }
                     long j3 = zzeaVar2.zzd;
-                    Object obj4 = (qx7) zzeaVar2.zzc;
+                    Object obj4 = (cx7) zzeaVar2.zzc;
                     zzdq zzdqVar3 = zzeaVar2.zzh;
                     String str3 = (String) zzeaVar2.zza;
-                    q5h.b(obj);
+                    c4h.b(obj);
                     obj2 = obj4;
                     zzdqVar2 = zzdqVar3;
                     str2 = str3;
                     j2 = j3;
-                    if (!i46.a(zzdqVar2, zzdq.zza)) {
+                    if (!g46.a(zzdqVar2, zzdq.zza)) {
                         i3 = 3;
                     } else {
-                        if (!i46.a(zzdqVar2, zzdq.zzb)) {
+                        if (!g46.a(zzdqVar2, zzdq.zzb)) {
                             i2 = 2;
                             zzed zzedVar = new zzed(this, str2, null, zzdqVar2, j2, null);
                             zzeaVar2.zza = obj2;
@@ -128,13 +128,13 @@ public final class zzeh {
                             zzeaVar2.zzc = null;
                             zzeaVar2.zzg = 2;
                             obj = zzedVar.invoke(new zzhh(str2, i2), zzeaVar2);
-                            if (obj != l23Var) {
+                            if (obj != k23Var) {
                                 obj3 = obj2;
                                 zzeq zzeqVar2 = (zzeq) obj;
-                                ((sx7) obj3).f(null);
+                                ((ex7) obj3).f(null);
                                 return zzeqVar2;
                             }
-                            return l23Var;
+                            return k23Var;
                         }
                         i3 = 4;
                     }
@@ -146,12 +146,12 @@ public final class zzeh {
                     zzeaVar2.zzc = null;
                     zzeaVar2.zzg = 2;
                     obj = zzedVar2.invoke(new zzhh(str2, i2), zzeaVar2);
-                    if (obj != l23Var) {
+                    if (obj != k23Var) {
                     }
-                    return l23Var;
+                    return k23Var;
                 }
             }
-            if (!i46.a(zzdqVar2, zzdq.zza)) {
+            if (!g46.a(zzdqVar2, zzdq.zza)) {
             }
             i2 = i3;
             zzed zzedVar22 = new zzed(this, str2, null, zzdqVar2, j2, null);
@@ -161,20 +161,20 @@ public final class zzeh {
             zzeaVar2.zzc = null;
             zzeaVar2.zzg = 2;
             obj = zzedVar22.invoke(new zzhh(str2, i2), zzeaVar2);
-            if (obj != l23Var) {
+            if (obj != k23Var) {
             }
-            return l23Var;
+            return k23Var;
         } catch (Throwable th2) {
             th = th2;
             obj3 = obj2;
-            ((sx7) obj3).f(null);
+            ((ex7) obj3).f(null);
             throw th;
         }
-        zzeaVar = new zzea(this, p13Var);
+        zzeaVar = new zzea(this, o13Var);
         zzea zzeaVar22 = zzeaVar;
         obj = zzeaVar22.zze;
         i = zzeaVar22.zzg;
-        l23Var = l23.a;
+        k23Var = k23.a;
         if (i != 0) {
         }
     }

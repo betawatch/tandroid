@@ -4,17 +4,17 @@ import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cv implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
-    public final /* synthetic */ a38 c;
+    public final /* synthetic */ m28 c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ cv(a38 a38Var, Object obj, float f, byte b) {
+    public /* synthetic */ cv(m28 m28Var, Object obj, float f, byte b) {
         this.a = b;
-        this.c = a38Var;
+        this.c = m28Var;
         this.d = obj;
         this.b = f;
     }
@@ -24,21 +24,21 @@ public final /* synthetic */ class cv implements Runnable {
         byte b = this.a;
         float f = this.b;
         Object obj = this.d;
-        a38 a38Var = this.c;
+        m28 m28Var = this.c;
         switch (b) {
             case 0:
-                o oVar = (o) a38Var;
-                y66 y66Var = (y66) obj;
+                o oVar = (o) m28Var;
+                w66 w66Var = (w66) obj;
                 oVar.l0.Q.c(true, 0.0f);
-                y66Var.p = new gv(oVar, f, (byte) 0);
-                y66Var.c0();
+                w66Var.p = new gv(oVar, f, (byte) 0);
+                w66Var.c0();
                 break;
             default:
-                MediaController mediaController = (MediaController) a38Var;
-                vh7 vh7Var = (vh7) obj;
+                MediaController mediaController = (MediaController) m28Var;
+                hh7 hh7Var = (hh7) obj;
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
                 if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
-                    if (mediaController.K(vh7Var)) {
+                    if (mediaController.K(hh7Var)) {
                         mediaController.f0(mediaController.y0, f);
                     }
                     mediaController.m0.g0();

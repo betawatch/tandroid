@@ -1,43 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rx2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jhe b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ TLRPC.TL_error d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ rx2(jhe jheVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = jheVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public /* synthetic */ rx2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        jhe jheVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                jheVar.a(tLObject, tL_error);
+                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
                 break;
             case 1:
-                jheVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
-                break;
-            case 2:
-                jheVar.a(tLObject instanceof TL_fragment.TL_collectibleInfo ? (TL_fragment.TL_collectibleInfo) tLObject : null, tL_error);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
                 break;
             default:
-                jheVar.a(tLObject, tL_error);
+                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
                 break;
         }
+    }
+
+    public /* synthetic */ rx2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

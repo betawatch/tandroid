@@ -1,56 +1,19 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zk9 extends LinearLayout {
-    public boolean a;
+public final class zk9 extends gia {
+    public final /* synthetic */ bl9 e;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        vk9 vk9Var = null;
-        if (this.a) {
-            i3 = 0;
-        } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof dl9) {
-                    vk9Var = ((dl9) getChildAt(i4)).e;
-                    if (vk9Var.getAdapter().b() == vk9Var.getChildCount()) {
-                        int childCount = vk9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            vk9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(an.M(1000.0f), 0), i2);
-                            if (vk9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = vk9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += an.M(16.0f);
-                    }
-                }
-            }
-        }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < an.M(240.0f)) {
-            size = an.M(240.0f);
-        }
-        if (size > an.M(280.0f)) {
-            size = an.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (vk9Var != null) {
-            for (int i6 = 0; i6 < vk9Var.getChildCount(); i6++) {
-                vk9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zk9(bl9 bl9Var, yk9 yk9Var) {
+        super(yk9Var);
+        this.e = bl9Var;
+    }
+
+    @Override // gia, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

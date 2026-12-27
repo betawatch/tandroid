@@ -1,15 +1,12 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public interface xca {
-    void a(float f);
-
-    void d(int i, boolean z);
-
-    void f();
-
-    boolean p1(int i, View view);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class xca extends nwa {
+    @Override // nwa
+    public final boolean d(hh7 hh7Var) {
+        return MediaController.x().Q(hh7Var);
+    }
 }

@@ -8,132 +8,132 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class kj0 {
     public final ArrayList a = new ArrayList(1);
     public final HashSet b = new HashSet(1);
     public final jr c = new jr((Object) new CopyOnWriteArrayList(), 0, (Object) null, (byte) 10);
-    public final cy3 d = new cy3(new CopyOnWriteArrayList(), 0, null);
+    public final by3 d = new by3(new CopyOnWriteArrayList(), 0, null);
     public Looper e;
-    public awd f;
-    public ex8 g;
-    public qf3 h;
+    public nud f;
+    public ew8 g;
+    public pf3 h;
 
-    public abstract boolean a(l67 l67Var);
+    public abstract boolean a(x57 x57Var);
 
-    public final jr b(xc7 xc7Var) {
-        return new jr(this.c.d, 0, (Object) xc7Var, (byte) 10);
+    public final jr b(jc7 jc7Var) {
+        return new jr(this.c.d, 0, (Object) jc7Var, (byte) 10);
     }
 
-    public abstract c77 c(xc7 xc7Var, t63 t63Var, long j);
+    public abstract o67 c(jc7 jc7Var, s63 s63Var, long j);
 
-    public final void d(yc7 yc7Var) {
+    public final void d(kc7 kc7Var) {
         HashSet hashSet = this.b;
         boolean isEmpty = hashSet.isEmpty();
-        hashSet.remove(yc7Var);
+        hashSet.remove(kc7Var);
         if (isEmpty || !hashSet.isEmpty()) {
             return;
         }
         e();
     }
 
-    public final void f(yc7 yc7Var) {
+    public final void f(kc7 kc7Var) {
         this.e.getClass();
         HashSet hashSet = this.b;
         boolean isEmpty = hashSet.isEmpty();
-        hashSet.add(yc7Var);
+        hashSet.add(kc7Var);
         if (isEmpty) {
             g();
         }
     }
 
-    public awd h() {
+    public nud h() {
         return null;
     }
 
-    public abstract l67 i();
+    public abstract x57 i();
 
     public boolean j() {
         return true;
     }
 
-    public final void l(yc7 yc7Var, ex8 ex8Var, qf3 qf3Var) {
+    public final void l(kc7 kc7Var, ew8 ew8Var, pf3 pf3Var) {
         Looper myLooper = Looper.myLooper();
         Looper looper = this.e;
-        i4h.f(looper == null || looper == myLooper);
-        this.g = ex8Var;
-        this.h = qf3Var;
-        awd awdVar = this.f;
-        this.a.add(yc7Var);
+        v2h.f(looper == null || looper == myLooper);
+        this.g = ew8Var;
+        this.h = pf3Var;
+        nud nudVar = this.f;
+        this.a.add(kc7Var);
         if (this.e == null) {
             this.e = myLooper;
-            this.b.add(yc7Var);
-            qf3Var.getClass();
-            m(qf3Var);
+            this.b.add(kc7Var);
+            pf3Var.getClass();
+            m(pf3Var);
             return;
         }
-        if (awdVar != null) {
-            f(yc7Var);
-            yc7Var.a(this, awdVar);
+        if (nudVar != null) {
+            f(kc7Var);
+            kc7Var.a(this, nudVar);
         }
     }
 
-    public abstract void m(w6e w6eVar);
+    public abstract void m(k5e k5eVar);
 
-    public final void n(awd awdVar) {
-        this.f = awdVar;
+    public final void n(nud nudVar) {
+        this.f = nudVar;
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((yc7) obj).a(this, awdVar);
+            ((kc7) obj).a(this, nudVar);
         }
     }
 
-    public void o(c77 c77Var) {
-        ys5 ys5Var = (ys5) c77Var;
-        ys5Var.b.e.remove(ys5Var);
-        for (xt5 xt5Var : ys5Var.N) {
-            if (xt5Var.X) {
-                for (wt5 wt5Var : xt5Var.P) {
-                    wt5Var.l();
-                    zx3 zx3Var = wt5Var.h;
-                    if (zx3Var != null) {
-                        zx3Var.c(wt5Var.e);
-                        wt5Var.h = null;
-                        wt5Var.g = null;
+    public void o(o67 o67Var) {
+        ws5 ws5Var = (ws5) o67Var;
+        ws5Var.b.e.remove(ws5Var);
+        for (vt5 vt5Var : ws5Var.N) {
+            if (vt5Var.X) {
+                for (ut5 ut5Var : vt5Var.P) {
+                    ut5Var.l();
+                    yx3 yx3Var = ut5Var.h;
+                    if (yx3Var != null) {
+                        yx3Var.c(ut5Var.e);
+                        ut5Var.h = null;
+                        ut5Var.g = null;
                     }
                 }
             }
-            vs5 vs5Var = xt5Var.d;
-            int m = vs5Var.s.m();
-            zg3 zg3Var = vs5Var.g;
-            Uri b = vs5Var.e[m].b();
-            yg3 yg3Var = (yg3) zg3Var.d.get(b);
-            if (yg3Var != null) {
-                HashMap hashMap = yg3Var.b;
-                i4h.q(hashMap.containsKey(b));
-                xg3 xg3Var = (xg3) hashMap.get(b);
-                xg3Var.getClass();
-                xg3Var.x = false;
+            ts5 ts5Var = vt5Var.d;
+            int m = ts5Var.s.m();
+            yg3 yg3Var = ts5Var.g;
+            Uri b = ts5Var.e[m].b();
+            xg3 xg3Var = (xg3) yg3Var.d.get(b);
+            if (xg3Var != null) {
+                HashMap hashMap = xg3Var.b;
+                v2h.q(hashMap.containsKey(b));
+                wg3 wg3Var = (wg3) hashMap.get(b);
+                wg3Var.getClass();
+                wg3Var.x = false;
             }
-            vs5Var.o = null;
-            xt5Var.s.i0(xt5Var);
-            xt5Var.L.removeCallbacksAndMessages(null);
-            xt5Var.b0 = true;
-            xt5Var.M.clear();
+            ts5Var.o = null;
+            vt5Var.s.i0(vt5Var);
+            vt5Var.L.removeCallbacksAndMessages(null);
+            vt5Var.b0 = true;
+            vt5Var.M.clear();
         }
-        ys5Var.K = null;
+        ws5Var.K = null;
     }
 
-    public final void p(yc7 yc7Var) {
+    public final void p(kc7 kc7Var) {
         ArrayList arrayList = this.a;
-        arrayList.remove(yc7Var);
+        arrayList.remove(kc7Var);
         if (!arrayList.isEmpty()) {
-            d(yc7Var);
+            d(kc7Var);
             return;
         }
         this.e = null;
@@ -145,29 +145,29 @@ public abstract class kj0 {
 
     public abstract void q();
 
-    public final void r(dy3 dy3Var) {
+    public final void r(cy3 cy3Var) {
         CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            if (by3Var.b == dy3Var) {
-                copyOnWriteArrayList.remove(by3Var);
+            ay3 ay3Var = (ay3) it.next();
+            if (ay3Var.b == cy3Var) {
+                copyOnWriteArrayList.remove(ay3Var);
             }
         }
     }
 
-    public final void s(bd7 bd7Var) {
+    public final void s(nc7 nc7Var) {
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
-            ad7 ad7Var = (ad7) it.next();
-            if (ad7Var.b == bd7Var) {
-                copyOnWriteArrayList.remove(ad7Var);
+            mc7 mc7Var = (mc7) it.next();
+            if (mc7Var.b == nc7Var) {
+                copyOnWriteArrayList.remove(mc7Var);
             }
         }
     }
 
-    public abstract void t(l67 l67Var);
+    public abstract void t(x57 x57Var);
 
     public void e() {
     }

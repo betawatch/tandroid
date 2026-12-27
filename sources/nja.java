@@ -1,6 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public interface nja {
+public final class nja extends b51 {
+    public int c;
+
+    @Override // t41, ypd
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(fqd.qj);
+            vg0 vg0Var = this.a;
+            if (vg0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                vg0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+            }
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
+    }
 }

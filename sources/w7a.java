@@ -1,23 +1,66 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class w7a implements e9a {
-    public final /* synthetic */ x7a a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class w7a implements va5, fo0 {
+    public final RenderNode a;
+    public final uj9 b;
+    public boolean c;
 
-    public w7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public w7a(uj9 uj9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = uj9Var;
+        float max = Math.max(0.0f, ((((an.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
-    @Override // e9a
-    public final void onRejoinRequested() {
-        an.h3(new ay9(this, (byte) 12));
+    public final void a(int i, int i2) {
+        if (this.c || i <= 0 || i2 <= 0 || !da5.f().a) {
+            return;
+        }
+        int i3 = (i + 4) / 5;
+        int i4 = (i2 + 4) / 5;
+        this.a.setPosition(0, 0, i3, i4);
+        this.c = true;
+        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+        try {
+            beginRecording.scale(0.2f, 0.2f);
+            this.b.b(beginRecording);
+        } finally {
+            this.a.endRecording();
+            this.c = false;
+        }
     }
 
-    @Override // e9a
-    public final void onStreamChannels(ArrayList arrayList) {
-        an.h3(new wy9(this, arrayList, (byte) 17));
+    @Override // fo0
+    public final eo0 b() {
+        return new v7a(this);
+    }
+
+    @Override // va5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (da5.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
+        }
+        canvas.restore();
+    }
+
+    @Override // fo0
+    public final void c(eo0 eo0Var) {
     }
 }

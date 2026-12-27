@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ln {
     public HashMap a;
@@ -23,8 +23,8 @@ public final class ln {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
             return true;
         }
-        boolean z = a41.a;
-        mk4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+        boolean z = z31.a;
+        lk4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
         return false;
     }
 
@@ -80,7 +80,7 @@ public final class ln {
             if (document == null) {
                 return null;
             }
-            return vh7.m1(document);
+            return hh7.m1(document);
         }
     }
 

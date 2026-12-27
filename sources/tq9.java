@@ -1,57 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import org.webrtc.RenderSynchronizer;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class tq9 extends t06 {
-    public static final tq9 e = new tq9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    public tq9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public /* synthetic */ tq9(RenderSynchronizer renderSynchronizer, byte b) {
+        this.a = b;
+        this.b = renderSynchronizer;
     }
 
-    @Override // t06, o06
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        i4h.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // o06
-    public final Object[] h() {
-        return this.c;
-    }
-
-    @Override // o06
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // o06
-    public final int l() {
-        return 0;
-    }
-
-    @Override // o06
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RenderSynchronizer renderSynchronizer = this.b;
+        switch (b) {
+            case 0:
+                renderSynchronizer.lambda$registerListener$1();
+                break;
+            default:
+                renderSynchronizer.lambda$new$0();
+                break;
+        }
     }
 }

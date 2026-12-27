@@ -10,23 +10,23 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class rw extends View implements ppd, ay {
-    public final zu5 a;
+public final class rw extends View implements god, ay {
+    public final xu5 a;
     public final bz b;
     public yx c;
     public int d;
     public int e;
     public TL_iv.pageBlockFooter f;
 
-    public rw(Activity activity, zu5 zu5Var, bz bzVar) {
+    public rw(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -40,7 +40,7 @@ public final class rw extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.i(this.a, 18.0f, yxVar.m() + yxVar.s);
+        return g09.i(this.a, 18.0f, yxVar.m() + yxVar.s);
     }
 
     @Override // ay
@@ -49,7 +49,7 @@ public final class rw extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, yxVar.n() + yxVar.s);
+        return g09.D(this.a, 18.0f, yxVar.n() + yxVar.s);
     }
 
     @Override // ay
@@ -58,11 +58,11 @@ public final class rw extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, yxVar.o() + yxVar.s);
+        return g09.D(this.a, 18.0f, yxVar.o() + yxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
     @Override // android.view.View
@@ -89,15 +89,15 @@ public final class rw extends View implements ppd, ay {
             return;
         }
         yx yxVar = this.c;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         if (yxVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(zu5Var, canvas, this, 0);
+            o.s(xu5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, zu5Var, this.f, getMeasuredHeight());
+        o.r(canvas, xu5Var, this.f, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -122,29 +122,29 @@ public final class rw extends View implements ppd, ay {
         TL_iv.pageBlockFooter pageblockfooter = this.f;
         if (pageblockfooter != null) {
             int i4 = pageblockfooter.level;
-            zu5 zu5Var = this.a;
+            xu5 xu5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.e = an.M(8.0f);
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.d = an.M(18.0f);
             } else {
                 this.e = 0;
-                zu5Var.getClass();
+                xu5Var.getClass();
                 this.d = an.M((this.f.level * 14) + 18);
             }
             TL_iv.RichText richText = this.f.text;
-            zu5 zu5Var2 = this.a;
-            int i5 = g19.i(zu5Var2, 36.0f, size) - this.d;
+            xu5 xu5Var2 = this.a;
+            int i5 = g09.i(xu5Var2, 36.0f, size) - this.d;
             TL_iv.pageBlockFooter pageblockfooter2 = this.f;
             bz bzVar = this.b;
             rwVar = this;
-            yx n = o.n(zu5Var2, rwVar, null, richText, i5, 0, pageblockfooter2, (bzVar == null || !bzVar.K) ? Layout.Alignment.ALIGN_NORMAL : xjb.a(), 0, this.b);
+            yx n = o.n(xu5Var2, rwVar, null, richText, i5, 0, pageblockfooter2, (bzVar == null || !bzVar.K) ? Layout.Alignment.ALIGN_NORMAL : yib.a(), 0, this.b);
             rwVar.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
-                i3 = rwVar.f.level > 0 ? g19.D(zu5Var, 8.0f, height) : g19.D(zu5Var, 16.0f, height);
+                i3 = rwVar.f.level > 0 ? g09.D(xu5Var, 8.0f, height) : g09.D(xu5Var, 16.0f, height);
                 yx yxVar = rwVar.c;
                 yxVar.s = rwVar.d;
                 yxVar.w = rwVar.e;

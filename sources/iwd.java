@@ -1,66 +1,23 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class iwd extends z66 {
+    public final StringBuilder e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class iwd {
-    public int a;
-    public boolean b;
-    public mwd c;
-    public String d;
-    public long e;
-    public long f;
-    public float g;
-    public float h;
-    public float i;
-    public final RectF j = new RectF();
-    public final go k;
-    public final /* synthetic */ owd l;
-
-    public iwd(owd owdVar) {
-        this.l = owdVar;
-        this.k = new go(360L, owdVar, d93.h);
+    public iwd() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
-    public final void a(boolean z) {
-        owd owdVar = this.l;
-        if (owdVar.getMeasuredWidth() > 0) {
-            mwd mwdVar = this.c;
-            if (mwdVar != null) {
-                if (!z) {
-                    return;
-                }
-                mwdVar.a();
-                this.c = null;
-            }
-            Long l = null;
-            boolean z2 = this.b;
-            String str = this.d;
-            int i = owdVar.H1;
-            int i2 = owdVar.K1;
-            int i3 = (i - i2) - i2;
-            int M = an.M(38.0f);
-            long j = this.e;
-            if (j > 2) {
-                l = Long.valueOf(j);
-            }
-            this.c = new mwd(owdVar, z2, str, i3, M, l, owdVar.getMaxScrollDuration(), owdVar.d1, owdVar.e1, new oub(this, (byte) 22));
-        }
+    @Override // z66
+    public final z66 s() {
+        z66.t(this.e);
+        return this;
     }
 
-    public final void b() {
-        owd owdVar = this.l;
-        ArrayList arrayList = owdVar.r;
-        int i = this.a;
-        if (i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        gwd gwdVar = (gwd) arrayList.get(this.a);
-        if (owdVar.getMeasuredWidth() <= 0 || gwdVar != null) {
-            return;
-        }
-        arrayList.set(this.a, new gwd(owdVar, this.d, (owdVar.getMeasuredWidth() - owdVar.getPaddingLeft()) - owdVar.getPaddingRight()));
+    @Override // z66
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

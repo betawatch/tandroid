@@ -2,9 +2,9 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ri0 implements m41 {
+public final class ri0 implements l41 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -13,29 +13,29 @@ public final class ri0 implements m41 {
         this.b = eVar;
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean a() {
         byte b = this.a;
         return true;
     }
 
-    @Override // m41
+    @Override // l41
     public final void b(float f) {
         byte b = this.a;
     }
 
-    @Override // m41
-    public final void c(q51 q51Var) {
+    @Override // l41
+    public final void c(p51 p51Var) {
         byte b = this.a;
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean d() {
         byte b = this.a;
         return true;
     }
 
-    @Override // m41
+    @Override // l41
     public final int e(int i) {
         byte b = this.a;
         e eVar = this.b;
@@ -50,18 +50,18 @@ public final class ri0 implements m41 {
         }
     }
 
-    @Override // m41
+    @Override // l41
     public final boolean f(int i) {
         byte b = this.a;
         return false;
     }
 
-    @Override // m41
-    public final void g(q51 q51Var) {
+    @Override // l41
+    public final void g(p51 p51Var) {
         byte b = this.a;
     }
 
-    @Override // m41
+    @Override // l41
     public final int h(int i) {
         byte b = this.a;
         return 0;
@@ -73,15 +73,15 @@ public final class ri0 implements m41 {
     private final void j(float f) {
     }
 
-    private final void k(q51 q51Var) {
+    private final void k(p51 p51Var) {
     }
 
-    private final void l(q51 q51Var) {
+    private final void l(p51 p51Var) {
     }
 
-    private final void m(q51 q51Var) {
+    private final void m(p51 p51Var) {
     }
 
-    private final void n(q51 q51Var) {
+    private final void n(p51 p51Var) {
     }
 }

@@ -1,20 +1,21 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ekf {
-    public static final ekf a;
-    public static final /* synthetic */ ekf[] b;
+public final class ekf extends c4 {
+    public static final Parcelable.Creator<ekf> CREATOR = new vjf((byte) 4);
+    public String a;
+    public Bundle b;
 
-    static {
-        ekf ekfVar = new ekf("DEFAULT", 0);
-        a = ekfVar;
-        b = new ekf[]{ekfVar, new ekf("SIGNED", 1), new ekf("FIXED", 2)};
-    }
-
-    public static ekf[] values() {
-        return (ekf[]) b.clone();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.b(parcel, 3, this.b);
+        s4h.s(parcel, r);
     }
 }

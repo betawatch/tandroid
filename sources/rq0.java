@@ -4,9 +4,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rq0 implements qhe {
+public final /* synthetic */ class rq0 implements ege {
     public final /* synthetic */ vq0 a;
     public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
@@ -21,7 +21,7 @@ public final /* synthetic */ class rq0 implements qhe {
         this.e = prepaidGiveaway;
     }
 
-    @Override // qhe
+    @Override // ege
     public final void a(Object obj) {
         vq0 vq0Var = this.a;
         vq0Var.dismiss();
@@ -31,7 +31,7 @@ public final /* synthetic */ class rq0 implements qhe {
         }
         e T = LaunchActivity.T();
         if (T != null) {
-            rx1 ra = rx1.ra(this.c);
+            qx1 ra = qx1.ra(this.c);
             ra.whenFullyVisible(new sq0(ra, this.d, (byte) 0));
             T.presentFragment(ra);
         }

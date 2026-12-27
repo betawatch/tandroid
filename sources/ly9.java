@@ -1,54 +1,60 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ly9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p3a b;
+public final class ly9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ uy9 e;
 
-    public /* synthetic */ ly9(p3a p3aVar, byte b) {
-        this.a = b;
-        this.b = p3aVar;
+    public ly9(uy9 uy9Var, int i, int i2, int i3, int i4) {
+        this.e = uy9Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w();
-                break;
-            default:
-                p3a p3aVar = this.b;
-                p3aVar.K = null;
-                jn0 jn0Var = p3aVar.y;
-                if (jn0Var != null) {
-                    TL_iv.PageBlock pageBlock = jn0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = p3aVar.f.getText().toString();
-                        if (!obj.equals(p3aVar.L)) {
-                            jn0 jn0Var2 = p3aVar.y;
-                            String str = ((TL_iv.pageBlockPreformatted) jn0Var2.b).language;
-                            int i = p3aVar.M + 1;
-                            p3aVar.M = i;
-                            kt2 kt2Var = new kt2(p3aVar, i, jn0Var2, obj, (byte) 6);
-                            x39 x39Var = uo2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = x39.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                uo2.a.e(spannableString.toString(), b, new eb2((Object) spannableString, (Object) kt2Var, (byte) 8));
-                                break;
-                            } else {
-                                an.h3(new ce2(kt2Var, spannableString, (byte) 20));
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    public final j6c a() {
+        uy9 uy9Var = this.e;
+        ArrayList arrayList = uy9Var.w3;
+        int i = this.a;
+        jn0 jn0Var = (jn0) arrayList.get(i);
+        ArrayList arrayList2 = uy9Var.w3;
+        int i2 = this.b;
+        jn0 jn0Var2 = (jn0) arrayList2.get(i2);
+        TL_iv.PageBlock pageBlock = jn0Var.b;
+        TL_iv.PageBlock pageBlock2 = jn0Var2.b;
+        int i3 = this.d;
+        TL_iv.PageBlock T4 = uy9Var.T4(jn0Var, this.c, i == i2 ? i3 : -1);
+        TL_iv.PageBlock T42 = i == i2 ? null : uy9Var.T4(jn0Var2, 0, i3);
+        if (T4 != null) {
+            jn0Var.b = T4;
+        }
+        if (T42 != null) {
+            jn0Var2.b = T42;
+        }
+        try {
+            ArrayList<TL_iv.PageBlock> d3 = uy9Var.d3(i, i2 + 1, 0, false);
+            ArrayList<TLRPC.Photo> F2 = uy9Var.F2(i, i2);
+            ArrayList<TLRPC.Document> E2 = uy9Var.E2(i, i2);
+            jn0Var.b = pageBlock;
+            jn0Var2.b = pageBlock2;
+            j6c j6cVar = new j6c();
+            j6cVar.blocks = d3;
+            j6cVar.photos = F2;
+            j6cVar.documents = E2;
+            return j6cVar;
+        } catch (Throwable th) {
+            jn0Var.b = pageBlock;
+            jn0Var2.b = pageBlock2;
+            throw th;
         }
     }
 }

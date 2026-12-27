@@ -1,52 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ycg extends hzg {
-    private static final ycg zzd;
-    private static volatile x7h zze;
-    private e1h zzc = o8h.d;
+public final class ycg implements f68 {
+    public static final ycg a = new ycg();
 
     static {
-        ycg ycgVar = new ycg();
-        zzd = ycgVar;
-        hzg.g(ycg.class, ycgVar);
+        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x7h] */
-    @Override // hzg
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
-            case 1:
-                return new ycg();
-            case 2:
-                return new vcg(zzd);
-            case 3:
-                return new m8h(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", qdg.class});
-            case 4:
-                return zzd;
-            case 5:
-                x7h x7hVar2 = zze;
-                if (x7hVar2 != null) {
-                    return x7hVar2;
-                }
-                synchronized (ycg.class) {
-                    x7h x7hVar3 = zze;
-                    x7hVar = x7hVar3;
-                    if (x7hVar3 == null) {
-                        ?? czgVar = new czg();
-                        zze = czgVar;
-                        x7hVar = czgVar;
-                    }
-                }
-                return x7hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                yaf.a();
-            case 7:
-                return null;
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,53 +1,118 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ukg extends c4 {
-    public static final Parcelable.Creator<ukg> CREATOR = new mag((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
+public final class ukg extends j2g implements RandomAccess {
+    public static final Object[] d;
+    public static final ukg e;
+    public Object[] b;
+    public int c;
 
-    public ukg(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
+    static {
+        Object[] objArr = new Object[0];
+        d = objArr;
+        e = new ukg(objArr, 0, false);
+    }
+
+    public ukg(Object[] objArr, int i, boolean z) {
+        super(z);
+        this.b = objArr;
         this.c = i;
-        this.d = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ukg) {
-            return ((ukg) obj).a.equals(this.a);
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            av3.f(w50.h(i, this.c, "Index:", ", Size:"));
+            return;
         }
-        return false;
+        int i3 = i + 1;
+        Object[] objArr = this.b;
+        int length = objArr.length;
+        if (i2 < length) {
+            System.arraycopy(objArr, i, objArr, i3, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i3, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void g(int i) {
+        if (i < 0 || i >= this.c) {
+            av3.f(w50.h(i, this.c, "Index:", ", Size:"));
+        }
     }
 
-    public final String toString() {
-        StringBuilder m = ayb.m("Node{", this.b, ", id=", this.a, ", hops=");
-        m.append(this.c);
-        m.append(", isNearby=");
-        m.append(this.d);
-        m.append("}");
-        return m.toString();
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        g(i);
+        return this.b[i];
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        g6h.s(parcel, r);
+    @Override // j2g, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // hdg
+    public final /* bridge */ /* synthetic */ hdg zzd(int i) {
+        if (i >= this.c) {
+            return new ukg(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
+        }
+        le8.d();
+        return null;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        c();
+        int i = this.c;
+        Object[] objArr = this.b;
+        int length = objArr.length;
+        if (i == length) {
+            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

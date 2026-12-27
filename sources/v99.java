@@ -1,53 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class v99 implements wa5, fa5 {
-    public final go0 a;
+public final /* synthetic */ class v99 implements zf4, yfe {
+    public final /* synthetic */ vxa a;
 
-    public v99(go0 go0Var) {
-        this.a = go0Var;
+    public /* synthetic */ v99(vxa vxaVar) {
+        this.a = vxaVar;
     }
 
-    @Override // fa5
-    public final int a() {
-        return ((fa5) b()).a();
+    @Override // zf4
+    public final void P(int i, float f, float f2, ag4 ag4Var) {
+        this.a.o();
     }
 
-    public final wa5 b() {
-        va5 f = ea5.f();
-        boolean z = f.a;
-        go0 go0Var = this.a;
-        return !z ? go0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? go0Var.b : go0Var.a;
+    @Override // yfe
+    public final Object h(Integer num, Object obj) {
+        vxa vxaVar = this.a;
+        vxaVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
+        }
+        vxaVar.i(new u99(vxaVar, (byte) 1), null);
+        return Boolean.TRUE;
     }
 
-    @Override // fa5
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((fa5) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override // fa5
-    public final int f() {
-        return ((fa5) b()).f();
-    }
-
-    @Override // fa5
-    public final int g() {
-        return ((fa5) b()).g();
-    }
-
-    @Override // wa5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().h(f, f2, f3, f4, canvas);
-    }
-
-    @Override // fa5
-    public final boolean i() {
-        wa5 b = b();
-        return (b instanceof fa5) && ((fa5) b).i();
+    @Override // zf4
+    public final void e0(float f, int i) {
     }
 }

@@ -1,66 +1,64 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class brd implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            ord.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            ord.h = ceil;
-        }
-        if (ceil > ord.q) {
-            if (ord.k) {
-                ord.k = false;
-                an.r(ord.m);
-            }
-            if (ord.j) {
-                return;
-            }
-            ord.j = true;
-            an.i3(ord.l, Math.abs(ord.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController x = MediaController.x();
-        if (x.M) {
-            if (x.I()) {
-                return;
-            }
-            vh7 vh7Var = x.y0;
-            if (vh7Var != null && (vh7.d5(vh7Var.k) || x.y0.s4())) {
-                return;
-            }
-        }
-        if (ord.j) {
-            ord.j = false;
-            an.r(ord.l);
-        }
-        if (ord.k) {
-            return;
-        }
-        ord.k = true;
-        an.i3(ord.m, Math.abs(ord.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+public final class brd {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public bqd f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public erd n;
+    public frd o;
+
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        return weakReference != null && weakReference.get() == null;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        bqd bqdVar = this.f;
+        if (bqdVar == null) {
+            WeakReference weakReference = this.e;
+            bqdVar = weakReference != null ? (bqd) weakReference.get() : null;
+        }
+        return hrd.P(i, i2, b, f, bqdVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, int i2, int i3, float f, bqd bqdVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (bqdVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
+        }
+        Class<?> cls = bqdVar.getClass();
+        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = null;
+            this.f = bqdVar;
+        } else {
+            this.e = new WeakReference(bqdVar);
+            this.f = null;
+        }
     }
 }

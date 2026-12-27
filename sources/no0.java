@@ -17,9 +17,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class no0 extends Drawable implements hrd {
+public final class no0 extends Drawable implements ypd {
     public final Paint H;
     public int I;
     public boolean J;
@@ -48,7 +48,7 @@ public final class no0 extends Drawable implements hrd {
         this.s = paint2;
         jp jpVar = new jp(this, (byte) 1);
         this.H = new Paint(1);
-        this.K = e38.d4;
+        this.K = q28.d4;
         this.b = eo0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
@@ -58,7 +58,7 @@ public final class no0 extends Drawable implements hrd {
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{gr2.p(i, 0), gr2.p(i, (alpha * 96) / e38.H4), gr2.p(i, (alpha * e38.F2) / e38.H4), gr2.p(i, (alpha * e38.I3) / e38.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{gr2.p(i, 0), gr2.p(i, (alpha * 96) / e38.d4), gr2.p(i, (alpha * e38.F2) / e38.d4), gr2.p(i, (alpha * e38.I3) / e38.d4), gr2.p(i, (alpha * e38.d4) / e38.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{fr2.p(i, 0), fr2.p(i, (alpha * 96) / q28.H4), fr2.p(i, (alpha * q28.F2) / q28.H4), fr2.p(i, (alpha * q28.I3) / q28.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{fr2.p(i, 0), fr2.p(i, (alpha * 96) / q28.d4), fr2.p(i, (alpha * q28.F2) / q28.d4), fr2.p(i, (alpha * q28.I3) / q28.d4), fr2.p(i, (alpha * q28.d4) / q28.d4)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -90,13 +90,13 @@ public final class no0 extends Drawable implements hrd {
             return;
         }
         eo0 eo0Var = this.b;
-        wa5 w = eo0.w(eo0Var.r);
+        va5 w = eo0.w(eo0Var.r);
         if (!this.J) {
-            boolean z2 = w instanceof bb5;
+            boolean z2 = w instanceof ab5;
             Matrix matrix = this.c;
             Matrix matrix2 = this.e;
             if (z2) {
-                int i2 = ((bb5) w).b;
+                int i2 = ((ab5) w).b;
                 int i3 = this.I;
                 Paint paint = this.H;
                 if (i3 != i2 || this.f == null) {
@@ -113,9 +113,9 @@ public final class no0 extends Drawable implements hrd {
                 canvas.drawRect(bounds, paint);
                 return;
             }
-            if ((w instanceof ab5) && (i = Build.VERSION.SDK_INT) >= 28) {
-                ab5 ab5Var = (ab5) w;
-                Bitmap bitmap = ab5Var.f;
+            if ((w instanceof za5) && (i = Build.VERSION.SDK_INT) >= 28) {
+                za5 za5Var = (za5) w;
+                Bitmap bitmap = za5Var.f;
                 if (bitmap != null) {
                     boolean z3 = true;
                     if (this.I != -16777216 || this.f == null) {
@@ -146,7 +146,7 @@ public final class no0 extends Drawable implements hrd {
                     matrix2.set(matrix);
                     matrix2.postTranslate(bounds.left, bounds.top + height);
                     this.f.setLocalMatrix(matrix2);
-                    Matrix a2 = ab5Var.a();
+                    Matrix a2 = za5Var.a();
                     Matrix matrix3 = this.r;
                     matrix3.set(a2);
                     matrix3.postTranslate(-eo0Var.d, -eo0Var.e);
@@ -187,17 +187,17 @@ public final class no0 extends Drawable implements hrd {
         this.K = i;
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void updateColors() {
         try {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            mk4.g(e, true);
+            lk4.g(e, true);
         }
     }
 
-    @Override // hrd
+    @Override // ypd
     public final void addColorKeys(HashSet hashSet) {
     }
 

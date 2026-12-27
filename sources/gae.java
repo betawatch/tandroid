@@ -1,47 +1,36 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gae extends fp9 {
-    public final /* synthetic */ nae a;
+public final /* synthetic */ class gae implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mae b;
+    public final /* synthetic */ byte[] c;
 
-    public gae(nae naeVar) {
-        this.a = naeVar;
+    public /* synthetic */ gae(mae maeVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = maeVar;
+        this.c = bArr;
     }
 
-    @Override // fp9
-    public final void a(RecyclerView recyclerView, int i) {
-        fp9 fp9Var = this.a.H;
-        if (fp9Var != null) {
-            fp9Var.a(recyclerView, i);
-        }
-    }
-
-    @Override // fp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        nae naeVar = this.a;
-        mae maeVar = naeVar.s;
-        dae daeVar = naeVar.n;
-        fp9 fp9Var = naeVar.H;
-        if (fp9Var != null) {
-            fp9Var.b(daeVar, i, i2);
-        }
-        if (i2 <= 0 || daeVar.getAdapter() != maeVar || !naeVar.N || maeVar.r || maeVar.s) {
-            return;
-        }
-        if (naeVar.r.M0() >= ((maeVar.x + 1) - ((maeVar.w + 1) * 10)) - 1) {
-            nae naeVar2 = maeVar.y;
-            if (!naeVar2.N || maeVar.r || maeVar.s) {
-                return;
-            }
-            maeVar.r = true;
-            g7d g7dVar = new g7d();
-            g7dVar.offset = maeVar.n.size();
-            g7dVar.limit = 40;
-            ConnectionsManager.getInstance(naeVar2.a).sendRequest(g7dVar, new sja(maeVar, (byte) 17));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        mae maeVar = this.b;
+        switch (b) {
+            case 0:
+                maeVar.u0(bArr);
+                break;
+            default:
+                maeVar.E0();
+                maeVar.Y = bArr;
+                maeVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
+                mae maeVar2 = new mae(9, maeVar.X);
+                maeVar2.N = maeVar.N;
+                maeVar2.M = maeVar.M;
+                maeVar.presentFragment(maeVar2, true);
+                break;
         }
     }
 }

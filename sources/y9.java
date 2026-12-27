@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class y9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ String b;
     public final /* synthetic */ w9 c;
-    public final /* synthetic */ uu2 d;
+    public final /* synthetic */ tu2 d;
 
-    public /* synthetic */ y9(uu2 uu2Var, String str, w9 w9Var, byte b) {
+    public /* synthetic */ y9(tu2 tu2Var, String str, w9 w9Var, byte b) {
         this.a = b;
-        this.d = uu2Var;
+        this.d = tu2Var;
         this.b = str;
         this.c = w9Var;
     }
@@ -18,35 +18,35 @@ public final class y9 {
     public final void a(Object obj) {
         byte b = this.a;
         String str = this.b;
-        uu2 uu2Var = this.d;
+        tu2 tu2Var = this.d;
         w9 w9Var = this.c;
         switch (b) {
             case 0:
-                Integer num = (Integer) uu2Var.b.get(str);
+                Integer num = (Integer) tu2Var.b.get(str);
                 if (num == null) {
-                    ar4.j("Attempting to launch an unregistered ActivityResultLauncher with contract ", w9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                    zq4.i("Attempting to launch an unregistered ActivityResultLauncher with contract ", w9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
                     return;
                 }
-                uu2Var.d.add(str);
+                tu2Var.d.add(str);
                 try {
-                    uu2Var.b(num.intValue(), w9Var, obj);
+                    tu2Var.b(num.intValue(), w9Var, obj);
                     return;
                 } catch (Exception e) {
-                    uu2Var.d.remove(str);
+                    tu2Var.d.remove(str);
                     throw e;
                 }
             default:
-                Integer num2 = (Integer) uu2Var.b.get(str);
+                Integer num2 = (Integer) tu2Var.b.get(str);
                 if (num2 == null) {
-                    ar4.j("Attempting to launch an unregistered ActivityResultLauncher with contract ", w9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                    zq4.i("Attempting to launch an unregistered ActivityResultLauncher with contract ", w9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
                     return;
                 }
-                uu2Var.d.add(str);
+                tu2Var.d.add(str);
                 try {
-                    uu2Var.b(num2.intValue(), w9Var, obj);
+                    tu2Var.b(num2.intValue(), w9Var, obj);
                     return;
                 } catch (Exception e2) {
-                    uu2Var.d.remove(str);
+                    tu2Var.d.remove(str);
                     throw e2;
                 }
         }

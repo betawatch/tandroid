@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ne extends mqd {
+public final class ne extends dpd {
     public final /* synthetic */ byte d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -35,24 +35,24 @@ public final class ne extends mqd {
         }
     }
 
-    @Override // mqd, android.widget.TextView
+    @Override // dpd, android.widget.TextView
     public final void setTextColor(int i) {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(ord.H0(an.M(20.0f), i));
+                setBackground(fqd.H0(an.M(20.0f), i));
                 break;
             case 1:
                 super.setTextColor(i);
-                setBackground(ord.H0(an.M(20.0f), i));
+                setBackground(fqd.H0(an.M(20.0f), i));
                 break;
             case 2:
                 super.setTextColor(i);
-                setBackground(ord.H0(an.M(20.0f), i));
+                setBackground(fqd.H0(an.M(20.0f), i));
                 break;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(ord.H0(an.M(20.0f), i));
+                setBackgroundDrawable(fqd.H0(an.M(20.0f), i));
                 break;
         }
     }

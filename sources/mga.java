@@ -1,24 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mga extends TLObject {
-    public final nga a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+public final class mga extends lga {
+    public final ArrayList j;
 
-    public mga(nga ngaVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = ngaVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    public mga(dj9 dj9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(dj9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
+    }
+
+    @Override // qga
+    public final qga a() {
+        return new mga(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override // lga
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override // lga
+    public final dj9 i(fs9 fs9Var, long j) {
+        return (dj9) this.j.get((int) (j - this.d));
+    }
+
+    @Override // lga
+    public final boolean j() {
+        return true;
     }
 }

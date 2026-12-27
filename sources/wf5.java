@@ -1,30 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wf5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee5 b;
-    public final /* synthetic */ String c;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public /* synthetic */ wf5(ee5 ee5Var, String str, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wf5 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TL_wallet.tonConnectSession b;
+
+    public /* synthetic */ wf5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
         this.a = b;
-        this.b = ee5Var;
-        this.c = str;
+        this.b = tonconnectsession;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        String str = this.c;
-        ee5 ee5Var = this.b;
-        switch (b) {
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+        switch (this.a) {
             case 0:
-                ee5Var.a(str);
+                if (tonconnectsession.id == this.b.id) {
+                }
                 break;
             default:
-                ee5Var.a(str);
+                if (tonconnectsession.id == this.b.id) {
+                }
                 break;
         }
+        return false;
     }
 }

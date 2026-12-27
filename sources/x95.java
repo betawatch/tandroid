@@ -1,31 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class x95 implements noe {
+public final class x95 implements Runnable {
     public int a;
-    public final /* synthetic */ z64 b;
-    public final /* synthetic */ ea5 c;
+    public int b;
+    public final /* synthetic */ mfa c;
+    public final /* synthetic */ da5 d;
 
-    public x95(ea5 ea5Var, z64 z64Var) {
-        this.c = ea5Var;
-        this.b = z64Var;
-        this.a = z64Var.getScrollX();
+    public x95(da5 da5Var, mfa mfaVar) {
+        this.d = da5Var;
+        this.c = mfaVar;
     }
 
-    @Override // noe
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        mfa mfaVar = this.c;
+        int scrollX = mfaVar.getScrollX();
+        int scrollY = mfaVar.getScrollY();
+        da5 da5Var = this.d;
+        da5Var.k = (scrollX - this.a) + da5Var.k;
+        da5Var.l = (scrollY - this.b) + da5Var.l;
         this.a = scrollX;
-    }
-
-    @Override // noe
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override // noe
-    public final void a(int i) {
+        this.b = scrollY;
+        da5Var.g++;
     }
 }

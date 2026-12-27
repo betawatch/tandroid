@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class vs0 extends ii0 {
     public static volatile vs0[] b = new vs0[4];
@@ -37,19 +37,19 @@ public final class vs0 extends ii0 {
         return vs0Var;
     }
 
-    public final void a(long j, long j2, n5c n5cVar) {
+    public final void a(long j, long j2, g4c g4cVar) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(e38.Z5, new us0(j, n5cVar));
+        getNotificationCenter().k(q28.Z5, new us0(j, g4cVar));
         HashSet hashSet = nz0.e1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 nz0 nz0Var = (nz0) it.next();
-                o6f o6fVar = nz0Var.A0;
-                if (o6fVar != null && o6fVar.g == 5) {
-                    long j3 = o6fVar.b;
+                z4f z4fVar = nz0Var.A0;
+                if (z4fVar != null && z4fVar.g == 5) {
+                    long j3 = z4fVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = o6fVar.q;
+                        TLObject tLObject = z4fVar.q;
                         if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
                             nz0Var.m(false);
                             return;
@@ -67,7 +67,7 @@ public final class vs0 extends ii0 {
         }
         TLRPC.User b2 = getMessagesController().b2(Long.valueOf(j2));
         if (!z) {
-            if (y6h.b(this.currentAccount, j2) || getMessagesController().Y3.contains(Long.valueOf(j2))) {
+            if (k5h.b(this.currentAccount, j2) || getMessagesController().Y3.contains(Long.valueOf(j2))) {
                 c(j, j2, j3, true);
                 return;
             } else {
@@ -77,7 +77,7 @@ public final class vs0 extends ii0 {
         }
         this.a.put(j3, j2);
         e R2 = LaunchActivity.R();
-        o6f b3 = o6f.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        z4f b3 = z4f.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b3.d = j3;
         nz0 nz0Var = new nz0(LaunchActivity.N1, null);
         nz0Var.B(false);

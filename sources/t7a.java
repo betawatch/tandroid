@@ -1,35 +1,33 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t7a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ x7a a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class t7a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z7a b;
 
-    public /* synthetic */ t7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public /* synthetic */ t7a(z7a z7aVar, byte b) {
+        this.a = b;
+        this.b = z7aVar;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        x7a x7aVar = this.a;
-        if (x7aVar.S == null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z7a z7aVar = this.b;
+        switch (b) {
+            case 0:
+                z7aVar.b0 = null;
+                break;
+            case 1:
+                z7aVar.Y = null;
+                break;
+            default:
+                z7aVar.s0 = null;
+                break;
         }
-        ggd ggdVar = new ggd();
-        ggdVar.call = x7aVar.f;
-        ggdVar.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = qz6.f(iArr[i], i, 1, ggdVar.sources);
-        }
-        ConnectionsManager.getInstance(x7aVar.e).sendRequest(ggdVar, new zl7((Object) x7aVar, (Object) iArr, j, (byte) 15));
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
     }
 }

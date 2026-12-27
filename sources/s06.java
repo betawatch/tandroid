@@ -1,72 +1,69 @@
 // default package
 
+import java.io.Serializable;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.ListIterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class s06 extends t06 {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ t06 e;
+public class s06 extends bj0 implements Serializable {
+    public final transient zp9 e;
+    public final transient int f;
 
-    public s06(t06 t06Var, int i, int i2) {
-        this.e = t06Var;
-        this.c = i;
-        this.d = i2;
+    public s06(zp9 zp9Var, int i) {
+        this.e = zp9Var;
+        this.f = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        i4h.j(i, this.d);
-        return this.e.get(i + this.c);
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
     }
 
-    @Override // o06
-    public final Object[] h() {
-        return this.e.h();
+    @Override // r3
+    public final Collection e() {
+        return new x06(this);
     }
 
-    @Override // t06, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator(0);
+    @Override // r3
+    public final Collection g() {
+        return (m06) super.g();
     }
 
-    @Override // o06
-    public final int k() {
-        return this.e.l() + this.c + this.d;
+    @Override // r3
+    public final Iterator h() {
+        return new w06(this);
     }
 
-    @Override // o06
+    @Override // r3
+    public final Collection i(Object obj) {
+        r06 r06Var = (r06) this.e.get(obj);
+        if (r06Var != null) {
+            return r06Var;
+        }
+        uv4 uv4Var = r06.b;
+        return up9.e;
+    }
+
+    @Override // r3
+    public final Set j() {
+        return this.e.keySet();
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
     public final int l() {
-        return this.e.l() + this.c;
+        return this.f;
     }
 
-    @Override // t06, java.util.List
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // o06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
-    }
-
-    @Override // t06, java.util.List
-    /* renamed from: y */
-    public final t06 subList(int i, int i2) {
-        i4h.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // t06, java.util.List
-    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
-        return listIterator(i);
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public v06 a() {
+        return this.e;
     }
 }

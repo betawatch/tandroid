@@ -1,34 +1,18 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class iv1 extends eqd {
-    public final /* synthetic */ rx1 O;
+public final class iv1 extends ss8 {
+    public final /* synthetic */ qx1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iv1(rx1 rx1Var, krd krdVar, Activity activity) {
-        super(activity, krdVar);
-        this.O = rx1Var;
+    public iv1(qx1 qx1Var) {
+        this.a = qx1Var;
     }
 
-    public final void d() {
-        int i = -(an.M(16.0f) + getMeasuredHeight());
-        rx1 rx1Var = this.O;
-        setTranslationY((rx1Var.e0.getTop() - rx1Var.q1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
-    }
-
-    @Override // eqd, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
-    }
-
-    @Override // eqd, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    @Override // ss8, ys8
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.m7(hh7Var, fileLocation, i, z, false);
     }
 }

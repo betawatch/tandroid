@@ -1,19 +1,165 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class u4g implements t68 {
+public final class u4g implements f68 {
     public static final u4g a = new u4g();
+    public static final bj4 b = new bj4("systemInfo", w50.o(uwb.p(vif.class, new ohf(1))));
+    public static final bj4 c = new bj4("eventName", w50.o(uwb.p(vif.class, new ohf(2))));
+    public static final bj4 d = new bj4("isThickClient", w50.o(uwb.p(vif.class, new ohf(37))));
+    public static final bj4 e = new bj4("clientType", w50.o(uwb.p(vif.class, new ohf(61))));
+    public static final bj4 f = new bj4("modelDownloadLogEvent", w50.o(uwb.p(vif.class, new ohf(3))));
+    public static final bj4 g = new bj4("customModelLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(20))));
+    public static final bj4 h = new bj4("customModelInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(4))));
+    public static final bj4 i = new bj4("customModelCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(29))));
+    public static final bj4 j = new bj4("onDeviceFaceDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(5))));
+    public static final bj4 k = new bj4("onDeviceFaceLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(59))));
+    public static final bj4 l = new bj4("onDeviceTextDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(6))));
+    public static final bj4 m = new bj4("onDeviceTextDetectionLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(79))));
+    public static final bj4 n = new bj4("onDeviceBarcodeDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(7))));
+    public static final bj4 o = new bj4("onDeviceBarcodeLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(58))));
+    public static final bj4 p = new bj4("onDeviceImageLabelCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(48))));
+    public static final bj4 q = new bj4("onDeviceImageLabelLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(49))));
+    public static final bj4 r = new bj4("onDeviceImageLabelDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(18))));
+    public static final bj4 s = new bj4("onDeviceObjectCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(26))));
+    public static final bj4 t = new bj4("onDeviceObjectLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(27))));
+    public static final bj4 u = new bj4("onDeviceObjectInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(28))));
+    public static final bj4 v = new bj4("onDevicePoseDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(44))));
+    public static final bj4 w = new bj4("onDeviceSegmentationLogEvent", w50.o(uwb.p(vif.class, new ohf(45))));
+    public static final bj4 x = new bj4("onDeviceSmartReplyLogEvent", w50.o(uwb.p(vif.class, new ohf(19))));
+    public static final bj4 y = new bj4("onDeviceLanguageIdentificationLogEvent", w50.o(uwb.p(vif.class, new ohf(21))));
+    public static final bj4 z = new bj4("onDeviceTranslationLogEvent", w50.o(uwb.p(vif.class, new ohf(22))));
+    public static final bj4 A = new bj4("cloudFaceDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(8))));
+    public static final bj4 B = new bj4("cloudCropHintDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(9))));
+    public static final bj4 C = new bj4("cloudDocumentTextDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(10))));
+    public static final bj4 D = new bj4("cloudImagePropertiesDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(11))));
+    public static final bj4 E = new bj4("cloudImageLabelDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(12))));
+    public static final bj4 F = new bj4("cloudLandmarkDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(13))));
+    public static final bj4 G = new bj4("cloudLogoDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(14))));
+    public static final bj4 H = new bj4("cloudSafeSearchDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(15))));
+    public static final bj4 I = new bj4("cloudTextDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(16))));
+    public static final bj4 J = new bj4("cloudWebSearchDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(17))));
+    public static final bj4 K = new bj4("automlImageLabelingCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(23))));
+    public static final bj4 L = new bj4("automlImageLabelingLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(24))));
+    public static final bj4 M = new bj4("automlImageLabelingInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(25))));
+    public static final bj4 N = new bj4("isModelDownloadedLogEvent", w50.o(uwb.p(vif.class, new ohf(39))));
+    public static final bj4 O = new bj4("deleteModelLogEvent", w50.o(uwb.p(vif.class, new ohf(40))));
+    public static final bj4 P = new bj4("aggregatedAutomlImageLabelingInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(30))));
+    public static final bj4 Q = new bj4("aggregatedCustomModelInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(31))));
+    public static final bj4 R = new bj4("aggregatedOnDeviceFaceDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(32))));
+    public static final bj4 S = new bj4("aggregatedOnDeviceBarcodeDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(33))));
+    public static final bj4 T = new bj4("aggregatedOnDeviceImageLabelDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(34))));
+    public static final bj4 U = new bj4("aggregatedOnDeviceObjectInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(35))));
+    public static final bj4 V = new bj4("aggregatedOnDeviceTextDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(36))));
+    public static final bj4 W = new bj4("aggregatedOnDevicePoseDetectionLogEvent", w50.o(uwb.p(vif.class, new ohf(46))));
+    public static final bj4 X = new bj4("aggregatedOnDeviceSegmentationLogEvent", w50.o(uwb.p(vif.class, new ohf(47))));
+    public static final bj4 Y = new bj4("pipelineAccelerationInferenceEvents", w50.o(uwb.p(vif.class, new ohf(69))));
+    public static final bj4 Z = new bj4("remoteConfigLogEvent", w50.o(uwb.p(vif.class, new ohf(42))));
+    public static final bj4 a0 = new bj4("inputImageConstructionLogEvent", w50.o(uwb.p(vif.class, new ohf(50))));
+    public static final bj4 b0 = new bj4("leakedHandleEvent", w50.o(uwb.p(vif.class, new ohf(51))));
+    public static final bj4 c0 = new bj4("cameraSourceLogEvent", w50.o(uwb.p(vif.class, new ohf(52))));
+    public static final bj4 d0 = new bj4("imageLabelOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(53))));
+    public static final bj4 e0 = new bj4("languageIdentificationOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(54))));
+    public static final bj4 f0 = new bj4("faceDetectionOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(60))));
+    public static final bj4 g0 = new bj4("nlClassifierOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(55))));
+    public static final bj4 h0 = new bj4("nlClassifierClientLibraryLogEvent", w50.o(uwb.p(vif.class, new ohf(56))));
+    public static final bj4 i0 = new bj4("accelerationAllowlistLogEvent", w50.o(uwb.p(vif.class, new ohf(57))));
+    public static final bj4 j0 = new bj4("toxicityDetectionCreateEvent", w50.o(uwb.p(vif.class, new ohf(62))));
+    public static final bj4 k0 = new bj4("toxicityDetectionLoadEvent", w50.o(uwb.p(vif.class, new ohf(63))));
+    public static final bj4 l0 = new bj4("toxicityDetectionInferenceEvent", w50.o(uwb.p(vif.class, new ohf(64))));
+    public static final bj4 m0 = new bj4("barcodeDetectionOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(65))));
+    public static final bj4 n0 = new bj4("customImageLabelOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(66))));
+    public static final bj4 o0 = new bj4("codeScannerScanApiEvent", w50.o(uwb.p(vif.class, new ohf(67))));
+    public static final bj4 p0 = new bj4("codeScannerOptionalModuleEvent", w50.o(uwb.p(vif.class, new ohf(68))));
+    public static final bj4 q0 = new bj4("onDeviceExplicitContentCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(70))));
+    public static final bj4 r0 = new bj4("onDeviceExplicitContentLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(71))));
+    public static final bj4 s0 = new bj4("onDeviceExplicitContentInferenceLogEvent", w50.o(uwb.p(vif.class, new ohf(72))));
+    public static final bj4 t0 = new bj4("aggregatedOnDeviceExplicitContentLogEvent", w50.o(uwb.p(vif.class, new ohf(73))));
+    public static final bj4 u0 = new bj4("onDeviceSelfieFaceCreateLogEvent", w50.o(uwb.p(vif.class, new ohf(74))));
+    public static final bj4 v0 = new bj4("onDeviceSelfieFaceLoadLogEvent", w50.o(uwb.p(vif.class, new ohf(75))));
+    public static final bj4 w0 = new bj4("onDeviceSelfieFaceLogEvent", w50.o(uwb.p(vif.class, new ohf(76))));
+    public static final bj4 x0 = new bj4("aggregatedOnDeviceSelfieFaceLogEvent", w50.o(uwb.p(vif.class, new ohf(77))));
+    public static final bj4 y0 = new bj4("smartReplyOptionalModuleLogEvent", w50.o(uwb.p(vif.class, new ohf(78))));
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
-    }
-
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        msg msgVar = (msg) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, msgVar.a);
+        g68Var.a(c, msgVar.b);
+        g68Var.a(d, null);
+        g68Var.a(e, msgVar.c);
+        g68Var.a(f, null);
+        g68Var.a(g, null);
+        g68Var.a(h, null);
+        g68Var.a(i, null);
+        g68Var.a(j, null);
+        g68Var.a(k, null);
+        g68Var.a(l, null);
+        g68Var.a(m, null);
+        g68Var.a(n, null);
+        g68Var.a(o, null);
+        g68Var.a(p, null);
+        g68Var.a(q, null);
+        g68Var.a(r, null);
+        g68Var.a(s, null);
+        g68Var.a(t, null);
+        g68Var.a(u, null);
+        g68Var.a(v, null);
+        g68Var.a(w, null);
+        g68Var.a(x, null);
+        g68Var.a(y, msgVar.d);
+        g68Var.a(z, null);
+        g68Var.a(A, null);
+        g68Var.a(B, null);
+        g68Var.a(C, null);
+        g68Var.a(D, null);
+        g68Var.a(E, null);
+        g68Var.a(F, null);
+        g68Var.a(G, null);
+        g68Var.a(H, null);
+        g68Var.a(I, null);
+        g68Var.a(J, null);
+        g68Var.a(K, null);
+        g68Var.a(L, null);
+        g68Var.a(M, null);
+        g68Var.a(N, null);
+        g68Var.a(O, null);
+        g68Var.a(P, null);
+        g68Var.a(Q, null);
+        g68Var.a(R, null);
+        g68Var.a(S, null);
+        g68Var.a(T, null);
+        g68Var.a(U, null);
+        g68Var.a(V, null);
+        g68Var.a(W, null);
+        g68Var.a(X, null);
+        g68Var.a(Y, null);
+        g68Var.a(Z, null);
+        g68Var.a(a0, null);
+        g68Var.a(b0, null);
+        g68Var.a(c0, null);
+        g68Var.a(d0, null);
+        g68Var.a(e0, null);
+        g68Var.a(f0, null);
+        g68Var.a(g0, null);
+        g68Var.a(h0, null);
+        g68Var.a(i0, null);
+        g68Var.a(j0, null);
+        g68Var.a(k0, null);
+        g68Var.a(l0, null);
+        g68Var.a(m0, null);
+        g68Var.a(n0, null);
+        g68Var.a(o0, null);
+        g68Var.a(p0, null);
+        g68Var.a(q0, null);
+        g68Var.a(r0, null);
+        g68Var.a(s0, null);
+        g68Var.a(t0, null);
+        g68Var.a(u0, null);
+        g68Var.a(v0, null);
+        g68Var.a(w0, null);
+        g68Var.a(x0, null);
+        g68Var.a(y0, null);
     }
 }

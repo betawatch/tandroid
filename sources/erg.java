@@ -1,15 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class erg {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof k63) {
-            return new k63(h1Var, str);
+public final class erg extends xsg {
+    public final int e;
+    public final int f;
+
+    public erg(byte[] bArr, int i, int i2) {
+        super(bArr);
+        xsg.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
+    }
+
+    @Override // xsg
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        if (exc instanceof x45) {
-            return new x45(h1Var, str);
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
         }
-        throw new o05();
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // xsg
+    public final int g() {
+        return this.f;
+    }
+
+    @Override // xsg
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // xsg
+    public final int m() {
+        return this.e;
     }
 }

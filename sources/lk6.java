@@ -1,77 +1,46 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lk6 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ mk6 b;
+public final class lk6 implements AdapterView.OnItemSelectedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public lk6(mk6 mk6Var) {
-        this.b = mk6Var;
-        a();
+    public /* synthetic */ lk6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        hf7 hf7Var = this.b.c;
-        lf7 lf7Var = hf7Var.v;
-        if (lf7Var != null) {
-            hf7Var.i();
-            ArrayList arrayList = hf7Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((lf7) arrayList.get(i)) == lf7Var) {
-                    this.a = i;
-                    return;
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        ky3 ky3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (ky3Var = ((qk6) obj).c) != null) {
+                    ky3Var.setListSelectionHidden(false);
+                    break;
                 }
-            }
+                break;
+            default:
+                ((SearchView) obj).n(i);
+                break;
         }
-        this.a = -1;
     }
 
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final lf7 getItem(int i) {
-        hf7 hf7Var = this.b.c;
-        hf7Var.i();
-        ArrayList arrayList = hf7Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (lf7) arrayList.get(i);
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
     }
 
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        hf7 hf7Var = this.b.c;
-        hf7Var.i();
-        int size = hf7Var.j.size();
-        return this.a < 0 ? size : size - 1;
+    private final void a(AdapterView adapterView) {
     }
 
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((dg7) view).a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    private final void b(AdapterView adapterView) {
     }
 }

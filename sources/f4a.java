@@ -1,30 +1,52 @@
 // default package
 
-import org.json.JSONObject;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class f4a {
-    public static final bl3 a;
+public final class f4a implements Runnable {
+    public final /* synthetic */ q5e[] a;
+    public final /* synthetic */ CountDownLatch b;
+    public final /* synthetic */ AtomicBoolean c;
+    public final /* synthetic */ ege d;
+    public final /* synthetic */ x50 e;
+    public final /* synthetic */ Handler f;
 
-    static {
-        o96 o96Var = new o96();
-        ga0 ga0Var = ga0.a;
-        o96Var.c(f4a.class, ga0Var);
-        o96Var.c(cd0.class, ga0Var);
-        a = new bl3((Object) o96Var, (byte) 14);
+    public f4a(q5e[] q5eVarArr, CountDownLatch countDownLatch, AtomicBoolean atomicBoolean, ege egeVar, x50 x50Var, Handler handler) {
+        this.a = q5eVarArr;
+        this.b = countDownLatch;
+        this.c = atomicBoolean;
+        this.d = egeVar;
+        this.e = x50Var;
+        this.f = handler;
     }
 
-    public static cd0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    @Override // java.lang.Runnable
+    public final void run() {
+        q5e[] q5eVarArr = this.a;
+        if (q5eVarArr[0] != null) {
+            CountDownLatch countDownLatch = this.b;
+            if (countDownLatch.getCount() != 0) {
+                if (this.c.get()) {
+                    q5eVarArr[0].b();
+                    countDownLatch.countDown();
+                    return;
+                }
+                q5e q5eVar = q5eVarArr[0];
+                q5eVar.getClass();
+                if (Looper.myLooper() != q5eVar.k) {
+                    ujd.b("Transformer is accessed on the wrong thread.");
+                    return;
+                }
+                ng3 ng3Var = q5eVar.o;
+                if ((ng3Var != null ? ng3Var.b(this.e) : 0) == 2) {
+                    this.d.a(Float.valueOf(r2.a / 100.0f));
+                }
+                this.f.postDelayed(this, 250L);
+            }
         }
-        return new cd0(string, string2, string3, string4, j);
     }
 }

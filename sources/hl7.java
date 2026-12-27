@@ -1,42 +1,39 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hl7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ wp7 b;
+    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
 
-    public /* synthetic */ hl7(boolean[] zArr, Runnable[] runnableArr, byte b) {
+    public /* synthetic */ hl7(wp7 wp7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
+        this.b = wp7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        wp7 wp7Var = this.b;
         switch (b) {
             case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    break;
+                dl7 dl7Var = wp7Var.v5;
+                if (tL_webBrowserSettings != null) {
+                    wp7Var.w5 = tL_webBrowserSettings;
+                    wp7Var.getNotificationCenter().k(q28.a6, new Object[0]);
                 }
-                break;
-            case 1:
-                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
+                an.r(dl7Var);
+                an.i3(dl7Var, 3600010L);
                 break;
             default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
+                if (tL_webBrowserSettings != null) {
+                    wp7Var.w5 = tL_webBrowserSettings;
+                    wp7Var.getNotificationCenter().k(q28.a6, new Object[0]);
                     break;
                 }
                 break;

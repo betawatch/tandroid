@@ -1,84 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class x41 extends l41 {
-    public final tj9 a;
-    public TextView b;
-    public int c;
+public final class x41 extends wk9 {
+    public final /* synthetic */ byte q1 = 0;
+    public final /* synthetic */ Object r1;
 
-    public x41(Context context, krd krdVar) {
-        super(context, krdVar);
-        tj9 tj9Var = new tj9(context);
-        this.a = tj9Var;
-        tj9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(tj9Var, tzg.h(56.0f, 48.0f, 8388627));
-        w41 w41Var = new w41(context, null, (byte) 0);
-        w41Var.setDisablePaddingsOffset(true);
-        this.b = w41Var;
-        e38.i(w41Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, an.M(8.0f), 0, an.M(8.0f));
-        addView(this.b, tzg.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        qsd.G(this.b, ord.pj, krdVar);
-        setTextColor(getThemedColor(ord.qj));
-        setBackground(getThemedColor(ord.oj));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x41(g13 g13Var, Context context, int i, bqd bqdVar) {
+        super(4, i, bqdVar, context, null);
+        this.r1 = g13Var;
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        tj9 tj9Var = this.a;
-        tj9Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            tj9Var.h(this.c, str);
+    @Override // wk9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        p51 p51Var;
+        switch (this.q1) {
+            case 0:
+                a51 a51Var = (a51) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    p51 p51Var2 = a51Var.n;
+                    if (p51Var2 != null) {
+                        p51Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (p51Var = a51Var.n) != null) {
+                    p51Var.i(true);
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // wk9
+    public final void g() {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                g13 g13Var = (g13) this.r1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = g13Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) g13Var.w.getSystemService("window")).updateViewLayout(g13Var.y, g13Var.x);
+                    break;
+                } catch (Exception e) {
+                    lk4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
         }
     }
 
-    @Override // u41
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        tj9 tj9Var = this.a;
-        tj9Var.setAutoRepeat(true);
-        tj9Var.g(36, 36, document);
-        for (String str : strArr) {
-            tj9Var.h(this.c, str);
+    @Override // wk9
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                p51 p51Var = p51.x;
+                if (p51Var != null) {
+                    p51Var.i(false);
+                }
+                ((a51) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
+                break;
         }
     }
 
-    @Override // u41
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
-    }
-
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(tzg.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public x41(int i, int i2, krd krdVar, Context context) {
-        this(context, krdVar);
-        setBackground(i);
-        setTextColor(i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x41(a51 a51Var, e eVar, Context context, int i, bqd bqdVar) {
+        super(3, i, bqdVar, context, eVar);
+        this.r1 = a51Var;
     }
 }

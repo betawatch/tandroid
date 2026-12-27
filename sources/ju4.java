@@ -1,110 +1,67 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.a;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ju4 {
-    public static ju4 b;
-    public static ju4 c;
-    public final SharedPreferences a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class ju4 extends View {
+    public final RectF a;
+    private final Path b;
+    public final ap4 c;
+    public long d;
+    public final /* synthetic */ lu4 e;
 
-    public ju4(String str, int i, int i2) {
-        this.a = a.b.getSharedPreferences(w50.h(i, i2, str, "_"), 0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ju4(lu4 lu4Var, Activity activity) {
+        super(activity);
+        this.e = lu4Var;
+        this.a = new RectF();
+        this.b = new Path();
+        this.c = new ap4(this, (byte) 8);
     }
 
-    public static ju4 c(boolean z) {
-        if (z) {
-            ju4 ju4Var = c;
-            if (ju4Var != null) {
-                return ju4Var;
-            }
-            Point point = an.q;
-            ju4 ju4Var2 = new ju4("pip_round_", point.x, point.y);
-            c = ju4Var2;
-            return ju4Var2;
-        }
-        ju4 ju4Var3 = b;
-        if (ju4Var3 != null) {
-            return ju4Var3;
-        }
-        Point point2 = an.q;
-        ju4 ju4Var4 = new ju4("pip_floating_", point2.x, point2.y);
-        b = ju4Var4;
-        return ju4Var4;
-    }
-
-    public final void a(long j) {
-        HashMap b2 = b();
-        Integer num = (Integer) b2.get(Long.valueOf(j));
-        b2.put(Long.valueOf(j), Integer.valueOf(num != null ? 1 + num.intValue() : 1));
-        f(b2);
-    }
-
-    public final HashMap b() {
-        HashMap hashMap = new HashMap();
-        String string = this.a.getString("market_search_collections", "");
-        if (!TextUtils.isEmpty(string)) {
-            for (String str : string.split(",")) {
-                int indexOf = str.indexOf(58);
-                if (indexOf > 0) {
-                    try {
-                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
-                    } catch (NumberFormatException unused) {
-                    }
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ku4 ku4Var;
+        lu4 lu4Var = this.e;
+        boolean z = lu4Var.e;
+        eu8 eu8Var = lu4Var.b;
+        long duration = eu8Var.getDuration();
+        if (duration > 0 && fqd.e2 != null) {
+            float a = lzg.a(eu8Var.j() / duration, 0.0f, 1.0f);
+            float O = an.O(1.5f);
+            h5a r0 = z ? eu8Var.r0() : null;
+            if (r0 != null) {
+                r0.h(0.0f, 0.0f, getWidth(), O, a, this.b);
+                canvas.drawPath(this.b, fqd.e2);
+            } else {
+                RectF rectF = this.a;
+                rectF.set(O, O, getWidth() - O, getHeight() - O);
+                canvas.drawArc(rectF, -90.0f, a * 360.0f, false, fqd.e2);
             }
         }
-        return hashMap;
-    }
-
-    public final ArrayList d() {
-        ArrayList arrayList = new ArrayList();
-        String string = this.a.getString("market_search_recent", "");
-        if (!TextUtils.isEmpty(string)) {
-            for (String str : string.split("\n")) {
-                if (!TextUtils.isEmpty(str)) {
-                    arrayList.add(str);
-                }
-            }
+        if (z && eu8Var.H() && (ku4Var = lu4Var.k) != null) {
+            ku4Var.invalidate();
         }
-        return arrayList;
-    }
-
-    public final void e(String str) {
-        ArrayList d = d();
-        boolean z = false;
-        for (int size = d.size() - 1; size >= 0; size--) {
-            if (((String) d.get(size)).equalsIgnoreCase(str)) {
-                d.remove(size);
-                z = true;
-            }
+        ap4 ap4Var = this.c;
+        removeCallbacks(ap4Var);
+        if (lu4Var.O) {
+            return;
         }
-        if (z) {
-            this.a.edit().putString("market_search_recent", TextUtils.join("\n", d)).apply();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.d > 500) {
+            this.d = elapsedRealtime;
+            lu4Var.u();
         }
-    }
-
-    public final void f(HashMap hashMap) {
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry entry : hashMap.entrySet()) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(entry.getKey());
-            sb.append(':');
-            sb.append(entry.getValue());
+        if (eu8Var.g()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(ap4Var, 250L);
         }
-        this.a.edit().putString("market_search_collections", sb.toString()).apply();
-    }
-
-    public ju4(int i) {
-        this.a = kq7.w1(i).d4;
     }
 }

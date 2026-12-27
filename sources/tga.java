@@ -1,85 +1,64 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class tga extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final ke b = new ke(this, 17);
+public final /* synthetic */ class tga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pia b;
 
-    public boolean a() {
-        return true;
+    public /* synthetic */ tga(pia piaVar, byte b) {
+        this.a = b;
+        this.b = piaVar;
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        c(i == 8192);
-        if (view != null) {
-            WeakHashMap weakHashMap = sne.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new wy9(this, view, (byte) 28);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getClass();
+                HashSet hashSet = ru5.a;
+                h13 h13Var = lz5.z().p;
+                if (((CountDownLatch) h13Var.c) == null) {
+                    h13Var.c = new CountDownLatch(1);
                 }
-                view.postDelayed(runnable, 400L);
-            }
+                ru5.b = true;
+                ru5.e = false;
+                ru5.g = false;
+                an.i3(new tga(piaVar, (byte) 2), 0L);
+                break;
+            case 1:
+                ArrayList arrayList = piaVar.F1;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                ArrayList arrayList2 = piaVar.G1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = piaVar.I1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                piaVar.u0.E(true);
+                break;
+            case 2:
+                piaVar.Z1.start();
+                break;
+            case 3:
+                piaVar.A(true, true, true);
+                break;
+            default:
+                q28 e = q28.e();
+                tga tgaVar = piaVar.W1;
+                e.e.remove(tgaVar);
+                q28.e().d(tgaVar);
+                break;
         }
-        return true;
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
-        }
-        return g(view, i, bundle);
     }
 }

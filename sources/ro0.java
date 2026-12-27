@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class ro0 implements View.OnAttachStateChangeListener {
     public final /* synthetic */ byte a;
@@ -32,22 +32,22 @@ public final class ro0 implements View.OnAttachStateChangeListener {
                 }
                 break;
             case 1:
-                eod eodVar = (eod) obj2;
-                eodVar.k = ao.update(eodVar.l, (View) obj, eodVar.k, eodVar.b);
+                vmd vmdVar = (vmd) obj2;
+                vmdVar.k = ao.update(vmdVar.l, (View) obj, vmdVar.k, vmdVar.b);
                 break;
             default:
-                tve tveVar = (tve) obj2;
-                sve sveVar = tveVar.m;
-                if (sveVar != null) {
-                    sveVar.setPaused(!tveVar.n);
+                fue fueVar = (fue) obj2;
+                eue eueVar = fueVar.m;
+                if (eueVar != null) {
+                    eueVar.setPaused(!fueVar.n);
                 }
-                tveVar.a.isAttachedToWindow();
-                int i = tveVar.v0;
+                fueVar.a.isAttachedToWindow();
+                int i = fueVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        e38.f(i).n(tveVar.x0, 70);
+                        q28.f(i).n(fueVar.x0, 70);
                     }
-                    tveVar.v0 = -1;
+                    fueVar.v0 = -1;
                     break;
                 }
                 break;
@@ -76,46 +76,46 @@ public final class ro0 implements View.OnAttachStateChangeListener {
                 paint.setShader(null);
                 break;
             case 1:
-                ao.release((View) obj, ((eod) obj2).k);
+                ao.release((View) obj, ((vmd) obj2).k);
                 break;
             default:
-                tve tveVar = (tve) obj2;
-                jk2 jk2Var = tveVar.a;
-                tveVar.o();
-                tveVar.M = false;
-                tveVar.N = 0L;
-                tveVar.s();
-                z8b z8bVar = tveVar.Z;
-                if (z8bVar != null) {
-                    z8bVar.d();
-                    tveVar.Z = null;
+                fue fueVar = (fue) obj2;
+                ik2 ik2Var = fueVar.a;
+                fueVar.o();
+                fueVar.M = false;
+                fueVar.N = 0L;
+                fueVar.s();
+                a8b a8bVar = fueVar.Z;
+                if (a8bVar != null) {
+                    a8bVar.d();
+                    fueVar.Z = null;
                 }
-                tveVar.a0 = 1.0f;
-                jk2Var.invalidate();
-                if (jk2Var.getParent() instanceof View) {
-                    ((View) jk2Var.getParent()).invalidate();
+                fueVar.a0 = 1.0f;
+                ik2Var.invalidate();
+                if (ik2Var.getParent() instanceof View) {
+                    ((View) ik2Var.getParent()).invalidate();
                 }
-                tveVar.t();
-                eye eyeVar = tveVar.k;
-                WeakHashMap weakHashMap = eyeVar.e;
-                weakHashMap.remove((jk2) obj);
+                fueVar.t();
+                pwe pweVar = fueVar.k;
+                WeakHashMap weakHashMap = pweVar.e;
+                weakHashMap.remove((ik2) obj);
                 if (weakHashMap.isEmpty()) {
-                    eyeVar.a();
+                    pweVar.a();
                 }
-                jk2Var.isAttachedToWindow();
-                int i = tveVar.v0;
+                ik2Var.isAttachedToWindow();
+                int i = fueVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        e38.f(i).n(tveVar.x0, 70);
+                        q28.f(i).n(fueVar.x0, 70);
                     }
-                    tveVar.v0 = -1;
+                    fueVar.v0 = -1;
                 }
-                sve sveVar = tveVar.m;
-                if (sveVar != null) {
-                    sveVar.setPaused(true);
+                eue eueVar = fueVar.m;
+                if (eueVar != null) {
+                    eueVar.setPaused(true);
                 }
-                tveVar.l.stop();
-                tveVar.H = false;
+                fueVar.l.stop();
+                fueVar.H = false;
                 break;
         }
     }

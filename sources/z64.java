@@ -1,63 +1,39 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.util.Property;
 import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class z64 extends poe {
-    public final /* synthetic */ j94 A0;
+public final class z64 extends ImageView {
+    public final /* synthetic */ i94 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z64(j94 j94Var, Context context) {
+    public z64(i94 i94Var, Context context) {
         super(context);
-        this.A0 = j94Var;
+        this.a = i94Var;
     }
 
-    @Override // poe, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.A0.f) {
-            return false;
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-        }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
-        }
-    }
-
-    @Override // poe
-    public final void x(int i, boolean z) {
-        j94 j94Var = this.A0;
-        p74 p74Var = j94Var.M;
-        j94Var.Q(i == 1);
-        if (i != getCurrentItem()) {
-            super.x(i, z);
-            return;
-        }
-        if (i != 0) {
-            if (i == 1) {
-                j94Var.l0.E0(0);
-                return;
-            } else {
-                j94Var.H0.E0(1);
-                return;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        j84 j84Var;
+        int action = motionEvent.getAction();
+        i94 i94Var = this.a;
+        if (action == 0) {
+            i94Var.T1 = true;
+            i94Var.U1 = false;
+            an.i3(new e53((Object) i94Var, q28.U5, (byte) 6), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            i94Var.T1 = false;
+            if (!i94Var.U1 && (j84Var = i94Var.x1) != null && j84Var.l()) {
+                try {
+                    i94Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
             }
         }
-        j94Var.U0[1] = 0;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(p74Var, (Property<p74, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(d93.h);
-        ofFloat.start();
-        j94Var.D(1, 0);
-        if (p74Var != null) {
-            p74Var.j(0, true);
-        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

@@ -1,29 +1,38 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class m87 extends pp9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final /* synthetic */ n87 z;
+public final class m87 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ al3 b;
+    public final /* synthetic */ t77 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ o87 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m87(n87 n87Var, View view) {
-        super(view);
-        this.z = n87Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
-        k1h.i(n87Var.r.n, progressBar);
+    public /* synthetic */ m87(o87 o87Var, al3 al3Var, t77 t77Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = o87Var;
+        this.b = al3Var;
+        this.c = t77Var;
+        this.d = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        t77 t77Var = this.c;
+        o87 o87Var = this.e;
+        al3 al3Var = this.b;
+        switch (b) {
+            case 0:
+                al3Var.D(o87Var, t77Var, arrayList);
+                break;
+            default:
+                al3Var.D(o87Var, t77Var, arrayList);
+                break;
+        }
     }
 }

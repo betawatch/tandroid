@@ -4,17 +4,17 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class a11 extends a {
-    public final /* synthetic */ b6b L1;
+    public final /* synthetic */ c5b L1;
     public final /* synthetic */ e11 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a11(e11 e11Var, Context context, b6b b6bVar) {
+    public a11(e11 e11Var, Context context, c5b c5bVar) {
         super(context, null);
         this.M1 = e11Var;
-        this.L1 = b6bVar;
+        this.L1 = c5bVar;
     }
 
     @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View

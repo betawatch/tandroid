@@ -1,43 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ma8 implements ke9 {
-    public static final bt7 c = new bt7(14);
-    public static final gv2 d = new gv2(6);
-    public wj3 a;
-    public volatile ke9 b;
+import java.util.ArrayList;
 
-    public ma8(bt7 bt7Var, ke9 ke9Var) {
-        this.a = bt7Var;
-        this.b = ke9Var;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ma8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oa8 b;
+
+    public /* synthetic */ ma8(oa8 oa8Var, byte b) {
+        this.a = b;
+        this.b = oa8Var;
     }
 
-    public final void a(wj3 wj3Var) {
-        ke9 ke9Var;
-        ke9 ke9Var2;
-        ke9 ke9Var3 = this.b;
-        gv2 gv2Var = d;
-        if (ke9Var3 != gv2Var) {
-            wj3Var.g(ke9Var3);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oa8 oa8Var = this.b;
+        switch (b) {
+            case 0:
+                oa8Var.invalidate();
+                oa8Var.b();
+                break;
+            default:
+                ArrayList arrayList = oa8Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((qi9) obj).y(true);
+                }
+                arrayList.clear();
+                break;
         }
-        synchronized (this) {
-            ke9Var = this.b;
-            if (ke9Var != gv2Var) {
-                ke9Var2 = ke9Var;
-            } else {
-                this.a = new tt6(this.a, wj3Var, (byte) 16);
-                ke9Var2 = null;
-            }
-        }
-        if (ke9Var2 != null) {
-            wj3Var.g(ke9Var);
-        }
-    }
-
-    @Override // ke9
-    public final Object get() {
-        return this.b.get();
     }
 }

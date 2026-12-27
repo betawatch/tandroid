@@ -1,45 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pr6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ xu6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+public final /* synthetic */ class pr6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ vu6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ pr6(xu6 xu6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = xu6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ pr6(vu6 vu6Var, int i, boolean z, boolean z2) {
+        this.b = vu6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        vu6 vu6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                vu6Var.c2(z3, z2, z);
                 break;
             default:
-                this.b.K1(this.c, this.d, this.e, this.f, (laa) obj);
+                boolean z4 = vu6Var.N;
+                vu6Var.N = z3;
+                vu6Var.c2(z2, z, true);
+                vu6Var.N = z4;
                 break;
         }
     }
 
-    public /* synthetic */ pr6(xu6 xu6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = xu6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    public /* synthetic */ pr6(vu6 vu6Var, boolean z, boolean z2, boolean z3) {
+        this.b = vu6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

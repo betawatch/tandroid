@@ -1,78 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class xof {
-    public static final sr5 a = new sr5();
-    public static final ju7 b = new ju7();
-    public static final zn2 c = new zn2(26);
+public final class xof extends c4 implements Parcelable {
+    public static final Parcelable.Creator<xof> CREATOR = new vjf(25);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public static final jba a(x63 x63Var) {
-        x63Var.getClass();
-        qba qbaVar = (qba) x63Var.b(a);
-        if (qbaVar == null) {
-            po6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-            return null;
-        }
-        doe doeVar = (doe) x63Var.b(b);
-        if (doeVar == null) {
-            po6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        Bundle bundle = (Bundle) x63Var.b(c);
-        String str = (String) x63Var.b(ihh.e);
-        if (str == null) {
-            po6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-            return null;
-        }
-        pba d = qbaVar.g().d();
-        lba lbaVar = d instanceof lba ? (lba) d : null;
-        if (lbaVar == null) {
-            dld.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = c(doeVar).b;
-        jba jbaVar = (jba) linkedHashMap.get(str);
-        if (jbaVar != null) {
-            return jbaVar;
-        }
-        Class[] clsArr = jba.f;
-        lbaVar.a();
-        Bundle bundle2 = lbaVar.c;
-        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = lbaVar.c;
-        if (bundle4 != null) {
-            bundle4.remove(str);
-        }
-        Bundle bundle5 = lbaVar.c;
-        if (bundle5 != null && bundle5.isEmpty()) {
-            lbaVar.c = null;
-        }
-        jba a2 = j6h.a(bundle3, bundle);
-        linkedHashMap.put(str, a2);
-        return a2;
+    public xof(String str, String str2, String str3) {
+        t2h.h(str);
+        this.a = str;
+        t2h.h(str2);
+        this.b = str2;
+        t2h.h(str3);
+        this.c = str3;
     }
 
-    public static final void b(qba qbaVar) {
-        wf6 wf6Var = qbaVar.m().b;
-        if (wf6Var != wf6.b && wf6Var != wf6.c) {
-            po6.j("Failed requirement.");
-        } else if (qbaVar.g().d() == null) {
-            lba lbaVar = new lba(qbaVar.g(), (doe) qbaVar);
-            qbaVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", lbaVar);
-            qbaVar.m().a(new ln9(lbaVar, (byte) 2));
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof xof)) {
+            return false;
+        }
+        xof xofVar = (xof) obj;
+        return this.a.equals(xofVar.a) && m1h.a(xofVar.b, this.b) && m1h.a(xofVar.c, this.c);
     }
 
-    public static final mba c(doe doeVar) {
-        yhg yhgVar = new yhg();
-        coe f = doeVar.f();
-        x63 d = doeVar instanceof rq5 ? ((rq5) doeVar).d() : v63.b;
-        f.getClass();
-        d.getClass();
-        return (mba) new sh8(f, yhgVar, d).P(cq9.a(mba.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
+        }
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return w50.k(uwb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.l(parcel, 3, this.b);
+        s4h.l(parcel, 4, this.c);
+        s4h.s(parcel, r);
     }
 }

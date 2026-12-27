@@ -1,98 +1,70 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class kha extends pha {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class kha extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ bqd e;
+    public final /* synthetic */ Integer f;
+    public final /* synthetic */ pia h;
 
-    public kha(dk9 dk9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(dk9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kha(pia piaVar, Context context, boolean z, boolean z2, bqd bqdVar, Integer num) {
+        super(context);
+        this.h = piaVar;
+        this.c = z;
+        this.d = z2;
+        this.e = bqdVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        pia piaVar = this.h;
+        if (!piaVar.U0) {
+            super.dispatchDraw(canvas);
+            return;
         }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((nha) arrayList.get((int) (j - j4))).b * 1000000) / j3;
+        if (!this.c) {
+            super.dispatchDraw(canvas);
+            return;
         }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
-                    }
-                }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
-            }
+        canvas.save();
+        boolean z = this.d;
+        Paint paint = this.b;
+        if (z) {
+            fqd.m(paint);
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((nha) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = ghe.a;
-        return ghe.g0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract dk9 i(et9 et9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
+        paint.setColor(fqd.u0(fqd.A8, this.e));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + an.M(20.0f);
+        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+        if (piaVar.l()) {
+            rectF = an.P;
+            rectF.set((width - (piaVar.e1 * width)) + getPaddingLeft(), jl4.z(1.0f, piaVar.f1, height, getPaddingTop()), ((width2 - width) * piaVar.e1) + getPaddingLeft() + width, getPaddingTop() + height);
+        } else {
+            rectF = an.P;
+            rectF.set((width - (piaVar.e1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * piaVar.e1) + getPaddingLeft() + width, (height * piaVar.f1) + getPaddingTop());
+        }
+        this.a.rewind();
+        this.a.addRoundRect(rectF, an.M(12.0f), an.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

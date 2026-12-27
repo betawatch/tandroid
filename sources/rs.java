@@ -19,27 +19,27 @@ import android.widget.TextView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class rs extends TextView implements exd {
-    public final t35 a;
+public class rs extends TextView implements rvd {
+    public final s35 a;
     public final os b;
     public final gs c;
     public hr d;
     public boolean e;
-    public xv6 f;
+    public vv6 f;
     public Future h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public rs(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        cxd.a(context);
+        pvd.a(context);
         this.e = false;
         this.f = null;
-        yud.a(getContext(), this);
-        t35 t35Var = new t35(this);
-        this.a = t35Var;
-        t35Var.h(attributeSet, i);
+        otd.a(getContext(), this);
+        s35 s35Var = new s35(this);
+        this.a = s35Var;
+        s35Var.h(attributeSet, i);
         os osVar = new os(this);
         this.b = osVar;
         osVar.f(attributeSet, i);
@@ -63,9 +63,9 @@ public class rs extends TextView implements exd {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.b();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.b();
         }
         os osVar = this.b;
         if (osVar != null) {
@@ -75,7 +75,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (ppe.b) {
+        if (aoe.b) {
             return super.getAutoSizeMaxTextSize();
         }
         os osVar = this.b;
@@ -87,7 +87,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (ppe.b) {
+        if (aoe.b) {
             return super.getAutoSizeMinTextSize();
         }
         os osVar = this.b;
@@ -99,7 +99,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (ppe.b) {
+        if (aoe.b) {
             return super.getAutoSizeStepGranularity();
         }
         os osVar = this.b;
@@ -111,7 +111,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (ppe.b) {
+        if (aoe.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         os osVar = this.b;
@@ -120,7 +120,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (ppe.b) {
+        if (aoe.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         os osVar = this.b;
@@ -132,7 +132,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return g9h.d(super.getCustomSelectionActionModeCallback());
+        return u7h.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override // android.widget.TextView
@@ -146,9 +146,9 @@ public class rs extends TextView implements exd {
     }
 
     public ps getSuperCaller() {
-        xv6 xv6Var = this.f;
-        if (xv6Var != null) {
-            return xv6Var;
+        vv6 vv6Var = this.f;
+        if (vv6Var != null) {
+            return vv6Var;
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 28) {
@@ -157,25 +157,25 @@ public class rs extends TextView implements exd {
             return qsVar;
         }
         if (i < 26) {
-            return xv6Var;
+            return vv6Var;
         }
-        xv6 xv6Var2 = new xv6(this);
-        this.f = xv6Var2;
-        return xv6Var2;
+        vv6 vv6Var2 = new vv6(this);
+        this.f = vv6Var2;
+        return vv6Var2;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.f();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.g();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            return s35Var.g();
         }
         return null;
     }
@@ -200,7 +200,7 @@ public class rs extends TextView implements exd {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                g9h.a(this);
+                u7h.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -218,8 +218,8 @@ public class rs extends TextView implements exd {
         return textClassifier == null ? fs.a(gsVar.a) : textClassifier;
     }
 
-    public l09 getTextMetricsParamsCompat() {
-        return g9h.a(this);
+    public lz8 getTextMetricsParamsCompat() {
+        return u7h.a(this);
     }
 
     @Override // android.widget.TextView, android.view.View
@@ -227,7 +227,7 @@ public class rs extends TextView implements exd {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         os.h(editorInfo, onCreateInputConnection, this);
-        qyf.a(editorInfo, onCreateInputConnection, this);
+        fxf.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -235,7 +235,7 @@ public class rs extends TextView implements exd {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         os osVar = this.b;
-        if (osVar == null || ppe.b) {
+        if (osVar == null || aoe.b) {
             return;
         }
         osVar.i.a();
@@ -253,7 +253,7 @@ public class rs extends TextView implements exd {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                g9h.a(this);
+                u7h.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -267,7 +267,7 @@ public class rs extends TextView implements exd {
         os osVar = this.b;
         if (osVar != null) {
             ys ysVar = osVar.i;
-            if (ppe.b || !ysVar.f()) {
+            if (aoe.b || !ysVar.f()) {
                 return;
             }
             ysVar.a();
@@ -282,7 +282,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (ppe.b) {
+        if (aoe.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -294,7 +294,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (ppe.b) {
+        if (aoe.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -306,7 +306,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (ppe.b) {
+        if (aoe.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -319,18 +319,18 @@ public class rs extends TextView implements exd {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.i();
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.j(i);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.j(i);
         }
     }
 
@@ -355,7 +355,7 @@ public class rs extends TextView implements exd {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? uyf.a(context, i) : null, i2 != 0 ? uyf.a(context, i2) : null, i3 != 0 ? uyf.a(context, i3) : null, i4 != 0 ? uyf.a(context, i4) : null);
+        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? gxf.a(context, i) : null, i2 != 0 ? gxf.a(context, i2) : null, i3 != 0 ? gxf.a(context, i3) : null, i4 != 0 ? gxf.a(context, i4) : null);
         os osVar = this.b;
         if (osVar != null) {
             osVar.b();
@@ -365,7 +365,7 @@ public class rs extends TextView implements exd {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? uyf.a(context, i) : null, i2 != 0 ? uyf.a(context, i2) : null, i3 != 0 ? uyf.a(context, i3) : null, i4 != 0 ? uyf.a(context, i4) : null);
+        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? gxf.a(context, i) : null, i2 != 0 ? gxf.a(context, i2) : null, i3 != 0 ? gxf.a(context, i3) : null, i4 != 0 ? gxf.a(context, i4) : null);
         os osVar = this.b;
         if (osVar != null) {
             osVar.b();
@@ -374,7 +374,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(g9h.e(callback, this));
+        super.setCustomSelectionActionModeCallback(u7h.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -383,7 +383,7 @@ public class rs extends TextView implements exd {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((csg) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((sqg) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     @Override // android.widget.TextView
@@ -391,7 +391,7 @@ public class rs extends TextView implements exd {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().y(i);
         } else {
-            g9h.b(this, i);
+            u7h.b(this, i);
         }
     }
 
@@ -400,14 +400,14 @@ public class rs extends TextView implements exd {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().s(i);
         } else {
-            g9h.c(this, i);
+            u7h.c(this, i);
         }
     }
 
     @Override // android.widget.TextView
     public void setLineHeight(int i) {
         if (i < 0) {
-            lf8.d();
+            le8.d();
             return;
         }
         if (i != getPaint().getFontMetricsInt(null)) {
@@ -415,36 +415,36 @@ public class rs extends TextView implements exd {
         }
     }
 
-    public void setPrecomputedText(m09 m09Var) {
+    public void setPrecomputedText(mz8 mz8Var) {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        g9h.a(this);
+        u7h.a(this);
         throw null;
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.p(colorStateList);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.q(mode);
+        s35 s35Var = this.a;
+        if (s35Var != null) {
+            s35Var.q(mode);
         }
     }
 
-    @Override // exd
+    @Override // rvd
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         os osVar = this.b;
         osVar.l(colorStateList);
         osVar.b();
     }
 
-    @Override // exd
+    @Override // rvd
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         os osVar = this.b;
         osVar.m(mode);
@@ -470,16 +470,16 @@ public class rs extends TextView implements exd {
         }
     }
 
-    public void setTextFuture(Future<m09> future) {
+    public void setTextFuture(Future<mz8> future) {
         this.h = future;
         if (future != null) {
             requestLayout();
         }
     }
 
-    public void setTextMetricsParamsCompat(l09 l09Var) {
+    public void setTextMetricsParamsCompat(lz8 lz8Var) {
         TextDirectionHeuristic textDirectionHeuristic;
-        TextDirectionHeuristic textDirectionHeuristic2 = l09Var.b;
+        TextDirectionHeuristic textDirectionHeuristic2 = lz8Var.b;
         TextDirectionHeuristic textDirectionHeuristic3 = TextDirectionHeuristics.FIRSTSTRONG_RTL;
         int i = 1;
         if (textDirectionHeuristic2 != textDirectionHeuristic3 && textDirectionHeuristic2 != (textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR)) {
@@ -498,14 +498,14 @@ public class rs extends TextView implements exd {
             }
         }
         setTextDirection(i);
-        getPaint().set(l09Var.a);
-        setBreakStrategy(l09Var.c);
-        setHyphenationFrequency(l09Var.d);
+        getPaint().set(lz8Var.a);
+        setBreakStrategy(lz8Var.c);
+        setHyphenationFrequency(lz8Var.d);
     }
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = ppe.b;
+        boolean z = aoe.b;
         if (z) {
             super.setTextSize(i, f);
             return;
@@ -530,9 +530,9 @@ public class rs extends TextView implements exd {
             typeface2 = null;
         } else {
             Context context = getContext();
-            eah eahVar = bce.a;
+            q8h q8hVar = pae.a;
             if (context == null) {
-                po6.j("Context cannot be null");
+                no6.j("Context cannot be null");
                 return;
             }
             typeface2 = Typeface.create(typeface, i);

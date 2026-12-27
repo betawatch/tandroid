@@ -1,41 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class pw3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pw3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vw3 b;
 
-    public pw3(Context context, krd krdVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(an.M(6.0f), 0, an.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        sw2.t(textView, 1, 15.0f);
-        qsd.X(textView, ord.A6, krdVar);
-        addView(textView, tzg.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        qsd.X(textView2, ord.s6, krdVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, tzg.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, krdVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, tzg.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public /* synthetic */ pw3(vw3 vw3Var, byte b) {
+        this.a = b;
+        this.b = vw3Var;
     }
 
-    public final void a(ow3 ow3Var) {
-        this.a.setText(ow3Var.a);
-        this.b.setText(ow3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(ow3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(ow3Var.c)));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vw3 vw3Var = this.b;
+        switch (b) {
+            case 0:
+                vw3Var.b();
+                break;
+            case 1:
+                vw3Var.e = false;
+                sw3 sw3Var = vw3Var.s;
+                if (sw3Var != null) {
+                    sw3Var.a(true);
+                    vw3Var.s = null;
+                }
+                uw3 uw3Var = vw3Var.n;
+                if (uw3Var != null) {
+                    uw3Var.a();
+                }
+                vw3Var.c = false;
+                vw3Var.d();
+                break;
+            default:
+                if (vw3Var.c && vw3Var.r != null) {
+                    vw3Var.n.b(R.raw.error, 3500, oo6.N0("VideoConvertFail"));
+                    vw3Var.c = false;
+                    vw3Var.d();
+                    break;
+                }
+                break;
+        }
     }
 }

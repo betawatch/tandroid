@@ -8,9 +8,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ff implements s78, j3b {
+public final /* synthetic */ class ff implements v68, k2b {
     public final /* synthetic */ byte a;
     public final /* synthetic */ FrameLayout b;
 
@@ -19,16 +19,16 @@ public final /* synthetic */ class ff implements s78, j3b {
         this.b = frameLayout;
     }
 
-    @Override // s78
-    public final w9f D1(View view, w9f w9fVar) {
+    @Override // v68
+    public final h8f C1(View view, h8f h8fVar) {
         Rect rect = new Rect();
         int i = Build.VERSION.SDK_INT;
-        t9f t9fVar = w9fVar.a;
+        e8f e8fVar = h8fVar.a;
         if (i >= 30) {
-            t26 f = t9fVar.f(527);
+            r26 f = e8fVar.f(527);
             rect.set(f.a, f.b, f.c, f.d);
         } else {
-            rect.set(t9fVar.i().a, t9fVar.i().b, t9fVar.i().c, t9fVar.i().d);
+            rect.set(e8fVar.i().a, e8fVar.i().b, e8fVar.i().c, e8fVar.i().d);
         }
         int i2 = rect.left;
         int i3 = rect.top;
@@ -37,21 +37,21 @@ public final /* synthetic */ class ff implements s78, j3b {
         FrameLayout frameLayout = this.b;
         frameLayout.setPadding(i2, i3, i4, i5);
         frameLayout.requestLayout();
-        return w9fVar;
+        return h8fVar;
     }
 
-    @Override // j3b
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    @Override // k2b
+    public final void c(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
         FrameLayout frameLayout = this.b;
         switch (b) {
             case 1:
-                oo9 oo9Var = (oo9) recyclerView;
-                rn0.a(oo9Var, canvas, rectF, oo9Var, frameLayout);
+                pn9 pn9Var = (pn9) recyclerView;
+                rn0.a(pn9Var, canvas, rectF, pn9Var, frameLayout);
                 break;
             default:
-                oo9 oo9Var2 = (oo9) recyclerView;
-                rn0.a(oo9Var2, canvas, rectF, oo9Var2, frameLayout);
+                pn9 pn9Var2 = (pn9) recyclerView;
+                rn0.a(pn9Var2, canvas, rectF, pn9Var2, frameLayout);
                 break;
         }
     }

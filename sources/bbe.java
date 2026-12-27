@@ -1,97 +1,32 @@
 // default package
 
-import android.text.Layout;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class bbe {
-    public String a;
-    public int b;
-    public boolean c;
-    public int d;
-    public boolean e;
-    public float k;
-    public String l;
-    public Layout.Alignment o;
-    public Layout.Alignment p;
-    public uod r;
-    public String t;
-    public String u;
-    public String v;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int m = -1;
-    public int n = -1;
-    public int q = -1;
-    public float s = Float.MAX_VALUE;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class bbe extends URLSpan {
+    public final xod a;
 
-    public final void a(bbe bbeVar) {
-        int i;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
-        String str;
-        if (bbeVar != null) {
-            if (!this.c && bbeVar.c) {
-                this.b = bbeVar.b;
-                this.c = true;
-            }
-            if (this.h == -1) {
-                this.h = bbeVar.h;
-            }
-            if (this.i == -1) {
-                this.i = bbeVar.i;
-            }
-            if (this.a == null && (str = bbeVar.a) != null) {
-                this.a = str;
-            }
-            if (this.f == -1) {
-                this.f = bbeVar.f;
-            }
-            if (this.g == -1) {
-                this.g = bbeVar.g;
-            }
-            if (this.n == -1) {
-                this.n = bbeVar.n;
-            }
-            if (this.o == null && (alignment2 = bbeVar.o) != null) {
-                this.o = alignment2;
-            }
-            if (this.p == null && (alignment = bbeVar.p) != null) {
-                this.p = alignment;
-            }
-            if (this.q == -1) {
-                this.q = bbeVar.q;
-            }
-            if (this.j == -1) {
-                this.j = bbeVar.j;
-                this.k = bbeVar.k;
-            }
-            if (this.r == null) {
-                this.r = bbeVar.r;
-            }
-            if (this.s == Float.MAX_VALUE) {
-                this.s = bbeVar.s;
-            }
-            if (this.t == null) {
-                this.t = bbeVar.t;
-            }
-            if (this.u == null) {
-                this.u = bbeVar.u;
-            }
-            if (this.v == null) {
-                this.v = bbeVar.v;
-            }
-            if (!this.e && bbeVar.e) {
-                this.d = bbeVar.d;
-                this.e = true;
-            }
-            if (this.m != -1 || (i = bbeVar.m) == -1) {
-                return;
-            }
-            this.m = i;
+    public bbe(String str, xod xodVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = xodVar;
+    }
+
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        f31.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        xod xodVar = this.a;
+        if (xodVar != null) {
+            xodVar.a(textPaint);
         }
+        textPaint.setUnderlineText(true);
     }
 }

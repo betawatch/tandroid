@@ -1,19 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ui3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
 
-    public ui3(int i, cx4 cx4Var) {
-        this.a = (cx4Var.e & 1) != 0;
-        this.b = de9.c(i, false);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ui3 extends q4e {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
+
+    public ui3(vi3 vi3Var) {
+        d(vi3Var);
+        this.J = vi3Var.w0;
+        this.K = vi3Var.x0;
+        this.L = vi3Var.y0;
+        this.M = vi3Var.z0;
+        this.N = vi3Var.A0;
+        this.O = vi3Var.B0;
+        this.P = vi3Var.C0;
+        SparseArray sparseArray = vi3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = vi3Var.E0.clone();
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        ui3 ui3Var = (ui3) obj;
-        return au2.a.d(this.b, ui3Var.b).d(this.a, ui3Var.a).f();
+    @Override // q4e
+    public final void a(o4e o4eVar) {
+        this.H.put(o4eVar.a, o4eVar);
+    }
+
+    @Override // q4e
+    public final r4e b() {
+        return new vi3(this);
+    }
+
+    @Override // q4e
+    public final q4e c() {
+        super.c();
+        return this;
+    }
+
+    public ui3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

@@ -1,30 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class c6c extends TLObject {
-    public static c6c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject e6cVar;
-        switch (i) {
-            case -2096391452:
-                e6cVar = new e6c();
-                break;
-            case -1746354498:
-                e6cVar = new d6c();
-                break;
-            case -9666487:
-                e6cVar = new g6c();
-                break;
-            case 1863070943:
-                e6cVar = new f6c();
-                break;
-            default:
-                e6cVar = null;
-                break;
-        }
-        return (c6c) TLObject.TLdeserialize("NotificationSound", e6cVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class c6c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "readParticipantDate";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1246753138);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.date);
     }
 }

@@ -1,33 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class di3 extends jc4 {
-    public static final di3 d;
-    public j23 c;
+public final class di3 {
+    public static final Logger f = Logger.getLogger(g8e.class.getName());
+    public final s63 a;
+    public final Executor b;
+    public final zs7 c;
+    public final x8a d;
+    public final x8a e;
 
-    static {
-        int i = nnd.c;
-        int i2 = nnd.d;
-        long j = nnd.e;
-        String str = nnd.a;
-        di3 di3Var = new di3();
-        di3Var.c = new j23(i, j, str, i2);
-        d = di3Var;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override // f23
-    public final void d(c23 c23Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override // f23
-    public final String toString() {
-        return "Dispatchers.Default";
+    public di3(Executor executor, zs7 zs7Var, s63 s63Var, x8a x8aVar, x8a x8aVar2) {
+        this.b = executor;
+        this.c = zs7Var;
+        this.a = s63Var;
+        this.d = x8aVar;
+        this.e = x8aVar2;
     }
 }

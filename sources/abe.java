@@ -1,29 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class abe {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+import android.text.TextPaint;
 
-    public abe(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class abe extends dbe {
+    public static boolean h = true;
+    public final int e;
+    public final xod f;
+
+    public abe(String str, int i, xod xodVar) {
+        super(str, (xod) null);
+        this.e = i;
+        this.f = xodVar;
+    }
+
+    @Override // dbe, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(fqd.v0(null, z ? fqd.Sc : fqd.Qc, false));
+            } else {
+                textPaint.setColor(fqd.v0(null, z ? fqd.Rc : fqd.Pc, false));
+            }
+        }
+        xod xodVar = this.f;
+        if (xodVar != null) {
+            xodVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

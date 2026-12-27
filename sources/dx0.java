@@ -3,7 +3,7 @@
 import android.content.DialogInterface;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx0 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -39,21 +39,21 @@ public final /* synthetic */ class dx0 implements DialogInterface.OnDismissListe
                 }
                 break;
             case 1:
-                k5c[] k5cVarArr = (k5c[]) obj3;
+                d4c[] d4cVarArr = (d4c[]) obj3;
                 d01[] d01VarArr = (d01[]) obj2;
                 d01[] d01VarArr2 = (d01[]) obj;
                 zArr[0] = true;
-                k5c k5cVar = k5cVarArr[0];
-                if (k5cVar != null) {
-                    Arrays.fill(k5cVar.challenge_answer, (byte) 0);
-                    k5cVarArr[0] = null;
+                d4c d4cVar = d4cVarArr[0];
+                if (d4cVar != null) {
+                    Arrays.fill(d4cVar.challenge_answer, (byte) 0);
+                    d4cVarArr[0] = null;
                 }
                 d01 d01Var = d01VarArr[0];
                 if (d01Var != null) {
                     d01Var.dismiss();
                     d01VarArr[0] = null;
                 }
-                o68.a = null;
+                a68.a = null;
                 d01 d01Var2 = d01VarArr2[0];
                 if (d01Var2 != null) {
                     d01Var2.dismiss();
@@ -62,26 +62,26 @@ public final /* synthetic */ class dx0 implements DialogInterface.OnDismissListe
                 }
                 break;
             case 2:
-                qhe qheVar = (qhe) obj3;
+                ege egeVar = (ege) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                jhe jheVar = (jhe) obj;
-                if (qheVar != null && !zArr[0]) {
-                    qheVar.a(Boolean.FALSE);
+                xfe xfeVar = (xfe) obj;
+                if (egeVar != null && !zArr[0]) {
+                    egeVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        jheVar.a("cancelled", 0L);
+                        xfeVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         break;
                     }
                 }
                 break;
             default:
-                qhe qheVar2 = (qhe) obj3;
+                ege egeVar2 = (ege) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                qhe qheVar3 = (qhe) obj;
-                if (qheVar2 != null && !zArr[0]) {
-                    qheVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && qheVar3 != null) {
-                        qheVar3.a("cancelled");
+                ege egeVar3 = (ege) obj;
+                if (egeVar2 != null && !zArr[0]) {
+                    egeVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && egeVar3 != null) {
+                        egeVar3.a("cancelled");
                         zArr3[0] = true;
                         break;
                     }
@@ -90,18 +90,18 @@ public final /* synthetic */ class dx0 implements DialogInterface.OnDismissListe
         }
     }
 
-    public /* synthetic */ dx0(sgb sgbVar, qhe qheVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public /* synthetic */ dx0(tfb tfbVar, ege egeVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = qheVar;
+        this.c = egeVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;
     }
 
-    public /* synthetic */ dx0(boolean[] zArr, k5c[] k5cVarArr, d01[] d01VarArr, d01[] d01VarArr2) {
+    public /* synthetic */ dx0(boolean[] zArr, d4c[] d4cVarArr, d01[] d01VarArr, d01[] d01VarArr2) {
         this.a = (byte) 1;
         this.b = zArr;
-        this.c = k5cVarArr;
+        this.c = d4cVarArr;
         this.d = d01VarArr;
         this.e = d01VarArr2;
     }

@@ -1,64 +1,56 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class ijd extends TLMethod {
-    public int date;
-    public int flags;
-    public int pts;
-    public int pts_limit;
-    public int pts_total_limit;
-    public int qts;
-    public int qts_limit;
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ ijd(byte b) {
+        this.a = b;
+    }
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject fqcVar;
-        switch (i) {
-            case -1215313344:
-                fqcVar = new fqc();
-                break;
-            case 130363219:
-                fqcVar = new hqc();
-                break;
-            case 1258196845:
-                fqcVar = new iqc();
-                break;
-            case 1567990072:
-                fqcVar = new gqc();
-                break;
+        tpc tpcVar;
+        switch (this.a) {
+            case 0:
+                if (236939414 != i) {
+                    tpcVar = null;
+                } else {
+                    tpcVar = new tpc();
+                    tpcVar.sessions = new ArrayList<>();
+                }
+                return (tpc) TLObject.TLdeserialize("wallet.tonConnectSessions", tpcVar, inputSerializedData, i, z);
             default:
-                fqcVar = null;
-                break;
+                return (opc) TLObject.TLdeserialize("wallet.proofChallenge", -1713105145 != i ? null : new opc(), inputSerializedData, i, z);
         }
-        return (eqc) TLObject.TLdeserialize("updates.Difference", fqcVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updates.getDifference";
+        switch (this.a) {
+            case 0:
+                return "wallet.tonConnectGetSessions";
+            default:
+                return "wallet.getProofChallenge";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(432207715);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.pts);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.pts_limit);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.pts_total_limit);
-        }
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt32(this.qts);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.qts_limit);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1476414098);
+                break;
+            default:
+                outputSerializedData.writeInt32(539354775);
+                break;
         }
     }
 }

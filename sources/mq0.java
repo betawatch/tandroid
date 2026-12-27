@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mq0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,110 +24,110 @@ public final /* synthetic */ class mq0 implements Runnable {
                 an.x1(vq0Var.m1);
                 break;
             case 1:
-                e38.f(mfe.w0).k(e38.Y2, vq0Var.V1, Boolean.TRUE);
+                q28.f(aee.w0).k(q28.Y2, vq0Var.V1, Boolean.TRUE);
                 break;
             case 2:
-                e38.f(mfe.w0).k(e38.Y2, vq0Var.V1, Boolean.FALSE);
+                q28.f(aee.w0).k(q28.Y2, vq0Var.V1, Boolean.FALSE);
                 break;
             case 3:
-                j29 j29Var = new j29(vq0Var.q1, vq0Var.a, null, vq0Var.K0);
-                j29Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: pq0
+                j19 j19Var = new j19(vq0Var.q1, vq0Var.a, null, vq0Var.K0);
+                j19Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: pq0
                     @Override // android.content.DialogInterface.OnDismissListener
                     public final void onDismiss(DialogInterface dialogInterface) {
                         byte b4 = b2;
                         vq0 vq0Var2 = vq0Var;
                         switch (b4) {
                             case 0:
-                                nr5 nr5Var = vq0Var2.a2.r;
-                                if (nr5Var != null) {
-                                    nr5Var.setPaused(false);
+                                lr5 lr5Var = vq0Var2.a2.r;
+                                if (lr5Var != null) {
+                                    lr5Var.setPaused(false);
                                     break;
                                 }
                                 break;
                             default:
-                                nr5 nr5Var2 = vq0Var2.a2.r;
-                                if (nr5Var2 != null) {
-                                    nr5Var2.setPaused(false);
+                                lr5 lr5Var2 = vq0Var2.a2.r;
+                                if (lr5Var2 != null) {
+                                    lr5Var2.setPaused(false);
                                     break;
                                 }
                                 break;
                         }
                     }
                 });
-                j29Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: qq0
+                j19Var.setOnShowListener(new DialogInterface.OnShowListener() { // from class: qq0
                     @Override // android.content.DialogInterface.OnShowListener
                     public final void onShow(DialogInterface dialogInterface) {
                         byte b4 = b2;
                         vq0 vq0Var2 = vq0Var;
                         switch (b4) {
                             case 0:
-                                nr5 nr5Var = vq0Var2.a2.r;
-                                if (nr5Var != null) {
-                                    nr5Var.setPaused(true);
+                                lr5 lr5Var = vq0Var2.a2.r;
+                                if (lr5Var != null) {
+                                    lr5Var.setPaused(true);
                                     break;
                                 }
                                 break;
                             default:
-                                nr5 nr5Var2 = vq0Var2.a2.r;
-                                if (nr5Var2 != null) {
-                                    nr5Var2.setPaused(true);
+                                lr5 lr5Var2 = vq0Var2.a2.r;
+                                if (lr5Var2 != null) {
+                                    lr5Var2.setPaused(true);
                                     break;
                                 }
                                 break;
                         }
                     }
                 });
-                j29Var.show();
+                j19Var.show();
                 break;
             default:
-                j29 j29Var2 = new j29(vq0Var.q1, vq0Var.a, null, vq0Var.K0);
-                j29Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: pq0
+                j19 j19Var2 = new j19(vq0Var.q1, vq0Var.a, null, vq0Var.K0);
+                j19Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: pq0
                     @Override // android.content.DialogInterface.OnDismissListener
                     public final void onDismiss(DialogInterface dialogInterface) {
                         byte b4 = b3;
                         vq0 vq0Var2 = vq0Var;
                         switch (b4) {
                             case 0:
-                                nr5 nr5Var = vq0Var2.a2.r;
-                                if (nr5Var != null) {
-                                    nr5Var.setPaused(false);
+                                lr5 lr5Var = vq0Var2.a2.r;
+                                if (lr5Var != null) {
+                                    lr5Var.setPaused(false);
                                     break;
                                 }
                                 break;
                             default:
-                                nr5 nr5Var2 = vq0Var2.a2.r;
-                                if (nr5Var2 != null) {
-                                    nr5Var2.setPaused(false);
+                                lr5 lr5Var2 = vq0Var2.a2.r;
+                                if (lr5Var2 != null) {
+                                    lr5Var2.setPaused(false);
                                     break;
                                 }
                                 break;
                         }
                     }
                 });
-                j29Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: qq0
+                j19Var2.setOnShowListener(new DialogInterface.OnShowListener() { // from class: qq0
                     @Override // android.content.DialogInterface.OnShowListener
                     public final void onShow(DialogInterface dialogInterface) {
                         byte b4 = b3;
                         vq0 vq0Var2 = vq0Var;
                         switch (b4) {
                             case 0:
-                                nr5 nr5Var = vq0Var2.a2.r;
-                                if (nr5Var != null) {
-                                    nr5Var.setPaused(true);
+                                lr5 lr5Var = vq0Var2.a2.r;
+                                if (lr5Var != null) {
+                                    lr5Var.setPaused(true);
                                     break;
                                 }
                                 break;
                             default:
-                                nr5 nr5Var2 = vq0Var2.a2.r;
-                                if (nr5Var2 != null) {
-                                    nr5Var2.setPaused(true);
+                                lr5 lr5Var2 = vq0Var2.a2.r;
+                                if (lr5Var2 != null) {
+                                    lr5Var2.setPaused(true);
                                     break;
                                 }
                                 break;
                         }
                     }
                 });
-                j29Var2.show();
+                j19Var2.show();
                 break;
         }
     }

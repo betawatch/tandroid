@@ -1,27 +1,46 @@
 // default package
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ahf extends c4 {
-    public static final Parcelable.Creator<ahf> CREATOR = new gsf((byte) 4);
-    public final PointF[] a;
-    public final int b;
+public final class ahf extends rb5 {
+    public final Context F;
 
-    public ahf(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public ahf(sl4 sl4Var, xb5 xb5Var, yb5 yb5Var, Context context, Looper looper) {
+        super(45, sl4Var, xb5Var, yb5Var, context, looper);
+        this.F = context;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.o(parcel, 2, this.a, i);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        g6h.s(parcel, r);
+    @Override // aj0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof mmg ? (mmg) queryLocalInterface : new mmg(iBinder);
+    }
+
+    @Override // aj0
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override // aj0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override // aj0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override // aj0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class cna extends View {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ float b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xoa b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ List d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cna(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    public /* synthetic */ cna(xoa xoaVar, String str, List list, byte b) {
+        this.a = b;
+        this.b = xoaVar;
+        this.c = str;
+        this.d = list;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        List list = this.d;
+        String str = this.c;
+        xoa xoaVar = this.b;
+        switch (b) {
+            case 0:
+                xoaVar.r.remove(str);
+                list.remove(str);
+                break;
+            default:
+                xoaVar.r.remove(str);
+                list.remove(str);
+                break;
         }
     }
 }

@@ -1,60 +1,80 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class mqf extends c4 implements Parcelable {
-    public static final Parcelable.Creator<mqf> CREATOR = new klf(25);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class mqf extends xce implements ListIterator {
+    public final int b;
+    public int c;
+    public final gsf d;
 
-    public mqf(String str, String str2, String str3) {
-        g4h.h(str);
-        this.a = str;
-        g4h.h(str2);
-        this.b = str2;
-        g4h.h(str3);
-        this.c = str3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mqf(gsf gsfVar, int i) {
+        super((byte) 10);
+        int size = gsfVar.size();
+        if (i < 0 || i > size) {
+            av3.f(sbh.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = gsfVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof mqf)) {
-            return false;
-        }
-        mqf mqfVar = (mqf) obj;
-        return this.a.equals(mqfVar.a) && a3h.a(mqfVar.b, this.b) && a3h.a(mqfVar.c, this.c);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return w50.k(ayb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.s(parcel, r);
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            we5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            we5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

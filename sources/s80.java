@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class s80 implements t68 {
+public final class s80 implements f68 {
     public static final s80 a = new s80();
-    public static final cj4 b = cj4.c("arch");
-    public static final cj4 c = cj4.c("model");
-    public static final cj4 d = cj4.c("cores");
-    public static final cj4 e = cj4.c("ram");
-    public static final cj4 f = cj4.c("diskSpace");
-    public static final cj4 g = cj4.c("simulator");
-    public static final cj4 h = cj4.c("state");
-    public static final cj4 i = cj4.c("manufacturer");
-    public static final cj4 j = cj4.c("modelClass");
+    public static final bj4 b = bj4.c("arch");
+    public static final bj4 c = bj4.c("model");
+    public static final bj4 d = bj4.c("cores");
+    public static final bj4 e = bj4.c("ram");
+    public static final bj4 f = bj4.c("diskSpace");
+    public static final bj4 g = bj4.c("simulator");
+    public static final bj4 h = bj4.c("state");
+    public static final bj4 i = bj4.c("manufacturer");
+    public static final bj4 j = bj4.c("modelClass");
 
-    @Override // ha4
+    @Override // ga4
     public final void a(Object obj, Object obj2) {
-        a43 a43Var = (a43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.e(b, ((jb0) a43Var).a);
-        jb0 jb0Var = (jb0) a43Var;
-        u68Var.a(c, jb0Var.b);
-        u68Var.e(d, jb0Var.c);
-        u68Var.g(e, jb0Var.d);
-        u68Var.g(f, jb0Var.e);
-        u68Var.d(g, jb0Var.f);
-        u68Var.e(h, jb0Var.g);
-        u68Var.a(i, jb0Var.h);
-        u68Var.a(j, jb0Var.i);
+        z33 z33Var = (z33) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.e(b, ((jb0) z33Var).a);
+        jb0 jb0Var = (jb0) z33Var;
+        g68Var.a(c, jb0Var.b);
+        g68Var.e(d, jb0Var.c);
+        g68Var.g(e, jb0Var.d);
+        g68Var.g(f, jb0Var.e);
+        g68Var.d(g, jb0Var.f);
+        g68Var.e(h, jb0Var.g);
+        g68Var.a(i, jb0Var.h);
+        g68Var.a(j, jb0Var.i);
     }
 }

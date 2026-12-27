@@ -26,9 +26,9 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2, NativeLifecycleLock.NativePointerCallable, nbe {
+public final /* synthetic */ class vi implements ve, oq9, en9, Continuation, bz2, NativeLifecycleLock.NativePointerCallable, bae {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -41,20 +41,20 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
         this.c = eVar;
     }
 
-    @Override // nr9
+    @Override // oq9
     public final Object a() {
         Object lambda$onCarHardwareResult$0;
-        lambda$onCarHardwareResult$0 = ((CarResultStub) this.c).lambda$onCarHardwareResult$0(this.b, (b61) this.d);
+        lambda$onCarHardwareResult$0 = ((CarResultStub) this.c).lambda$onCarHardwareResult$0(this.b, (a61) this.d);
         return lambda$onCarHardwareResult$0;
     }
 
-    @Override // cz2
+    @Override // bz2
     public final void b(TLRPC.User user) {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         int[] iArr = (int[]) this.d;
         String str = LaunchActivity.I1;
-        TLRPC.UserFull c2 = kq7.w1(launchActivity.S).c2(user.id);
-        lre.m(user, this.b, c2 != null && c2.video_calls_available, launchActivity, c2, k5.a(iArr[0]));
+        TLRPC.UserFull c2 = wp7.w1(launchActivity.S).c2(user.id);
+        wpe.m(user, this.b, c2 != null && c2.video_calls_available, launchActivity, c2, k5.a(iArr[0]));
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -64,27 +64,27 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
         return lambda$setTrack$1;
     }
 
-    @Override // do9
+    @Override // en9
     public final void d(final float f, final float f2, final int i, final View view) {
         int i2;
         final ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.c;
-        krd krdVar = (krd) this.d;
+        bqd bqdVar = (bqd) this.d;
         ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
         HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
-        t42 t42Var = chatAttachAlertPhotoLayout.d;
+        s42 s42Var = chatAttachAlertPhotoLayout.d;
         if (chatAttachAlertPhotoLayout.K0) {
-            boolean z = t42Var.Z0;
-            e eVar = t42Var.n1;
+            boolean z = s42Var.Z0;
+            e eVar = s42Var.n1;
             if (z) {
                 return;
             }
             e R = eVar == null ? LaunchActivity.R() : eVar;
-            if (R == null || (view instanceof n25)) {
+            if (R == null || (view instanceof m25)) {
                 return;
             }
-            g92 g92Var = chatAttachAlertPhotoLayout.V;
+            f92 f92Var = chatAttachAlertPhotoLayout.V;
             try {
-                if (g92Var.d && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1 && i == 0 && chatAttachAlertPhotoLayout.j1) {
+                if (f92Var.d && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1 && i == 0 && chatAttachAlertPhotoLayout.j1) {
                     R.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
                     return;
                 }
@@ -97,7 +97,7 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                         return;
                     }
                 }
-                boolean z2 = g92Var.f;
+                boolean z2 = f92Var.f;
                 if (z2 && i == chatAttachAlertPhotoLayout.a1) {
                     chatAttachAlertPhotoLayout.H0();
                     return;
@@ -111,14 +111,14 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                 if (chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1 && z3) {
                     i3--;
                 }
-                rx1 rx1Var = null;
+                qx1 qx1Var = null;
                 if (chatAttachAlertPhotoLayout.E1) {
                     if (i3 == 0) {
                         if (!(view instanceof ie0)) {
                             return;
                         }
                         chatAttachAlertPhotoLayout.Q0((ie0) view, null, 0L);
-                        t42Var.dismiss();
+                        s42Var.dismiss();
                     }
                     i3--;
                 }
@@ -126,28 +126,28 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                 if (i3 < 0 || i3 >= allPhotosArray.size()) {
                     return;
                 }
-                if (allPhotosArray.get(i3) instanceof t17) {
-                    final t17 t17Var = (t17) allPhotosArray.get(i3);
-                    if (!t17Var.h()) {
-                        chatAttachAlertPhotoLayout.H1 = t17Var;
+                if (allPhotosArray.get(i3) instanceof f17) {
+                    final f17 f17Var = (f17) allPhotosArray.get(i3);
+                    if (!f17Var.h()) {
+                        chatAttachAlertPhotoLayout.H1 = f17Var;
                         final int i4 = i3;
-                        t17Var.j(new Runnable() { // from class: i82
+                        f17Var.j(new Runnable() { // from class: h82
                             @Override // java.lang.Runnable
                             public final void run() {
                                 boolean z4 = ChatAttachAlertPhotoLayout.T1;
                                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = ChatAttachAlertPhotoLayout.this;
-                                t42 t42Var2 = chatAttachAlertPhotoLayout2.d;
-                                t17 t17Var2 = chatAttachAlertPhotoLayout2.H1;
-                                t17 t17Var3 = t17Var;
-                                if (t17Var2 == t17Var3) {
+                                s42 s42Var2 = chatAttachAlertPhotoLayout2.d;
+                                f17 f17Var2 = chatAttachAlertPhotoLayout2.H1;
+                                f17 f17Var3 = f17Var;
+                                if (f17Var2 == f17Var3) {
                                     chatAttachAlertPhotoLayout2.H1 = null;
-                                    if (t42Var2.Z0 || !t42Var2.isShowing() || t42Var2.K1 != chatAttachAlertPhotoLayout2 || PhotoViewer.s0().W0()) {
+                                    if (s42Var2.Z0 || !s42Var2.isShowing() || s42Var2.K1 != chatAttachAlertPhotoLayout2 || PhotoViewer.s0().W0()) {
                                         return;
                                     }
                                     List<Object> allPhotosArray2 = chatAttachAlertPhotoLayout2.getAllPhotosArray();
                                     int size = allPhotosArray2.size();
                                     int i5 = i4;
-                                    if (i5 >= size || allPhotosArray2.get(i5) != t17Var3) {
+                                    if (i5 >= size || allPhotosArray2.get(i5) != f17Var3) {
                                         return;
                                     }
                                     chatAttachAlertPhotoLayout2.G1.d(f, f2, i, view);
@@ -157,81 +157,81 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                         return;
                     }
                 }
-                n42 n42Var = t42Var.g3;
-                if (n42Var != null && n42Var.K0() && (allPhotosArray.get(i3) instanceof t17)) {
-                    t17 t17Var2 = (t17) allPhotosArray.get(i3);
+                m42 m42Var = s42Var.g3;
+                if (m42Var != null && m42Var.J0() && (allPhotosArray.get(i3) instanceof f17)) {
+                    f17 f17Var2 = (f17) allPhotosArray.get(i3);
                     hashMap.clear();
-                    if (t17Var2 != null) {
-                        chatAttachAlertPhotoLayout.f0(t17Var2, -1);
+                    if (f17Var2 != null) {
+                        chatAttachAlertPhotoLayout.f0(f17Var2, -1);
                     }
-                    t42Var.B();
-                    t42Var.g3.J0(7, true, true, 0, 0, 0L, t42Var.w0(), false, 0L);
+                    s42Var.B();
+                    s42Var.g3.I0(7, true, true, 0, 0, 0L, s42Var.w0(), false, 0L);
                     hashMap.clear();
                     ChatAttachAlertPhotoLayout.U1.clear();
                     arrayList.clear();
                     hashMap.clear();
                     return;
                 }
-                PhotoViewer.s0().U1(null, R, krdVar);
-                PhotoViewer.s0().V1(t42Var);
+                PhotoViewer.s0().U1(null, R, bqdVar);
+                PhotoViewer.s0().V1(s42Var);
                 PhotoViewer s0 = PhotoViewer.s0();
-                int i5 = t42Var.Z2;
-                boolean z4 = t42Var.a3;
+                int i5 = s42Var.Z2;
+                boolean z4 = s42Var.a3;
                 s0.h = i5;
                 s0.n = z4;
-                if (t42Var.J0 && t42Var.K0) {
+                if (s42Var.J0 && s42Var.K0) {
                     i2 = 11;
-                    if (eVar instanceof rx1) {
-                        rx1Var = (rx1) eVar;
+                    if (eVar instanceof qx1) {
+                        qx1Var = (qx1) eVar;
                     }
-                } else if (t42Var.c2 != 0) {
+                } else if (s42Var.c2 != 0) {
                     i2 = 1;
                 } else {
-                    if (eVar instanceof rx1) {
-                        rx1Var = (rx1) eVar;
-                    } else if (!t42Var.a1) {
+                    if (eVar instanceof qx1) {
+                        qx1Var = (qx1) eVar;
+                    } else if (!s42Var.a1) {
                         i2 = 4;
                     }
                     i2 = 0;
                 }
-                if (!t42Var.g3.I()) {
+                if (!s42Var.g3.I()) {
                     an.x1(R.getFragmentView().findFocus());
-                    t42Var.j(t42Var.b.findFocus());
+                    s42Var.j(s42Var.b.findFocus());
                 }
                 if (hashMap.size() > 0 && arrayList.size() > 0) {
                     Object obj = hashMap.get(arrayList.get(0));
-                    if (obj instanceof t17) {
-                        ((t17) obj).a = t42Var.j0().getText();
+                    if (obj instanceof f17) {
+                        ((f17) obj).a = s42Var.j0().getText();
                     }
-                    if (obj instanceof x17) {
-                        ((x17) obj).I = t42Var.j0().getText();
+                    if (obj instanceof j17) {
+                        ((j17) obj).I = s42Var.j0().getText();
                     }
                 }
-                if (t42Var.U0 != null) {
-                    t42Var.U0.e = allPhotosArray.get(i3) instanceof t17 ? ((t17) allPhotosArray.get(i3)).b : false;
+                if (s42Var.U0 != null) {
+                    s42Var.U0.e = allPhotosArray.get(i3) instanceof f17 ? ((f17) allPhotosArray.get(i3)).b : false;
                 }
-                boolean z5 = (allPhotosArray.get(i3) instanceof t17) && ((t17) allPhotosArray.get(i3)).M;
+                boolean z5 = (allPhotosArray.get(i3) instanceof f17) && ((f17) allPhotosArray.get(i3)).M;
                 Object obj2 = allPhotosArray.get(i3);
-                if ((obj2 instanceof t17) && chatAttachAlertPhotoLayout.o0((t17) obj2)) {
+                if ((obj2 instanceof f17) && chatAttachAlertPhotoLayout.o0((f17) obj2)) {
                     return;
                 }
                 if (z5) {
                     chatAttachAlertPhotoLayout.O0(i3, false);
                 }
-                an.i3(new j82(chatAttachAlertPhotoLayout, i2, R, allPhotosArray, i3, rx1Var), z5 ? 250L : 0L);
+                an.i3(new i82(chatAttachAlertPhotoLayout, i2, R, allPhotosArray, i3, qx1Var), z5 ? 250L : 0L);
             } catch (Exception unused) {
             }
         }
     }
 
-    @Override // nbe
-    public final void e(d4c d4cVar) {
-        geb gebVar = (geb) this.c;
+    @Override // bae
+    public final void e(w2c w2cVar) {
+        hdb hdbVar = (hdb) this.c;
         TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
-        zsc zscVar = new zsc();
-        zscVar.password = d4cVar;
-        zscVar.period = 600;
-        ConnectionsManager.getInstance(gebVar.a).sendRequest(zscVar, new kab(gebVar, twoStepVerificationActivity, this.b, (byte) 1));
+        rrc rrcVar = new rrc();
+        rrcVar.password = w2cVar;
+        rrcVar.period = 600;
+        ConnectionsManager.getInstance(hdbVar.a).sendRequest(rrcVar, new l9b(hdbVar, twoStepVerificationActivity, this.b, (byte) 1));
     }
 
     @Override // ve
@@ -243,70 +243,70 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                 TLRPC.User user = (TLRPC.User) this.d;
                 boolean z = this.b;
                 TLRPC.UserFull c2 = eVar.getMessagesController().c2(user.id);
-                lre.m(user, z, c2 != null && c2.video_calls_available, eVar.getParentActivity(), c2, eVar.getAccountInstance());
+                wpe.m(user, z, c2 != null && c2.video_calls_available, eVar.getParentActivity(), c2, eVar.getAccountInstance());
                 break;
             case 1:
-                o71 o71Var = (o71) this.c;
-                (!this.b ? o71Var.k : o71Var.j).remove(Long.valueOf(((lce) this.d).y));
-                o71Var.e.run();
+                n71 n71Var = (n71) this.c;
+                (!this.b ? n71Var.k : n71Var.j).remove(Long.valueOf(((zae) this.d).y));
+                n71Var.e.run();
                 break;
             case 2:
-                gc1 gc1Var = (gc1) this.c;
+                fc1 fc1Var = (fc1) this.c;
                 boolean z2 = this.b;
                 boolean[] zArr = (boolean[]) this.d;
                 if (z2) {
-                    gc1Var.getClass();
+                    fc1Var.getClass();
                     boolean z3 = zArr[0];
-                    i4d i4dVar = new i4d();
-                    i4dVar.revoke = z3;
-                    gc1Var.getConnectionsManager().sendRequest(i4dVar, new pb1(b, gc1Var, z3));
-                    gc1Var.x.clear();
-                    gc1Var.y = false;
-                    gc1Var.I = true;
-                    gc1Var.w.setVisibility(8);
-                    gc1Var.c.j3.O(true);
+                    a3d a3dVar = new a3d();
+                    a3dVar.revoke = z3;
+                    fc1Var.getConnectionsManager().sendRequest(a3dVar, new ob1(b, fc1Var, z3));
+                    fc1Var.x.clear();
+                    fc1Var.y = false;
+                    fc1Var.I = true;
+                    fc1Var.w.setVisibility(8);
+                    fc1Var.c.j3.O(true);
                 } else {
-                    gc1Var.getMessagesController().X(new ArrayList(gc1Var.K), null, null, 0L, 0, zArr[0], 0);
+                    fc1Var.getMessagesController().X(new ArrayList(fc1Var.K), null, null, 0L, 0, zArr[0], 0);
                 }
-                gc1Var.m0(false);
+                fc1Var.m0(false);
                 break;
             case 3:
             case 5:
             case 7:
             case 9:
             default:
-                rh8 rh8Var = (rh8) this.c;
-                e8c e8cVar = (e8c) this.d;
+                rg8 rg8Var = (rg8) this.c;
+                w6c w6cVar = (w6c) this.d;
                 boolean z4 = this.b;
-                rh8Var.J1();
-                rh8Var.k1(e8cVar, null, null, true, new hg8(rh8Var, (byte) 5), new kg8(rh8Var, (byte) 6), z4);
+                rg8Var.J1();
+                rg8Var.k1(w6cVar, null, null, true, new hf8(rg8Var, (byte) 5), new kf8(rg8Var, (byte) 6), z4);
                 break;
             case 4:
-                ((mh1) this.c).a.w0((cgc) this.d, this.b, true);
+                ((lh1) this.c).a.w0((uec) this.d, this.b, true);
                 break;
             case 6:
-                od2 od2Var = (od2) this.c;
-                cgc cgcVar = (cgc) this.d;
+                nd2 nd2Var = (nd2) this.c;
+                uec uecVar = (uec) this.d;
                 boolean z5 = this.b;
-                pd2 pd2Var = od2Var.a;
-                pd2Var.I1(cgcVar, z5, true);
-                pd2Var.l3.j0();
+                od2 od2Var = nd2Var.a;
+                od2Var.I1(uecVar, z5, true);
+                od2Var.l3.j0();
                 break;
             case 8:
-                zn4 zn4Var = (zn4) this.c;
-                rn4 rn4Var = (rn4) this.d;
+                yn4 yn4Var = (yn4) this.c;
+                qn4 qn4Var = (qn4) this.d;
                 boolean z6 = this.b;
-                short s = rn4Var.j;
+                short s = qn4Var.j;
                 if (s > 0) {
-                    zn4Var.H &= ~s;
+                    yn4Var.H &= ~s;
                 } else {
-                    (z6 ? zn4Var.J : zn4Var.K).remove(Long.valueOf(rn4Var.h));
+                    (z6 ? yn4Var.J : yn4Var.K).remove(Long.valueOf(qn4Var.h));
                 }
-                zn4Var.u0();
-                zn4Var.K0();
-                zn4Var.t0(true);
+                yn4Var.u0();
+                yn4Var.K0();
+                yn4Var.t0(true);
                 if (z6) {
-                    zn4Var.B0(1, false);
+                    yn4Var.B0(1, false);
                     break;
                 }
                 break;
@@ -332,9 +332,9 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
                     break;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.V = qo6.M0(2131745632, null);
-                    alertDialog$Builder.a.X = qo6.M0(2131747768, "NoMailInstalled");
-                    alertDialog$Builder.j(qo6.M0(2131747396, "OK"), null);
+                    alertDialog$Builder.a.V = oo6.M0(2131745632, null);
+                    alertDialog$Builder.a.X = oo6.M0(2131747768, "NoMailInstalled");
+                    alertDialog$Builder.j(oo6.M0(2131747396, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);
                     return;
                 }
@@ -343,10 +343,10 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) {
-        return (c4h.a() && ((Integer) task.getResult()).intValue() == 402) ? sa7.b((Context) this.c, (Intent) this.d, this.b).continueWith(new oc((byte) 1), new bv3((byte) 25)) : task;
+        return (p2h.a() && ((Integer) task.getResult()).intValue() == 402) ? ea7.b((Context) this.c, (Intent) this.d, this.b).continueWith(new oc((byte) 1), new av3((byte) 26)) : task;
     }
 
-    @Override // do9
+    @Override // en9
     public final boolean u(View view) {
         return false;
     }
@@ -365,7 +365,7 @@ public final /* synthetic */ class vi implements ve, nr9, do9, Continuation, cz2
         this.b = z;
     }
 
-    @Override // do9
+    @Override // en9
     public final void q(View view, float f, float f2) {
     }
 }

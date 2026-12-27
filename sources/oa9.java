@@ -1,68 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class oa9 {
-    public final double[] a = new double[16];
-    public final double[] b = new double[16];
-    public final double[] c = new double[16];
-    public final double[] d = new double[16];
-    public final double[] e = new double[16];
-    public final double[] f = new double[16];
-    public final double[] g = new double[16];
-    public final double[] h = new double[16];
-    public final double[] i = new double[16];
-    public final double[] j = new double[16];
-    public final boolean[] k = new boolean[16];
-    public final boolean[] l = new boolean[16];
-    public final double[] m = new double[16];
-    public final double[] n = new double[16];
-    public boolean o;
-    public double p;
-    public double q;
-    public double r;
-    public double s;
-    public double t;
-    public double u;
-    public double v;
-    public long w;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public oa9(long j) {
-        double a;
-        double d;
-        this.w = j;
-        for (int i = 0; i < 16; i++) {
-            double a2 = a() * 2.0d * 3.141592653589793d;
-            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
-            boolean z = true;
-            boolean z2 = a() < 0.3d;
-            this.a[i] = Math.cos(a2) * sqrt;
-            this.b[i] = Math.sin(a2) * sqrt;
-            double[] dArr = this.e;
-            if (z2) {
-                a = a() * 0.03d;
-                d = 0.085d;
-            } else {
-                a = a() * 0.025d;
-                d = 0.055d;
-            }
-            dArr[i] = a + d;
-            this.f[i] = a() * 2.0d * 3.141592653589793d;
-            this.g[i] = (a() - 0.5d) * 0.9d;
-            this.h[i] = (a() - 0.5d) * 0.5d;
-            this.i[i] = (a() * 0.5d) + 0.5d;
-            this.k[i] = i % 3 != 0;
-            this.j[i] = z2 ? 1.3d : 0.9d;
-            boolean[] zArr = this.l;
-            if (i % 2 != 0) {
-                z = false;
-            }
-            zArr[i] = z;
-        }
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class oa9 extends d01 {
+    public long k1;
 
-    public final double a() {
-        this.w = (this.w * 6364136223846793005L) + 1442695040888963407L;
-        return (r0 >>> 11) / 9.007199254740992E15d;
+    public oa9(Context context, long j, TL_stars.SavedStarGift savedStarGift, bqd bqdVar, wfe wfeVar) {
+        super(1, bqdVar, context, false);
+        this.k1 = 0L;
+        D();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = q7h.b(context, 20.0f, fqd.A6, true, bqdVar);
+        b.setText(oo6.M0(2131749747, null));
+        linearLayout.addView(b, hyg.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = q7h.b(context, 14.0f, fqd.s6, false, bqdVar);
+        b2.setText(oo6.M0(2131749748, null));
+        linearLayout.addView(b2, hyg.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        y71 y71Var = new y71(bqdVar, context, true);
+        kfb D = tfb.v(this.a, false).D(j, true);
+        na9 na9Var = new na9(context, this.a, 0, false, new pm7(this, D, (byte) 11), new hk8(this, y71Var, (byte) 20), null, bqdVar);
+        na9Var.setSpanCount(3);
+        na9Var.setOverScrollMode(2);
+        na9Var.setScrollEnabled(false);
+        linearLayout.addView(na9Var, hyg.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        y71Var.i(oo6.M0(2131749749, null), false, true);
+        linearLayout.addView(y71Var, hyg.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        y71Var.setEnabled(false);
+        y71Var.setOnClickListener(new wh((Object) this, (Object) D, (Object) savedStarGift, (Object) wfeVar, (byte) 16));
+        this.Q = linearLayout;
     }
 }

@@ -1,23 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class j63 extends j73 {
-    public final Context e;
-    public a73 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final i63 i;
+public final class j63 extends m53 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    public j63(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new i63(this, new Handler(Looper.getMainLooper()), (byte) 0);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public j63(h1 h1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
+        if (concat.length() > 0) {
+            return;
+        }
+        no6.j("type must not be empty");
+        throw null;
     }
 }

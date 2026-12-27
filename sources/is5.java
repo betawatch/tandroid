@@ -1,82 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class is5 extends EditTextBoldCursor {
-    public final TextPaint Q1;
-    public String R1;
-    public final Rect S1;
+public final class is5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms5 b;
 
-    public is5(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.Q1 = textPaint;
-        this.S1 = new Rect();
-        textPaint.setColor(ord.v0(null, ord.B6, false));
+    public /* synthetic */ is5(ms5 ms5Var, byte b) {
+        this.a = b;
+        this.b = ms5Var;
     }
 
-    public String getHintText() {
-        return this.R1;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, s04, android.widget.TextView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.R1 != null && length() < this.R1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.R1.length()) {
-                int length = length();
-                TextPaint textPaint = this.Q1;
-                float measureText = i < length ? getPaint().measureText(getText(), i, i + 1) : textPaint.measureText(this.R1, i, i + 1);
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.R1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.S1);
-                    B(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.R1, i, i + 1, f, (r5.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
-                }
-                i++;
-                canvas = canvas2;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ms5 ms5Var = this.b;
+        switch (b) {
+            case 0:
+                ms5Var.d = null;
+                kb5 kb5Var = new kb5(this, (byte) 20);
+                ms5Var.e = kb5Var;
+                an.i3(kb5Var, ms5Var.w);
+                break;
+            default:
+                ms5Var.setVisibility(4);
+                ms5Var.c = null;
+                ms5Var.d = null;
+                break;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override // s04, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        invalidate();
-    }
-
-    public void setHintText(String str) {
-        this.R1 = str;
-        invalidate();
-        setText(getText());
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.Q1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
-    }
-
-    public void B(int i) {
     }
 }

@@ -1,19 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cuf implements t68 {
-    public static final cuf a = new cuf();
-
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)));
+public final class cuf extends cch {
+    @Override // cch
+    public final wtf a(azf azfVar) {
+        wtf wtfVar;
+        wtf wtfVar2 = wtf.d;
+        synchronized (azfVar) {
+            wtfVar = azfVar.b;
+            if (wtfVar != wtfVar2) {
+                azfVar.b = wtfVar2;
+            }
+        }
+        return wtfVar;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // cch
+    public final euf b(azf azfVar) {
+        euf eufVar;
+        euf eufVar2 = euf.c;
+        synchronized (azfVar) {
+            eufVar = azfVar.c;
+            if (eufVar != eufVar2) {
+                azfVar.c = eufVar2;
+            }
         }
-        throw null;
+        return eufVar;
+    }
+
+    @Override // cch
+    public final void c(euf eufVar, euf eufVar2) {
+        eufVar.b = eufVar2;
+    }
+
+    @Override // cch
+    public final void d(euf eufVar, Thread thread) {
+        eufVar.a = thread;
+    }
+
+    @Override // cch
+    public final boolean e(azf azfVar, wtf wtfVar, wtf wtfVar2) {
+        synchronized (azfVar) {
+            if (azfVar.b != wtfVar) {
+                return false;
+            }
+            azfVar.b = wtfVar2;
+            return true;
+        }
+    }
+
+    @Override // cch
+    public final boolean f(kuf kufVar, Object obj, Object obj2) {
+        synchronized (kufVar) {
+            if (kufVar.a != obj) {
+                return false;
+            }
+            kufVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // cch
+    public final boolean g(kuf kufVar, euf eufVar, euf eufVar2) {
+        synchronized (kufVar) {
+            if (kufVar.c != eufVar) {
+                return false;
+            }
+            kufVar.c = eufVar2;
+            return true;
+        }
     }
 }

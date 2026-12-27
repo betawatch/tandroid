@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public abstract class oo extends Drawable {
     public final TextPaint a;
@@ -33,7 +33,7 @@ public abstract class oo extends Drawable {
     public final short k;
     public final float l;
     public final float m;
-    public final d93 n;
+    public final c93 n;
     public int o;
 
     public oo() {
@@ -48,8 +48,8 @@ public abstract class oo extends Drawable {
         this.k = (short) 300;
         this.l = 0.18f;
         this.m = 0.18f;
-        this.n = d93.h;
-        this.o = e38.d4;
+        this.n = c93.h;
+        this.o = q28.d4;
         textPaint.setTextSize(an.M(16.0f));
     }
 
@@ -78,7 +78,7 @@ public abstract class oo extends Drawable {
     }
 
     public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(e38.d4, Math.round(this.o * f4)));
+        int max = Math.max(0, Math.min(q28.d4, Math.round(this.o * f4)));
         if (max <= 0) {
             return;
         }
@@ -109,7 +109,7 @@ public abstract class oo extends Drawable {
         } else {
             TextPaint paint = staticLayout.getPaint();
             int alpha = paint.getAlpha();
-            paint.setAlpha((max * alpha) / e38.d4);
+            paint.setAlpha((max * alpha) / q28.d4);
             staticLayout.draw(canvas);
             paint.setAlpha(alpha);
         }
@@ -123,8 +123,8 @@ public abstract class oo extends Drawable {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        d93 d93Var = this.n;
-        return d93Var == null ? f : d93Var.getInterpolation(f);
+        c93 c93Var = this.n;
+        return c93Var == null ? f : c93Var.getInterpolation(f);
     }
 
     public final boolean d() {
@@ -188,7 +188,7 @@ public abstract class oo extends Drawable {
                 }
                 i6++;
             }
-            int i8 = e38.d4;
+            int i8 = q28.d4;
             ArrayList arrayList3 = ooVar.f;
             float f6 = 0.0f;
             if (!z && arrayList3.isEmpty()) {
@@ -202,7 +202,7 @@ public abstract class oo extends Drawable {
                     } else {
                         TextPaint paint = staticLayout.getPaint();
                         int alpha = paint.getAlpha();
-                        paint.setAlpha((i9 * alpha) / e38.d4);
+                        paint.setAlpha((i9 * alpha) / q28.d4);
                         staticLayout.draw(canvas2);
                         paint.setAlpha(alpha);
                     }
@@ -223,7 +223,7 @@ public abstract class oo extends Drawable {
                 if (uptimeMillis >= j + j2) {
                     arrayList3.remove(size);
                 } else {
-                    float c = ooVar.c(j2 > 0 ? qz6.y(uptimeMillis - j, j2, 1.0f, f6) : 1.0f);
+                    float c = ooVar.c(j2 > 0 ? cz6.y(uptimeMillis - j, j2, 1.0f, f6) : 1.0f);
                     float f7 = (1.0f - c) * moVar.h;
                     if (f7 > 0.005f) {
                         float V1 = an.V1(moVar.f, moVar.g, c);
@@ -238,7 +238,7 @@ public abstract class oo extends Drawable {
                         float f8 = moVar.e;
                         boolean z2 = moVar.d;
                         arrayList2 = arrayList4;
-                        i5 = e38.d4;
+                        i5 = q28.d4;
                         ooVar.b(canvas2, staticLayout2, rectF, i11, f8, V1, f, f7, z2);
                         size = i4 - 1;
                         i8 = i5;
@@ -598,11 +598,11 @@ public abstract class oo extends Drawable {
                                 case 33:
                                 case 44:
                                 case 46:
-                                case e38.u0 /* 58 */:
-                                case e38.v0 /* 59 */:
-                                case e38.z0 /* 63 */:
-                                case e38.A2 /* 171 */:
-                                case e38.Q2 /* 187 */:
+                                case q28.u0 /* 58 */:
+                                case q28.v0 /* 59 */:
+                                case q28.z0 /* 63 */:
+                                case q28.A2 /* 171 */:
+                                case q28.Q2 /* 187 */:
                                 case 1548:
                                 case 1563:
                                 case 1567:
@@ -624,11 +624,11 @@ public abstract class oo extends Drawable {
                                                     case 33:
                                                     case 44:
                                                     case 46:
-                                                    case e38.u0 /* 58 */:
-                                                    case e38.v0 /* 59 */:
-                                                    case e38.z0 /* 63 */:
-                                                    case e38.A2 /* 171 */:
-                                                    case e38.Q2 /* 187 */:
+                                                    case q28.u0 /* 58 */:
+                                                    case q28.v0 /* 59 */:
+                                                    case q28.z0 /* 63 */:
+                                                    case q28.A2 /* 171 */:
+                                                    case q28.Q2 /* 187 */:
                                                     case 1548:
                                                     case 1563:
                                                     case 1567:
@@ -1266,7 +1266,7 @@ public abstract class oo extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(e38.d4, i));
+        this.o = Math.max(0, Math.min(q28.d4, i));
     }
 
     @Override // android.graphics.drawable.Drawable

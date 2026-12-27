@@ -1,34 +1,54 @@
 // default package
 
-import java.io.PrintStream;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class bcg {
-    public static final ueh a;
+public final class bcg extends sxg {
+    private static final bcg zzf;
+    private static volatile i6h zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
     static {
-        ueh vbgVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            vbgVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new rcg() : new vbg((byte) 0) : new vbg((byte) 1);
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = vbg.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + e38.Q1);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            vbgVar = new vbg((byte) 0);
+        bcg bcgVar = new bcg();
+        zzf = bcgVar;
+        sxg.g(bcg.class, bcgVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [i6h, java.lang.Object] */
+    @Override // sxg
+    public final Object d(int i) {
+        i6h i6hVar;
+        switch (scg.a[i - 1]) {
+            case 1:
+                return new bcg();
+            case 2:
+                return new gbg(zzf);
+            case 3:
+                return new x6h(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                i6h i6hVar2 = zzg;
+                if (i6hVar2 != null) {
+                    return i6hVar2;
+                }
+                synchronized (bcg.class) {
+                    i6h i6hVar3 = zzg;
+                    i6hVar = i6hVar3;
+                    if (i6hVar3 == null) {
+                        ?? nxgVar = new nxg();
+                        zzg = nxgVar;
+                        i6hVar = nxgVar;
+                    }
+                }
+                return i6hVar;
+            case 6:
+                return (byte) 1;
+            default:
+                j9f.a();
+            case 7:
+                return null;
         }
-        a = vbgVar;
     }
 }

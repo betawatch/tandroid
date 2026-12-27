@@ -1,138 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jk4 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+public final /* synthetic */ class jk4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Throwable b;
 
-    public jk4(View view) {
-        this.h = new Paint(1);
-        this.d = new go(350L, view, d93.h);
-        this.f = new dj9(view);
-        this.g = new p71(view);
-        hp hpVar = new hp(false, false, false);
-        this.e = hpVar;
-        hpVar.w(an.M(11.0f));
-        hpVar.r(true, true);
-        hpVar.setCallback(view);
-        hpVar.N = (int) (an.q.x * 0.3f);
-        this.b = false;
-        hpVar.t(qo6.M0(2131746003, null), false, true);
-        String M0 = qo6.M0(2131746002, null);
-        TextPaint textPaint = hpVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(qo6.M0(2131746003, null))));
+    public /* synthetic */ jk4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
     }
 
-    public final void a(rj4 rj4Var) {
-        ArrayList arrayList = (ArrayList) this.d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         int i = 0;
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            if (arrayList.get(i2) == rj4Var) {
-                arrayList.remove(i2);
-                i2--;
-            }
-            i2++;
-        }
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
+                    }
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
+                    }
+                    lk4.j().a.flush();
+                    break;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            default:
+                try {
+                    lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            lk4.j().a.write(lk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    lk4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = z31.a;
                 break;
-            } else if (rj4Var.X0 > ((rj4) arrayList.get(i)).X0) {
-                break;
-            } else {
-                i++;
-            }
         }
-        if (i >= 0) {
-            arrayList.add(i, rj4Var);
-        } else {
-            arrayList.add(rj4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        jv3 jv3Var = (jv3) this.f;
-        ik4 ik4Var = (ik4) this.h;
-        if (z) {
-            jv3Var.a(ik4Var);
-            ik4Var.run();
-        } else {
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            jv3Var.a(ik4Var);
-            jv3Var.c(ik4Var, 20L);
-        }
-    }
-
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
-        Paint paint = (Paint) this.h;
-        dj9 dj9Var = (dj9) this.f;
-        hp hpVar = (hp) this.e;
-        if (z != this.b) {
-            this.b = z;
-            hpVar.t(qo6.M0(z ? 2131746002 : 2131746003, null), true, true);
-        }
-        int c = (int) (hpVar.c() + an.M(23.66f));
-        float M = an.M(17.66f);
-        rectF.set(f - c, f2 - M, f, f2);
-        float a = ((p71) this.g).a(0.02f) * ((go) this.d).e(z2);
-        if (a > 0.0f) {
-            paint.setColor(gr2.p(i, 30));
-            canvas.save();
-            canvas.scale(a, a, f, f2);
-            float f3 = M / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-            hpVar.setBounds((int) (rectF.left + an.M(6.0f)), (int) rectF.top, (int) (rectF.right - an.M(17.66f)), (int) rectF.bottom);
-            hpVar.u(i);
-            hpVar.draw(canvas);
-            float M2 = an.M(14.0f);
-            int M3 = (int) ((rectF.right - an.M(3.33f)) - M2);
-            float f4 = M2 / 2.0f;
-            dj9Var.setBounds(M3, (int) ((rectF.centerY() - f4) + an.M(0.33f)), (int) (rectF.right - an.M(3.33f)), (int) (rectF.centerY() + f4 + an.M(0.33f)));
-            Paint paint2 = dj9Var.b;
-            paint2.setColor(i);
-            paint2.setAlpha(dj9Var.d);
-            boolean z3 = !z;
-            if (dj9Var.e != z3) {
-                dj9Var.e = z3;
-                dj9Var.a.invalidate();
-            }
-            dj9Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void d(boolean z) {
-        this.c = z;
-        ((p71) this.g).c(z);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public jk4(int i, int i2, jv3 jv3Var) {
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.c = false;
-        this.g = new ik4(this, (byte) 0);
-        this.h = new ik4(this, (byte) 1);
-        this.a = i;
-        this.b = i2;
-        this.f = jv3Var;
     }
 }

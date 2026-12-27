@@ -1,47 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b4e implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n4e b;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public abstract class b4e {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ b4e(n4e n4eVar, byte b) {
-        this.a = b;
-        this.b = n4eVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n4e n4eVar = this.b;
-        switch (b) {
-            case 0:
-                n4eVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n4eVar.d0 = floatValue;
-                esd esdVar = n4eVar.V;
-                esdVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                esdVar.setAlpha(floatValue);
-                esdVar.setTranslationY((1.0f - floatValue) * (-an.M(8.0f)));
-                n4eVar.b(floatValue);
-                int M = an.M(100.0f) + an.m + ((int) (an.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) n4eVar.r.getLayoutParams()).topMargin = M;
-                View view = n4eVar.I;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                n4eVar.h.requestLayout();
-                break;
-            default:
-                n4eVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
         }
     }
 }

@@ -1,26 +1,18 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jb9 extends geb {
-    public final /* synthetic */ byte F3;
-    public final /* synthetic */ kb9 G3;
+public final /* synthetic */ class jb9 implements ve {
+    public final /* synthetic */ ob9 a;
+    public final /* synthetic */ String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jb9(kb9 kb9Var, Context context, int i, long j, krd krdVar, byte b) {
-        super(context, i, j, krdVar, null);
-        this.F3 = b;
-        this.G3 = kb9Var;
+    public /* synthetic */ jb9(ob9 ob9Var, String str) {
+        this.a = ob9Var;
+        this.b = str;
     }
 
-    @Override // geb, d01, si0
-    public final x51 j() {
-        byte b = this.F3;
-        kb9 kb9Var = this.G3;
-        switch (b) {
-        }
-        return x51.b0(kb9Var.a.a);
+    @Override // ve
+    public final void o(df dfVar, int i) {
+        this.a.u0(this.b);
     }
 }

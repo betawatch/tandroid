@@ -10,24 +10,24 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class gx extends View implements ppd, ay {
-    public final zu5 a;
+public final class gx extends View implements god, ay {
+    public final xu5 a;
     public final bz b;
     public yx c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public gx(Activity activity, zu5 zu5Var, bz bzVar) {
+    public gx(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
         this.d = an.M(18.0f);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -41,7 +41,7 @@ public final class gx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.i(this.a, 18.0f, yxVar.m() + yxVar.s);
+        return g09.i(this.a, 18.0f, yxVar.m() + yxVar.s);
     }
 
     @Override // ay
@@ -50,7 +50,7 @@ public final class gx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, yxVar.n() + yxVar.s);
+        return g09.D(this.a, 18.0f, yxVar.n() + yxVar.s);
     }
 
     @Override // ay
@@ -59,11 +59,11 @@ public final class gx extends View implements ppd, ay {
         if (yxVar == null) {
             return -1;
         }
-        return g19.D(this.a, 18.0f, yxVar.o() + yxVar.s);
+        return g09.D(this.a, 18.0f, yxVar.o() + yxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
     @Override // android.view.View

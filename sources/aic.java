@@ -7,27 +7,30 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class aic extends TLObject {
-    public ArrayList<TLRPC.TL_webAuthorization> authorizations;
-    public ArrayList<TLRPC.User> users;
+    public TLRPC.Peer peer;
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.webAuthorizations";
+        return "contacts.resolvedPeer";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.authorizations = Vector.deserialize(inputSerializedData, new b1c((byte) 19), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-313079300);
-        Vector.serialize(outputSerializedData, this.authorizations);
+        outputSerializedData.writeInt32(2131196633);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
         Vector.serialize(outputSerializedData, this.users);
     }
 }

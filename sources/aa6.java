@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface aa6 {
-    void b(s50 s50Var, Object obj);
+public final class aa6 {
+    public static final /* synthetic */ aa6[] a = {new aa6("PUBLIC", 0), new aa6("PROTECTED", 1), new aa6("INTERNAL", 2), new aa6("PRIVATE", 3)};
 
-    Object c(bsh bshVar);
+    /* JADX INFO: Fake field, exist only in values array */
+    aa6 EF5;
 
-    xqa d();
+    public static aa6 valueOf(String str) {
+        return (aa6) Enum.valueOf(aa6.class, str);
+    }
+
+    public static aa6[] values() {
+        return (aa6[]) a.clone();
+    }
 }

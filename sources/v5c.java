@@ -1,50 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class v5c extends TLObject {
-    public int from_version;
-    public String lang_code;
-    public ArrayList<TLRPC.LangPackString> strings;
-    public int version;
+public enum v5c implements TLEnum {
+    a(-1534675103),
+    b(1124062251),
+    c(536913176),
+    d(1343122938),
+    e(1777096355),
+    f(399722706),
+    h(1030105979),
+    n(-778378131),
+    r(961092808),
+    s(-1777000467),
+    w(-8759525),
+    x(749010424),
+    y(-1137792208),
+    H(110621716);
 
-    public static v5c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        v5c v5cVar;
-        if (-209337866 != i) {
-            v5cVar = null;
-        } else {
-            v5cVar = new v5c();
-            v5cVar.strings = new ArrayList<>();
-        }
-        return (v5c) TLObject.TLdeserialize("langPackDifference", v5cVar, inputSerializedData, i, z);
+    private final int constructor;
+
+    v5c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "langPackDifference";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
-        this.from_version = inputSerializedData.readInt32(z);
-        this.version = inputSerializedData.readInt32(z);
-        this.strings = Vector.deserialize(inputSerializedData, new b1c((byte) 4), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-209337866);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
-        outputSerializedData.writeInt32(this.version);
-        Vector.serialize(outputSerializedData, this.strings);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

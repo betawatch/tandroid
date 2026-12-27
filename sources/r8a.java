@@ -1,141 +1,85 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class r8a extends d6 {
-    public final /* synthetic */ y8a a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class r8a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public r8a(y8a y8aVar) {
-        this.a = y8aVar;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        final y8a y8aVar = this.a;
-        wg2 wg2Var = y8aVar.c;
-        y8aVar.j();
-        if (i == -1) {
-            y8aVar.onBackPressed();
-            return;
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
         }
-        final byte b = 1;
-        if (i == 1) {
-            c9a.f(y8aVar.a);
-            return;
-        }
-        if (i == 9) {
-            y8aVar.f();
-            return;
-        }
-        final byte b2 = 0;
-        if (i == 10) {
-            AlertDialog$Builder c = y8aVar.c();
-            df dfVar = c.a;
-            dfVar.V = qo6.M0(yg2.W(y8aVar.d) ? 2131742898 : 2131742765, null);
-            TLRPC.Chat chat = y8aVar.d;
-            final EditTextBoldCursor d = y8aVar.d(c, chat != null ? chat.title : "");
-            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
-            if (!TextUtils.isEmpty(wg2Var.b.title)) {
-                d.setText(wg2Var.b.title);
-                d.setSelection(d.length());
-            }
-            c.j(qo6.M0(2131745508, null), new ve() { // from class: k8a
-                @Override // ve
-                public final void o(df dfVar2, int i2) {
-                    byte b3 = b;
-                    EditTextBoldCursor editTextBoldCursor = d;
-                    y8a y8aVar2 = y8aVar;
-                    switch (b3) {
-                        case 0:
-                            an.x1(editTextBoldCursor);
-                            y8aVar2.c.C(2, editTextBoldCursor.getText().toString());
-                            y8aVar2.M.j(100, 0L, null);
-                            if (VoIPService.getSharedInstance() != null) {
-                                VoIPService.getSharedInstance().playStartRecordSound();
-                                break;
-                            }
-                            break;
-                        default:
-                            an.x1(editTextBoldCursor);
-                            y8aVar2.c.z(editTextBoldCursor.getText().toString());
-                            break;
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            xm8 xm8Var = (xm8) obj;
+            if (parseInt >= xm8Var.a && parseInt <= xm8Var.b && str.length() <= xm8Var.c) {
+                if (z) {
+                    int i4 = xm8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return xm8Var.a(str, str2, str3);
                     }
-                }
-            });
-            c.g(qo6.M0(2131752532, null), new pm4(d, (byte) 4));
-            dfVar.setOnShowListener(new rm4(d, (byte) 2));
-            d.setOnEditorActionListener(new m8a(dfVar, b2));
-            y8a.o(dfVar);
-            return;
-        }
-        if (i != 11) {
-            if (i == 12) {
-                AlertDialog$Builder c2 = y8aVar.c();
-                df dfVar2 = c2.a;
-                boolean W = yg2.W(y8aVar.d);
-                dfVar2.V = qo6.M0(W ? 2131742927 : 2131742826, null);
-                dfVar2.X = qo6.M0(W ? 2131742928 : 2131742827, null);
-                c2.j(qo6.M0(2131742828, null), new l8a(y8aVar));
-                c2.g(qo6.M0(2131752532, null), null);
-                y8a.o(dfVar2);
-                View d2 = dfVar2.d(-1);
-                if (d2 instanceof TextView) {
-                    ((TextView) d2).setTextColor(ord.v0(null, ord.eh, false));
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        AlertDialog$Builder c3 = y8aVar.c();
-        df dfVar3 = c3.a;
-        if (wg2Var.w) {
-            boolean z = wg2Var.b.record_video_active;
-            dfVar3.V = qo6.M0(2131742766, null);
-            dfVar3.X = qo6.M0(yg2.W(y8aVar.d) ? 2131742899 : 2131742767, null);
-            c3.j(qo6.M0(2131744294, null), new n71((byte) 13, y8aVar, z));
-            c3.g(qo6.M0(2131752532, null), null);
-            y8a.o(dfVar3);
-            return;
-        }
-        dfVar3.V = qo6.M0(2131742771, null);
-        dfVar3.X = qo6.M0(2131742773, null);
-        final EditTextBoldCursor d3 = y8aVar.d(c3, qo6.M0(2131742788, null));
-        c3.j(qo6.M0(2131744368, null), new ve() { // from class: k8a
-            @Override // ve
-            public final void o(df dfVar22, int i2) {
-                byte b3 = b2;
-                EditTextBoldCursor editTextBoldCursor = d3;
-                y8a y8aVar2 = y8aVar;
-                switch (b3) {
-                    case 0:
-                        an.x1(editTextBoldCursor);
-                        y8aVar2.c.C(2, editTextBoldCursor.getText().toString());
-                        y8aVar2.M.j(100, 0L, null);
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().playStartRecordSound();
-                            break;
-                        }
-                        break;
-                    default:
-                        an.x1(editTextBoldCursor);
-                        y8aVar2.c.z(editTextBoldCursor.getText().toString());
-                        break;
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return xm8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (xm8Var.d & 2) != 0) {
+                        return xm8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((xm8Var.d & 1) != 0) {
+                        return xm8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return xm8Var.a(str, str2, str3);
+                    }
+                    continue;
                 }
             }
-        });
-        c3.g(qo6.M0(2131752532, null), new pm4(d3, (byte) 3));
-        dfVar3.setOnShowListener(new rm4(d3, (byte) 2));
-        d3.setOnEditorActionListener(new m8a(dfVar3, b2));
-        y8a.o(dfVar3);
+        }
+        if (z) {
+            return null;
+        }
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                xm8 xm8Var2 = (xm8) obj2;
+                if (parseInt >= xm8Var2.a && parseInt <= xm8Var2.b && str.length() <= xm8Var2.c && (str3 == null || (xm8Var2.d & 1) != 0)) {
+                    return xm8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
+        }
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            xm8 xm8Var3 = (xm8) obj3;
+            if (parseInt >= xm8Var3.a && parseInt <= xm8Var3.b && str.length() <= xm8Var3.c && (str2 == null || (xm8Var3.d & 2) != 0)) {
+                return xm8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

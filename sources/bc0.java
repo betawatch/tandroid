@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bc0 extends l43 {
+public final class bc0 extends k43 {
     public final String a;
     public final String b;
 
@@ -15,8 +15,8 @@ public final class bc0 extends l43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l43) {
-            bc0 bc0Var = (bc0) ((l43) obj);
+        if (obj instanceof k43) {
+            bc0 bc0Var = (bc0) ((k43) obj);
             if (this.a.equals(bc0Var.a) && this.b.equals(bc0Var.b)) {
                 return true;
             }

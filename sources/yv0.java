@@ -3,8 +3,8 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class yv0 {
     public final int a;
     public final long b;
@@ -40,17 +40,17 @@ public final class yv0 {
         }
         this.f = System.currentTimeMillis();
         this.g = true;
-        odd oddVar = new odd();
+        ecd ecdVar = new ecd();
         int i = this.a;
-        oddVar.peer = kq7.w1(i).n1(this.b);
-        oddVar.limit = 20;
+        ecdVar.peer = wp7.w1(i).n1(this.b);
+        ecdVar.limit = 20;
         ArrayList arrayList = this.e;
         if (!arrayList.isEmpty()) {
-            j2c j2cVar = (j2c) w50.g(1, arrayList);
-            oddVar.flags |= 4;
-            oddVar.offset_date = j2cVar.date;
-            oddVar.offset_link = j2cVar.url;
+            c1c c1cVar = (c1c) w50.g(1, arrayList);
+            ecdVar.flags |= 4;
+            ecdVar.offset_date = c1cVar.date;
+            ecdVar.offset_link = c1cVar.url;
         }
-        this.i = ConnectionsManager.getInstance(i).sendRequest(oddVar, new sg(this, (byte) 6));
+        this.i = ConnectionsManager.getInstance(i).sendRequest(ecdVar, new sg(this, (byte) 6));
     }
 }

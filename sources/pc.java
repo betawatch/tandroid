@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc implements jhe {
+public final /* synthetic */ class pc implements xfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ qc b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class pc implements jhe {
         this.b = qcVar;
     }
 
-    @Override // jhe
+    @Override // xfe
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         qc qcVar = this.b;
@@ -29,20 +29,20 @@ public final /* synthetic */ class pc implements jhe {
                 }
                 break;
             case 1:
-                eic eicVar = (eic) obj;
+                wgc wgcVar = (wgc) obj;
                 ArrayList arrayList = qcVar.b;
                 qcVar.f = -1;
-                if (!(eicVar instanceof fic)) {
-                    if (eicVar instanceof gic) {
+                if (!(wgcVar instanceof xgc)) {
+                    if (wgcVar instanceof ygc) {
                         qcVar.g = System.currentTimeMillis();
                         break;
                     }
                 } else {
                     qcVar.g = System.currentTimeMillis();
-                    fic ficVar = (fic) eicVar;
-                    qcVar.c = ficVar.hash;
+                    xgc xgcVar = (xgc) wgcVar;
+                    qcVar.c = xgcVar.hash;
                     arrayList.clear();
-                    arrayList.addAll(ficVar.providers);
+                    arrayList.addAll(xgcVar.providers);
                     qcVar.i();
                     break;
                 }

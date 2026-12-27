@@ -1,33 +1,65 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class hl5 extends do5 {
-    public final /* synthetic */ kl5 k0;
+public final class hl5 extends ul5 {
+    public final /* synthetic */ byte h = 0;
+    public final /* synthetic */ on9 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl5(kl5 kl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = kl5Var;
+    public hl5(un5 un5Var, Context context) {
+        super(context, true);
+        this.n = un5Var;
     }
 
-    @Override // do5
-    public final void d(do5 do5Var) {
-        pl5 pl5Var = this.k0.Q;
-        pl5 pl5Var2 = pl5.r5;
-        pl5Var.w1(do5Var);
-    }
-
-    @Override // do5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (an.S1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+    @Override // ul5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        on9 on9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                nl5 nl5Var = ((il5) on9Var).Q;
+                if (nl5Var.I1.getVisibility() == 0 && nl5Var.E4) {
+                    nl5Var.A0(this, true);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                un5 un5Var = (un5) on9Var;
+                if (un5Var.r && getParticipant() != null) {
+                    un5Var.E(this, true);
+                    break;
+                }
+                break;
         }
+    }
+
+    @Override // ul5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        on9 on9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                nl5 nl5Var = ((il5) on9Var).Q;
+                nl5 nl5Var2 = nl5.r5;
+                nl5Var.A0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((un5) on9Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hl5(il5 il5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = il5Var;
     }
 }

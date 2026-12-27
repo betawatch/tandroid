@@ -1,87 +1,94 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yh1 implements ts7 {
+public final /* synthetic */ class yh1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ti1 b;
 
-    public /* synthetic */ yh1(Object obj, byte b) {
+    public /* synthetic */ yh1(ti1 ti1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ti1Var;
     }
 
-    @Override // ts7
-    public final void a(int i) {
-        ut8 ut8Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        il ilVar = il.b;
-        il ilVar2 = il.a;
-        Object obj = this.b;
+        final byte b2 = 0;
+        final ti1 ti1Var = this.b;
         switch (b) {
             case 0:
-                ((ui1) obj).f1(true);
+                if (tLObject != null) {
+                    final fhc fhcVar = (fhc) tLObject;
+                    final byte b3 = 1;
+                    an.h3(new Runnable() { // from class: wh1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            fhc fhcVar2 = fhcVar;
+                            ti1 ti1Var2 = ti1Var;
+                            switch (b4) {
+                                case 0:
+                                    ti1Var2.d1(fhcVar2);
+                                    break;
+                                default:
+                                    ti1Var2.e1(fhcVar2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
                 break;
             case 1:
-                a82 a82Var = (a82) obj;
-                t42 t42Var = a82Var.d;
-                dl.X(t42Var.Q2, t42Var.k0(), t42Var.f0() + 1, new dt0(a82Var, i, (byte) 1));
+                ti1Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) instanceof TLRPC.User) {
+                            arrayList2.add((TLRPC.User) arrayList.get(i));
+                        }
+                    }
+                    ti1Var.getMessagesController().q4(arrayList2, false);
+                    break;
+                }
                 break;
             case 2:
-                o75 o75Var = (o75) obj;
-                if (i == 0) {
-                    ilVar = ilVar2;
-                }
-                o75Var.A0(hl.j(0L, ilVar), true, false, true);
-                o75Var.q1.setText("");
+                ti1Var.getClass();
+                an.h3(new a31(ti1Var, tLObject, (byte) 22));
                 break;
             case 3:
-                ((NotificationsCustomSettingsActivity) obj).y0(true);
-                break;
-            case 4:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                if (photoViewer.H != null && (ut8Var = photoViewer.i0) != null && i > 0) {
-                    x51.F(ut8Var, true).j();
+                if (tLObject != null) {
+                    final fhc fhcVar2 = (fhc) tLObject;
+                    an.h3(new Runnable() { // from class: wh1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            fhc fhcVar22 = fhcVar2;
+                            ti1 ti1Var2 = ti1Var;
+                            switch (b4) {
+                                case 0:
+                                    ti1Var2.d1(fhcVar22);
+                                    break;
+                                default:
+                                    ti1Var2.e1(fhcVar22);
+                                    break;
+                            }
+                        }
+                    });
                     break;
                 }
-                break;
-            case 5:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.o7;
-                if (i != 1) {
-                    profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
-                    break;
-                } else {
-                    profileActivity.getNotificationCenter().n(profileActivity, 4);
-                    profileActivity.getNotificationCenter().k(4, new Object[0]);
-                    profileActivity.M1 = (byte) 0;
-                    profileActivity.finishFragment();
-                    break;
-                }
-            case 6:
-                ldb ldbVar = (ldb) obj;
-                if (i == 0) {
-                    ilVar = ilVar2;
-                }
-                ldbVar.t = ilVar;
-                ldbVar.a(true);
                 break;
             default:
-                u3e u3eVar = ((b3e) obj).a;
-                if (i != 0) {
-                    u3eVar.finishFragment();
-                    break;
-                } else {
-                    u3eVar.a1(false);
-                    break;
-                }
+                an.h3(new fy0(ti1Var, tL_error, tLObject, (byte) 15));
+                break;
         }
     }
 }

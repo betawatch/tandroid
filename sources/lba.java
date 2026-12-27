@@ -1,54 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class lba implements pba {
-    public final nq a;
-    public boolean b;
-    public Bundle c;
-    public final w0c d;
+public final class lba implements mba {
+    public final ScrollFeedbackProvider a;
 
-    public lba(nq nqVar, doe doeVar) {
-        nqVar.getClass();
-        this.a = nqVar;
-        this.d = new w0c(new nl4(doeVar, (byte) 3));
+    public lba(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
+    @Override // mba
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
     }
 
-    @Override // pba
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((mba) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((jba) entry.getValue()).e.c();
-            if (!i46.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    @Override // mba
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

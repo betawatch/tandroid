@@ -1,79 +1,141 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class cne extends View implements ft4 {
-    public Paint a;
-    public Paint b;
-    public hp c;
-    public boolean d;
-    public go e;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class cne extends qne {
+    public boolean c0;
+    private final Path d0;
+    public final /* synthetic */ dne e0;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
-        }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
-        }
-        sb.append(j2);
-        this.c.t(sb, z, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cne(dne dneVar, Context context) {
+        super(context, null);
+        this.e0 = dneVar;
+        this.d0 = new Path();
     }
 
-    public final void b(boolean z, boolean z2) {
-        this.d = z;
-        if (!z2) {
-            this.e.f(true, z ? 1.0f : 0.0f);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c0) {
+            this.d0.rewind();
+            float O = an.O(24.0f);
+            RectF rectF = an.P;
+            rectF.set(0.0f, an.m, getWidth(), getHeight());
+            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.d0);
         }
+        super.dispatchDraw(canvas);
+        if (this.c0) {
+            canvas.restore();
+        }
+    }
+
+    @Override // qne
+    public final boolean g(MotionEvent motionEvent) {
+        Object k0 = ((jw6) this.e0).k0();
+        if (k0 instanceof iw6) {
+            return ((iw6) k0).d0(motionEvent, false);
+        }
+        return false;
+    }
+
+    @Override // qne
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override // qne
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override // qne
+    public final boolean h(MotionEvent motionEvent) {
+        Object k0 = ((jw6) this.e0).k0();
+        if (k0 instanceof iw6) {
+            return ((iw6) k0).d0(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // qne
+    public final void s(View view, View view2, int i, int i2) {
+        this.e0.h0();
+    }
+
+    @Override // android.view.View
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.c0 == z) {
+            return;
+        }
+        this.c0 = z;
         invalidate();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        hp hpVar = this.c;
-        super.onDraw(canvas);
-        float f = this.e.f(false, this.d ? 1.0f : 0.0f);
-        float M = an.M(12.66f) * f;
-        float c = hpVar.c() + M;
-        RectF rectF = an.P;
-        rectF.set(((getWidth() - c) / 2.0f) - an.M(8.0f), an.M(18.0f), ((getWidth() + c) / 2.0f) + an.M(8.0f), an.M(40.0f));
-        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), this.a);
-        if (f > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + an.M(10.66f), rectF.centerY(), an.M(4.0f) * f, paint);
+    @Override // qne
+    public final void t() {
+        yp3 yp3Var;
+        dne dneVar = this.e0;
+        jw6 jw6Var = (jw6) dneVar;
+        if (jw6Var.M != null) {
+            jw6Var.C0(jw6Var.c.getCurrentPosition(), true);
+            jw6Var.D0(false, 0.0f);
         }
-        hpVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - an.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hpVar.draw(canvas);
+        jw6Var.l0();
+        cne cneVar = jw6Var.c;
+        if (cneVar != null) {
+            int currentPosition = cneVar.getCurrentPosition();
+            jw6Var.q0(true);
+            if (currentPosition != 3) {
+                jw6Var.j0(3);
+            }
+            Integer num = jw6Var.P;
+            if (num != null && currentPosition == jw6Var.w && (yp3Var = jw6Var.Q) != null) {
+                yp3Var.Y4(num.intValue());
+                jw6Var.P = null;
+            }
+        }
+        if (jw6Var.y) {
+            jw6Var.y = false;
+            an.h3(new ew6(jw6Var, (byte) 7));
+        }
+        dneVar.h0();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ft4
-    public void setInvert(float f) {
-        this.a.setColor(gr2.f(f, 1056964608, TLObject.FLAG_28));
-        this.c.u(gr2.f(f, -1, -16777216));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    @Override // qne
+    public final void v(boolean z) {
+        dne dneVar = this.e0;
+        jw6 jw6Var = (jw6) dneVar;
+        boolean z2 = !z;
+        if (jw6Var.M != null) {
+            float positionAnimated = jw6Var.c.getPositionAnimated();
+            jw6Var.D0(z2, positionAnimated);
+            if (!z) {
+                jw6Var.C0(Math.round(positionAnimated), true);
+            }
+        }
+        jw6Var.r0();
+        jw6Var.l0();
+        jw6Var.b.invalidate();
+        dneVar.h0();
+        dneVar.checkSystemBarColors();
     }
 }

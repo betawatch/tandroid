@@ -1,89 +1,72 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Iterator;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class q06 implements Serializable {
-    public static final q06 c = new q06(new int[0], 0);
-    public final int[] a;
-    public final int b;
+public final class q06 extends r06 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ r06 e;
 
-    public q06(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public q06(r06 r06Var, int i, int i2) {
+        this.e = r06Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static q06 c(int... iArr) {
-        i4h.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new q06(iArr2, length);
+    @Override // java.util.List
+    public final Object get(int i) {
+        v2h.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.b) {
-                i2 = -1;
-                break;
-            }
-            if (this.a[i2] == i) {
-                break;
-            }
-            i2++;
-        }
-        return i2 >= 0;
+    @Override // m06
+    public final Object[] h() {
+        return this.e.h();
     }
 
-    public final int b(int i) {
-        i4h.j(i, this.b);
-        return this.a[i];
+    @Override // r06, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof q06) {
-            q06 q06Var = (q06) obj;
-            int i = q06Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (b(i3) == q06Var.b(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // m06
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
+    @Override // m06
+    public final int l() {
+        return this.e.l() + this.c;
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // r06, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // m06
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
+
+    @Override // r06, java.util.List
+    /* renamed from: y */
+    public final r06 subList(int i, int i2) {
+        v2h.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // r06, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

@@ -3,39 +3,39 @@
 import android.graphics.Bitmap;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lg0 implements og0 {
     public final /* synthetic */ pg0 a;
-    public final /* synthetic */ k0g[] b;
+    public final /* synthetic */ zyf[] b;
     public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ z36[] d;
+    public final /* synthetic */ x36[] d;
 
-    public /* synthetic */ lg0(pg0 pg0Var, k0g[] k0gVarArr, Runnable[] runnableArr, z36[] z36VarArr) {
+    public /* synthetic */ lg0(pg0 pg0Var, zyf[] zyfVarArr, Runnable[] runnableArr, x36[] x36VarArr) {
         this.a = pg0Var;
-        this.b = k0gVarArr;
+        this.b = zyfVarArr;
         this.c = runnableArr;
-        this.d = z36VarArr;
+        this.d = x36VarArr;
     }
 
     @Override // og0
     public final void dispose() {
         pg0 pg0Var = this.a;
-        k0g[] k0gVarArr = this.b;
+        zyf[] zyfVarArr = this.b;
         Runnable[] runnableArr = this.c;
-        z36[] z36VarArr = this.d;
-        k0gVarArr[0] = null;
+        x36[] x36VarArr = this.d;
+        zyfVarArr[0] = null;
         if (pg0Var.e.contains(runnableArr)) {
-            jv3 jv3Var = Utilities.e;
-            jv3Var.getClass();
+            iv3 iv3Var = Utilities.e;
+            iv3Var.getClass();
             for (Runnable runnable : runnableArr) {
-                jv3Var.a(runnable);
+                iv3Var.a(runnable);
             }
             pg0Var.e.remove(runnableArr);
         }
-        for (z36 z36Var : z36VarArr) {
-            Bitmap bitmap = (Bitmap) pg0Var.b.remove(z36Var);
-            pg0Var.c.remove(z36Var);
+        for (x36 x36Var : x36VarArr) {
+            Bitmap bitmap = (Bitmap) pg0Var.b.remove(x36Var);
+            pg0Var.c.remove(x36Var);
             if (bitmap != null) {
                 bitmap.recycle();
             }

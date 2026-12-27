@@ -6,9 +6,9 @@ import android.view.View;
 import java.io.IOException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yz implements ve, bl6, nsd, osd, k95, io0 {
+public final /* synthetic */ class yz implements ve, zk6, erd, frd, j95, io0 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ yz(byte b) {
@@ -23,17 +23,17 @@ public final /* synthetic */ class yz implements ve, bl6, nsd, osd, k95, io0 {
         throw new IOException(str + obj);
     }
 
-    @Override // k95, dke
-    public final void c(ake akeVar) {
-        rmf.e("BaseGlShaderProgram", "Exception caught by default BaseGlShaderProgram errorListener.", akeVar);
+    @Override // j95, oie
+    public final void c(lie lieVar) {
+        flf.e("BaseGlShaderProgram", "Exception caught by default BaseGlShaderProgram errorListener.", lieVar);
     }
 
-    @Override // osd
+    @Override // frd
     public final void d(int i, View view) {
         ((c8) view).d(i, i);
     }
 
-    @Override // nsd
+    @Override // erd
     public final int e(View view) {
         c8 c8Var = (c8) view;
         if (c8Var.getTextView() != null) {
@@ -43,97 +43,97 @@ public final /* synthetic */ class yz implements ve, bl6, nsd, osd, k95, io0 {
     }
 
     @Override // io0
-    public final int f(krd krdVar, boolean z) {
+    public final int f(bqd bqdVar, boolean z) {
         switch (this.a) {
             case 13:
-                return z ? ord.q1(0.9f, -15658735) : r1g.n(il6.e(262144) ? 0.82f : 0.76f, ord.u0(ord.X5, krdVar), -14145496);
+                return z ? fqd.q1(0.9f, -15658735) : d0g.n(gl6.e(262144) ? 0.82f : 0.76f, fqd.u0(fqd.X5, bqdVar), -14145496);
             case 14:
-                il6.e(262144);
+                gl6.e(262144);
                 return 0;
             case 15:
-                return ord.q1(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar));
+                return fqd.q1(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar));
             case 16:
-                if (!il6.e(256)) {
-                    return ord.v0(null, ord.A8, false);
+                if (!gl6.e(256)) {
+                    return fqd.v0(null, fqd.A8, false);
                 }
-                return ord.q1(z ? 0.85f : 0.825f, ord.v0(null, ord.A8, false));
+                return fqd.q1(z ? 0.85f : 0.825f, fqd.v0(null, fqd.A8, false));
             case 17:
-                return r1g.n(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar), ord.u0(ord.De, krdVar));
+                return d0g.n(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar), fqd.u0(fqd.De, bqdVar));
             case 18:
-                return r1g.n(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar), ord.u0(ord.Il, krdVar));
+                return d0g.n(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar), fqd.u0(fqd.Il, bqdVar));
             case 19:
-                return r1g.n(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar), ord.u0(ord.Il, krdVar));
+                return d0g.n(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar), fqd.u0(fqd.Il, bqdVar));
             case 20:
                 return 855638016;
             case 21:
                 return TLObject.FLAG_30;
             case 22:
-                return ord.q1(0.88f, ord.u0(ord.X5, krdVar));
+                return fqd.q1(0.88f, fqd.u0(fqd.X5, bqdVar));
             case 23:
-                return ord.q1(z ? 0.82f : 0.78f, ord.u0(ord.b5, krdVar));
+                return fqd.q1(z ? 0.82f : 0.78f, fqd.u0(fqd.b5, bqdVar));
             case 24:
-                return ord.q1(0.075f, -16777216);
+                return fqd.q1(0.075f, -16777216);
             case 25:
-                return ord.q1(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.oj, krdVar));
+                return fqd.q1(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.oj, bqdVar));
             case 26:
-                return ord.q1(z ? 0.85f : 0.825f, ord.u0(ord.A8, krdVar));
+                return fqd.q1(z ? 0.85f : 0.825f, fqd.u0(fqd.A8, bqdVar));
             case 27:
-                return r1g.n(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar), ord.u0(ord.Hl, krdVar));
+                return d0g.n(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar), fqd.u0(fqd.Hl, bqdVar));
             case 28:
-                return ord.q1(il6.e(262144) ? 0.85f : 0.76f, ord.u0(ord.X5, krdVar));
+                return fqd.q1(gl6.e(262144) ? 0.85f : 0.76f, fqd.u0(fqd.X5, bqdVar));
             default:
-                return ord.q1(0.78f, ord.u0(ord.b5, krdVar));
+                return fqd.q1(0.78f, fqd.u0(fqd.b5, bqdVar));
         }
     }
 
-    @Override // bl6
+    @Override // zk6
     public final void invoke(Object obj) {
         long j;
         m60 m60Var;
         switch (this.a) {
             case 4:
-                mf3 mf3Var = (mf3) obj;
-                of3 of3Var = mf3Var.a;
-                if (mf3Var == of3Var.j && of3Var.n != null) {
-                    vl2 vl2Var = of3Var.p;
-                    int i = vl2Var.b;
+                lf3 lf3Var = (lf3) obj;
+                nf3 nf3Var = lf3Var.a;
+                if (lf3Var == nf3Var.j && nf3Var.n != null) {
+                    ul2 ul2Var = nf3Var.p;
+                    int i = ul2Var.b;
                     if (i != -1) {
-                        long j2 = ((i30) vl2Var.e).f / i;
-                        c70 c70Var = of3Var.t;
+                        long j2 = ((i30) ul2Var.e).f / i;
+                        c70 c70Var = nf3Var.t;
                         c70Var.getClass();
-                        j = ghe.e0(c70Var.a.getSampleRate(), j2);
+                        j = ufe.e0(c70Var.a.getSampleRate(), j2);
                     } else {
                         j = -9223372036854775807L;
                     }
-                    of3Var.n.M0(ghe.n0(j), ((i30) of3Var.p.e).f, SystemClock.elapsedRealtime() - of3Var.Z);
+                    nf3Var.n.N0(ufe.n0(j), ((i30) nf3Var.p.e).f, SystemClock.elapsedRealtime() - nf3Var.Z);
                     break;
                 }
                 break;
             case 5:
-                m60 m60Var2 = ((mf3) obj).a.n;
+                m60 m60Var2 = ((lf3) obj).a.n;
                 if (m60Var2 != null) {
-                    m60Var2.r0(new yhg());
+                    m60Var2.s0(new jgg());
                     break;
                 }
                 break;
             case 6:
-                mf3 mf3Var2 = (mf3) obj;
-                of3 of3Var2 = mf3Var2.a;
-                if (mf3Var2 == of3Var2.j && (m60Var = of3Var2.n) != null && of3Var2.R) {
-                    m60Var.I0();
+                lf3 lf3Var2 = (lf3) obj;
+                nf3 nf3Var2 = lf3Var2.a;
+                if (lf3Var2 == nf3Var2.j && (m60Var = nf3Var2.n) != null && nf3Var2.R) {
+                    m60Var.K0();
                     break;
                 }
                 break;
             case 7:
-                mf3 mf3Var3 = (mf3) obj;
-                of3 of3Var3 = mf3Var3.a;
-                if (mf3Var3 == of3Var3.j && of3Var3.P) {
-                    of3Var3.Q = true;
+                lf3 lf3Var3 = (lf3) obj;
+                nf3 nf3Var3 = lf3Var3.a;
+                if (lf3Var3 == nf3Var3.j && nf3Var3.P) {
+                    nf3Var3.Q = true;
                     break;
                 }
                 break;
             default:
-                m60 m60Var3 = ((lf3) obj).a.n;
+                m60 m60Var3 = ((kf3) obj).a.n;
                 if (m60Var3 != null) {
                     m60Var3.k0();
                     break;

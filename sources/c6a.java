@@ -1,40 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class c6a extends CameraView {
-    private final Path a;
-    public final /* synthetic */ d6a b;
+public final class c6a {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public final float[] h = new float[4];
+    public float i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c6a(d6a d6aVar, Context context) {
-        super(context, true, false);
-        this.b = d6aVar;
-        this.a = new Path();
+    public final void a(float f, float f2, float[] fArr) {
+        float f3 = this.a;
+        float f4 = f3 * f;
+        float f5 = this.b;
+        float f6 = f5 * f2;
+        float f7 = this.c;
+        float f8 = f * f7;
+        float f9 = this.d;
+        float f10 = f2 * f9;
+        if (f3 > 0.0f) {
+            f4 += 2.0f;
+        }
+        if (f5 > 0.0f) {
+            f6 += 2.0f;
+        }
+        if (f7 < 1.0f) {
+            f8 -= 2.0f;
+        }
+        if (f9 < 1.0f) {
+            f10 -= 2.0f;
+        }
+        float z = uwb.z(f10, f6, f8 - f4, 0.001f);
+        fArr[0] = ((f4 + f8) - z) / 2.0f;
+        fArr[1] = ((f6 + f10) - z) / 2.0f;
+        fArr[2] = z;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final boolean b(c6a c6aVar) {
+        if (this.a == c6aVar.a && this.b == c6aVar.b && this.c == c6aVar.c && this.d == c6aVar.d && this.e == c6aVar.e && this.f == c6aVar.f && this.g == c6aVar.g && this.i == c6aVar.i) {
+            int i = 0;
+            while (true) {
+                float[] fArr = this.h;
+                if (i >= fArr.length) {
+                    return true;
+                }
+                if (fArr[i] != c6aVar.h[i]) {
+                    break;
+                }
+                i++;
+            }
+        }
+        return false;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((ve1) this.b).J.setAmplitude(d);
+    public final void c(c6a c6aVar) {
+        this.a = c6aVar.a;
+        this.b = c6aVar.b;
+        this.c = c6aVar.c;
+        this.d = c6aVar.d;
+        this.e = c6aVar.e;
+        this.f = c6aVar.f;
+        this.g = c6aVar.g;
+        float[] fArr = c6aVar.h;
+        float[] fArr2 = this.h;
+        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+        this.i = c6aVar.i;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    public final void d(float f, float[] fArr) {
+        int i = 0;
+        while (i < 4) {
+            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
+            i++;
+        }
     }
 }

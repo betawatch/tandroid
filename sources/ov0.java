@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ov0 extends wa8 {
+public final class ov0 extends y98 {
     public final /* synthetic */ byte P;
     public final /* synthetic */ Object Q;
 
@@ -36,16 +36,16 @@ public final class ov0 extends wa8 {
                 }
                 break;
             default:
-                jm1 jm1Var = (jm1) obj;
-                cee ceeVar = jm1Var.a1;
-                ad adVar2 = jm1Var.R0;
+                im1 im1Var = (im1) obj;
+                qce qceVar = im1Var.a1;
+                ad adVar2 = im1Var.R0;
                 if (adVar2 != null && !adVar2.isFocusable()) {
                     adVar2.setFocusable(true);
                     adVar2.setFocusableInTouchMode(true);
-                    int J12 = ceeVar.J1(3);
-                    if (J12 >= 0 && J12 < ceeVar.j3.H.size()) {
-                        ceeVar.I0();
-                        ceeVar.E0(J12);
+                    int J12 = qceVar.J1(3);
+                    if (J12 >= 0 && J12 < qceVar.j3.H.size()) {
+                        qceVar.I0();
+                        qceVar.E0(J12);
                     }
                     adVar2.requestFocus();
                 }

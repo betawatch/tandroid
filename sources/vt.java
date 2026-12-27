@@ -7,10 +7,10 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class vt extends c4 {
-    public static final Parcelable.Creator<vt> CREATOR = new gsf(27);
+    public static final Parcelable.Creator<vt> CREATOR = new rqf(27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -41,7 +41,7 @@ public final class vt extends c4 {
             return false;
         }
         vt vtVar = (vt) obj;
-        return pg1.d(this.a, vtVar.a) && pg1.d(this.b, vtVar.b) && pg1.d(this.c, vtVar.c) && pg1.d(this.d, vtVar.d) && pg1.d(this.e, vtVar.e) && pg1.d(this.f, vtVar.f) && pg1.d(this.h, vtVar.h);
+        return og1.d(this.a, vtVar.a) && og1.d(this.b, vtVar.b) && og1.d(this.c, vtVar.c) && og1.d(this.d, vtVar.d) && og1.d(this.e, vtVar.e) && og1.d(this.f, vtVar.f) && og1.d(this.h, vtVar.h);
     }
 
     public final int hashCode() {
@@ -52,28 +52,28 @@ public final class vt extends c4 {
         ArrayList arrayList = this.c;
         int size = arrayList == null ? 0 : arrayList.size();
         String valueOf = String.valueOf(this.e);
-        StringBuilder m = ayb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        StringBuilder m = uwb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
         m.append(size);
         m.append(", senderAppIdentifier: ");
         m.append(this.d);
         m.append(", senderAppLaunchUrl: ");
-        qz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        cz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
         m.append(this.h);
         return m.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        g6h.l(parcel, 6, this.d);
-        g6h.k(parcel, 7, this.e, i);
-        g6h.l(parcel, 8, this.f);
-        g6h.l(parcel, 9, this.h);
-        g6h.a(parcel, 10, this.n);
-        g6h.a(parcel, 11, this.r);
-        g6h.s(parcel, r);
+        int r = s4h.r(parcel, 20293);
+        s4h.l(parcel, 2, this.a);
+        s4h.l(parcel, 3, this.b);
+        s4h.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        s4h.l(parcel, 6, this.d);
+        s4h.k(parcel, 7, this.e, i);
+        s4h.l(parcel, 8, this.f);
+        s4h.l(parcel, 9, this.h);
+        s4h.a(parcel, 10, this.n);
+        s4h.a(parcel, 11, this.r);
+        s4h.s(parcel, r);
     }
 }

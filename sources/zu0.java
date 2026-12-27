@@ -8,429 +8,429 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zu0 implements pf2 {
-    @Override // pf2
-    public final boolean B1(ao aoVar) {
+public final class zu0 implements of2 {
+    @Override // of2
+    public final boolean A1(ao aoVar) {
         return false;
     }
 
-    @Override // pf2
+    @Override // of2
     public final boolean J() {
         return false;
     }
 
-    @Override // pf2
-    public final yu8 K1() {
+    @Override // of2
+    public final yt8 J1() {
         return null;
     }
 
-    @Override // pf2
+    @Override // of2
     public final boolean L() {
         return false;
     }
 
-    @Override // pf2
-    public final boolean M1(long j) {
+    @Override // of2
+    public final boolean L1(long j) {
         return false;
     }
 
-    @Override // pf2
+    @Override // of2
+    public final boolean N0(vf2 vf2Var, i8c i8cVar) {
+        return false;
+    }
+
+    @Override // of2
     public final int O() {
         return 0;
     }
 
-    @Override // pf2
-    public final boolean O0(wf2 wf2Var, q9c q9cVar) {
-        return false;
-    }
-
-    @Override // pf2
-    public final String P0(wf2 wf2Var) {
+    @Override // of2
+    public final String O0(vf2 vf2Var) {
         return null;
     }
 
-    @Override // pf2
-    public final int Q(wf2 wf2Var) {
+    @Override // of2
+    public final int Q(vf2 vf2Var) {
         return 0;
     }
 
-    @Override // pf2
-    public final boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock) {
+    @Override // of2
+    public final boolean Q0(vf2 vf2Var, TL_iv.PageBlock pageBlock) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean S1(vh7 vh7Var) {
+    @Override // of2
+    public final boolean S1(hh7 hh7Var) {
         return true;
     }
 
-    @Override // pf2
-    public final by1 T() {
+    @Override // of2
+    public final ay1 T() {
         return null;
     }
 
-    @Override // pf2
-    public final boolean W1(wf2 wf2Var, TLRPC.User user) {
+    @Override // of2
+    public final boolean W1(vf2 vf2Var, TLRPC.User user) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean Y1(wf2 wf2Var) {
+    @Override // of2
+    public final boolean Y1(vf2 vf2Var) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean a0() {
+    @Override // of2
+    public final boolean Z() {
         return false;
     }
 
-    @Override // pf2
+    @Override // of2
+    public final CharacterStyle a0(vf2 vf2Var) {
+        return null;
+    }
+
+    @Override // of2
     public final boolean b() {
         return false;
     }
 
-    @Override // pf2
-    public final CharacterStyle b0(wf2 wf2Var) {
-        return null;
-    }
-
-    @Override // pf2
-    public final boolean d0() {
+    @Override // of2
+    public final boolean c0() {
         return false;
     }
 
-    @Override // pf2
-    public final boolean h1(wf2 wf2Var, q9c q9cVar, boolean z) {
+    @Override // of2
+    public final boolean g1(vf2 vf2Var, i8c i8cVar, boolean z) {
         return false;
     }
 
-    @Override // pf2
+    @Override // of2
+    public final boolean h1() {
+        return false;
+    }
+
+    @Override // of2
     public final boolean i() {
         return true;
     }
 
-    @Override // pf2
-    public final boolean i1() {
-        return false;
+    @Override // of2
+    public final /* synthetic */ boolean i1(hh7 hh7Var) {
+        return wr1.a(hh7Var);
     }
 
-    @Override // pf2
+    @Override // of2
     public final boolean i2(int i) {
         return false;
     }
 
-    @Override // pf2
-    public final /* synthetic */ boolean j1(vh7 vh7Var) {
-        return xr1.a(vh7Var);
-    }
-
-    @Override // pf2
-    public final boolean j2(wf2 wf2Var, vh7 vh7Var) {
+    @Override // of2
+    public final boolean j0(vf2 vf2Var, boolean z) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean k0(wf2 wf2Var, boolean z) {
+    @Override // of2
+    public final boolean j1(vf2 vf2Var, int i) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean k1(wf2 wf2Var, int i) {
+    @Override // of2
+    public final boolean j2(vf2 vf2Var, hh7 hh7Var) {
         return false;
     }
 
-    @Override // pf2
-    public final rpd l2() {
+    @Override // of2
+    public final iod l2() {
         return null;
     }
 
-    @Override // pf2
-    public final boolean o0(wf2 wf2Var, TLRPC.Chat chat) {
+    @Override // of2
+    public final boolean n0(vf2 vf2Var, TLRPC.Chat chat) {
         return false;
     }
 
-    @Override // pf2
-    public final boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer) {
+    @Override // of2
+    public final boolean q0(vf2 vf2Var, TLRPC.PollAnswer pollAnswer) {
         return false;
     }
 
-    @Override // pf2
+    @Override // of2
+    public final boolean t0(vf2 vf2Var) {
+        return false;
+    }
+
+    @Override // of2
     public final String u(long j) {
         return null;
     }
 
-    @Override // pf2
-    public final boolean u0(wf2 wf2Var) {
-        return false;
-    }
-
-    @Override // pf2
-    public final int v0() {
+    @Override // of2
+    public final int u0() {
         return 0;
     }
 
-    @Override // pf2
-    public final void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        g31.u(wf2Var.getContext(), str);
+    @Override // of2
+    public final void u1(vf2 vf2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        f31.u(vf2Var.getContext(), str);
     }
 
-    @Override // pf2
-    public final boolean x1() {
+    @Override // of2
+    public final boolean w1() {
         return false;
     }
 
-    @Override // pf2
-    public final boolean y0(long j) {
+    @Override // of2
+    public final boolean x0(long j) {
         return false;
     }
 
-    @Override // pf2
-    public final void A1() {
+    @Override // of2
+    public final void R0() {
     }
 
-    @Override // pf2
-    public final void S0() {
-    }
-
-    @Override // pf2
+    @Override // of2
     public final void d2() {
     }
 
-    @Override // pf2
+    @Override // of2
     public final void j() {
     }
 
-    @Override // pf2
+    @Override // of2
     public final void k2() {
     }
 
-    @Override // pf2
-    public final void q0() {
+    @Override // of2
+    public final void p0() {
     }
 
-    @Override // pf2
+    @Override // of2
     public final void r() {
     }
 
-    @Override // pf2
-    public final void B(wf2 wf2Var) {
+    @Override // of2
+    public final void z1() {
     }
 
-    @Override // pf2
-    public final void D0(wf2 wf2Var) {
+    @Override // of2
+    public final void B(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void F(wf2 wf2Var) {
+    @Override // of2
+    public final void C0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void H1(wf2 wf2Var) {
+    @Override // of2
+    public final void F(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void J1(wf2 wf2Var) {
+    @Override // of2
+    public final void G1(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void L0(wf2 wf2Var) {
+    @Override // of2
+    public final void I1(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void P(wf2 wf2Var) {
+    @Override // of2
+    public final void K0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void P1(wf2 wf2Var) {
+    @Override // of2
+    public final void P(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void Q0(wf2 wf2Var) {
+    @Override // of2
+    public final void P0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void R(wf2 wf2Var) {
+    @Override // of2
+    public final void P1(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void T0(wf2 wf2Var) {
+    @Override // of2
+    public final void R(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void U(vh7 vh7Var) {
+    @Override // of2
+    public final void S0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void W0(wf2 wf2Var) {
+    @Override // of2
+    public final void U(hh7 hh7Var) {
     }
 
-    @Override // pf2
-    public final void Z(int i) {
+    @Override // of2
+    public final void V0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void Z0(wf2 wf2Var) {
+    @Override // of2
+    public final void Y(int i) {
     }
 
-    @Override // pf2
-    public final void e0(vh7 vh7Var) {
+    @Override // of2
+    public final void Y0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void e2(wf2 wf2Var) {
+    @Override // of2
+    public final void d0(hh7 hh7Var) {
     }
 
-    @Override // pf2
-    public final void f0(String str) {
+    @Override // of2
+    public final void e0(String str) {
     }
 
-    @Override // pf2
-    public final void g1(wf2 wf2Var) {
+    @Override // of2
+    public final void e2(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void i0(wf2 wf2Var) {
+    @Override // of2
+    public final void f1(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void m1(sh7 sh7Var) {
+    @Override // of2
+    public final void h0(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void m2(wf2 wf2Var) {
+    @Override // of2
+    public final void l1(eh7 eh7Var) {
     }
 
-    @Override // pf2
-    public final void n(wf2 wf2Var) {
+    @Override // of2
+    public final void m2(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void w1(wf2 wf2Var) {
+    @Override // of2
+    public final void n(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void B0(wf2 wf2Var, boolean z) {
+    @Override // of2
+    public final void v1(vf2 vf2Var) {
     }
 
-    @Override // pf2
-    public final void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    @Override // of2
+    public final void A0(vf2 vf2Var, boolean z) {
     }
 
-    @Override // pf2
-    public final void L1(String str, String str2) {
+    @Override // of2
+    public final void H0(vf2 vf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
-    @Override // pf2
-    public final void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    @Override // of2
+    public final void K1(String str, String str2) {
     }
 
-    @Override // pf2
-    public final void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    @Override // of2
+    public final void N1(vf2 vf2Var, hj8 hj8Var) {
     }
 
-    @Override // pf2
-    public final void W(wf2 wf2Var, vc8 vc8Var) {
+    @Override // of2
+    public final void V(vf2 vf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
     }
 
-    @Override // pf2
-    public final void g0(wf2 wf2Var, int i) {
+    @Override // of2
+    public final void V1(vf2 vf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
     }
 
-    @Override // pf2
-    public final void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    @Override // of2
+    public final void f0(vf2 vf2Var, int i) {
     }
 
-    @Override // pf2
-    public final void l1(wf2 wf2Var, boolean z) {
+    @Override // of2
+    public final void k0(vf2 vf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
-    @Override // pf2
-    public final void r1(wf2 wf2Var, int i) {
+    @Override // of2
+    public final void k1(vf2 vf2Var, boolean z) {
     }
 
-    @Override // pf2
-    public final void t0(wf2 wf2Var, long j) {
+    @Override // of2
+    public final void q1(vf2 vf2Var, int i) {
     }
 
-    @Override // pf2
-    public final void y1(wf2 wf2Var, ct0 ct0Var) {
+    @Override // of2
+    public final void s0(vf2 vf2Var, long j) {
     }
 
-    @Override // pf2
-    public final void E(wf2 wf2Var, TLRPC.Document document, RectF rectF) {
+    @Override // of2
+    public final void x1(vf2 vf2Var, ct0 ct0Var) {
     }
 
-    @Override // pf2
-    public final void F1(wf2 wf2Var, TLObject tLObject, boolean z) {
+    @Override // of2
+    public final void E(vf2 vf2Var, TLRPC.Document document, RectF rectF) {
     }
 
-    @Override // pf2
-    public final void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z) {
+    @Override // of2
+    public final void E1(vf2 vf2Var, TLObject tLObject, boolean z) {
     }
 
-    @Override // pf2
-    public final void M0(wf2 wf2Var, float f, float f2) {
+    @Override // of2
+    public final void K(vf2 vf2Var, CharacterStyle characterStyle, boolean z) {
     }
 
-    @Override // pf2
-    public final void c2(wf2 wf2Var, float f, float f2) {
+    @Override // of2
+    public final void L0(vf2 vf2Var, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void f1(wf2 wf2Var, float f, float f2) {
+    @Override // of2
+    public final void c2(vf2 vf2Var, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void h2(wf2 wf2Var, boolean z, boolean z2) {
+    @Override // of2
+    public final void e1(vf2 vf2Var, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void n0(wf2 wf2Var, int i, int i2) {
+    @Override // of2
+    public final void h2(vf2 vf2Var, boolean z, boolean z2) {
     }
 
-    @Override // pf2
-    public final void s1(wf2 wf2Var, boolean z, boolean z2) {
+    @Override // of2
+    public final void m0(vf2 vf2Var, int i, int i2) {
     }
 
-    @Override // pf2
-    public final void w(wf2 wf2Var, float f, float f2) {
+    @Override // of2
+    public final void r1(vf2 vf2Var, boolean z, boolean z2) {
     }
 
-    @Override // pf2
-    public final void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    @Override // of2
+    public final void w(vf2 vf2Var, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void X(wf2 wf2Var, TLRPC.User user, float f, float f2) {
+    @Override // of2
+    public final void A(vf2 vf2Var, TLRPC.User user, TLRPC.Document document, String str) {
     }
 
-    @Override // pf2
-    public final void p0(wf2 wf2Var, float f, float f2, boolean z) {
+    @Override // of2
+    public final void W(vf2 vf2Var, TLRPC.User user, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    @Override // of2
+    public final void o0(vf2 vf2Var, float f, float f2, boolean z) {
     }
 
-    @Override // pf2
-    public final void H(wf2 wf2Var, int i, float f, float f2, boolean z) {
+    @Override // of2
+    public final void q(vf2 vf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
     }
 
-    @Override // pf2
-    public final void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // of2
+    public final void H(vf2 vf2Var, int i, float f, float f2, boolean z) {
     }
 
-    @Override // pf2
-    public final void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3) {
+    @Override // of2
+    public final void T0(vf2 vf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 
-    @Override // pf2
-    public final void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    @Override // of2
+    public final void a1(vf2 vf2Var, ArrayList arrayList, int i, int i2, int i3) {
     }
 
-    @Override // pf2
-    public final void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    @Override // of2
+    public final void U1(vf2 vf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // of2
+    public final void t1(hh7 hh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

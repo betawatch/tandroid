@@ -1,55 +1,55 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jw8 {
-    public static final jw8 d = new jw8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+public final class jw8 extends nud {
+    public static final Object j = new Object();
+    public final x57 e;
+    public final boolean f;
+    public final boolean g;
+    public final r57 h;
+    public final long i;
 
-    static {
-        String str = ghe.a;
-        e = "0";
-        f = "1";
+    public jw8(kw8 kw8Var) {
+        this.e = kw8Var.u();
+        this.f = kw8Var.c0();
+        this.g = kw8Var.u0();
+        this.h = kw8Var.P0() ? r57.f : null;
+        this.i = ufe.X(kw8Var.z());
     }
 
-    public jw8(float f2, float f3) {
-        i4h.f(f2 > 0.0f);
-        i4h.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
+    @Override // nud
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jw8.class == obj.getClass()) {
-            jw8 jw8Var = (jw8) obj;
-            if (this.a == jw8Var.a && this.b == jw8Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // nud
+    public final kud f(int i, kud kudVar, boolean z) {
+        ha haVar = ha.c;
+        Object obj = j;
+        kudVar.h(obj, obj, 0, this.i, 0L, false);
+        return kudVar;
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    @Override // nud
+    public final int h() {
+        return 1;
     }
 
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = ghe.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    @Override // nud
+    public final Object l(int i) {
+        return j;
     }
 
-    public jw8(float f2) {
-        this(f2, 1.0f);
+    @Override // nud
+    public final mud m(int i, mud mudVar, long j2) {
+        mudVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        mudVar.j = false;
+        return mudVar;
+    }
+
+    @Override // nud
+    public final int o() {
+        return 1;
     }
 }

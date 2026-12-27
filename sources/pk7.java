@@ -1,214 +1,172 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class pk7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ wp7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ pk7(Object obj, Object obj2, byte b) {
+    public /* synthetic */ pk7(wp7 wp7Var, long j, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = wp7Var;
+        this.c = j;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte b2 = 16;
-        byte b3 = 17;
-        byte b4 = 29;
-        byte b5 = 1;
-        byte b6 = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        long j = this.c;
+        wp7 wp7Var = this.b;
         switch (b) {
             case 0:
-                an.h3(new rt6((byte) 25, obj2, obj, tLObject));
+                if (tL_error == null) {
+                    wp7Var.f4((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
                 break;
             case 1:
-                kq7 kq7Var = (kq7) obj2;
-                ds2 ds2Var = (ds2) obj;
                 if (tL_error == null) {
-                    kq7Var.f4((TLRPC.Updates) tLObject, false);
-                    if (ds2Var != null) {
-                        an.h3(ds2Var);
-                        break;
-                    }
+                    wp7Var.f4((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
                 }
                 break;
             case 2:
-                an.h3(new rn7((rz7) obj2, tLObject, (ee5) obj, (byte) 15));
+                if (tL_error == null) {
+                    mjc mjcVar = (mjc) tLObject;
+                    wp7Var.d4(mjcVar.pts, -1, mjcVar.pts_count);
+                }
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
                 break;
             case 3:
-                an.h3(new rn7((y08) obj2, tLObject, (u08) obj, b2));
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
                 break;
             case 4:
-                y08 y08Var = (y08) obj2;
-                y08Var.getClass();
-                an.h3(new rn7(y08Var, tLObject, (j2d) obj, b3));
+                if (tL_error == null) {
+                    mjc mjcVar2 = (mjc) tLObject;
+                    wp7Var.d4(mjcVar2.pts, -1, mjcVar2.pts_count);
+                }
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
                 break;
             case 5:
-                ((xg8) obj2).a(tL_error, (TLRPC.TL_secureValue) tLObject, (TLRPC.TL_secureValue) obj);
+                if (tL_error == null) {
+                    an.h3(new ml7(wp7Var, tLObject, j));
+                    break;
+                }
                 break;
             case 6:
-                an.h3(new m98(obj2, (Object) tL_error, obj, (byte) 5));
-                break;
-            case 7:
-                p pVar = (p) obj2;
-                TLObject tLObject2 = (TLObject) obj;
-                pVar.getClass();
-                if (!(tLObject instanceof TLRPC.TL_payments_validatedRequestedInfo)) {
-                    an.h3(new ti8(pVar, tL_error, tLObject2, b5));
+                if (j == 0) {
+                    wp7Var.getClass();
                     break;
                 } else {
-                    an.h3(new y18(pVar, (TLRPC.TL_payments_validatedRequestedInfo) tLObject, b4));
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+            case 7:
+                if (j == 0) {
+                    wp7Var.getClass();
+                    break;
+                } else {
+                    wp7Var.getMessagesStorage().v1(j);
                     break;
                 }
             case 8:
-                p pVar2 = (p) obj2;
-                yed yedVar = (yed) obj;
-                if (tLObject == null) {
-                    v42 v42Var = pVar2.i1;
-                    if (v42Var == null || !((Boolean) v42Var.a(tL_error)).booleanValue()) {
-                        an.h3(new m98((Object) pVar2, (Object) tL_error, (Object) yedVar, (byte) 8));
-                        break;
-                    }
-                } else if (!(tLObject instanceof hoc)) {
-                    if (tLObject instanceof ioc) {
-                        an.h3(new wi8(pVar2, (ioc) tLObject, b5));
-                        break;
-                    }
-                } else {
-                    qhe qheVar = pVar2.g1;
-                    if (qheVar == null) {
-                        TLRPC.Updates updates = ((hoc) tLObject).updates;
-                        TLRPC.Message[] messageArr = new TLRPC.Message[1];
-                        int size = updates.updates.size();
-                        int i = 0;
-                        while (true) {
-                            if (i < size) {
-                                x9c x9cVar = updates.updates.get(i);
-                                if (x9cVar instanceof edc) {
-                                    messageArr[0] = ((edc) x9cVar).message;
-                                } else if (x9cVar instanceof bdc) {
-                                    messageArr[0] = ((bdc) x9cVar).message;
-                                } else {
-                                    i++;
-                                }
-                            }
-                        }
-                        pVar2.getMessagesController().f4(updates, false);
-                        an.h3(new wi8(pVar2, messageArr, b6));
-                        break;
-                    } else {
-                        qheVar.a((hoc) tLObject);
-                        break;
-                    }
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
                 }
                 break;
             case 9:
-                an.h3(new qb7((p) obj2, tLObject, tL_error, (zsc) obj, (byte) 17));
+                wp7Var.getMessagesStorage().v1(j);
                 break;
             case 10:
-                an8 an8Var = (an8) obj2;
-                ptb ptbVar = (ptb) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    kq7.w1(an8Var.x.g2).f4((TLRPC.Updates) tLObject, false);
+                if (tL_error == null) {
+                    wp7Var.f4((TLRPC.Updates) tLObject, false);
                 }
-                an.h3(new tm8(ptbVar, (byte) 0));
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                    break;
+                }
                 break;
             case 11:
-                an.h3(new m98(obj2, obj, (Object) tLObject, (byte) 21));
+                if (tLObject != null) {
+                    w0c w0cVar = (w0c) tLObject;
+                    wp7 wp7Var2 = this.b;
+                    ms7 messagesStorage = wp7Var2.getMessagesStorage();
+                    int i = w0cVar.onlines;
+                    iv3 iv3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    iv3Var.b(new nq7(messagesStorage, i, j2, (byte) 7));
+                    an.h3(new xo6((Object) wp7Var2, j2, (Object) w0cVar, (byte) 9));
+                    break;
+                }
                 break;
             case 12:
-                g09 g09Var = (g09) obj2;
-                g09Var.getClass();
-                an.h3(new qb7(g09Var, tL_error, tLObject, (a0d) obj, (byte) 24));
+                if (tL_error == null) {
+                    wp7Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                    an.i3(new mk7(wp7Var, j, (byte) 21), 1000L);
+                    break;
+                }
                 break;
             case 13:
-                an.h3(new qb7((PrivacyControlActivity) obj2, tL_error, tLObject, (boolean[]) obj, (byte) 26));
-                break;
-            case 14:
-                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) obj2;
-                privacySettingsActivity.getClass();
-                an.h3(new g49(privacySettingsActivity, (lod) obj, (byte) 2));
-                break;
-            case 15:
-                RectF rectF = ProfileActivity.o7;
-                an.h3(new qb7((ProfileActivity) obj2, tLObject, (cgc) obj, tL_error, (byte) 29));
-                break;
-            case 16:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.getClass();
-                an.h3(new l69((Object) profileActivity, (Object) tLObject, (Object) tL_error, obj, (byte) 1));
-                break;
-            case 17:
-                ProfileActivity profileActivity2 = (ProfileActivity) obj2;
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity2.getClass();
-                an.h3(new qb7(profileActivity2, tL_error, tLObject, (String) obj, (byte) 28));
-                break;
-            case 18:
-                an.h3(new l69(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 4));
-                break;
-            case 19:
-                an.h3(new m98(obj2, (Object) tL_error, obj, (byte) 27));
-                break;
-            case 20:
-                an.h3(new zc9((y8a) obj2, tLObject, (String) obj, b2));
-                break;
-            case 21:
-                an.h3(new zc9((y8a) obj2, tLObject, (TLRPC.ChatFull) obj, b3));
-                break;
-            case 22:
-                an.h3(new l69(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 12));
-                break;
-            case 23:
-                wpa wpaVar = (wpa) obj2;
-                ts1 ts1Var = (ts1) obj;
-                if (tLObject == null) {
-                    wpaVar.getClass();
+                if (tL_error != null) {
+                    wp7Var.getClass();
                     break;
                 } else {
-                    wpaVar.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    if (ts1Var != null) {
-                        an.h3(ts1Var);
+                    wp7Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                    an.i3(new mk7(wp7Var, j, (byte) 19), 1000L);
+                    break;
+                }
+            case 14:
+                if (j != 0) {
+                    wp7Var.getMessagesStorage().v1(j);
+                }
+                if (tLObject != null) {
+                    wp7Var.f4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 15:
+                if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                    if (tL_error != null && tL_error.code == 400) {
+                        wp7Var.j3(0, -j, true);
+                        break;
+                    }
+                } else {
+                    long j3 = -j;
+                    if (wp7Var.P0(j3) == null) {
+                        wp7Var.j3(0, j3, true);
                         break;
                     }
                 }
                 break;
-            case 24:
-                an.h3(new zc9((hta) obj2, tL_error, (TLRPC.TL_authorization) obj, (byte) 28));
-                break;
-            case 25:
-                an.h3(new zc9((ita) obj2, tL_error, (TLRPC.TL_authorization) obj, b4));
-                break;
-            case 26:
-                an.h3(new l69(obj2, (Object) tLObject, (Object) tL_error, obj, (byte) 21));
-                break;
-            case 27:
-                jua juaVar = (jua) obj2;
-                juaVar.getClass();
-                an.h3(new l69((a38) juaVar, (TLObject) tL_error, (Object) tLObject, (String) obj, (byte) 22));
-                break;
-            case 28:
-                an.h3(new tja(obj2, obj, (byte) 11));
+            case 16:
+                an.h3(new ml7(wp7Var, j, tLObject));
                 break;
             default:
-                an.h3(new tja((bxa) obj2, tLObject, (Context) obj));
+                if (tLObject instanceof hhc) {
+                    wp7Var.Z3(j, (hhc) tLObject);
+                    break;
+                }
                 break;
         }
     }

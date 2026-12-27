@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class vw4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+public final class vw4 implements sw4 {
+    public final lw4 a;
+    public final lw4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public vw4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+    public vw4(lw4 lw4Var, lw4 lw4Var2, int i, int i2, String str) {
+        this.a = lw4Var;
+        this.b = lw4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

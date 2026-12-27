@@ -1,82 +1,77 @@
 // default package
 
-import org.telegram.ui.ActionBar.a;
+import android.location.Location;
+import android.view.View;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class n72 {
-    public static final po i = new po("headerAlpha", (byte) 9);
-    public final a a;
-    public final n4b b;
-    public final g4a c;
-    public float d;
-    public float e;
-    public boolean f;
-    public boolean g = true;
-    public boolean h = true;
+public final /* synthetic */ class n72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z72 b;
 
-    public n72(a aVar, n4b n4bVar, g4a g4aVar) {
-        this.a = aVar;
-        this.b = n4bVar;
-        this.c = g4aVar;
-        a();
+    public /* synthetic */ n72(z72 z72Var, byte b) {
+        this.a = b;
+        this.b = z72Var;
     }
 
-    public final void a() {
-        boolean z = this.h;
-        float f = (z || !this.g) ? 0.0f : this.d;
-        float max = (z && this.g) ? Math.max(this.d, this.e) : 0.0f;
-        a aVar = this.a;
-        aVar.setAlpha(f);
-        aVar.setVisibility(f > 0.0f ? 0 : 4);
-        n4b n4bVar = this.b;
-        n4bVar.setAlpha(max);
-        n4bVar.setVisibility(max > 0.0f ? 0 : 4);
-    }
-
-    public final void b(float f) {
-        float f2 = this.d;
-        if (f2 != f) {
-            this.d = f;
-            a();
-            t42 t42Var = (t42) this.c.b;
-            if (f == 0.0f) {
-                h42 h42Var = t42Var.L1;
-                if (h42Var == null) {
-                    h42Var = t42Var.K1;
-                }
-                t42Var.p1(h42Var);
-            }
-            if ((f2 < 0.5f) != (f < 0.5f) || f == 0.0f) {
-                t42Var.D(true);
-            }
-            c42 c42Var = t42Var.d;
-            n32 n32Var = t42Var.P1;
-            n32 n32Var2 = t42Var.E2;
-            if (c42Var != null) {
-                c42Var.invalidate();
-            }
-            if (n32Var != null && n32Var2 != null) {
-                Object tag = n32Var.getTag();
-                h42 h42Var2 = t42Var.K1;
-                if (tag == null) {
-                    if (h42Var2 == null || h42Var2.X()) {
-                        n32Var2.setAlpha(1.0f - f);
-                        n32Var2.setTranslationY(an.M(44.0f) * f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        z72 z72Var = this.b;
+        switch (b) {
+            case 0:
+            case 3:
+                z72Var.d0();
+                break;
+            case 1:
+                z72Var.r0();
+                break;
+            case 2:
+                double[] dArr = z72Var.d.C4;
+                z72Var.w0(dArr[0], dArr[1]);
+                break;
+            case 4:
+                z72Var.getClass();
+                an.h3(new n72(z72Var, (byte) 7));
+                break;
+            case 5:
+                wp6 wp6Var = z72Var.i0;
+                z72Var.s0();
+                if (!z72Var.F0) {
+                    lc5 lc5Var = z72Var.b0;
+                    if (lc5Var != null && (location = z72Var.D0) != null) {
+                        location.setLatitude(((aw5) lc5Var.d().b).a);
+                        z72Var.D0.setLongitude(((aw5) z72Var.b0.d().b).b);
                     }
-                    n32Var.setTranslationY(an.M(48.0f) * f);
-                } else if (h42Var2 == null) {
-                    float f3 = f == 0.0f ? 1.0f : 0.0f;
-                    if (n32Var2.getAlpha() != f3) {
-                        n32Var2.setAlpha(f3);
-                    }
+                    wp6Var.L(z72Var.D0);
+                    wp6Var.H();
+                    break;
+                } else {
+                    z72Var.F0 = false;
+                    break;
                 }
-            }
-            m72 m72Var = t42Var.F1;
-            if (m72Var == null || t42Var.K1 != m72Var) {
-                return;
-            }
-            m72Var.invalidate();
+                break;
+            case 6:
+                View view = z72Var.g0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = z72Var.g0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                z72Var.s0();
+                break;
+            case 8:
+                z72Var.w0(0.0d, 0.0d);
+                break;
+            default:
+                z72Var.o();
+                z72Var.invalidate();
+                break;
         }
     }
 }

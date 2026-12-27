@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class qv7 implements kt7 {
-    public final int a;
+import android.content.Context;
 
-    public qv7(int i) {
-        i4h.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
-        this.a = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class qv7 extends y71 {
+    public final /* synthetic */ byte p0;
+    public final /* synthetic */ e11 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qv7(e11 e11Var, Context context, bqd bqdVar, byte b) {
+        super(bqdVar, context, true);
+        this.p0 = b;
+        this.q0 = e11Var;
     }
 
-    @Override // kt7
-    public final cx4 a() {
-        return null;
-    }
-
-    @Override // kt7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // y71
+    public final float b(float f, float f2) {
+        boolean z;
+        byte b = this.p0;
+        e11 e11Var = this.q0;
+        switch (b) {
+            case 0:
+                sv7 sv7Var = (sv7) e11Var;
+                z = sv7Var.h2 == 0.0f;
+                sv7Var.h2 = f;
+                if (z) {
+                    sv7Var.i2 = new al2(sv7Var, (byte) 2);
+                    sv7Var.V0(false);
+                    break;
+                }
+                break;
+            default:
+                uee ueeVar = (uee) e11Var;
+                z = ueeVar.m2 == 0.0f;
+                ueeVar.m2 = f;
+                if (z) {
+                    ueeVar.n2 = new al2(ueeVar, (byte) 4);
+                    ueeVar.a1(false);
+                    break;
+                }
+                break;
         }
-        return (obj instanceof qv7) && this.a == ((qv7) obj).a;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override // kt7
-    public final void b(r67 r67Var) {
+        return f;
     }
 }

@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class fu4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mu4 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ fu4(mu4 mu4Var, byte b) {
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class fu4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lu4 b;
+
+    public /* synthetic */ fu4(lu4 lu4Var, byte b) {
         this.a = b;
-        this.b = mu4Var;
+        this.b = lu4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        mu4 mu4Var = this.b;
+        lu4 lu4Var = this.b;
         switch (b) {
             case 0:
-                mu4Var.t();
-                if (mu4Var.b.g()) {
-                    an.i3(this, 500L);
-                    break;
-                }
+                lu4Var.a.c(false, true);
                 break;
             default:
-                if (!mu4Var.b.A()) {
-                    mu4Var.y = false;
-                    mu4Var.q(false);
-                    mu4Var.A = false;
-                    break;
-                } else {
-                    an.i3(this, 1500L);
-                    break;
-                }
+                lu4Var.z = null;
+                break;
         }
     }
 }

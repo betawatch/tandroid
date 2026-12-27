@@ -1,92 +1,53 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class dod extends kv2 {
-    public wx6 d;
-    public yw7 e;
-    public j05 f;
-    public final h95 h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class dod extends FrameLayout {
+    public final ImageView a;
+    public final j4b b;
+    public final bqd c;
+    public boolean d;
 
-    public dod(h95 h95Var, fke fkeVar) {
-        super(fkeVar);
-        this.h = h95Var;
+    public dod(Context context, bqd bqdVar) {
+        super(context);
+        this.c = bqdVar;
+        j4b j4bVar = new j4b(context);
+        this.b = j4bVar;
+        hrd.W(j4bVar, fqd.d5, bqdVar);
+        j4bVar.setTextSize(16);
+        j4bVar.setGravity(19);
+        addView(j4bVar, hyg.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        hrd.s(imageView, fqd.w6, bqdVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, hyg.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        int i = fqd.b5;
+        int i2 = xpd.a;
+        int v0 = fqd.v0(null, i, false);
+        setBackground(xpd.d(v0, xpd.b(v0), new float[0]));
     }
 
-    @Override // l95
-    public final void C() {
-        this.d.getClass();
-        fke fkeVar = (fke) this.a;
-        wx6 wx6Var = this.d;
-        Objects.requireNonNull(wx6Var);
-        fkeVar.f(new mj3(wx6Var, (byte) 2), true);
-    }
-
-    @Override // kv2, l95
-    public final void M(o95 o95Var) {
-        ((fke) this.a).f(new eh1(this, o95Var, (byte) 5), true);
-    }
-
-    @Override // kv2
-    public final synchronized void e() {
-        wx6 wx6Var = this.d;
-        wx6Var.getClass();
-        wx6Var.N0();
-        super.e();
-    }
-
-    @Override // kv2
-    public final int g() {
-        int size;
-        wx6 wx6Var = this.d;
-        wx6Var.getClass();
-        synchronized (wx6Var) {
-            size = ((ArrayDeque) wx6Var.f).size();
-        }
-        return size;
-    }
-
-    @Override // kv2
-    public final void j(final int i, final long j) {
-        final j05 j05Var = this.f;
-        j05Var.getClass();
-        this.e.getClass();
-        ((fke) this.a).f(new eke() { // from class: cod
-            @Override // eke
-            public final void run() {
-                dod dodVar = dod.this;
-                int i2 = i;
-                j05 j05Var2 = j05Var;
-                long j2 = j;
-                cx4 cx4Var = j05Var2.a;
-                o95 o95Var = new o95(i2, -1, cx4Var.A, cx4Var.B);
-                wx6 wx6Var = dodVar.d;
-                wx6Var.getClass();
-                wx6Var.v(o95Var, j2);
-                int i3 = j05Var2.a.A;
-                LinkedHashMap linkedHashMap = je3.a;
-                synchronized (je3.class) {
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            bqd bqdVar = this.c;
+            Paint c = bqdVar != null ? bqdVar.c("paintDivider") : null;
+            if (c == null) {
+                c = fqd.h0;
             }
-        }, true);
+            canvas.drawLine(an.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+        }
     }
 
-    @Override // kv2
-    public final void n(j05 j05Var, boolean z) {
-        this.f = j05Var;
-    }
-
-    @Override // kv2
-    public final void p(yw7 yw7Var) {
-        this.e = yw7Var;
-    }
-
-    @Override // kv2
-    public final void q(hi3 hi3Var) {
-        this.d = new wx6(this.h, hi3Var, (fke) this.a);
+    public void setDivider(boolean z) {
+        this.d = z;
     }
 }

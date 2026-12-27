@@ -3,28 +3,28 @@
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class aqf extends wmf {
-    public final transient hjf h;
+public final class aqf extends lnf {
+    public final transient shf h;
     public final transient Object[] n;
     public final transient boolean r;
 
-    public aqf(hjf hjfVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = hjfVar;
+    public aqf(shf shfVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = shfVar;
         this.n = objArr;
         this.r = true;
     }
 
-    @Override // ykf
+    @Override // jjf
     public final int c(Object[] objArr) {
-        bmf bmfVar = this.f;
-        if (bmfVar == null) {
-            bmfVar = new vpf(this);
-            this.f = bmfVar;
+        wmf wmfVar = this.f;
+        if (wmfVar == null) {
+            wmfVar = new vpf(this);
+            this.f = wmfVar;
         }
-        return bmfVar.c(objArr);
+        return wmfVar.c(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -42,12 +42,12 @@ public final class aqf extends wmf {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final Iterator iterator() {
-        bmf bmfVar = this.f;
-        if (bmfVar == null) {
-            bmfVar = new vpf(this);
-            this.f = bmfVar;
+        wmf wmfVar = this.f;
+        if (wmfVar == null) {
+            wmfVar = new vpf(this);
+            this.f = wmfVar;
         }
-        return bmfVar.listIterator(0);
+        return wmfVar.listIterator(0);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set

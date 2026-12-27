@@ -1,153 +1,190 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.RecordingCanvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class ja5 extends uvg {
-    public final RenderNode a = tx1.s();
-    public final RuntimeShader b = id.d();
-    public int c = -1;
-    public int d = -1;
-    public int e;
-    public RenderEffect[] f;
-    public float[] g;
-    public float[] h;
-    public final /* synthetic */ ka5 i;
+public final class ja5 extends t95 {
+    public ka5 H;
+    public ka5 I;
+    public ka5 J;
+    public ab5 K;
+    public int L;
+    public short M;
+    public int N;
+    public short O;
+    public final RectF P;
+    public final va5 f;
+    public final ea5 h;
+    public final jug n;
+    public final jug r;
+    public jug s;
+    public boolean w = true;
+    public boolean x = true;
+    public int y = 1;
 
-    public ja5(ka5 ka5Var) {
-        this.i = ka5Var;
+    public ja5(va5 va5Var) {
+        ka5 ka5Var = ka5.b;
+        this.H = ka5Var;
+        this.I = ka5Var;
+        this.J = ka5Var;
+        this.M = (short) 255;
+        this.O = (short) 255;
+        this.P = new RectF();
+        this.f = va5Var;
+        this.h = va5Var instanceof ea5 ? (ea5) va5Var : null;
+        char c = va5Var instanceof cb5 ? (char) 2 : (char) 1;
+        int i = Build.VERSION.SDK_INT;
+        if (c == 2) {
+            jug ga5Var = i >= 29 ? new ga5(this) : new fa5(this, false);
+            this.n = ga5Var;
+            this.r = ga5Var;
+        } else if (i >= 33) {
+            this.n = new ia5(this);
+            this.r = new ga5(this);
+        } else if (i >= 31) {
+            this.n = new ha5(this);
+            this.r = new ga5(this);
+        } else {
+            this.n = new fa5(this, true);
+            this.r = new fa5(this, false);
+        }
+        g(this.b);
     }
 
-    @Override // uvg
-    public final void a(Rect rect, RectF rectF) {
-        float f;
-        float f2;
-        int i;
-        fa5 fa5Var;
-        int i2;
-        float f3;
-        float f4;
-        int i3;
-        int a;
-        int a2;
-        int g;
-        int g2;
-        ka5 ka5Var = this.i;
-        fa5 fa5Var2 = ka5Var.h;
-        int i4 = (fa5Var2 == null || !fa5Var2.i() || fa5Var2.f() <= 0) ? 0 : 1;
-        if (i4 != 0) {
-            int f5 = fa5Var2.f();
-            float f6 = i4 * f5;
-            f = ka5.k(rectF.left, fa5Var2.g(), f5) - f6;
-            f2 = ka5.k(rectF.top, fa5Var2.a(), f5) - f6;
-            i = f5;
-        } else {
-            f = rectF.left;
-            f2 = rectF.top;
-            i = 1;
+    public static float k(float f, int i, int i2) {
+        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
+    }
+
+    @Override // t95
+    public final void a() {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            this.s.b();
+            return;
         }
-        int i5 = i4;
-        float f7 = f2;
-        float f8 = f - rectF.left;
-        float f9 = f7 - rectF.top;
-        float f10 = i;
-        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i5;
-        int ceil2 = ((int) Math.ceil((rectF.bottom - f7) / f10)) + i5;
-        if (!ka5Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i) {
-            fa5Var = fa5Var2;
-            f4 = f7;
-            i2 = ceil;
-            f3 = f10;
-            i3 = ceil2;
-        } else {
-            int i6 = ka5Var.y;
-            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
-            RuntimeShader runtimeShader = this.b;
-            la5 la5Var = ka5Var.H;
-            la5Var.getClass();
-            fa5Var = fa5Var2;
-            i2 = ceil;
-            f3 = f10;
-            f4 = f7;
-            i3 = ceil2;
-            runtimeShader.setInputShader("alphaMask", ka5Var.l(la5Var, height, 0.0f, -1, i));
-            RuntimeShader runtimeShader2 = this.b;
-            la5 la5Var2 = ka5Var.I;
-            la5Var2.getClass();
-            runtimeShader2.setInputShader("overlay", ka5Var.l(la5Var2, height, 0.0f, ka5Var.L, i));
-            this.b.setFloatUniform("background_color_premultiplied", Color.red(ka5Var.L) / 255.0f, Color.green(ka5Var.L) / 255.0f, Color.blue(ka5Var.L) / 255.0f, 1.0f);
-            this.c = rect.width();
-            this.d = rect.height();
-            this.e = i;
-            int i7 = i * i;
-            RenderEffect[] renderEffectArr = this.f;
-            if (renderEffectArr == null || renderEffectArr.length != i7) {
-                this.f = new RenderEffect[i7];
-                this.g = new float[i7];
-                this.h = new float[i7];
-            } else {
-                Arrays.fill(renderEffectArr, (Object) null);
+        RectF rectF = this.P;
+        rectF.set(bounds);
+        rectF.offset(this.d, this.e);
+        this.s.a(bounds, rectF);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
+    
+        if ((r0 instanceof fa5) != false) goto L10;
+     */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty() || this.c <= 0) {
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.translate(bounds.left, bounds.top);
+        if (!canvas.isHardwareAccelerated()) {
+            jug jugVar = this.s;
+            jugVar.getClass();
+        }
+        this.s.c(canvas);
+        canvas.restore();
+    }
+
+    @Override // t95
+    public final boolean e() {
+        return this.s.d();
+    }
+
+    @Override // t95
+    public final void f(int i) {
+        this.s.e(i / 255.0f);
+        invalidateSelf();
+    }
+
+    @Override // t95
+    public final void g(ua5 ua5Var) {
+        boolean z = ua5Var.a;
+        jug jugVar = this.r;
+        jug jugVar2 = z ? this.n : jugVar;
+        jug jugVar3 = this.s;
+        if (jugVar3 != jugVar2) {
+            if (jugVar3 != null) {
+                jugVar3.b();
             }
+            this.s = jugVar2;
+            jugVar2.e(this.c / 255.0f);
+            if (this.s == jugVar) {
+                this.x = true;
+            } else {
+                this.w = true;
+            }
+            invalidateSelf();
         }
-        int i8 = (((i5 == 0 || (a2 = (a = fa5Var.a()) % i) == 0) ? 0 : (((a ^ i) >> 31) | 1) > 0 ? a2 : a2 + i) * i) + ((i5 == 0 || (g2 = (g = fa5Var.g()) % i) == 0) ? 0 : (((g ^ i) >> 31) | 1) > 0 ? g2 : g2 + i);
-        float f11 = f8 / f3;
-        float f12 = f9 / f3;
-        RenderEffect renderEffect = this.f[i8];
-        if (renderEffect == null || this.g[i8] != f11 || this.h[i8] != f12) {
-            this.b.setFloatUniform("shader_offset", f11, f12);
-            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
-            this.f[i8] = renderEffect;
-            this.g[i8] = f11;
-            this.h[i8] = f12;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // t95
+    public final boolean j() {
+        this.s.getClass();
+        return !(r0 instanceof fa5);
+    }
+
+    public final LinearGradient l(ka5 ka5Var, float f, float f2, int i, int i2) {
+        int i3 = ka5Var == null ? -1 : ka5Var.a;
+        float f3 = 0.0f;
+        float f4 = f - 0.0f;
+        float max = Math.max(0.0f, f4 - f2);
+        if (i3 != -1) {
+            max = Math.min(i3, max);
         }
-        this.a.setPosition(0, 0, i2, i3);
-        this.a.setPivotX(0.0f);
-        this.a.setPivotY(0.0f);
-        this.a.setScaleX(f3);
-        this.a.setScaleY(f3);
-        this.a.setTranslationX(f8);
-        this.a.setTranslationY(f9);
-        RecordingCanvas beginRecording = this.a.beginRecording();
-        if (i5 != 0) {
-            ka5Var.h.d(f, f4, i, beginRecording, rectF);
+        float f5 = 1.0f / i2;
+        int i4 = this.y;
+        boolean z = i4 == 1 || i4 == 2;
+        if (z) {
+            f3 = -0.0f;
         } else {
-            beginRecording.save();
-            beginRecording.translate(-rectF.left, -rectF.top);
-            ka5Var.f.h(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
-            beginRecording.restore();
+            f4 = 0.0f;
         }
-        this.a.endRecording();
-        this.a.setRenderEffect(renderEffect);
-        ka5Var.w = false;
+        float f6 = (f4 + f3) * f5;
+        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
+        int[] iArr = new int[8];
+        bd5.a(bd5.i, i, iArr);
+        int i5 = this.y;
+        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
     }
 
-    @Override // uvg
-    public final void b() {
-        this.a.discardDisplayList();
-        this.c = -1;
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.w = true;
+        this.x = true;
     }
 
-    @Override // uvg
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
+    @Override // t95, ypd
+    public final void updateColors() {
+        ab5 ab5Var = this.K;
+        if (ab5Var != null) {
+            this.L = fqd.q1(this.M / 255.0f, ab5Var.b);
+            this.N = fqd.q1(this.O / 255.0f, this.K.b);
+        }
+        this.w = true;
+        this.x = true;
     }
 
-    @Override // uvg
-    public final boolean d() {
-        return this.a.hasDisplayList();
-    }
-
-    @Override // uvg
-    public final void e(float f) {
-        this.a.setAlpha(f);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

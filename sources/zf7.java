@@ -1,47 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class zf7 extends sk6 implements kf7 {
-    public static final Method X;
-    public g4a W;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class zf7 extends FrameLayout implements ypd {
+    public TLRPC.User a;
+    public nj6 b;
+    public ht4 c;
+    public boolean d;
+    public int e;
 
-    static {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        nj6 nj6Var = this.b;
+        ht4 ht4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30);
+        this.d = true;
+        boolean z = ht4Var.getVisibility() == 0;
+        nj6Var.setVisibility(8);
+        if (z) {
+            ht4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            ht4Var.getLayoutParams().width = getMeasuredWidth();
+            ht4Var.setVisibility(0);
+        }
+        nj6Var.setVisibility(0);
+        nj6Var.getLayoutParams().width = getMeasuredWidth() - an.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // ypd
+    public final void updateColors() {
         try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+            int v0 = fqd.v0(null, fqd.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                fqd.G1(getBackground(), v0, true);
             }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+            invalidate();
+        } catch (Exception e) {
+            lk4.g(e, true);
         }
     }
 
-    @Override // kf7
-    public final void j(hf7 hf7Var, lf7 lf7Var) {
-        g4a g4aVar = this.W;
-        if (g4aVar != null) {
-            g4aVar.j(hf7Var, lf7Var);
-        }
-    }
-
-    @Override // sk6
-    public final ly3 p(Context context, boolean z) {
-        yf7 yf7Var = new yf7(context, z);
-        yf7Var.setHoverListener(this);
-        return yf7Var;
-    }
-
-    @Override // kf7
-    public final void t(hf7 hf7Var, lf7 lf7Var) {
-        g4a g4aVar = this.W;
-        if (g4aVar != null) {
-            g4aVar.t(hf7Var, lf7Var);
-        }
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

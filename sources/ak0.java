@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class ak0 extends c4 {
-    public static final Parcelable.Creator<ak0> CREATOR = new bdf((byte) 17);
+    public static final Parcelable.Creator<ak0> CREATOR = new mbf((byte) 17);
     public final zj0 a;
     public final wj0 b;
     public final String c;
@@ -18,9 +18,9 @@ public final class ak0 extends c4 {
     public final boolean n;
 
     public ak0(zj0 zj0Var, wj0 wj0Var, String str, boolean z, int i, yj0 yj0Var, xj0 xj0Var, boolean z2) {
-        g4h.h(zj0Var);
+        t2h.h(zj0Var);
         this.a = zj0Var;
-        g4h.h(wj0Var);
+        t2h.h(wj0Var);
         this.b = wj0Var;
         this.c = str;
         this.d = z;
@@ -35,7 +35,7 @@ public final class ak0 extends c4 {
             return false;
         }
         ak0 ak0Var = (ak0) obj;
-        return a3h.a(this.a, ak0Var.a) && a3h.a(this.b, ak0Var.b) && a3h.a(this.f, ak0Var.f) && a3h.a(this.h, ak0Var.h) && a3h.a(this.c, ak0Var.c) && this.d == ak0Var.d && this.e == ak0Var.e && this.n == ak0Var.n;
+        return m1h.a(this.a, ak0Var.a) && m1h.a(this.b, ak0Var.b) && m1h.a(this.f, ak0Var.f) && m1h.a(this.h, ak0Var.h) && m1h.a(this.c, ak0Var.c) && this.d == ak0Var.d && this.e == ak0Var.e && this.n == ak0Var.n;
     }
 
     public final int hashCode() {
@@ -44,18 +44,18 @@ public final class ak0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 1, this.a, i);
-        g6h.k(parcel, 2, this.b, i);
-        g6h.l(parcel, 3, this.c);
-        g6h.q(parcel, 4, 4);
+        int r = s4h.r(parcel, 20293);
+        s4h.k(parcel, 1, this.a, i);
+        s4h.k(parcel, 2, this.b, i);
+        s4h.l(parcel, 3, this.c);
+        s4h.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        g6h.q(parcel, 5, 4);
+        s4h.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        g6h.k(parcel, 6, this.f, i);
-        g6h.k(parcel, 7, this.h, i);
-        g6h.q(parcel, 8, 4);
+        s4h.k(parcel, 6, this.f, i);
+        s4h.k(parcel, 7, this.h, i);
+        s4h.q(parcel, 8, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        g6h.s(parcel, r);
+        s4h.s(parcel, r);
     }
 }

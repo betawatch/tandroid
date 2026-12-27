@@ -1,27 +1,26 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class o4b {
-    public static final o4b a;
-    public static final o4b b;
-    public static final /* synthetic */ o4b[] c;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        o4b o4bVar = new o4b("ICON", 0);
-        a = o4bVar;
-        o4b o4bVar2 = new o4b("TEXT", 1);
-        b = o4bVar2;
-        c = new o4b[]{o4bVar, o4bVar2};
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class o4b extends p13 {
+    public ex7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ q4b d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o4b(q4b q4bVar, o13 o13Var) {
+        super(o13Var);
+        this.d = q4bVar;
     }
 
-    public static o4b valueOf(String str) {
-        return (o4b) Enum.valueOf(o4b.class, str);
-    }
-
-    public static o4b[] values() {
-        return (o4b[]) c.clone();
+    @Override // hi0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

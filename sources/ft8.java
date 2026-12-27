@@ -1,141 +1,100 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.Transition;
-import android.transition.TransitionValues;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ft8 extends Transition {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ft8 extends FrameLayout {
+    public final bvd a;
+    public final y71 b;
+    public final zz3 c;
+    public cke d;
+    public long e;
+    public float f;
+    public k35 h;
+    public ege n;
+    public Runnable r;
 
-    public /* synthetic */ ft8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ft8(Context context, bqd bqdVar, po0 po0Var) {
+        super(context);
+        this.e = -1L;
+        this.f = 1.39f;
+        a aVar = new a(context, bqdVar);
+        aVar.setBackButtonImage(R.drawable.ic_ab_back);
+        aVar.setTitle(oo6.M0(2131751128, null));
+        aVar.L(-1, false);
+        aVar.K(587202559, false);
+        aVar.setActionBarMenuOnItemClick(new r46(this, (byte) 22));
+        addView(aVar, hyg.e(-1, -2, 55));
+        bvd bvdVar = new bvd(context, null, null, bqdVar, po0Var);
+        this.a = bvdVar;
+        bvdVar.b1 = true;
+        addView(bvdVar, hyg.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
+        y71 y71Var = new y71(bqdVar, context, true);
+        this.b = y71Var;
+        y71Var.i(oo6.M0(2131751129, null), false, true);
+        y71Var.f();
+        addView(y71Var, hyg.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
+        zz3 zz3Var = new zz3(context, oo6.M0(2131751130, null));
+        this.c = zz3Var;
+        zz3Var.setOnClickListener(new k75(this, context, bqdVar, (byte) 16));
+        addView(zz3Var, hyg.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
+        bvdVar.setDelegate(new ts4(this));
     }
 
-    @Override // android.transition.Transition
-    public final void captureEndValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.U1) {
-                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.X1.getPendingMarginTopDiff()));
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.b0) {
-                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.c0.getPendingMarginTopDiff()));
-                    break;
-                }
-                break;
-            default:
-                transitionValues.values.put("start", Boolean.FALSE);
-                bob bobVar = (bob) obj;
-                transitionValues.values.put("offset", Integer.valueOf(bobVar.b.getTop() + bobVar.X1));
-                break;
+    public final void a(f17 f17Var, cke ckeVar, bqd bqdVar) {
+        int i;
+        y71 y71Var = this.b;
+        y71Var.a = bqdVar;
+        y71Var.I = false;
+        y71Var.updateColors();
+        int i2 = f17Var.F;
+        if (i2 <= 0 || (i = f17Var.G) <= 0) {
+            this.f = 1.39f;
+        } else {
+            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
         }
-    }
-
-    @Override // android.transition.Transition
-    public final void captureStartValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                View view = transitionValues.view;
-                ct8 ct8Var = ((PhotoViewer) obj).X1;
-                if (view == ct8Var) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(ct8Var.getScrollY()));
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = transitionValues.view;
-                ct8 ct8Var2 = ((SecretMediaViewer) obj).c0;
-                if (view2 == ct8Var2) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(ct8Var2.getScrollY()));
-                    break;
-                }
-                break;
-            default:
-                transitionValues.values.put("start", Boolean.TRUE);
-                bob bobVar = (bob) obj;
-                transitionValues.values.put("offset", Integer.valueOf(bobVar.b.getTop() + bobVar.X1));
-                break;
+        this.d = ckeVar;
+        long j = f17Var.d;
+        if (j >= 0) {
+            this.e = j;
+            ckeVar.p0(j, false);
+        } else {
+            this.e = ckeVar.S();
         }
-    }
-
-    @Override // android.transition.Transition
-    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        int intValue;
-        int intValue2;
-        byte b = this.a;
-        Object obj = this.b;
-        byte b2 = 1;
-        byte b3 = 0;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.X1) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt.addListener(new et8(this, b3));
-                    ofInt.addUpdateListener(new lg6(this, (byte) 19));
-                    return ofInt;
-                }
-                if (transitionValues2.view != photoViewer.U1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                }
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.U1, (Property<qt8, Float>) View.TRANSLATION_Y, 0.0f, intValue);
-                ofFloat.addListener(new et8(this, b2));
-                return ofFloat;
-            case 1:
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new d79(this, (byte) 24));
-                return ofFloat2;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.c0) {
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt2.addListener(new yfa(this, b3));
-                    ofInt2.addUpdateListener(new d79(this, (byte) 29));
-                    return ofInt2;
-                }
-                if (transitionValues2.view != secretMediaViewer.b0 || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                }
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.b0, (Property<qt8, Float>) View.TRANSLATION_Y, 0.0f, intValue2);
-                ofFloat3.addListener(new yfa(this, b2));
-                return ofFloat3;
-            default:
-                int i = ((bob) obj).X1;
-                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat4.setDuration(250L);
-                ofFloat4.addUpdateListener(new cp(this, intValue3, i, (byte) 5));
-                return ofFloat4;
+        String path = ckeVar.J.getPath();
+        long U = ckeVar.U();
+        sd4 sd4Var = ckeVar.d;
+        sd4Var.B1();
+        this.a.u(false, path, U, sd4Var.b0);
+        long U2 = ckeVar.U();
+        float max = 2.8f / Math.max(60L, U2);
+        float max2 = (1.0f - max) * (this.e / Math.max(1L, ckeVar.U()));
+        bvd bvdVar = this.a;
+        bvdVar.setVideoLeft(max2);
+        bvdVar.setVideoRight(max2 + max);
+        bvdVar.d1 = 0L;
+        bvdVar.e1 = U2;
+        vud vudVar = bvdVar.h;
+        if (vudVar != null) {
+            vudVar.a(true);
         }
+        bvdVar.p();
     }
 
-    private final void a(TransitionValues transitionValues) {
+    public long getTime() {
+        return this.e;
     }
 
-    private final void b(TransitionValues transitionValues) {
+    public void setOnClose(Runnable runnable) {
+        this.r = runnable;
+    }
+
+    public void setOnGalleryImage(ege egeVar) {
+        this.n = egeVar;
     }
 }

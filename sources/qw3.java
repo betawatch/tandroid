@@ -1,47 +1,43 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.io.File;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qw3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ww3 b;
+    public final /* synthetic */ vw3 b;
+    public final /* synthetic */ File c;
 
-    public /* synthetic */ qw3(ww3 ww3Var, byte b) {
+    public /* synthetic */ qw3(vw3 vw3Var, File file, byte b) {
         this.a = b;
-        this.b = ww3Var;
+        this.b = vw3Var;
+        this.c = file;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ww3 ww3Var = this.b;
+        byte b2 = 2;
+        File file = this.c;
+        vw3 vw3Var = this.b;
         switch (b) {
             case 0:
-                ww3Var.b();
-                break;
-            case 1:
-                ww3Var.e = false;
-                tw3 tw3Var = ww3Var.s;
-                if (tw3Var != null) {
-                    tw3Var.a(true);
-                    ww3Var.s = null;
-                }
-                vw3 vw3Var = ww3Var.n;
-                if (vw3Var != null) {
-                    vw3Var.a();
-                }
-                ww3Var.c = false;
-                ww3Var.d();
-                break;
-            default:
-                if (ww3Var.c && ww3Var.r != null) {
-                    ww3Var.n.b(R.raw.error, 3500, qo6.N0("VideoConvertFail"));
-                    ww3Var.c = false;
-                    ww3Var.d();
+                if (vw3Var.c && vw3Var.r != null) {
+                    MediaController.b0(file.getAbsolutePath(), vw3Var.getContext(), 1, null, null, new rw3(vw3Var, (byte) 1));
                     break;
                 }
+                break;
+            case 1:
+                vw3Var.r.c(file);
+                if (vw3Var.c && vw3Var.r != null) {
+                    an.h3(new qw3(vw3Var, file, b2));
+                    break;
+                }
+                break;
+            default:
+                MediaController.b0(file.getAbsolutePath(), vw3Var.getContext(), 0, null, null, new rw3(vw3Var, (byte) 2));
                 break;
         }
     }

@@ -1,70 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class su9 {
+    public static final su9 a;
+    public static final su9 b;
+    public static final su9 c;
+    public static final su9 d;
+    public static final su9 e;
+    public static final su9 f;
+    public static final /* synthetic */ su9[] h;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class su9 implements a38 {
-    public final int a;
-    public final long b;
-    public final jgb c;
-    public final ju9 d;
-    public me5 e;
-    public final nu9 f = new nu9(this, (byte) 6);
-    public ou9 h;
-    public boolean n;
+    /* JADX INFO: Fake field, exist only in values array */
+    su9 EF0;
 
-    public su9(int i, long j) {
-        this.a = i;
-        this.b = j;
-        jgb jgbVar = new jgb(i, 0L, false);
-        this.c = jgbVar;
-        jgbVar.p = j;
-        ju9 ju9Var = new ju9(i, j, new gi7(this, (byte) 29));
-        ju9Var.y = true;
-        this.d = ju9Var;
+    static {
+        su9 su9Var = new su9("OTHER", 0);
+        su9 su9Var2 = new su9("ORIENTATION", 1);
+        su9 su9Var3 = new su9("BYTE_SEGMENTS", 2);
+        a = su9Var3;
+        su9 su9Var4 = new su9("ERROR_CORRECTION_LEVEL", 3);
+        b = su9Var4;
+        su9 su9Var5 = new su9("ERRORS_CORRECTED", 4);
+        c = su9Var5;
+        su9 su9Var6 = new su9("ERASURES_CORRECTED", 5);
+        su9 su9Var7 = new su9("ISSUE_NUMBER", 6);
+        su9 su9Var8 = new su9("SUGGESTED_PRICE", 7);
+        su9 su9Var9 = new su9("POSSIBLE_COUNTRY", 8);
+        su9 su9Var10 = new su9("UPC_EAN_EXTENSION", 9);
+        su9 su9Var11 = new su9("PDF417_EXTRA_METADATA", 10);
+        su9 su9Var12 = new su9("READER_INIT", 11);
+        su9 su9Var13 = new su9("STRUCTURED_APPEND_SEQUENCE", 12);
+        d = su9Var13;
+        su9 su9Var14 = new su9("STRUCTURED_APPEND_PARITY", 13);
+        e = su9Var14;
+        su9 su9Var15 = new su9("SYMBOLOGY_IDENTIFIER", 14);
+        f = su9Var15;
+        h = new su9[]{su9Var, su9Var2, su9Var3, su9Var4, su9Var5, su9Var6, su9Var7, su9Var8, su9Var9, su9Var10, su9Var11, su9Var12, su9Var13, su9Var14, su9Var15};
     }
 
-    public final void a() {
-        if (this.n) {
-            return;
-        }
-        e38.f(this.a).b(this, e38.M3);
-        this.c.a();
-        this.d.q(false);
-        if (kq7.w1(this.a).r4.D0.f) {
-            me5 D = c.F(this.a).D();
-            this.e = D;
-            nu9 nu9Var = this.f;
-            ArrayList arrayList = D.d;
-            if (!arrayList.contains(nu9Var)) {
-                arrayList.add(nu9Var);
-            }
-            this.e.f();
-        }
-        this.n = true;
+    public static su9 valueOf(String str) {
+        return (su9) Enum.valueOf(su9.class, str);
     }
 
-    public final void b() {
-        if (this.n) {
-            e38.f(this.a).n(this, e38.M3);
-            this.c.f();
-            this.d.i();
-            me5 me5Var = this.e;
-            if (me5Var != null) {
-                me5Var.d.remove(this.f);
-                this.e = null;
-            }
-            this.n = false;
-        }
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ou9 ou9Var;
-        if (i == e38.M3 && objArr[1] == this.c && (ou9Var = this.h) != null) {
-            ou9Var.run();
-        }
+    public static su9[] values() {
+        return (su9[]) h.clone();
     }
 }

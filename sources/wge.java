@@ -1,29 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class wge extends iz4 {
-    public final n7 O;
-    public final /* synthetic */ xge P;
+public final class wge extends ImageReceiver {
+    public final /* synthetic */ xge Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wge(xge xgeVar, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.P = xgeVar;
-        n7 n7Var = this.r;
-        this.O = n7Var;
-        n7Var.setImeOptions(268435459);
-        n7Var.setHint(qo6.M0(2131742784, null));
-        n7Var.addTextChangedListener(new is6(this, (byte) 26));
-        n7Var.setOnEditorActionListener(new vbe(this, (byte) 1));
+    public wge(xge xgeVar) {
+        super(null);
+        this.Q1 = xgeVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.P.A0(motionEvent, this.O);
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // org.telegram.messenger.ImageReceiver, xn
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

@@ -1,20 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ey5 extends sb5 {
-    @Override // aj0
-    public final ig4[] f() {
-        return vqf.c;
+public final class ey5 extends cw6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
+
+    public /* synthetic */ ey5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    @Override // aj0
-    public final boolean p() {
-        return true;
+    @Override // cw6
+    public final void a(iwf iwfVar) {
+        switch (this.g) {
+            case 0:
+                iwfVar.i(this);
+                break;
+            default:
+                iwfVar.s(this);
+                break;
+        }
     }
 
-    @Override // aj0
-    public final boolean x() {
-        return true;
+    @Override // cw6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

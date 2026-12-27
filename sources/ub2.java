@@ -1,24 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ub2 extends o8 {
-    public final /* synthetic */ wb2 p;
+public final class ub2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vb2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ub2(wb2 wb2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = wb2Var;
+    public /* synthetic */ ub2(vb2 vb2Var, byte b) {
+        this.a = b;
+        this.b = vb2Var;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        rx1 rx1Var = this.p.K;
-        if (rx1Var != null) {
-            rx1Var.F6(false, true, 0.0f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.U = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vb2 vb2Var = this.b;
+        switch (b) {
+            case 0:
+                if (vb2Var.U == animator) {
+                    vb2Var.getSubtitleTextView().setVisibility(4);
+                    vb2Var.U = null;
+                    break;
+                }
+                break;
+            default:
+                vb2Var.U = null;
+                break;
         }
     }
 }

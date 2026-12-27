@@ -1,33 +1,62 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class pdb extends ndb {
-    public final Paint c;
-    public final Matrix d;
-    public final RadialGradient e;
-    public final int f;
-    public final int g;
-    public final int h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class pdb extends ij9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public pdb(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a = stargiftattributebackdrop.name;
-        this.b = stargiftattributebackdrop.getRarityPermille();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new Matrix();
-        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, an.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.e = radialGradient;
-        paint.setShader(radialGradient);
-        this.g = stargiftattributebackdrop.text_color | (-16777216);
-        int i = stargiftattributebackdrop.pattern_color;
-        this.h = i | (-16777216);
-        this.f = gr2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
+    static {
+        String str = ufe.a;
+        d = "1";
+        e = "2";
+    }
+
+    public pdb(int i, float f) {
+        boolean z = false;
+        v2h.e("maxStars must be a positive integer", i > 0);
+        if (f >= 0.0f && f <= i) {
+            z = true;
+        }
+        v2h.e("starRating is out of range [0, maxStars]", z);
+        this.b = i;
+        this.c = f;
+    }
+
+    @Override // ij9
+    public final boolean b() {
+        return this.c != -1.0f;
+    }
+
+    @Override // ij9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ij9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pdb)) {
+            return false;
+        }
+        pdb pdbVar = (pdb) obj;
+        return this.b == pdbVar.b && this.c == pdbVar.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public pdb(int i) {
+        v2h.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

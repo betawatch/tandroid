@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.net.Uri;
+import java.util.Map;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class hn6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+    public long a;
+    public jc3 b;
+    public long c;
+    public Uri d;
+    public Map e = zp9.h;
+    public long f;
+    public long g;
 
-    public hn6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
-    }
-
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
-        }
-        return true;
+    public hn6(long j, jc3 jc3Var, long j2) {
+        this.a = j;
+        this.b = jc3Var;
+        this.d = jc3Var.a;
+        this.c = j2;
     }
 }

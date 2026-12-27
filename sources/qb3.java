@@ -1,36 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qb3 {
-    public final pb3 a;
-    public final pb3 b;
-    public final double c;
+public final class qb3 extends g2 {
+    public static final /* synthetic */ yo4 e;
 
-    public qb3(pb3 pb3Var, pb3 pb3Var2, double d) {
-        this.a = pb3Var;
-        this.b = pb3Var2;
-        this.c = d;
+    static {
+        bg4 bg4Var = new bg4(qb3.class, "DataEntryUrlBox.java");
+        e = bg4Var.e(bg4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qb3)) {
-            return false;
-        }
-        qb3 qb3Var = (qb3) obj;
-        return this.a == qb3Var.a && this.b == qb3Var.b && Double.compare(this.c, qb3Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override // y1
+    public final long getContentSize() {
+        return 4L;
     }
 
     public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+        wr1.q(bg4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

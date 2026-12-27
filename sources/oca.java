@@ -1,30 +1,17 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oca implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tca b;
+public interface oca {
+    dv6 F();
 
-    public /* synthetic */ oca(tca tcaVar, byte b) {
-        this.a = b;
-        this.b = tcaVar;
-    }
+    dv6 H();
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        tca tcaVar = this.b;
-        switch (b) {
-            case 0:
-                tcaVar.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            default:
-                tcaVar.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-        }
-    }
+    boolean J(int i);
+
+    void L(ArrayList arrayList);
+
+    void k(int i);
 }

@@ -1,25 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class uu4 extends ImageButton {
-    public final /* synthetic */ zu4 a;
+public final class uu4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yu4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uu4(zu4 zu4Var, Context context) {
-        super(context);
-        this.a = zu4Var;
+    public /* synthetic */ uu4(yu4 yu4Var, byte b) {
+        this.a = b;
+        this.b = yu4Var;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                q28.f(aee.w0).d(new ap4(this, (byte) 10));
+                break;
+            default:
+                q28.f(aee.w0).d(new ap4(this, (byte) 11));
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

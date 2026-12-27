@@ -1,7 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public interface xvf {
-    int zza();
+public abstract class xvf {
+    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.b != k2Var) {
+                return false;
+            }
+            t2Var.b = k2Var2;
+            return true;
+        }
+    }
+
+    public boolean b(t2 t2Var, Object obj, Object obj2) {
+        synchronized (t2Var) {
+            if (t2Var.a != obj) {
+                return false;
+            }
+            t2Var.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
+        synchronized (t2Var) {
+            if (t2Var.c != s2Var) {
+                return false;
+            }
+            t2Var.c = s2Var2;
+            return true;
+        }
+    }
+
+    public k2 d(t2 t2Var) {
+        k2 k2Var;
+        k2 k2Var2 = k2.d;
+        synchronized (t2Var) {
+            k2Var = t2Var.b;
+            if (k2Var != k2Var2) {
+                t2Var.b = k2Var2;
+            }
+        }
+        return k2Var;
+    }
+
+    public s2 e(t2 t2Var) {
+        s2 s2Var;
+        s2 s2Var2 = s2.c;
+        synchronized (t2Var) {
+            s2Var = t2Var.c;
+            if (s2Var != s2Var2) {
+                t2Var.c = s2Var2;
+            }
+        }
+        return s2Var;
+    }
+
+    public void f(s2 s2Var, s2 s2Var2) {
+        s2Var.b = s2Var2;
+    }
+
+    public void g(s2 s2Var, Thread thread) {
+        s2Var.a = thread;
+    }
 }

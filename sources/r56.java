@@ -1,34 +1,33 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class r56 extends xod {
-    public final /* synthetic */ s56 H;
-    public final u04 x;
-    public boolean y;
+public final /* synthetic */ class r56 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r56(s56 s56Var, Context context) {
-        super(context);
-        this.H = s56Var;
-        this.x = new u04(this, (byte) 18);
+    public /* synthetic */ r56(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        u04 u04Var = this.x;
-        an.r(u04Var);
-        if (this.y) {
-            an.i3(u04Var, 500L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                an.J3(n7Var);
+                break;
+            case 1:
+                an.J3(n7Var);
+                break;
+            case 2:
+                an.J3(n7Var);
+                break;
+            default:
+                an.J3(n7Var);
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        an.r(this.x);
     }
 }

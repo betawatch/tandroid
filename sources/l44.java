@@ -1,69 +1,50 @@
 // default package
 
 import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
+import android.text.Spanned;
 import android.widget.TextView;
-import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class l44 extends c44 {
-    public final WeakReference a;
-    public final WeakReference b;
+public final class l44 implements InputFilter {
+    public final TextView a;
+    public k44 b;
 
-    public l44(TextView textView, m44 m44Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(m44Var);
+    public l44(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // c44
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
-            return;
-        }
-        for (InputFilter inputFilter2 : filters) {
-            if (inputFilter2 == inputFilter) {
-                if (textView.isAttachedToWindow()) {
-                    CharSequence text = textView.getText();
-                    f44 a = f44.a();
-                    if (text == null) {
-                        length = 0;
-                    } else {
-                        a.getClass();
-                        length = text.length();
-                    }
-                    CharSequence e = a.e(0, length, text);
-                    if (text != e) {
-                        int selectionStart = Selection.getSelectionStart(e);
-                        int selectionEnd = Selection.getSelectionEnd(e);
-                        textView.setText(e);
-                        if (e instanceof Spannable) {
-                            Spannable spannable = (Spannable) e;
-                            if (selectionStart < 0) {
-                                if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                }
-                                return;
-                            } else if (selectionEnd >= 0) {
-                                Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                return;
-                            } else {
-                                Selection.setSelection(spannable, selectionStart);
-                                return;
-                            }
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = e44.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
                         }
-                        return;
+                        return e44.a().e(0, charSequence.length(), charSequence);
                     }
-                    return;
                 }
-                return;
             }
+            e44 a = e44.a();
+            k44 k44Var = this.b;
+            if (k44Var == null) {
+                k44Var = new k44(textView, this);
+                this.b = k44Var;
+            }
+            a.f(k44Var);
+            return charSequence;
         }
+        return charSequence;
     }
 }

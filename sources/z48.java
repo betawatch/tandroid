@@ -1,70 +1,117 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class z48 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final r38 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ c58 r;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class z48 extends on9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public y48 f;
+    public final pca h;
+    public final /* synthetic */ NotificationsCustomSettingsActivity n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z48(c58 c58Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, r38 r38Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = c58Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = r38Var;
-        this.b = j;
-        this.c = z;
+    public z48(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.n = notificationsCustomSettingsActivity;
+        this.c = context;
+        pca pcaVar = new pca(true);
+        this.h = pcaVar;
+        pcaVar.a = new as6(this, (byte) 23);
     }
 
-    public final void a() {
-        r38 r38Var = this.g;
-        boolean z = a41.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = ayb.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            mk4.l(l.toString());
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        return true;
+    }
+
+    public final Object E(int i) {
+        ArrayList arrayList = this.h.e;
+        if (i >= 0 && i < this.d.size()) {
+            return this.d.get(i);
         }
-        try {
-            c58.p0.e(null, i, r38Var.b());
-        } catch (SecurityException e) {
-            mk4.g(e, true);
-            this.r.P(r38Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        int l = rw2.l(1, i, this.d);
+        if (l < 0 || l >= arrayList.size()) {
+            return null;
         }
+        return arrayList.get(l);
+    }
+
+    public final void F(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        byte b = 0;
+        if (str != null) {
+            iv3 iv3Var = Utilities.g;
+            y48 y48Var = new y48(this, str, b);
+            this.f = y48Var;
+            iv3Var.c(y48Var, 300L);
+            return;
+        }
+        this.d.clear();
+        this.e.clear();
+        this.h.f(null, null);
+        pca pcaVar = this.h;
+        int i = this.n.s;
+        pcaVar.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
+        f();
+    }
+
+    @Override // un9
+    public final int b() {
+        int size = this.d.size();
+        ArrayList arrayList = this.h.e;
+        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        return i == this.d.size() ? 1 : 0;
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        int i2 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                return;
+            }
+            ((kh5) view).setText(oo6.M0(2131754369, "AddToExceptions"));
+            return;
+        }
+        xde xdeVar = (xde) view;
+        int size = this.d.size();
+        ArrayList arrayList = this.d;
+        if (i < size) {
+            xdeVar.f((c58) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
+            xdeVar.setAddButtonVisible(false);
+        } else {
+            int l = rw2.l(1, i, arrayList);
+            ArrayList arrayList2 = this.h.e;
+            xdeVar.d((TLObject) arrayList2.get(l), null, oo6.M0(2131747457, "NotificationsOn"), l != arrayList2.size() - 1);
+            xdeVar.setAddButtonVisible(true);
+        }
+    }
+
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        View xdeVar;
+        if (i != 0) {
+            xdeVar = new kh5(this.c, null);
+            xdeVar.setBackgroundColor(0);
+            xdeVar.setTag(-33024);
+        } else {
+            xdeVar = new xde(4, 0, null, this.c, false, true);
+        }
+        return new zm9(xdeVar);
     }
 }

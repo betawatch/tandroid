@@ -1,22 +1,26 @@
 // default package
 
-import java.util.HashMap;
+import android.util.LruCache;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class glh {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class glh extends LruCache {
+    public final /* synthetic */ k57 a;
 
-    static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 10) {
-                return;
-            }
-            b.put(strArr[i], Integer.valueOf(i));
-            i++;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public glh(k57 k57Var) {
+        super(20);
+        this.a = k57Var;
+    }
+
+    @Override // android.util.LruCache
+    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) this.a.g;
+        Integer num = (Integer) obj;
+        if (z) {
+            t2h.h(arrayList);
+            arrayList.add(num);
         }
     }
 }

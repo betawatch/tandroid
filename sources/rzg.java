@@ -1,27 +1,43 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class rzg {
-    public static dc6 a() {
-        cc6 cc6Var = (cc6) bu7.c().a(cc6.class);
-        zhg zhgVar = cc6Var.b;
-        zhgVar.getClass();
-        m9h m9hVar = cc6Var.a;
-        dc6 dc6Var = new dc6(zhgVar, m9hVar, (Executor) cc6Var.c.a.get());
-        ira iraVar = new ira((byte) 22, false);
-        iraVar.d = dc6Var.f;
-        nof nofVar = new nof((byte) 13);
-        nofVar.c = dc6.f();
-        iraVar.e = new b0h(nofVar);
-        rz rzVar = new rz(iraVar, 1);
-        Task task = m9hVar.e;
-        kuf.a(1, new cg1(m9hVar, rzVar, dtg.c, task.isSuccessful() ? (String) task.getResult() : sf6.c.a(m9hVar.g), (byte) 3));
-        ((AtomicInteger) ((zhg) dc6Var.d.get()).b).incrementAndGet();
-        return dc6Var;
+    public static Integer a(String str) {
+        if (str == null) {
+            return null;
+        }
+        switch (str.hashCode()) {
+            case -1118317585:
+                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
+            case -962896020:
+                return str.equals("REPEAT_SINGLE") ? 2 : null;
+            case 1645938909:
+                return str.equals("REPEAT_ALL") ? 1 : null;
+            case 1645952171:
+                return str.equals("REPEAT_OFF") ? 0 : null;
+            default:
+                return null;
+        }
+    }
+
+    public static String b(Integer num) {
+        if (num == null) {
+            return null;
+        }
+        int intValue = num.intValue();
+        if (intValue == 0) {
+            return "REPEAT_OFF";
+        }
+        if (intValue == 1) {
+            return "REPEAT_ALL";
+        }
+        if (intValue == 2) {
+            return "REPEAT_SINGLE";
+        }
+        if (intValue != 3) {
+            return null;
+        }
+        return "REPEAT_ALL_AND_SHUFFLE";
     }
 }

@@ -1,34 +1,62 @@
 // default package
 
-import android.os.Build;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class s05 implements tx7 {
-    public static final String a;
+public final class s05 extends LinkedHashMap {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ byte a;
 
-    static {
-        StringBuilder sb = new StringBuilder("android.media:");
-        int i = Build.VERSION.SDK_INT;
-        sb.append(i);
-        a = sb.toString();
-        r06 r06Var = new r06(4);
-        r06Var.f("video/avc", "video/3gpp", "video/mp4v-es");
-        if (i >= 24) {
-            r06Var.c("video/hevc");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ s05(int i, float f, boolean z, byte b2) {
+        super(i, f, z);
+        this.a = b2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Matcher b(Pattern pattern, String str) {
+        Matcher matcher = (Matcher) get(pattern);
+        if (matcher != null) {
+            matcher.reset(str);
+            return matcher;
         }
-        if (i >= 33) {
-            r06Var.c("video/dolby-vision");
+        Matcher matcher2 = pattern.matcher(str);
+        put(pattern, matcher2);
+        return matcher2;
+    }
+
+    @Override // java.util.LinkedHashMap
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        switch (this.a) {
+            case 0:
+                if (size() > 4) {
+                }
+                break;
+            case 1:
+                if (size() > 32) {
+                }
+                break;
+            case 2:
+                if (size() > 600) {
+                }
+                break;
+            case 3:
+                if (size() > 512) {
+                }
+                break;
+            case 4:
+                if (size() > 100) {
+                }
+                break;
+            default:
+                if (size() > 8192) {
+                }
+                break;
         }
-        if (i >= 34) {
-            r06Var.c("video/av01");
-        }
-        if (i >= 36) {
-            r06Var.c("video/apv");
-        }
-        r06Var.g();
-        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
-        u2h.a(3, objArr);
-        t06.o(3, objArr);
+        return false;
     }
 }

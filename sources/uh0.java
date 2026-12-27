@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class uh0 {
     public int a;
@@ -13,34 +13,34 @@ public final class uh0 {
     public int c;
     public Object d;
 
-    public uh0(ep2 ep2Var) {
+    public uh0(dp2 dp2Var) {
         this.c = 0;
-        Charset charset = d46.a;
-        this.d = ep2Var;
-        ep2Var.b = this;
+        Charset charset = b46.a;
+        this.d = dp2Var;
+        dp2Var.b = this;
     }
 
     public static void F(int i) {
         if ((i & 3) != 0) {
-            throw new r46("Failed to parse the message.");
+            throw new p46("Failed to parse the message.");
         }
     }
 
     public static void G(int i) {
         if ((i & 7) != 0) {
-            throw new r46("Failed to parse the message.");
+            throw new p46("Failed to parse the message.");
         }
     }
 
     public final void A(int i) {
-        if (((ep2) this.d).b() != i) {
-            throw r46.e();
+        if (((dp2) this.d).b() != i) {
+            throw p46.e();
         }
     }
 
     public final void B(int i) {
         if ((this.a & 7) != i) {
-            throw r46.b();
+            throw p46.b();
         }
     }
 
@@ -54,15 +54,15 @@ public final class uh0 {
 
     public final boolean D() {
         int i;
-        ep2 ep2Var = (ep2) this.d;
-        if (ep2Var.c() || (i = this.a) == this.b) {
+        dp2 dp2Var = (dp2) this.d;
+        if (dp2Var.c() || (i = this.a) == this.b) {
             return false;
         }
-        return ep2Var.x(i);
+        return dp2Var.x(i);
     }
 
     public final synchronized void E() {
-        int max = Math.max(0, ghe.g(this.a, 65536) - this.b);
+        int max = Math.max(0, ufe.g(this.a, 65536) - this.b);
         int i = this.c;
         if (max >= i) {
             return;
@@ -104,7 +104,7 @@ public final class uh0 {
             this.a = i;
             this.c = 0;
         } else {
-            i = ((ep2) this.d).u();
+            i = ((dp2) this.d).u();
             this.a = i;
         }
         return (i == 0 || i == this.b) ? ConnectionsManager.DEFAULT_DATACENTER_ID : i >>> 3;
@@ -126,512 +126,512 @@ public final class uh0 {
         return bArr;
     }
 
-    public final void e(Object obj, bca bcaVar, bf4 bf4Var) {
+    public final void e(Object obj, cba cbaVar, af4 af4Var) {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
-            bcaVar.i(obj, this, bf4Var);
+            cbaVar.i(obj, this, af4Var);
             if (this.a == this.b) {
             } else {
-                throw new r46("Failed to parse the message.");
+                throw new p46("Failed to parse the message.");
             }
         } finally {
             this.b = i;
         }
     }
 
-    public final void f(Object obj, bca bcaVar, bf4 bf4Var) {
-        ep2 ep2Var = (ep2) this.d;
-        int v = ep2Var.v();
-        if (ep2Var.a >= 100) {
-            throw new r46("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+    public final void f(Object obj, cba cbaVar, af4 af4Var) {
+        dp2 dp2Var = (dp2) this.d;
+        int v = dp2Var.v();
+        if (dp2Var.a >= 100) {
+            throw new p46("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
         }
-        int e = ep2Var.e(v);
-        ep2Var.a++;
-        bcaVar.i(obj, this, bf4Var);
-        ep2Var.a(0);
-        ep2Var.a--;
-        ep2Var.d(e);
+        int e = dp2Var.e(v);
+        dp2Var.a++;
+        cbaVar.i(obj, this, af4Var);
+        dp2Var.a(0);
+        dp2Var.a--;
+        dp2Var.d(e);
     }
 
-    public final void g(c46 c46Var) {
+    public final void g(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Boolean.valueOf(ep2Var.f()));
-                if (ep2Var.c()) {
+                a46Var.add(Boolean.valueOf(dp2Var.f()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Boolean.valueOf(ep2Var.f()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Boolean.valueOf(dp2Var.f()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final k81 h() {
+    public final j81 h() {
         B(2);
-        return ((ep2) this.d).g();
+        return ((dp2) this.d).g();
     }
 
-    public final void i(c46 c46Var) {
+    public final void i(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         if ((this.a & 7) != 2) {
-            throw r46.b();
+            throw p46.b();
         }
         do {
-            c46Var.add(h());
-            if (ep2Var.c()) {
+            a46Var.add(h());
+            if (dp2Var.c()) {
                 return;
             } else {
-                u = ep2Var.u();
+                u = dp2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void j(c46 c46Var) {
+    public final void j(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                c46Var.add(Double.valueOf(ep2Var.h()));
-                if (ep2Var.c()) {
+                a46Var.add(Double.valueOf(dp2Var.h()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int v = ep2Var.v();
+        int v = dp2Var.v();
         G(v);
-        int b = ep2Var.b() + v;
+        int b = dp2Var.b() + v;
         do {
-            c46Var.add(Double.valueOf(ep2Var.h()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Double.valueOf(dp2Var.h()));
+        } while (dp2Var.b() < b);
     }
 
-    public final void k(c46 c46Var) {
+    public final void k(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Integer.valueOf(ep2Var.i()));
-                if (ep2Var.c()) {
+                a46Var.add(Integer.valueOf(dp2Var.i()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Integer.valueOf(ep2Var.i()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Integer.valueOf(dp2Var.i()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final Object l(jaf jafVar, Class cls, bf4 bf4Var) {
-        ep2 ep2Var = (ep2) this.d;
-        switch (jafVar.ordinal()) {
+    public final Object l(u8f u8fVar, Class cls, af4 af4Var) {
+        dp2 dp2Var = (dp2) this.d;
+        switch (u8fVar.ordinal()) {
             case 0:
                 B(1);
-                return Double.valueOf(ep2Var.h());
+                return Double.valueOf(dp2Var.h());
             case 1:
                 B(5);
-                return Float.valueOf(ep2Var.l());
+                return Float.valueOf(dp2Var.l());
             case 2:
                 B(0);
-                return Long.valueOf(ep2Var.n());
+                return Long.valueOf(dp2Var.n());
             case 3:
                 B(0);
-                return Long.valueOf(ep2Var.w());
+                return Long.valueOf(dp2Var.w());
             case 4:
                 B(0);
-                return Integer.valueOf(ep2Var.m());
+                return Integer.valueOf(dp2Var.m());
             case 5:
                 B(1);
-                return Long.valueOf(ep2Var.k());
+                return Long.valueOf(dp2Var.k());
             case 6:
                 B(5);
-                return Integer.valueOf(ep2Var.j());
+                return Integer.valueOf(dp2Var.j());
             case 7:
                 B(0);
-                return Boolean.valueOf(ep2Var.f());
+                return Boolean.valueOf(dp2Var.f());
             case 8:
                 B(2);
-                return ep2Var.t();
+                return dp2Var.t();
             case 9:
             default:
-                po6.j("unsupported field type.");
+                no6.j("unsupported field type.");
                 return null;
             case 10:
                 B(2);
-                bca a = ce9.c.a(cls);
-                c45 a2 = a.a();
-                f(a2, a, bf4Var);
+                cba a = cd9.c.a(cls);
+                b45 a2 = a.a();
+                f(a2, a, af4Var);
                 a.c(a2);
                 return a2;
             case 11:
                 return h();
             case 12:
                 B(0);
-                return Integer.valueOf(ep2Var.v());
+                return Integer.valueOf(dp2Var.v());
             case 13:
                 B(0);
-                return Integer.valueOf(ep2Var.i());
+                return Integer.valueOf(dp2Var.i());
             case 14:
                 B(5);
-                return Integer.valueOf(ep2Var.o());
+                return Integer.valueOf(dp2Var.o());
             case 15:
                 B(1);
-                return Long.valueOf(ep2Var.p());
+                return Long.valueOf(dp2Var.p());
             case 16:
                 B(0);
-                return Integer.valueOf(ep2Var.q());
+                return Integer.valueOf(dp2Var.q());
             case 17:
                 B(0);
-                return Long.valueOf(ep2Var.r());
+                return Long.valueOf(dp2Var.r());
         }
     }
 
-    public final void m(c46 c46Var) {
+    public final void m(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = ep2Var.v();
+            int v = dp2Var.v();
             F(v);
-            int b = ep2Var.b() + v;
+            int b = dp2Var.b() + v;
             do {
-                c46Var.add(Integer.valueOf(ep2Var.j()));
-            } while (ep2Var.b() < b);
+                a46Var.add(Integer.valueOf(dp2Var.j()));
+            } while (dp2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw r46.b();
+            throw p46.b();
         }
         do {
-            c46Var.add(Integer.valueOf(ep2Var.j()));
-            if (ep2Var.c()) {
+            a46Var.add(Integer.valueOf(dp2Var.j()));
+            if (dp2Var.c()) {
                 return;
             } else {
-                u = ep2Var.u();
+                u = dp2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void n(c46 c46Var) {
+    public final void n(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                c46Var.add(Long.valueOf(ep2Var.k()));
-                if (ep2Var.c()) {
+                a46Var.add(Long.valueOf(dp2Var.k()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int v = ep2Var.v();
+        int v = dp2Var.v();
         G(v);
-        int b = ep2Var.b() + v;
+        int b = dp2Var.b() + v;
         do {
-            c46Var.add(Long.valueOf(ep2Var.k()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Long.valueOf(dp2Var.k()));
+        } while (dp2Var.b() < b);
     }
 
-    public final void o(c46 c46Var) {
+    public final void o(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = ep2Var.v();
+            int v = dp2Var.v();
             F(v);
-            int b = ep2Var.b() + v;
+            int b = dp2Var.b() + v;
             do {
-                c46Var.add(Float.valueOf(ep2Var.l()));
-            } while (ep2Var.b() < b);
+                a46Var.add(Float.valueOf(dp2Var.l()));
+            } while (dp2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw r46.b();
+            throw p46.b();
         }
         do {
-            c46Var.add(Float.valueOf(ep2Var.l()));
-            if (ep2Var.c()) {
+            a46Var.add(Float.valueOf(dp2Var.l()));
+            if (dp2Var.c()) {
                 return;
             } else {
-                u = ep2Var.u();
+                u = dp2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void p(c46 c46Var) {
+    public final void p(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Integer.valueOf(ep2Var.m()));
-                if (ep2Var.c()) {
+                a46Var.add(Integer.valueOf(dp2Var.m()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Integer.valueOf(ep2Var.m()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Integer.valueOf(dp2Var.m()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final void q(c46 c46Var) {
+    public final void q(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Long.valueOf(ep2Var.n()));
-                if (ep2Var.c()) {
+                a46Var.add(Long.valueOf(dp2Var.n()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Long.valueOf(ep2Var.n()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Long.valueOf(dp2Var.n()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final void r(c46 c46Var) {
+    public final void r(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 2) {
-            int v = ep2Var.v();
+            int v = dp2Var.v();
             F(v);
-            int b = ep2Var.b() + v;
+            int b = dp2Var.b() + v;
             do {
-                c46Var.add(Integer.valueOf(ep2Var.o()));
-            } while (ep2Var.b() < b);
+                a46Var.add(Integer.valueOf(dp2Var.o()));
+            } while (dp2Var.b() < b);
             return;
         }
         if (i != 5) {
-            throw r46.b();
+            throw p46.b();
         }
         do {
-            c46Var.add(Integer.valueOf(ep2Var.o()));
-            if (ep2Var.c()) {
+            a46Var.add(Integer.valueOf(dp2Var.o()));
+            if (dp2Var.c()) {
                 return;
             } else {
-                u = ep2Var.u();
+                u = dp2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void s(c46 c46Var) {
+    public final void s(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 1) {
             do {
-                c46Var.add(Long.valueOf(ep2Var.p()));
-                if (ep2Var.c()) {
+                a46Var.add(Long.valueOf(dp2Var.p()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int v = ep2Var.v();
+        int v = dp2Var.v();
         G(v);
-        int b = ep2Var.b() + v;
+        int b = dp2Var.b() + v;
         do {
-            c46Var.add(Long.valueOf(ep2Var.p()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Long.valueOf(dp2Var.p()));
+        } while (dp2Var.b() < b);
     }
 
-    public final void t(c46 c46Var) {
+    public final void t(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Integer.valueOf(ep2Var.q()));
-                if (ep2Var.c()) {
+                a46Var.add(Integer.valueOf(dp2Var.q()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Integer.valueOf(ep2Var.q()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Integer.valueOf(dp2Var.q()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final void u(c46 c46Var) {
+    public final void u(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Long.valueOf(ep2Var.r()));
-                if (ep2Var.c()) {
+                a46Var.add(Long.valueOf(dp2Var.r()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Long.valueOf(ep2Var.r()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Long.valueOf(dp2Var.r()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final void v(c46 c46Var, boolean z) {
+    public final void v(a46 a46Var, boolean z) {
         String s;
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         if ((this.a & 7) != 2) {
-            throw r46.b();
+            throw p46.b();
         }
         do {
             if (z) {
                 B(2);
-                s = ep2Var.t();
+                s = dp2Var.t();
             } else {
                 B(2);
-                s = ep2Var.s();
+                s = dp2Var.s();
             }
-            c46Var.add(s);
-            if (ep2Var.c()) {
+            a46Var.add(s);
+            if (dp2Var.c()) {
                 return;
             } else {
-                u = ep2Var.u();
+                u = dp2Var.u();
             }
         } while (u == this.a);
         this.c = u;
     }
 
-    public final void w(c46 c46Var) {
+    public final void w(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Integer.valueOf(ep2Var.v()));
-                if (ep2Var.c()) {
+                a46Var.add(Integer.valueOf(dp2Var.v()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Integer.valueOf(ep2Var.v()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Integer.valueOf(dp2Var.v()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 
-    public final void x(c46 c46Var) {
+    public final void x(a46 a46Var) {
         int u;
-        ep2 ep2Var = (ep2) this.d;
+        dp2 dp2Var = (dp2) this.d;
         int i = this.a & 7;
         if (i == 0) {
             do {
-                c46Var.add(Long.valueOf(ep2Var.w()));
-                if (ep2Var.c()) {
+                a46Var.add(Long.valueOf(dp2Var.w()));
+                if (dp2Var.c()) {
                     return;
                 } else {
-                    u = ep2Var.u();
+                    u = dp2Var.u();
                 }
             } while (u == this.a);
             this.c = u;
             return;
         }
         if (i != 2) {
-            throw r46.b();
+            throw p46.b();
         }
-        int b = ep2Var.b() + ep2Var.v();
+        int b = dp2Var.b() + dp2Var.v();
         do {
-            c46Var.add(Long.valueOf(ep2Var.w()));
-        } while (ep2Var.b() < b);
+            a46Var.add(Long.valueOf(dp2Var.w()));
+        } while (dp2Var.b() < b);
         A(b);
     }
 

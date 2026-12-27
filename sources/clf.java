@@ -1,23 +1,12 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class clf {
-    public static final /* synthetic */ int a = 0;
+    public static final gph a = new gph(18);
 
-    static {
-        clf.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public static final void a(h96 h96Var, ypa ypaVar) {
+        ypaVar.getClass();
+        g46.a(ypaVar.e(), owb.b);
     }
 }

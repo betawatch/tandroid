@@ -1,25 +1,23 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class t6h {
-    public static void a(iw5 iw5Var) {
-        if (iw5Var != null) {
-            try {
-                hw5 hw5Var = (hw5) iw5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    hw5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
-        }
+public final class t6h extends c4 {
+    public static final Parcelable.Creator<t6h> CREATOR = new gah((byte) 3);
+    public final int a;
+
+    public t6h(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        s4h.s(parcel, r);
     }
 }

@@ -1,46 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class tzf extends ryf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class tzf implements f68 {
+    public static final tzf a = new tzf();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ryf
-    public final void b(uuf uufVar, uuf uufVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) qbg.l(j, uufVar2);
-        int size = list.size();
-        List list2 = (List) qbg.l(j, uufVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof myf ? new byf(size) : new ArrayList(size);
-            qbg.d(j, uufVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof abg) {
-                abg abgVar = (abg) list2;
-                byf byfVar = new byf(abgVar.a.size() + size);
-                byfVar.addAll(abgVar);
-                arrayList = byfVar;
-            }
-            qbg.d(j, uufVar, arrayList);
-            list2 = arrayList;
+    static {
+        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        qbg.d(j, uufVar, list);
+        throw null;
     }
 }

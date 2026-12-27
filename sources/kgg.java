@@ -1,25 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class kgg implements t68 {
-    public static final kgg a = new kgg();
-    public static final cj4 b = new cj4("maxMs", w50.o(kuf.i(jwf.class, new bvf(1))));
-    public static final cj4 c = new cj4("minMs", w50.o(kuf.i(jwf.class, new bvf(2))));
-    public static final cj4 d = new cj4("avgMs", w50.o(kuf.i(jwf.class, new bvf(3))));
-    public static final cj4 e = new cj4("firstQuartileMs", w50.o(kuf.i(jwf.class, new bvf(4))));
-    public static final cj4 f = new cj4("medianMs", w50.o(kuf.i(jwf.class, new bvf(5))));
-    public static final cj4 g = new cj4("thirdQuartileMs", w50.o(kuf.i(jwf.class, new bvf(6))));
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
-    @Override // ha4
-    public final void a(Object obj, Object obj2) {
-        n1h n1hVar = (n1h) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, n1hVar.a);
-        u68Var.a(c, n1hVar.b);
-        u68Var.a(d, n1hVar.c);
-        u68Var.a(e, n1hVar.d);
-        u68Var.a(f, n1hVar.e);
-        u68Var.a(g, n1hVar.f);
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class kgg extends jv2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final jef f;
+
+    public kgg(Context context, jef jefVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = jefVar;
+        jefVar.getClass();
+    }
+
+    @Override // jv2
+    public final void h() {
+        t2h.k(Thread.currentThread().equals(((AtomicReference) ((lq4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
+    }
+
+    @Override // jv2
+    public final void l() {
+        t2h.k(Thread.currentThread().equals(((AtomicReference) ((lq4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String u(String str) {
+        String str2;
+        if (this.d == null) {
+            h();
+        }
+        if (str.isEmpty()) {
+            return "und";
+        }
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        t2h.h(thickLanguageIdentifier);
+        ArrayList a = thickLanguageIdentifier.a(str);
+        int size = a.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                str2 = "";
+                break;
+            }
+            Object obj = a.get(i);
+            i++;
+            IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+            if (!"unknown".equals(identifiedLanguage.a)) {
+                str2 = identifiedLanguage.a;
+                break;
+            }
+        }
+        return str2.isEmpty() ? "und" : "iw".equals(str2) ? "he" : str2;
     }
 }

@@ -1,75 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class ie5 implements Runnable, a38 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public final /* synthetic */ e38 d;
-    public final /* synthetic */ dt6 e;
-    public final /* synthetic */ c f;
-    public final /* synthetic */ int h;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class ie5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TL_wallet.nftItem d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ xfe f;
+    public final /* synthetic */ c h;
 
-    public ie5(e38 e38Var, dt6 dt6Var, c cVar, int i) {
-        this.d = e38Var;
-        this.e = dt6Var;
-        this.f = cVar;
-        this.h = i;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        c cVar = this.f;
-        if (cVar.e != null) {
-            int i = 0;
-            if (!this.b) {
-                this.b = true;
-                df5 e = df5.e(this.h);
-                lb5 lb5Var = new lb5(this, (byte) 4);
-                e.k(false);
-                if (e.e < 0) {
-                    lb5Var.run();
-                } else {
-                    e.v.add(lb5Var);
-                }
-            }
-            if (this.a || !this.c) {
-                return;
-            }
-            ArrayList arrayList = cVar.K;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((qe5) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // a38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.i4) {
-            a();
-        }
+    public ie5(c cVar, String str, TL_wallet.nftItem nftitem, String str2, xfe xfeVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = xfeVar;
     }
 
     @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
+    public final synchronized void run() {
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new ex0(this, nftitem, str3, this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
         }
-        this.a = true;
-        an.r(this);
-        this.d.n(this, e38.i4);
-        this.e.run();
     }
 }

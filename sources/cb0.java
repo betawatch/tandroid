@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cb0 extends x33 {
+public final class cb0 extends w33 {
     public final db0 a;
 
     public cb0(db0 db0Var) {
@@ -13,10 +13,10 @@ public final class cb0 extends x33 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof x33)) {
+        if (!(obj instanceof w33)) {
             return false;
         }
-        return this.a.equals(((cb0) ((x33) obj)).a);
+        return this.a.equals(((cb0) ((w33) obj)).a);
     }
 
     public final int hashCode() {

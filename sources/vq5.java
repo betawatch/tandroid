@@ -1,52 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vq5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ wq5 c;
+public final /* synthetic */ class vq5 implements cge, dge {
+    public final /* synthetic */ wq5 a;
 
-    public /* synthetic */ vq5(wq5 wq5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = wq5Var;
-        this.b = z;
+    public /* synthetic */ vq5(wq5 wq5Var) {
+        this.a = wq5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        zx1 zx1Var;
-        cw cwVar;
-        byte b = this.a;
-        boolean z = this.b;
-        wq5 wq5Var = this.c;
-        switch (b) {
-            case 0:
-                f = z ? 1.0f : 0.0f;
-                wq5Var.x = f;
-                wq5Var.e.setTranslationY(f * an.M(48.0f));
-                wq5Var.e.setPadding(0, 0, 0, (int) (wq5Var.x * an.M(48.0f)));
-                break;
-            default:
-                f = z ? 1.0f : 0.0f;
-                wq5Var.I = f;
-                wq5Var.n.setScaleX(an.V1(0.95f, 1.0f, f));
-                wq5Var.n.setScaleY(an.V1(0.95f, 1.0f, wq5Var.I));
-                au1 au1Var = wq5Var.f;
-                if (au1Var != null && (zx1Var = au1Var.a) != null && (cwVar = zx1Var.e4) != null) {
-                    cwVar.setScaleX(an.V1(1.0f, 0.95f, wq5Var.I));
-                    wq5Var.f.a.e4.setScaleY(an.V1(1.0f, 0.95f, wq5Var.I));
-                }
-                wq5Var.h.setAlpha(wq5Var.I);
-                if (!z) {
-                    wq5Var.h.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // dge
+    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
+        int i = zaeVar.d;
+        boolean z = false;
+        if (i != 0) {
+            wq5 wq5Var = this.a;
+            String str = (String) wq5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wq5Var.b, wq5Var.getContext());
+            String M0 = oo6.M0(2131751977, null);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = M0;
+            dfVar.X = oo6.a0(null, null, 2131751975, str);
+            alertDialog$Builder.j(oo6.M0(2131751978, null), new i04(wq5Var, str, (byte) 11));
+            alertDialog$Builder.g(oo6.M0(2131752532, null), null);
+            dfVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // cge
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((zae) obj).d;
+        wq5 wq5Var = this.a;
+        if (i == 0) {
+            dr5 a = dr5.a(wq5Var.a);
+            a.f.clear();
+            a.d();
+            wq5Var.f.O(true);
+            return;
+        }
+        ege egeVar = wq5Var.h;
+        if (egeVar != null) {
+            egeVar.a((String) wq5Var.c.get(i - 1));
         }
     }
 }

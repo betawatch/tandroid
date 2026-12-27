@@ -1,82 +1,51 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class x9f extends mbh {
-    public final Window a;
-    public final g9a b;
+public final class x9f extends y9f {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ y9f w;
 
-    public x9f(Window window, g9a g9aVar) {
-        this.a = window;
-        this.b = g9aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x9f(y9f y9fVar, int i, int i2) {
+        super((byte) 0);
+        this.w = y9fVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // mbh
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    h(4);
-                } else if (i == 2) {
-                    h(2);
-                } else if (i == 8) {
-                    ((c89) this.b.b).q2();
-                }
-            }
-        }
+    @Override // v9f
+    public final int g() {
+        return this.w.h() + this.r + this.s;
     }
 
-    @Override // mbh
-    public final boolean c() {
-        return (this.a.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
+    @Override // java.util.List
+    public final Object get(int i) {
+        qah.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // mbh
-    public final void e(boolean z) {
-        if (!z) {
-            i(TLObject.FLAG_13);
-            return;
-        }
-        Window window = this.a;
-        window.clearFlags(67108864);
-        window.addFlags(TLObject.FLAG_31);
-        h(TLObject.FLAG_13);
+    @Override // v9f
+    public final int h() {
+        return this.w.h() + this.r;
     }
 
-    @Override // mbh
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
+    @Override // v9f
+    public final Object[] k() {
+        return this.w.k();
     }
 
-    @Override // mbh
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    i(4);
-                    this.a.clearFlags(1024);
-                } else if (i == 2) {
-                    i(2);
-                } else if (i == 8) {
-                    ((c89) this.b.b).t2();
-                }
-            }
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    @Override // y9f, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final y9f subList(int i, int i2) {
+        qah.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

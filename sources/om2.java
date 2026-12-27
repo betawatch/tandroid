@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class om2 extends ib8 {
-    public abstract int j();
+import android.content.Context;
 
-    public final int k(int i) {
-        int size = ((ka9) this).c.size();
-        int j = j();
-        if (i < j) {
-            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public abstract class om2 extends ane {
+    public nm2 A0;
+
+    public om2(Context context) {
+        super(context);
+        b(new mm2((m99) this, (byte) 0));
+    }
+
+    public void setAdapter(nm2 nm2Var) {
+        this.A0 = nm2Var;
+        super.setAdapter((ia8) nm2Var);
+        if (nm2Var != null) {
+            x(nm2Var.j(), false);
         }
-        int i2 = size - j;
-        return i >= i2 ? i - i2 : i - j;
+    }
+
+    @Override // ane
+    @Deprecated
+    public void setAdapter(ia8 ia8Var) {
+        if (ia8Var instanceof nm2) {
+            setAdapter((nm2) ia8Var);
+        } else {
+            le8.d();
+        }
     }
 }

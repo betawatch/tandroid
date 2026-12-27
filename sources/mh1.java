@@ -1,45 +1,40 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class mh1 implements co9 {
-    public final /* synthetic */ uh1 a;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes3.dex */
+public final class mh1 extends ph1 {
+    public final /* synthetic */ byte O = 0;
+    public final /* synthetic */ on9 P;
 
-    public mh1(uh1 uh1Var) {
-        this.a = uh1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mh1(zc zcVar, Activity activity, bqd bqdVar) {
+        super(activity, bqdVar);
+        this.P = zcVar;
+        this.a = true;
     }
 
-    @Override // co9
-    public final void e(int i, View view) {
-        boolean z = view instanceof qh1;
-        uh1 uh1Var = this.a;
-        if (!z) {
-            if (view instanceof oh1) {
-                uh1Var.l0(true);
-                return;
-            }
-            return;
+    @Override // ph1
+    public final String getUsernameEditable() {
+        byte b = this.O;
+        on9 on9Var = this.P;
+        switch (b) {
+            case 0:
+                return ((th1) ((zc) on9Var).d).r;
+            default:
+                n7 n7Var = ((od2) ((zc) on9Var).d).l3.b;
+                if (n7Var == null) {
+                    return null;
+                }
+                return n7Var.getText().toString();
         }
-        qh1 qh1Var = (qh1) view;
-        cgc cgcVar = qh1Var.w;
-        if (cgcVar == null || qh1Var.r) {
-            return;
-        }
-        if (cgcVar.editable && uh1Var.y == 0) {
-            uh1Var.b.E0(0);
-            uh1Var.l0(true);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uh1Var.getResourceProvider(), uh1Var.getParentActivity());
-        String M0 = qo6.M0(cgcVar.active ? 2131743113 : 2131743120, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        dfVar.X = qo6.M0(cgcVar.active ? 2131743111 : 2131743118, null);
-        alertDialog$Builder.j(qo6.M0(cgcVar.active ? 2131748967 : 2131744909, null), new ap((Object) this, (Object) cgcVar, i, (Object) view, (byte) 2));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), new lo0((byte) 22));
-        alertDialog$Builder.o();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mh1(zc zcVar, Context context, bqd bqdVar) {
+        super(context, bqdVar);
+        this.P = zcVar;
     }
 }

@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class wj extends LinearLayout {
     public final /* synthetic */ byte a = 0;
@@ -18,7 +18,7 @@ public final class wj extends LinearLayout {
     public final View c;
     public final View d;
 
-    public wj(Context context, krd krdVar) {
+    public wj(Context context, bqd bqdVar) {
         super(context);
         TextView textView = new TextView(context);
         this.c = textView;
@@ -26,12 +26,12 @@ public final class wj extends LinearLayout {
         this.d = imageView;
         setOrientation(1);
         setGravity(17);
-        addView(imageView, tzg.o(-2, -2));
-        qsd.X(textView, ord.t6, krdVar);
+        addView(imageView, hyg.o(-2, -2));
+        hrd.X(textView, fqd.t6, bqdVar);
         textView.setGravity(17);
         textView.setTextSize(1, 17.0f);
         textView.setPadding(an.M(40.0f), 0, an.M(40.0f), an.M(128.0f));
-        addView(textView, tzg.t(-2, -2, 17, 0, 24, 0, 0));
+        addView(textView, hyg.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override // android.widget.LinearLayout, android.view.View

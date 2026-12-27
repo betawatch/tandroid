@@ -1,49 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final class rg5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ tg5 c;
-    public final /* synthetic */ uy7 d;
+public final class rg5 {
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final tg5 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public /* synthetic */ rg5(boolean[] zArr, tg5 tg5Var, uy7 uy7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = tg5Var;
-        this.d = uy7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uy7 uy7Var = this.d;
-        tg5 tg5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (!tg5Var.m) {
-                        uy7Var.dismiss();
-                        break;
-                    } else {
-                        an.i3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    if (!tg5Var.m) {
-                        uy7Var.dismiss();
-                        break;
-                    } else {
-                        an.i3(this, 1000L);
-                        break;
-                    }
-                }
-                break;
+    public rg5(spc spcVar, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        this.a = spcVar.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new tg5(jSONObject.getJSONObject("transaction"));
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
         }
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

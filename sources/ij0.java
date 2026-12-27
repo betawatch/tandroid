@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ij0 extends yz6 {
+public abstract class ij0 extends kz6 {
     public int[] H;
     public final long w;
     public final long x;
-    public sa7 y;
+    public ea7 y;
 
-    public ij0(ec3 ec3Var, kc3 kc3Var, cx4 cx4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(ec3Var, kc3Var, cx4Var, i, obj, j, j2, j5, null);
+    public ij0(dc3 dc3Var, jc3 jc3Var, bx4 bx4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(dc3Var, jc3Var, bx4Var, i, obj, j, j2, j5, null);
         this.w = j3;
         this.x = j4;
     }

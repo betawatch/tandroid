@@ -1,25 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class qv4 extends q13 {
-    public mv4 a;
-    public /* synthetic */ Object b;
-    public int c;
-    public final /* synthetic */ mv4 d;
-    public Object e;
+public final class qv4 implements cv4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qv4(mv4 mv4Var, p13 p13Var) {
-        super(p13Var);
-        this.d = mv4Var;
+    public /* synthetic */ qv4(ap9 ap9Var, byte b) {
+        this.a = b;
+        this.b = ap9Var;
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.d.c(null, this);
+    @Override // cv4
+    public final Object c(Object obj, o13 o13Var) {
+        byte b = this.a;
+        ap9 ap9Var = this.b;
+        switch (b) {
+            case 0:
+                ap9Var.a = obj;
+                throw new i1(this);
+            default:
+                ap9Var.a = obj;
+                throw new i1(this);
+        }
     }
 }

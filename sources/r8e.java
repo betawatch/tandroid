@@ -1,47 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r8e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l9e b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ vh7 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ r8e(l9e l9eVar, String str, vh7 vh7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = l9eVar;
-        this.c = str;
-        this.d = vh7Var;
-        this.e = j;
-        this.f = i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class r8e extends pn9 {
+    public final /* synthetic */ y8e i3;
+    public final /* synthetic */ b9e j3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r8e(b9e b9eVar, Context context, y8e y8eVar) {
+        super(context, null);
+        this.j3 = b9eVar;
+        this.i3 = y8eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                l9e l9eVar = this.b;
-                vh7 vh7Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                nzg.b(str, new v8e(l9eVar, vh7Var, j, i), new v8e(l9eVar, vh7Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                vh7 vh7Var2 = this.d;
-                vh7Var2.k.originalLanguage = str;
-                l9e l9eVar2 = this.b;
-                l9eVar2.getMessagesStorage().d2(this.e, vh7Var2.k);
-                l9eVar2.y.remove(Integer.valueOf(this.f));
-                l9eVar2.f(vh7Var2);
-                break;
+    @Override // pn9
+    public final boolean L0(float f) {
+        return f >= ((float) (an.M(58.0f) + this.j3.I));
+    }
+
+    @Override // pn9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.j3.J = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.i3.d(this, motionEvent);
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.j3.P != null) {
+            return false;
         }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.j3.L) {
+            return;
+        }
+        super.requestLayout();
     }
 }

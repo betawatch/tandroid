@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class on0 implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -26,23 +26,23 @@ public final /* synthetic */ class on0 implements View.OnClickListener {
                 pn0Var.w = i;
                 if (i >= 10) {
                     pn0Var.setVisibility(8);
-                    pxa.f1 = null;
-                    pxa.z();
+                    pwa.f1 = null;
+                    pwa.z();
                     break;
                 }
                 break;
             default:
                 a.t();
-                boolean z = a41.a;
+                boolean z = z31.a;
                 if (a.a.b(pn0Var.getContext())) {
                     TLRPC.TL_help_appUpdate tL_help_appUpdate = pn0Var.n;
                     if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
                         if (tL_help_appUpdate.url != null) {
-                            g31.u(pn0Var.getContext(), pn0Var.n.url);
+                            f31.u(pn0Var.getContext(), pn0Var.n.url);
                             break;
                         }
                     } else if (!a.a.u((Activity) pn0Var.getContext(), pn0Var.n.document)) {
-                        hk4.I(pn0Var.s).a0(pn0Var.n.document, "update", 3, 1);
+                        gk4.I(pn0Var.s).a0(pn0Var.n.document, "update", 3, 1);
                         pn0Var.a(true);
                         break;
                     }

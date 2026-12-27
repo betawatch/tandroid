@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class x1 {
     public boolean b(en0 en0Var) {
@@ -8,7 +8,7 @@ public abstract class x1 {
     }
 
     public boolean c() {
-        return this instanceof qld;
+        return this instanceof hkd;
     }
 
     public abstract en0 e();
@@ -17,21 +17,21 @@ public abstract class x1 {
         return this instanceof in0;
     }
 
-    public zo2 h(cw3 cw3Var) {
+    public yo2 h(bw3 bw3Var) {
         char charAt;
-        int i = cw3Var.e;
-        String str = cw3Var.a;
-        if (cw3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
+        int i = bw3Var.e;
+        String str = bw3Var.a;
+        if (bw3Var.g >= 4 || i >= str.length() || str.charAt(i) != '>') {
             return null;
         }
-        int i2 = cw3Var.c + cw3Var.g;
+        int i2 = bw3Var.c + bw3Var.g;
         int i3 = i2 + 1;
-        String str2 = cw3Var.a;
+        String str2 = bw3Var.a;
         int i4 = i + 1;
         if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
             i3 = i2 + 2;
         }
-        return new zo2(-1, i3, false);
+        return new yo2(-1, i3, false);
     }
 
     public void d() {
@@ -40,6 +40,6 @@ public abstract class x1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(z16 z16Var) {
+    public void g(x16 x16Var) {
     }
 }

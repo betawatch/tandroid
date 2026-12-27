@@ -1,40 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class bba {
+    public static final bba a;
+    public static final bba b;
+    public static final bba c;
+    public static final /* synthetic */ bba[] d;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class bba extends ip {
-    public boolean s;
-    public final go w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bba(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new go(this);
-        getDrawable().K = true;
+    static {
+        bba bbaVar = new bba("NETWORK_UNMETERED", 0);
+        a = bbaVar;
+        bba bbaVar2 = new bba("DEVICE_IDLE", 1);
+        b = bbaVar2;
+        bba bbaVar3 = new bba("DEVICE_CHARGING", 2);
+        c = bbaVar3;
+        d = new bba[]{bbaVar, bbaVar2, bbaVar3};
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        go goVar = this.w;
-        goVar.f(false, f);
-        int i = ord.s6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(gr2.f(goVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ord.h6)));
-        super.dispatchDraw(canvas);
+    public static bba valueOf(String str) {
+        return (bba) Enum.valueOf(bba.class, str);
     }
 
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.f(z2, z ? 1.0f : 0.0f);
-            invalidate();
-        }
+    public static bba[] values() {
+        return (bba[]) d.clone();
     }
 }

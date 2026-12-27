@@ -2,26 +2,26 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ia0 implements t68 {
+public final class ia0 implements f68 {
     public static final ia0 a = new ia0();
-    public static final cj4 b = cj4.c("packageName");
-    public static final cj4 c = cj4.c("versionName");
-    public static final cj4 d = cj4.c("appBuildVersion");
-    public static final cj4 e = cj4.c("deviceManufacturer");
-    public static final cj4 f = cj4.c("currentProcessDetails");
-    public static final cj4 g = cj4.c("appProcessDetails");
+    public static final bj4 b = bj4.c("packageName");
+    public static final bj4 c = bj4.c("versionName");
+    public static final bj4 d = bj4.c("appBuildVersion");
+    public static final bj4 e = bj4.c("deviceManufacturer");
+    public static final bj4 f = bj4.c("currentProcessDetails");
+    public static final bj4 g = bj4.c("appProcessDetails");
 
-    @Override // ha4
+    @Override // ga4
     public final void a(Object obj, Object obj2) {
         rl rlVar = (rl) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, rlVar.a);
-        u68Var.a(c, rlVar.b);
-        u68Var.a(d, rlVar.c);
-        u68Var.a(e, Build.MANUFACTURER);
-        u68Var.a(f, rlVar.d);
-        u68Var.a(g, rlVar.e);
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, rlVar.a);
+        g68Var.a(c, rlVar.b);
+        g68Var.a(d, rlVar.c);
+        g68Var.a(e, Build.MANUFACTURER);
+        g68Var.a(f, rlVar.d);
+        g68Var.a(g, rlVar.e);
     }
 }

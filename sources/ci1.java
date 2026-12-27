@@ -1,35 +1,31 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ci1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ui1 b;
+    public final /* synthetic */ ti1 a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
 
-    public /* synthetic */ ci1(ui1 ui1Var, byte b) {
-        this.a = b;
-        this.b = ui1Var;
+    public /* synthetic */ ci1(ti1 ti1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = ti1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ui1 ui1Var = this.b;
-        switch (b) {
-            case 0:
-                ui1Var.i1(false);
-                ui1Var.I.f();
-                break;
-            case 1:
-                ui1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                ui1Var.q1();
-                ui1Var.M0 = null;
-                break;
-            default:
-                ui1Var.h1();
-                break;
-        }
+        this.a.b1(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

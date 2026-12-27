@@ -1,11 +1,22 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public abstract class yah {
-    public static boolean a() {
-        return kq7.g1().getBoolean("asr_live_text", true) && DictationAsr.a0();
+    public static String a(int i) {
+        if (i == 100) {
+            return "HIGH_ACCURACY";
+        }
+        if (i == 102) {
+            return "BALANCED_POWER_ACCURACY";
+        }
+        if (i == 104) {
+            return "LOW_POWER";
+        }
+        if (i == 105) {
+            return "PASSIVE";
+        }
+        le8.d();
+        return null;
     }
 }

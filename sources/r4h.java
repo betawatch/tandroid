@@ -1,47 +1,286 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class r4h {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
-                }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
-            }
-        } else {
-            if (i3 >= 0) {
-                po6.j("Step is zero.");
-                return 0;
-            }
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
+    public static void A(Parcel parcel, int i, int i2) {
+        int x = x(parcel, i);
+        if (x == i2) {
+            return;
         }
-        return i2;
+        String hexString = Integer.toHexString(x);
+        int length = String.valueOf(i2).length();
+        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + String.valueOf(x).length() + 4 + 1);
+        sb.append("Expected size ");
+        sb.append(i2);
+        sb.append(" got ");
+        sb.append(x);
+        throw new ju2(cz6.p(" (0x", hexString, ")", sb), parcel);
+    }
+
+    public static void B(Parcel parcel, int i, int i2) {
+        if (i == i2) {
+            return;
+        }
+        String hexString = Integer.toHexString(i);
+        int length = String.valueOf(i2).length();
+        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + String.valueOf(i).length() + 4 + 1);
+        sb.append("Expected size ");
+        sb.append(i2);
+        sb.append(" got ");
+        sb.append(i);
+        throw new ju2(cz6.p(" (0x", hexString, ")", sb), parcel);
+    }
+
+    public static Bundle a(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        Bundle readBundle = parcel.readBundle();
+        parcel.setDataPosition(dataPosition + x);
+        return readBundle;
+    }
+
+    public static byte[] b(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        byte[] createByteArray = parcel.createByteArray();
+        parcel.setDataPosition(dataPosition + x);
+        return createByteArray;
+    }
+
+    public static byte[][] c(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        int readInt = parcel.readInt();
+        byte[][] bArr = new byte[readInt][];
+        for (int i2 = 0; i2 < readInt; i2++) {
+            bArr[i2] = parcel.createByteArray();
+        }
+        parcel.setDataPosition(dataPosition + x);
+        return bArr;
+    }
+
+    public static int[] d(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        int[] createIntArray = parcel.createIntArray();
+        parcel.setDataPosition(dataPosition + x);
+        return createIntArray;
+    }
+
+    public static ArrayList e(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        int readInt = parcel.readInt();
+        for (int i2 = 0; i2 < readInt; i2++) {
+            arrayList.add(Integer.valueOf(parcel.readInt()));
+        }
+        parcel.setDataPosition(dataPosition + x);
+        return arrayList;
+    }
+
+    public static long[] f(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        long[] createLongArray = parcel.createLongArray();
+        parcel.setDataPosition(dataPosition + x);
+        return createLongArray;
+    }
+
+    public static Parcelable g(Parcel parcel, int i, Parcelable.Creator creator) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        Parcelable parcelable = (Parcelable) creator.createFromParcel(parcel);
+        parcel.setDataPosition(dataPosition + x);
+        return parcelable;
+    }
+
+    public static String h(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        String readString = parcel.readString();
+        parcel.setDataPosition(dataPosition + x);
+        return readString;
+    }
+
+    public static String[] i(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        String[] createStringArray = parcel.createStringArray();
+        parcel.setDataPosition(dataPosition + x);
+        return createStringArray;
+    }
+
+    public static ArrayList j(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        ArrayList<String> createStringArrayList = parcel.createStringArrayList();
+        parcel.setDataPosition(dataPosition + x);
+        return createStringArrayList;
+    }
+
+    public static Object[] k(Parcel parcel, int i, Parcelable.Creator creator) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        Object[] createTypedArray = parcel.createTypedArray(creator);
+        parcel.setDataPosition(dataPosition + x);
+        return createTypedArray;
+    }
+
+    public static ArrayList l(Parcel parcel, int i, Parcelable.Creator creator) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        ArrayList createTypedArrayList = parcel.createTypedArrayList(creator);
+        parcel.setDataPosition(dataPosition + x);
+        return createTypedArrayList;
+    }
+
+    public static void m(Parcel parcel, int i) {
+        if (parcel.dataPosition() == i) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 26);
+        sb.append("Overread allowed size end=");
+        sb.append(i);
+        throw new ju2(sb.toString(), parcel);
+    }
+
+    public static boolean n(Parcel parcel, int i) {
+        A(parcel, i, 4);
+        return parcel.readInt() != 0;
+    }
+
+    public static Boolean o(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        if (x == 0) {
+            return null;
+        }
+        B(parcel, x, 4);
+        return Boolean.valueOf(parcel.readInt() != 0);
+    }
+
+    public static byte p(Parcel parcel, int i) {
+        A(parcel, i, 4);
+        return (byte) parcel.readInt();
+    }
+
+    public static double q(Parcel parcel, int i) {
+        A(parcel, i, 8);
+        return parcel.readDouble();
+    }
+
+    public static float r(Parcel parcel, int i) {
+        A(parcel, i, 4);
+        return parcel.readFloat();
+    }
+
+    public static Float s(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        if (x == 0) {
+            return null;
+        }
+        B(parcel, x, 4);
+        return Float.valueOf(parcel.readFloat());
+    }
+
+    public static IBinder t(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        int dataPosition = parcel.dataPosition();
+        if (x == 0) {
+            return null;
+        }
+        IBinder readStrongBinder = parcel.readStrongBinder();
+        parcel.setDataPosition(dataPosition + x);
+        return readStrongBinder;
+    }
+
+    public static int u(Parcel parcel, int i) {
+        A(parcel, i, 4);
+        return parcel.readInt();
+    }
+
+    public static Integer v(Parcel parcel, int i) {
+        int x = x(parcel, i);
+        if (x == 0) {
+            return null;
+        }
+        B(parcel, x, 4);
+        return Integer.valueOf(parcel.readInt());
+    }
+
+    public static long w(Parcel parcel, int i) {
+        A(parcel, i, 8);
+        return parcel.readLong();
+    }
+
+    public static int x(Parcel parcel, int i) {
+        return (i & (-65536)) != -65536 ? (char) (i >> 16) : parcel.readInt();
+    }
+
+    public static void y(Parcel parcel, int i) {
+        parcel.setDataPosition(parcel.dataPosition() + x(parcel, i));
+    }
+
+    public static int z(Parcel parcel) {
+        int readInt = parcel.readInt();
+        int x = x(parcel, readInt);
+        char c = (char) readInt;
+        int dataPosition = parcel.dataPosition();
+        if (c != 20293) {
+            throw new ju2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
+        }
+        int i = x + dataPosition;
+        if (i >= dataPosition && i <= parcel.dataSize()) {
+            return i;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataPosition).length() + 32 + String.valueOf(i).length());
+        sb.append("Size read is invalid start=");
+        sb.append(dataPosition);
+        sb.append(" end=");
+        sb.append(i);
+        throw new ju2(sb.toString(), parcel);
     }
 }

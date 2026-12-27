@@ -1,35 +1,45 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.IBinder;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public abstract class zu5 {
-    public String J;
-    public int K;
-    public o8 L;
-    public d01 M;
-    public qj6 b;
-    public yx d;
-    public int e;
-    public View f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public boolean r;
-    public View s;
-    public wn6 w;
-    public VideoPlayerHolderBase x;
-    public ux y;
-    public int a = 0;
-    public final mj6 c = new mj6();
-    public final fv6 H = new fv6();
-    public ArrayList I = new ArrayList();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class zu5 implements bv5 {
+    public IBinder a;
 
-    public abstract void a(bz bzVar, epd epdVar);
+    public final boolean a(ha3 ha3Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeStrongBinder(ha3Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+            return obtain2.readInt() != 0;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
-    public abstract boolean b(bz bzVar, TL_iv.PageBlock pageBlock);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    public final boolean b() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeLong(0L);
+            this.a.transact(2, obtain, obtain2, 0);
+            obtain2.readException();
+            return obtain2.readInt() != 0;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 }

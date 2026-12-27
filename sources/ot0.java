@@ -10,37 +10,37 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class ot0 extends fpe {
+public final class ot0 extends qne {
     public final /* synthetic */ byte c0;
     public Object d0;
     public final /* synthetic */ FrameLayout e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ot0(FrameLayout frameLayout, Context context, krd krdVar, Object obj, byte b) {
-        super(context, krdVar);
+    public /* synthetic */ ot0(FrameLayout frameLayout, Context context, bqd bqdVar, Object obj, byte b) {
+        super(context, bqdVar);
         this.c0 = b;
         this.e0 = frameLayout;
         this.d0 = obj;
     }
 
-    @Override // fpe
+    @Override // qne
     public final void A(int i) {
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                tya tyaVar = (tya) frameLayout;
-                String currentLang = tyaVar.getCurrentLang();
+                uxa uxaVar = (uxa) frameLayout;
+                String currentLang = uxaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    tyaVar.L.Y0();
+                    uxaVar.L.Y0();
                     break;
                 }
                 break;
             case 1:
-                ((uya) frameLayout).o();
+                ((vxa) frameLayout).o();
                 e eVar = (e) this.d0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).c0();
@@ -48,46 +48,46 @@ public final class ot0 extends fpe {
                 }
                 break;
             default:
-                wya wyaVar = (wya) this.d0;
-                ((xya) frameLayout).b.f0.get(i, -1);
-                wyaVar.d.V0(1.0f);
+                xxa xxaVar = (xxa) this.d0;
+                ((yxa) frameLayout).b.f0.get(i, -1);
+                xxaVar.d.V0(1.0f);
                 break;
         }
     }
 
-    @Override // fpe
+    @Override // qne
     public final void d() {
         switch (this.c0) {
             case 1:
-                uya uyaVar = (uya) this.e0;
-                epe epeVar = uyaVar.n;
-                if (uyaVar.b() && epeVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = uyaVar.O;
+                vxa vxaVar = (vxa) this.e0;
+                pne pneVar = vxaVar.n;
+                if (vxaVar.b() && pneVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = vxaVar.O;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(qo6.M0(2131749976, null)));
-                        hr2 hr2Var = new hr2(R.drawable.poll_add_plus, 0);
-                        hr2Var.K = 0.8f;
-                        spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
-                        uyaVar.O = spannableStringBuilder;
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(oo6.M0(2131749976, null)));
+                        gr2 gr2Var = new gr2(R.drawable.poll_add_plus, 0);
+                        gr2Var.K = 0.8f;
+                        spannableStringBuilder.setSpan(gr2Var, 0, 1, 33);
+                        vxaVar.O = spannableStringBuilder;
                     }
-                    epeVar.a(-1, spannableStringBuilder);
+                    pneVar.a(-1, spannableStringBuilder);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // fpe
+    @Override // qne
     public final boolean f(MotionEvent motionEvent) {
         boolean z;
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                z = ((tya) frameLayout).L.r1;
+                z = ((uxa) frameLayout).L.r1;
                 break;
             case 1:
-                z = ((uya) frameLayout).h();
+                z = ((vxa) frameLayout).h();
                 break;
             default:
                 return super.f(motionEvent);
@@ -95,23 +95,23 @@ public final class ot0 extends fpe {
         return !z;
     }
 
-    @Override // fpe
+    @Override // qne
     public final void v(boolean z) {
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                tya tyaVar = (tya) frameLayout;
-                String currentLang = tyaVar.getCurrentLang();
+                uxa uxaVar = (uxa) frameLayout;
+                String currentLang = uxaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    tyaVar.L.Y0();
+                    uxaVar.L.Y0();
                     break;
                 }
                 break;
             case 1:
-                uya uyaVar = (uya) frameLayout;
-                uyaVar.o();
+                vxa vxaVar = (vxa) frameLayout;
+                vxaVar.o();
                 e eVar = (e) this.d0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).c0();
@@ -120,42 +120,42 @@ public final class ot0 extends fpe {
                         fragmentView.invalidate();
                     }
                 }
-                uyaVar.s();
+                vxaVar.s();
                 break;
             default:
-                wya wyaVar = (wya) this.d0;
-                wyaVar.d.V0(((xya) frameLayout).b.getAnimatingIndicatorProgress());
+                xxa xxaVar = (xxa) this.d0;
+                xxaVar.d.V0(((yxa) frameLayout).b.getAnimatingIndicatorProgress());
                 break;
         }
     }
 
-    @Override // fpe
+    @Override // qne
     public final void x(int i) {
         switch (this.c0) {
             case 0:
-                tya tyaVar = (tya) this.e0;
-                String currentLang = tyaVar.getCurrentLang();
+                uxa uxaVar = (uxa) this.e0;
+                String currentLang = uxaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    tyaVar.L.Y0();
+                    uxaVar.L.Y0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // fpe
+    @Override // qne
     public final void y(int i, boolean z) {
         switch (this.c0) {
             case 2:
-                wya wyaVar = (wya) this.d0;
-                int i2 = ((xya) this.e0).b.f0.get(i, -1);
-                s1b s1bVar = wyaVar.d;
+                xxa xxaVar = (xxa) this.d0;
+                int i2 = ((yxa) this.e0).b.f0.get(i, -1);
+                t0b t0bVar = xxaVar.d;
                 if (i2 > 0) {
-                    s1bVar.d1(s1bVar.z1(i2).a, z);
+                    t0bVar.d1(t0bVar.z1(i2).a, z);
                     break;
                 } else {
-                    s1bVar.d1(8, z);
+                    t0bVar.d1(8, z);
                     break;
                 }
             default:
@@ -165,9 +165,9 @@ public final class ot0 extends fpe {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ot0(tya tyaVar, Context context) {
+    public ot0(uxa uxaVar, Context context) {
         super(context, null);
         this.c0 = (byte) 0;
-        this.e0 = tyaVar;
+        this.e0 = uxaVar;
     }
 }

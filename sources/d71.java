@@ -1,41 +1,61 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d71 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+public final class d71 extends EditTextBoldCursor {
+    public final en Q1;
+    public int R1;
+    public final hp S1;
+    public final /* synthetic */ bqd T1;
 
-    public /* synthetic */ d71(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d71(Activity activity, bqd bqdVar) {
+        super(activity);
+        this.T1 = bqdVar;
+        this.Q1 = new en(this);
+        hp hpVar = new hp(false, true, true);
+        this.S1 = hpVar;
+        hpVar.n(0.2f, 160L, c93.h);
+        hpVar.w(an.M(15.33f));
+        hpVar.setCallback(this);
+        hpVar.b = 5;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) callback;
-                e71 e71Var = (e71) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                e71Var.requestFocus();
-                an.J3(e71Var);
-                break;
-            default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((d01) callback, (Integer) obj, dialogInterface);
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.Q1.a(fqd.u0(this.R1 < 0 ? fqd.j7 : fqd.J5, this.T1), false);
+        hp hpVar = this.S1;
+        hpVar.u(a);
+        hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        hpVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, r04, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        hp hpVar = this.S1;
+        if (hpVar != null) {
+            this.R1 = 32 - charSequence.length();
+            hpVar.a();
+            hpVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
         }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

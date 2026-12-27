@@ -7,9 +7,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class c0 implements jhe {
+public final /* synthetic */ class c0 implements xfe {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class c0 implements jhe {
         this.b = i;
     }
 
-    @Override // jhe
+    @Override // xfe
     public final void a(Object obj, Object obj2) {
         String str;
         byte b = this.a;
@@ -29,97 +29,97 @@ public final /* synthetic */ class c0 implements jhe {
         switch (b) {
             case 0:
                 e0 e0Var = (e0) obj3;
-                j1c j1cVar = (j1c) obj;
-                if (j1cVar != null) {
-                    e0Var.c2[i] = j1cVar;
+                c0c c0cVar = (c0c) obj;
+                if (c0cVar != null) {
+                    e0Var.c2[i] = c0cVar;
                     e0Var.a2.O(true);
                     break;
                 }
                 break;
             case 1:
-                wz4 wz4Var = (wz4) obj3;
+                vz4 vz4Var = (vz4) obj3;
                 TL_fragment.TL_collectibleInfo tL_collectibleInfo = (TL_fragment.TL_collectibleInfo) obj;
-                if (tL_collectibleInfo != null && !wz4Var.L) {
-                    kq7.w1(i).q4(tL_collectibleInfo.users, false);
-                    kq7.w1(i).j4(tL_collectibleInfo.chats, false);
-                    wz4Var.k1 = tL_collectibleInfo;
-                    wz4Var.l1.run();
+                if (tL_collectibleInfo != null && !vz4Var.L) {
+                    wp7.w1(i).q4(tL_collectibleInfo.users, false);
+                    wp7.w1(i).j4(tL_collectibleInfo.chats, false);
+                    vz4Var.k1 = tL_collectibleInfo;
+                    vz4Var.l1.run();
                     break;
                 }
                 break;
             default:
                 ArrayList arrayList = (ArrayList) obj;
-                wde wdeVar = (wde) obj2;
-                pxe pxeVar = (pxe) ((wp0) obj3).c;
+                kce kceVar = (kce) obj2;
+                bwe bweVar = (bwe) ((wp0) obj3).c;
                 if (i == 0) {
-                    wdeVar.V();
-                    b bVar = pxeVar.O0;
+                    kceVar.V();
+                    b bVar = bweVar.O0;
                     boolean z = (bVar == null || bVar.c.isEmpty()) ? false : true;
                     if (z) {
-                        for (int i2 = 0; i2 < pxeVar.O0.c.size(); i2++) {
-                            arrayList.add(k6e.i((TL_wallet.walletTransaction) pxeVar.O0.c.get(i2), pxeVar.O0.a));
+                        for (int i2 = 0; i2 < bweVar.O0.c.size(); i2++) {
+                            arrayList.add(y4e.i((TL_wallet.walletTransaction) bweVar.O0.c.get(i2), bweVar.O0.a));
                         }
                     }
-                    b bVar2 = pxeVar.O0;
+                    b bVar2 = bweVar.O0;
                     if (bVar2 != null && (bVar2.l || !bVar2.i)) {
-                        arrayList.add(lce.q(-1, 37));
-                        arrayList.add(lce.q(-2, 37));
-                        arrayList.add(lce.q(-3, 37));
+                        arrayList.add(zae.q(-1, 37));
+                        arrayList.add(zae.q(-2, 37));
+                        arrayList.add(zae.q(-3, 37));
                     }
-                    wdeVar.U();
+                    kceVar.U();
                     if (z) {
-                        long f = pxeVar.getMessagesController().r4.F0.f();
+                        long f = bweVar.getMessagesController().r4.E0.f();
                         if (f > 0) {
-                            arrayList.add(lce.E(qo6.V(null, null, 2131742540, c.y(f, false))));
+                            arrayList.add(zae.E(oo6.V(null, null, 2131742540, c.y(f, false))));
                             break;
                         }
                     }
                 } else {
-                    me5 me5Var = pxeVar.P0;
-                    if (me5Var != null) {
-                        ArrayList arrayList2 = me5Var.a;
+                    le5 le5Var = bweVar.P0;
+                    if (le5Var != null) {
+                        ArrayList arrayList2 = le5Var.a;
                         int size = arrayList2.size();
                         int i3 = 0;
                         while (i3 < size) {
                             Object obj4 = arrayList2.get(i3);
                             i3++;
                             TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj4;
-                            if (pxeVar.t0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(pxeVar.t0))) {
+                            if (bweVar.t0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(bweVar.t0))) {
                                 if (nftitem.gift != null) {
-                                    uze uzeVar = pxeVar.s0;
-                                    int i4 = hze.b;
-                                    lce M = lce.M(hze.class);
+                                    gye gyeVar = bweVar.s0;
+                                    int i4 = sxe.b;
+                                    zae M = zae.M(sxe.class);
                                     M.v = 1;
                                     M.H = nftitem;
-                                    M.I = uzeVar;
+                                    M.I = gyeVar;
                                     arrayList.add(M);
                                 } else {
-                                    int i5 = xp2.b;
-                                    lce M2 = lce.M(xp2.class);
+                                    int i5 = wp2.b;
+                                    zae M2 = zae.M(wp2.class);
                                     M2.H = nftitem;
                                     M2.v = 1;
                                     arrayList.add(M2);
                                 }
                             }
                         }
-                        if (arrayList.isEmpty() && !pxeVar.t0.isEmpty()) {
-                            me5 me5Var2 = pxeVar.P0;
-                            if (!me5Var2.i && me5Var2.g) {
-                                arrayList.add(lce.s(qo6.M0(2131747736, null)));
+                        if (arrayList.isEmpty() && !bweVar.t0.isEmpty()) {
+                            le5 le5Var2 = bweVar.P0;
+                            if (!le5Var2.i && le5Var2.g) {
+                                arrayList.add(zae.s(oo6.M0(2131747736, null)));
                             }
                         }
-                        me5 me5Var3 = pxeVar.P0;
-                        if (me5Var3.i) {
+                        le5 le5Var3 = bweVar.P0;
+                        if (le5Var3.i) {
                             for (int i6 = 0; i6 < 3; i6++) {
-                                int i7 = zp2.b;
-                                lce M3 = lce.M(zp2.class);
+                                int i7 = yp2.b;
+                                zae M3 = zae.M(yp2.class);
                                 M3.v = 1;
                                 M3.d = (-1) - i6;
                                 arrayList.add(M3);
                             }
                             break;
-                        } else if (me5Var3.m != null) {
-                            arrayList.add(lce.e(-10001, qo6.M0(2131745613, null)));
+                        } else if (le5Var3.m != null) {
+                            arrayList.add(zae.e(-10001, oo6.M0(2131745613, null)));
                             break;
                         }
                     }

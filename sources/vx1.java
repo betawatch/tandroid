@@ -1,61 +1,130 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class vx1 extends FrameLayout {
-    public final krd a;
-    public ux1 b;
-    public u23 c;
-    public boolean d;
+public final class vx1 extends FrameLayout implements ypd {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public yr0 n;
 
-    public vx1(Context context, krd krdVar) {
+    public vx1(Context context) {
         super(context);
-        this.a = krdVar;
+        this.a = new Path();
+        this.c = fqd.v0(null, fqd.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(an.o());
+        addView(textView, hyg.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(an.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, hyg.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = fqd.zi;
+        Drawable d0 = fqd.d0(fqd.v0(null, i, false), 2, -1);
+        drd M = hrd.M(i);
+        view.setBackground(d0);
+        hrd.j(view, d0, null, M, null);
+        addView(view, hyg.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == null) {
-            u23 u23Var = new u23(getContext(), this.a);
-            this.c = u23Var;
-            u23Var.setReverse(this.d);
-            addView(this.c, tzg.e(-1, 28, 48));
-        }
-        this.c.a.c(i, z);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.e(z, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        ux1 ux1Var = this.b;
-        if (ux1Var.d == null) {
-            if (!z) {
-                return;
-            }
-            lm2 lm2Var = new lm2(an.M(18.0f), an.M(1.7f), -9079435);
-            ux1Var.e = lm2Var;
-            lm2Var.f = 90.0f;
-            ImageView imageView = new ImageView(ux1Var.getContext());
-            ux1Var.d = imageView;
-            imageView.setBackground(ux1Var.e);
-            ux1Var.d.setVisibility(8);
-            ux1Var.addView(ux1Var.d, tzg.e(46, 46, 17));
-        }
-        bp0 bp0Var = ux1Var.a;
-        if (!bp0Var.f && bp0Var.e == 0.0f) {
-            ux1Var.e.c = -1L;
-        }
-        bp0Var.a(z, z2);
+    @Override // ypd
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(fqd.Of));
+        hashSet.add(Integer.valueOf(fqd.xi));
     }
 
     @Override // android.view.View
-    public void setEnabled(boolean z) {
-        b(z, false);
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - an.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - an.M(4.0f), getHeight()) * this.b;
+        float M = an.M(16.0f) + max;
+        RectF rectF = an.P;
+        rectF.set(an.M(14.0f) - max, (an.M(4.0f) + height) - max, an.M(6.0f) + this.f + max, (getHeight() - an.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(an.M(10.0f), height);
+        yr0 yr0Var = this.n;
+        if (yr0Var != null) {
+            yr0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
+        }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-an.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
+        if (height > 0) {
+            size = Math.min(size, height);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(yr0 yr0Var) {
+        this.n = yr0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = fr2.f(f, fqd.v0(null, fqd.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
+    }
+
+    @Override // ypd
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = fqd.v0(null, fqd.xi, false);
+            }
+            if (this.e != 0) {
+                this.e = fr2.f(this.b, fqd.v0(null, fqd.Of, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            lk4.g(e, true);
+        }
     }
 }

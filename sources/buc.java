@@ -4,28 +4,32 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class buc extends TLMethod {
-    public String phone_number;
-    public TLRPC.TL_codeSettings settings;
+    public boolean display_close_button;
+    private int flags;
+    public boolean open_external_browser;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
+        return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.sendChangePhoneCode";
+        return "account.updateWebBrowserSettings";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2108208411);
-        outputSerializedData.writeString(this.phone_number);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1696627970);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

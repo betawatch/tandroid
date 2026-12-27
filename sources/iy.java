@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class iy extends URLSpan {
     public final /* synthetic */ byte a;
@@ -26,10 +26,10 @@ public final class iy extends URLSpan {
             case 0:
                 o oVar = jyVar.c;
                 String url = getURL();
-                qj6 qj6Var = oVar.b;
+                oj6 oj6Var = oVar.b;
                 yx yxVar = oVar.d;
                 HashSet hashSet = o.g1;
-                oVar.O(url, null, qj6Var == null ? null : new sv(oVar, yxVar, qj6Var));
+                oVar.O(url, null, oj6Var == null ? null : new sv(oVar, yxVar, oj6Var));
                 break;
             default:
                 jyVar.c.O(getURL(), null, null);

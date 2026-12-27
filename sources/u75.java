@@ -1,58 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class u75 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
+public final class u75 extends yae {
+    public static final /* synthetic */ int b = 0;
 
-    public u75(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(an.r1("fonts/rmono.ttf"));
-        textPaint.setTextSize(an.M(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(ord.q1(0.08f, i));
+    static {
+        yae.h(new u75());
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - an.M(9.5f), f + measureText + an.M(8.0f), an.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int q1 = ord.q1(0.0f, color);
-            float M = f + an.M(4.0f);
-            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
-        }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + an.M(4.0f), sw2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
-        textPaint.setShader(null);
+    @Override // yae
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        jka jkaVar = (jka) view;
+        TLRPC.Chat chat = (TLRPC.Chat) zaeVar.H;
+        jkaVar.h(chat.participants_count, chat);
+        jkaVar.setDivider(z);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return an.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        jka jkaVar = new jka(context, false, false, bqdVar, false);
+        jkaVar.setCellBackgroundVisible(false);
+        return jkaVar;
     }
 }

@@ -12,10 +12,10 @@ import java.util.Iterator;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class it0 extends LinearLayout implements j16, hs9 {
-    public final krd a;
+public abstract class it0 extends LinearLayout implements h16, ir9 {
+    public final bqd a;
     public final FrameLayout b;
     public TLRPC.TL_replyKeyboardMarkup c;
     public ft0 d;
@@ -27,14 +27,14 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
     public int s;
     public final GradientDrawable w;
     public int x;
-    public final is9 y;
+    public final jr9 y;
 
-    public it0(Context context, krd krdVar) {
+    public it0(Context context, bqd bqdVar) {
         super(context);
         this.n = new ArrayList();
         this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new is9(this, d93.h, 320L);
-        this.a = krdVar;
+        this.y = new jr9(this, c93.h, 320L);
+        this.a = bqdVar;
         setOrientation(1);
         ScrollView scrollView = new ScrollView(context);
         this.r = scrollView;
@@ -46,7 +46,7 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         d();
     }
 
-    @Override // j16
+    @Override // h16
     public final void b(int i) {
         if (this.s == i) {
             return;
@@ -60,7 +60,7 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
     }
 
     public final void d() {
-        an.z3(this.r, ord.u0(ord.tf, this.a));
+        an.z3(this.r, fqd.u0(fqd.tf, this.a));
         int i = 0;
         while (true) {
             ArrayList arrayList = this.n;
@@ -79,11 +79,11 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         super.dispatchDraw(canvas);
         float T0 = an.T0(this.s);
         if (T0 > 0.0f) {
-            int q1 = ord.q1(T0, ord.u0(ord.tf, this.a));
+            int q1 = fqd.q1(T0, fqd.u0(fqd.tf, this.a));
             int i = this.x;
             GradientDrawable gradientDrawable = this.w;
             if (i != q1) {
-                gradientDrawable.setColors(new int[]{q1, ord.q1(0.66f, q1), gr2.p(q1, 0)});
+                gradientDrawable.setColors(new int[]{q1, fqd.q1(0.66f, q1), fr2.p(q1, 0)});
                 this.x = q1;
             }
             gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
@@ -91,13 +91,13 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         }
     }
 
-    @Override // hs9
-    public final void g(is9 is9Var) {
+    @Override // ir9
+    public final void g(jr9 jr9Var) {
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
-            yj6 yj6Var = (yj6) it.next();
-            float c = yj6Var.c();
-            Object obj = yj6Var.a;
+            wj6 wj6Var = (wj6) it.next();
+            float c = wj6Var.c();
+            Object obj = wj6Var.a;
             float V1 = an.V1(0.7f, 1.0f, c);
             ((ht0) obj).setAlpha(c);
             ((ht0) obj).setScaleX(V1);
@@ -113,7 +113,7 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         if (this.f) {
             return this.e;
         }
-        return de9.x(4.0f, this.c.rows.size() - 1, an.M(16.0f) + (an.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
+        return dd9.x(4.0f, this.c.rows.size() - 1, an.M(16.0f) + (an.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
@@ -158,7 +158,7 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
                         }
                     }
                 } catch (Throwable th) {
-                    zwd.j(th);
+                    mvd.j(th);
                     return;
                 }
             }
@@ -167,16 +167,16 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
             arrayList.clear();
             ScrollView scrollView = this.r;
             float scrollY = scrollView.getScrollY();
-            is9 is9Var = this.y;
-            Iterator it = is9Var.iterator();
+            jr9 jr9Var = this.y;
+            Iterator it = jr9Var.iterator();
             while (it.hasNext()) {
-                ht0 ht0Var = (ht0) ((yj6) it.next()).a;
+                ht0 ht0Var = (ht0) ((wj6) it.next()).a;
                 ht0Var.setTranslationY(ht0Var.getTranslationY() - scrollY);
             }
             int i = 0;
             scrollView.scrollTo(0, 0);
             if (tL_replyKeyboardMarkup == null || this.c.rows.isEmpty()) {
-                is9Var.a.m(null, true);
+                jr9Var.a.m(null, true);
                 return;
             }
             ht0 ht0Var2 = new ht0(getContext());
@@ -190,17 +190,17 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
             this.h = z ? 44 : (int) Math.max(44.0f, (((this.e - an.M(16.0f)) - (an.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / an.p);
             int i2 = 0;
             while (i2 < tL_replyKeyboardMarkup.rows.size()) {
-                s5c s5cVar = tL_replyKeyboardMarkup.rows.get(i2);
+                l4c l4cVar = tL_replyKeyboardMarkup.rows.get(i2);
                 LinearLayout linearLayout = new LinearLayout(getContext());
                 linearLayout.setOrientation(i);
-                ht0Var2.addView(linearLayout, tzg.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
-                float size = 1.0f / s5cVar.buttons.size();
+                ht0Var2.addView(linearLayout, hyg.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
+                float size = 1.0f / l4cVar.buttons.size();
                 int i3 = i;
-                while (i3 < s5cVar.buttons.size()) {
-                    gt0 gt0Var = new gt0(this, getContext(), s5cVar.buttons.get(i3));
+                while (i3 < l4cVar.buttons.size()) {
+                    gt0 gt0Var = new gt0(this, getContext(), l4cVar.buttons.get(i3));
                     boolean z2 = i3 == 0;
                     boolean z3 = i2 == 0;
-                    boolean z4 = i3 == s5cVar.buttons.size() - 1;
+                    boolean z4 = i3 == l4cVar.buttons.size() - 1;
                     boolean z5 = i2 == tL_replyKeyboardMarkup.rows.size() - 1;
                     gt0Var.d = z2;
                     gt0Var.e = z3;
@@ -208,10 +208,10 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
                     gt0Var.h = z5;
                     gt0Var.a();
                     FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(gt0Var, tzg.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, tzg.m(size, 0, -1, 0, i3 != s5cVar.buttons.size() - 1 ? 4 : 0, 0));
+                    frameLayout.addView(gt0Var, hyg.c(-1.0f, -1));
+                    linearLayout.addView(frameLayout, hyg.m(size, 0, -1, 0, i3 != l4cVar.buttons.size() - 1 ? 4 : 0, 0));
                     gt0Var.setOnClickListener(new j1(this, (byte) 20));
-                    m6h.b(gt0Var, 0.02f, 1.5f);
+                    y4h.b(gt0Var, 0.02f, 1.5f);
                     arrayList.add(gt0Var);
                     gt0Var.a();
                     i3++;
@@ -221,7 +221,7 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
                 f = 0.0f;
                 f2 = 4.0f;
             }
-            is9Var.c(ht0Var2, true);
+            jr9Var.c(ht0Var2, true);
         }
     }
 
@@ -240,10 +240,10 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         int M = an.M(max);
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
-            yj6 yj6Var = (yj6) it.next();
-            int childCount = ((ht0) yj6Var.a).getChildCount();
+            wj6 wj6Var = (wj6) it.next();
+            int childCount = ((ht0) wj6Var.a).getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = ((ht0) yj6Var.a).getChildAt(i2);
+                View childAt = ((ht0) wj6Var.a).getChildAt(i2);
                 LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
                 if (layoutParams.height != M) {
                     layoutParams.height = M;
@@ -253,11 +253,11 @@ public abstract class it0 extends LinearLayout implements j16, hs9 {
         }
     }
 
-    @Override // hs9
+    @Override // ir9
     public final void a() {
     }
 
-    @Override // j16
+    @Override // h16
     public final void c(float f) {
     }
 }

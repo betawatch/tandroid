@@ -1,27 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class hz6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j == -1 || j == 0) {
-            return -9223372036854775807L;
-        }
-        vv7 vv7Var = (vv7) this.d;
-        long j2 = j * vv7Var.g;
-        if (this.b != -1 && (i = this.c) != -1) {
-            j2 -= r5 + i;
-        }
-        if (j2 > 0) {
-            return ghe.e0(vv7Var.d, j2 - 1);
-        }
-        return -9223372036854775807L;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class hz6 implements jza {
+    public final /* synthetic */ jz6 a;
+
+    public hz6(jz6 jz6Var) {
+        this.a = jz6Var;
+    }
+
+    @Override // jza
+    public final void c0() {
+        this.a.n0();
+    }
+
+    @Override // jza
+    public final pn9 d() {
+        return null;
+    }
+
+    @Override // jza
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // jza
+    public final boolean f0() {
+        return false;
+    }
+
+    @Override // jza
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // jza
+    public final boolean v() {
+        return true;
+    }
+
+    @Override // jza
+    public final void M() {
     }
 }

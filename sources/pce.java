@@ -1,53 +1,45 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public class pce extends URLSpan {
-    public final boolean a;
-    public final gqd b;
-    public TLObject c;
-    public String d;
+public final class pce extends kh3 {
+    public final /* synthetic */ qce F;
 
-    public pce(String str, gqd gqdVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = gqdVar;
+    public pce(qce qceVar) {
+        this.F = qceVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            g31.u(view.getContext(), url);
-        } else {
-            g31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+    @Override // kh3
+    public final void M() {
+        qce qceVar = this.F;
+        if (qceVar.h1()) {
+            qceVar.invalidate();
         }
+        qceVar.O1();
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        gqd gqdVar = this.b;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
+    @Override // kh3
+    public final void O() {
+        qce qceVar = this.F;
+        if (qceVar.h1()) {
+            qceVar.invalidate();
         }
-        textPaint.setUnderlineText(i == color && !this.a);
+        qceVar.O1();
     }
 
-    public pce(String str, int i) {
-        this(str, (gqd) null);
-        this.a = true;
+    @Override // kh3
+    public final void P(qo9 qo9Var) {
+        qce qceVar = this.F;
+        qceVar.invalidate();
+        qceVar.O1();
     }
 
-    public pce(String str) {
-        this(str, (gqd) null);
+    @Override // kh3
+    public final void Q() {
+        qce qceVar = this.F;
+        if (qceVar.h1()) {
+            qceVar.invalidate();
+        }
+        qceVar.O1();
     }
 }

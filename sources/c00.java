@@ -3,7 +3,7 @@
 import android.view.animation.DecelerateInterpolator;
 import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c00 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,9 +21,9 @@ public final /* synthetic */ class c00 implements Runnable {
         switch (b) {
             case 0:
                 m00Var.b.invalidate();
-                c42 c42Var = m00Var.d;
-                if (c42Var != null) {
-                    c42Var.invalidate();
+                b42 b42Var = m00Var.d;
+                if (b42Var != null) {
+                    b42Var.invalidate();
                     break;
                 }
                 break;
@@ -61,7 +61,7 @@ public final /* synthetic */ class c00 implements Runnable {
                             break;
                         }
                     } catch (Exception e) {
-                        mk4.g(e, true);
+                        lk4.g(e, true);
                     }
                 }
                 break;

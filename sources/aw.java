@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class aw extends View implements ppd, ay {
-    public final zu5 a;
+public final class aw extends View implements god, ay {
+    public final xu5 a;
     public final bz b;
     public yx c;
     public yx d;
@@ -24,13 +24,13 @@ public final class aw extends View implements ppd, ay {
     public int h;
     public TL_iv.pageBlockBlockquote n;
 
-    public aw(Activity activity, zu5 zu5Var, bz bzVar) {
+    public aw(Activity activity, xu5 xu5Var, bz bzVar) {
         super(activity);
-        this.a = zu5Var;
+        this.a = xu5Var;
         this.b = bzVar;
     }
 
-    @Override // ppd
+    @Override // god
     public final void g(ArrayList arrayList) {
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -45,8 +45,8 @@ public final class aw extends View implements ppd, ay {
     @Override // ay
     public int getBoundLeft() {
         int i;
-        zu5 zu5Var = this.a;
-        zu5Var.getClass();
+        xu5 xu5Var = this.a;
+        xu5Var.getClass();
         int M = an.M(18.0f);
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -61,14 +61,14 @@ public final class aw extends View implements ppd, ay {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return g19.i(zu5Var, 18.0f, i);
+        return g09.i(xu5Var, 18.0f, i);
     }
 
     @Override // ay
     public int getBoundRight() {
         int i;
-        zu5 zu5Var = this.a;
-        zu5Var.getClass();
+        xu5 xu5Var = this.a;
+        xu5Var.getClass();
         int M = an.M(18.0f);
         yx yxVar = this.c;
         if (yxVar != null) {
@@ -83,16 +83,16 @@ public final class aw extends View implements ppd, ay {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return g19.D(zu5Var, 18.0f, i);
+        return g09.D(xu5Var, 18.0f, i);
     }
 
     @Override // ay
     public int getLastLineBoundRight() {
         yx yxVar = this.d;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         if (yxVar != null) {
             int o = yxVar.o() + yxVar.s;
-            zu5Var.getClass();
+            xu5Var.getClass();
             return an.M(18.0f) + o;
         }
         yx yxVar2 = this.c;
@@ -100,12 +100,12 @@ public final class aw extends View implements ppd, ay {
             return -1;
         }
         int o2 = yxVar2.o() + yxVar2.s;
-        zu5Var.getClass();
+        xu5Var.getClass();
         return an.M(18.0f) + o2;
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g19.a(this);
+        return g09.a(this);
     }
 
     @Override // android.view.View
@@ -140,12 +140,12 @@ public final class aw extends View implements ppd, ay {
             return;
         }
         yx yxVar = this.c;
-        zu5 zu5Var = this.a;
+        xu5 xu5Var = this.a;
         int i = 0;
         if (yxVar != null) {
             canvas.save();
             canvas.translate(this.f, this.h);
-            o.s(zu5Var, canvas, this, 0);
+            o.s(xu5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
             i = 1;
@@ -153,21 +153,21 @@ public final class aw extends View implements ppd, ay {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.f, this.e);
-            o.s(zu5Var, canvas, this, i);
+            o.s(xu5Var, canvas, this, i);
             this.d.d(canvas, this);
             canvas.restore();
         }
         bz bzVar = this.b;
         if (bzVar == null || !bzVar.K) {
-            zu5Var.getClass();
+            xu5Var.getClass();
             float M = an.M((this.n.level * 14) + 18);
             float M2 = an.M(6.0f);
-            zu5Var.getClass();
+            xu5Var.getClass();
             canvas.drawRect(M, M2, an.M((this.n.level * 14) + 20), getMeasuredHeight() - an.M(6.0f), o.v1);
         } else {
             canvas.drawRect(getMeasuredWidth() - an.M(20.0f), an.M(6.0f), an.M(2.0f) + r3, getMeasuredHeight() - an.M(6.0f), o.v1);
         }
-        o.r(canvas, zu5Var, this.n, getMeasuredHeight());
+        o.r(canvas, xu5Var, this.n, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -182,12 +182,12 @@ public final class aw extends View implements ppd, ay {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         yx yxVar = this.c;
         bz bzVar = this.b;
-        zu5 zu5Var = this.a;
-        if (yxVar != null && (g2 = o.g(zu5Var, bzVar, yxVar)) != null) {
+        xu5 xu5Var = this.a;
+        if (yxVar != null && (g2 = o.g(xu5Var, bzVar, yxVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         yx yxVar2 = this.d;
-        if (yxVar2 != null && (g = o.g(zu5Var, bzVar, yxVar2)) != null) {
+        if (yxVar2 != null && (g = o.g(xu5Var, bzVar, yxVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -196,7 +196,7 @@ public final class aw extends View implements ppd, ay {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) qo6.M0(2131754868, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) oo6.M0(2131754868, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -205,11 +205,11 @@ public final class aw extends View implements ppd, ay {
         aw awVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        zu5 zu5Var = this.a;
-        zu5Var.getClass();
+        xu5 xu5Var = this.a;
+        xu5Var.getClass();
         this.h = an.M(8.0f);
         if (this.n != null) {
-            int i4 = g19.i(zu5Var, 50.0f, size);
+            int i4 = g09.i(xu5Var, 50.0f, size);
             if (this.n.level > 0) {
                 i4 -= an.M(r2 * 14);
             }
@@ -219,7 +219,7 @@ public final class aw extends View implements ppd, ay {
             yx m = o.m(this.a, awVar, null, pageblockblockquote.text, i5, this.h, pageblockblockquote, this.b);
             awVar.c = m;
             if (m != null) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i3 = awVar.c.d.getHeight() + an.M(8.0f);
             } else {
                 i3 = 0;
@@ -228,27 +228,27 @@ public final class aw extends View implements ppd, ay {
             bz bzVar = awVar.b;
             if (i6 > 0) {
                 if (bzVar == null || !bzVar.K) {
-                    awVar.f = g19.D(zu5Var, 32.0f, an.M(i6 * 14));
+                    awVar.f = g09.D(xu5Var, 32.0f, an.M(i6 * 14));
                 } else {
                     awVar.f = an.M((i6 * 14) + 14);
                 }
             } else if (bzVar == null || !bzVar.K) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 awVar.f = an.M(32.0f);
             } else {
                 awVar.f = an.M(14.0f);
             }
-            int D = g19.D(zu5Var, 8.0f, i3);
+            int D = g09.D(xu5Var, 8.0f, i3);
             awVar.e = D;
             TL_iv.pageBlockBlockquote pageblockblockquote2 = awVar.n;
             yx m2 = o.m(awVar.a, awVar, null, pageblockblockquote2.caption, i5, D, pageblockblockquote2, awVar.b);
             awVar.d = m2;
             if (m2 != null) {
-                zu5Var.getClass();
+                xu5Var.getClass();
                 i3 += awVar.d.d.getHeight() + an.M(8.0f);
             }
             if (i3 != 0) {
-                i3 = g19.D(zu5Var, 8.0f, i3);
+                i3 = g09.D(xu5Var, 8.0f, i3);
             }
             yx yxVar = awVar.c;
             if (yxVar != null) {

@@ -1,77 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class q0a extends kce {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class q0a extends j0a {
+    public final Paint c0;
 
-    static {
-        kce.h(new q0a());
+    public q0a(n1a n1aVar, Rect rect, int i) {
+        super(n1aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
-     */
-    @Override // kce
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        r0a r0aVar = (r0a) view;
-        jn0 jn0Var = (jn0) lceVar.H;
-        nz9 nz9Var = (nz9) lceVar.I;
-        ArrayList arrayList = r0aVar.H;
-        r0aVar.a = jn0Var;
-        r0aVar.R = nz9Var;
-        r0aVar.c(jn0Var);
-        if (jn0Var != null) {
-            jn0 jn0Var2 = r0aVar.a;
-            if (jn0Var2 != null) {
-                TL_iv.PageBlock pageBlock = jn0Var2.b;
-                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
-                }
-            }
-            if (jn0Var.g == null) {
-                jn0Var.g = new sd7();
-            }
+    @Override // j0a
+    public final int J() {
+        Rect rect = this.b;
+        return dd9.v(6.0f, rect.top, 1) + rect.bottom;
+    }
+
+    @Override // j0a
+    public final int L() {
+        Rect rect = this.b;
+        return an.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override // j0a
+    public final void X(Canvas canvas) {
+        n1a n1aVar = this.a;
+        int u0 = fqd.u0(n1aVar.D() ? fqd.pl : fqd.ol, n1aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        float f = -n1aVar.S;
+        int i = n1aVar.C + n1aVar.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (n1aVar.s) {
+            r2 = an.V1(this.X ? 1.0f : 0.0f, this.W ? 1.0f : 0.0f, n1aVar.t);
+        } else if (this.W) {
+            r2 = 1.0f;
         }
-        r0aVar.p();
-        r0aVar.w.b();
-        if (r0aVar.d0 >= arrayList.size()) {
-            r0aVar.d0 = Math.max(0, arrayList.size() - 1);
-        }
-        r0aVar.e0 = 0.0f;
-        r0aVar.b0.f(true, r0aVar.m() ? 1.0f : 0.0f);
-        r0aVar.q(false);
-        r0aVar.requestLayout();
-        r0aVar.invalidate();
-    }
-
-    @Override // kce
-    public final boolean c(lce lceVar, lce lceVar2) {
-        return lceVar.d == lceVar2.d;
-    }
-
-    @Override // kce
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        r0a r0aVar = new r0a(context, krdVar);
-        r0aVar.setBackground(new by9(ord.u0(ord.X5, krdVar)));
-        return r0aVar;
-    }
-
-    @Override // kce
-    public final boolean e(lce lceVar, lce lceVar2) {
-        return lceVar.d == lceVar2.d;
-    }
-
-    @Override // kce
-    public final boolean f() {
-        return false;
+        float V1 = an.V1((-1.0f) - (this.R != null ? r8.b.bottom : 0), an.M(6.0f), r2);
+        canvas.drawRect(f, V1, f2, V1 + 1.0f, paint);
     }
 }

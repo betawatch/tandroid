@@ -1,549 +1,231 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_iv;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class qy6 extends wxf {
-    public final ArrayList a;
-    public TL_iv.RichText b;
-    public final ArrayList c = new ArrayList();
-    public final StringBuilder d = new StringBuilder();
-    public final xy6 e = new xy6(new ceh((byte) 21), new vqh((byte) 28));
-    public final ArrayDeque f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class qy6 extends c9f {
+    public final boolean l;
+    public final mud m;
+    public final kud n;
+    public oy6 o;
+    public ny6 p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
 
-    public qy6(ArrayList arrayList, ArrayDeque arrayDeque) {
-        this.a = arrayList;
-        this.f = arrayDeque;
-    }
-
-    public static void A(ArrayList arrayList, List list, int i) {
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            if (obj instanceof oy6) {
-                list.add(((oy6) obj).a);
-            } else if (obj instanceof py6) {
-                C((py6) obj, list, i);
-            }
+    public qy6(kj0 kj0Var, boolean z) {
+        super(kj0Var);
+        this.l = z && kj0Var.j();
+        this.m = new mud();
+        this.n = new kud();
+        nud h = kj0Var.h();
+        if (h == null) {
+            this.o = new oy6(new py6(kj0Var.i()), mud.p, oy6.h);
+        } else {
+            this.o = new oy6(h, null, null);
+            this.s = true;
         }
     }
 
-    public static int B(ew6 ew6Var) {
-        fod fodVar;
-        String str;
-        ew6 ew6Var2 = (ew6) ew6Var.c;
-        if (!(ew6Var2 instanceof pe8)) {
-            return -1;
-        }
-        ew6 ew6Var3 = (ew6) ew6Var2.c;
-        if (!(ew6Var3 instanceof fod) || (str = (fodVar = (fod) ew6Var3).g) == null) {
-            return -1;
-        }
-        int i = 3;
-        if (str.length() < 3) {
-            return -1;
-        }
-        int i2 = 0;
-        if (str.charAt(0) != '[' || str.charAt(2) != ']') {
-            return -1;
-        }
-        char charAt = str.charAt(1);
-        if (charAt != ' ') {
-            if (charAt != 'x' && charAt != 'X') {
-                return -1;
-            }
-            i2 = 1;
-        }
-        if (str.length() > 3 && str.charAt(3) == ' ') {
-            i = 4;
-        }
-        fodVar.g = str.substring(i);
-        return i2;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static void C(py6 py6Var, List list, int i) {
-        String str;
-        ju5 ju5Var = py6Var.a;
-        ArrayList arrayList = py6Var.c;
-        String str2 = ju5Var.a;
-        String lowerCase = str2 == null ? "" : str2.toLowerCase();
-        if (i >= 64) {
-            A(arrayList, list, i + 1);
-        }
-        switch (lowerCase.hashCode()) {
-            case -1857640538:
-                if (lowerCase.equals("summary")) {
-                }
-                A(arrayList, list, i + 1);
-                break;
-            case -1268861541:
-                str = "footer";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case -1221270899:
-                str = "header";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case -732377866:
-                str = "article";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case e38.w1 /* 112 */:
-                str = "p";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 99473:
-                str = "div";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 108835:
-                str = "nav";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 3343801:
-                str = "main";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 93111608:
-                str = "aside";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            case 1557721666:
-                if (lowerCase.equals("details")) {
-                    TL_iv.pageBlockDetails pageblockdetails = new TL_iv.pageBlockDetails();
-                    Map map = ju5Var.c;
-                    int i2 = 0;
-                    pageblockdetails.open = map != null && map.containsKey("open");
-                    pageblockdetails.title = new TL_iv.textEmpty();
-                    ArrayList arrayList2 = new ArrayList();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        boolean z = obj instanceof py6;
-                        if (z) {
-                            py6 py6Var2 = (py6) obj;
-                            if ("summary".equalsIgnoreCase(py6Var2.a.a)) {
-                                StringBuilder sb = new StringBuilder();
-                                w(sb, py6Var2.c);
-                                String trim = sb.toString().trim();
-                                pageblockdetails.title = trim.isEmpty() ? new TL_iv.textEmpty() : uy6.l(trim);
-                            }
-                        }
-                        if (obj instanceof oy6) {
-                            arrayList2.add(((oy6) obj).a);
-                        } else if (z) {
-                            C((py6) obj, arrayList2, i + 1);
-                        }
-                    }
-                    pageblockdetails.blocks.addAll(arrayList2);
-                    list.add(pageblockdetails);
-                    break;
-                }
-                A(arrayList, list, i + 1);
-                break;
-            case 1970241253:
-                str = "section";
-                lowerCase.equals(str);
-                A(arrayList, list, i + 1);
-                break;
-            default:
-                A(arrayList, list, i + 1);
-                break;
-        }
-    }
-
-    public static void w(StringBuilder sb, ArrayList arrayList) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj instanceof oy6) {
-                TL_iv.PageBlock pageBlock = ((oy6) obj).a;
-                if (pageBlock instanceof TL_iv.pageBlockParagraph) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(uy6.o(((TL_iv.pageBlockParagraph) pageBlock).text));
-                } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(uy6.o(((TL_iv.pageBlockHeader) pageBlock).text));
-                } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(uy6.o(((TL_iv.pageBlockSubheader) pageBlock).text));
-                }
-            } else if (obj instanceof py6) {
-                w(sb, ((py6) obj).c);
-            }
-        }
-    }
-
-    public static void z(ArrayList arrayList, List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ju5 ju5Var = (ju5) it.next();
-            arrayList.add(ju5Var);
-            ArrayList arrayList2 = ju5Var.f;
-            z(arrayList, arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2));
-        }
-    }
-
-    @Override // wxf
-    public final void a(gn0 gn0Var) {
-        for (TL_iv.RichText richText : uy6.p(uy6.n(gn0Var, null))) {
-            TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-            pageblockblockquote.text = richText;
-            pageblockblockquote.caption = new TL_iv.textEmpty();
-            x(pageblockblockquote);
-        }
-    }
-
-    @Override // wxf
-    public final void b(b41 b41Var) {
-        TL_iv.pageBlockList pageblocklist = new TL_iv.pageBlockList();
-        for (ew6 ew6Var = (ew6) b41Var.c; ew6Var != null; ew6Var = (ew6) ew6Var.f) {
-            if (ew6Var instanceof jk6) {
-                int B = B(ew6Var);
-                TL_iv.TL_pageListItemText tL_pageListItemText = new TL_iv.TL_pageListItemText();
-                if (B >= 0) {
-                    tL_pageListItemText.checkbox = true;
-                    tL_pageListItemText.checked = B == 1;
-                }
-                tL_pageListItemText.text = uy6.b(uy6.n(ew6Var, pageblocklist));
-                pageblocklist.items.add(tL_pageListItemText);
-            }
-        }
-        x(pageblocklist);
-    }
-
-    @Override // wxf
-    public final void f(yi4 yi4Var) {
-        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
-        pageblockpreformatted.text = uy6.b(uy6.l(yi4Var.k));
-        String str = yi4Var.j;
-        if (str == null) {
-            str = "";
-        }
-        pageblockpreformatted.language = str;
-        x(pageblockpreformatted);
-    }
-
-    @Override // wxf
-    public final void g(qr5 qr5Var) {
-        TL_iv.RichText b = uy6.b(uy6.n(qr5Var, null));
-        if (this.c.isEmpty()) {
-            this.b = b;
-        }
-        switch (qr5Var.g) {
-            case 1:
-                TL_iv.pageBlockHeading1 pageblockheading1 = new TL_iv.pageBlockHeading1();
-                pageblockheading1.text = b;
-                x(pageblockheading1);
-                break;
-            case 2:
-                TL_iv.pageBlockHeading2 pageblockheading2 = new TL_iv.pageBlockHeading2();
-                pageblockheading2.text = b;
-                x(pageblockheading2);
-                break;
-            case 3:
-                TL_iv.pageBlockHeading3 pageblockheading3 = new TL_iv.pageBlockHeading3();
-                pageblockheading3.text = b;
-                x(pageblockheading3);
-                break;
-            case 4:
-                TL_iv.pageBlockHeading4 pageblockheading4 = new TL_iv.pageBlockHeading4();
-                pageblockheading4.text = b;
-                x(pageblockheading4);
-                break;
-            case 5:
-                TL_iv.pageBlockHeading5 pageblockheading5 = new TL_iv.pageBlockHeading5();
-                pageblockheading5.text = b;
-                x(pageblockheading5);
-                break;
-            case 6:
-                TL_iv.pageBlockHeading6 pageblockheading6 = new TL_iv.pageBlockHeading6();
-                pageblockheading6.text = b;
-                x(pageblockheading6);
-                break;
-            default:
-                TL_iv.pageBlockHeader pageblockheader = new TL_iv.pageBlockHeader();
-                pageblockheader.text = b;
-                x(pageblockheader);
-                break;
-        }
-    }
-
-    @Override // wxf
-    public final void h(gu5 gu5Var) {
-        StringBuilder sb = this.d;
-        String str = gu5Var.g;
-        if (str == null) {
-            return;
-        }
-        try {
-            this.e.b(sb, str);
-        } catch (Throwable th) {
-            mk4.g(th, true);
-            sb.append(str);
-        }
-    }
-
-    @Override // wxf
-    public final void j(q16 q16Var) {
-        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
-        pageblockpreformatted.text = uy6.b(uy6.l(q16Var.g));
-        pageblockpreformatted.language = "";
-        x(pageblockpreformatted);
-    }
-
-    @Override // wxf
-    public final void k(ck6 ck6Var) {
-        if (!(ck6Var instanceof pld)) {
-            if (!(ck6Var instanceof o76)) {
-                v(ck6Var);
-                return;
-            }
-            TL_iv.PageBlock pageblockparagraph = new TL_iv.pageBlockParagraph();
-            pageblockparagraph.text = uy6.h(((o76) ck6Var).g);
-            x(pageblockparagraph);
-            return;
-        }
-        TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
-        pageblocktable.bordered = true;
-        pageblocktable.title = new TL_iv.textEmpty();
-        for (ew6 ew6Var = (ew6) ((pld) ck6Var).c; ew6Var != null; ew6Var = (ew6) ew6Var.f) {
-            boolean z = ew6Var instanceof amd;
-            if (z || (ew6Var instanceof rld)) {
-                for (ew6 ew6Var2 = (ew6) ew6Var.c; ew6Var2 != null; ew6Var2 = (ew6) ew6Var2.f) {
-                    if (ew6Var2 instanceof rmd) {
-                        ArrayList<l6c> arrayList = pageblocktable.rows;
-                        l6c l6cVar = new l6c();
-                        for (ew6 ew6Var3 = (ew6) ((rmd) ew6Var2).c; ew6Var3 != null; ew6Var3 = (ew6) ew6Var3.f) {
-                            if (ew6Var3 instanceof yld) {
-                                ArrayList<TL_iv.pageTableCell> arrayList2 = l6cVar.cells;
-                                yld yldVar = (yld) ew6Var3;
-                                TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
-                                pagetablecell.header = z || yldVar.g;
-                                wld wldVar = yldVar.h;
-                                if (wldVar == wld.b) {
-                                    pagetablecell.align_center = true;
-                                } else if (wldVar == wld.c) {
-                                    pagetablecell.align_right = true;
-                                }
-                                pagetablecell.text = uy6.b(uy6.n(yldVar, null));
-                                pagetablecell.flags |= 128;
-                                arrayList2.add(pagetablecell);
-                            }
-                        }
-                        arrayList.add(l6cVar);
-                    }
-                }
-            }
-        }
-        x(pageblocktable);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x003e  */
-    @Override // wxf
+    /* JADX WARN: Removed duplicated region for block: B:12:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00c9  */
+    @Override // c9f
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void m(pa8 pa8Var) {
-        String valueOf;
-        int B;
-        TL_iv.pageBlockOrderedList pageblockorderedlist = new TL_iv.pageBlockOrderedList();
-        boolean z = ((en0) ((ew6) pa8Var.b)) instanceof yv3;
-        int i = pa8Var.g;
-        for (ew6 ew6Var = (ew6) pa8Var.c; ew6Var != null; ew6Var = (ew6) ew6Var.f) {
-            if (ew6Var instanceof jk6) {
-                if (z) {
-                    ArrayDeque arrayDeque = this.f;
-                    if (!arrayDeque.isEmpty()) {
-                        valueOf = (String) arrayDeque.poll();
-                        B = B(ew6Var);
-                        TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText = new TL_iv.TL_pageListOrderedItemText();
-                        if (B >= 0) {
-                            tL_pageListOrderedItemText.checkbox = true;
-                            tL_pageListOrderedItemText.checked = B == 1;
-                        }
-                        tL_pageListOrderedItemText.num = valueOf;
-                        tL_pageListOrderedItemText.text = uy6.b(uy6.n(ew6Var, pageblockorderedlist));
-                        pageblockorderedlist.items.add(tL_pageListOrderedItemText);
-                    }
-                }
-                valueOf = String.valueOf(i);
-                i++;
-                B = B(ew6Var);
-                TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText2 = new TL_iv.TL_pageListOrderedItemText();
-                if (B >= 0) {
-                }
-                tL_pageListOrderedItemText2.num = valueOf;
-                tL_pageListOrderedItemText2.text = uy6.b(uy6.n(ew6Var, pageblockorderedlist));
-                pageblockorderedlist.items.add(tL_pageListOrderedItemText2);
+    public final void A(nud nudVar) {
+        long j;
+        oy6 oy6Var;
+        ny6 ny6Var;
+        Object obj;
+        jc7 a;
+        oy6 oy6Var2;
+        if (this.r) {
+            oy6 oy6Var3 = this.o;
+            this.o = new oy6(nudVar, oy6Var3.f, oy6Var3.g);
+            ny6 ny6Var2 = this.p;
+            if (ny6Var2 != null) {
+                D(ny6Var2.h);
             }
-        }
-        x(pageblockorderedlist);
-    }
-
-    @Override // wxf
-    public final void n(pe8 pe8Var) {
-        for (TL_iv.RichText richText : uy6.p(uy6.n(pe8Var, null))) {
-            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-            pageblockparagraph.text = richText;
-            x(pageblockparagraph);
-        }
-    }
-
-    @Override // wxf
-    public final void p(yqd yqdVar) {
-        x(new TL_iv.pageBlockDivider());
-    }
-
-    public final void x(TL_iv.PageBlock pageBlock) {
-        StringBuilder sb = this.d;
-        int length = sb.length();
-        sb.append((char) 1);
-        sb.length();
-        this.c.add(new oy6(length, pageBlock));
-    }
-
-    public final void y() {
-        StringBuilder sb = this.d;
-        ArrayList arrayList = new ArrayList();
-        try {
-            xy6 xy6Var = this.e;
-            int length = sb.length();
-            ju5 ju5Var = xy6Var.b;
-            while (true) {
-                ju5 ju5Var2 = ju5Var.e;
-                if (ju5Var2 == null) {
-                    break;
-                } else {
-                    ju5Var = ju5Var2;
-                }
-            }
-            if (length > -1) {
-                ju5Var.b(length);
-            }
-            ArrayList arrayList2 = ju5Var.f;
-            List unmodifiableList = arrayList2 == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList2);
-            if (unmodifiableList.size() > 0) {
-                arrayList.addAll(unmodifiableList);
+        } else if (nudVar.p()) {
+            if (this.s) {
+                oy6 oy6Var4 = this.o;
+                oy6Var2 = new oy6(nudVar, oy6Var4.f, oy6Var4.g);
             } else {
-                arrayList.addAll(Collections.EMPTY_LIST);
+                oy6Var2 = new oy6(nudVar, mud.p, oy6.h);
             }
-            xy6Var.b = new ju5("", 0, Collections.EMPTY_MAP, null);
-        } catch (Throwable th) {
-            mk4.g(th, true);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        z(arrayList3, arrayList);
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList4 = this.c;
-        int size = arrayList4.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList4.get(i);
-            i++;
-            oy6 oy6Var = (oy6) obj;
-            hashMap.put(Integer.valueOf(oy6Var.b), oy6Var);
-        }
-        TreeSet treeSet = new TreeSet();
-        treeSet.add(0);
-        treeSet.add(Integer.valueOf(sb.length()));
-        for (Integer num : hashMap.keySet()) {
-            treeSet.add(num);
-            treeSet.add(Integer.valueOf(num.intValue() + 1));
-        }
-        int size2 = arrayList3.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList3.get(i2);
-            i2++;
-            ju5 ju5Var3 = (ju5) obj2;
-            treeSet.add(Integer.valueOf(ju5Var3.b));
-            treeSet.add(Integer.valueOf(ju5Var3.d));
-        }
-        ArrayList arrayList5 = new ArrayList();
-        Iterator it = treeSet.iterator();
-        Integer num2 = null;
-        while (it.hasNext()) {
-            Integer num3 = (Integer) it.next();
-            if (num2 != null && num3.intValue() > num2.intValue()) {
-                int intValue = num2.intValue();
-                int intValue2 = num3.intValue();
-                if (intValue2 - intValue == 1 && hashMap.containsKey(num2)) {
-                    arrayList5.add((oy6) hashMap.get(num2));
-                } else {
-                    String trim = sb.substring(intValue, intValue2).trim();
-                    if (!trim.isEmpty()) {
-                        TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                        pageblockparagraph.text = uy6.b(uy6.l(trim));
-                        arrayList5.add(new oy6(intValue, pageblockparagraph));
+            this.o = oy6Var2;
+        } else {
+            mud mudVar = this.m;
+            nudVar.n(0, mudVar);
+            long j2 = mudVar.k;
+            Object obj2 = mudVar.a;
+            ny6 ny6Var3 = this.p;
+            kud kudVar = this.n;
+            if (ny6Var3 != null) {
+                long j3 = ny6Var3.b;
+                this.o.g(ny6Var3.a.a, kudVar);
+                long j4 = kudVar.e + j3;
+                this.o.m(0, mudVar, 0L);
+                if (j4 != mudVar.k) {
+                    j = j4;
+                    Pair i = nudVar.i(mudVar, kudVar, 0, j);
+                    Object obj3 = i.first;
+                    long longValue = ((Long) i.second).longValue();
+                    if (this.s) {
+                        oy6Var = new oy6(nudVar, obj2, obj3);
+                    } else {
+                        oy6 oy6Var5 = this.o;
+                        oy6Var = new oy6(nudVar, oy6Var5.f, oy6Var5.g);
+                    }
+                    this.o = oy6Var;
+                    ny6Var = this.p;
+                    if (ny6Var != null && D(longValue)) {
+                        jc7 jc7Var = ny6Var.a;
+                        obj = jc7Var.a;
+                        if (this.o.g != null && obj.equals(oy6.h)) {
+                            obj = this.o.g;
+                        }
+                        a = jc7Var.a(obj);
+                        this.s = true;
+                        this.r = true;
+                        n(this.o);
+                        if (a != null) {
+                            ny6 ny6Var4 = this.p;
+                            ny6Var4.getClass();
+                            ny6Var4.a(a);
+                            return;
+                        }
+                        return;
                     }
                 }
             }
-            num2 = num3;
-        }
-        Collections.sort(arrayList3, new cm6((byte) 3));
-        py6 py6Var = new py6(null, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ArrayDeque arrayDeque = new ArrayDeque();
-        arrayDeque.push(py6Var);
-        int size3 = arrayList5.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size3) {
-            Object obj3 = arrayList5.get(i4);
-            i4++;
-            oy6 oy6Var2 = (oy6) obj3;
-            while (i3 < arrayList3.size() && ((ju5) arrayList3.get(i3)).b <= oy6Var2.b) {
-                int i5 = i3 + 1;
-                ju5 ju5Var4 = (ju5) arrayList3.get(i3);
-                int i6 = ju5Var4.d;
-                int i7 = ju5Var4.b;
-                if (i6 >= oy6Var2.b) {
-                    while (arrayDeque.peek() != py6Var && ((py6) arrayDeque.peek()).b <= i7) {
-                        arrayDeque.pop();
-                    }
-                    py6 py6Var2 = new py6(ju5Var4, ju5Var4.d);
-                    ((py6) arrayDeque.peek()).c.add(py6Var2);
-                    arrayDeque.push(py6Var2);
+            j = j2;
+            Pair i2 = nudVar.i(mudVar, kudVar, 0, j);
+            Object obj32 = i2.first;
+            long longValue2 = ((Long) i2.second).longValue();
+            if (this.s) {
+            }
+            this.o = oy6Var;
+            ny6Var = this.p;
+            if (ny6Var != null) {
+                jc7 jc7Var2 = ny6Var.a;
+                obj = jc7Var2.a;
+                if (this.o.g != null) {
+                    obj = this.o.g;
                 }
-                i3 = i5;
+                a = jc7Var2.a(obj);
+                this.s = true;
+                this.r = true;
+                n(this.o);
+                if (a != null) {
+                }
             }
-            while (arrayDeque.peek() != py6Var && ((py6) arrayDeque.peek()).b <= oy6Var2.b) {
-                arrayDeque.pop();
-            }
-            TL_iv.PageBlock pageBlock = oy6Var2.a;
-            ((py6) arrayDeque.peek()).c.add(oy6Var2);
         }
-        A(py6Var.c, this.a, 0);
+        a = null;
+        this.s = true;
+        this.r = true;
+        n(this.o);
+        if (a != null) {
+        }
+    }
+
+    @Override // c9f
+    public final void B() {
+        if (this.l) {
+            return;
+        }
+        this.q = true;
+        y(null, this.k);
+    }
+
+    @Override // kj0
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final ny6 c(jc7 jc7Var, s63 s63Var, long j) {
+        ny6 ny6Var = new ny6(jc7Var, s63Var, j);
+        v2h.q(ny6Var.d == null);
+        kj0 kj0Var = this.k;
+        ny6Var.d = kj0Var;
+        if (!this.r) {
+            this.p = ny6Var;
+            if (!this.q) {
+                this.q = true;
+                y(null, kj0Var);
+            }
+            return ny6Var;
+        }
+        Object obj = jc7Var.a;
+        if (this.o.g != null && obj.equals(oy6.h)) {
+            obj = this.o.g;
+        }
+        ny6Var.a(jc7Var.a(obj));
+        return ny6Var;
+    }
+
+    public final boolean D(long j) {
+        ny6 ny6Var = this.p;
+        int b = this.o.b(ny6Var.a.a);
+        if (b == -1) {
+            return false;
+        }
+        oy6 oy6Var = this.o;
+        kud kudVar = this.n;
+        oy6Var.f(b, kudVar, false);
+        long j2 = kudVar.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            j = Math.max(0L, j2 - 1);
+        }
+        ny6Var.h = j;
+        return true;
+    }
+
+    @Override // c9f, kj0
+    public final boolean a(x57 x57Var) {
+        return this.k.a(x57Var);
+    }
+
+    @Override // kj0
+    public final void o(o67 o67Var) {
+        ny6 ny6Var = (ny6) o67Var;
+        if (ny6Var.e != null) {
+            kj0 kj0Var = ny6Var.d;
+            kj0Var.getClass();
+            kj0Var.o(ny6Var.e);
+        }
+        if (o67Var == this.p) {
+            this.p = null;
+        }
+    }
+
+    @Override // rv2, kj0
+    public final void q() {
+        this.r = false;
+        this.q = false;
+        super.q();
+    }
+
+    @Override // c9f, kj0
+    public final void t(x57 x57Var) {
+        if (this.s) {
+            oy6 oy6Var = this.o;
+            nud nudVar = oy6Var.e;
+            this.o = new oy6(nudVar instanceof cvd ? new cvd(((cvd) nudVar).e, x57Var) : new cvd(nudVar, x57Var), oy6Var.f, oy6Var.g);
+        } else {
+            this.o = new oy6(new py6(x57Var), mud.p, oy6.h);
+        }
+        this.k.t(x57Var);
+    }
+
+    @Override // c9f
+    public final jc7 z(jc7 jc7Var) {
+        Object obj = jc7Var.a;
+        Object obj2 = this.o.g;
+        if (obj2 != null && obj2.equals(obj)) {
+            obj = oy6.h;
+        }
+        return jc7Var.a(obj);
     }
 }

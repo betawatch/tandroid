@@ -1,119 +1,80 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class w9f {
-    public static final w9f b;
-    public final t9f a;
+public final class w9f extends xce implements ListIterator {
+    public final int b;
+    public int c;
+    public final y9f d;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = s9f.s;
-        } else if (i >= 30) {
-            b = r9f.r;
-        } else {
-            b = t9f.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w9f(y9f y9fVar, int i) {
+        super((byte) 1);
+        int size = y9fVar.size();
+        if (i < 0 || i > size) {
+            av3.f(qah.c(i, size, "index"));
+            throw null;
         }
+        this.b = size;
+        this.c = i;
+        this.d = y9fVar;
     }
 
-    public w9f(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new s9f(this, windowInsets);
-            return;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            we5.n();
+            return null;
         }
-        if (i >= 30) {
-            this.a = new r9f(this, windowInsets);
-            return;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            we5.n();
+            return null;
         }
-        if (i >= 29) {
-            this.a = new q9f(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new p9f(this, windowInsets);
-        } else {
-            this.a = new o9f(this, windowInsets);
-        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    public static t26 e(t26 t26Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, t26Var.a - i);
-        int max2 = Math.max(0, t26Var.b - i2);
-        int max3 = Math.max(0, t26Var.c - i3);
-        int max4 = Math.max(0, t26Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? t26Var : t26.b(max, max2, max3, max4);
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    public static w9f h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        w9f w9fVar = new w9f(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = sne.a;
-            w9f a = lne.a(view);
-            t9f t9fVar = w9fVar.a;
-            t9fVar.r(a);
-            t9fVar.d(view.getRootView());
-            t9fVar.t(view.getWindowSystemUiVisibility());
-        }
-        return w9fVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof w9f) {
-            return Objects.equals(this.a, ((w9f) obj).a);
-        }
-        return false;
-    }
-
-    public final w9f f(int i, int i2, int i3, int i4) {
-        int i5 = Build.VERSION.SDK_INT;
-        m9f l9fVar = i5 >= 34 ? new l9f(this) : i5 >= 30 ? new k9f(this) : i5 >= 29 ? new j9f(this) : new i9f(this);
-        l9fVar.h(t26.b(i, i2, i3, i4));
-        return l9fVar.b();
-    }
-
-    public final WindowInsets g() {
-        t9f t9fVar = this.a;
-        if (t9fVar instanceof n9f) {
-            return ((n9f) t9fVar).c;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        t9f t9fVar = this.a;
-        if (t9fVar == null) {
-            return 0;
-        }
-        return t9fVar.hashCode();
-    }
-
-    public w9f() {
-        this.a = new t9f(this);
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

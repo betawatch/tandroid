@@ -1,93 +1,116 @@
 // default package
 
-import java.util.Arrays;
+import sun.misc.Unsafe;
 
 /* loaded from: classes.dex */
-public final class z9g {
-    public static final z9g e = new z9g(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public boolean d;
+public final class z9g extends ede {
+    public final /* synthetic */ byte b;
 
-    public z9g(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z9g(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static z9g b() {
-        return new z9g(0, new int[8], new Object[8], true);
+    @Override // ede
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
     }
 
-    public final void a(int i, Object obj) {
-        if (!this.d) {
-            yaf.a();
-            return;
-        }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof z9g)) {
-            return false;
-        }
-        z9g z9gVar = (z9g) obj;
-        int i = this.a;
-        if (i == z9gVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = z9gVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = z9gVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
+    @Override // ede
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (!bag.h) {
+                    break;
+                } else {
                     break;
                 }
-                i2++;
-            }
+            default:
+                if (!bag.h) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        return false;
+        return bag.n(j, obj);
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+    @Override // ede
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
+    }
+
+    @Override // ede
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
         }
-        return i6 + i3;
+    }
+
+    @Override // ede
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!bag.h) {
+                    bag.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    bag.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!bag.h) {
+                    bag.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    bag.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
+    }
+
+    @Override // ede
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (bag.h) {
+                    if (bag.m(j, obj) == 0) {
+                    }
+                } else if (bag.n(j, obj) == 0) {
+                }
+                break;
+            default:
+                if (bag.h) {
+                    if (bag.m(j, obj) == 0) {
+                    }
+                } else if (bag.n(j, obj) == 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // ede
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
     }
 }

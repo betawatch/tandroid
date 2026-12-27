@@ -1,30 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class v45 extends c73 {
-    public final String e;
+public final class v45 implements wib {
+    public final TaskCompletionSource a;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public v45(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, v94.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public v45(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override // wib
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // wib
+    public final boolean b(ad0 ad0Var) {
+        int i = ad0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
-        po6.j("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+        this.a.trySetResult(ad0Var.a);
+        return true;
     }
 }

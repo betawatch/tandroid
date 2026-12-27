@@ -1,34 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class v64 extends xq {
-    public final /* synthetic */ j94 c;
+public final class v64 extends w84 {
+    public final /* synthetic */ i94 L;
 
-    public v64(j94 j94Var) {
-        this.c = j94Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v64(i94 i94Var, Context context) {
+        super(i94Var, context, 0);
+        this.L = i94Var;
     }
 
-    @Override // xq
-    public final int i(int i) {
-        j94 j94Var = this.c;
-        e94 e94Var = j94Var.D0;
-        to9 adapter = j94Var.H0.getAdapter();
-        b94 b94Var = j94Var.C0;
-        if (adapter != b94Var) {
-            if (i == e94Var.y || !(e94Var.r.get(i) == null || (e94Var.r.get(i) instanceof TLRPC.Document))) {
-                return b94Var.d;
-            }
-            return 1;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.L.B0.invalidate();
         }
-        if (i == 0) {
-            return b94Var.d;
-        }
-        if (i == b94Var.s || !(b94Var.h.get(i) == null || (b94Var.h.get(i) instanceof TLRPC.Document))) {
-            return b94Var.d;
-        }
-        return 1;
     }
 }

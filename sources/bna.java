@@ -1,12 +1,40 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class bna extends lh3 {
-    @Override // lh3
-    public final float A(View view) {
-        return 0.3f;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xoa b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ bna(xoa xoaVar, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = xoaVar;
+        this.c = message;
+        this.d = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        xoa xoaVar = this.b;
+        switch (b) {
+            case 0:
+                xoaVar.c0(message.id);
+                xoaVar.h0(message.id, z);
+                break;
+            case 1:
+                xoaVar.c0(message.id);
+                xoaVar.h0(message.id, z);
+                break;
+            default:
+                xoaVar.f0(message, z);
+                break;
+        }
     }
 }

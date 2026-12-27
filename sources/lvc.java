@@ -6,36 +6,34 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
 public final class lvc extends TLMethod {
-    public TLRPC.InputFile file;
-    public String file_name;
     private int flags;
-    public String mime_type;
-    public TLRPC.InputFile thumb;
+    public String phone_code_hash;
+    public String phone_number;
+    public String reason;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.uploadTheme";
+        return "auth.resendCode";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(473805619);
-        int flag = TLObject.setFlag(this.flags, 1, this.thumb != null);
+        outputSerializedData.writeInt32(-890997469);
+        int flag = TLObject.setFlag(this.flags, 1, this.reason != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.thumb.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.reason);
         }
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
     }
 }

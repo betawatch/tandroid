@@ -1,37 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ebc extends x9c {
-    public long channel_id;
-    public ArrayList<Integer> messages;
-    public int pts;
-    public int pts_count;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ebc extends p8c {
+    public TLRPC.Peer peer;
+    public long query_id;
+    public g4c result;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDeleteChannelMessages";
+        return "updateJoinChatWebViewDecision";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        TLObject j4cVar;
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.query_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1734105024:
+                j4cVar = new j4c();
+                break;
+            case -1374344599:
+                j4cVar = new h4c();
+                break;
+            case -689719277:
+                j4cVar = new k4c();
+                break;
+            case 251265428:
+                j4cVar = new i4c();
+                break;
+            default:
+                j4cVar = null;
+                break;
+        }
+        this.result = (g4c) TLObject.TLdeserialize("JoinChatBotResult", j4cVar, inputSerializedData, readInt32, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1020437742);
-        outputSerializedData.writeInt64(this.channel_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(-1112768912);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.query_id);
+        this.result.serializeToStream(outputSerializedData);
     }
 }

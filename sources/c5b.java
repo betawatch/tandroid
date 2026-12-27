@@ -1,306 +1,389 @@
 // default package
 
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class c5b implements oe3 {
-    public final dm4 a;
-    public final te3[] e;
-    public final ve3[] f;
-    public int g;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public class c5b extends FrameLayout implements ypd {
+    public static final /* synthetic */ int W = 0;
+    public float H;
+    public int I;
+    public boolean J;
+    public final ww5 K;
+    public kb L;
+    public int M;
+    public boolean N;
+    public b6b O;
+    public z4b P;
+    public a5b Q;
+    public z4b R;
+    public boolean S;
+    public float T;
+    public final ku7 U;
+    public final xia V;
+    public final Rect a;
+    public Drawable b;
+    public boolean c;
+    public Drawable d;
+    public boolean e;
+    public int f;
     public int h;
-    public te3 i;
-    public re3 j;
-    public boolean k;
-    public boolean l;
-    public int m;
-    public Executor o;
-    public b5b p;
-    public b5b q;
-    public final Object b = new Object();
-    public long n = -9223372036854775807L;
-    public final ArrayDeque c = new ArrayDeque();
-    public final ArrayDeque d = new ArrayDeque();
+    public b5b n;
+    public final ArrayList r;
+    public boolean s;
+    public i1f w;
+    public float x;
+    public float y;
 
-    public c5b(te3[] te3VarArr, ve3[] ve3VarArr) {
-        this.e = te3VarArr;
-        this.g = te3VarArr.length;
-        for (int i = 0; i < this.g; i++) {
-            this.e[i] = f();
-        }
-        this.f = ve3VarArr;
-        this.h = ve3VarArr.length;
-        for (int i2 = 0; i2 < this.h; i2++) {
-            this.f[i2] = g();
-        }
-        dm4 dm4Var = new dm4(this);
-        this.a = dm4Var;
-        dm4Var.start();
+    public c5b(Context context, ww5 ww5Var) {
+        super(context);
+        this.a = new Rect();
+        this.r = new ArrayList();
+        this.s = true;
+        this.H = 1.0f;
+        this.J = true;
+        this.T = 1.0f;
+        this.U = new ku7();
+        this.V = new xia(this, (byte) 25);
+        setWillNotDraw(false);
+        this.K = ww5Var;
+        this.L = null;
     }
 
-    @Override // oe3
-    public final void a(long j) {
-        synchronized (this.b) {
-            i4h.q(this.g == this.e.length || this.k);
-            this.n = j;
-        }
-    }
-
-    @Override // oe3
-    public final Object d() {
-        te3 te3Var;
-        synchronized (this.b) {
-            re3 re3Var = this.j;
-            if (re3Var != null) {
-                throw re3Var;
-            }
-            i4h.q(this.i == null);
-            int i = this.g;
-            if (i == 0) {
-                te3Var = null;
-            } else {
-                te3[] te3VarArr = this.e;
-                int i2 = i - 1;
-                this.g = i2;
-                te3Var = te3VarArr[i2];
-            }
-            this.i = te3Var;
-        }
-        return te3Var;
-    }
-
-    public te3 f() {
-        return new te3(1, 0);
-    }
-
-    @Override // oe3
-    public final void flush() {
-        synchronized (this.b) {
-            this.k = true;
-            this.m = 0;
-            te3 te3Var = this.i;
-            if (te3Var != null) {
-                n(te3Var, false);
-                this.i = null;
-            }
-            while (!this.c.isEmpty()) {
-                n((te3) this.c.removeFirst(), false);
-            }
-            while (!this.d.isEmpty()) {
-                ((ve3) this.d.removeFirst()).release();
-            }
-        }
-    }
-
-    public ve3 g() {
-        return new SimpleDecoderOutputBuffer(new ux3((Object) this, (byte) 20));
-    }
-
-    public re3 h(Throwable th) {
-        return new ky5("Unexpected decode error", th);
-    }
-
-    public abstract re3 i(te3 te3Var, ve3 ve3Var, boolean z);
-
-    public final boolean j() {
-        re3 h;
-        synchronized (this.b) {
-            while (!this.l) {
-                if (!this.c.isEmpty() && this.h > 0) {
-                    break;
-                }
-                this.b.wait();
-            }
-            if (this.l) {
-                return false;
-            }
-            te3 te3Var = (te3) this.c.removeFirst();
-            ve3[] ve3VarArr = this.f;
-            int i = this.h - 1;
-            this.h = i;
-            ve3 ve3Var = ve3VarArr[i];
-            boolean z = this.k;
-            this.k = false;
-            if (te3Var.isEndOfStream()) {
-                ve3Var.addFlag(4);
-            } else {
-                ve3Var.timeUs = te3Var.e;
-                if (te3Var.isFirstSample()) {
-                    ve3Var.addFlag(TLObject.FLAG_27);
-                }
-                if (!l(te3Var.e)) {
-                    ve3Var.shouldBeSkipped = true;
-                }
-                try {
-                    h = i(te3Var, ve3Var, z);
-                } catch (OutOfMemoryError e) {
-                    h = h(e);
-                } catch (RuntimeException e2) {
-                    h = h(e2);
-                }
-                if (h != null) {
-                    synchronized (this.b) {
-                        this.j = h;
-                    }
-                    return false;
-                }
-            }
-            synchronized (this.b) {
-                if (this.k) {
-                    ve3Var.release();
-                } else {
-                    boolean z2 = ve3Var.shouldBeSkipped;
-                    int i2 = this.m;
-                    if (z2) {
-                        this.m = i2 + 1;
-                        ve3Var.release();
-                    } else {
-                        ve3Var.skippedOutputBufferCount = i2;
-                        this.m = 0;
-                        this.d.addLast(ve3Var);
-                        b5b b5bVar = this.p;
-                        Executor executor = this.o;
-                        if (b5bVar != null && executor != null) {
-                            executor.execute(b5bVar);
-                        }
-                    }
-                }
-                n(te3Var, true);
-            }
-            return true;
-        }
-    }
-
-    @Override // oe3
-    /* renamed from: k, reason: merged with bridge method [inline-methods] */
-    public final ve3 c() {
-        synchronized (this.b) {
-            re3 re3Var = this.j;
-            if (re3Var != null) {
-                throw re3Var;
-            }
-            if (this.d.isEmpty()) {
-                return null;
-            }
-            return (ve3) this.d.removeFirst();
-        }
-    }
-
-    public final boolean l(long j) {
-        boolean z;
-        synchronized (this.b) {
-            long j2 = this.n;
-            z = j2 == -9223372036854775807L || j >= j2;
-        }
-        return z;
-    }
-
-    @Override // oe3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final void e(te3 te3Var) {
-        synchronized (this.b) {
-            re3 re3Var = this.j;
-            if (re3Var != null) {
-                throw re3Var;
-            }
-            i4h.f(te3Var == this.i);
-            this.c.addLast(te3Var);
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-            this.i = null;
-        }
-    }
-
-    public final void n(te3 te3Var, boolean z) {
-        te3Var.clear();
-        int i = this.g;
-        this.g = i + 1;
-        this.e[i] = te3Var;
-        b5b b5bVar = this.q;
-        Executor executor = this.o;
-        if (!z || b5bVar == null || executor == null) {
+    public static void N(View view, int i, int i2) {
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        if (layoutParams.width == i && layoutParams.height == i2 && view.getWidth() == i && view.getHeight() == i2) {
             return;
         }
-        executor.execute(b5bVar);
+        layoutParams.width = i;
+        layoutParams.height = i2;
+        view.requestLayout();
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_30));
+        view.layout(view.getLeft(), view.getTop(), view.getLeft() + i, view.getTop() + i2);
     }
 
-    public final void o(ve3 ve3Var) {
-        synchronized (this.b) {
-            ve3Var.clear();
-            ve3[] ve3VarArr = this.f;
-            int i = this.h;
-            this.h = i + 1;
-            ve3VarArr[i] = ve3Var;
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
+    public final void E() {
+        if (this.P != null) {
+            Drawable drawable = this.b;
+            int i = ((drawable instanceof lu7) && ((lu7) drawable).l() && this.w == null && this.d == null && this.O == null) ? 2 : 0;
+            if (this.P.getLayerType() != i) {
+                this.P.setLayerType(i, null);
             }
         }
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [b5b] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [b5b] */
-    public final void p(final ne3 ne3Var, Executor executor) {
-        synchronized (this.b) {
-            this.o = executor;
-            final byte b = 0;
-            this.p = new Runnable() { // from class: b5b
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    ne3 ne3Var2 = ne3Var;
-                    switch (b2) {
-                        case 0:
-                            ne3Var2.b();
-                            break;
-                        default:
-                            ne3Var2.c();
-                            break;
-                    }
+    public final void F() {
+        if (this.e || this.c) {
+            if (this.w == null) {
+                i1f i1fVar = new i1f(getContext());
+                this.w = i1fVar;
+                i1fVar.n = new vja(this, (byte) 7);
+                if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+                    i1f i1fVar2 = this.w;
+                    int measuredWidth = getMeasuredWidth();
+                    int measuredHeight = getMeasuredHeight();
+                    i1fVar2.getClass();
+                    this.H = i1f.a(measuredWidth, measuredHeight);
                 }
-            };
-            final byte b2 = 1;
-            this.q = new Runnable() { // from class: b5b
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    ne3 ne3Var2 = ne3Var;
-                    switch (b22) {
-                        case 0:
-                            ne3Var2.b();
-                            break;
-                        default:
-                            ne3Var2.c();
-                            break;
-                    }
-                }
-            };
+            }
+            if (!this.J) {
+                this.w.b(true);
+            }
+        } else {
+            i1f i1fVar3 = this.w;
+            if (i1fVar3 != null) {
+                i1fVar3.b(false);
+                this.w = null;
+                this.H = 1.0f;
+                this.x = 0.0f;
+                this.y = 0.0f;
+            }
+        }
+        an.h3(this.V);
+    }
+
+    public final void G(Canvas canvas) {
+        if (this.P != null && fqd.E1 && gl6.e(32)) {
+            if (this.O == null) {
+                b6b b6bVar = new b6b(1);
+                this.O = b6bVar;
+                b6bVar.g = -1;
+                b6bVar.c();
+            }
+            this.O.b(canvas, this.P);
         }
     }
 
-    public final void q(int i) {
-        int i2 = this.g;
-        te3[] te3VarArr = this.e;
-        i4h.q(i2 == te3VarArr.length);
-        for (te3 te3Var : te3VarArr) {
-            te3Var.b(i);
+    public boolean H() {
+        return !(this instanceof ki1);
+    }
+
+    public boolean I() {
+        return !(this instanceof ki1);
+    }
+
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.a;
+        getWindowVisibleDisplayFrame(rect);
+        if (rect.bottom == 0 && rect.top == 0) {
+            return 0;
+        }
+        int max = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? an.m : 0)) - an.s1(rootView)) - (rect.bottom - rect.top));
+        this.f = max;
+        return max;
+    }
+
+    public void K() {
+        if (this.w != null) {
+            this.H = i1f.a(getMeasuredWidth(), getMeasuredHeight());
+        }
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.f = J();
+        Point point = an.q;
+        post(new hj8((byte) 11, (Object) this, point.x > point.y));
+    }
+
+    public final void O(Drawable drawable) {
+        if (this.b == drawable) {
+            return;
+        }
+        if (this.P == null) {
+            z4b z4bVar = new z4b(this, getContext(), (byte) 0);
+            this.P = z4bVar;
+            addView(z4bVar, 0, hyg.c(-1.0f, -1));
+            a5b a5bVar = new a5b(this, getContext());
+            this.Q = a5bVar;
+            addView(a5bVar, 1, new FrameLayout.LayoutParams(0, 0, 51));
+            this.R = this.Q.a;
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof lu7) {
+            ((lu7) drawable2).s(null);
+            ((lu7) this.b).r(null);
+        }
+        if (drawable instanceof lu7) {
+            lu7 lu7Var = (lu7) drawable;
+            lu7Var.t(this.P);
+            lu7Var.s(this.V);
+            lu7Var.r(this.R);
+        }
+        if (this.S) {
+            Drawable drawable3 = this.b;
+            if (drawable3 instanceof wb2) {
+                ((wb2) drawable3).g(this.P);
+            }
+        }
+        this.b = drawable;
+        if (this.S && (drawable instanceof wb2)) {
+            ((wb2) drawable).f(this.P);
+        }
+        if (this.S) {
+            Drawable drawable4 = this.b;
+            if (drawable4 instanceof lu7) {
+                ((lu7) drawable4).n();
+            }
+        }
+        if (this.S) {
+            Drawable drawable5 = this.b;
+            if (drawable5 instanceof lu7) {
+                ((lu7) drawable5).m();
+            }
+        }
+        M(this.b);
+        F();
+        this.P.invalidate();
+        E();
+    }
+
+    public boolean P() {
+        return !(this instanceof zla);
+    }
+
+    public Drawable getBackgroundImage() {
+        return this.b;
+    }
+
+    public int getBackgroundSizeY() {
+        return getMeasuredHeight() - (this.b instanceof wb2 ? this.I : 0);
+    }
+
+    public int getBackgroundTranslationY() {
+        Drawable drawable = this.b;
+        if (drawable instanceof lu7) {
+            return this.I;
+        }
+        if (drawable instanceof wb2) {
+            return this.I;
+        }
+        return 0;
+    }
+
+    public int getBottomPadding() {
+        return 0;
+    }
+
+    public int getHeightWithKeyboard() {
+        return getMeasuredHeight() + this.f;
+    }
+
+    public int getIndexAboveBackground() {
+        View childAt;
+        int i = 0;
+        while (i < getChildCount() && (childAt = getChildAt(i)) != null && (childAt == this.P || childAt == this.Q)) {
+            i++;
+        }
+        return i;
+    }
+
+    public int getKeyboardHeight() {
+        return this.f;
+    }
+
+    public Drawable getNewDrawable() {
+        return fqd.r0();
+    }
+
+    public boolean getNewDrawableMotion() {
+        return fqd.f0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.S = true;
+        Drawable drawable = this.b;
+        if (drawable instanceof lu7) {
+            ((lu7) drawable).s(this.V);
+            E();
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof wb2) {
+            ((wb2) drawable2).f(this.P);
+        }
+        Drawable drawable3 = this.b;
+        if (drawable3 instanceof lu7) {
+            ((lu7) drawable3).m();
+        }
+        Drawable drawable4 = this.d;
+        if (drawable4 instanceof wb2) {
+            ((wb2) drawable4).f(this.P);
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof lu7) {
+            ((lu7) drawable5).m();
         }
     }
 
-    @Override // oe3
-    public void release() {
-        synchronized (this.b) {
-            this.l = true;
-            this.b.notify();
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.S = false;
+        Drawable drawable = this.b;
+        if (drawable instanceof lu7) {
+            ((lu7) drawable).s(null);
         }
-        try {
-            this.a.join();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof wb2) {
+            ((wb2) drawable2).g(this.P);
         }
+        Drawable drawable3 = this.d;
+        if (drawable3 instanceof wb2) {
+            ((wb2) drawable3).g(this.P);
+        }
+        Drawable drawable4 = this.b;
+        if (drawable4 instanceof lu7) {
+            ((lu7) drawable4).n();
+        }
+        Drawable drawable5 = this.d;
+        if (drawable5 instanceof lu7) {
+            ((lu7) drawable5).n();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setBackgroundTranslation(int i) {
+        if (i != this.I) {
+            this.I = i;
+            z4b z4bVar = this.P;
+            if (z4bVar != null) {
+                z4bVar.invalidate();
+            }
+        }
+    }
+
+    public void setBottomClip(int i) {
+        if (i != this.h) {
+            this.h = i;
+            z4b z4bVar = this.P;
+            if (z4bVar != null) {
+                z4bVar.invalidate();
+            }
+        }
+    }
+
+    public void setDelegate(b5b b5bVar) {
+        this.n = b5bVar;
+    }
+
+    public void setEmojiKeyboardHeight(int i) {
+        if (this.M != i) {
+            this.M = i;
+            z4b z4bVar = this.P;
+            if (z4bVar != null) {
+                z4bVar.invalidate();
+            }
+        }
+    }
+
+    public void setOccupyStatusBar(boolean z) {
+        this.s = z;
+    }
+
+    public void setSkipBackgroundDrawing(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            z4b z4bVar = this.P;
+            if (z4bVar != null) {
+                z4bVar.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == getBackgroundImage() || super.verifyDrawable(drawable);
+    }
+
+    public void L() {
+    }
+
+    @Override // ypd
+    public void updateColors() {
+    }
+
+    public void M(Drawable drawable) {
+    }
+
+    @Override // ypd
+    public void addColorKeys(HashSet hashSet) {
     }
 }

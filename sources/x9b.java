@@ -1,278 +1,76 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Rect;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import android.widget.PopupWindow;
-import android.widget.TextView;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class x9b extends rf7 implements PopupWindow.OnDismissListener, View.OnKeyListener {
-    public ag7 H;
-    public ViewTreeObserver I;
-    public boolean J;
-    public boolean K;
-    public int L;
-    public boolean N;
-    public final Context b;
-    public final hf7 c;
-    public final ef7 d;
-    public final boolean e;
-    public final int f;
-    public final int h;
-    public final zf7 n;
-    public sf7 w;
-    public View x;
-    public View y;
-    public final tr r = new tr(this, 6);
-    public final ke s = new ke(this, 19);
-    public int M = 0;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x9b implements ege {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hdb b;
+    public final /* synthetic */ c98[] c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
 
-    public x9b(Context context, hf7 hf7Var, View view, int i, boolean z) {
-        this.b = context;
-        this.c = hf7Var;
-        this.e = z;
-        this.d = new ef7(hf7Var, LayoutInflater.from(context), z, R.layout.abc_popup_menu_item_layout);
-        this.h = i;
-        Resources resources = context.getResources();
-        this.f = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
-        this.x = view;
-        this.n = new zf7(context, null, i);
-        hf7Var.b(this, context);
+    public /* synthetic */ x9b(hdb hdbVar, c98[] c98VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = hdbVar;
+        this.c = c98VarArr;
+        this.d = tL_starGiftUnique;
     }
 
-    @Override // a3b
-    public final boolean a() {
-        return !this.J && this.n.S.isShowing();
-    }
-
-    @Override // bg7
-    public final boolean b(byb bybVar) {
-        boolean z;
-        if (bybVar.hasVisibleItems()) {
-            uf7 uf7Var = new uf7(this.b, bybVar, this.y, this.e, this.h, 0);
-            ag7 ag7Var = this.H;
-            uf7Var.h = ag7Var;
-            rf7 rf7Var = uf7Var.i;
-            if (rf7Var != null) {
-                rf7Var.h(ag7Var);
-            }
-            int size = bybVar.f.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    z = false;
+    @Override // ege
+    public final void a(Object obj) {
+        byte b = this.a;
+        c98[] c98VarArr = this.c;
+        hdb hdbVar = this.b;
+        Long l = (Long) obj;
+        switch (b) {
+            case 0:
+                c98VarArr[0].dismiss();
+                Context context = hdbVar.getContext();
+                int i = hdbVar.a;
+                long longValue = l.longValue();
+                bqd bqdVar = hdbVar.K0;
+                y71 y71Var = hdbVar.e2;
+                Objects.requireNonNull(y71Var);
+                sh7 sh7Var = new sh7(y71Var, (byte) 8);
+                w51 j = hdbVar.j();
+                n9b n9bVar = new n9b(hdbVar, (byte) 11);
+                HashMap hashMap = w88.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    wdd wddVar = new wdd();
+                    wddVar.slug = tL_starGiftUnique.slug;
+                    wddVar.amount = longValue;
+                    String j2 = w88.j(tL_starGiftUnique);
+                    w88.s(context, i, wddVar, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, bqdVar, sh7Var, j, new l88(longValue, tL_starGiftUnique, context, i, bqdVar, j2, n9bVar), null);
                     break;
                 }
-                MenuItem item = bybVar.getItem(i);
-                if (item.isVisible() && item.getIcon() != null) {
-                    z = true;
+                break;
+            default:
+                c98VarArr[0].dismiss();
+                Context context2 = hdbVar.getContext();
+                int i2 = hdbVar.a;
+                long longValue2 = l.longValue();
+                bqd bqdVar2 = hdbVar.K0;
+                y71 y71Var2 = hdbVar.e2;
+                Objects.requireNonNull(y71Var2);
+                sh7 sh7Var2 = new sh7(y71Var2, (byte) 8);
+                w51 j3 = hdbVar.j();
+                n9b n9bVar2 = new n9b(hdbVar, (byte) 9);
+                HashMap hashMap2 = w88.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    wdd wddVar2 = new wdd();
+                    wddVar2.slug = tL_starGiftUnique2.slug;
+                    wddVar2.amount = longValue2;
+                    w88.s(context2, i2, wddVar2, Boolean.TRUE, bqdVar2, sh7Var2, j3, new l88(tL_starGiftUnique2, longValue2, context2, i2, bqdVar2, w88.j(tL_starGiftUnique2), n9bVar2), null);
                     break;
                 }
-                i++;
-            }
-            uf7Var.g = z;
-            rf7 rf7Var2 = uf7Var.i;
-            if (rf7Var2 != null) {
-                rf7Var2.o(z);
-            }
-            uf7Var.j = this.w;
-            this.w = null;
-            this.c.c(false);
-            zf7 zf7Var = this.n;
-            int i2 = zf7Var.f;
-            int n = zf7Var.n();
-            int i3 = this.M;
-            View view = this.x;
-            WeakHashMap weakHashMap = sne.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i2 += this.x.getWidth();
-            }
-            if (!uf7Var.b()) {
-                if (uf7Var.e != null) {
-                    uf7Var.d(i2, n, true, true);
-                }
-            }
-            ag7 ag7Var2 = this.H;
-            if (ag7Var2 != null) {
-                ag7Var2.C0(bybVar);
-            }
-            return true;
+                break;
         }
-        return false;
-    }
-
-    @Override // bg7
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // a3b
-    public final ly3 d() {
-        return this.n.c;
-    }
-
-    @Override // a3b
-    public final void dismiss() {
-        if (a()) {
-            this.n.dismiss();
-        }
-    }
-
-    @Override // bg7
-    public final void e(hf7 hf7Var, boolean z) {
-        if (hf7Var == this.c) {
-            dismiss();
-            ag7 ag7Var = this.H;
-            if (ag7Var != null) {
-                ag7Var.e(hf7Var, z);
-            }
-        }
-    }
-
-    @Override // a3b
-    public final void f() {
-        View view;
-        if (a()) {
-            return;
-        }
-        if (this.J || (view = this.x) == null) {
-            dld.b("StandardMenuPopup cannot be used without an anchor");
-            return;
-        }
-        this.y = view;
-        zf7 zf7Var = this.n;
-        mr mrVar = zf7Var.S;
-        mr mrVar2 = zf7Var.S;
-        mrVar.setOnDismissListener(this);
-        zf7Var.J = this;
-        zf7Var.R = true;
-        mrVar2.setFocusable(true);
-        View view2 = this.y;
-        boolean z = this.I == null;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        this.I = viewTreeObserver;
-        if (z) {
-            viewTreeObserver.addOnGlobalLayoutListener(this.r);
-        }
-        view2.addOnAttachStateChangeListener(this.s);
-        zf7Var.I = view2;
-        zf7Var.x = this.M;
-        boolean z2 = this.K;
-        Context context = this.b;
-        ef7 ef7Var = this.d;
-        if (!z2) {
-            this.L = rf7.m(ef7Var, context, this.f);
-            this.K = true;
-        }
-        zf7Var.q(this.L);
-        mrVar2.setInputMethodMode(2);
-        Rect rect = this.a;
-        zf7Var.Q = rect != null ? new Rect(rect) : null;
-        zf7Var.f();
-        ly3 ly3Var = zf7Var.c;
-        ly3Var.setOnKeyListener(this);
-        if (this.N) {
-            hf7 hf7Var = this.c;
-            if (hf7Var.m != null) {
-                FrameLayout frameLayout = (FrameLayout) LayoutInflater.from(context).inflate(R.layout.abc_popup_menu_header_item_layout, (ViewGroup) ly3Var, false);
-                TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
-                if (textView != null) {
-                    textView.setText(hf7Var.m);
-                }
-                frameLayout.setEnabled(false);
-                ly3Var.addHeaderView(frameLayout, null, false);
-            }
-        }
-        zf7Var.o(ef7Var);
-        zf7Var.f();
-    }
-
-    @Override // bg7
-    public final void h(ag7 ag7Var) {
-        this.H = ag7Var;
-    }
-
-    @Override // bg7
-    public final void j() {
-        this.K = false;
-        ef7 ef7Var = this.d;
-        if (ef7Var != null) {
-            ef7Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override // rf7
-    public final void n(View view) {
-        this.x = view;
-    }
-
-    @Override // rf7
-    public final void o(boolean z) {
-        this.d.c = z;
-    }
-
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.J = true;
-        this.c.c(true);
-        ViewTreeObserver viewTreeObserver = this.I;
-        if (viewTreeObserver != null) {
-            if (!viewTreeObserver.isAlive()) {
-                this.I = this.y.getViewTreeObserver();
-            }
-            this.I.removeGlobalOnLayoutListener(this.r);
-            this.I = null;
-        }
-        this.y.removeOnAttachStateChangeListener(this.s);
-        sf7 sf7Var = this.w;
-        if (sf7Var != null) {
-            sf7Var.onDismiss();
-        }
-    }
-
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() != 1 || i != 82) {
-            return false;
-        }
-        dismiss();
-        return true;
-    }
-
-    @Override // rf7
-    public final void p(int i) {
-        this.M = i;
-    }
-
-    @Override // rf7
-    public final void q(int i) {
-        this.n.f = i;
-    }
-
-    @Override // rf7
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.w = (sf7) onDismissListener;
-    }
-
-    @Override // rf7
-    public final void s(boolean z) {
-        this.N = z;
-    }
-
-    @Override // rf7
-    public final void t(int i) {
-        this.n.k(i);
     }
 }

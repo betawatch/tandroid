@@ -1,53 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes3.dex */
 public final class toc extends TLObject {
-    public byte[] body;
-    public String destination;
-    private int flags;
-    public soc init_state;
-    public int mode;
-    public long value;
-
-    public static toc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (toc) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxMessage", -2003007979 != i ? null : new toc(), inputSerializedData, i, z);
-    }
+    public ArrayList<TLRPC.User> users;
+    public ArrayList<TL_stories.StoryViews> views;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.starGiftOnchainOfferTxMessage";
+        return "stories.storyViews";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.destination = inputSerializedData.readString(z);
-        this.value = inputSerializedData.readInt64(z);
-        this.mode = inputSerializedData.readInt32(z);
-        this.body = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.init_state = (soc) TLObject.TLdeserialize("payments.starGiftOnchainOfferTxInitState", 148300917 != readInt32 ? null : new soc(), inputSerializedData, readInt32, z);
-        }
+        this.views = Vector.deserialize(inputSerializedData, new foc((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2003007979);
-        int flag = TLObject.setFlag(this.flags, 1, this.init_state != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.destination);
-        outputSerializedData.writeInt64(this.value);
-        outputSerializedData.writeInt32(this.mode);
-        outputSerializedData.writeByteArray(this.body);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.init_state.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-560009955);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

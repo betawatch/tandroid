@@ -1,94 +1,96 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class tua extends ImageSpan {
-    public static u6e b;
-    public final /* synthetic */ byte a = 1;
+public final class tua {
+    public ar9 a;
+    public uq9 b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public Paint f;
+    public Paint g;
+    public kua h;
+    public float i;
+    public float j;
+    public sua k;
+    public pua l;
+    public ArrayList m;
+    public ArrayList n;
+    public Matrix o;
+    public float[] p;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tua() {
-        super(r0, 0);
-        u6e u6eVar = b;
-        if (u6eVar == null) {
-            u6eVar = new u6e(ord.i2);
-            b = u6eVar;
-        }
-        float textSize = ord.i2.getTextSize() * 0.89f;
-        int i = (int) (0.02f * textSize);
-        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = f5 - f3;
+        float f8 = f6 - f4;
+        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
+        float f9 = ((f7 * max) + f3) - f;
+        float f10 = ((max * f8) + f4) - f2;
+        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = getDrawable();
-                canvas.save();
-                int i6 = paint.getFontMetricsInt().descent;
-                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
-                if (qo6.a0) {
-                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
-                }
-                drawable.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                break;
-        }
+    public final void b(Canvas canvas, w4b w4bVar, sua suaVar) {
+        float width = (suaVar.d / w4bVar.a) * canvas.getWidth();
+        float height = (suaVar.e / w4bVar.b) * canvas.getHeight();
+        float M = an.M(5.0f);
+        boolean z = suaVar.a;
+        canvas.drawCircle(width, height, M, z ? this.d : this.f);
+        canvas.drawCircle((suaVar.d / w4bVar.a) * canvas.getWidth(), (suaVar.e / w4bVar.b) * canvas.getHeight(), an.M(5.0f), z ? this.e : this.g);
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                Rect bounds = getDrawable().getBounds();
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.descent;
-                    int i4 = fontMetricsInt2.ascent;
-                    int i5 = ((i3 - i4) / 2) + i4;
-                    int i6 = (bounds.bottom - bounds.top) / 2;
-                    int i7 = i5 - i6;
-                    fontMetricsInt.ascent = i7;
-                    fontMetricsInt.top = i7;
-                    int i8 = i5 + i6;
-                    fontMetricsInt.bottom = i8;
-                    fontMetricsInt.descent = i8;
-                }
-                return bounds.right;
-            default:
-                return getDrawable().getBounds().width();
+    public final void c(float f, float f2, boolean z) {
+        float[] fArr = this.p;
+        fArr[0] = f;
+        fArr[1] = f2;
+        d(z);
+    }
+
+    public final void d(boolean z) {
+        float[] fArr = this.p;
+        kua kuaVar = this.h;
+        if (kuaVar != null) {
+            float f = kuaVar.h;
+            if (f != 0.0f) {
+                float f2 = fArr[0] - kuaVar.b;
+                fArr[0] = f2;
+                fArr[1] = fArr[1] - kuaVar.c;
+                double d = f * (z ? -1 : 1);
+                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
+                float d2 = (float) g09.d(d, fArr[1], Math.sin(d) * fArr[0]);
+                kua kuaVar2 = this.h;
+                fArr[0] = cos + kuaVar2.b;
+                fArr[1] = d2 + kuaVar2.c;
+            }
         }
     }
 
-    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 1:
-                float textSize = textPaint.getTextSize() * 0.89f;
-                int i = (int) (0.02f * textSize);
-                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-                super.updateDrawState(textPaint);
-                break;
-            default:
-                super.updateDrawState(textPaint);
-                break;
+    public final void e() {
+        kua kuaVar;
+        ar9 ar9Var = this.a;
+        if (ar9Var == null || ar9Var.getPainting() == null || (kuaVar = this.h) == null) {
+            return;
         }
-    }
-
-    public /* synthetic */ tua(Drawable drawable) {
-        super(drawable);
+        kuaVar.f = ar9Var.getCurrentWeight();
+        cd8 painting = ar9Var.getPainting();
+        kua kuaVar2 = this.h;
+        int currentColor = ar9Var.getCurrentColor();
+        if (kuaVar2 == null) {
+            painting.getClass();
+        } else if (painting.r != null) {
+            painting.f.f(new nf5((Object) painting, (Object) kuaVar2, currentColor, (byte) 24));
+        }
+        this.m.clear();
+        this.n.clear();
+        this.h = null;
+        zq9 zq9Var = ar9Var.a;
+        if (zq9Var != null) {
+            zq9Var.J();
+        }
+        ar9Var.e.z = true;
     }
 }

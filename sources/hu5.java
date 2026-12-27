@@ -1,55 +1,56 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class hu5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final gu5 a = new gu5();
-    public boolean c = false;
-    public re d = new re((byte) 1);
+public final class hu5 extends ju5 {
+    public final hu5 e;
+    public ArrayList f;
 
-    public hu5(Pattern pattern) {
-        this.b = pattern;
+    public hu5(String str, int i, Map map, hu5 hu5Var) {
+        super(i, str, map);
+        this.e = hu5Var;
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        re reVar = this.d;
-        StringBuilder sb = (StringBuilder) reVar.c;
-        if (reVar.b != 0) {
-            sb.append('\n');
-        }
-        sb.append(charSequence);
-        reVar.b++;
-        Pattern pattern = this.b;
-        if (pattern == null || !pattern.matcher(charSequence).find()) {
+    @Override // ju5
+    public final Map a() {
+        return this.c;
+    }
+
+    public final void b(int i) {
+        if (this.d > -1) {
             return;
         }
-        this.c = true;
-    }
-
-    @Override // x1
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override // x1
-    public final en0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final zo2 h(cw3 cw3Var) {
-        if (this.c) {
-            return null;
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((hu5) obj).b(i);
+            }
         }
-        if (cw3Var.h && this.b == null) {
-            return null;
-        }
-        return zo2.a(cw3Var.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        hu5 hu5Var = this.e;
+        sb.append(hu5Var != null ? hu5Var.a : null);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

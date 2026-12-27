@@ -1,61 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class cgf extends sb5 {
-    public final bgf F;
+public final class cgf extends c4 {
+    public static final Parcelable.Creator<cgf> CREATOR = new kff(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public vt d;
+    public int e;
+    public nkf f;
+    public double h;
 
-    public cgf(Context context, Looper looper, tl4 tl4Var, bgf bgfVar, yb5 yb5Var, zb5 zb5Var) {
-        super(68, tl4Var, yb5Var, zb5Var, context, looper);
-        bgfVar = bgfVar == null ? bgf.c : bgfVar;
-        l8b l8bVar = new l8b((byte) 14, false);
-        l8bVar.b = Boolean.FALSE;
-        bgf bgfVar2 = bgf.c;
-        bgfVar.getClass();
-        l8bVar.b = Boolean.valueOf(bgfVar.a);
-        l8bVar.c = bgfVar.b;
-        l8bVar.c = wff.a();
-        this.F = new bgf(l8bVar);
-    }
-
-    @Override // aj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof egf ? (egf) queryLocalInterface : new egf(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        if (!(obj instanceof cgf)) {
+            return false;
+        }
+        cgf cgfVar = (cgf) obj;
+        if (this.a == cgfVar.a && this.b == cgfVar.b && this.c == cgfVar.c && og1.d(this.d, cgfVar.d) && this.e == cgfVar.e) {
+            nkf nkfVar = this.f;
+            if (og1.d(nkfVar, nkfVar) && this.h == cgfVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // aj0
-    public final Bundle h() {
-        bgf bgfVar = this.F;
-        bgfVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", bgfVar.a);
-        bundle.putString("log_session_id", bgfVar.b);
-        return bundle;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
     }
 
-    @Override // aj0
-    public final int i() {
-        return 12800000;
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        double d = this.a;
+        s4h.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        s4h.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        s4h.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        s4h.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        s4h.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        s4h.s(parcel, r);
     }
 }

@@ -1,42 +1,52 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eq6 implements gy2 {
+public final /* synthetic */ class eq6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lq6 b;
+    public final /* synthetic */ jq6 b;
+    public final /* synthetic */ iq6 c;
 
-    public /* synthetic */ eq6(lq6 lq6Var, byte b) {
+    public /* synthetic */ eq6(jq6 jq6Var, iq6 iq6Var, byte b) {
         this.a = b;
-        this.b = lq6Var;
+        this.b = jq6Var;
+        this.c = iq6Var;
     }
 
-    @Override // gy2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lq6 lq6Var = this.b;
+        iq6 iq6Var = this.c;
+        jq6 jq6Var = this.b;
         switch (b) {
             case 0:
-                lq6Var.m((Location) obj);
+                ArrayList arrayList = jq6Var.M;
+                arrayList.remove(iq6Var);
+                jq6Var.N.l(iq6Var.a);
+                if (arrayList.isEmpty()) {
+                    jq6.s();
+                }
+                q28.e().k(q28.M4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = jq6Var.M;
+                arrayList2.remove(iq6Var);
+                jq6Var.N.l(iq6Var.a);
+                if (arrayList2.isEmpty()) {
+                    jq6.s();
+                }
+                q28.e().k(q28.M4, new Object[0]);
                 break;
             default:
-                Integer num = (Integer) obj;
-                lq6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new lfe((byte) 25, lq6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new fq6(lq6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new cq6(lq6Var, (byte) 3));
-                    break;
+                ArrayList arrayList3 = jq6Var.M;
+                arrayList3.remove(iq6Var);
+                jq6Var.N.l(iq6Var.a);
+                if (arrayList3.isEmpty()) {
+                    jq6.s();
                 }
+                q28.e().k(q28.M4, new Object[0]);
                 break;
         }
     }

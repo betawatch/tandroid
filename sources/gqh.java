@@ -1,29 +1,13 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class gqh implements eqh {
-    public final ArrayList a;
+public abstract class gqh {
+    public static final /* synthetic */ int a = 0;
 
-    public gqh(Context context, yph yphVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        yphVar.getClass();
-        arrayList.add(new qqh(context, yphVar));
-    }
-
-    @Override // eqh
-    public final void a(rz rzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((eqh) obj).a(rzVar);
+    static {
+        try {
+        } catch (Exception unused) {
         }
     }
 }

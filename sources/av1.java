@@ -1,80 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class av1 extends xi7 {
-    public final /* synthetic */ rx1 L;
+public final class av1 extends UndoView {
+    public final /* synthetic */ byte n0 = 1;
+    public final /* synthetic */ Object o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public av1(rx1 rx1Var, Context context, rx1 rx1Var2, go0 go0Var, zh7 zh7Var, TLRPC.User user, TLRPC.Chat chat, int i, ti7 ti7Var, int i2, boolean z) {
-        super(context, rx1Var2, go0Var, zh7Var, user, chat, i, ti7Var, i2, z);
-        this.L = rx1Var;
+    public av1(qx1 qx1Var, Activity activity, qx1 qx1Var2, bqd bqdVar) {
+        super(activity, qx1Var2, true, bqdVar);
+        this.o0 = qx1Var;
     }
 
-    @Override // xi7
-    public final void b() {
-        vh7 vh7Var;
-        gx1 gx1Var;
-        rx1 rx1Var = this.L;
-        gx1 gx1Var2 = rx1Var.I5;
-        if (gx1Var2 == null || (vh7Var = gx1Var2.a) == null || !((gx1Var = rx1Var.C5.d) == null || gx1Var.a == null || vh7Var.i1() == rx1Var.C5.d.a.i1())) {
-            rx1Var.I5 = rx1Var.C5.d;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void b(CharacterStyle characterStyle) {
+        switch (this.n0) {
+            case 0:
+                ((qx1) this.o0).t6(characterStyle, false, null, null);
+                break;
         }
     }
 
-    @Override // xi7
-    public final void c(boolean z) {
-        int i;
-        boolean z2;
-        xh7 xh7Var;
-        a(false);
-        rx1 rx1Var = this.L;
-        zh7 zh7Var = rx1Var.C5;
-        if (zh7Var != null) {
-            if (!z) {
-                rx1Var.J5 = true;
-            }
-            xh7 xh7Var2 = zh7Var.b;
-            if (xh7Var2 != null) {
-                int size = xh7Var2.e.size();
-                i = 0;
-                z2 = false;
-                for (int i2 = 0; i2 < size; i2++) {
-                    vh7 vh7Var = (vh7) rx1Var.C5.b.e.get(i2);
-                    if (vh7Var.O4()) {
-                        i = 3;
-                    } else if (vh7Var.e4()) {
-                        if (i != 2) {
-                            i = vh7Var.k4() ? 2 : 1;
-                        }
-                    } else if (vh7Var.L3()) {
-                        z2 = true;
-                    }
-                    rx1Var.t6[0].put(vh7Var.i1(), vh7Var);
-                }
-            } else {
-                i = 0;
-                z2 = false;
-            }
-            Bundle k = kl4.k(3, "onlySelect", "dialogsType", true);
-            k.putBoolean("quote", !z);
-            boolean z3 = (z || (xh7Var = rx1Var.C5.a) == null || xh7Var.e.isEmpty() || rx1Var.C5.d != null) ? false : true;
-            k.putBoolean("reply_to", z3);
-            if (z3) {
-                rx1Var.hb(k, (vh7) rx1Var.C5.a.e.get(0));
-            }
-            k.putInt("hasPoll", i);
-            k.putBoolean("hasInvoice", z2);
-            xh7 xh7Var3 = rx1Var.C5.b;
-            k.putInt("messagesCount", xh7Var3 != null ? xh7Var3.e.size() : 0);
-            k.putBoolean("canSelectTopics", true);
-            zp3 zp3Var = new zp3(k);
-            zp3Var.H2 = rx1Var;
-            rx1Var.presentFragment(zp3Var);
+    @Override // org.telegram.ui.Components.UndoView, android.view.View
+    public final void invalidate() {
+        switch (this.n0) {
+            case 1:
+                super.invalidate();
+                ((ij5) this.o0).invalidate();
+                break;
+            default:
+                super.invalidate();
+                break;
         }
+    }
+
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        int i2;
+        switch (this.n0) {
+            case 0:
+                xt1 xt1Var = ((qx1) this.o0).q2;
+                setAdditionalTranslationY((xt1Var == null || !(((i2 = xt1Var.a0) == 1 || i2 == 3) && xt1Var.W)) ? 0.0f : an.M(xt1Var.getStyleHeight()));
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                break;
+            default:
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public av1(ij5 ij5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.o0 = ij5Var;
     }
 }

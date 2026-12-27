@@ -1,444 +1,80 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class end implements pf2 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-
-    public end(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    @Override // pf2
-    public final boolean B1(ao aoVar) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // pf2
-    public final yu8 K1() {
-        return null;
-    }
-
-    @Override // pf2
-    public final boolean L() {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean M1(long j) {
-        return this.a;
-    }
-
-    @Override // pf2
-    public final int O() {
-        return 0;
-    }
-
-    @Override // pf2
-    public final boolean O0(wf2 wf2Var, q9c q9cVar) {
-        return false;
-    }
-
-    @Override // pf2
-    public final String P0(wf2 wf2Var) {
-        return null;
-    }
-
-    @Override // pf2
-    public final int Q(wf2 wf2Var) {
-        return 0;
-    }
-
-    @Override // pf2
-    public final boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean S1(vh7 vh7Var) {
-        return true;
-    }
-
-    @Override // pf2
-    public final by1 T() {
-        return null;
-    }
-
-    @Override // pf2
-    public final boolean W1(wf2 wf2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean Y1(wf2 wf2Var) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // pf2
-    public final CharacterStyle b0(wf2 wf2Var) {
-        return null;
-    }
-
-    @Override // pf2
-    public final boolean d0() {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean h1(wf2 wf2Var, q9c q9cVar, boolean z) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // pf2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // pf2
-    public final /* synthetic */ boolean j1(vh7 vh7Var) {
-        return xr1.a(vh7Var);
-    }
-
-    @Override // pf2
-    public final boolean j2(wf2 wf2Var, vh7 vh7Var) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean k0(wf2 wf2Var, boolean z) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean k1(wf2 wf2Var, int i) {
-        return false;
-    }
-
-    @Override // pf2
-    public final rpd l2() {
-        return null;
-    }
-
-    @Override // pf2
-    public final boolean o0(wf2 wf2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // pf2
-    public final String u(long j) {
-        return qo6.M0(this.a ? this.b ? 2131743726 : 2131743734 : 2131743728, null);
-    }
-
-    @Override // pf2
-    public final boolean u0(wf2 wf2Var) {
-        return false;
-    }
-
-    @Override // pf2
-    public final int v0() {
-        return 0;
-    }
-
-    @Override // pf2
-    public final void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        g31.u(wf2Var.getContext(), str);
-    }
-
-    @Override // pf2
-    public final boolean x1() {
-        return false;
-    }
-
-    @Override // pf2
-    public final boolean y0(long j) {
-        return this.a && this.b;
-    }
-
-    @Override // pf2
-    public final void A1() {
-    }
-
-    @Override // pf2
-    public final void S0() {
-    }
-
-    @Override // pf2
-    public final void d2() {
-    }
-
-    @Override // pf2
-    public final void j() {
-    }
-
-    @Override // pf2
-    public final void k2() {
-    }
-
-    @Override // pf2
-    public final void q0() {
-    }
-
-    @Override // pf2
-    public final void r() {
-    }
-
-    @Override // pf2
-    public final void B(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void D0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void F(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void H1(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void J1(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void L0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void P(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void P1(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void Q0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void R(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void T0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void U(vh7 vh7Var) {
-    }
-
-    @Override // pf2
-    public final void W0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void Z(int i) {
-    }
-
-    @Override // pf2
-    public final void Z0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void e0(vh7 vh7Var) {
-    }
-
-    @Override // pf2
-    public final void e2(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void f0(String str) {
-    }
-
-    @Override // pf2
-    public final void g1(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void i0(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void m1(sh7 sh7Var) {
-    }
-
-    @Override // pf2
-    public final void m2(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void n(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void w1(wf2 wf2Var) {
-    }
-
-    @Override // pf2
-    public final void B0(wf2 wf2Var, boolean z) {
-    }
-
-    @Override // pf2
-    public final void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // pf2
-    public final void L1(String str, String str2) {
-    }
-
-    @Override // pf2
-    public final void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // pf2
-    public final void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // pf2
-    public final void W(wf2 wf2Var, vc8 vc8Var) {
-    }
-
-    @Override // pf2
-    public final void g0(wf2 wf2Var, int i) {
-    }
-
-    @Override // pf2
-    public final void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // pf2
-    public final void l1(wf2 wf2Var, boolean z) {
-    }
-
-    @Override // pf2
-    public final void r1(wf2 wf2Var, int i) {
-    }
-
-    @Override // pf2
-    public final void t0(wf2 wf2Var, long j) {
-    }
-
-    @Override // pf2
-    public final void y1(wf2 wf2Var, ct0 ct0Var) {
-    }
-
-    @Override // pf2
-    public final void E(wf2 wf2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // pf2
-    public final void F1(wf2 wf2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // pf2
-    public final void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // pf2
-    public final void M0(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void c2(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void f1(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void h2(wf2 wf2Var, boolean z, boolean z2) {
-    }
-
-    @Override // pf2
-    public final void n0(wf2 wf2Var, int i, int i2) {
-    }
-
-    @Override // pf2
-    public final void s1(wf2 wf2Var, boolean z, boolean z2) {
-    }
-
-    @Override // pf2
-    public final void w(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // pf2
-    public final void X(wf2 wf2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void p0(wf2 wf2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // pf2
-    public final void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // pf2
-    public final void H(wf2 wf2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // pf2
-    public final void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // pf2
-    public final void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // pf2
-    public final void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // pf2
-    public final void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2) {
+public final class end extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
+
+    public end(Context context, bqd bqdVar) {
+        super(context);
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        hrd.X(textView, fqd.A6, bqdVar);
+        g09.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((oo6.a0 ? 5 : 3) | 16);
+        addView(textView, hyg.d(-1, -1.0f, (oo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        setEnabled(z);
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            setAlpha(z ? 1.0f : 0.5f);
+        } else {
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(this, (Property<end, Float>) property, z ? 1.0f : 0.5f));
+        }
+    }
+
+    public final void b(int i, String str, boolean z) {
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        setWillNotDraw(!z && i == 0);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.b) {
+            canvas2 = canvas;
+            canvas2.drawLine(oo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        int i = this.c;
+        if (i != 0) {
+            d.setColor(i);
+            canvas2.drawCircle(oo6.a0 ? an.M(33.0f) : getMeasuredWidth() - an.M(33.0f), getMeasuredHeight() / 2, an.M(10.0f), d);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
     }
 }

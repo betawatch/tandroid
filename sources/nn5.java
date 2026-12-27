@@ -1,37 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nn5 implements ValueAnimator.AnimatorUpdateListener {
+public final class nn5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qn5 b;
+    public final /* synthetic */ on5 b;
 
-    public /* synthetic */ nn5(qn5 qn5Var, byte b) {
+    public /* synthetic */ nn5(on5 on5Var, byte b) {
         this.a = b;
-        this.b = qn5Var;
+        this.b = on5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qn5 qn5Var = this.b;
+        on5 on5Var = this.b;
         switch (b) {
             case 0:
-                qn5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qn5Var.invalidate();
+                on5Var.R0 = null;
+                on5Var.H.I = false;
+                nm5 nm5Var = on5Var.I;
+                if (nm5Var != null) {
+                    if (nm5Var.getParent() != null) {
+                        on5Var.removeView(on5Var.I);
+                        on5Var.I.e();
+                    }
+                    on5Var.I = null;
+                    break;
+                }
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                on5Var.N0 = null;
+                on5Var.M0 = 0.0f;
+                on5Var.invalidate();
                 break;
             default:
-                qn5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qn5Var.c = floatValue;
-                pl5 pl5Var = qn5Var.n0;
-                pl5Var.t3.setAlpha(1.0f - floatValue);
-                ik5 ik5Var = pl5Var.G1;
-                ik5Var.setAlpha((1.0f - pl5Var.S3.c) * (ik5Var.getTag() != null ? 1.0f : 0.0f));
-                pl5Var.u1(pl5Var.r2);
-                qn5Var.j();
+                on5Var.F0 = null;
+                on5Var.C0 = 1.0f;
+                on5Var.v0 = 0.0f;
+                on5Var.w0 = 0.0f;
+                on5Var.invalidate();
                 break;
         }
     }

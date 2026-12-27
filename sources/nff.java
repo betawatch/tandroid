@@ -1,72 +1,107 @@
 // default package
 
-import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nff extends c4 {
-    public static final Parcelable.Creator<nff> CREATOR = new bdf((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final nx2 c;
-    public final boolean d;
-    public final boolean e;
-
-    public nff(int i, IBinder iBinder, nx2 nx2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = nx2Var;
-        this.d = z;
-        this.e = z2;
+public abstract class nff extends o9f implements IInterface {
+    public nff() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
     }
 
-    public final boolean equals(Object obj) {
-        Object cqhVar;
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof nff)) {
-            return false;
-        }
-        nff nffVar = (nff) obj;
-        if (!this.c.equals(nffVar.c)) {
-            return false;
-        }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            cqhVar = null;
-        } else {
-            int i = f5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            cqhVar = queryLocalInterface instanceof yu5 ? (yu5) queryLocalInterface : new cqh(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = nffVar.b;
-        if (iBinder2 != null) {
-            int i2 = f5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof yu5 ? (yu5) queryLocalInterface2 : new cqh(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return a3h.a(cqhVar, obj2);
+    public void T(jng jngVar) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.f(parcel, 2, this.b);
-        g6h.k(parcel, 3, this.c, i);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        g6h.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        g6h.s(parcel, r);
+    public void U() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // o9f
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (i) {
+            case 2:
+                throw uwb.n(parcel);
+            case 3:
+                throw uwb.n(parcel);
+            case 4:
+                throw uwb.n(parcel);
+            case 5:
+                throw uwb.n(parcel);
+            case 6:
+                throw uwb.n(parcel);
+            case 7:
+                jng jngVar = (jng) krf.a(parcel, jng.CREATOR);
+                krf.b(parcel);
+                T(jngVar);
+                break;
+            case 8:
+                throw uwb.n(parcel);
+            case 9:
+                throw uwb.n(parcel);
+            case 10:
+                throw uwb.n(parcel);
+            case 11:
+                krf.b(parcel);
+                U();
+                break;
+            case 12:
+                throw uwb.n(parcel);
+            case 13:
+                throw uwb.n(parcel);
+            case 14:
+                throw uwb.n(parcel);
+            case 15:
+                throw uwb.n(parcel);
+            case 16:
+                throw uwb.n(parcel);
+            case 17:
+                throw uwb.n(parcel);
+            case 18:
+                throw uwb.n(parcel);
+            case 19:
+                throw uwb.n(parcel);
+            case 20:
+                throw uwb.n(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
+            default:
+                return false;
+            case 22:
+                throw uwb.n(parcel);
+            case 23:
+                throw uwb.n(parcel);
+            case 26:
+                throw uwb.n(parcel);
+            case 27:
+                throw uwb.n(parcel);
+            case 28:
+                throw uwb.n(parcel);
+            case 29:
+                throw uwb.n(parcel);
+            case q28.S /* 30 */:
+                throw uwb.n(parcel);
+            case 34:
+                throw uwb.n(parcel);
+            case 35:
+                throw uwb.n(parcel);
+            case 36:
+                throw uwb.n(parcel);
+            case 37:
+                throw uwb.n(parcel);
+            case 38:
+                throw uwb.n(parcel);
+            case 39:
+                throw uwb.n(parcel);
+            case 40:
+                throw uwb.n(parcel);
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

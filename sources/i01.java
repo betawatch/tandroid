@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class i01 extends Dialog {
     public final u01 a;
@@ -30,11 +30,11 @@ public final class i01 extends Dialog {
         v01 d = u01Var.d();
         g01 g01Var = new g01(this, getContext());
         this.c = g01Var;
-        paint.setColor(ord.v0(null, ord.U6, false));
+        paint.setColor(fqd.v0(null, fqd.U6, false));
         h01 h01Var = new h01(d);
         this.b = h01Var;
         setContentView(h01Var, new ViewGroup.LayoutParams(-1, -1));
-        h01Var.addView(g01Var, tzg.e(-1, -2, 80));
+        h01Var.addView(g01Var, hyg.e(-1, -2, 80));
         h01Var.setClipToPadding(false);
     }
 
@@ -47,7 +47,7 @@ public final class i01 extends Dialog {
                     h01 h01Var = i01Var.b;
                     View view = (View) h01Var.a;
                     an.F2(view);
-                    h01Var.addView(view, tzg.e(-1, -1, e38.D1));
+                    h01Var.addView(view, hyg.e(-1, -1, q28.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class i01 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
     }

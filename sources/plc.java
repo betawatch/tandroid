@@ -3,36 +3,36 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class plc extends TLObject {
-    public ArrayList<TLRPC.DialogFilter> filters;
-    private int flags;
-    public boolean tags_enabled;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class plc extends olc {
+    public ArrayList<Integer> dates;
+    public long hash;
+    public ArrayList<g8c> packs;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.dialogFilters";
+        return "messages.recentStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.tags_enabled = TLObject.hasFlag(readInt32, 1);
-        this.filters = Vector.deserialize(inputSerializedData, new fjc((byte) 11), z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.packs = Vector.deserialize(inputSerializedData, new qjd((byte) 21), z);
+        this.stickers = Vector.deserialize(inputSerializedData, new qid((byte) 24), z);
+        this.dates = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(718878489);
-        int flag = TLObject.setFlag(this.flags, 1, this.tags_enabled);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.filters);
+        outputSerializedData.writeInt32(-1999405994);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.stickers);
+        Vector.serializeInt(outputSerializedData, this.dates);
     }
 }

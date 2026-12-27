@@ -1,31 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class do6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c56 b;
-    public final /* synthetic */ mo6 c;
+    public final /* synthetic */ oo6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ do6(c56 c56Var, mo6 mo6Var, byte b) {
+    public /* synthetic */ do6(oo6 oo6Var, int i, byte b) {
         this.a = b;
-        this.b = c56Var;
-        this.c = mo6Var;
+        this.b = oo6Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        mo6 mo6Var = this.c;
-        c56 c56Var = this.b;
+        int i = this.c;
+        oo6 oo6Var = this.b;
         switch (b) {
             case 0:
-                c56Var.run();
-                mo6Var.a();
+                oo6Var.P = false;
+                oo6Var.j(i);
+                break;
+            case 1:
+                oo6Var.P = false;
+                oo6Var.j(i);
+                break;
+            case 2:
+                oo6Var.Z0(i, null, true, null);
                 break;
             default:
-                c56Var.run();
-                mo6Var.a();
+                oo6Var.Z0(i, null, true, null);
                 break;
         }
     }

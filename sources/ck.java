@@ -4,20 +4,20 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class ck extends LinearLayout {
     public boolean a;
-    public final /* synthetic */ c68 b;
-    public final /* synthetic */ c68 c;
-    public final /* synthetic */ c68 d;
+    public final /* synthetic */ o58 b;
+    public final /* synthetic */ o58 c;
+    public final /* synthetic */ o58 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ck(Context context, c68 c68Var, c68 c68Var2, c68 c68Var3) {
+    public ck(Context context, o58 o58Var, o58 o58Var2, o58 o58Var3) {
         super(context);
-        this.b = c68Var;
-        this.c = c68Var2;
-        this.d = c68Var3;
+        this.b = o58Var;
+        this.c = o58Var2;
+        this.d = o58Var3;
         this.a = false;
     }
 
@@ -26,15 +26,15 @@ public final class ck extends LinearLayout {
         this.a = true;
         Point point = an.q;
         int i3 = point.x > point.y ? 3 : 5;
-        c68 c68Var = this.b;
-        c68Var.setItemCount(i3);
-        c68 c68Var2 = this.c;
-        c68Var2.setItemCount(i3);
-        c68 c68Var3 = this.d;
-        c68Var3.setItemCount(i3);
-        c68Var.getLayoutParams().height = an.M(42.0f) * i3;
-        c68Var2.getLayoutParams().height = an.M(42.0f) * i3;
-        c68Var3.getLayoutParams().height = an.M(42.0f) * i3;
+        o58 o58Var = this.b;
+        o58Var.setItemCount(i3);
+        o58 o58Var2 = this.c;
+        o58Var2.setItemCount(i3);
+        o58 o58Var3 = this.d;
+        o58Var3.setItemCount(i3);
+        o58Var.getLayoutParams().height = an.M(42.0f) * i3;
+        o58Var2.getLayoutParams().height = an.M(42.0f) * i3;
+        o58Var3.getLayoutParams().height = an.M(42.0f) * i3;
         this.a = false;
         super.onMeasure(i, i2);
     }

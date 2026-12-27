@@ -1,44 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ub4 extends f23 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public ju e;
+public final class ub4 extends wb4 {
+    public final sd1 c;
+    public final /* synthetic */ yb4 d;
 
-    public final void i(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ub4(yb4 yb4Var, long j, sd1 sd1Var) {
+        super(j);
+        this.d = yb4Var;
+        this.c = sd1Var;
     }
 
-    public final void j(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
-        }
-        this.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.C(this.d);
     }
 
-    public abstract long l();
-
-    public final boolean m() {
-        ju juVar = this.e;
-        if (juVar == null) {
-            return false;
-        }
-        qv3 qv3Var = (qv3) (juVar.isEmpty() ? null : juVar.removeFirst());
-        if (qv3Var == null) {
-            return false;
-        }
-        qv3Var.run();
-        return true;
+    @Override // wb4
+    public final String toString() {
+        return super.toString() + this.c;
     }
-
-    public abstract void shutdown();
 }

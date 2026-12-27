@@ -1,98 +1,130 @@
 // default package
 
+import android.content.Context;
 import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_agent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d69 implements qhe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class d69 extends pn9 implements tob {
+    public final /* synthetic */ ProfileActivity i3;
+    public VelocityTracker j3;
+    public final /* synthetic */ ProfileActivity k3;
 
-    public /* synthetic */ d69(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d69(ProfileActivity profileActivity, Context context, bqd bqdVar) {
+        super(context, bqdVar);
+        this.k3 = profileActivity;
+        this.i3 = profileActivity;
     }
 
-    @Override // qhe
-    public final void a(Object obj) {
-        String r;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                RectF rectF = ProfileActivity.o7;
-                TL_agent.agentProvider d = profileActivity.getMessagesController().E0().d(str);
-                TLRPC.User b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
-                if (d != null) {
-                    str = d.title;
-                }
-                if (b2 == null || zfe.p(b2) == null) {
-                    r = zfe.r(b2);
-                } else {
-                    r = "@" + zfe.p(b2);
-                }
-                x51.b0(profileActivity).L(R.raw.contact_check, qo6.a0(null, null, 2131754267, str), qo6.a0(null, null, 2131754266, r), qo6.M0(2131754262, null), new zi6(profileActivity, (byte) 7)).j();
-                break;
-            case 1:
-                View view = (View) obj;
-                RectF rectF2 = ProfileActivity.o7;
-                if (view instanceof rod) {
-                    rod rodVar = (rod) view;
-                    rodVar.a.setLoading(profileActivity.x5);
-                    rodVar.b.setLoading(profileActivity.x5);
-                    break;
-                }
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.S2((Boolean) obj);
-                break;
-            case 3:
-                View view2 = (View) obj;
-                RectF rectF4 = ProfileActivity.o7;
-                if (view2 instanceof or5) {
-                    ((or5) view2).setTextColor(ord.u0(ord.F6, profileActivity.D0));
-                } else if (view2 instanceof rod) {
-                    ((rod) view2).updateColors();
-                } else if (view2 instanceof hod) {
-                    ((hod) view2).updateColors();
-                } else if (view2 instanceof s1) {
-                    ((s1) view2).updateColors();
-                } else if (view2 instanceof p48) {
-                    ((p48) view2).getCheckBox().invalidate();
-                } else if (view2 instanceof wb9) {
-                    wb9 wb9Var = (wb9) view2;
-                    mn2 mn2Var = wb9Var.r;
-                    int M = an.M(8.0f);
-                    int i = ord.i6;
-                    krd krdVar = wb9Var.a;
-                    int q1 = ord.q1(0.1f, ord.u0(i, krdVar));
-                    int q12 = ord.q1(0.22f, ord.u0(i, krdVar));
-                    mn2Var.setBackground(ord.h0(M, M, M, M, q1, q12, q12));
-                    mn2Var.setTextColor(ord.u0(i, krdVar));
-                } else if (view2 instanceof ba9) {
-                    ((ba9) view2).updateColors();
-                }
-                b99 b99Var = profileActivity.d;
-                profileActivity.a.getClass();
-                b99Var.d(RecyclerView.U(view2));
-                profileActivity.d.getClass();
-                break;
-            default:
-                RectF rectF5 = ProfileActivity.o7;
-                profileActivity.getClass();
-                ArrayList arrayList = new ArrayList(1);
-                arrayList.add((TLRPC.InputStickerSet) obj);
-                profileActivity.showDialog(new i54(profileActivity, profileActivity.getParentActivity(), profileActivity.D0, arrayList));
-                break;
+    @Override // pn9
+    public final boolean M0(View view) {
+        return view != this.k3.R;
+    }
+
+    @Override // pn9
+    public final boolean O0(View view, float f, float f2) {
+        return !(view instanceof s1);
+    }
+
+    @Override // tob
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.i3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.k3.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        b69 b69Var = this.k3.R;
+        if (b69Var == null || !b69Var.q0()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.o7;
+        this.k3.g4();
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int k2;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.k3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.j3;
+            if (velocityTracker2 == null) {
+                this.j3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
+            }
+            this.j3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.j3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.j3.computeCurrentVelocity(1000);
+                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.j3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.j3.computeCurrentVelocity(1000);
+                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.j3.recycle();
+            this.j3 = null;
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? an.m : 0);
+            if (!profileActivity.r2 || profileActivity.M0) {
+                i = profileActivity.a.getMeasuredWidth();
+                k2 = profileActivity.k2();
+            } else {
+                k2 = profileActivity.r2();
+            }
+            if (profileActivity.T1 >= (k2 + i) - 1.0f) {
+                profileActivity.x3(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.R1) {
+                profileActivity.R1 = false;
+                profileActivity.a.S0 = true;
+            }
+            profileActivity.X3(m, profileActivity.m2);
+        }
+        return onTouchEvent;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void x0(View view, View view2) {
     }
 }

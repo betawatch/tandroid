@@ -1,56 +1,52 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class pb9 {
-    public final long a;
-    public final TLRPC.Document b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final TLRPC.Document f;
-    public hjb g;
-    public RadialGradient i;
-    public Paint j;
-    public l55 k;
-    public pn l;
-    public go m;
-    public final p71 o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public float t;
-    public float u;
-    public ma9 v;
-    public oa9 w;
-    public pa9 x;
-    public boolean y;
-    public final /* synthetic */ rb9 z;
-    public int h = -1;
-    public final RectF n = new RectF();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class pb9 extends ymd {
+    public final iib e0;
+    public final int f0;
+    public final e89 g0;
 
-    public pb9(rb9 rb9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.z = rb9Var;
-        this.o = new p71(rb9Var);
-        this.a = tL_starGiftUnique.id;
-        TLRPC.Document document = tL_starGiftUnique.getDocument();
-        this.b = document;
-        this.c = document == null ? 0L : document.id;
-        this.d = ((TL_stars.starGiftAttributeBackdrop) sgb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
-        this.e = tL_starGiftUnique.slug;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) sgb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        this.f = stargiftattributepattern == null ? null : stargiftattributepattern.document;
-        this.g = new hjb(1, 6);
-        float M = an.M(36.0f);
-        float f = (-M) / 2.0f;
-        float f2 = M / 2.0f;
-        this.g.c.set(f, f, f2, f2);
+    public pb9(int i, bqd bqdVar, Context context) {
+        super(context, bqdVar);
+        this.e0 = new iib(1, 15);
+        this.g0 = new e89(this, (byte) 4);
+        this.f0 = i == 1 ? fqd.Ok : fqd.vk;
+    }
+
+    @Override // ymd, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = gl6.e(131072);
+        e89 e89Var = this.g0;
+        if (e) {
+            iib iibVar = this.e0;
+            iibVar.d();
+            iibVar.a(canvas, fqd.v0(null, this.f0, false));
+            pl2.e().a(15, e89Var);
+        } else {
+            pl2.e().h(e89Var);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // ymd, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pl2.e().h(this.g0);
+    }
+
+    @Override // ymd, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ti9 ti9Var = this.e;
+        float width = (ti9Var.getWidth() / 2.0f) + ti9Var.getX();
+        float height = ((ti9Var.getHeight() / 2.0f) + (ti9Var.getY() + ti9Var.getPaddingTop())) - an.M(3.0f);
+        RectF rectF = an.P;
+        rectF.set(width - an.M(16.0f), height - an.M(16.0f), width + an.M(16.0f), height + an.M(16.0f));
+        this.e0.g(rectF);
     }
 }

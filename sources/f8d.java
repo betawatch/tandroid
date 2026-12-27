@@ -6,49 +6,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
 public final class f8d extends TLMethod {
-    public TLRPC.MessagesFilter filter;
     private int flags;
-    public int offset_date;
-    public int offset_id;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
+    public int folder_id;
+    public boolean force;
+    public ArrayList<a3c> order;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        hnc hncVar;
-        if (343859772 != i) {
-            hncVar = null;
-        } else {
-            hncVar = new hnc();
-            hncVar.periods = new ArrayList<>();
-            hncVar.messages = new ArrayList<>();
-            hncVar.chats = new ArrayList<>();
-            hncVar.users = new ArrayList<>();
-        }
-        return (hnc) TLObject.TLdeserialize("messages.searchResultsCalendar", hncVar, inputSerializedData, i, z);
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getSearchResultsCalendar";
+        return "messages.reorderPinnedDialogs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1789130429);
-        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+        outputSerializedData.writeInt32(991616823);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.folder_id);
+        Vector.serialize(outputSerializedData, this.order);
     }
 }

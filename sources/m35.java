@@ -1,54 +1,31 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class m35 {
-    public final byte a;
-    public final int b;
+    public final String a;
+    public final String b;
     public final String c;
-    public final o25 d;
-    public o25[] e;
-    public int f;
-    public int g = -1;
+    public final String d;
+    public final fl2 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m35(int i, int i2, String str, o25 o25Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = o25Var;
-        this.e = new o25[Math.max(1, i3)];
+    public m35(String str, String str2, String str3, String str4, fl2 fl2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = fl2Var;
     }
 
-    public final void a(o25 o25Var) {
-        if (o25Var.c && this.g < 0) {
-            this.g = this.f;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m35)) {
+            return false;
         }
-        int i = this.f;
-        o25[] o25VarArr = this.e;
-        if (i == o25VarArr.length) {
-            o25VarArr = (o25[]) Arrays.copyOf(o25VarArr, i << 1);
-            this.e = o25VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        o25VarArr[i2] = o25Var;
+        m35 m35Var = (m35) obj;
+        return this.a.equals(m35Var.a) && this.b.equals(m35Var.b) && this.c.equals(m35Var.c) && this.d.equals(m35Var.d) && this.e == m35Var.e;
     }
 
-    public final l25 b(boolean z) {
-        o25[] o25VarArr;
-        int i;
-        int i2;
-        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
-            int i3 = this.f;
-            o25[] o25VarArr2 = this.e;
-            o25VarArr = i3 == o25VarArr2.length ? o25VarArr2 : (o25[]) Arrays.copyOf(o25VarArr2, i3);
-        } else {
-            o25[] o25VarArr3 = this.e;
-            o25VarArr = o35.e(o25VarArr3, i, o25VarArr3, i, i2);
-        }
-        return new l25(this.a, this.b, this.c, this.d, o25VarArr);
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

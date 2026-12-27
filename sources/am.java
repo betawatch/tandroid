@@ -6,7 +6,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class am implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,30 +24,30 @@ public final /* synthetic */ class am implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = mfe.w0;
+                    int i = aee.w0;
                     a.v();
                     byte b2 = 0;
-                    if (!an.r2(false) && !pxa.A) {
+                    if (!an.r2(false) && !pwa.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User b22 = kq7.w1(i).b2(Long.valueOf(parseLong));
-                            if (b22 == null && (b22 = at7.b0(i).k0(parseLong)) != null) {
-                                kq7.w1(i).p4(b22, true, false);
+                            TLRPC.User b22 = wp7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b22 == null && (b22 = ms7.b0(i).k0(parseLong)) != null) {
+                                wp7.w1(i).p4(b22, true, false);
                             }
                             if (b22 != null) {
-                                b03.r(i);
+                                a03.r(i);
                                 if (stringExtra2 != null) {
-                                    Utilities.h.b(new hz2(stringExtra2, b2));
+                                    Utilities.h.b(new gz2(stringExtra2, b2));
                                 }
-                                wpa.B(i).q0(upa.b(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                xoa.B(i).q0(voa.b(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 break;
                             }
                         }
                     }
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    lk4.g(e, true);
                     return;
                 }
                 break;

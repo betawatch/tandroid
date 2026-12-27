@@ -1,38 +1,30 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.LinkedHashMap;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class je3 {
-    public static final LinkedHashMap a = new LinkedHashMap();
+public final class je3 implements f95 {
+    public final ke3 a;
+    public final kq2 b;
 
-    static {
-        SystemClock.elapsedRealtime();
+    public je3(ke3 ke3Var, kq2 kq2Var) {
+        this.a = ke3Var;
+        this.b = kq2Var;
     }
 
-    public static synchronized void a(boolean z, boolean z2) {
-        synchronized (je3.class) {
-            b();
-        }
+    @Override // f95
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    public static synchronized void b() {
-        synchronized (je3.class) {
-        }
+    @Override // f95
+    public final m95 f(Context context, boolean z) {
+        return new le3(context, this.a, this.b);
     }
 
-    public static synchronized void c() {
-        synchronized (je3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void d() {
-        synchronized (je3.class) {
-            a.clear();
-            SystemClock.elapsedRealtime();
-        }
+    @Override // q14
+    public final long g(long j) {
+        return j;
     }
 }

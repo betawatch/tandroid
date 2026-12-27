@@ -1,19 +1,23 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
 /* loaded from: classes.dex */
-public abstract class qyf {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection == null || editorInfo.hintText != null) {
-            return;
+public final class qyf {
+    public static final ctf b = new ctf((byte) 1);
+    public final ezf a;
+
+    public qyf() {
+        w0g w0gVar;
+        try {
+            w0gVar = (w0g) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            w0gVar = b;
         }
-        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-        }
+        w0g[] w0gVarArr = {ctf.b, w0gVar};
+        ezf ezfVar = new ezf();
+        ezfVar.a = w0gVarArr;
+        Charset charset = otf.a;
+        this.a = ezfVar;
     }
 }

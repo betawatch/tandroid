@@ -1,43 +1,79 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zlb extends z91 {
-    @Override // z91
-    public final void e(int i, Object obj, jhe jheVar) {
-        at7.b0(i).a.b(new p89(i, obj, jheVar, (byte) 21));
+public final class zlb extends yae {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yae.h(new zlb());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // z91
-    public final void f(int i, Object obj, long j, y91 y91Var) {
-        b6d b6dVar;
-        Integer num = (Integer) obj;
-        byte b = 2;
-        if (num.intValue() == 1) {
-            f6d f6dVar = new f6d();
-            f6dVar.hash = (int) j;
-            b6dVar = f6dVar;
-        } else if (num.intValue() == 2) {
-            e6d e6dVar = new e6d();
-            e6dVar.hash = (int) j;
-            b6dVar = e6dVar;
-        } else if (num.intValue() == 3) {
-            g6d g6dVar = new g6d();
-            g6dVar.hash = (int) j;
-            b6dVar = g6dVar;
-        } else {
-            b6d b6dVar2 = new b6d();
-            b6dVar2.hash = (int) j;
-            b6dVar = b6dVar2;
+    @Override // yae
+    public final void a(pn9 pn9Var, View view, zae zaeVar) {
+        amb ambVar = (amb) view;
+        boolean z = false;
+        ambVar.b(zaeVar != null && zaeVar.e, true);
+        if ((pn9Var instanceof qce) && ((qce) pn9Var).n3) {
+            z = true;
         }
-        ConnectionsManager.getInstance(i).sendRequest(b6dVar, new gp7(y91Var, b));
+        ambVar.c(z);
     }
 
-    @Override // z91
-    public final void g(int i, Object obj, Object obj2) {
-        at7.b0(i).a.b(new p89(i, obj2, obj, (byte) 22));
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
+    @Override // yae
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
+        int i = kceVar.f;
+        amb ambVar = (amb) view;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) zaeVar.H;
+        boolean z2 = false;
+        ambVar.d(tL_messages_stickerSet, z, false);
+        ambVar.b(zaeVar.e, false);
+        ambVar.c(qceVar.n3);
+        ambVar.setOnOptionsClick(zaeVar.E);
+        ambVar.H.setOnClickListener(zaeVar.F);
+        ambVar.I.setOnClickListener(zaeVar.F);
+        ambVar.J.setOnClickListener(zaeVar.F);
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        if (stickerSet == null || !stickerSet.emojis) {
+            return;
+        }
+        int i2 = 1;
+        boolean E0 = c57.e0(i).E0(tL_messages_stickerSet.set.id, true);
+        boolean p = aee.h(i).p();
+        boolean z3 = !p;
+        if (!p) {
+            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                if (hh7.y3(tL_messages_stickerSet.documents.get(i3))) {
+                }
+            }
+            if (z2) {
+                i2 = E0 ? 4 : 3;
+            } else if (E0 && !tL_messages_stickerSet.set.official) {
+                i2 = 2;
+            }
+            ambVar.e(i2);
+        }
+        z2 = z3;
+        if (z2) {
+        }
+        ambVar.e(i2);
+    }
+
+    @Override // yae
+    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
+        amb ambVar = new amb(context, 1);
+        if (pn9Var instanceof qce) {
+            ambVar.setOnReorderButtonTouchListener(new h8((qce) pn9Var, ambVar, (byte) 7));
+        }
+        return ambVar;
     }
 }

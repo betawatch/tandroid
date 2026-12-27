@@ -2,55 +2,62 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fnd extends b6b {
-    public final t63 a0;
-    public final /* synthetic */ dnd b0;
+public final class fnd extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fnd(Context context, dnd dndVar) {
-        super(context, null);
-        this.b0 = dndVar;
-        this.a0 = new t63((byte) 13);
-    }
-
-    @Override // b6b
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // b6b
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.b0) {
-            return super.drawChild(canvas, view, j);
+    public fnd(Context context) {
+        super(context);
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), e38.d4, 31);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.save();
-        RectF rectF = an.P;
-        rectF.set(0.0f, 0.0f, an.M(45.0f), getHeight());
-        this.a0.l(canvas, rectF, 0, 1.0f);
-        canvas.restore();
-        canvas.restore();
-        return drawChild;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity((oo6.a0 ? 5 : 3) | 16);
+        textView.setPadding(0, 0, 0, an.M(3.0f));
+        boolean z = oo6.a0;
+        addView(textView, hyg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            canvas.drawCircle(!oo6.a0 ? an.M(28.0f) : getMeasuredWidth() - an.M(28.0f), getMeasuredHeight() / 2, an.M(10.0f), d);
+        }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.q.x, TLObject.FLAG_30);
-        dnd dndVar = this.b0;
-        dndVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), dndVar.getMeasuredHeight() + an.M(24.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

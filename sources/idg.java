@@ -1,58 +1,212 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class idg extends hzg {
-    private static final idg zzj;
-    private static volatile x7h zzk;
-    private int zzc;
-    private float zzd;
-    private float zze;
-    private float zzf;
-    private float zzg;
-    private float zzh;
-    private float zzi;
+public final class idg {
+    public static final idg b = new idg(0);
+    public static final idg c = new idg(1);
+    public static final idg d = new idg(2);
+    public static final idg e = new idg(3);
+    public static final idg f = new idg(4);
+    public static final idg g = new idg(5);
+    public static final idg h = new idg(6);
+    public static final idg i = new idg(7);
+    public final /* synthetic */ byte a;
 
-    static {
-        idg idgVar = new idg();
-        zzj = idgVar;
-        hzg.g(idg.class, idgVar);
+    public /* synthetic */ idg(byte b2) {
+        this.a = b2;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, x7h] */
-    @Override // hzg
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
+    public final boolean a(int i2) {
+        Enum r4 = null;
+        switch (this.a) {
+            case 0:
+                if (i2 == 0) {
+                    r4 = kbg.b;
+                } else if (i2 == 1) {
+                    r4 = kbg.c;
+                } else if (i2 == 2) {
+                    r4 = kbg.d;
+                } else if (i2 == 3) {
+                    r4 = kbg.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 1:
-                return new idg();
+                if (i2 == 0) {
+                    r4 = mbg.b;
+                } else if (i2 == 1) {
+                    r4 = mbg.c;
+                } else if (i2 == 2) {
+                    r4 = mbg.d;
+                } else if (i2 == 3) {
+                    r4 = mbg.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 2:
-                return new vcg(zzj);
+                if (i2 == 0) {
+                    r4 = pbg.b;
+                } else if (i2 == 1) {
+                    r4 = pbg.c;
+                } else if (i2 == 2) {
+                    r4 = pbg.d;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 3:
-                return new m8h(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+                if (i2 == 0) {
+                    r4 = qbg.b;
+                } else if (i2 == 1) {
+                    r4 = qbg.c;
+                } else if (i2 == 2) {
+                    r4 = qbg.d;
+                } else if (i2 == 3) {
+                    r4 = qbg.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 4:
-                return zzj;
+                if (i2 == 0) {
+                    r4 = rbg.b;
+                } else if (i2 == 1) {
+                    r4 = rbg.c;
+                } else if (i2 == 2) {
+                    r4 = rbg.d;
+                } else if (i2 == 3) {
+                    r4 = rbg.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 5:
-                x7h x7hVar2 = zzk;
-                if (x7hVar2 != null) {
-                    return x7hVar2;
+                if (i2 == 0) {
+                    r4 = wbg.b;
+                } else if (i2 == 1) {
+                    r4 = wbg.c;
+                } else if (i2 == 2) {
+                    r4 = wbg.d;
+                } else if (i2 == 3) {
+                    r4 = wbg.e;
                 }
-                synchronized (idg.class) {
-                    x7h x7hVar3 = zzk;
-                    x7hVar = x7hVar3;
-                    if (x7hVar3 == null) {
-                        ?? czgVar = new czg();
-                        zzk = czgVar;
-                        x7hVar = czgVar;
-                    }
+                if (r4 != null) {
+                    break;
                 }
-                return x7hVar;
+                break;
             case 6:
-                return (byte) 1;
+                switch (i2) {
+                    case 0:
+                        r4 = fmg.b;
+                        break;
+                    case 1:
+                        r4 = fmg.c;
+                        break;
+                    case 2:
+                        r4 = fmg.d;
+                        break;
+                    case 3:
+                        r4 = fmg.e;
+                        break;
+                    case 4:
+                        r4 = fmg.f;
+                        break;
+                    case 5:
+                        r4 = fmg.h;
+                        break;
+                    case 6:
+                        r4 = fmg.n;
+                        break;
+                    case 7:
+                        r4 = fmg.r;
+                        break;
+                    case 8:
+                        r4 = fmg.s;
+                        break;
+                    case 9:
+                        r4 = fmg.w;
+                        break;
+                    case 10:
+                        r4 = fmg.x;
+                        break;
+                    case 11:
+                        r4 = fmg.y;
+                        break;
+                    case 12:
+                        r4 = fmg.H;
+                        break;
+                    case 13:
+                        r4 = fmg.I;
+                        break;
+                    case 14:
+                        r4 = fmg.J;
+                        break;
+                    case 16:
+                        r4 = fmg.K;
+                        break;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             default:
-                yaf.a();
-            case 7:
-                return null;
+                switch (i2) {
+                    case 0:
+                        r4 = wmg.b;
+                        break;
+                    case 1:
+                        r4 = wmg.c;
+                        break;
+                    case 2:
+                        r4 = wmg.d;
+                        break;
+                    case 3:
+                        r4 = wmg.e;
+                        break;
+                    case 4:
+                        r4 = wmg.f;
+                        break;
+                    case 5:
+                        r4 = wmg.h;
+                        break;
+                    case 6:
+                        r4 = wmg.n;
+                        break;
+                    case 7:
+                        r4 = wmg.r;
+                        break;
+                    case 8:
+                        r4 = wmg.s;
+                        break;
+                    case 9:
+                        r4 = wmg.w;
+                        break;
+                    case 10:
+                        r4 = wmg.x;
+                        break;
+                    case 11:
+                        r4 = wmg.y;
+                        break;
+                    case 12:
+                        r4 = wmg.H;
+                        break;
+                    case 13:
+                        r4 = wmg.I;
+                        break;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
         }
+        return true;
     }
 }

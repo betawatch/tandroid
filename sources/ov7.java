@@ -1,49 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ov7 implements kt7 {
-    public final float a;
-    public final float b;
+import android.content.Context;
 
-    public ov7(float f, float f2) {
-        i4h.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
-        this.a = f;
-        this.b = f2;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class ov7 extends bka {
+    public final /* synthetic */ byte n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ov7(Context context, bqd bqdVar, byte b) {
+        super(context, bqdVar);
+        this.n = b;
     }
 
-    @Override // kt7
-    public final cx4 a() {
-        return null;
-    }
-
-    @Override // kt7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // bka
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        if (obj != null && ov7.class == obj.getClass()) {
-            ov7 ov7Var = (ov7) obj;
-            if (this.a == ov7Var.a && this.b == ov7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override // kt7
-    public final void b(r67 r67Var) {
+        return an.M(54.0f);
     }
 }

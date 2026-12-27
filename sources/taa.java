@@ -1,72 +1,46 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class taa extends g2 {
-    public static final /* synthetic */ zo4 n;
-    public static final /* synthetic */ zo4 r;
-    public static final /* synthetic */ zo4 s;
-    public static final /* synthetic */ zo4 w;
-    public long e;
-    public long[] f;
-    public int h;
+public abstract class taa {
+    public static final List a = bq2.b(Application.class, kaa.class);
+    public static final List b = bq2.a(kaa.class);
 
-    static {
-        cg4 cg4Var = new cg4(taa.class, "SampleSizeBox.java");
-        n = cg4Var.e(cg4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        cg4Var.e(cg4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        cg4Var.e(cg4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = cg4Var.e(cg4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        cg4Var.e(cg4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = cg4Var.e(cg4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
-    }
-
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = ayg.g(byteBuffer);
-        int a = g3g.a(ayg.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = ayg.g(byteBuffer);
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = su.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
+            }
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
             }
         }
+        return null;
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e != 0) {
-            byteBuffer.putInt(this.h);
-            return;
+    public static final ime b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (ime) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            ku9.c("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            mvd.h("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
         }
-        byteBuffer.putInt(this.f.length);
-        long[] jArr = this.f;
-        for (long j : jArr) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
-    }
-
-    public final String toString() {
-        t5f b = cg4.b(w, this, this);
-        lt9.a().getClass();
-        lt9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        xr1.q(cg4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        xr1.q(cg4.b(r, this, this));
-        return qz6.q(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

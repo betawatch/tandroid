@@ -1,101 +1,38 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class d86 extends yq6 implements uv3, n16 {
-    public n86 d;
+public final class d86 extends b86 {
+    public final l86 e;
+    public final e86 f;
+    public final el2 h;
+    public final Object n;
 
-    @Override // n16
-    public final j28 b() {
-        return null;
+    public d86(l86 l86Var, e86 e86Var, el2 el2Var, Object obj) {
+        this.e = l86Var;
+        this.f = e86Var;
+        this.h = el2Var;
+        this.n = obj;
     }
 
-    @Override // uv3
-    public final void dispose() {
-        d86 d86Var;
-        Unsafe unsafe;
-        long j;
-        n86 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof d86) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = cz.a;
-                    j = n86.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, mmf.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof n16) || ((n16) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof pr9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    yq6 yq6Var = (yq6) f;
-                    Unsafe unsafe2 = cz.a;
-                    long j3 = yq6.c;
-                    pr9 pr9Var = (pr9) unsafe2.getObjectVolatile(yq6Var, j3);
-                    if (pr9Var == null) {
-                        pr9Var = new pr9(yq6Var);
-                        unsafe2.putObjectVolatile(yq6Var, j3, pr9Var);
-                    }
-                    pr9 pr9Var2 = pr9Var;
-                    while (true) {
-                        Unsafe unsafe3 = cz.a;
-                        long j4 = yq6.a;
-                        d86Var = this;
-                        if (unsafe3.compareAndSwapObject(d86Var, j4, f, pr9Var2)) {
-                            yq6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(d86Var, j4) != f) {
-                            break;
-                        } else {
-                            this = d86Var;
-                        }
-                    }
-                    this = d86Var;
-                }
-            }
-        }
-    }
-
-    @Override // n16
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final n86 j() {
-        n86 n86Var = this.d;
-        if (n86Var != null) {
-            return n86Var;
-        }
-        i46.f("job");
-        throw null;
-    }
-
-    public boolean k() {
+    @Override // b86
+    public final boolean k() {
         return false;
     }
 
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override // yq6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + ie3.a(this) + "[job@" + ie3.a(j()) + ']';
+    @Override // b86
+    public final void l(Throwable th) {
+        el2 el2Var = this.h;
+        el2 E = l86.E(el2Var);
+        l86 l86Var = this.e;
+        e86 e86Var = this.f;
+        Object obj = this.n;
+        if (E == null || !l86Var.O(e86Var, E, obj)) {
+            e86Var.a.c(new ek6(2), 2);
+            el2 E2 = l86.E(el2Var);
+            if (E2 == null || !l86Var.O(e86Var, E2, obj)) {
+                l86Var.f(l86Var.p(e86Var, obj));
+            }
+        }
     }
 }

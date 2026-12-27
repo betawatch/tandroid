@@ -1,22 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class jp9 extends w1 {
-    public static final Parcelable.Creator<jp9> CREATOR = new v1((byte) 1);
-    public Parcelable c;
+public final class jp9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kp9 b;
 
-    public jp9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? ap9.class.getClassLoader() : classLoader);
+    public /* synthetic */ jp9(kp9 kp9Var, byte b) {
+        this.a = b;
+        this.b = kp9Var;
     }
 
-    @Override // w1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kp9 kp9Var = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = kp9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((np9) sparseArray.valueAt(i)).getClass();
+                    np9.a(null, null);
+                }
+                sparseArray.clear();
+                break;
+            default:
+                qp9 qp9Var = kp9Var.r;
+                if (qp9Var.H == kp9Var) {
+                    qp9Var.p();
+                    break;
+                }
+                break;
+        }
     }
 }

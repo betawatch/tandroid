@@ -1,19 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class c8f {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public jq2 i;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public class c8f extends b8f {
+    public static final h8f r;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = h8f.h(null, windowInsets);
+    }
+
+    public c8f(h8f h8fVar, WindowInsets windowInsets) {
+        super(h8fVar, windowInsets);
+    }
+
+    @Override // y7f, e8f
+    public r26 f(int i) {
+        return r26.c(this.c.getInsets(f8f.a(i)));
+    }
+
+    @Override // y7f, e8f
+    public r26 g(int i) {
+        return r26.c(this.c.getInsetsIgnoringVisibility(f8f.a(i)));
+    }
+
+    @Override // y7f, e8f
+    public boolean p(int i) {
+        return this.c.isVisible(f8f.a(i));
+    }
+
+    @Override // y7f, e8f
+    public final void d(View view) {
+    }
 }

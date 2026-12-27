@@ -1,40 +1,25 @@
 // default package
 
-import j$.util.Objects;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class or2 extends zx5 {
-    public final String b;
-    public final String c;
-    public final String d;
+public abstract class or2 {
+    public static final Map a;
 
-    public or2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        Map map;
+        try {
+            Field declaredField = du5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
         }
-        if (obj == null || or2.class != obj.getClass()) {
-            return false;
-        }
-        or2 or2Var = (or2) obj;
-        return this.c.equals(or2Var.c) && this.b.equals(or2Var.b) && Objects.equals(this.d, or2Var.d);
-    }
-
-    public final int hashCode() {
-        int k = sw2.k(sw2.k(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        return k + (str != null ? str.hashCode() : 0);
-    }
-
-    @Override // zx5
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
+        a = map;
     }
 }

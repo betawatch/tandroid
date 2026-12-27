@@ -1,23 +1,25 @@
 // default package
 
-import java.nio.charset.Charset;
-
 /* loaded from: classes.dex */
 public final class f0g {
-    public static final ruf b = new ruf((byte) 1);
-    public final t0g a;
-
-    public f0g() {
-        l2g l2gVar;
-        try {
-            l2gVar = (l2g) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            l2gVar = b;
+    public static szf a(Object obj, Object obj2) {
+        szf szfVar = (szf) obj;
+        szf szfVar2 = (szf) obj2;
+        if (!szfVar2.isEmpty()) {
+            if (!szfVar.a) {
+                if (szfVar.isEmpty()) {
+                    szfVar = new szf();
+                } else {
+                    szf szfVar3 = new szf(szfVar);
+                    szfVar3.a = true;
+                    szfVar = szfVar3;
+                }
+            }
+            szfVar.b();
+            if (!szfVar2.isEmpty()) {
+                szfVar.putAll(szfVar2);
+            }
         }
-        l2g[] l2gVarArr = {ruf.b, l2gVar};
-        t0g t0gVar = new t0g();
-        t0gVar.a = l2gVarArr;
-        Charset charset = dvf.a;
-        this.a = t0gVar;
+        return szfVar;
     }
 }

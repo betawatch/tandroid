@@ -1,38 +1,40 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public enum y59 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    H(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    I(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    J(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    K(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    L(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    M(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    N(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    O(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+public final /* synthetic */ class y59 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    public /* synthetic */ y59(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
 
-    y59(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                an.g("@" + nee.p(user));
+                break;
+            case 1:
+                z19.c1(new ArrayList(Arrays.asList(user)));
+                break;
+            case 2:
+                z19.c1(new ArrayList(Arrays.asList(user)));
+                break;
+            default:
+                z19.c1(new ArrayList(Arrays.asList(user)));
+                break;
+        }
     }
 }

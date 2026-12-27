@@ -1,58 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class cgg {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+public final class cgg extends c4 {
+    public static final Parcelable.Creator<cgg> CREATOR = new y8g(19);
+    public final k2h[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
+
+    public cgg(k2h[] k2hVarArr, String str, boolean z, Account account) {
+        this.a = k2hVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
+    }
 
     public final boolean equals(Object obj) {
-        boolean z;
         if (obj instanceof cgg) {
-            byte[] bArr = ((xfg) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((xfg) ((cgg) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        z &= bArr[i] == bArr2[i];
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    return true;
-                }
+            cgg cggVar = (cgg) obj;
+            if (m1h.a(this.b, cggVar.b) && m1h.a(Boolean.valueOf(this.c), Boolean.valueOf(cggVar.c)) && m1h.a(this.d, cggVar.d) && Arrays.equals(this.a, cggVar.a)) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        byte[] bArr = ((xfg) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            dld.b(hdh.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
-        }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
     }
 
-    public final String toString() {
-        byte[] bArr = ((xfg) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.o(parcel, 1, this.a, i);
+        s4h.l(parcel, 2, this.b);
+        s4h.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        s4h.k(parcel, 4, this.d, i);
+        s4h.s(parcel, r);
     }
 }

@@ -1,23 +1,10 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class yj5 extends Paint {
-    public final /* synthetic */ pl5 a;
-
-    public yj5(pl5 pl5Var) {
-        this.a = pl5Var;
-    }
-
-    @Override // android.graphics.Paint
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+public final class yj5 extends o58 {
+    @Override // o58
+    public final CharSequence d(int i) {
+        return oo6.G(i, "Minutes", new Object[0]);
     }
 }

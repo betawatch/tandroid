@@ -1,30 +1,28 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u1e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a2e b;
+public final class u1e extends f2e {
+    public final /* synthetic */ h2e s3;
 
-    public /* synthetic */ u1e(a2e a2eVar, byte b) {
-        this.a = b;
-        this.b = a2eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u1e(h2e h2eVar, Context context) {
+        super(h2eVar, context);
+        this.s3 = h2eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a2e a2eVar = this.b;
-        switch (b) {
-            case 0:
-                new w19((e) a2eVar, 11, false).show();
-                break;
-            default:
-                a2eVar.e.requestFocus();
-                an.J3(a2eVar.e);
-                break;
-        }
+    @Override // pn9
+    public final boolean Z0() {
+        ArrayList arrayList = this.s3.b;
+        return (getAdapter() == null || this.Z1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((a2e) arrayList.get(0)).c == null || ((a2e) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
+    }
+
+    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.s3.H0();
     }
 }

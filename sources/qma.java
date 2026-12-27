@@ -1,12 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class qma {
-    public static final int a = u7h.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final dy2 b = new dy2("PERMIT", (byte) 3);
-    public static final dy2 c = new dy2("TAKEN", (byte) 3);
-    public static final dy2 d = new dy2("BROKEN", (byte) 3);
-    public static final dy2 e = new dy2("CANCELLED", (byte) 3);
-    public static final int f = u7h.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+public final /* synthetic */ class qma implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xoa b;
+    public final /* synthetic */ tbc c;
+
+    public /* synthetic */ qma(xoa xoaVar, tbc tbcVar, byte b) {
+        this.a = b;
+        this.b = xoaVar;
+        this.c = tbcVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tbc tbcVar = this.c;
+        xoa xoaVar = this.b;
+        switch (b) {
+            case 0:
+                xoaVar.getMessagesController().c4(tbcVar.pts, tbcVar.pts_count, tbcVar.message.peer_id.channel_id);
+                break;
+            default:
+                xoaVar.getMessagesController().c4(tbcVar.pts, tbcVar.pts_count, tbcVar.message.peer_id.channel_id);
+                break;
+        }
+    }
 }

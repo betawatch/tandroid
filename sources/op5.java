@@ -1,161 +1,172 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class op5 extends no9 {
+public final class op5 extends on9 {
     public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public xe5 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ pp5 r;
+    public final /* synthetic */ sp5 d;
 
-    public op5(pp5 pp5Var, Context context) {
-        this.r = pp5Var;
+    public op5(sp5 sp5Var, Context context) {
+        this.d = sp5Var;
         this.c = context;
-        C(true);
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return d(pp9Var.b()) == 0;
+    @Override // un9
+    public final void A(qo9 qo9Var) {
+        View view = qo9Var.a;
+        if (view instanceof qw6) {
+            ((qw6) view).a();
+        }
     }
 
-    public final void E(String str) {
-        pp5 pp5Var = this.r;
-        if (pp5Var.R) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            oo9 oo9Var = pp5Var.d;
-            if (isEmpty) {
-                oo9Var.setBackground(null);
+    @Override // on9
+    public final boolean D(qo9 qo9Var) {
+        View view = qo9Var.a;
+        if ((view instanceof qw6) && this.d.Y1.contains(Long.valueOf(((qw6) view).getUserId()))) {
+            return false;
+        }
+        int i = qo9Var.f;
+        return i == 0 || i == 1;
+    }
+
+    @Override // un9
+    public final int b() {
+        return this.d.k2;
+    }
+
+    @Override // un9
+    public final int d(int i) {
+        sp5 sp5Var = this.d;
+        if (i >= sp5Var.d2 && i < sp5Var.e2) {
+            return 0;
+        }
+        if (i >= sp5Var.g2 && i < sp5Var.h2) {
+            return 0;
+        }
+        if (i == sp5Var.b2) {
+            return 1;
+        }
+        if (i == sp5Var.i2 || i == sp5Var.f2) {
+            return 2;
+        }
+        if (i == 0) {
+            return 3;
+        }
+        if (i == sp5Var.c2) {
+            return 4;
+        }
+        return i == sp5Var.j2 ? 5 : 0;
+    }
+
+    @Override // un9
+    public final void t(qo9 qo9Var, int i) {
+        TLObject tLObject;
+        int i2;
+        sp5 sp5Var = this.d;
+        ArrayList arrayList = sp5Var.Q1;
+        int i3 = qo9Var.f;
+        View view = qo9Var.a;
+        if (i3 == 0) {
+            qw6 qw6Var = (qw6) view;
+            qw6Var.setTag(Integer.valueOf(i));
+            int i4 = sp5Var.d2;
+            if (i < i4 || i >= sp5Var.e2) {
+                int i5 = sp5Var.g2;
+                tLObject = (i < i5 || i >= sp5Var.h2) ? null : (TLObject) sp5Var.R1.get(i - i5);
             } else {
-                qsd.h(ord.X5, pp5Var.getResourceProvider(), oo9Var);
+                tLObject = (TLObject) arrayList.get(i - i4);
+            }
+            if (i < sp5Var.d2 || i >= (i2 = sp5Var.e2)) {
+                i2 = sp5Var.h2;
+            }
+            TLRPC.User b2 = wp7.w1(sp5Var.a).b2(Long.valueOf(tLObject instanceof TLRPC.TL_contact ? ((TLRPC.TL_contact) tLObject).user_id : tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.ChannelParticipant ? hh7.F1(((TLRPC.ChannelParticipant) tLObject).peer) : ((TLRPC.ChatParticipant) tLObject).user_id));
+            if (b2 != null) {
+                qw6Var.setCustomImageVisible(sp5Var.Y1.contains(Long.valueOf(b2.id)));
+                qw6Var.c(b2, null, null, i != i2 - 1);
+                return;
+            }
+            return;
+        }
+        if (i3 == 1) {
+            mw6 mw6Var = (mw6) view;
+            if (i == sp5Var.b2) {
+                if ((!sp5Var.V1 || sp5Var.W1) && sp5Var.i2 == -1 && !arrayList.isEmpty()) {
+                    r2 = true;
+                }
+                mw6Var.b(R.drawable.msg_link, 7, oo6.M0(2131742835, null), r2);
+                return;
+            }
+            return;
+        }
+        if (i3 == 2) {
+            kh5 kh5Var = (kh5) view;
+            if (i == sp5Var.i2) {
+                kh5Var.setText(oo6.M0(2131752265, null));
+            } else if (i == sp5Var.f2) {
+                if (sp5Var.a2) {
+                    kh5Var.setText(oo6.M0(2131742171, null));
+                } else {
+                    kh5Var.setText(oo6.M0(2131749098, null));
+                }
             }
         }
-        if (this.n != 0) {
-            pp5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        xe5 xe5Var = this.f;
-        if (xe5Var != null) {
-            an.r(xe5Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        hmb hmbVar = pp5Var.b;
-        if (isEmpty2) {
-            hmbVar.setVisibility(8);
-            pp5Var.b.e(false, true);
-            return;
-        }
-        int visibility = hmbVar.getVisibility();
-        hmb hmbVar2 = pp5Var.b;
-        if (visibility != 0) {
-            hmbVar2.setVisibility(0);
-            pp5Var.b.e(true, false);
-        } else {
-            hmbVar2.e(true, true);
-        }
-        xe5 xe5Var2 = new xe5(this, str, (byte) 11);
-        this.f = xe5Var2;
-        an.i3(xe5Var2, 300L);
-    }
-
-    @Override // to9
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
-    }
-
-    @Override // to9
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
-        }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
-        }
-        return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
-    }
-
-    @Override // to9
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
-    }
-
-    @Override // to9
-    public final void t(pp9 pp9Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z = i > this.d.size();
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        zmb zmbVar = (zmb) pp9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        zmbVar.d(tL_messages_stickerSet, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        pp5 pp5Var = this.r;
-        krd resourceProvider = pp5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str2 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new zw4(ord.k6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            zmbVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = stickerSet.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + stickerSet.short_name);
-            spannableString2.setSpan(new zw4(ord.k6, resourceProvider), length, lowerCase.length() + length, 0);
-            zmbVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = pp5Var.r;
-        zmbVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : pp5Var.l0(pp5Var.w) != null ? pp5Var.l0(pp5Var.w).id : 0L), false);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // to9
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        zmb zmbVar;
+    /* JADX WARN: Type inference failed for: r8v4, types: [mw6] */
+    /* JADX WARN: Type inference failed for: r8v5, types: [android.view.View, kh5] */
+    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r8v9, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r9v5, types: [ht4] */
+    @Override // un9
+    public final qo9 x(ViewGroup viewGroup, int i) {
+        qw6 qw6Var;
         if (i != 0) {
-            int i2 = ord.v6;
-            pp5 pp5Var = this.r;
-            or5 or5Var = new or5(this.c, i2, 21, 0, 0, false, false, pp5Var.getResourceProvider());
-            or5Var.setText(qo6.M0(pp5Var.R ? 2131752042 : 2131752041, null));
-            zmbVar = or5Var;
+            Context context = this.c;
+            if (i == 1) {
+                ?? mw6Var = new mw6(context, null);
+                int i2 = fqd.Yg;
+                mw6Var.a(i2, i2);
+                mw6Var.setDividerColor(fqd.Pg);
+                qw6Var = mw6Var;
+            } else if (i == 2) {
+                ?? kh5Var = new kh5(context, null);
+                hrd.h(fqd.Sg, null, kh5Var);
+                kh5Var.setTextColor(fqd.zh);
+                qw6Var = kh5Var;
+            } else if (i == 3) {
+                ?? view = new View(context);
+                view.setLayoutParams(new co9(-1, an.M(56.0f)));
+                qw6Var = view;
+            } else if (i != 5) {
+                qw6Var = new View(context);
+            } else {
+                ?? ht4Var = new ht4(context, null);
+                ht4Var.setViewType(6);
+                ht4Var.setIsSingleCell(true);
+                ht4Var.e(fqd.Og, fqd.Ah, fqd.Sg);
+                qw6Var = ht4Var;
+            }
         } else {
-            zmb zmbVar2 = new zmb(this.c, 3);
-            qsd.h(ord.X5, null, zmbVar2);
-            zmbVar = zmbVar2;
+            qw6 qw6Var2 = new qw6(6, 2, null, this.c, false);
+            qw6Var2.setCustomRightImage(R.drawable.msg_invited);
+            qw6Var2.setNameColor(fqd.v0(null, fqd.Wg, false));
+            int v0 = fqd.v0(null, fqd.Ug, false);
+            int v02 = fqd.v0(null, fqd.Yg, false);
+            qw6Var2.S = true;
+            qw6Var2.L = v0;
+            qw6Var2.M = v02;
+            qw6Var2.setDividerColor(fqd.Pg);
+            qw6Var = qw6Var2;
         }
-        zmbVar.setLayoutParams(new bp9(-1, -2));
-        return new yn9(zmbVar);
+        return new zm9(qw6Var);
     }
 }

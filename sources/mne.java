@@ -1,15 +1,17 @@
 // default package
 
-import android.view.View;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public abstract class mne {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class mne {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(ls5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

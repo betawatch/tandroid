@@ -1,65 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class lu6 extends AnimatorListenerAdapter {
+public final /* synthetic */ class lu6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mu6 b;
+    public final /* synthetic */ uu6 b;
 
-    public /* synthetic */ lu6(mu6 mu6Var, byte b) {
+    public /* synthetic */ lu6(uu6 uu6Var, byte b) {
         this.a = b;
-        this.b = mu6Var;
+        this.b = uu6Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        mu6 mu6Var = this.b;
+        uu6 uu6Var = this.b;
         switch (b) {
             case 0:
-                if (an.E1()) {
-                    mu6Var.h.requestFocus();
+                su6 su6Var = uu6Var.a;
+                vu6 vu6Var = uu6Var.m0;
+                su6 su6Var2 = uu6Var.b;
+                if (su6Var2 != null) {
+                    if (vu6Var.g0) {
+                        su6Var.clearFocus();
+                        su6Var2.clearFocus();
+                    } else if (su6Var.length() != 0) {
+                        su6Var2.requestFocus();
+                        if (!uu6Var.c0) {
+                            su6Var2.setSelection(su6Var2.length());
+                        }
+                        vu6Var.d2(su6Var2);
+                    } else {
+                        su6Var.requestFocus();
+                        vu6Var.d2(su6Var);
+                    }
+                }
+                if (vu6Var.J == 0) {
+                    uu6Var.s();
                     break;
                 }
                 break;
-            default:
-                if (mu6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) mu6Var.getParent()).removeView(mu6Var);
-                }
-                mu6Var.c.setVisibility(0);
+            case 1:
+                uu6Var.postDelayed(new lu6(uu6Var, (byte) 2), 200L);
                 break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                mu6 mu6Var = this.b;
-                mu6Var.c.setVisibility(8);
-                int measuredWidth = (int) (mu6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (mu6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(ord.v0(null, ord.X5, false));
-                mu6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / e38.f2));
-                mu6Var.d.setBackground(new BitmapDrawable(mu6Var.getContext().getResources(), createBitmap));
-                mu6Var.d.setAlpha(0.0f);
-                mu6Var.d.setVisibility(0);
-                mu6Var.b.addView(mu6Var);
+            case 2:
+                uu6Var.h(null);
+                break;
+            case 3:
+                uu6Var.m0.d2(uu6Var.b);
+                break;
+            case 4:
+                uu6Var.R = true;
+                uu6Var.h(null);
                 break;
             default:
-                super.onAnimationStart(animator);
+                uu6Var.t(true);
                 break;
         }
     }

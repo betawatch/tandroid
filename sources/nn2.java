@@ -1,52 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class nn2 extends c4 {
-    public static final Parcelable.Creator<nn2> CREATOR = new oa7((byte) 28);
-    public final int a;
-    public final String b;
+public final class nn2 {
+    public static final nn2 a;
+    public static final /* synthetic */ nn2[] b;
 
-    public nn2(int i, String str) {
-        this.a = i;
-        this.b = str;
+    /* JADX INFO: Fake field, exist only in values array */
+    nn2 EF0;
+
+    static {
+        nn2 nn2Var = new nn2("UNKNOWN", 0);
+        nn2 nn2Var2 = new nn2("ANDROID_FIREBASE", 1);
+        a = nn2Var2;
+        b = new nn2[]{nn2Var, nn2Var2};
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof nn2)) {
-            return false;
-        }
-        nn2 nn2Var = (nn2) obj;
-        return nn2Var.a == this.a && a3h.a(nn2Var.b, this.b);
+    public static nn2 valueOf(String str) {
+        return (nn2) Enum.valueOf(nn2.class, str);
     }
 
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.l(parcel, 2, this.b);
-        g6h.s(parcel, r);
+    public static nn2[] values() {
+        return (nn2[]) b.clone();
     }
 }

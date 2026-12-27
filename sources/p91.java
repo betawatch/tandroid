@@ -1,43 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class p91 extends View implements hrd {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public go d;
+public final class p91 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = an.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, an.M(3.0f), an.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, an.M(3.0f), an.M(3.0f), this.a);
+    public p91(long j) {
+        this.a = j;
     }
 
-    @Override // hrd
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = ord.H6;
-            paint.setColor(ord.v0(null, i, false));
-            this.b.setColor(ord.q1(0.2f, ord.v0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public final void a(z91 z91Var, int i) {
+        SparseArray sparseArray = this.d;
+        q91 q91Var = (q91) sparseArray.get(i, null);
+        if (q91Var == null) {
+            q91Var = new q91();
+            sparseArray.put(i, q91Var);
         }
+        long j = z91Var.c;
+        q91Var.a += j;
+        this.c += j;
+        this.b++;
+        q91Var.b.add(z91Var);
     }
 
-    @Override // hrd
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b(z91 z91Var) {
+        q91 q91Var = (q91) this.d.get(z91Var.d, null);
+        if (q91Var == null || !q91Var.b.remove(z91Var)) {
+            return;
+        }
+        long j = q91Var.a;
+        long j2 = z91Var.c;
+        q91Var.a = j - j2;
+        this.c -= j2;
+        this.b--;
     }
 }

@@ -1,60 +1,147 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Looper;
 import java.util.Map;
-import java.util.Set;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class xw7 extends r3 {
-    public final r3 e;
-    public final zo4 f;
+public class xw7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final h9a b = new h9a();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final t04 j;
 
-    public xw7(r3 r3Var, zo4 zo4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = zo4Var;
+    public xw7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new t04(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    @Override // r3
-    public final void b() {
-        this.e.b();
+    public static void a(String str) {
+        wt.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        ujd.b(cz6.n("Cannot invoke ", str, " on a background thread"));
     }
 
-    @Override // r3
-    public final Map d() {
-        return new ly6(this.e.a(), new cs6(this, (byte) 19));
+    public final void b(rm6 rm6Var) {
+        if (rm6Var.b) {
+            if (!rm6Var.e()) {
+                rm6Var.a(false);
+                return;
+            }
+            int i = rm6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            rm6Var.c = i2;
+            rm6Var.a.U0(this.e);
+        }
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new q3(this, (byte) 0);
+    public final void c(rm6 rm6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (rm6Var != null) {
+                b(rm6Var);
+                rm6Var = null;
+            } else {
+                h9a h9aVar = this.b;
+                f9a f9aVar = new f9a(h9aVar);
+                h9aVar.c.put(f9aVar, Boolean.FALSE);
+                while (f9aVar.hasNext()) {
+                    b((rm6) ((Map.Entry) f9aVar.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
+            }
+        } while (this.i);
+        this.h = false;
     }
 
-    @Override // r3
-    public final Set f() {
-        return this.e.j();
+    public final void d(dg6 dg6Var, i68 i68Var) {
+        Object obj;
+        a("observe");
+        if (dg6Var.m().b != uf6.a) {
+            qm6 qm6Var = new qm6(this, dg6Var, i68Var);
+            h9a h9aVar = this.b;
+            e9a c = h9aVar.c(i68Var);
+            if (c != null) {
+                obj = c.b;
+            } else {
+                e9a e9aVar = new e9a(i68Var, qm6Var);
+                h9aVar.d++;
+                e9a e9aVar2 = h9aVar.b;
+                if (e9aVar2 == null) {
+                    h9aVar.a = e9aVar;
+                    h9aVar.b = e9aVar;
+                } else {
+                    e9aVar2.c = e9aVar;
+                    e9aVar.d = e9aVar2;
+                    h9aVar.b = e9aVar;
+                }
+                obj = null;
+            }
+            rm6 rm6Var = (rm6) obj;
+            if (rm6Var == null) {
+                dg6Var.m().a(qm6Var);
+            } else {
+                if (rm6Var.d(dg6Var)) {
+                    return;
+                }
+                no6.j("Cannot add the same observer with different lifecycles");
+            }
+        }
     }
 
-    @Override // r3
-    public final Iterator h() {
-        return new h76(this.e.g().iterator(), new iy6(this.f));
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            z = this.f == k;
+            this.f = obj;
+        }
+        if (z) {
+            wt.a().b(this.j);
+        }
     }
 
-    @Override // r3
-    public final Collection i(Object obj) {
-        return j0h.b((List) this.e.i(obj), new gy6(this.f, obj));
+    public void h(i68 i68Var) {
+        a("removeObserver");
+        rm6 rm6Var = (rm6) this.b.g(i68Var);
+        if (rm6Var == null) {
+            return;
+        }
+        rm6Var.c();
+        rm6Var.a(false);
     }
 
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
     }
 
-    @Override // r3
-    public final int l() {
-        return this.e.l();
+    public void e() {
+    }
+
+    public void f() {
     }
 }

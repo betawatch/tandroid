@@ -18,7 +18,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class k8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -26,20 +26,20 @@ public final class k8 extends AnimatorListenerAdapter {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public k8(mq4 mq4Var, View view) {
+    public k8(lq4 lq4Var, View view) {
         this.a = (byte) 5;
-        this.d = mq4Var;
+        this.d = lq4Var;
         this.c = view;
-        this.b = new u04(this, (byte) 1);
+        this.b = new t04(this, (byte) 1);
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
             case 6:
-                j94 j94Var = (j94) this.d;
-                if (animator.equals(j94Var.Q0)) {
-                    j94Var.Q0 = null;
+                i94 i94Var = (i94) this.d;
+                if (animator.equals(i94Var.Q0)) {
+                    i94Var.Q0 = null;
                     break;
                 }
                 break;
@@ -63,9 +63,9 @@ public final class k8 extends AnimatorListenerAdapter {
                 ((ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3).y.remove((AnimatorSet) obj2);
                 View view = (View) obj;
                 if (view instanceof c8) {
-                    tj9 tj9Var = ((c8) view).c;
-                    if (tj9Var.getAnimatedDrawable() != null) {
-                        tj9Var.getAnimatedDrawable().start();
+                    ti9 ti9Var = ((c8) view).c;
+                    if (ti9Var.getAnimatedDrawable() != null) {
+                        ti9Var.getAnimatedDrawable().start();
                         break;
                     }
                 }
@@ -127,7 +127,7 @@ public final class k8 extends AnimatorListenerAdapter {
                     chatActivityEnterView.p0.setScaleX(0.0f);
                     chatActivityEnterView.p0.setScaleY(0.0f);
                 }
-                if (chatActivityEnterView.G2 != null && chatActivityEnterView.T && !chatActivityEnterView.e3() && kq7.g1().getInt("voiceoncehint", 0) < 3) {
+                if (chatActivityEnterView.G2 != null && chatActivityEnterView.T && !chatActivityEnterView.e3() && wp7.g1().getInt("voiceoncehint", 0) < 3) {
                     chatActivityEnterView.G2.k();
                     break;
                 }
@@ -138,66 +138,66 @@ public final class k8 extends AnimatorListenerAdapter {
                 ((ImageView) obj2).sendAccessibilityEvent(8);
                 break;
             case 5:
-                if (((mq4) obj3).a) {
-                    ((View) obj).postDelayed((u04) obj2, 300L);
+                if (((lq4) obj3).a) {
+                    ((View) obj).postDelayed((t04) obj2, 300L);
                     break;
                 }
                 break;
             case 6:
-                oo9 oo9Var = (oo9) obj;
-                rh5 rh5Var = (rh5) obj2;
-                j94 j94Var = (j94) obj3;
-                if (animator.equals(j94Var.Q0)) {
-                    int K0 = rh5Var.K0();
-                    oo9Var.setTranslationY(0.0f);
-                    if (oo9Var == j94Var.H0) {
-                        oo9Var.setPadding(0, an.M(36.0f), 0, an.M(44.0f) + j94Var.s2);
-                    } else if (oo9Var == j94Var.l0) {
-                        oo9Var.setPadding(0, j94Var.f1, 0, an.M(44.0f) + j94Var.s2);
-                    } else if (oo9Var == j94Var.T) {
-                        oo9Var.setPadding(an.M(5.0f), an.M(36.0f), an.M(5.0f), an.M(44.0f) + j94Var.s2);
+                pn9 pn9Var = (pn9) obj;
+                ph5 ph5Var = (ph5) obj2;
+                i94 i94Var = (i94) obj3;
+                if (animator.equals(i94Var.Q0)) {
+                    int K0 = ph5Var.K0();
+                    pn9Var.setTranslationY(0.0f);
+                    if (pn9Var == i94Var.H0) {
+                        pn9Var.setPadding(0, an.M(36.0f), 0, an.M(44.0f) + i94Var.s2);
+                    } else if (pn9Var == i94Var.l0) {
+                        pn9Var.setPadding(0, i94Var.f1, 0, an.M(44.0f) + i94Var.s2);
+                    } else if (pn9Var == i94Var.T) {
+                        pn9Var.setPadding(an.M(5.0f), an.M(36.0f), an.M(5.0f), an.M(44.0f) + i94Var.s2);
                     }
                     if (K0 != -1) {
-                        rh5Var.g1(K0, 0);
+                        ph5Var.g1(K0, 0);
                     }
-                    j94Var.Q0 = null;
+                    i94Var.Q0 = null;
                     break;
                 }
                 break;
             case 7:
-                qn5 qn5Var = (qn5) obj3;
-                qn5Var.R0 = null;
-                ((pm5) obj2).I = false;
-                pm5 pm5Var = qn5Var.I;
-                if (pm5Var != null) {
-                    if (pm5Var.getParent() != null) {
-                        qn5Var.removeView(qn5Var.I);
-                        ((pm5) obj).e();
+                on5 on5Var = (on5) obj3;
+                on5Var.R0 = null;
+                ((nm5) obj2).I = false;
+                nm5 nm5Var = on5Var.I;
+                if (nm5Var != null) {
+                    if (nm5Var.getParent() != null) {
+                        on5Var.removeView(on5Var.I);
+                        ((nm5) obj).e();
                     }
-                    qn5Var.I = null;
+                    on5Var.I = null;
                     break;
                 }
                 break;
             case 8:
-                u66 u66Var = (u66) obj2;
-                u66Var.setProgress(0.0f);
-                u66Var.invalidate();
-                an.F2(u66Var);
+                s66 s66Var = (s66) obj2;
+                s66Var.setProgress(0.0f);
+                s66Var.invalidate();
+                an.F2(s66Var);
                 ViewTreeObserver viewTreeObserver = ((ViewGroup) obj).getViewTreeObserver();
-                y66 y66Var = (y66) obj3;
-                View view2 = y66Var.f;
-                viewTreeObserver.removeOnPreDrawListener(y66Var.F);
-                if (y66Var.g0 && !u66Var.a) {
-                    if (view2 instanceof x66) {
-                        ((x66) view2).setScrimHidden(false);
+                w66 w66Var = (w66) obj3;
+                View view2 = w66Var.f;
+                viewTreeObserver.removeOnPreDrawListener(w66Var.F);
+                if (w66Var.g0 && !s66Var.a) {
+                    if (view2 instanceof v66) {
+                        ((v66) view2).setScrimHidden(false);
                     } else {
                         view2.setVisibility(0);
                     }
-                    if (view2 instanceof r85) {
-                        r85 r85Var = (r85) view2;
-                        FrameLayout frameLayout = r85Var.d;
+                    if (view2 instanceof q85) {
+                        q85 q85Var = (q85) view2;
+                        FrameLayout frameLayout = q85Var.d;
                         frameLayout.invalidate();
-                        frameLayout.invalidateDrawable(r85Var.e);
+                        frameLayout.invalidateDrawable(q85Var.e);
                         break;
                     }
                 }
@@ -208,59 +208,59 @@ public final class k8 extends AnimatorListenerAdapter {
                 launchActivity.B0.invalidate();
                 launchActivity.q0.invalidate();
                 launchActivity.q0.setImageDrawable(null);
-                pud pudVar = launchActivity.q0;
-                pudVar.c = null;
-                pudVar.a.setShader(null);
-                pudVar.n = null;
-                pudVar.r = null;
+                gtd gtdVar = launchActivity.q0;
+                gtdVar.c = null;
+                gtdVar.a.setShader(null);
+                gtdVar.n = null;
+                gtdVar.r = null;
                 launchActivity.q0.setVisibility(8);
                 launchActivity.r0.setVisibility(8);
-                tj9 tj9Var2 = (tj9) obj2;
-                if (tj9Var2 != null) {
-                    tj9Var2.setImageDrawable((qj9) obj);
+                ti9 ti9Var2 = (ti9) obj2;
+                if (ti9Var2 != null) {
+                    ti9Var2.setImageDrawable((qi9) obj);
                 }
-                e38.e().k(e38.z4, new Object[0]);
-                if (tj9Var2 != null) {
-                    tj9Var2.setVisibility(0);
+                q28.e().k(q28.z4, new Object[0]);
+                if (ti9Var2 != null) {
+                    ti9Var2.setVisibility(0);
                 }
-                zp3.I4 = false;
+                yp3.I4 = false;
                 break;
             case 10:
-                rpb rpbVar = (rpb) obj;
-                fn8 fn8Var = ((lm8) obj3).a;
-                fn8Var.Y2 = false;
-                fn8Var.Z2 = 1.0f;
-                fn8Var.invalidate();
+                rob robVar = (rob) obj;
+                fm8 fm8Var = ((ll8) obj3).a;
+                fm8Var.Y2 = false;
+                fm8Var.Z2 = 1.0f;
+                fm8Var.invalidate();
                 boolean[] zArr = (boolean[]) obj2;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    fn8Var.U2 = true;
+                    fm8Var.U2 = true;
                     try {
-                        fn8Var.performHapticFeedback(3);
+                        fm8Var.performHapticFeedback(3);
                     } catch (Exception unused) {
                     }
                 }
-                rpbVar.setAllowDrawReaction(true);
-                rpbVar.r = true;
-                ImageReceiver imageReceiver = rpbVar.e;
+                robVar.setAllowDrawReaction(true);
+                robVar.r = true;
+                ImageReceiver imageReceiver = robVar.e;
                 if (imageReceiver.x() != null) {
                     imageReceiver.x().J(0, false, true);
                 }
-                pn pnVar = fn8Var.S2;
+                pn pnVar = fm8Var.S2;
                 if (pnVar != null) {
-                    pnVar.o(fn8Var);
-                    fn8Var.S2 = null;
+                    pnVar.o(fm8Var);
+                    fm8Var.S2 = null;
                     break;
                 }
                 break;
             default:
-                pja pjaVar = (pja) obj3;
-                pjaVar.w1 = null;
-                pjaVar.invalidate();
+                pia piaVar = (pia) obj3;
+                piaVar.w1 = null;
+                piaVar.invalidate();
                 boolean[] zArr2 = (boolean[]) obj2;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    ((qs7) obj).run();
+                    ((cs7) obj).run();
                     break;
                 }
                 break;

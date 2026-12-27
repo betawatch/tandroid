@@ -1,29 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes2.dex */
-public final class p29 extends e39 {
-    public final /* synthetic */ q29 R;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class p29 implements ypa {
+    public final String a;
+    public final o29 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p29(q29 q29Var, Context context) {
-        super(context);
-        this.R = q29Var;
+    public p29(String str, o29 o29Var) {
+        o29Var.getClass();
+        this.a = str;
+        this.b = o29Var;
     }
 
-    @Override // e39, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        r29 r29Var = this.R.d;
-        if (this.r.getVisibility() == 0) {
-            RectF rectF = an.P;
-            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
-            r29Var.n.r0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, r29Var.n.S);
-            canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), r29Var.n.r0.f);
+    @Override // ypa
+    public final String a() {
+        return this.a;
+    }
+
+    @Override // ypa
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // ypa
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ypa
+    public final e5h e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.dispatchDraw(canvas);
+        if (!(obj instanceof p29)) {
+            return false;
+        }
+        p29 p29Var = (p29) obj;
+        return this.a.equals(p29Var.a) && g46.a(this.b, p29Var.b);
+    }
+
+    @Override // ypa
+    public final int f() {
+        return 0;
+    }
+
+    @Override // ypa
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ypa
+    public final List getAnnotations() {
+        return r94.a;
+    }
+
+    @Override // ypa
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // ypa
+    public final ypa i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ypa
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

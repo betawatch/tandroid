@@ -1,50 +1,76 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vx2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class vx2 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
     public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ vx2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
+    public /* synthetic */ vx2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
         this.c = i2;
+        this.d = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
-                break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                e38.f(i2).k(e38.o2, Integer.valueOf(i));
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
+    public final void a(dqb dqbVar, boolean z) {
+        String str;
+        kqb kqbVar = (kqb) this.d;
+        String[] strArr = new String[1];
+        boolean[] zArr = new boolean[1];
+        int i = this.a;
+        s63 s63Var = null;
+        if (!z && dqbVar != null && dqbVar.a != null) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            try {
+                s63Var = DictationAsr.C(dqbVar.a, strArr, zArr);
+            } catch (Throwable th) {
+                lk4.e("Dictation: captions: can't hear the video", th);
+            }
+            StringBuilder l = uwb.l(i, "Dictation: captions: chunk ", " heard in ");
+            l.append(SystemClock.elapsedRealtime() - elapsedRealtime);
+            l.append(" ms (decoded in ");
+            l.append(elapsedRealtime - this.b);
+            l.append(" ms): ");
+            if (s63Var != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(s63Var);
+                sb.append(zArr[0] ? "" : ", unsure");
+                str = sb.toString();
+            } else {
+                str = strArr[0];
+                if (str == null) {
+                    str = "no verdict";
+                }
+            }
+            dd9.r(str, l);
         }
+        an.h3(new as7(kqbVar, i, z, this.c, s63Var, zArr, dqbVar, strArr));
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$23(this.a, this.b, this.c, (String) this.d, exc);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$22(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
+    }
+
+    public /* synthetic */ vx2(kqb kqbVar, int i, long j, int i2) {
+        this.d = kqbVar;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
     }
 }

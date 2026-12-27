@@ -1,49 +1,44 @@
 // default package
 
-import android.view.KeyEvent;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c32 implements nhe {
+public final /* synthetic */ class c32 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ s42 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ c32(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ c32(s42 s42Var, boolean z, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = s42Var;
+        this.c = z;
     }
 
-    @Override // nhe
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        boolean z = this.c;
+        s42 s42Var = this.b;
         switch (b) {
             case 0:
-                t42 t42Var = (t42) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                t32 t32Var = t42Var.b2;
-                t32Var.setText(charSequence);
-                t32Var.A(charSequence.length(), charSequence.length());
-                t42Var.H0();
+                if (!z) {
+                    s42Var.F0.setVisibility(8);
+                    break;
+                }
                 break;
             case 1:
-                t42 t42Var2 = (t42) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                q32 q32Var = t42Var2.Q1;
-                q32Var.setText(charSequence2);
-                q32Var.A(charSequence2.length(), charSequence2.length());
-                t42Var2.H0();
+                if (!z) {
+                    s42Var.H0.setVisibility(8);
+                    break;
+                }
                 break;
             default:
-                re1 re1Var = (re1) callback;
-                he1 he1Var = re1Var.f;
-                he1Var.setText((CharSequence) obj);
-                he1Var.l();
-                he1Var.m(true);
-                fe1 fe1Var = re1Var.g0;
-                an.r(fe1Var);
-                fe1Var.run();
-                break;
+                if (!z) {
+                    s42Var.getClass();
+                    break;
+                } else {
+                    s42Var.E2.setVisibility(4);
+                    break;
+                }
         }
     }
 }

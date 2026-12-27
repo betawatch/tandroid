@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class q60 extends ki0 {
     public static final HashMap U;
@@ -66,7 +66,7 @@ public final class q60 extends ki0 {
         hashMap.put(5, 32000);
         hashMap.put(6, 24000);
         hashMap.put(7, 22050);
-        hashMap.put(8, Integer.valueOf(nf1.AUDIO_CONTENT_SAMPLING_RATE));
+        hashMap.put(8, Integer.valueOf(mf1.AUDIO_CONTENT_SAMPLING_RATE));
         hashMap.put(9, 12000);
         hashMap.put(10, 11025);
         hashMap.put(11, 8000);
@@ -99,9 +99,9 @@ public final class q60 extends ki0 {
         hashMap2.put(41, "SMR Main");
     }
 
-    public static int c(n78 n78Var) {
-        int a = n78Var.a(5);
-        return a == 31 ? n78Var.a(6) + 32 : a;
+    public static int c(q68 q68Var) {
+        int a = q68Var.a(5);
+        return a == 31 ? q68Var.a(6) + 32 : a;
     }
 
     @Override // ki0
@@ -115,15 +115,15 @@ public final class q60 extends ki0 {
         this.d = bArr;
         slice.get(bArr);
         slice.rewind();
-        n78 n78Var = new n78(slice, (byte) 1);
-        this.e = c(n78Var);
-        int a = n78Var.a(4);
+        q68 q68Var = new q68(slice, (byte) 1);
+        this.e = c(q68Var);
+        int a = q68Var.a(4);
         this.f = a;
         int i3 = 15;
         if (a == 15) {
-            this.g = n78Var.a(24);
+            this.g = q68Var.a(24);
         }
-        this.h = n78Var.a(4);
+        this.h = q68Var.a(4);
         int i4 = this.e;
         if (i4 == 5 || i4 == 29) {
             this.i = 5;
@@ -131,15 +131,15 @@ public final class q60 extends ki0 {
             if (i4 == 29) {
                 this.k = true;
             }
-            int a2 = n78Var.a(4);
+            int a2 = q68Var.a(4);
             this.l = a2;
             if (a2 == 15) {
-                this.m = n78Var.a(24);
+                this.m = q68Var.a(24);
             }
-            int c = c(n78Var);
+            int c = c(q68Var);
             this.e = c;
             if (c == 22) {
-                this.n = n78Var.a(4);
+                this.n = q68Var.a(4);
             }
         } else {
             this.i = 0;
@@ -159,123 +159,123 @@ public final class q60 extends ki0 {
             case 22:
             case 23:
                 int i6 = this.h;
-                this.t = n78Var.a(1);
-                int a3 = n78Var.a(1);
+                this.t = q68Var.a(1);
+                int a3 = q68Var.a(1);
                 this.u = a3;
                 if (a3 == 1) {
-                    this.v = n78Var.a(14);
+                    this.v = q68Var.a(14);
                 }
-                this.w = n78Var.a(1);
+                this.w = q68Var.a(1);
                 if (i6 == 0) {
-                    y5f.c("can't parse program_config_element yet");
+                    j4f.c("can't parse program_config_element yet");
                     return;
                 }
                 if (i5 == 6 || i5 == 20) {
-                    this.x = n78Var.a(3);
+                    this.x = q68Var.a(3);
                 }
                 if (this.w == 1) {
                     if (i5 == 22) {
-                        this.y = n78Var.a(5);
-                        this.z = n78Var.a(11);
+                        this.y = q68Var.a(5);
+                        this.z = q68Var.a(11);
                     }
                     if (i5 == 17 || i5 == 19 || i5 == 20 || i5 == 23) {
-                        this.A = n78Var.b();
-                        this.B = n78Var.b();
-                        this.C = n78Var.b();
+                        this.A = q68Var.b();
+                        this.B = q68Var.b();
+                        this.C = q68Var.b();
                     }
-                    this.D = n78Var.a(1);
+                    this.D = q68Var.a(1);
                 }
                 this.E = true;
                 break;
                 break;
             case 8:
-                y5f.c("can't parse CelpSpecificConfig yet");
+                j4f.c("can't parse CelpSpecificConfig yet");
                 return;
             case 9:
-                y5f.c("can't parse HvxcSpecificConfig yet");
+                j4f.c("can't parse HvxcSpecificConfig yet");
                 return;
             case 12:
-                y5f.c("can't parse TTSSpecificConfig yet");
+                j4f.c("can't parse TTSSpecificConfig yet");
                 return;
             case 13:
             case 14:
             case 15:
             case 16:
-                y5f.c("can't parse StructuredAudioSpecificConfig yet");
+                j4f.c("can't parse StructuredAudioSpecificConfig yet");
                 return;
             case 24:
-                y5f.c("can't parse ErrorResilientCelpSpecificConfig yet");
+                j4f.c("can't parse ErrorResilientCelpSpecificConfig yet");
                 return;
             case 25:
-                y5f.c("can't parse ErrorResilientHvxcSpecificConfig yet");
+                j4f.c("can't parse ErrorResilientHvxcSpecificConfig yet");
                 return;
             case 26:
             case 27:
-                int a4 = n78Var.a(1);
+                int a4 = q68Var.a(1);
                 this.F = a4;
                 if (a4 == 1) {
-                    int a5 = n78Var.a(2);
+                    int a5 = q68Var.a(2);
                     this.G = a5;
                     if (a5 != 1) {
-                        this.I = n78Var.a(1);
-                        this.J = n78Var.a(2);
-                        int a6 = n78Var.a(1);
+                        this.I = q68Var.a(1);
+                        this.J = q68Var.a(2);
+                        int a6 = q68Var.a(1);
                         this.K = a6;
                         if (a6 == 1) {
-                            this.L = n78Var.a(1);
+                            this.L = q68Var.a(1);
                         }
                     }
                     if (this.G != 0) {
-                        this.M = n78Var.a(1);
-                        this.N = n78Var.a(8);
-                        this.O = n78Var.a(4);
-                        this.P = n78Var.a(12);
-                        this.Q = n78Var.a(2);
+                        this.M = q68Var.a(1);
+                        this.N = q68Var.a(8);
+                        this.O = q68Var.a(4);
+                        this.P = q68Var.a(12);
+                        this.Q = q68Var.a(2);
                     }
-                    this.H = n78Var.a(1);
+                    this.H = q68Var.a(1);
                     this.T = true;
                     break;
                 } else {
-                    int a7 = n78Var.a(1);
+                    int a7 = q68Var.a(1);
                     this.R = a7;
                     if (a7 == 1) {
-                        this.S = n78Var.a(2);
+                        this.S = q68Var.a(2);
                         break;
                     }
                 }
                 break;
             case 28:
-                y5f.c("can't parse SSCSpecificConfig yet");
+                j4f.c("can't parse SSCSpecificConfig yet");
                 return;
-            case e38.S /* 30 */:
-                this.o = n78Var.a(1);
-                y5f.c("can't parse SpatialSpecificConfig yet");
+            case q28.S /* 30 */:
+                this.o = q68Var.a(1);
+                j4f.c("can't parse SpatialSpecificConfig yet");
                 return;
             case 32:
             case 33:
             case 34:
-                y5f.c("can't parse MPEG_1_2_SpecificConfig yet");
+                j4f.c("can't parse MPEG_1_2_SpecificConfig yet");
                 return;
             case 35:
-                y5f.c("can't parse DSTSpecificConfig yet");
+                j4f.c("can't parse DSTSpecificConfig yet");
                 return;
             case 36:
-                this.p = n78Var.a(5);
-                y5f.c("can't parse ALSSpecificConfig yet");
+                this.p = q68Var.a(5);
+                j4f.c("can't parse ALSSpecificConfig yet");
                 return;
             case 37:
             case 38:
-                y5f.c("can't parse SLSSpecificConfig yet");
+                j4f.c("can't parse SLSSpecificConfig yet");
                 return;
             case 39:
                 int i7 = this.h;
-                n78Var.b();
-                n78Var.b();
-                n78Var.b();
-                n78Var.b();
-                if (n78Var.b()) {
-                    n78Var.b();
-                    n78Var.b();
+                q68Var.b();
+                q68Var.b();
+                q68Var.b();
+                q68Var.b();
+                if (q68Var.b()) {
+                    q68Var.b();
+                    q68Var.b();
                     switch (i7) {
                         case 1:
                         case 2:
@@ -297,105 +297,105 @@ public final class q60 extends ki0 {
                             break;
                     }
                     for (int i8 = 0; i8 < i2; i8++) {
-                        n78Var.b();
-                        n78Var.a(4);
-                        n78Var.a(4);
-                        n78Var.a(3);
-                        n78Var.a(2);
-                        boolean b = n78Var.b();
-                        boolean b2 = n78Var.b();
+                        q68Var.b();
+                        q68Var.a(4);
+                        q68Var.a(4);
+                        q68Var.a(3);
+                        q68Var.a(2);
+                        boolean b = q68Var.b();
+                        boolean b2 = q68Var.b();
                         if (b) {
-                            n78Var.a(2);
-                            n78Var.b();
-                            n78Var.a(2);
+                            q68Var.a(2);
+                            q68Var.b();
+                            q68Var.a(2);
                         }
                         if (b2) {
-                            n78Var.a(2);
-                            n78Var.a(2);
-                            n78Var.b();
+                            q68Var.a(2);
+                            q68Var.a(2);
+                            q68Var.b();
                         }
-                        n78Var.b();
+                        q68Var.b();
                     }
                 }
-                while (n78Var.a(4) != 0) {
-                    int a8 = n78Var.a(4);
+                while (q68Var.a(4) != 0) {
+                    int a8 = q68Var.a(4);
                     if (a8 == i3) {
-                        i = n78Var.a(8);
+                        i = q68Var.a(8);
                         a8 += i;
                     } else {
                         i = 0;
                     }
                     if (i == 255) {
-                        a8 += n78Var.a(16);
+                        a8 += q68Var.a(16);
                     }
                     for (int i9 = 0; i9 < a8; i9++) {
-                        n78Var.a(8);
+                        q68Var.a(8);
                     }
                     i3 = 15;
                 }
                 break;
             case 40:
             case 41:
-                y5f.c("can't parse SymbolicMusicSpecificConfig yet");
+                j4f.c("can't parse SymbolicMusicSpecificConfig yet");
                 return;
         }
         int i10 = this.e;
         if (i10 != 17 && i10 != 39) {
             switch (i10) {
             }
-            if (this.i != 5 || (n78Var.a.limit() << 3) - n78Var.c < 16) {
+            if (this.i != 5 || (q68Var.a.limit() << 3) - q68Var.c < 16) {
             }
-            int a9 = n78Var.a(11);
+            int a9 = q68Var.a(11);
             this.s = a9;
             if (a9 == 695) {
-                int c2 = c(n78Var);
+                int c2 = c(q68Var);
                 this.i = c2;
                 if (c2 == 5) {
-                    boolean b3 = n78Var.b();
+                    boolean b3 = q68Var.b();
                     this.j = b3;
                     if (b3) {
-                        int a10 = n78Var.a(4);
+                        int a10 = q68Var.a(4);
                         this.l = a10;
                         if (a10 == 15) {
-                            this.m = n78Var.a(24);
+                            this.m = q68Var.a(24);
                         }
-                        if ((n78Var.a.limit() << 3) - n78Var.c >= 12) {
-                            int a11 = n78Var.a(11);
+                        if ((q68Var.a.limit() << 3) - q68Var.c >= 12) {
+                            int a11 = q68Var.a(11);
                             this.s = a11;
                             if (a11 == 1352) {
-                                this.k = n78Var.b();
+                                this.k = q68Var.b();
                             }
                         }
                     }
                 }
                 if (this.i == 22) {
-                    boolean b4 = n78Var.b();
+                    boolean b4 = q68Var.b();
                     this.j = b4;
                     if (b4) {
-                        int a12 = n78Var.a(4);
+                        int a12 = q68Var.a(4);
                         this.l = a12;
                         if (a12 == 15) {
-                            this.m = n78Var.a(24);
+                            this.m = q68Var.a(24);
                         }
                     }
-                    this.n = n78Var.a(4);
+                    this.n = q68Var.a(4);
                     return;
                 }
                 return;
             }
             return;
         }
-        int a13 = n78Var.a(2);
+        int a13 = q68Var.a(2);
         this.q = a13;
         if (a13 == 2 || a13 == 3) {
-            y5f.c("can't parse ErrorProtectionSpecificConfig yet");
+            j4f.c("can't parse ErrorProtectionSpecificConfig yet");
             return;
         }
         if (a13 == 3) {
-            int a14 = n78Var.a(1);
+            int a14 = q68Var.a(1);
             this.r = a14;
             if (a14 == 0) {
-                ar4.i("not implemented");
+                zq4.h("not implemented");
                 return;
             }
         }
@@ -421,7 +421,7 @@ public final class q60 extends ki0 {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder("AudioSpecificConfig{configBytes=");
-        sb.append(lmf.a(0, this.d));
+        sb.append(xkf.a(0, this.d));
         sb.append(", audioObjectType=");
         sb.append(this.e);
         sb.append(" (");

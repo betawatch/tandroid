@@ -1,19 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final class ixf implements t68 {
-    public static final ixf a = new ixf();
+import java.util.Iterator;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes.dex */
+public final class ixf extends wsf {
+    public final transient Object s;
+
+    public ixf(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    @Override // ha4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // wsf
+    public final gsf A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            mqf mqfVar = gsf.n;
+            if (objArr[i] == null) {
+                j9f.i(uwb.i(i, "at index "));
+                return null;
+            }
         }
-        throw null;
+        return gsf.A(1, objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // wsf, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new quf(this.s);
+    }
+
+    @Override // v9f
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return cz6.n("[", this.s.toString(), "]");
+    }
+
+    @Override // v9f
+    public final xce u() {
+        return new quf(this.s);
     }
 }

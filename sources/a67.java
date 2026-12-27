@@ -1,46 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public class a67 {
-    public static final a67 i = new a67(new z57());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
+public final class a67 extends c4 {
     public final long a;
     public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
+    public final boolean c;
+    public final boolean d;
+    public static final jr6 e = new jr6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<a67> CREATOR = new rqf((byte) 1);
 
-    public a67(z57 z57Var) {
-        this.a = ghe.n0(z57Var.a);
-        this.c = ghe.n0(z57Var.b);
-        this.b = z57Var.a;
-        this.d = z57Var.b;
-        this.e = z57Var.c;
-        this.f = z57Var.d;
-        this.g = z57Var.e;
-        this.h = z57Var.f;
-    }
-
-    public final z57 a() {
-        z57 z57Var = new z57();
-        z57Var.a = this.b;
-        z57Var.b = this.d;
-        z57Var.c = this.e;
-        z57Var.d = this.f;
-        z57Var.e = this.g;
-        z57Var.f = this.h;
-        return z57Var;
+    public a67(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
     public final boolean equals(Object obj) {
@@ -51,13 +29,24 @@ public class a67 {
             return false;
         }
         a67 a67Var = (a67) obj;
-        return this.b == a67Var.b && this.d == a67Var.d && this.e == a67Var.e && this.f == a67Var.f && this.g == a67Var.g && this.h == a67Var.h;
+        return this.a == a67Var.a && this.b == a67Var.b && this.c == a67Var.c && this.d == a67Var.d;
     }
 
     public final int hashCode() {
-        long j2 = this.b;
-        int i2 = ((int) (j2 ^ (j2 >>> 32))) * 31;
-        long j3 = this.d;
-        return ((((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = s4h.r(parcel, 20293);
+        s4h.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        s4h.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        s4h.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        s4h.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        s4h.s(parcel, r);
     }
 }

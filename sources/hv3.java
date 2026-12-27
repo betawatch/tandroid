@@ -1,13 +1,16 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hv3 implements Handler.Callback {
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        return true;
+public final class hv3 {
+    public final boolean a;
+    public final Runnable b;
+    public final long c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public hv3(int i, long j, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
+        this.c = j;
     }
 }

@@ -1,45 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public abstract class ha1 extends ga1 {
-    public final ArrayList f;
-    public final /* synthetic */ ua1 h;
+public final class ha1 extends ss8 {
+    public pn9 a;
+    public final /* synthetic */ ta1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ha1(ua1 ua1Var, int i) {
-        super(i);
-        this.h = ua1Var;
-        this.f = new ArrayList();
+    public ha1(ta1 ta1Var) {
+        this.b = ta1Var;
     }
 
-    @Override // no9
-    public final boolean D(pp9 pp9Var) {
-        return !(this instanceof pa1);
-    }
-
-    @Override // ga1
-    public void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        ba1 ba1Var = this.h.h;
-        if (ba1Var != null) {
-            byte b = this.d;
-            ArrayList arrayList3 = b == 1 ? ba1Var.d : b == 2 ? ba1Var.e : b == 3 ? ba1Var.f : b == 5 ? ba1Var.g : b == 4 ? ba1Var.h : null;
-            if (arrayList3 != null) {
-                for (int i = 0; i < arrayList3.size(); i++) {
-                    aa1 aa1Var = (aa1) arrayList3.get(i);
-                    na1 na1Var = new na1(2, true);
-                    na1Var.d = aa1Var;
-                    arrayList2.add(na1Var);
-                }
+    @Override // ss8, ys8
+    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        w0b w0bVar;
+        pn9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= listView.getChildCount()) {
+                w0bVar = null;
+                break;
             }
+            View childAt = listView.getChildAt(i2);
+            if (RecyclerView.U(childAt) == i && (childAt instanceof w0b)) {
+                w0bVar = (w0b) childAt;
+                break;
+            }
+            i2++;
         }
-        E(arrayList, arrayList2);
+        if (w0bVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        w0bVar.getLocationInWindow(iArr);
+        zs8 zs8Var = new zs8();
+        zs8Var.b = iArr[0];
+        zs8Var.c = iArr[1];
+        zs8Var.d = this.a;
+        ImageReceiver imageReceiver = w0bVar.c;
+        zs8Var.a = imageReceiver;
+        zs8Var.e = imageReceiver.o();
+        zs8Var.k = w0bVar.getScaleX();
+        return zs8Var;
     }
 }

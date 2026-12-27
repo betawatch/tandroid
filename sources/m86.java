@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m86 extends w15 implements m15 {
-    public static final m86 a = new m86(3, n86.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-    @Override // m15
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        n86 n86Var = (n86) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m86 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k5 b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ m86(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
         }
-        int i = n86.c;
-        do {
-            v = n86Var.v();
-            if (!(v instanceof n16)) {
-                throw null;
-            }
-        } while (n86Var.K(v) < 0);
-        xyg.c(n86Var, true, new i86());
-        throw null;
     }
 }

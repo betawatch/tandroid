@@ -1,49 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ntg extends c4 {
-    public static final Parcelable.Creator<ntg> CREATOR = new ltg((byte) 11);
-    public final byte a;
-    public final byte b;
-    public final String c;
+public final class ntg implements f68 {
+    public static final ntg a = new ntg();
+    public static final bj4 b = new bj4("appId", w50.o(vsf.i(uuf.class, new mtf(1))));
+    public static final bj4 c = new bj4("appVersion", w50.o(vsf.i(uuf.class, new mtf(2))));
+    public static final bj4 d = new bj4("firebaseProjectId", w50.o(vsf.i(uuf.class, new mtf(3))));
+    public static final bj4 e = new bj4("mlSdkVersion", w50.o(vsf.i(uuf.class, new mtf(4))));
+    public static final bj4 f = new bj4("tfliteSchemaVersion", w50.o(vsf.i(uuf.class, new mtf(5))));
+    public static final bj4 g = new bj4("gcmSenderId", w50.o(vsf.i(uuf.class, new mtf(6))));
+    public static final bj4 h = new bj4("apiKey", w50.o(vsf.i(uuf.class, new mtf(7))));
+    public static final bj4 i = new bj4("languages", w50.o(vsf.i(uuf.class, new mtf(8))));
+    public static final bj4 j = new bj4("mlSdkInstanceId", w50.o(vsf.i(uuf.class, new mtf(9))));
+    public static final bj4 k = new bj4("isClearcutClient", w50.o(vsf.i(uuf.class, new mtf(10))));
+    public static final bj4 l = new bj4("isStandaloneMlkit", w50.o(vsf.i(uuf.class, new mtf(11))));
+    public static final bj4 m = new bj4("isJsonLogging", w50.o(vsf.i(uuf.class, new mtf(12))));
+    public static final bj4 n = new bj4("buildLevel", w50.o(vsf.i(uuf.class, new mtf(13))));
+    public static final bj4 o = new bj4("optionalModuleVersion", w50.o(vsf.i(uuf.class, new mtf(14))));
 
-    public ntg(byte b, byte b2, String str) {
-        this.a = b;
-        this.b = b2;
-        this.c = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ntg.class != obj.getClass()) {
-            return false;
-        }
-        ntg ntgVar = (ntg) obj;
-        return this.a == ntgVar.a && this.b == ntgVar.b && this.c.equals(ntgVar.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return w50.k(sw2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.s(parcel, r);
+    @Override // ga4
+    public final void a(Object obj, Object obj2) {
+        ibh ibhVar = (ibh) obj;
+        g68 g68Var = (g68) obj2;
+        g68Var.a(b, ibhVar.a);
+        g68Var.a(c, ibhVar.b);
+        g68Var.a(d, null);
+        g68Var.a(e, ibhVar.c);
+        g68Var.a(f, ibhVar.d);
+        g68Var.a(g, null);
+        g68Var.a(h, null);
+        g68Var.a(i, ibhVar.e);
+        g68Var.a(j, ibhVar.f);
+        g68Var.a(k, ibhVar.g);
+        g68Var.a(l, ibhVar.h);
+        g68Var.a(m, ibhVar.i);
+        g68Var.a(n, ibhVar.j);
+        g68Var.a(o, ibhVar.k);
     }
 }

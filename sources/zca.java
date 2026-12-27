@@ -1,229 +1,374 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
+import android.app.Activity;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class zca {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+public final class zca extends FrameLayout implements m28 {
+    public int H;
+    public int I;
+    public final Activity J;
+    public final e K;
+    public boolean L;
+    public mp4 M;
+    public final fp4 N;
+    public String O;
+    public String P;
+    public rca Q;
+    public final um9 R;
+    public boolean S;
+    public boolean T;
+    public final ilb a;
+    public final uca b;
+    public final zc c;
+    public final int d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float x2 = xr1.x(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - x2;
-                f = 3.0f * x2 * f6;
-                f2 = x2 * x2 * x2;
-                float A = ayb.A(x2, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(A - f4) < 1.0E-5d) {
-                    break;
-                } else if (A > f4) {
-                    f5 = x2;
-                } else {
-                    f3 = x2;
-                }
-            }
-            w[i] = f + f2;
-        }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
-    }
-
-    public zca(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float f2 = f * 8.0f;
-        return (f2 < 1.0f ? f2 - (1.0f - ((float) Math.exp(-f2))) : kl4.z(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f)) * x;
+    public zca(int i, e eVar) {
+        super(eVar.getParentActivity());
+        zc zcVar = new zc(this, (byte) 11);
+        this.c = zcVar;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.n = new ArrayList();
+        this.s = -1;
+        this.w = -1;
+        this.x = -1;
+        this.y = -1;
+        this.H = -1;
+        this.I = -1;
+        byte b = 0;
+        this.N = new fp4(0, 0L);
+        this.K = eVar;
+        this.J = eVar.getParentActivity();
+        this.d = i;
+        uca ucaVar = new uca(b, getContext(), this);
+        this.b = ucaVar;
+        new c76(new i40(this, (byte) 6)).h(ucaVar);
+        addView(ucaVar);
+        eVar.getParentActivity();
+        ucaVar.setLayoutManager(new yt((byte) 15));
+        ucaVar.setAdapter(zcVar);
+        ucaVar.setOnScrollListener(new nj7(this, (byte) 19));
+        kh3 kh3Var = new kh3();
+        kh3Var.C = false;
+        kh3Var.m = false;
+        ucaVar.setItemAnimator(kh3Var);
+        ucaVar.setOnItemClickListener(new tca(this, i, b));
+        ucaVar.setOnItemLongClickListener(new uj9((Object) this, (byte) 25));
+        this.R = new um9(ucaVar, true);
+        ht4 ht4Var = new ht4(getContext(), null);
+        addView(ht4Var);
+        ht4Var.setUseHeaderOffset(true);
+        ht4Var.setViewType(3);
+        ht4Var.setVisibility(8);
+        ilb ilbVar = new ilb(getContext(), ht4Var, 1, null);
+        this.a = ilbVar;
+        addView(ilbVar);
+        ucaVar.setEmptyView(ilbVar);
+        gk4.I(i).A(arrayList);
     }
 
     public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        if (this.q) {
-            return false;
+        uca ucaVar;
+        hh7 message;
+        int i = this.d;
+        if (aee.h(i).p() || (ucaVar = this.b) == null) {
+            return;
         }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis >= i) {
-            this.j = this.d;
-            this.k = this.e;
-            this.q = true;
-            return true;
-        }
-        boolean z = this.a;
-        if (!z) {
-            float f = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            float e = decelerateInterpolator == null ? e(f) : decelerateInterpolator.getInterpolation(f);
-            this.j = Math.round(this.o * e) + this.b;
-            this.k = Math.round(e * this.p) + this.c;
-            return true;
-        }
-        if (z) {
-            float f2 = currentAnimationTimeMillis / i;
-            int i2 = (int) (f2 * 100.0f);
-            float f3 = i2 / 100.0f;
-            int i3 = i2 + 1;
-            float[] fArr = w;
-            float f4 = fArr[i2];
-            float z2 = kl4.z(fArr[i3], f4, (f2 - f3) / ((i3 / 100.0f) - f3), f4);
-            int round = Math.round((this.d - r1) * z2) + this.b;
-            this.j = round;
-            int min = Math.min(round, this.g);
-            this.j = min;
-            this.j = Math.max(min, this.f);
-            int round2 = Math.round(z2 * (this.e - r1)) + this.c;
-            this.k = round2;
-            int min2 = Math.min(round2, this.i);
-            this.k = min2;
-            int max = Math.max(min2, this.h);
-            this.k = max;
-            if (this.j == this.d && max == this.e) {
-                this.q = true;
+        for (int i2 = 0; i2 < ucaVar.getChildCount(); i2++) {
+            try {
+                View childAt = ucaVar.getChildAt(i2);
+                if ((childAt instanceof wca) && (message = ((wca) childAt).a.getMessage()) != null) {
+                    int l = gk4.I(i).l(message.W0());
+                    if (l != 0) {
+                        c(false, l == 2);
+                    } else {
+                        int n = gk4.I(i).n(message.W0());
+                        if (n != 0) {
+                            c(true, n == 2);
+                        } else {
+                            continue;
+                        }
+                    }
+                    return;
+                }
+            } catch (Exception e) {
+                lk4.g(e, true);
             }
         }
-        return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x009b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        int i9;
-        float sqrt;
-        float f;
-        float f2;
-        if (this.s && !this.q) {
-            float currentAnimationTimeMillis = this.t - ((this.u * ((int) (AnimationUtils.currentAnimationTimeMillis() - this.l))) / 2000.0f);
-            float f3 = this.d - this.b;
-            float f4 = this.e - this.c;
-            float sqrt2 = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            float f5 = (f3 / sqrt2) * currentAnimationTimeMillis;
-            float f6 = (f4 / sqrt2) * currentAnimationTimeMillis;
-            float f7 = i3;
-            if (Math.signum(f7) == Math.signum(f5)) {
-                float f8 = i4;
-                if (Math.signum(f8) == Math.signum(f6)) {
-                    i3 = (int) (f7 + f5);
-                    i9 = (int) (f8 + f6);
-                    this.a = true;
-                    this.q = false;
-                    sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-                    this.t = sqrt;
-                    double log = Math.log((0.4f * sqrt) / 800.0f);
-                    this.m = (int) (Math.exp(log / 1.7304542064666748d) * 1000.0d);
-                    this.l = AnimationUtils.currentAnimationTimeMillis();
-                    this.b = i;
-                    this.c = i2;
-                    if (sqrt != 0.0f) {
-                        f2 = 1.0f;
-                        f = 1.0f;
-                    } else {
-                        float f9 = i9 / sqrt;
-                        f = i3 / sqrt;
-                        f2 = f9;
-                    }
-                    int exp = (int) (Math.exp(1.5778829605909355d * log) * 800.0d);
-                    this.f = i5;
-                    this.g = i6;
-                    this.h = i7;
-                    this.i = i8;
-                    float f10 = exp;
-                    int round = Math.round(f * f10) + i;
-                    this.d = round;
-                    int min = Math.min(round, this.g);
-                    this.d = min;
-                    this.d = Math.max(min, this.f);
-                    int round2 = Math.round(f10 * f2) + i2;
-                    this.e = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.e = min2;
-                    this.e = Math.max(min2, this.h);
+    public final void b(int i, int i2, boolean z) {
+        setClipToPadding(false);
+        this.T = z;
+        setPadding(0, i, 0, i2);
+        uca ucaVar = this.b;
+        if (z) {
+            ucaVar.y1(0, i, 0, i2);
+        } else {
+            ucaVar.setPadding(0, i, 0, i2);
+        }
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ucaVar.getLayoutParams();
+        marginLayoutParams.topMargin = -i;
+        marginLayoutParams.bottomMargin = -i2;
+        this.T = false;
+    }
+
+    public final void c(boolean z, boolean z2) {
+        if (this.K == null || !this.b.K) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        if (z2 || currentTimeMillis - ConnectionsManager.lastPremiumFloodWaitShown >= wp7.w1(this.d).r4.z2.f() * 1000) {
+            ConnectionsManager.lastPremiumFloodWaitShown = currentTimeMillis;
+            if (aee.h(this.d).p() || wp7.w1(this.d).T3()) {
+                return;
+            }
+            int i = this.d;
+            SpannableString spannableString = new SpannableString(Double.toString(Math.round(((float) (z ? wp7.w1(i).r4.F3.i : wp7.w1(i).r4.G3.i)) * 10.0f) / 10.0d).replaceAll("\\.0$", ""));
+            spannableString.setSpan(new wae(an.o()), 0, spannableString.length(), 33);
+            if (this.K.hasStoryViewer()) {
+                return;
+            }
+            p51 I = w51.b0(this.K).I(R.raw.speed_limit, oo6.M0(z ? 2131743251 : 2131751271, null), an.L2(an.S2(oo6.M0(z ? 2131743250 : 2131751270, null), -1, 2, new sca(this, (byte) 1), null), spannableString, "%d"));
+            I.j = 8000;
+            I.k(false);
+        }
+    }
+
+    public final void d(boolean z) {
+        zc zcVar = this.c;
+        zcVar.m(0, ((zca) zcVar.d).r);
+        if (!TextUtils.isEmpty(this.O)) {
+            int i = this.d;
+            if (!bx3.q(i).K.isEmpty() || !bx3.q(i).L.isEmpty()) {
+                this.a.setStickerType(1);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                gk4.I(this.d).A(arrayList);
+                gk4.I(this.d).S(arrayList2);
+                String lowerCase = this.O.toLowerCase();
+                boolean equals = lowerCase.equals(this.P);
+                this.P = lowerCase;
+                Utilities.g.a(this.Q);
+                iv3 iv3Var = Utilities.g;
+                rca rcaVar = new rca(this, arrayList, lowerCase, arrayList2);
+                this.Q = rcaVar;
+                iv3Var.c(rcaVar, equals ? 0L : 300L);
+                this.n.clear();
+                this.h.clear();
+                if (equals) {
+                    return;
+                }
+                this.a.e(true, true);
+                e(this.h, this.n, z);
+                return;
+            }
+        }
+        if (this.r == 0) {
+            this.R.b(0);
+        }
+        if (this.S) {
+            this.h.clear();
+            this.n.clear();
+        }
+        gk4.I(this.d).A(this.h);
+        gk4.I(this.d).S(this.n);
+        for (int i2 = 0; i2 < this.e.size(); i2++) {
+            ((hh7) this.e.get(i2)).Y5(null, true);
+        }
+        for (int i3 = 0; i3 < this.f.size(); i3++) {
+            ((hh7) this.f.get(i3)).Y5(null, true);
+        }
+        this.P = null;
+        e(this.h, this.n, z);
+        if (this.r == 0) {
+            this.a.e(false, false);
+            this.a.d.setText(oo6.M0(2131745370, null));
+            this.a.e.setVisibility(8);
+        }
+        this.a.setStickerType(9);
+    }
+
+    @Override // m28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == q28.k5) {
+            if (getVisibility() == 0) {
+                bx3.q(this.d).M.clear();
+            }
+            d(true);
+        } else if (i == q28.z3) {
+            a();
+        }
+    }
+
+    public final void e(ArrayList arrayList, ArrayList arrayList2, boolean z) {
+        qo9 W;
+        zc zcVar = this.c;
+        if (!z) {
+            f(arrayList, arrayList2);
+            zcVar.f();
+            return;
+        }
+        int i = this.s;
+        int i2 = this.w;
+        int i3 = this.x;
+        int i4 = this.y;
+        int i5 = this.H;
+        int i6 = this.I;
+        int i7 = this.r;
+        ArrayList arrayList3 = new ArrayList(this.e);
+        ArrayList arrayList4 = new ArrayList(this.f);
+        f(arrayList, arrayList2);
+        oae.b(new vca(this, i7, i, i4, i2, i3, arrayList3, i5, i6, arrayList4), true).c(zcVar);
+        int i8 = 0;
+        while (true) {
+            uca ucaVar = this.b;
+            if (i8 >= ucaVar.getChildCount()) {
+                return;
+            }
+            View childAt = ucaVar.getChildAt(i8);
+            int U = RecyclerView.U(childAt);
+            if (U >= 0 && (W = ucaVar.W(childAt)) != null && !W.r()) {
+                if (childAt instanceof kh5) {
+                    zcVar.t(W, U);
+                } else if (childAt instanceof wca) {
+                    rwa rwaVar = ((wca) childAt).a;
+                    rwaVar.f(true);
+                    int i1 = rwaVar.getMessage().i1();
+                    long E0 = hh7.E0(rwaVar.getMessage().k);
+                    fp4 fp4Var = this.N;
+                    fp4Var.a = E0;
+                    fp4Var.b = i1;
+                    rwaVar.b(this.M.b(fp4Var), true);
                 }
             }
+            i8++;
         }
-        i9 = i4;
-        this.a = true;
-        this.q = false;
-        sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-        this.t = sqrt;
-        double log2 = Math.log((0.4f * sqrt) / 800.0f);
-        this.m = (int) (Math.exp(log2 / 1.7304542064666748d) * 1000.0d);
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = i;
-        this.c = i2;
-        if (sqrt != 0.0f) {
-        }
-        int exp2 = (int) (Math.exp(1.5778829605909355d * log2) * 800.0d);
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        float f102 = exp2;
-        int round3 = Math.round(f * f102) + i;
-        this.d = round3;
-        int min3 = Math.min(round3, this.g);
-        this.d = min3;
-        this.d = Math.max(min3, this.f);
-        int round22 = Math.round(f102 * f2) + i2;
-        this.e = round22;
-        int min22 = Math.min(round22, this.i);
-        this.e = min22;
-        this.e = Math.max(min22, this.h);
     }
 
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        ArrayList arrayList3 = this.e;
+        arrayList3.clear();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            hh7 hh7Var = (hh7) obj;
+            if (!hh7Var.s4() && !hh7.d5(hh7Var.k)) {
+                arrayList3.add(hh7Var);
+            }
+        }
+        ArrayList arrayList4 = this.f;
+        arrayList4.clear();
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            hh7 hh7Var2 = (hh7) obj2;
+            if (!hh7Var2.s4() && !hh7.d5(hh7Var2.k)) {
+                arrayList4.add(hh7Var2);
+            }
+        }
+        this.r = 0;
+        this.s = -1;
+        this.w = -1;
+        this.x = -1;
+        this.y = -1;
+        this.H = -1;
+        this.I = -1;
+        this.L = false;
+        if (!arrayList3.isEmpty()) {
+            int i4 = this.r;
+            int i5 = i4 + 1;
+            this.r = i5;
+            this.s = i4;
+            this.w = i5;
+            int size3 = arrayList3.size() + i5;
+            this.r = size3;
+            this.x = size3;
+            while (true) {
+                if (i >= arrayList3.size()) {
+                    break;
+                }
+                if (gk4.I(this.d).V(((hh7) arrayList3.get(i)).W0())) {
+                    this.L = true;
+                    break;
+                }
+                i++;
+            }
+        }
+        if (arrayList4.isEmpty()) {
+            return;
+        }
+        int i6 = this.r;
+        int i7 = i6 + 1;
+        this.r = i7;
+        this.y = i6;
+        this.H = i7;
+        int size4 = arrayList4.size() + i7;
+        this.r = size4;
+        this.I = size4;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        q28.f(this.d).b(this, q28.k5);
+        q28.f(this.d).b(this, q28.z3);
+        if (getVisibility() == 0) {
+            bx3.q(this.d).M.clear();
+        }
+        byte b = 0;
+        if (!this.S) {
+            this.S = true;
+            Utilities.g.b(new sca(this, b));
+        }
+        d(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.d;
+        q28.f(i).n(this, q28.k5);
+        q28.f(i).n(this, q28.z3);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.T) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setUiCallback(mp4 mp4Var) {
+        this.M = mp4Var;
     }
 }

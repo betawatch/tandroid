@@ -1,65 +1,90 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class jl5 extends wl5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ no9 n;
+public final class jl5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jl5(wn5 wn5Var, Context context) {
-        super(context, true);
-        this.n = wn5Var;
+    public jl5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(1.5f));
     }
 
-    @Override // wl5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        no9 no9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                pl5 pl5Var = ((kl5) no9Var).Q;
-                if (pl5Var.I1.getVisibility() == 0 && pl5Var.E4) {
-                    pl5Var.A0(this, true);
-                    break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, an.M(10.0f), this.a);
+        int i = this.f ? -1147527 : -1;
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, an.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
+            }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (j / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
                 }
-                break;
-            default:
-                super.onAttachedToWindow();
-                wn5 wn5Var = (wn5) no9Var;
-                if (wn5Var.r && getParticipant() != null) {
-                    wn5Var.E(this, true);
-                    break;
+            } else if (z) {
+                float f2 = this.d - (j / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
                 }
-                break;
+            }
+            this.g.invalidate();
         }
     }
 
-    @Override // wl5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        no9 no9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                pl5 pl5Var = ((kl5) no9Var).Q;
-                pl5 pl5Var2 = pl5.r5;
-                pl5Var.A0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((wn5) no9Var).E(this, false);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jl5(kl5 kl5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = kl5Var;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

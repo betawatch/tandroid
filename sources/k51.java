@@ -2,56 +2,48 @@
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
-/* loaded from: classes3.dex */
-public final class k51 extends l41 {
-    public final tj9 a;
-    public final ip b;
-    public final ip c;
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* loaded from: classes2.dex */
+public final class k51 extends k41 {
+    public final vg0 a;
+    public final nj6 b;
+    public final nj6 c;
 
-    public k51(Context context, krd krdVar) {
-        super(context, krdVar);
-        int i = ord.qj;
+    public k51(Context context, bqd bqdVar) {
+        super(context, bqdVar);
+        int i = fqd.qj;
         getThemedColor(i);
-        setBackground(getThemedColor(ord.oj));
-        tj9 tj9Var = new tj9(context);
-        this.a = tj9Var;
-        tj9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(tj9Var, tzg.h(56.0f, 48.0f, 8388627));
+        setBackground(getThemedColor(fqd.oj));
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        addView(vg0Var, hyg.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
         getThemedColor(i);
-        getThemedColor(ord.pj);
+        int i2 = fqd.pj;
+        getThemedColor(i2);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        ip ipVar = new ip(context, true, true, true);
-        this.b = ipVar;
-        ipVar.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        qsd.U(ipVar, i, krdVar);
-        ipVar.setTextSize(an.M(14.0f));
-        ipVar.setTypeface(an.o());
-        ipVar.setEllipsizeByGradient(true);
-        linearLayout.addView(ipVar, tzg.o(-1, 20));
-        ip ipVar2 = new ip(context, true, true, true);
-        this.c = ipVar2;
-        ipVar2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        qsd.U(ipVar2, i, krdVar);
-        ipVar2.setTypeface(Typeface.SANS_SERIF);
-        ipVar2.setTextSize(an.M(13.0f));
-        ipVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(ipVar2, tzg.o(-1, 18));
+        addView(linearLayout, hyg.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        nj6 nj6Var = new nj6(context, null);
+        this.b = nj6Var;
+        nj6Var.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        hrd.X(nj6Var, i, bqdVar);
+        nj6Var.setTextSize(1, 14.0f);
+        nj6Var.setTypeface(an.o());
+        linearLayout.addView(nj6Var);
+        nj6 nj6Var2 = new nj6(context, null);
+        this.c = nj6Var2;
+        nj6Var2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
+        hrd.X(nj6Var2, i, bqdVar);
+        hrd.G(nj6Var2, i2, bqdVar);
+        nj6Var2.setTypeface(Typeface.SANS_SERIF);
+        nj6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(nj6Var2);
     }
 
-    @Override // u41
+    @Override // t41
     public CharSequence getAccessibilityText() {
         return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
-    }
-
-    @Override // u41
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
     }
 }

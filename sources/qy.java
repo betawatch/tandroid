@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
 public final class qy implements si0, u01 {
     public ValueAnimator H;
@@ -35,7 +35,7 @@ public final class qy implements si0, u01 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public pm8 w;
+    public pl8 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class qy implements si0, u01 {
         eVar.getResourceProvider();
         py pyVar = new py(this, eVar.getContext());
         this.c = pyVar;
-        new ka6(pyVar, true, new yi2(this, (byte) 3));
+        new ia6(pyVar, true, new xi2(this, (byte) 3));
     }
 
     public final void A() {
@@ -89,9 +89,9 @@ public final class qy implements si0, u01 {
         o01Var.J = oVar;
         m mVar = oVar.y0[0];
         Bitmap bitmap = null;
-        o01Var.q = (mVar == null || !pxa.q0) ? ord.v0(null, ord.yl, false) : mVar.getActionBarColor();
+        o01Var.q = (mVar == null || !pwa.q0) ? fqd.v0(null, fqd.yl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.y0[0];
-        o01Var.r = (mVar2 == null || !pxa.q0) ? ord.v0(null, ord.yl, false) : mVar2.getBackgroundColor();
+        o01Var.r = (mVar2 == null || !pwa.q0) ? fqd.v0(null, fqd.yl, false) : mVar2.getBackgroundColor();
         o01Var.n = true;
         o01Var.I = !this.J ? 0.0f : oVar.y0[0].getProgress();
         m mVar3 = oVar.y0[0];
@@ -106,7 +106,7 @@ public final class qy implements si0, u01 {
             o01Var.h = o01Var.c.getHeight();
         }
         o01Var.i = y();
-        o01Var.D = ord.I.o();
+        o01Var.D = fqd.I.o();
         return o01Var;
     }
 
@@ -126,9 +126,9 @@ public final class qy implements si0, u01 {
         int v = v();
         tv tvVar = this.O.l0;
         if (tvVar != null) {
-            v = gr2.f(tvVar.e0, v, tvVar.y);
+            v = fr2.f(tvVar.e0, v, tvVar.y);
         }
-        return gr2.f(min, i, v);
+        return fr2.f(min, i, v);
     }
 
     @Override // si0
@@ -136,11 +136,11 @@ public final class qy implements si0, u01 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.M) * Math.min(this.x, 1.0f - this.y);
         if (this.J && min > 0.25f) {
-            if (pxa.q0) {
+            if (pwa.q0) {
                 o oVar = this.O;
-                f = gr2.f(1.0f - (oVar.y0[0].getVisibility() == 0 ? 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth()) : 0.0f), oVar.y0[0].getActionBarColor(), oVar.y0[1].getActionBarColor());
+                f = fr2.f(1.0f - (oVar.y0[0].getVisibility() == 0 ? 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth()) : 0.0f), oVar.y0[0].getActionBarColor(), oVar.y0[1].getActionBarColor());
             } else {
-                f = ord.v0(null, ord.yl, false);
+                f = fqd.v0(null, fqd.yl, false);
             }
             if (an.B(f) >= 0.721f) {
                 return true;
@@ -167,7 +167,7 @@ public final class qy implements si0, u01 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final x51 j() {
+    public final w51 j() {
         FrameLayout frameLayout;
         o oVar = this.O;
         boolean e = oVar.y0[0].e();
@@ -175,7 +175,7 @@ public final class qy implements si0, u01 {
         if (e) {
             if (mVarArr[0].getWebView() != null) {
                 frameLayout = oVar.y0[0].f;
-                return new x51(frameLayout, null);
+                return new w51(frameLayout, null);
             }
             return null;
         }
@@ -201,7 +201,7 @@ public final class qy implements si0, u01 {
 
     @Override // si0
     public final void m(Runnable runnable) {
-        this.w = (pm8) runnable;
+        this.w = (pl8) runnable;
     }
 
     public final void n(boolean z, b1 b1Var) {
@@ -213,7 +213,7 @@ public final class qy implements si0, u01 {
         this.I = ofFloat;
         ofFloat.addUpdateListener(new ny(this, (byte) 2));
         this.I.addListener(new oy((Object) this, z, (Object) b1Var, (byte) 0));
-        this.I.setInterpolator(d93.h);
+        this.I.setInterpolator(c93.h);
         this.I.setDuration(250L);
         this.I.start();
     }
@@ -227,7 +227,7 @@ public final class qy implements si0, u01 {
         this.H = ofFloat;
         ofFloat.addUpdateListener(new ny(this, (byte) 1));
         this.H.addListener(new g0(this, (byte) 15));
-        this.H.setInterpolator(d93.h);
+        this.H.setInterpolator(c93.h);
         this.H.setDuration(320L);
         this.H.start();
     }
@@ -266,14 +266,14 @@ public final class qy implements si0, u01 {
     }
 
     public final void q(e eVar) {
-        rx1 rx1Var;
-        eu1 eu1Var;
+        qx1 qx1Var;
+        du1 du1Var;
         this.r = false;
         this.b = eVar;
         eVar.getResourceProvider();
-        if ((eVar instanceof rx1) && (eu1Var = (rx1Var = (rx1) eVar).e0) != null) {
-            eu1Var.W();
-            rx1Var.e0.R0(true, false, true);
+        if ((eVar instanceof qx1) && (du1Var = (qx1Var = (qx1) eVar).e0) != null) {
+            du1Var.W();
+            qx1Var.e0.R0(true, false, true);
         }
         i01 i01Var = this.e;
         if (i01Var == null) {
@@ -287,7 +287,7 @@ public final class qy implements si0, u01 {
             try {
                 i01Var.show();
             } catch (Exception e) {
-                mk4.g(e, true);
+                lk4.g(e, true);
             }
         }
         o oVar = this.O;
@@ -365,9 +365,9 @@ public final class qy implements si0, u01 {
         if (this.e == null) {
             an.F2(this.c);
         }
-        pm8 pm8Var = this.w;
-        if (pm8Var != null) {
-            pm8Var.run();
+        pl8 pl8Var = this.w;
+        if (pl8Var != null) {
+            pl8Var.run();
             this.w = null;
         }
         o.g1.remove(oVar);
@@ -396,10 +396,10 @@ public final class qy implements si0, u01 {
         i01 i01Var2 = this.e;
         if (i01Var2 == null) {
             LaunchActivity.N1.H(true, true, true);
-            an.o3(pyVar, an.B(e(ord.v0(null, ord.U6, false))) >= 0.721f);
+            an.o3(pyVar, an.B(e(fqd.v0(null, fqd.U6, false))) >= 0.721f);
             return;
         }
-        int e = i01Var2.a.e(ord.v0(null, ord.U6, false));
+        int e = i01Var2.a.e(fqd.v0(null, fqd.U6, false));
         i01Var2.d.setColor(e);
         i01Var2.c.invalidate();
         an.t3(i01Var2, e, true, null);
@@ -408,11 +408,11 @@ public final class qy implements si0, u01 {
     }
 
     public final int v() {
-        if (!pxa.q0) {
-            return ord.v0(null, ord.Bl, false);
+        if (!pwa.q0) {
+            return fqd.v0(null, fqd.Bl, false);
         }
         o oVar = this.O;
-        return gr2.f(1.0f - (oVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth())), oVar.y0[0].getBackgroundColor(), oVar.y0[1].getBackgroundColor());
+        return fr2.f(1.0f - (oVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth())), oVar.y0[0].getBackgroundColor(), oVar.y0[1].getBackgroundColor());
     }
 
     @Override // si0
@@ -423,7 +423,7 @@ public final class qy implements si0, u01 {
     public final int x() {
         int M = an.M(16.0f);
         View view = this.d;
-        return de9.f(20.0f, y(), M + (view == null ? an.q.y : view.getHeight()));
+        return dd9.f(20.0f, y(), M + (view == null ? an.q.y : view.getHeight()));
     }
 
     public final int y() {

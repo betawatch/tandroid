@@ -1,54 +1,60 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u3e b;
+public final class hx4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public /* synthetic */ hx4(u3e u3eVar, byte b) {
-        this.a = b;
-        this.b = u3eVar;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u3e u3eVar = this.b;
-        switch (b) {
-            case 0:
-                if (u3eVar.getParentLayout() != null) {
-                    u3eVar.L = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", u3eVar.a);
-                    rx1 rx1Var = new rx1(bundle);
-                    rx1Var.Sa = true;
-                    u3eVar.presentFragment(rx1Var);
-                    break;
-                }
-                break;
-            case 1:
-                u3eVar.G0();
-                u3eVar.K0();
-                break;
-            case 2:
-                u3eVar.G0();
-                break;
-            case 3:
-                u3eVar.a1(true);
-                break;
-            case 4:
-                u3eVar.E0 = null;
-                u3eVar.h1(true, false);
-                break;
-            case 5:
-                u3eVar.finishPreviewFragment();
-                break;
-            default:
-                u3eVar.R.postOnAnimation(new hx4(u3eVar, (byte) 2));
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        Drawable drawable = this.a;
+        if (f == 1.0f) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) uwb.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) uwb.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) w50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) w50.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
+        drawable.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

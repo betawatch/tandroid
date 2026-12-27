@@ -1,23 +1,9 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class d9h {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof d9h) {
-            return a3h.a(null, null) && a3h.a(this.a, ((d9h) obj).a) && a3h.a(null, null);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+public abstract class d9h {
+    public static boolean a(byte b) {
+        return b > -65;
     }
 }

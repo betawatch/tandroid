@@ -1,147 +1,255 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.PointF;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class die implements r74 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+public final class die {
+    public byte[] A;
+    public h17 B;
+    public String C;
+    public String D;
+    public String E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public x07 I;
+    public boolean J;
+    public boolean K;
+    public uqb L;
+    public ip2 M;
+    public ArrayList N;
+    public boolean O;
+    public boolean P;
+    public Integer Q;
+    public Integer R;
+    public int S;
+    public boolean T;
+    public boolean V;
+    public volatile boolean W;
+    public boolean X;
+    public long a;
+    public boolean a0;
+    public long b;
+    public float d;
+    public float e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public String o;
+    public long p;
+    public long q;
+    public long r;
+    public boolean s;
+    public vec t;
+    public boolean u;
+    public long w;
+    public TLRPC.InputFile x;
+    public TLRPC.InputEncryptedFile y;
+    public byte[] z;
+    public long c = -1;
+    public int n = 24;
+    public float v = 1.0f;
+    public long U = Long.MIN_VALUE;
+    public volatile boolean Y = false;
+    public boolean Z = true;
+    public final ArrayList b0 = new ArrayList();
 
-    public die(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public final String a() {
+        byte[] bArr;
+        String f;
+        Object obj;
+        ArrayList arrayList;
+        if (this.c == -1 && this.B == null && this.C == null && this.D == null && (((arrayList = this.H) == null || arrayList.isEmpty()) && this.I == null)) {
+            f = "";
+        } else {
+            int i = this.B != null ? q28.z2 : 10;
+            String str = this.C;
+            byte[] bArr2 = null;
+            if (str != null) {
+                bArr = str.getBytes();
+                i += bArr.length;
+            } else {
+                bArr = null;
+            }
+            String str2 = this.D;
+            if (str2 != null) {
+                bArr2 = str2.getBytes();
+                i += bArr2.length;
+            }
+            SerializedData serializedData = new SerializedData(i);
+            serializedData.writeInt32(11);
+            serializedData.writeInt64(this.c);
+            serializedData.writeInt32(this.j);
+            if (this.B != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.B.a);
+                serializedData.writeFloat(this.B.b);
+                serializedData.writeFloat(this.B.c);
+                serializedData.writeFloat(this.B.d);
+                serializedData.writeFloat(this.B.e);
+                serializedData.writeFloat(this.B.f);
+                serializedData.writeFloat(this.B.g);
+                serializedData.writeInt32(this.B.h);
+                serializedData.writeInt32(this.B.i);
+                serializedData.writeFloat(this.B.j);
+                serializedData.writeFloat(this.B.k);
+                serializedData.writeFloat(this.B.l);
+                serializedData.writeFloat(this.B.m);
+                serializedData.writeInt32(this.B.n);
+                serializedData.writeFloat(this.B.o);
+                serializedData.writeFloat(this.B.q);
+                PointF pointF = this.B.r;
+                if (pointF != null) {
+                    serializedData.writeFloat(pointF.x);
+                    serializedData.writeFloat(this.B.r.y);
+                } else {
+                    serializedData.writeFloat(0.0f);
+                    serializedData.writeFloat(0.0f);
+                }
+                serializedData.writeFloat(this.B.s);
+                serializedData.writeFloat(this.B.t);
+                int i2 = 0;
+                while (i2 < 4) {
+                    if (i2 == 0) {
+                        obj = this.B.p.b;
+                    } else {
+                        h17 h17Var = this.B;
+                        obj = i2 == 1 ? h17Var.p.c : i2 == 2 ? h17Var.p.d : h17Var.p.e;
+                    }
+                    po8 po8Var = (po8) obj;
+                    serializedData.writeFloat(po8Var.a);
+                    serializedData.writeFloat(po8Var.b);
+                    serializedData.writeFloat(po8Var.c);
+                    serializedData.writeFloat(po8Var.d);
+                    serializedData.writeFloat(po8Var.e);
+                    i2++;
+                }
+            } else {
+                serializedData.writeByte(0);
+            }
+            if (bArr != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr);
+            } else {
+                serializedData.writeByte(0);
+            }
+            ArrayList arrayList2 = this.H;
+            if (arrayList2 == null || arrayList2.isEmpty()) {
+                serializedData.writeByte(0);
+            } else {
+                serializedData.writeByte(1);
+                serializedData.writeInt32(this.H.size());
+                int size = this.H.size();
+                for (int i3 = 0; i3 < size; i3++) {
+                    ((bie) this.H.get(i3)).b(serializedData, false);
+                }
+                serializedData.writeByte(this.J ? 1 : 0);
+            }
+            if (this.I != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.I.a);
+                serializedData.writeFloat(this.I.b);
+                serializedData.writeFloat(this.I.e);
+                serializedData.writeFloat(this.I.f);
+                serializedData.writeFloat(this.I.c);
+                serializedData.writeFloat(this.I.d);
+                serializedData.writeInt32(this.I.i);
+                serializedData.writeInt32(this.I.j);
+                serializedData.writeInt32(this.I.k);
+                serializedData.writeBool(this.I.l);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeInt32(0);
+            serializedData.writeBool(this.K);
+            serializedData.writeBool(this.a0);
+            if (bArr2 != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr2);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeFloat(this.v);
+            serializedData.writeBool(this.O);
+            ip2 ip2Var = this.M;
+            if (ip2Var == null || this.N == null || ip2Var.e.size() <= 1 || this.N.isEmpty()) {
+                serializedData.writeInt32(TLRPC.TL_null.constructor);
+            } else {
+                serializedData.writeInt32(-559038737);
+                serializedData.writeString(this.M.a);
+                for (int i4 = 0; i4 < this.N.size(); i4++) {
+                    ((cie) this.N.get(i4)).serializeToStream(serializedData);
+                }
+            }
+            f = Utilities.f(serializedData.toByteArray());
+            serializedData.cleanup();
+        }
+        Locale locale = Locale.US;
+        long j = this.a;
+        long j2 = this.b;
+        int i5 = this.g;
+        int i6 = this.h;
+        int i7 = this.i;
+        int i8 = this.m;
+        int i9 = this.k;
+        int i10 = this.l;
+        long j3 = this.w;
+        int i11 = this.n;
+        long j4 = this.p;
+        String str3 = this.o;
+        StringBuilder o = g09.o(j, "-1_", "_");
+        o.append(j2);
+        o.append("_");
+        o.append(i5);
+        o.append("_");
+        o.append(i6);
+        o.append("_");
+        o.append(i7);
+        o.append("_");
+        o.append(i8);
+        o.append("_");
+        o.append(i9);
+        o.append("_");
+        o.append(i10);
+        o.append("_");
+        o.append(j3);
+        o.append("_");
+        o.append(i11);
+        o.append("_");
+        o.append(j4);
+        o.append("_-");
+        return cz6.p(f, "_", str3, o);
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
+    public final boolean b() {
+        boolean z = this.K;
+        ArrayList arrayList = this.b0;
+        if (!z) {
+            if (!arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null || this.I != null || !this.s || this.a > 0) {
+                return true;
+            }
+            long j = this.b;
+            return (j == -1 || j == this.r) ? false : true;
         }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
-    }
-
-    public final boolean a() {
-        b94 b94Var;
-        p02 p02Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.p4) {
-            return (chatActivityEnterView.r4 || (p02Var = chatActivityEnterView.I0) == null || p02Var.length() <= 0) && (b94Var = chatActivityEnterView.Y0.C0) != null && b94Var.b() > 0 && !chatActivityEnterView.c4;
-        }
-        return false;
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        if (!this.a) {
+        if (!this.a0 || !arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null) {
             return true;
         }
-        WeakReference weakReference = (WeakReference) this.c;
-        if ((weakReference != null ? (Bitmap) weakReference.get() : null) == bitmap) {
-            return ((bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId()) != this.b;
+        x07 x07Var = this.I;
+        if ((x07Var != null && !x07Var.b()) || this.a > 0) {
+            return true;
         }
-        return true;
-    }
-
-    public final void d() {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        b6b b6bVar = chatActivityEnterView.e2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.t4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.w4 = true;
-            this.a = chatActivityEnterView.r4;
-            chatActivityEnterView.r4 = true;
-            e38.e().k(e38.l1, 1);
-            int height = ((((b6bVar.getHeight() - an.m) - an.n) - an.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.v4 = height;
-            if (chatActivityEnterView.J2 == 2) {
-                int M = an.M(175.0f);
-                Point point = an.q;
-                chatActivityEnterView.v4 = Math.min(height, M + (point.x > point.y ? chatActivityEnterView.q3 : chatActivityEnterView.p3));
-            }
-            if (chatActivityEnterView.d9 == null) {
-                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
-            }
-            chatActivityEnterView.Y0.setLayerType(2, null);
-            b6bVar.requestLayout();
-            if (chatActivityEnterView.l6) {
-                b6bVar.setForeground(new wd1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            t12 t12Var = chatActivityEnterView.R3;
-            if (t12Var != null) {
-                t12Var.H0();
-            }
-        }
-    }
-
-    public final long e(pg3 pg3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!pg3Var.d(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= 8) {
-                    i2 = -1;
-                    break;
-                }
-                if ((d[i4] & i3) != 0) {
-                    i2 = i4 + 1;
-                    break;
-                }
-                i4++;
-            }
-            this.b = i2;
-            if (i2 == -1) {
-                dld.b("No valid varint length mask found");
-                return 0L;
-            }
-            this.a = true;
-        }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            pg3Var.d(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
-    }
-
-    public final void f(Bitmap bitmap) {
-        this.c = bitmap != null ? new WeakReference(bitmap) : null;
-        this.b = (bitmap == null || bitmap.isRecycled()) ? 0 : bitmap.getGenerationId();
-        this.a = true;
-    }
-
-    public /* synthetic */ die(FrameLayout frameLayout) {
-        this.c = frameLayout;
-    }
-
-    public die() {
-        this.c = new byte[8];
+        long j2 = this.b;
+        return ((j2 == -1 || j2 == this.r) && this.i == this.l && this.h == this.k) ? false : true;
     }
 }

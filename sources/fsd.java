@@ -1,71 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes2.dex */
-public final class fsd extends xod {
-    public int H;
-    public float I;
-    public ValueAnimator J;
-    public Layout x;
-    public float y;
+public final class fsd extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ atd b;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.J = null;
-        }
-        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
-            this.x = null;
-            this.H = -1;
-            this.I = 1.0f;
-            getTextView().setAlpha(1.0f);
-            setText(str);
-            return;
-        }
-        this.x = getTextView().getLayout();
-        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-        this.H = getHeight();
-        this.I = 0.0f;
-        setText(str);
-        getTextView().setAlpha(0.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.J = ofFloat;
-        ofFloat.setDuration(420L);
-        this.J.setInterpolator(ik7.O);
-        this.J.addUpdateListener(new yrb(this, (byte) 6));
-        this.J.addListener(new wcb(this, (byte) 13));
-        this.J.start();
+    public /* synthetic */ fsd(atd atdVar, byte b) {
+        this.a = b;
+        this.b = atdVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout == null || this.I >= 1.0f) {
-            return;
-        }
-        TextPaint paint = layout.getPaint();
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((1.0f - this.I) * alpha));
-        canvas.save();
-        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-        this.x.draw(canvas);
-        canvas.restore();
-        paint.setAlpha(alpha);
-    }
-
-    @Override // xod, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.H >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(an.Y1(this.I, this.H, getMeasuredHeight())));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        atd atdVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                atdVar.C0.invalidate();
+                atdVar.B0[1].setVisibility(8);
+                atdVar.h2 = null;
+                break;
+            case 1:
+                atdVar.G0 = null;
+                break;
+            case 2:
+                if (atdVar.I0.getTag() == null) {
+                    atdVar.I0.setVisibility(4);
+                }
+                atdVar.M0 = null;
+                break;
+            case 3:
+                if (atdVar.J0.getTag() == null) {
+                    atdVar.J0.setVisibility(4);
+                }
+                atdVar.N0 = null;
+                break;
+            case 4:
+                dk1 dk1Var = atdVar.m2;
+                if (dk1Var != null) {
+                    if (dk1Var.getParent() != null) {
+                        ((ViewGroup) atdVar.m2.getParent()).removeView(atdVar.m2);
+                    }
+                    atdVar.m2 = null;
+                }
+                atdVar.o2 = null;
+                super.onAnimationEnd(animator);
+                break;
+            default:
+                if (!atdVar.u1.a()) {
+                    atdVar.W1.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 }

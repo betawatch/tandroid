@@ -1,22 +1,19 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class lkg {
-    public static final Comparator a;
+public final class lkg implements f68 {
+    public static final lkg a = new lkg();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(lkg.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = gkg.a;
+        uwb.w(uwb.o(thf.class, new sgf(1)));
+    }
+
+    @Override // ga4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = comparator;
+        throw null;
     }
 }

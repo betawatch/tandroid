@@ -4,38 +4,38 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class FirebasePhoneNumberVerificationRegistrar implements ComponentRegistrar {
     /* JADX INFO: Access modifiers changed from: private */
-    public static final or4 getComponents$lambda$0(bv2 bv2Var) {
-        yq4 yq4Var = (yq4) bv2Var.a(yq4.class);
-        yq4Var.a();
-        Context context = yq4Var.a;
+    public static final nr4 getComponents$lambda$0(av2 av2Var) {
+        xq4 xq4Var = (xq4) av2Var.a(xq4.class);
+        xq4Var.a();
+        Context context = xq4Var.a;
         context.getClass();
-        yq4Var.a();
-        Context context2 = yq4Var.a;
+        xq4Var.a();
+        Context context2 = xq4Var.a;
         context2.getClass();
-        cbf cbfVar = new cbf(context2, wbf.a, wp.g, ub5.c);
-        yq4Var.a();
-        Context context3 = yq4Var.a;
+        n9f n9fVar = new n9f(context2, haf.a, wp.g, tb5.c);
+        xq4Var.a();
+        Context context3 = xq4Var.a;
         context3.getClass();
         om0 om0Var = new om0(context3, (byte) 1);
-        acf acfVar = new acf();
-        yq4Var.a();
-        String str = yq4Var.c.b;
+        laf lafVar = new laf();
+        xq4Var.a();
+        String str = xq4Var.c.b;
         str.getClass();
-        yq4Var.a();
-        String str2 = yq4Var.c.a;
+        xq4Var.a();
+        String str2 = xq4Var.c.a;
         str2.getClass();
-        return new hcf(context, cbfVar, om0Var, acfVar, str, str2);
+        return new saf(context, n9fVar, om0Var, lafVar, str, str2);
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<qu2> getComponents() {
-        pu2 b = qu2.b(or4.class);
-        b.a(xk3.b(yq4.class));
-        b.f = new ar4((byte) 7);
-        return cq2.a(b.b());
+    public List<pu2> getComponents() {
+        ou2 b = pu2.b(nr4.class);
+        b.a(wk3.b(xq4.class));
+        b.f = new zq4((byte) 8);
+        return bq2.a(b.b());
     }
 }

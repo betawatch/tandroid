@@ -1,6 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-f069c76efe6fa88067db90a5f5388ce5cb8efcf425d7f39e938c5ff8331bfc70 */
+import android.graphics.Bitmap;
+import android.os.AsyncTask;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class ou5 extends nu5 {
+public final class ou5 extends AsyncTask {
+    public final /* synthetic */ byte a = 1;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final ege d;
+
+    public ou5(ege egeVar) {
+        this.d = egeVar;
+    }
+
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        HashMap hashMap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+                        }
+                    }
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode < 200 || responseCode >= 300) {
+                        httpURLConnection.disconnect();
+                        break;
+                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
+                        break;
+                    } else {
+                        break;
+                    }
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
+                }
+                break;
+            default:
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
+                    StringBuilder sb = new StringBuilder();
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine == null) {
+                            bufferedReader.close();
+                            break;
+                        } else {
+                            sb.append(readLine);
+                        }
+                    }
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
+                }
+                break;
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        ege egeVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                jye jyeVar = (jye) egeVar;
+                if (jyeVar != null) {
+                    if (this.c != null) {
+                        jyeVar.a(null);
+                        break;
+                    } else {
+                        jyeVar.a(bitmap);
+                        break;
+                    }
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (egeVar != null) {
+                    if (this.c != null) {
+                        egeVar.a(null);
+                        break;
+                    } else {
+                        egeVar.a(str);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public ou5(jye jyeVar) {
+        this.d = jyeVar;
+    }
 }
